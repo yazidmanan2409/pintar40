@@ -67,7 +67,7 @@
 
 - **`npm run preflight`** (`scripts/dev/preflight.sh`, PR #54) is the local mirror of CI. **Push only after it passes, quoting its last line with the head** (standard practice, owner 7 Dec). **Amended 16 Dec: see the next paragraph.**
 
-**Push rule (amended by the owner, 16 Dec 07:10Z):** the authoritative text, with its seven conditions, rationale and effective date, is ACTIVE-GOVERNANCE §4 (live copy on `claude/bob-41-master-plan` until the records refresh reaches main). In short, complete pull-request CI may serve as the full-suite evidence instead of a full local run before push. **The rule takes effect for a unit once Second Eye and Sharon have confirmed coverage equivalence;** until then §4's earlier text applies to that unit. Its database half also runs in CI.
+**Push rule (owner, 16 Dec):** see ACTIVE-GOVERNANCE §4, «Verification before push and before merge»; the rule takes effect for a unit once Second Eye and Sharon have confirmed coverage equivalence. Its database half also runs in CI.
 - **Acceptance walks carry guards:** a walk prints STALE when the remote head moves and exits 4 on VOID or STALE, so an out-of-date commit is never mistaken for acceptance.
 - **`audit-journeys.yml` audits the version given as input;** confirm `RELEASE_SHA` in its log before citing it.
 - **A job is re-run once, and only if it died before any test body ran;** diagnose a repeated failure first (J · Lessons 6, 18). The CI proof-reuse gate was repaired in #80 (14 Dec).

@@ -17,7 +17,7 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 
 **Within the authority the owner has delegated, engineering leadership may:**
 - decide architecture, sequencing, placement between batches and what runs in parallel (Bob's role);
-- assign work, and let any team member open pull requests for assigned 4.1 work (owner's standing instruction, 8 Dec);
+- assign work, and let any team member open pull requests for assigned 4.1 work (owner's standing instruction, 8 Dec; ACTIVE-GOVERNANCE §2);
 - **merge routine batches to main and the staging promotion they trigger**, only when every condition in ACTIVE-GOVERNANCE §2 holds: the independent reviews passed on the exact frozen commit, CI and the journeys green from the API, a merge commit at that commit, an updated branch accounted for with no rewrite, migrations' before and after evidence taken, and the owner informed the same day. This delegation is a trial and lapses if real data ever reaches staging;
 - merge routine documentation-only knowledge-base pull requests, **only with Sharon's confidentiality PASS and green CI** (owner, 1 Dec; ACTIVE-GOVERNANCE §7). This covers recording approved decisions, handovers and engineering evidence. It does **not** cover new decisions, policy changes, approval boundaries, code, workflows, `CLAUDE.md` or `.claude`;
 - **standing CI rule (owner, 16 Dec):** no re-run except one, for a runner fault before any test body has run. A timeout while tests are running gets no re-run.
@@ -36,7 +36,7 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 |---|---|
 | Who decides what (security, words, engineering, architecture, the owner's reserved list) | ACTIVE-GOVERNANCE §1 and §2 |
 | Merge and staging delegation, with its conditions and when it lapses | ACTIVE-GOVERNANCE §2 (ruling 117) |
-| The engineering lead's full command of 4.1; team members open pull requests; only the lead merges routine ones; escalate only production, spending, material scope | **the plan of record, 8 Dec 07:05Z** (the owner's standing instruction). **It is not written in ACTIVE-GOVERNANCE**, so a reader of governance alone would miss it; adding it there is a decision for the owner (see [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) §3) |
+| The engineering lead's full command of 4.1; team members open pull requests; only the lead merges routine ones; escalate only production, spending, material scope | **ACTIVE-GOVERNANCE §2, «How the team works»** (the owner's standing instruction of 8 Dec, recorded there on 16 Dec; live copy on `claude/bob-41-master-plan` until the records refresh reaches main) |
 | Entry conditions and the revision discipline | the plan of record, 15 Dec 01:30Z and 04:30Z; §2b below |
 | No AI or model identification in commits | ACTIVE-GOVERNANCE §3 (owner ruling, 7 Dec) |
 | The «Never» list (production, merges, protections, tests, data, credentials, supply chain) | CLAUDE.md |
@@ -75,7 +75,7 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 | **Before any verdict** | A **freshness check** against the last ACTIVE REVISIONS block, and the verdict **pinned to «unit-rN @ sha»**. | Bob does not count an unpinned verdict |
 | **At every check-in** | **No mutual waiting:** no two parties idle while each waits for the other. **A measure counts as delivered only when the builder confirms the result.** **Thirty minutes without movement triggers a look, not an interruption:** Bob checks the session state and branch activity first, leaves a specialist doing legitimate work alone, and steps in only on a real mutual wait or a lost handoff. | Bob |
 
-**Push rule (amended by the owner, 16 Dec 07:10Z):** the authoritative text, with its seven conditions, rationale and effective date, is ACTIVE-GOVERNANCE §4 (live copy on `claude/bob-41-master-plan` until the records refresh reaches main). In short, complete pull-request CI may serve as the full-suite evidence instead of a full local run before push. **The rule takes effect for a unit once Second Eye and Sharon have confirmed coverage equivalence;** until then §4's earlier text applies to that unit.
+**Push rule (owner, 16 Dec):** see ACTIVE-GOVERNANCE §4, «Verification before push and before merge»; the rule takes effect for a unit once Second Eye and Sharon have confirmed coverage equivalence.
 
 **The revision discipline (owner, 15 Dec 01:30Z; five rules, no more):**
 1. **One revision per unit**, named `<unit>-r<N>`, kept in the plan of record's ACTIVE REVISIONS block. It lists the records that make up the specification, each pinned to a branch and sha. Only Bob raises N, by appending a new block.
