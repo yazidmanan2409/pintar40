@@ -73,7 +73,8 @@ CI only: `reuse` (skip a sha already proven) and `verdict` (green only when ever
 |---|---|
 | the clean or shallow clone check (the ENV-GHCR finding): preflight says NOT RUN for baseline assertions 4 and 5 in a shallow clone | CI checks out the full history for `baseline-parity`, so CI runs assertions 4 and 5; locally the step is NOT RUN and the run is never PASS in a shallow clone |
 | local port and Docker state: `siap.sh`, the heartbeat, `kelas.sh`, `bersih.sh` | machine health, not code evidence; CI's runners are fresh per job. A local run on a lost machine is VOID, never red or green |
-| the resume marker | preflight.sh has no resume marker; every run is a complete run in a new evidence directory. Nothing to show |
+| resume marker | not on main (`ar79/preflight-resume`, parked and unmerged: `lanjut.sh` and its marker); if it merges, the equivalence is re-opened. `preflight.sh` on main has none: every run is a complete run in a new evidence directory |
+| the REBOOT check (previous run ended by a reboot) | local machine evidence; CI runners are fresh per job. A rebooted local run is VOID, never counted |
 | `npm run preflight:rpc` (`scripts/dev/reachability.mjs`, RPC argument reachability) | in neither `preflight.sh` nor `ci.yml`. S1 adds no RPC, no RPC argument and no grant; shown separately: the empty diff on `supabase`, `.github`, `src/lib/supabase`, the last line of `npm run preflight:rpc` on the frozen sha, and `S1-A02`, which executes the nine converted actions and the two step-panel actions |
 | local timing | `selftest-timing` is a CI-T2 artifact; S1 makes no timing claim |
 | `S1-C01`, the real-app canary, and the build the app tests use | CI's `selftest` job builds against the stack and runs the app tests; `S1-C01` is a manifest test, so it runs there on the PR sha; locally it passed in the preflight suite on the pre-merge candidate |
