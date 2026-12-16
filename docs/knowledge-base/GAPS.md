@@ -4,7 +4,7 @@
 
 **Measure of completion:** a newcomer can pick up the work, explain decisions, verify a change and respond safely when something goes wrong. The cold-takeover exercise ([COLD-TAKEOVER](COLD-TAKEOVER.md)) is the test; it has not yet been run.
 
-## 1 · Independently verifiable now
+## 1 · Independently verifiable and demonstrated
 
 | Subject | Where | What a reader can check for themselves |
 |---|---|---|
@@ -16,7 +16,7 @@
 | Operating and recovery | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) | Who executes each native-restore step; the state of each rehearsal is read from the readiness register, not restated |
 | Handover record | [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) | Prepared, **not complete**: accepted commit and evidence are filled by their owners |
 
-## 2 · Needs an owner or specialist decision
+## 2 · Awaiting an owner or specialist decision
 
 | # | Item | Why it matters | Who decides | Recommendation / where |
 |---|---|---|---|---|
@@ -28,20 +28,33 @@
 | 6 | **Restricted repository (KB-A)** approved 1 Dec, not created; creation needs the owner's hand on the account. KB-A requires that successors do not depend on any AI session | Restricted detail has no home; public pages name its class only | Owner | Create it; then add the pointer list (§4 below) |
 | 7 | Policy and legal items inside the proposals: notification duties on an incident, retention | Counsel's judgment, not documentation | Owner, counsel | Named in the proposals' decision table |
 
-## 3 · Carried forward, with a named follow-up
+## 3 · Carried forward, with a named owner, reason and follow-up
 
-| Item | Follow-up (owner) |
-|---|---|
-| Cold-takeover exercise on the closing commit, including setup from zero by a reader with no context | Reader approved by the owner (own environment, synthetic data, no credentials, own scratch branch); starts after S1 merges, created by Bob; brief in [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md); observer by Bob; [COLD-TAKEOVER](COLD-TAKEOVER.md); run record stays empty until then |
-| Rehearsed restore, timed (proposal 8) | Owner approval, then the coordinator and custodians |
-| Pages marked «TO VERIFY» (C, D, E, F, G refreshed 14 Dec; ARCHITECTURE-OVERVIEW still at 1 Dec counts) | Second Eye, Sharon, Bob; Bob batches them between units |
-| A current capability table by role (SCOPE-REGISTER stops at 9 Nov) | Second Eye, Bob |
-| Journey map of screens and recovery for J1 to J12 | Daisy |
-| Column-level data model and a per-function catalogue (the registry and migrations are the catalogue) | Second Eye, after F/G/H |
-| Known technical debt as one list; ADRs for the 4.1 decisions | Bob |
-| Where the product's remit ends, in one statement | Owner and Daisy |
-| A «latest entries» pointer into the plan of record | Bob |
-| The CI-W54322 port fault (root cause open) | Bob; tracked in the plan of record |
+| Item | Owner · follow-up | Reason it can be carried |
+|---|---|---|
+| Cold-takeover exercise on the closing commit, including setup from zero by a reader with no context | Reader approved by the owner (own environment, synthetic data, no credentials, own scratch branch); starts after S1 merges, created by Bob; brief in [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md); observer by Bob; [COLD-TAKEOVER](COLD-TAKEOVER.md); run record stays empty until then | Needs a fresh reader after S1 and the documentation merge; nothing can be shown earlier |
+| Rehearsed restore, timed (proposal 8) | Owner approval, then the coordinator and custodians | Needs the owner's approval; production actions are separately authorised |
+| Pages marked «TO VERIFY» (C, D, E, F, G refreshed 14 Dec; ARCHITECTURE-OVERVIEW still at 1 Dec counts) | Second Eye, Sharon, Bob; Bob batches them between units | Written from the records; a wrong line is caught by the reader, not a safety risk |
+| A current capability table by role (SCOPE-REGISTER stops at 9 Nov) | Second Eye, Bob | Reconstructible from the ledger and plan of record |
+| Journey map of screens and recovery for J1 to J12 | Daisy | Journeys are scripted; the map is an aid |
+| Column-level data model and a per-function catalogue (the registry and migrations are the catalogue) | Second Eye, after F/G/H | The migrations and registry are the catalogue |
+| Known technical debt as one list; ADRs for the 4.1 decisions | Bob | Spread across the ledger and plan of record, which are readable |
+| Where the product's remit ends, in one statement | Owner and Daisy | Held by the commitments and rulings together |
+| A «latest entries» pointer into the plan of record | Bob | The plan of record is searchable by date |
+| The CI-W54322 port fault (root cause open) | Bob; tracked in the plan of record | Tracked as an open fault; does not change the handover |
+
+## 3a · Gaps that genuinely prevent safe transfer
+
+A documentation gap is not automatically a blocker, and a real operating or security gap is not closed because a document exists. These are the ones that would stop a successor acting safely; each names who closes it. Nothing here is closed by this knowledge base alone.
+
+| # | Gap | Why it blocks | Closed by |
+|---|---|---|---|
+| B1 | **No adopted procedure for access, incident response, alerting or an emergency stop** (O-1 to O-4 are proposals; the delegate is unnamed) | Nobody is authorised to act on them, and if the owner is unreachable no named person may contain harm | Owner's decisions in [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md); then a rehearsal |
+| B2 | **Recovery is not demonstrated end to end** (read the state from the register rows PR-6 to PR-8 and PR-18; this page does not restate it) | A document is not a restore | Owner approves a rehearsal; the people in the step table execute it |
+| B3 | **KB-A does not exist** | Who holds keys or sealed material, and where, has no home; a successor cannot obtain it without depending on a person or session | Owner (account); Sharon verifies boundaries and successor suitability |
+| B4 | **Setup and takeover not yet shown by a fresh reader** | The claim «a newcomer can set up and verify» is untested on the closing commit | Fresh reader after S1 and the documentation merge; three outcomes recorded apart |
+| B5 | **Main lags the live records until #56 merges** (temporary; mitigated by the live-copy pointer) | A reader of main reads old rules | Bob, at the refresh after S1 |
+| B6 | **Closure record not complete** (accepted commit, evidence, production baseline by read-only verification) | The handover record cannot be used before its evidence exists | Bob, at formal closure |
 
 ## 4 · Wording and design records: how a newcomer reaches them
 

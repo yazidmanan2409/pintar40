@@ -39,7 +39,7 @@
   | 8 Verify from outside and through the application | the coordinator; staff sign-in and Storage checks by the owner in production |
   | 9 Reopen, and record | the owner |
 
-  Which of these have been rehearsed, and which await approval, is read from the readiness register (it is not restated here). Rows of this table that depend on an unadopted procedure are **awaiting approval or rehearsal**.
+  Which of these have been rehearsed, and which await approval, is read from the readiness register (it is not restated here). **Latest demonstrated evidence** is named in the register's evidence column, not repeated here: the database restore is row PR-7 (`docs/recovery/JOURNEY-LOG.md` G2 and `docs/recovery/W9.12-RESTORE-POSTURE.md`); stored files, Auth and email settings and secrets are row PR-8; the monthly drill is row PR-6; who executes each step without depending on one person is row PR-18. A step is **demonstrated** only where the register says so; otherwise it is documented and awaits rehearsal. TO VERIFY: Sharon (confidentiality of this pointer). Rows of this table that depend on an unadopted procedure are **awaiting approval or rehearsal**.
 - **A documented procedure is not a proven one.** Before relying on any of them, read the register's state for it and the evidence it cites.
 - **Detail that would help an attacker** (what is and is not watched, and the recovery verdict) is held in the restricted knowledge base (KB-A) once it exists, not on this page.
 
