@@ -9,6 +9,7 @@ import { currentViewer } from "@/lib/auth";
 import { button, card, field, kataStudio, label, outcomeLine, short, studioInstitutions, tabSaya } from "../_lib";
 import { recordQuestionHealthReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
+import FormStudio, { PilihStudio, TeksStudio } from "@/components/studio/FormStudio";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
 import { TeksBaris } from "@/components/teks/Teks";
@@ -217,19 +218,13 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
                   </p>
                 ) : null}
                 {pilihan.length > 0 && sehatDi.has(i.institution_id) ? (
-                  <form action={recordQuestionHealthReviewAction} id={`kesehatan-${i.id}`} className="pin-baris-aksi">
+                  <FormStudio aksi={recordQuestionHealthReviewAction} awalan={`kesehatan-${i.id}`} locale={locale} id={`kesehatan-${i.id}`} className="pin-baris-aksi">
                     <input type="hidden" name="soal" value={i.id} />
-                    <label className={label}>
-                      <span>{s("studio.bank.kesehatan")}</span>
-                      <select className={field} name="keputusan" defaultValue={pilihan[0]}>
-                        {pilihan.map((p) => (
-                          <option key={p} value={p}>{s(LABEL_TINJAUAN[p])}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className={label}><span>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></span><input className={field} name="catatan" /></label>
+                    <PilihStudio nama="keputusan" label={s("studio.bank.kesehatan")} kelasLabel={label} kelas={field} awal={pilihan[0]}
+                      pilihan={pilihan.map((p) => ({ nilai: p, teks: s(LABEL_TINJAUAN[p]) }))} />
+                    <TeksStudio nama="catatan" label={<>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field} />
                     <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.integritas.catat")}</TombolKirim>
-                  </form>
+                  </FormStudio>
                 ) : null}
                 <HasilDi q={sp} bagian="kesehatan" baris={i.id} kalimat={banner} />
                 {pilihan.length > 0 && sehatDi.has(i.institution_id)

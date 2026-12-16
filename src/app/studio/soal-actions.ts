@@ -10,6 +10,7 @@ import {
 } from "@/lib/soal-kontrak";
 import { LABEL_PILIHAN, alamatSoal, kemasMasalah, soalDariIsian } from "@/lib/soal-layar";
 import { kodeCatatanDariGalat } from "@/lib/catatan-kontrak";
+import { tolakBentuk, type HasilBentuk } from "@/lib/bentuk";
 
 /**
  * C1w on the screens: the item workbench's acts (Daisy, TINJAUAN-A1-C1W Q5 and Q6, O41-19).
@@ -184,17 +185,25 @@ export async function tegaskanKoreksiAksi(fd: FormData): Promise<void> {
   kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITEGASKAN" });
 }
 
-export async function tolakKoreksiAksi(fd: FormData): Promise<void> {
+/** the typed field a refused key-correction decline gives back (S1 allow-list) */
+const NAMA_TOLAK_KOREKSI = ["alasan"] as const;
+
+export async function tolakKoreksiAksi(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
   const koreksi = id(fd, "koreksi");
   if (!koreksi) redirect("/studio/tinjau");
+  // the database's own range (10 to 300 characters after the trim), known from the typed reason alone: named by its field first, with the
+  // code the database would give (CORRECTION_REASON_REQUIRED); the rpc below keeps its own check as the last line
+  const panjang = [...str(fd, "alasan")].length;
+  if (panjang < 10 || panjang > 300) return tolakBentuk(prev, fd, NAMA_TOLAK_KOREKSI, "CORRECTION_REASON_REQUIRED", "alasan");
   await wajibDalamKonteks({ sekolah: await sekolahDari("kursus", str(fd, "course")), atauPlatform: true }, "hasil");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("tolak_koreksi_kunci", { p_correction: koreksi, p_alasan: str(fd, "alasan") });
   if (error) {
     const kode = kodeKoreksiDariGalat(error);
-    kembaliKoreksi(koreksi, { hasil: "gagal", kode, ref: kode === "CORRECTION_FAILED" ? catat("tolak_koreksi_kunci", error) : undefined });
+    if (kode === "CORRECTION_FAILED") kembaliKoreksi(koreksi, { hasil: "gagal", kode, ref: catat("tolak_koreksi_kunci", error) });
+    return tolakBentuk(prev, fd, NAMA_TOLAK_KOREKSI, kode, kode === "CORRECTION_REASON_REQUIRED" ? "alasan" : null);
   }
-  kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITOLAK" });
+  return kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITOLAK" });
 }
 
 // ───────────────────────────────────────────────────────────── the certificate under review (O41-19)

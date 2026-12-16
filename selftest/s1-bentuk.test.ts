@@ -53,7 +53,7 @@ export function daftarAksi(actions: string, aksi: string): { nama: string[]; mas
   const nama = m ? [...m[1]!.matchAll(/"([^"]+)"/g)].map((x) => x[1]!) : [];
   if (!m) masalah.push(`${aksi}'s allow-list is not a readable const list`);
   if (/console\.[a-z]+\([^)]*\b(fd|alasan|catatan|isi)\b/.test(badan)) masalah.push(`${aksi} logs what was typed`);
-  if (/\bredirect\(/.test(badan) && /return back\(/.test(badan) === false && /h\.ref/.test(badan) === false && !/pulang/.test(badan)) masalah.push(`${aksi} redirects without the unnamed-failure path`);
+  if (!/\b(pulang|back|kembaliKoreksi)\(/.test(badan)) masalah.push(`${aksi} has no redirect for a failure nobody named and for success`);
   return { nama, masalah };
 }
 
@@ -93,6 +93,9 @@ export function periksaPraPeriksa(actions: string, lib: string): string[] {
   sebelumRpc("grantDistributionAction", /if \(!release\) return tolakBentuk\(prev, fd, NAMA_BERI_IZIN, "ACTION_INPUT_INVALID", "release"\);/, "grant_release_distribution");
   sebelumRpc("grantDistributionAction", /if \(!institution\) return tolakBentuk\(prev, fd, NAMA_BERI_IZIN, "ACTION_INPUT_INVALID", "institution"\);/, "grant_release_distribution");
   sebelumRpc("withdrawDistributionAction", /if \(str\(fd, "alasan"\) === ""\) return tolakBentuk\(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan"\);/, "withdraw_release_distribution");
+  sebelumRpc("recordIntegrityReviewAction", /if \(!\(KEPUTUSAN_INTEGRITAS as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)\) return tolakBentuk\(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan"\);/, "record_integrity_review");
+  sebelumRpc("recordQuestionHealthReviewAction", /if \(!\(KEPUTUSAN_KESEHATAN as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)\) return tolakBentuk\(prev, fd, NAMA_TINJAUAN_KESEHATAN, "ACTION_INPUT_INVALID", "keputusan"\);/, "record_question_health_review");
+  sebelumRpc("tolakKoreksiAksi", /if \(panjang < 10 \|\| panjang > 300\) return tolakBentuk\(prev, fd, NAMA_TOLAK_KOREKSI, "CORRECTION_REASON_REQUIRED", "alasan"\);/, "tolak_koreksi_kunci");
   if (!/"ACTION_INPUT_INVALID:alasan": "studio\.terbitan\.kode\.release_move_reason_required"/.test(lib)) salah.push("a blank reason on a move is not drawn with Daisy's sentence");
   return salah;
 }
@@ -120,6 +123,8 @@ export const s1BentukTests: SelfTest[] = [
         ["the reason named by the wrong field", 'return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan");', 'return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "release");'],
         ["the withdrawal pre-check moved after the database", '  if (str(fd, "alasan") === "") return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan");\n', ""],
         ["the rpc no longer called", 'supabase.rpc("grant_release_distribution"', 'supabase.rpc("grant_release_distributionx"'],
+        ["the key-decline range loosened", "if (panjang < 10 || panjang > 300)", "if (panjang < 1 || panjang > 3000)"],
+        ["the decision pre-check removed", 'if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) return tolakBentuk(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan");', ""],
       ];
       for (const [kata, dari, ke] of tanam) {
         if (!actions.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);

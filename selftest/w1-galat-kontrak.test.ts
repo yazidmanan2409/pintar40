@@ -10,6 +10,8 @@
  *           MOVE_OTHER_YEAR, ROLLOVER_DONE, ROLLOVER_INPUT_INCOMPLETE) were recaptured because Daisy's AR-G words ("learner" to
  *           "student", "academic year" to "school year") and the {jam_zona} token changed those codes' own sentences; the other
  *           192 digests are the ones captured before the conversion.
+ *           RESTATED AGAIN IN S1-r1 (flagged to Sharon): AI_DATA_PRIBADI, once more: Daisy's L-125 sentence replaced the one that described what
+ *           matched («Sumber ini tidak dapat dikirim. Pernyataan hak tidak dicentang lagi…»); the one digest is recaptured, the 197 others are untouched.
  *   W1-G02  the digest is sensitive: one character changed in one code's sentence changes that code's digest, and a
  *           code the file does not know still gives the generic sentence
  */

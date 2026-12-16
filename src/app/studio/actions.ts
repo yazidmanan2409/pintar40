@@ -622,28 +622,51 @@ export async function saveDefinitionAction(fd: FormData): Promise<void> {
     : { ok: true, kode: row?.created_new_version ? "DEFINITION_NEW_VERSION" : "DEFINITION_KEPT" }, fd);
 }
 
-export async function recordIntegrityReviewAction(fd: FormData): Promise<void> {
+/** the typed fields a refused integrity review gives back (S1 allow-list) and the decisions the form offers */
+const NAMA_TINJAUAN_INTEGRITAS = ["keputusan", "catatan"] as const;
+const KEPUTUSAN_INTEGRITAS = ["NO_CONCERN", "DISCUSSED_WITH_LEARNER", "REFERRED_TO_INSTITUTION"] as const;
+
+export async function recordIntegrityReviewAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
   const signal = uuidOrNull(str(fd, "sinyal"));
   if (!signal) back("/studio/integritas", "integritas", TIDAK_DIKENALI);
+  // a decision the form does not offer (only a hand-made post): named by its field before the database is asked; the rpc keeps its own check
+  if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) return tolakBentuk(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan");
   await wajibDalamKonteks({ sekolah: await sekolahDari("sinyal", signal) }, "integritas");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("record_integrity_review", {
     p_signal: signal, p_decision: str(fd, "keputusan"), p_note: str(fd, "catatan") || null,
   });
   if (signal) fd.set("baris", signal);
-  back("/studio/integritas", "integritas", error ? ditolak("record_integrity_review", error) : { ok: true, kode: "REVIEW_RECORDED" }, fd);
+  const pulang = (h: HasilAksi): never => back("/studio/integritas", "integritas", h, fd);
+  if (error) {
+    const h = ditolak("record_integrity_review", error);
+    const r = putusForm(h, {}, () => pulang(h));
+    return tolakBentuk(prev, fd, NAMA_TINJAUAN_INTEGRITAS, r.kode, r.bidang);
+  }
+  return pulang({ ok: true, kode: "REVIEW_RECORDED" });
 }
 
-export async function recordQuestionHealthReviewAction(fd: FormData): Promise<void> {
+/** the typed fields a refused Question Health review gives back (S1 allow-list) and the decisions the form offers */
+const NAMA_TINJAUAN_KESEHATAN = ["keputusan", "catatan"] as const;
+const KEPUTUSAN_KESEHATAN = ["UNDER_REVIEW", "ACKNOWLEDGED_OK", "ACTION_TAKEN"] as const;
+
+export async function recordQuestionHealthReviewAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
   const item = uuidOrNull(str(fd, "soal"));
   if (!item) back("/studio/bank", "kesehatan", TIDAK_DIKENALI);
+  if (!(KEPUTUSAN_KESEHATAN as readonly string[]).includes(str(fd, "keputusan"))) return tolakBentuk(prev, fd, NAMA_TINJAUAN_KESEHATAN, "ACTION_INPUT_INVALID", "keputusan");
   await wajibDalamKonteks({ sekolah: await sekolahDari("soal", item) }, "kesehatan");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("record_question_health_review", {
     p_item: item, p_decision: str(fd, "keputusan"), p_note: str(fd, "catatan") || null,
   });
   if (item) fd.set("baris", item);
-  back("/studio/bank", "kesehatan", error ? ditolak("record_question_health_review", error) : { ok: true, kode: "REVIEW_RECORDED" }, fd);
+  const pulang = (h: HasilAksi): never => back("/studio/bank", "kesehatan", h, fd);
+  if (error) {
+    const h = ditolak("record_question_health_review", error);
+    const r = putusForm(h, {}, () => pulang(h));
+    return tolakBentuk(prev, fd, NAMA_TINJAUAN_KESEHATAN, r.kode, r.bidang);
+  }
+  return pulang({ ok: true, kode: "REVIEW_RECORDED" });
 }
 
 // CR-84 (D-127 Q4): Studio's own Uji Cepat launcher and its certificate layout picker left the human UI with their

@@ -3,6 +3,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { kunciKode } from "@/lib/galat-kontrak";
+import { kunciKodeKoreksi, type KodeKoreksi } from "@/lib/soal-kontrak";
 import { idBidang, idGalat, type HasilBentuk } from "@/lib/bentuk";
 import BarisHasil from "@/components/BarisHasil";
 import GarisBidang from "@/components/bentuk/GarisBidang";
@@ -27,20 +28,25 @@ const useStudio = () => {
   return k;
 };
 
-export default function FormStudio({ aksi, awalan, locale, khusus, id, className, data, children }: {
+/** which family of codes the form's refusals come from: the sentence of a code is its family's (a fixed key of the copy table) */
+export type KamusKode = "umum" | "koreksi";
+
+export default function FormStudio({ aksi, awalan, locale, khusus, kamus = "umum", id, className, data, children }: {
   aksi: (prev: HasilBentuk, fd: FormData) => Promise<HasilBentuk>;
   /** the prefix of this form's field and line ids (idBidang / idGalat) */
   awalan: string;
   locale: Locale;
   /** `KODE:bidang` → the copy-table key of the sentence for a refusal about that field */
   khusus?: Record<string, HleEvent>;
+  kamus?: KamusKode;
   id?: string;
   className?: string;
   /** data-* attributes the page's tests and walks already read */
   data?: Record<string, string>;
   children: ReactNode;
 }) {
-  const kalimat = (kode: string, bidang: string | null) => t(khusus?.[`${kode}:${bidang ?? ""}`] ?? kunciKode(kode), "staff", { locale });
+  const kunci = (kode: string): HleEvent => (kamus === "koreksi" && kode.startsWith("CORRECTION_") ? kunciKodeKoreksi(kode as KodeKoreksi) : kunciKode(kode));
+  const kalimat = (kode: string, bidang: string | null) => t(khusus?.[`${kode}:${bidang ?? ""}`] ?? kunci(kode), "staff", { locale });
   const b = useBentuk(aksi, awalan, kalimat);
   const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
   return (
@@ -81,9 +87,9 @@ export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, max
 }
 
 /** a choice from a list the server drew, with the first (empty) option disabled; the choice made is given back */
-export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy }: {
+export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy, awal }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; pilihan: Array<{ nilai: string; teks: string; mati?: boolean }>;
-  required?: boolean; disabled?: boolean; describedBy?: string
+  required?: boolean; disabled?: boolean; describedBy?: string; awal?: string
 }) {
   const { b, awalan } = useStudio();
   const sifat = b.sifat(nama, ...(describedBy ? [describedBy] : []));
@@ -91,7 +97,7 @@ export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required,
     <>
       <label className={kelasLabel}>
         <span>{label}</span>
-        <select id={idBidang(awalan, nama)} name={nama} className={kelas} required={required} disabled={disabled} defaultValue={b.nilai(nama, "")} key={`${nama}${b.nomor}`} {...sifat}>
+        <select id={idBidang(awalan, nama)} name={nama} className={kelas} required={required} disabled={disabled} defaultValue={b.nilai(nama, awal ?? "")} key={`${nama}${b.nomor}`} {...sifat}>
           <option value="" disabled>—</option>
           {pilihan.map((p) => <option key={p.nilai} value={p.nilai} disabled={p.mati}>{p.teks}</option>)}
         </select>
