@@ -1,0 +1,169 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · kunci",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:17:28.828Z",
+  "langkah": [
+    {
+      "id": "S1-KC-1",
+      "judul": "key-correction page CONFIRMED",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [
+            "Tidak ada pengerjaan selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya."
+          ],
+          "selesai": "Selesai. 0 hasil dihitung ulang pada 16 Des 2026, 17.17 WIB. Hasil asli dan jawaban murid tetap tersimpan.",
+          "tanya": "",
+          "status": "CONFIRMED",
+          "n_selesai": "0"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:36.466Z",
+      "url": "/studio/tinjau/kunci/007eeb10-ebc9-4ad9-9d51-59370fe7fa85",
+      "ms": 4720
+    },
+    {
+      "id": "S1-KC-2",
+      "judul": "key-correction page CONFIRMED",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [
+            "Tidak ada pengerjaan selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya."
+          ],
+          "selesai": "Selesai. 0 hasil dihitung ulang pada 16 Des 2026, 17.17 WIB. Hasil asli dan jawaban murid tetap tersimpan.",
+          "tanya": "",
+          "status": "CONFIRMED",
+          "n_selesai": "0"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:41.186Z",
+      "url": "/studio/tinjau/kunci/1960f0e3-5c05-4c6f-a1fa-f6dfd2c684c7",
+      "ms": 2080
+    },
+    {
+      "id": "S1-KC-3",
+      "judul": "key-correction page CONFIRMED",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [],
+          "selesai": "",
+          "tanya": "",
+          "status": null,
+          "n_selesai": null
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:43.266Z",
+      "url": "/studio/tinjau/kunci/2eb5dbf6-54f0-40d3-998e-509f7579216d",
+      "ms": 2121
+    },
+    {
+      "id": "S1-KC-4",
+      "judul": "key-correction page CONFIRMED",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [
+            "Soal ini ada di 1 pengerjaan yang sudah selesai. Jumlah sekolah: 1.",
+            "Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan."
+          ],
+          "selesai": "Selesai. 1 hasil dihitung ulang pada 16 Des 2026, 17.17 WIB. Hasil asli dan jawaban murid tetap tersimpan.",
+          "tanya": "",
+          "status": "CONFIRMED",
+          "n_selesai": "1"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:45.387Z",
+      "url": "/studio/tinjau/kunci/4439d5ee-3fbe-4812-a4b9-9d0c344fa09d",
+      "ms": 1983
+    },
+    {
+      "id": "S1-KC-5",
+      "judul": "key-correction page CONFIRMED",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [
+            "Soal ini ada di 5 pengerjaan yang sudah selesai. Jumlah sekolah: 1.",
+            "Bila kunci diperbaiki: 3 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan."
+          ],
+          "selesai": "Selesai. 5 hasil dihitung ulang pada 16 Des 2026, 17.17 WIB. Hasil asli dan jawaban murid tetap tersimpan.",
+          "tanya": "",
+          "status": "CONFIRMED",
+          "n_selesai": "5"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:47.370Z",
+      "url": "/studio/tinjau/kunci/5cac2caa-0df7-4786-8c07-3db40e0432a0",
+      "ms": 2102
+    },
+    {
+      "id": "S1-KC-6",
+      "judul": "key-correction page PENDING",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [],
+          "selesai": "",
+          "tanya": "",
+          "status": null,
+          "n_selesai": null
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:49.472Z",
+      "url": "/studio/tinjau/kunci/43581bc0-39a9-46dd-a898-3c9e0b97d4d3",
+      "ms": 2035
+    },
+    {
+      "id": "S1-KC-7",
+      "judul": "key-correction page PENDING",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "halaman": {
+          "dampak": [
+            "Soal ini ada di 12 pengerjaan yang sudah selesai. Jumlah sekolah: 1.",
+            "Bila kunci diperbaiki: 12 hasil berubah · 6 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan."
+          ],
+          "selesai": "",
+          "tanya": "Konfirmasi perbaikanKonfirmasi perbaikanHasil 12 pengerjaan dihitung ulang. Hasil asli tetap tersimpan. Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.BatalKonfirmasi perbaikan",
+          "status": "PENDING",
+          "n_selesai": "12"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:17:51.507Z",
+      "url": "/studio/tinjau/kunci/95f1f83e-c971-4ea9-af44-ca1da4c7a667",
+      "ms": 2004
+    }
+  ],
+  "selesai": "2026-12-16T10:17:53.511Z",
+  "sampai_akhir": true
+}

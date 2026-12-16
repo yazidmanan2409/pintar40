@@ -1,0 +1,132 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · berbagi",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:22:17.531Z",
+  "langkah": [
+    {
+      "id": "S1-Xa",
+      "judul": "shared device, variant a",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-xa"
+      ],
+      "amatan": [],
+      "data": {
+        "tanam": {
+          "ditangkap": [
+            "pintar:isian:definisi-baru"
+          ],
+          "sisa_setelah_penolakan": [],
+          "ditanam": [
+            "pintar:isian:definisi-baru"
+          ]
+        },
+        "akun_dua": {
+          "judul": "",
+          "jumlah": "",
+          "teks_halaman_memuat_rahasia": false,
+          "html_memuat_rahasia": false,
+          "kunci": [],
+          "nilai_memuat_rahasia": false,
+          "url": "/studio/definisi",
+          "perantara": {
+            "setelah_keluar_kunci": [],
+            "url": "/"
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:22:21.141Z",
+      "url": "/studio/definisi",
+      "ms": 14171
+    },
+    {
+      "id": "S1-Xb",
+      "judul": "shared device, variant b",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-xb"
+      ],
+      "amatan": [],
+      "data": {
+        "tanam": {
+          "ditangkap": [
+            "pintar:isian:definisi-baru"
+          ],
+          "sisa_setelah_penolakan": [],
+          "ditanam": [
+            "pintar:isian:definisi-baru"
+          ]
+        },
+        "akun_dua": {
+          "judul": "",
+          "jumlah": "",
+          "teks_halaman_memuat_rahasia": false,
+          "html_memuat_rahasia": false,
+          "kunci": [],
+          "nilai_memuat_rahasia": false,
+          "url": "/studio/definisi",
+          "perantara": {
+            "kunci_setelah_cookie_dihapus": [
+              "pintar:isian:definisi-baru"
+            ],
+            "url": "/masuk"
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:22:35.312Z",
+      "url": "/studio/definisi",
+      "ms": 12642
+    },
+    {
+      "id": "S1-Xc",
+      "judul": "shared device, variant c",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s1-xc"
+      ],
+      "amatan": [],
+      "data": {
+        "tanam": {
+          "ditangkap": [
+            "pintar:isian:definisi-baru"
+          ],
+          "sisa_setelah_penolakan": [],
+          "ditanam": [
+            "pintar:isian:definisi-baru"
+          ]
+        },
+        "akun_dua": {
+          "judul": "",
+          "jumlah": "",
+          "teks_halaman_memuat_rahasia": false,
+          "html_memuat_rahasia": false,
+          "kunci": [],
+          "nilai_memuat_rahasia": false,
+          "url": "/studio/definisi",
+          "perantara": {
+            "url_setelah_buka_masuk_saat_masuk": "/masuk",
+            "bidang_masuk_terlihat": false,
+            "kunci": [
+              "pintar:isian:definisi-baru"
+            ]
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:22:47.954Z",
+      "url": "/studio/definisi",
+      "ms": 27623
+    }
+  ],
+  "selesai": "2026-12-16T10:23:15.577Z",
+  "sampai_akhir": true
+}

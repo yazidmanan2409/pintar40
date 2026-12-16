@@ -1,0 +1,229 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · jalan",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:15:38.716Z",
+  "langkah": [
+    {
+      "id": "S1-J0",
+      "judul": "open the package and the AI form by keyboard",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-j0"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "teks_panjang": null,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [],
+          "fokus_di": "body",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:15:45.784Z",
+      "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4",
+      "ms": 2670
+    },
+    {
+      "id": "S1-L125a",
+      "judul": "refusal with the rights tick off: what was typed is kept",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-l125a"
+      ],
+      "amatan": [],
+      "data": {
+        "sebelum": {
+          "form": true,
+          "teks_panjang": 117,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [],
+          "fokus_di": "textarea",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        },
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 117,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [
+            {
+              "peran": "alert",
+              "teks": "Tick the statement about the right to use this source first. Nothing was sent."
+            }
+          ],
+          "fokus_di": "button",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:15:48.455Z",
+      "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4",
+      "ms": 3600
+    },
+    {
+      "id": "S1-L125b",
+      "judul": "tick the rights statement and send again without retyping",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s1-l125b"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 117,
+          "jumlah": "3",
+          "hak": true,
+          "tujuan": [
+            true
+          ],
+          "baris": [
+            {
+              "peran": "status",
+              "teks": "✓3 draft questions are ready to review."
+            }
+          ],
+          "fokus_di": "h4#pin-soal-739e29b0-1015-438a-8e5a-b814b1ca95e2",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:15:52.056Z",
+      "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4",
+      "ms": 5085
+    },
+    {
+      "id": "S1-L84",
+      "judul": "accept a draft: one announced confirmation",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s1-l84"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "pengumuman": [
+            {
+              "jenis": "baru",
+              "peran": "status",
+              "teks": "✓Question 3 accepted.",
+              "t": 1797416159828
+            }
+          ],
+          "baris_status": [
+            "✓Question 3 accepted.",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "fokus_di": "h4#pin-soal-41722d55-9296-423c-b6bb-9f466912f939",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1&c1h=ok&c1=AI_DITERIMA&c1s=41722d55-9296-423c-b6bb-9f466912f939"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:15:57.141Z",
+      "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4",
+      "ms": 7770
+    },
+    {
+      "id": "S1-L125d",
+      "judul": "any other refusal keeps the rights tick (no objective chosen)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-s1-l125d"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 56,
+          "jumlah": "3",
+          "hak": true,
+          "tujuan": [
+            false
+          ],
+          "baris": [
+            {
+              "peran": "alert",
+              "teks": "No questions were created. Try again, or write questions yourself."
+            }
+          ],
+          "fokus_di": "button",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:16:04.911Z",
+      "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4",
+      "ms": 6372
+    },
+    {
+      "id": "S1-L125c",
+      "judul": "AI_DATA_PRIBADI: the rights statement is unticked and the sentence says so",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-s1-l125c"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 111,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [
+            {
+              "peran": "alert",
+              "teks": "This source could not be sent. The rights statement has been unticked. Check the source, tick the statement again, then try again."
+            }
+          ],
+          "fokus_di": "button",
+          "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:16:11.283Z",
+      "url": "/studio/paket/7d92846e-5777-4a36-9f75-2bbbc91e87e4",
+      "ms": 6165
+    }
+  ],
+  "selesai": "2026-12-16T10:16:17.448Z",
+  "sampai_akhir": true
+}

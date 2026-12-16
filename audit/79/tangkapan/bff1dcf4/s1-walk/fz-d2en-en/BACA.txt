@@ -1,0 +1,23 @@
+EVIDENCE PACKAGE · S1-r1 walk semua
+Run validity: ACCEPTED
+Product commit: bff1dcf4d353d4e6da579f036e0840814ab11352 (siap.sh --app READY: siap: disk ok (45.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 13039 from /home/user/ard2, stamped bff1dcf4d353); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-s1-fz-d2en-en); READY; last migration after load 20270202100000)
+Script commit: ed4003a466d21e2e03ba342c35e021b213e02561
+Run: 2026-12-16T10:48:59.307Z to 2026-12-16T10:53:04.429Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/s1-studio: bff1dcf4d353d4e6da579f036e0840814ab11352 at the start (2026-12-16T10:49:00.715Z), bff1dcf4d353d4e6da579f036e0840814ab11352 at the end (2026-12-16T10:53:03.909Z); asked bff1dcf4d353d4e6da579f036e0840814ab11352: SAME
+Steps: 3 REACHED, 0 STOPPED. Assertions: 3 HIJAU, 0 MERAH (3 file(s) ar-s1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: the screen reader is read through the browser's accessibility tree, not a live reader
+Files:
+  ar-s1/standar-en-1280/ar-s1.jsonl
+  ar-s1/standar-en-320/ar-s1.jsonl
+  ar-s1/standar-en-390/ar-s1.jsonl
+  ar-s1/standar-en-1280/langkah.json
+  ar-s1/standar-en-320/langkah.json
+  ar-s1/standar-en-390/langkah.json
+  ar-s1/standar-en-1280/01-s1-f-d2-1.png
+  ar-s1/standar-en-1280/02-s1-f-d2-2.png
+  ar-s1/standar-en-320/01-s1-f-d2-1.png
+  ar-s1/standar-en-320/02-s1-f-d2-2.png
+  ar-s1/standar-en-390/01-s1-f-d2-1.png
+  ar-s1/standar-en-390/02-s1-f-d2-2.png

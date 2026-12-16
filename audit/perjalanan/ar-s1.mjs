@@ -250,13 +250,14 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     const SPEK = [
       { kode: "D1", persona: "smp.admin", nama: "assessment rule, new", buka: async () => { await ke("/studio/definisi"); }, sel: "#definisi-baru",
         isi1: async (f) => { await pilihPertama(f.locator("[name=course]")); await f.locator("[name=jumlah]").fill("10"); }, edit: async (f) => { await edit1(f.locator("[name=judul]")); await f.locator("[name=jumlah]").fill("11"); } },
-      { kode: "D2", persona: "smp.admin", nama: "assessment rule, row", buka: async () => { await ke("/studio/definisi"); const u = j.page.locator("a:has-text('Ubah')").first(); if (await u.count()) { await u.click(); await tunggu(); } }, sel: "form[id^='definisi-']:not(#definisi-baru)",
+      { kode: "D2", persona: "smp.admin", nama: "assessment rule, row", buka: async () => { await ke("/studio/definisi"); const u = j.page.locator("a:has-text('Ubah'), a:has-text('Edit'), a:has-text('Change')").first(); if (await u.count()) { await u.click(); await tunggu(); } }, sel: "form[id^='definisi-']:not(#definisi-baru)",
         isi1: async (f) => { await f.locator("[name=judul]").fill(""); }, edit: async (f) => { await edit1(f.locator("[name=judul]")); } },
       { kode: "I1", persona: "smp.wakasek", nama: "integrity review (one valid press: no refusal reachable from the screen; it records the review)", buka: async () => { await ke("/studio/integritas"); }, sel: "form[id^='integritas-sinyal-']", sekali: true, isi1: async () => {}, edit: async () => {} },
       { kode: "H1", persona: "w18.kaprodi", nama: "question health record (one valid press: the page offers no refusal)", buka: async () => { await ke("/studio/bank"); }, sel: "form[id^='kesehatan-']", sekali: true,
         isi1: async () => {}, edit: async () => {} },
-      { kode: "K1", persona: "w14.admin", nama: "release move: UNREACHABLE in the loaded worlds (no movable release); the state of every form is recorded", khusus: true, buka: async () => { const v = D["kc2.bab_e"]; const o = typeof v === "string" ? JSON.parse(v) : v; await ke(`/studio/paket/${o.kursus}`); }, sel: "form[id^='koreksi-']",
-        isi1: async () => {}, edit: async () => {} },
+      { kode: "K1", persona: "w14.admin", nama: "release move: a blank reason and no target chosen", buka: async function () { const v = D["kc2.bab_e"]; const o = typeof v === "string" ? JSON.parse(v) : v; await ke(`/studio/paket/${o.kursus}`); const id = await j.page.evaluate(() => { const f = [...document.querySelectorAll("form[id^='koreksi-']")].find((x) => { const q = x.querySelector("select"); const b = x.querySelector("button"); return q && !q.disabled && b && !b.disabled; }); return f ? f.id : null; }); this.sel = id ? `[id="${id}"]` : "form[id^='koreksi-']:nth-of-type(99)"; const L = j.page.locator(this.sel); }, sel: "form[id^='koreksi-']",
+        kirim: async (f) => { await f.locator("[name=alasan]").click(); await j.page.keyboard.press("Enter"); },
+        isi1: async () => {}, edit: async (f) => { const a = f.locator("[name=alasan]"); if (await a.count()) await edit1(a); } },
       { kode: "K2", persona: "pintar.admin1", nama: "library grant", buka: async () => { await ke("/studio/kanonik"); }, sel: "#izin-beri",
         isi1: async () => {}, edit: async (f) => { const a = f.locator("[name=alasan]"); if (await a.count()) await edit1(a); } },
       { kode: "K3", persona: "pintar.admin1", nama: "library withdrawal (the first press is the confirm button's own check of the form: native validation, recorded; then one valid press)", buka: async () => { await ke("/studio/kanonik"); }, sel: "#izin-tarik", sekali: true,
@@ -277,17 +278,17 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       { kode: "N1", persona: "w18.kaprodi", nama: "reviewer note", buka: async () => { const w = typeof D["kc2.bab_e"] === "string" ? JSON.parse(D["kc2.bab_e"]) : D["kc2.bab_e"]; const item = String(baca(`select i.id from public.items i join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where m.course_id = '${w.kursus}' order by i.id limit 1`)).trim(); await ke(`/studio/paket/${w.kursus}?pelajaran=1&catatan=${item}:A`); }, sel: "form[id^='catatan-']",
         isi1: async () => {}, edit: async (f) => { await edit1(f.locator("textarea").first()); } },
     ];
-    const urut = [...new Set(SPEK.map((x) => x.persona))];
+    const urut = [...new Set(SPEK.filter((x) => !process.env.AUDIT_S1_HANYA || process.env.AUDIT_S1_HANYA.split(",").includes(x.kode)).map((x) => x.persona))];
     for (const persona of urut) {
       await keluar(j).catch(() => {}); await masuk(j, persona, tunggu); globalThis.__pilihAkhir = persona === "pintar.admin1";
       if (persona === "pintar.admin1") { await ke("/studio/kanonik"); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await b.count()) { await b.last().click(); await tunggu(); } }
-      for (const spec of SPEK.filter((x) => x.persona === persona)) {
+      for (const spec of SPEK.filter((x) => x.persona === persona && (!process.env.AUDIT_S1_HANYA || process.env.AUDIT_S1_HANYA.split(",").includes(x.kode)))) {
         await j.langkah(`S1-F-${spec.kode}`, `${spec.nama}: refused twice in a row (R1)`, async ({ foto, data }) => {
-          await spec.buka(); await j.page.waitForTimeout(500);
+          await spec.buka.call(spec); await j.page.waitForTimeout(500);
           let f = j.page.locator(spec.sel).first();
           if (!(await f.count())) { P.nyatakan(`S1-F-${spec.kode}`, spec.nama, false, { alasan: "the form is not on the page for this persona", sel: spec.sel }); return; }
           if (spec.khusus) {
-            const st = await j.page.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => ({ id: x.id.slice(0, 16), select_disabled: [...x.querySelectorAll("select")].map((q) => q.disabled), opsi_valgbar: [...x.querySelectorAll("select option:not([disabled])")].length, tombol: [...x.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 20)), alasan: x.querySelectorAll("[name=alasan]").length })), spec.sel);
+            const st = await j.page.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => ({ id: x.id.slice(0, 16), select_disabled: [...x.querySelectorAll("select")].map((q) => q.disabled), opsi_valgbar: [...x.querySelectorAll("select option:not([disabled])")].length, tombol: [...x.querySelectorAll("button")].map((b) => ({ t: (b.textContent ?? "").trim().slice(0, 20), disabled: b.disabled, aria_disabled: b.getAttribute("aria-disabled"), tipe: b.getAttribute("type") })), alasan: x.querySelectorAll("[name=alasan]").length, alasan_disabled: [...x.querySelectorAll("[name=alasan]")].map((a) => a.disabled) })), spec.sel);
             P.nyatakan(`S1-F-${spec.kode}`, spec.nama, true, { form_keadaan: st, catatan: "no form offers a target to choose and a button to press, so no refusal can be made from the screen" }); return;
           }
           await spec.isi1(f);

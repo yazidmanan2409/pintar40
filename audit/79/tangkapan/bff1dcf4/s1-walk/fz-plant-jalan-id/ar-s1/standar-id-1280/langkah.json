@@ -1,0 +1,242 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · jalan",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:25:34.636Z",
+  "langkah": [
+    {
+      "id": "S1-J0",
+      "judul": "open the package and the AI form by keyboard",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-j0"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "teks_panjang": null,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [],
+          "fokus_di": "body",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:25:42.608Z",
+      "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0",
+      "ms": 2699
+    },
+    {
+      "id": "S1-L125a",
+      "judul": "refusal with the rights tick off: what was typed is kept",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-l125a"
+      ],
+      "amatan": [],
+      "data": {
+        "sebelum": {
+          "form": true,
+          "teks_panjang": 117,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [],
+          "fokus_di": "textarea",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        },
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 117,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [
+            {
+              "peran": "alert",
+              "teks": "Centang pernyataan tentang hak memakai sumber ini lebih dulu. Tidak ada yang dikirim."
+            }
+          ],
+          "fokus_di": "button",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:25:45.307Z",
+      "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0",
+      "ms": 3631
+    },
+    {
+      "id": "S1-L125b",
+      "judul": "tick the rights statement and send again without retyping",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s1-l125b"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 117,
+          "jumlah": "3",
+          "hak": true,
+          "tujuan": [
+            true
+          ],
+          "baris": [
+            {
+              "peran": "status",
+              "teks": "✓3 draf soal siap ditinjau."
+            }
+          ],
+          "fokus_di": "h4#pin-soal-978cadbd-cbd1-41ef-915f-9ccff7db7497",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:25:48.938Z",
+      "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0",
+      "ms": 5167
+    },
+    {
+      "id": "S1-L84",
+      "judul": "accept a draft: one announced confirmation",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s1-l84"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "pengumuman": [
+            {
+              "jenis": "baru",
+              "peran": "status",
+              "teks": "✓Soal 3 diterima.",
+              "t": 1797416756462
+            },
+            {
+              "jenis": "baru",
+              "peran": "status",
+              "teks": "✓Soal 3 diterima.",
+              "t": 1797416759583
+            },
+            {
+              "jenis": "baru",
+              "peran": "status",
+              "teks": "✓Soal 3 diterima.",
+              "t": 1797416759583
+            }
+          ],
+          "baris_status": [
+            "✓Soal 3 diterima.",
+            "✓Soal 3 diterima.",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "fokus_di": "h4#pin-soal-29deb1e5-02f0-45d2-8904-5ae8a8f0b5d6",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1&c1h=ok&c1=AI_DITERIMA&c1s=29deb1e5-02f0-45d2-8904-5ae8a8f0b5d6"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:25:54.105Z",
+      "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0",
+      "ms": 7679
+    },
+    {
+      "id": "S1-L125d",
+      "judul": "any other refusal keeps the rights tick (no objective chosen)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-s1-l125d"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 56,
+          "jumlah": "3",
+          "hak": true,
+          "tujuan": [
+            false
+          ],
+          "baris": [
+            {
+              "peran": "alert",
+              "teks": "Tidak ada soal yang dibuat. Coba lagi, atau tulis soal sendiri."
+            }
+          ],
+          "fokus_di": "button",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:26:01.784Z",
+      "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0",
+      "ms": 6314
+    },
+    {
+      "id": "S1-L125c",
+      "judul": "AI_DATA_PRIBADI: the rights statement is unticked and the sentence says so",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-s1-l125c"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "form": true,
+          "teks_panjang": 111,
+          "jumlah": "3",
+          "hak": false,
+          "tujuan": [
+            true
+          ],
+          "baris": [
+            {
+              "peran": "alert",
+              "teks": "Sumber ini tidak dapat dikirim. Pernyataan hak tidak dicentang lagi. Periksa sumbernya, centang pernyataan itu lagi, lalu coba lagi."
+            }
+          ],
+          "fokus_di": "button",
+          "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0?pelajaran=1",
+          "kartu": 0,
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:26:08.098Z",
+      "url": "/studio/paket/a7e9934f-7ea9-4e0b-b9f4-f78418ee91d0",
+      "ms": 6270
+    }
+  ],
+  "selesai": "2026-12-16T10:26:14.368Z",
+  "sampai_akhir": true
+}

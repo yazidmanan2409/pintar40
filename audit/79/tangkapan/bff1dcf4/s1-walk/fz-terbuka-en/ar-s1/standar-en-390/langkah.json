@@ -1,0 +1,66 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · terbuka",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:05:25.638Z",
+  "langkah": [
+    {
+      "id": "S1-T-A",
+      "judul": "the request panel, step 2, for question A",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-terbuka-A"
+      ],
+      "amatan": [],
+      "data": {
+        "panel": {
+          "panel": true,
+          "teks": "Who is affectedThis question is in 3 finished sittings. Schools: 1.If the key is corrected: 3 results change · 1 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued.2 sittings not yet finished are scored with the correct key when they finish.Option A will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards.Option B will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards.ClassStudentResultTargetCertificate9A (dunia)Bayu Pratama83% → 100%met—9A (dunia)Citra Lestari67% → 50%met → not met—9A (dunia)Ratih Kusuma100% → 83%met—",
+          "paragraf": [
+            "Who is affected",
+            "This question is in 3 finished sittings. Schools: 1.",
+            "If the key is corrected: 3 results change · 1 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued.",
+            "2 sittings not yet finished are scored with the correct key when they finish."
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:05:31.219Z",
+      "url": "/studio/paket/83a80015-2943-4acf-a479-bd607527de82",
+      "ms": 2347
+    },
+    {
+      "id": "S1-T-B",
+      "judul": "the request panel, step 2, for question B",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-terbuka-B"
+      ],
+      "amatan": [],
+      "data": {
+        "panel": {
+          "panel": true,
+          "teks": "Who is affectedThis question is in 5 finished sittings. Schools: 1.If the key is corrected: 5 results change · 0 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued.1 sitting not yet finished is scored with the correct key when it finishes.Option A will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards.Option B will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards.ClassStudentResultTargetCertificate9A (dunia)Bayu Pratama100% → 0%——9A (dunia)Citra Lestari100% → 0%——9A (dunia)Ratih Kusuma100% → 0%——9A (dunia)Wulan Prameswari100% → 0%——9A (dunia)Yoga Firmansyah100% → 0%——",
+          "paragraf": [
+            "Who is affected",
+            "This question is in 5 finished sittings. Schools: 1.",
+            "If the key is corrected: 5 results change · 0 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued.",
+            "1 sitting not yet finished is scored with the correct key when it finishes."
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:05:33.566Z",
+      "url": "/studio/paket/83a80015-2943-4acf-a479-bd607527de82",
+      "ms": 2380
+    }
+  ],
+  "selesai": "2026-12-16T10:05:35.946Z",
+  "sampai_akhir": true
+}

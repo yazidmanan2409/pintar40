@@ -1,0 +1,66 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · terbuka",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:03:18.231Z",
+  "langkah": [
+    {
+      "id": "S1-T-A",
+      "judul": "the request panel, step 2, for question A",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-terbuka-A"
+      ],
+      "amatan": [],
+      "data": {
+        "panel": {
+          "panel": true,
+          "teks": "Yang terdampakSoal ini ada di 3 pengerjaan yang sudah selesai. Jumlah sekolah: 1.Bila kunci diperbaiki: 3 hasil berubah · 1 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan.2 pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya.Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya.KelasMuridHasilTargetSertifikat9A (dunia)Bayu Pratama83% → 100%tercapai—9A (dunia)Citra Lestari67% → 50%tercapai → belum tercapai—9A (dunia)Ratih Kusuma100% → 83%tercapai—",
+          "paragraf": [
+            "Yang terdampak",
+            "Soal ini ada di 3 pengerjaan yang sudah selesai. Jumlah sekolah: 1.",
+            "Bila kunci diperbaiki: 3 hasil berubah · 1 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan.",
+            "2 pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai."
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:03:23.472Z",
+      "url": "/studio/paket/79724c75-f169-4db0-b987-257b352e4e46",
+      "ms": 1859
+    },
+    {
+      "id": "S1-T-B",
+      "judul": "the request panel, step 2, for question B",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-terbuka-B"
+      ],
+      "amatan": [],
+      "data": {
+        "panel": {
+          "panel": true,
+          "teks": "Yang terdampakSoal ini ada di 5 pengerjaan yang sudah selesai. Jumlah sekolah: 1.Bila kunci diperbaiki: 5 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan.1 pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya.Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya.KelasMuridHasilTargetSertifikat9A (dunia)Bayu Pratama100% → 0%——9A (dunia)Citra Lestari100% → 0%——9A (dunia)Ratih Kusuma100% → 0%——9A (dunia)Wulan Prameswari100% → 0%——9A (dunia)Yoga Firmansyah100% → 0%——",
+          "paragraf": [
+            "Yang terdampak",
+            "Soal ini ada di 5 pengerjaan yang sudah selesai. Jumlah sekolah: 1.",
+            "Bila kunci diperbaiki: 5 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan.",
+            "1 pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai."
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:03:25.331Z",
+      "url": "/studio/paket/79724c75-f169-4db0-b987-257b352e4e46",
+      "ms": 1857
+    }
+  ],
+  "selesai": "2026-12-16T10:03:27.188Z",
+  "sampai_akhir": true
+}

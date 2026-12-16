@@ -1,0 +1,196 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · form",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:24:17.033Z",
+  "langkah": [
+    {
+      "id": "S1-F-0",
+      "judul": "definisi-baru: no chapter chosen",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-s1-f-0"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "course": {
+            "nilai": "",
+            "invalid": false,
+            "describedby": [],
+            "fokus": true,
+            "garis": []
+          },
+          "judul": {
+            "nilai": "",
+            "invalid": false,
+            "describedby": [],
+            "fokus": false,
+            "garis": []
+          },
+          "jumlah": {
+            "nilai": "10",
+            "invalid": false,
+            "describedby": [
+              "definisi-jumlah-petunjuk"
+            ],
+            "fokus": false,
+            "garis": [
+              {
+                "id": "definisi-jumlah-petunjuk",
+                "alert": false,
+                "teks": "Berapa soal yang dikerjakan setiap murid; boleh antara 3 dan 60 soal."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "definisi-baru-course-galat",
+              "teks": "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi.",
+              "dalam": true
+            }
+          ],
+          "url": "/studio/definisi?bagian=definisi&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=course",
+          "gulir_datar": false,
+          "fokus_di": "select#definisi-baru-course",
+          "isian": []
+        },
+        "opsi_course": true
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:24:20.873Z",
+      "url": "/studio/definisi",
+      "ms": 4483
+    },
+    {
+      "id": "S1-F-1",
+      "judul": "definisi-baru: empty title",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-s1-f-1"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "course": {
+            "nilai": "8629ca66-800a-4cdc-b767-d199c9de5636",
+            "invalid": false,
+            "describedby": [],
+            "fokus": false,
+            "garis": []
+          },
+          "judul": {
+            "nilai": "",
+            "invalid": false,
+            "describedby": [],
+            "fokus": true,
+            "garis": []
+          },
+          "jumlah": {
+            "nilai": "10",
+            "invalid": false,
+            "describedby": [
+              "definisi-jumlah-petunjuk"
+            ],
+            "fokus": false,
+            "garis": [
+              {
+                "id": "definisi-jumlah-petunjuk",
+                "alert": false,
+                "teks": "Berapa soal yang dikerjakan setiap murid; boleh antara 3 dan 60 soal."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "definisi-baru-judul-galat",
+              "teks": "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi.",
+              "dalam": true
+            }
+          ],
+          "url": "/studio/definisi?bagian=definisi&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=judul",
+          "gulir_datar": false,
+          "fokus_di": "input#definisi-baru-judul",
+          "isian": []
+        },
+        "opsi_course": true
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:24:25.357Z",
+      "url": "/studio/definisi",
+      "ms": 4545
+    },
+    {
+      "id": "S1-F-2",
+      "judul": "definisi-baru: question count out of range",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s1-s1-f-2"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "course": {
+            "nilai": "8629ca66-800a-4cdc-b767-d199c9de5636",
+            "invalid": false,
+            "describedby": [],
+            "fokus": false,
+            "garis": []
+          },
+          "judul": {
+            "nilai": "",
+            "invalid": false,
+            "describedby": [],
+            "fokus": false,
+            "garis": []
+          },
+          "jumlah": {
+            "nilai": "0",
+            "invalid": false,
+            "describedby": [
+              "definisi-jumlah-petunjuk"
+            ],
+            "fokus": false,
+            "garis": [
+              {
+                "id": "definisi-jumlah-petunjuk",
+                "alert": false,
+                "teks": "Berapa soal yang dikerjakan setiap murid; boleh antara 3 dan 60 soal."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "",
+              "teks": "Belum tersimpan. Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi.",
+              "dalam": false
+            }
+          ],
+          "url": "/studio/definisi?bagian=definisi&hasil=gagal&kode=ACTION_INPUT_INVALID",
+          "gulir_datar": false,
+          "fokus_di": "body#-",
+          "isian": []
+        },
+        "opsi_course": true
+      },
+      "tab": 0,
+      "t0": "2026-12-16T10:24:29.902Z",
+      "url": "/studio/definisi",
+      "ms": 4611
+    }
+  ],
+  "selesai": "2026-12-16T10:24:34.513Z",
+  "sampai_akhir": true
+}

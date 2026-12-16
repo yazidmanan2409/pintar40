@@ -1,0 +1,28 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · semua",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T10:54:35.744Z",
+  "langkah": [
+    {
+      "id": "S1-F-K1",
+      "judul": "release move: UNREACHABLE in the loaded worlds (no movable release); the state of every form is recorded: refused twice in a row (R1)",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-16T10:54:44.441Z",
+      "url": "/studio/paket/8cbd062d-dede-479f-8a82-54b7f47f4843",
+      "ms": 2738
+    }
+  ],
+  "selesai": "2026-12-16T10:54:47.179Z",
+  "sampai_akhir": true
+}
