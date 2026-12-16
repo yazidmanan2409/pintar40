@@ -27,3 +27,6 @@ bff1dcf4 plus ONE commit of three files (recomputed by me: `git diff bff1dcf4..f
 
 ## Merge conditions
 Bob merges sha-pinned to fd1260d2 after a fresh check that the head and main (c09c6eb9) have not moved, and on Daisy's final. Main's push ci on the merge commit is read by me from the API and closes S1 (no S8); the carried items stay open as listed. Production is the owner's.
+
+## Closure (16 Dec 13:55Z): S1 is CLOSED, no S8
+Bob merged PR #93 pinned to fd1260d2 as 1dbd41446fda5f3ae06c3835bcdf9bf6755ad1aa (merged_at 12:53:39Z; fd1260d2 is an ancestor of main, checked). Main's push ci on that commit: run 49801264461, attempt 1, head_sha 1dbd4144, conclusion **success**, completed 13:43:31Z, 19 of 19 jobs success, selftest 13:12:22Z to 13:43:25Z, verdict success 13:43:30Z; read by me from the API at 13:55Z. No migration, so no staging step. The named gap and the carried items above stay open as listed.
