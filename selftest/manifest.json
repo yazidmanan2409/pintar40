@@ -9638,6 +9638,11 @@
       "id": "K1-R01",
       "runner": "static",
       "proves": "AR-79 K1, selftest/k1-render.test.ts renders to markup the certified result (HasilBersertifikasi), the set-aside result (HasilTanpaPutusan) and the reading map (PetaBacaan) and reads the output with and without the stage: Indonesian under stage SD has no Anda and says kamu or -mu, with no stage it keeps Anda, the English is byte-identical and the markup is equal apart from the words; six plants each turn the predicate red"
+    },
+    {
+      "id": "K1-D01",
+      "runner": "app",
+      "proves": "AR-79 K1, selftest/k1-murid.test.ts, against the local stack's real Auth and PostgREST under a seeded learner's own login: tahapPembelajar reads through that session's client; as seeded (a school name with no primary word) the answer is null; a primary word in the school's name gives SD (a placement on the cohort and the class, and with the cohort membership ended so the parent is read through the class); a contrary stage word in the name and a cohort moved to another academic period (two periods) give null; the learner reads their own school's nodes and name and none of another school's; a signed-out client gets null; every row the test changed is put back"
     }
   ]
 }
