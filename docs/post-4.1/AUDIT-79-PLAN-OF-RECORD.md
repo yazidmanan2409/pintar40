@@ -4704,3 +4704,4 @@ Each unit's step 0 pins the affected pages, shared callers, expected behaviour a
 - Main ci 49717493288 on e9df266c (M1 merge): CANCELLED, selftest 04:38:20Z to 05:08:36Z at the old 30-min limit (tests ran), verdict failed. Recorded, no re-run (owner).
 - **K1 and M1 post-merge verification OPEN** until main ci on 901a6647 concludes success (Sharon reads and states it).
 - Next on main: Pete's KB PR, then CI-T2, then S1 freeze.
+- 05:22Z CI-T2 = PR #91 (ar79/ci-t2): Second Eye 14b5c100 (three commits: diagnostic, preventive, instrumentation; tests CIT2-D01/P01/T01 with plants; neither (a) nor (b) a root-cause fix; CI-W54322 open). Bob merged main 901a6647 in: head 7a55462f. Subscribed; sent to Sharon. Order on main: CI-T2 → KB PR → S1 freeze. Second Eye: S1 build next (corrected from S2a).
