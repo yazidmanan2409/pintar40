@@ -16,6 +16,7 @@ import { APP, LEBAR, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pil
 
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 const SESUDAH = process.env.AUDIT_K1_MODE === "sesudah";
+const SITTINGS = process.env.AUDIT_K1_SITTINGS === "1";   // the second invocation: only the two learners with assignments (SD Melati card; SMP Rajawali), the sittings' pages OPENED too (data-changing: last)
 const MULAI_RUN = new Date().toISOString();
 const OUT_RUN = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
 const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -25,13 +26,13 @@ const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi
 const KAMU = /\b(?:kamu|kau|\w{2,}mu)\b/gi;
 const ANDA = /\bAnda\b/g;
 const PERSONA = [
-  ["k1.sd", "kamu", false], ["k1.sek", "anda", false], ["k1.smp", "anda", false], ["k1.sdsmp", "anda", false], ["k1.dua", "anda", false], ["k1.sdkecil", "anda", false], ["k1.sdlawan", "anda", false], ["k1.kartu", "anda", true], ["w1.murid1", "kamu", true],
+  ...(SITTINGS ? [["w1.murid1", "kamu", true], ["ds.a.murid1", "anda", false]] : [["k1.sd", "kamu", false], ["k1.sek", "anda", false], ["k1.smp", "anda", false], ["k1.sdsmp", "anda", false], ["k1.dua", "anda", false], ["k1.sdkecil", "anda", false], ["k1.sdlawan", "anda", false], ["k1.kartu", "anda", true], ["w1.murid1", "kamu", true]]),
 ];
 let D;
 let merahSemua = 0;
 let dimuat = false;
 for (const lebar of LEBAR) {
-  if (!dimuat) { muat("k1-murid"); dimuat = true; }
+  if (!dimuat) { if (SITTINGS) muat("dua-sekolah", "dua-sekolah-koreksi", "k1-murid"); else muat("k1-murid"); dimuat = true; }
   D = dunia();
   const j = await jalan({ perjalanan: "ar-k1", lebar, zona: "WIB", nama: "AR-F/G/H K1 · the «kamu» register", label: ["bukti SYNTHETIC, dunia + K1 (sintetis)"] });
   const P = pemeriksa(j);
@@ -63,11 +64,12 @@ for (const lebar of LEBAR) {
     const pair = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await pair.count()) { await pair.first().click(); await tunggu(); await j.page.waitForTimeout(1000); }
     let halaman = ["/belajar", "/belajar/hasil", "/belajar/sertifikat", "/akun"];
     await j.page.goto(`${APP}/belajar`).catch(() => {}); await tunggu();
-    const ambilTautan = () => j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href^='/belajar/']")].map((a) => a.getAttribute("href").split("#")[0]))].filter((h) => !/^\/belajar\/(hasil|sertifikat)$/.test(h) && !/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(h)));
+    const ambilTautan = () => j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href^='/belajar/']")].map((a) => a.getAttribute("href").split("#")[0]))].filter((h) => !/^\/belajar\/(hasil|sertifikat)$/.test(h) && (SITTINGS || !/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(h))));
     const tautan = (await ambilTautan()).slice(0, 6); const dalam = [];
     // depth 2: the pages those pages link to (a chapter's map, a lesson, its result, the feedback page); the sittings themselves (Pemetaan, Penguasaan, asesmen) are not opened: opening one starts a sitting
     for (const h of tautan) { await j.page.goto(`${APP}${h}`).catch(() => {}); await tunggu(); for (const x of (await ambilTautan()).slice(0, 8)) if (!tautan.includes(x) && !dalam.includes(x)) dalam.push(x); }
-    halaman = [...halaman, ...tautan, ...dalam.slice(0, 10)];
+    halaman = [...halaman, ...tautan, ...dalam.slice(0, 14)];
+    if (SITTINGS) halaman.sort((a, b) => Number(/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(a)) - Number(/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(b)));   // sittings last
     for (const hal of halaman) {
       const kode = `K1-${kunci.replace(/\./g, "_")}-${hal.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "").slice(0, 36)}`;
       await j.langkah(kode, `${kunci}: ${hal}`, async ({ foto, data }) => {
