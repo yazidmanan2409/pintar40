@@ -4549,3 +4549,8 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - 00:28Z Bob checked Daisy's inventory against the K1 diff 86acf88b...878bad0b before S2: 38 files, no protected path, no [skip ci]. All stage passes are learner pages under src/app/belajar; teacher callers of kunciKodePengerjaan pass none (educator, «Anda»); the refusal page takes stage on learner pages, but auth.not_yet and tolak.arti have no SD row, so journey.mjs:1358's negative check and e1-navigasi:305, e7-laporan:130 still hold. Nothing to fix.
 - 00:27Z Second Eye's K1 build note (written before his 00:19Z stop, delivered late): K1-D01 is the learner-JWT run on the local stack (SD word → SD; class reads its parent cohort under the learner's RLS; contrary word, two periods, signed out → null; no other school readable); no-stage digest of 4344 keys × 2 locales × 4 personas byte-identical on main and K1 (ar79/k1-records 957d6697). His session at 00:26Z: «waiting on Bob's KB PR #87 merge for new main sha»; no S2 running.
 - 00:31Z main ci on 86acf88b (run 49677782822, push): SUCCESS. H1-r1 closed on main. Sharon told.
+
+### 16 Dec 00:38Z · KB gates PR #87 MERGED
+- ci 49678601841 (pull_request, head 4fdb7de3): SUCCESS 19/19, verdict success. Content verified at 23:58Z (docs/knowledge-base only). Merged sha-pinned to 4fdb7de3; main 5a18d49b. One PR, first time.
+- Main ci on 86acf88b (Pete's «TO VERIFY: Bob»): run 49677782822 SUCCESS; carried to the next KB state refresh.
+- K1-r5: Second Eye merges 5a18d49b into ar79/k1-stage (docs-only delta), then S2 once on that sha = freeze. Nothing queued ahead of K1, so main stays put until K1 merges.
