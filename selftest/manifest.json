@@ -9788,6 +9788,11 @@
       "id": "L1-A01",
       "runner": "static",
       "proves": "AR-79 L1, selftest/l1-log.test.ts executes the real lapor actions (src/app/lapor/actions.ts) with only the framework and the client stubbed, the database's message, details and hint carrying a canary and a constraint name: the console spy sees one failure line per action with the label, the function, the code and the constraint's name, with a reference in one and none in the other, never the canary, and neither redirect address carries it; a canary logged by hand is seen by the spy"
+    },
+    {
+      "id": "L1-A02",
+      "runner": "static",
+      "proves": "AR-79 L1 (the owner's usefulness rule; Sharon 20:23Z), selftest/l1-log.test.ts executes the shared log helpers on each class of failure with a canary in the database's message, a details string that is not a code token, the hint and an address in the Auth message: the line keeps the label, reference, function, code, constraint name, the detail only as a closed code token, and for Auth the status, code and class name in their closed shapes; and executes the real activation route in its three modes with stubbed clients: lines carry the mode and those fields, never the canary or the address, and no response carries them"
     }
   ]
 }
