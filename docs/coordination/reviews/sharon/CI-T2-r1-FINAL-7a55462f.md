@@ -27,3 +27,6 @@ ci run 49725514008 (pull_request, head_sha 7a55462f, run_attempt 1): conclusion 
 
 ## Merge conditions
 Bob merges sha-pinned to 7a55462f after a fresh check that the head and main (901a6647) have not moved; a move of either lapses this FINAL (if Pete's KB PR merges first the base moves; a plain merge of main then needs a fresh ci). The first merge to main runs the new reservation on every job at once: if a main run fails at the new step or at the diagnostic, read the log, no re-run unless a runner fault with no test body. No migration, no S8. CI-W54322 is NOT closed by this unit: it closes only on evidence of its cause.
+
+## Merge and first main run (16 Dec 06:50Z)
+Merged by Bob as 666a63363b71abe4a7026b634ea4d4b17a58ad08 (#91, pinned to 7a55462f). The first main ci run with the new reservation on every job, run 49731897784 (push, 666a6336): conclusion **success**, completed 06:48:55Z, 19 of 19 jobs success, «selftest contract (strict, local stack)» 06:22:03Z to 06:48:44Z (26.7 min, inside the 45-minute limit). In the migrations-clean job log the first step read `reserved ports: before='' after='54320-54329'` and the action's own run `before='54320-54329' after='54320-54329'`; no diagnostic output (no stack start failed). CI-W54322 stays OPEN; one clean run proves nothing about it.
