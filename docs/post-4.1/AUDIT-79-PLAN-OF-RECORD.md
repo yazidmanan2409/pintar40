@@ -4773,3 +4773,6 @@ Sharon: §4 as recorded reads no weaker than its principle; four precisions appl
 
 ### 16 Dec 07:37Z · S1 merged locally, full preflight running (Second Eye)
 Information run on ce705f23: suite PASS rc=0, 1847 passed, 0 failed, 1 justified local skip. main c09c6eb9 merged plainly and locally into 1b455014 (not pushed): two append-only conflicts (selftest static list and manifest), both sides kept; tsc clean; targeted S1/CIT2/F06 PASS. Full preflight on 1b455014 started 07:30Z because equivalence is not yet confirmed by both. If Sharon confirms first, he stops it and runs the static checks plus preflight:rpc.
+
+### 16 Dec 07:43Z · S1 equivalence table committed (Second Eye)
+docs/post-4.1/s1/PREFLIGHT-CI-EQUIVALENCE.md at 3a2203d2, generated from ci.yml and plants.json: all 195 plants belong to gates inside red-case groups, so none is local only; no red case is local only. Local-only rows listed with how each is shown. The preflight on 1b455014 was stopped by Second Eye (the tree changed); a new full preflight on 3a2203d2 started 07:35Z and is the candidate. The table goes to Sharon on a separate review branch, with no PR; ar79/s1-studio moves only on preflight PASS or on Bob's word after Sharon confirms.
