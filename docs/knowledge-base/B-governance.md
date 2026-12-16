@@ -19,10 +19,11 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 - decide architecture, sequencing, placement between batches and what runs in parallel (Bob's role);
 - assign work, and let any team member open pull requests for assigned 4.1 work (owner's standing instruction, 8 Dec);
 - **merge routine batches to main and the staging promotion they trigger**, only when every condition in ACTIVE-GOVERNANCE §2 holds: the independent reviews passed on the exact frozen commit, CI and the journeys green from the API, a merge commit at that commit, an updated branch accounted for with no rewrite, migrations' before and after evidence taken, and the owner informed the same day. This delegation is a trial and lapses if real data ever reaches staging;
-- merge routine documentation-only knowledge-base consolidations once confidentiality review passes and CI is green.
+- merge routine documentation-only knowledge-base pull requests, **only with Sharon's confidentiality PASS and green CI** (owner, 1 Dec; ACTIVE-GOVERNANCE §7). This covers recording approved decisions, handovers and engineering evidence. It does **not** cover new decisions, policy changes, approval boundaries, code, workflows, `CLAUDE.md` or `.claude`;
+- **standing CI rule (owner, 16 Dec):** no re-run except one, for a runner fault before any test body has run. A timeout while tests are running gets no re-run.
 
 **Always the owner's, delegation or not:**
-- anything that changes production: a deployment, migration, configuration or data change, and every promotion;
+- anything that changes production: a deployment, migration, configuration or data change, and every **production** promotion (the staging promotion that a delegated merge triggers is delegated);
 - spending, paid services and provider activation;
 - adding to, removing from or reordering a release (4.1, 4.5, 5.0), and any new workstream;
 - any change to `.github/workflows`, `CLAUDE.md` or `.claude` (never delegated), and the request files `.github/*-request.txt`;
@@ -41,6 +42,8 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 | The «Never» list (production, merges, protections, tests, data, credentials, supply chain) | CLAUDE.md |
 
 **Who reviews what:** security, privacy and integrity classification belong to Sharon (a FAIL blocks a merge); words, screens and accessibility to Daisy; engineering design and test design to the builder (Second Eye); architecture and sequencing to Bob. Where records conflict: [README](README.md) §4 and [INVENTORY](INVENTORY.md) §4 name the authority for each subject; a later ruling prevails over an earlier one; a delayed message never reverses a newer agreed decision; when two instructions conflict, ask. **When to escalate:** the table in ACTIVE-GOVERNANCE §1 gives, for each decision, the only conditions that justify bringing it to the owner.
+
+**Where reviewers disagree.** A Sharon FAIL blocks a merge until it is resolved, or until the owner accepts the residual risk in writing (§1). Where a word touches confidentiality or integrity, Sharon's rule wins. A disagreement between Daisy and the builder over screen behaviour is settled by Bob. Case decisions are noted in the batch record; their reasoning lapses at batch close, but the product stays (ACTIVE-GOVERNANCE §1). TO VERIFY: Bob (his check of 16 Dec supplied these points; he marks §1a VERIFIED once they are in).
 
 **A formal handover** is: the outgoing role reconciles its knowledge into the permanent records (RECONCILIATION), the incoming one reads its pack and passes the three-point continuity check (sources; its exact task and commit; its limits and prohibited actions) against the records, and only then is the old session retired (`docs/coordination/handover/`). Session identifiers never enter the repository.
 
