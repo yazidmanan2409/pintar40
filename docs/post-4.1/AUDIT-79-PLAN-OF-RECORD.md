@@ -4555,3 +4555,5 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - Main ci on 86acf88b (Pete's «TO VERIFY: Bob»): run 49677782822 SUCCESS; carried to the next KB state refresh.
 - K1-r5: Second Eye merges 5a18d49b into ar79/k1-stage (docs-only delta), then S2 once on that sha = freeze. Nothing queued ahead of K1, so main stays put until K1 merges.
 - 00:45Z K1-r5 FROZEN @ 7cf78502 (878bad0b + plain merge of main 5a18d49b; Bob checked: the merge adds docs/knowledge-base only, no [skip ci], remote head matches). S2 running on that sha, the one full-suite run; expected ~01:50Z. PR on PASS only.
+
+- 16 Dec 00:51Z check-in: main 5a18d49b unchanged; ar79/k1-stage 7cf78502 (K1-r5 frozen); Second Eye working, S2 on that sha, closing lines expected ~01:50Z. No open unit PR. Nothing actionable; next check-in ~01:55Z.
