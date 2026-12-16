@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | **L1-r1 FINAL** PR #94 @ 897c1e57: ci 49916093024 success 22:48:11Z 19/19, 1857 passed; journeys 49917430680 success; src+selftest identical to the reviewed 12072200; per-class diagnosability confirmed; no S8 | L1-r1-FINAL-897c1e57.md |
 | 2026-12-16 | **KB-TRIM-r1 PASS** (confidentiality) ar79/kb-a-trim @ 9715d6b1: identifier scrub clean (0 left), assessment cuts exact, README rows and stubs equal mine; docs-only, 14 files | KB-TRIM-r1-PASS-9715d6b1.md |
 | 2026-12-16 | **CI-T3-r1 FINAL** PR #95 @ 05abe971: ci 49903963212 success 21:41:55Z 19/19; journeys 49903974722 success; supply chain MET; Mailpit pulled from ghcr.io | CI-T3-r1-FINAL-05abe971.md |
 | 2026-12-16 | **CI-T3 supply-chain review** PR #95 @ 05abe971 (Mailpit from ghcr.io, same digest as images.lock, digest confirmed from the registry): MET; not a FINAL, ci and journeys still running | CI-T3-r1-REVIEW-05abe971.md |
