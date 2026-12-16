@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -26,7 +26,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
   const tunggu = async () => { await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(900); };
   const ke = async (path) => { await j.page.goto(`${APP}${path}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); };
   await keluar(j).catch(() => {});
-  await masuk(j, BAGIAN === "form" || BAGIAN === "berbagi" || BAGIAN === "r1" ? "smp.admin" : "w14.admin", tunggu);
+  await masuk(j, BAGIAN === "form" || BAGIAN === "berbagi" || BAGIAN === "r1" ? "smp.admin" : BAGIAN === "peta" ? "smp.admin" : "w14.admin", tunggu);
   if (BAGIAN === "terbuka") {
     const wv = D["w14.bab"]; const w = typeof wv === "string" ? JSON.parse(wv) : (wv ?? {});
     const kursus = w.kursus;
@@ -219,6 +219,22 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       const k = await keadaanAi(); data("sesudah", k); await foto("s1-l125c");
       P.nyatakan("S1-L125c", "recorded: refusal line and tick state after the personal-data refusal", SEBELUM ? true : k.form && k.baris.length === 1 && k.hak === false, { sesudah: k, kalimat: k.baris[0]?.teks });
     });
+  }
+  if (BAGIAN === "peta") {
+    const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
+    const daftar = [["smp.wakasek", ["/studio/integritas"]], ["w18.kaprodi", ["/studio/tinjau", "/studio/bank", "/studio/definisi"]], ["smp.guru8a", ["/studio", "/studio/bank"]], ["pintar.admin1", ["/studio/kanonik", "/studio/tinjau", "/studio/bank"]], ["ds.a.admin", ["/studio", "/studio/kanonik", "/studio/tinjau"]], ["w14.kaprodi", ["/studio/tinjau", "/studio/bank"]]];
+    for (const [kunci, rute] of daftar) {
+      if (!D[kunci]) { P.nyatakan(`PETA-${kunci}`, `persona ${kunci}`, true, { tidak_ada_di_dunia: true }); continue; }
+      await keluar(j).catch(() => {}); await masuk(j, kunci, tunggu);
+      const konteks = await pilihKonteks();
+      for (const r of rute) {
+        await ke(r); let u = j.page.url().replace(APP, "");
+        let kons = null;
+        if (u.startsWith("/?") || u === "/" || u.includes("lanjut=")) { kons = await pilihKonteks(); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await b.count()) { await b.first().click(); await tunggu(); await ke(r); u = j.page.url().replace(APP, ""); } }
+        const f = await j.page.evaluate(() => [...document.querySelectorAll("form")].filter((x) => x.id).map((x) => ({ id: x.id.length > 40 ? x.id.slice(0, 40) : x.id, noval: x.noValidate, tombol: [...x.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 20)).slice(0, 3) })));
+        P.nyatakan(`PETA-${kunci}-${r}`, `forms on ${r} as ${kunci}`, true, { akhir: u, konteks: kons, form: f });
+      }
+    }
   }
   if (BAGIAN === "r1") {
     // R1 (Sharon, Bob 08:26Z): refuse, edit, refuse AGAIN with the same code and field: the line, the mark (aria-invalid), the focus and the restored text, each looked for. With script and without, wide and narrow.
