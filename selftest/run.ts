@@ -27,6 +27,7 @@ import { staticTests } from "./static.test";
 import { appTests } from "./app.test";
 import { BUILD_DIR, ensureFreshBuild } from "./build-identity";
 import { contextFor, selectionNeedsBuild, type Context, type Facility, type SelfTest, type Verdict } from "./lib";
+import { catat, kini, sejak } from "./waktu";
 
 type ManifestTest = { id: string; runner: "db" | "static" | "app"; proves: string; skip_justification?: string };
 type Manifest = { contract: string; version: number; phase: string; tests: ManifestTest[] };
@@ -1614,21 +1615,27 @@ async function startApp(port: number): Promise<{ child: ChildProcess; url: strin
 }
 
 // ---------------------------------------------------------------- ts runners
+/** CI-T2 (c): where the run's times go, one JSON line each (selftest/waktu.ts); unset, nothing is written */
+const WAKTU = process.env.SELFTEST_TIMING_FILE || undefined;
+
 async function runTests(tests: SelfTest[], runner: string, ctx: Context, facilities: Set<Facility>): Promise<Outcome[]> {
   const out: Outcome[] = [];
   for (const test of tests) {
     if (only && !only.includes(test.id)) continue;
     const missing = (test.requires ?? []).filter((f) => !facilities.has(f));
     if (missing.length) {
+      catat(WAKTU, { kind: "test", id: test.id, runner, status: "SKIP", ms: 0 });
       out.push({ id: test.id, runner, status: "SKIP", detail: `facility missing: ${missing.join(", ")}` });
       continue;
     }
     let v: Verdict;
+    const t0 = kini();
     try {
       v = await test.run(contextFor(test, ctx));
     } catch (e) {
       v = { ok: false, detail: `threw: ${(e as Error).message}` };
     }
+    catat(WAKTU, { kind: "test", id: test.id, runner, status: v.ok ? "PASS" : "FAIL", ms: sejak(t0) });
     out.push({ id: test.id, runner, status: v.ok ? "PASS" : "FAIL", detail: v.detail });
   }
   return out;
@@ -1644,6 +1651,8 @@ async function main() {
     exitAfterFlush(3);
     return;
   }
+  const mulaiSemua = kini();
+  catat(WAKTU, { kind: "run", contract: manifest.contract, started_at: new Date().toISOString() });
   log(`PINTAR selftest — ${manifest.contract} v${manifest.version} (${manifest.phase}); ${manifest.tests.length} manifest ids`);
   if (only) {
     log(
@@ -1677,7 +1686,9 @@ async function main() {
   // db
   if (facilities.has("db")) {
     log(`\n[db] ${pickedDbRunners().map((r) => "selftest/db/" + r.file).join(", ") || "(no suite selected)"}`);
+    const mulaiDb = kini();
     outcomes.push(...(await runDb(dbUrl!)));
+    catat(WAKTU, { kind: "section", name: "db", ms: sejak(mulaiDb) });
   } else {
     for (const t of manifest.tests.filter((t) => t.runner === "db" && (!only || only.includes(t.id)))) {
       outcomes.push({ id: t.id, runner: "db", status: "SKIP", detail: "facility missing: db" });
@@ -1692,6 +1703,7 @@ async function main() {
   const needsBuild = needsApp || selectionNeedsBuild([...staticTests, ...appTests], selected);
   if (needsBuild) {
     log("\n[build] production bundle for the selected tests");
+    const mulaiBuild = kini();
     try {
       ensureFreshBuild({
         root: repoRoot,
@@ -1703,6 +1715,7 @@ async function main() {
     } catch (e) {
       log(`  ${(e as Error).message}`);
     }
+    catat(WAKTU, { kind: "section", name: "build", ms: sejak(mulaiBuild) });
   }
   if (needsApp && !facilities.has("build")) facilities.delete("app"); // nothing verified to start
   if (needsApp && facilities.has("app")) {
@@ -1726,9 +1739,13 @@ async function main() {
   };
   try {
     log("\n[static] selftest/static.test.ts");
+    const mulaiStatis = kini();
     outcomes.push(...(await runTests(staticTests, "static", ctx, facilities)));
+    catat(WAKTU, { kind: "section", name: "static", ms: sejak(mulaiStatis) });
     log("\n[app] selftest/app.test.ts");
+    const mulaiApp = kini();
     outcomes.push(...(await runTests(appTests, "app", ctx, facilities)));
+    catat(WAKTU, { kind: "section", name: "app", ms: sejak(mulaiApp) });
   } finally {
     app?.child.kill("SIGTERM");
   }
@@ -1760,6 +1777,7 @@ async function main() {
     if (!reported.has(t.id)) problems.push(`${t.id} listed in the manifest but not reported by the ${t.runner} runner`);
   }
 
+  catat(WAKTU, { kind: "section", name: "total", ms: sejak(mulaiSemua) });
   log("\nid          status  detail");
   let failed = 0, skipped = 0, passed = 0, justified = 0;
   for (const t of manifest.tests) {

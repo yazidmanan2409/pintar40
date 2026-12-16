@@ -1,12 +1,12 @@
 # HANDOVER · the current state of PINTAR
 
-**As of 15 Dec 2026, night, main `86acf88b` (updated by Pete from the plan of record and the merge reports, 15 Dec 23:58Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
+**As of 16 Dec 2026, morning, main `666a6336` (updated by Pete from the plan of record and the merge reports, 16 Dec 06:20Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
 
 ## 1 · Versions
 
 | | Where | State |
 |---|---|---|
-| **main** | `86acf88b` (H1, PR #86, sha-pinned to `829668c9`, merged 15 Dec 23:52Z; before it `5576e3e6`: F1, PR #84, with the register row PR-28, PR #83; before them W1, PR #82, `1c3d6829`; P1, PR #81, `8598a1e5`; E7b, PR #79, `407c5eed`) | main ci on `1c3d6829`: success, 19/19 (plan of record, 14 Dec 19:34Z); on `5576e3e6`: success, 19/19 (run 49417829408, read by Bob 15 Dec 00:15Z); on `86acf88b` TO VERIFY: Bob. Code, migrations, CI and skills: always read main |
+| **main** | `666a6336` (CI-T2, PR #91, pinned to `7a55462f` after Sharon's FINAL; before it `901a6647`: CI-T1, PR #90, pinned to `a1f4c4c3`; before it `e9df266c`: M1, PR #89; before it K1, PR #88, `710b5148`; H1, PR #86, `86acf88b`, merged 15 Dec 23:52Z; before it `5576e3e6`: F1, PR #84, with the register row PR-28, PR #83; before them W1, PR #82, `1c3d6829`; P1, PR #81, `8598a1e5`; E7b, PR #79, `407c5eed`) | main ci on `1c3d6829`: success, 19/19 (plan of record, 14 Dec 19:34Z); on `5576e3e6`: success, 19/19 (run 49417829408, read by Bob 15 Dec 00:15Z); on `86acf88b`: success (run 49677782822, read by Bob). **On `710b5148` main ci was cancelled by the selftest job's 30-minute limit** (tests ran, no re-run); **main ci 49717493288 on `e9df266c` (the M1 merge) was also cancelled at the old limit with tests running (no re-run).** CI-T1 (PR #90, owner-approved) raised the limit to 45 minutes and merged as `901a6647`. **K1 and M1 are CLOSED** (Sharon, 16 Dec 06:08Z) on main ci run 49725251202 (push on `901a6647`): success at 06:00:13Z, 19/19 jobs, selftest 23.4 minutes. The exact commits are K1 `710b5148` (#88), M1 `e9df266c` (#89) and CI-T1 `901a6647` (#90); the two earlier main runs stay recorded as cancelled at the 30-minute limit, not re-run. CI-T2's own pull_request ci (run 49725514008) passed 19/19, selftest 22.8 minutes. Main ci on `666a6336` TO VERIFY: Bob. Code, migrations, CI and skills: always read main |
 | **staging** | `pintar-staging`, migration **337**, latest `20270202100000` | Every unit to P1 is closed on staging (W1 has no migration). Synthetic data only |
 | **production** | `pintar-prod`, migration **111** | **Untouched** (last stated in the plan of record, 8 Dec; TO VERIFY: Bob). Every promotion needs the owner's separate authorisation; gate PR-22 is open |
 
@@ -23,7 +23,9 @@
   - **W1: merged** (#82, main `1c3d6829`): every user-facing sentence is filled by one helper, its gaps named and its values as text, with static rules and a lookup check. Main ci 19/19 on `1c3d6829`; Sharon's closure line was pending at 19:34Z.
   - **F1: merged** (#84). The randomisation proofs (test-only, eight ids) and the shared form-error foundation. **PR #83** (merged) adds the readiness-register row PR-28 (docs only).
   - **H1: merged** (#86, shared layout components and pin-pill classes; no migration).
-  - **Still ahead (K1 is next, then M1):** K1 («kamu» register), M1 (sign-in and recovery), S1 (Studio), S2a (Konfigurasi), S2b (Pendataan, Pimpinan, Dekan), S3a (Mengajar), S3b (learner and certificate pages), S4 (everything left, route by route). **A2A-L03** (a timing race found in H1's first run) is its own unit on main, not part of H1.
+  - **K1: merged** (#88, `710b5148`): a learner's own screens speak «kamu» in a primary school. **M1: merged** (#89, `e9df266c`): the sign-in and recovery screens, including the reopening-request form.
+  - **CI work before S1 freezes** (owner-approved 16 Dec): CI-T1 raised the selftest limit from 30 to 45 minutes (#90, merged); CI-T2 (#91, merged `666a6336`) adds a diagnostic and an earlier, read-back port reservation for CI-W54322 and is **not a root-cause fix**.
+  - **Still ahead (S1 is next):** S1 (Studio), S2a (Konfigurasi), S2b (Pendataan, Pimpinan, Dekan), S3a (Mengajar), S3b (learner and certificate pages), S4 (everything left, route by route). **A2A-L03** (a timing race found in H1's first run) is its own unit on main, not part of H1.
 - **Still open for the owner:** decisions 9 to 11 of the F/G/H plan; the narrower head-of-department read (scope and placement); the Paper contract (approved in principle, no implementation); Revision 3.4 (a proposal).
 - **Awaiting the owner's merge:** PR #57, the one-line CLAUDE.md clarification (open at last record; TO VERIFY: Bob).
 - **Then:** Audit 79 Part II; rationalisation (see [I-roadmap](I-roadmap.md)); then 4.5.
@@ -71,7 +73,7 @@
   - a fresh session must still run DEV-SETUP from zero, green, to close it.
 - **Still on branches**, to come through their owners:
   - Sharon's public review records since PR #46;
-  - Daisy's current word lists and reviews (`lane-daisy`);
+  - Daisy's current word lists and reviews (`lane-daisy`, with its working branches). **The owner decided on 16 Dec that this lane's history stays intact: no rewrite is authorised, and it is revisited only if new evidence changes the exposure assessment;**
   - Pete's design direction (`docs/design/ux-elevate`, proposals; standing headers added 7 Dec; in PR #56, so on main once that merges; TO VERIFY: Bob);
   - the walk tooling and guards (`claude/audit-79-world`, through a scripts/dev PR).
 - **The restricted repository (KB-A)** is approved; the owner creates it and Sharon maintains it (still pending at last record; TO VERIFY: Bob).
