@@ -9778,6 +9778,16 @@
       "id": "S1-M01",
       "runner": "static",
       "proves": "AR-79 S1 (Bob 09:04Z), selftest/s1-manifest.test.ts reads selftest/manifest.json as text and as data and the ids registered in the static and the app test files: no manifest entry has a key twice (a lost brace between two entries makes the later key win and hides the first entry), and every registered test has an entry; three plants are each red"
+    },
+    {
+      "id": "L1-N01",
+      "runner": "static",
+      "proves": "AR-79 L1 (the owner's order after S1; Sharon's spec), selftest/l1-log.test.ts reads the source of every .ts and .tsx file under src, comments stripped: no console call and no logger call logs a database or Auth message, details, hint, stack or a bare error object; the allow-list of exceptions is empty and the test is red if it is not; plants (the message put back at the first failure log of each of the ten converted files, a bare error object, the details, a log in a file that never had one) are each red, and a log of a code only passes"
+    },
+    {
+      "id": "L1-A01",
+      "runner": "static",
+      "proves": "AR-79 L1, selftest/l1-log.test.ts executes the real lapor actions (src/app/lapor/actions.ts) with only the framework and the client stubbed, the database's message, details and hint carrying a canary and a constraint name: the console spy sees one failure line per action with the label, the function, the code and the constraint's name, with a reference in one and none in the other, never the canary, and neither redirect address carries it; a canary logged by hand is seen by the spy"
     }
   ]
 }
