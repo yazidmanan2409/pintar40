@@ -178,3 +178,49 @@ By reading (a hypothesis until Z-UX's walk); every step names the file that does
 `scripts/s1/wording-readers.py` takes every copy-table key beginning `studio.` or `galat.ai_` (701 keys), both languages, and searches `selftest/`, `audit/` and `scripts/` (628 files) case-insensitively for the key name and for each text's first 28 characters (only a head of at least 14 characters with a space, so a single word like «Sertifikat» does not match function names). Output: `S1-WORDING-READERS.txt` (98 files, `file<TAB>hits<TAB>line:key…`). **It is a superset**: a sentence shared with a non-Studio screen is also reported. The heaviest, for orientation: `selftest/experience.test.ts` (144), `audit/journey.mjs` (95), `c1w-layar` (89), `studio3a` (84), `c2w-catatan-layar` (62), `audit/staging/golden-school-studio.mjs` and `audit/studio-ujung.mjs` (56 each), `e7-kata.json` (45), `audit/staging/golden-school-admin.mjs` (38), `z-ux.test.ts` (37), `studio3b` (33), `audit/staging/journey.mjs` (28). **Before freeze** the search is repeated for the texts the build actually changes (the accept line, any restated key and sentence), case-insensitively, over `selftest/`, `audit/`, `scripts/` — the K1 lesson (a three-word sweep missed a two-word line).
 
 **Missing translations:** both keys per addition; today 0 of 4,070 entries lack `en:`; the eight keys of Daisy's `ars1-harapan.json` (L-84 line; the key-correction page's «sesi → pengerjaan» and `.satu` forms) are added in both languages in `hle.ts`, and `HleEvent` gets each (the type union is the checked list: a key in one language only does not compile).
+
+## 14 · Unchanged behaviour, reuse, and coverage (owner guidance 04:55Z, within the existing mapping; Bob's rulings of 04:47Z applied)
+
+### 14.1 What S1 must not change
+- **Authority and the database:** no migration, grant, policy, definer read, RPC signature or sign-in rule; every Studio action stays a thin call to the same RPC or table write as the signed-in user, with the same `wajibDalamKonteks` context check before it and the same «never trust a 2xx» read-back (`actions.ts` header).
+- **Handlers:** `/api/draf-ai` (`route.ts`: request shape, `AI_PERMINTAAN_TIDAK_SAH` 400, `DRAFT_NOT_ALLOWED` 401, `CONTEXT_OTHER_PLACE` 409, 422 for a refusal, the order of steps in `buatDrafAi`, the stub only under the flag) and `/api/assets/*` (S4's; S1 only reads its two calls: `PanelUnggah.tsx:169`, `pratinjau/…:66`).
+- **The code contract:** no new server code (Bob Q1); `KODE_*` sets, `kodeGalat`, `POLA_*`, `queryHasil` (what a refusal's address carries: `bagian`, `hasil`, `kode`, `ref`, `baris`, `hal*`, `n`, `masalah`), and the redirect addresses the other tests read (`c1h`, `c1`, `c1s`, `c1m`, `tutup=`, `kode=`): `AI_DITERIMA` stays the code in the redirect (`c3w-layar.test.ts:133` reads it); the new line is drawn from it.
+- **The nine button-only forms** (rows 9, 10, 12, 16, 20, 22, 24, 26, 27 of §2): no change except that row 27's «Terima» gains the confirmation line; «Hapus» keeps its line and its `KonfirmasiBahaya`.
+- **Every refusal that already keeps input** keeps it, by the same means, until a form converts: `SimpanIsian` (tab-local), `DrafAi`'s component state, `SoalKerja`'s own `c1m` list and its `noValidate`; a converted form must keep at least what it kept (§11).
+- **`DrafAi` and `SoalKerja` keep their mechanisms** (Bob Q1): client fetch with `role="alert"` result slot and the question form's problem list; S1 adds only proof for them.
+- **H1's output:** the 9 `pin-pill`s with text, the opt-in link underline, the staff shell (`CangkangStaf`, `NavKonteks`), `loading.tsx` → `MemuatHalaman`; the document title through `generateMetadata`.
+- **Words that are not changed:** Daisy's eight keys are the only additions; the 4,070 existing entries stay byte-identical except where a restated sentence is her ARS1 row (`studio.kunci.dampak`, `.dampak.terbuka`, `.konfirmasi.tanya`, `.selesai` + their `.satu` forms); the other families' digest tests (M1-D01-style) stay green.
+- **Locale behaviour elsewhere:** the shared `MASIH_ADA` ratchet scanner and the other entries (`Halaman.tsx`, `evaluasi/page.tsx`, `konfigurasi/page.tsx`) are not touched (Bob Q4).
+
+### 14.2 Reuse, per build item (what already exists; nothing new is invented)
+| Build item | Provided already by |
+|---|---|
+| L-84 confirmation line | `BarisHasil nada="ok"` (role status, opens with ✓; `components/BarisHasil.tsx`); `FokusJudul` (`components/studio/FokusJudul`, already used at `paket/[course]/page.tsx:525` for a success); the card-result branch at line 521; `kalimatKodeC1` map (`soal-layar.ts`, the `AI_DIHAPUS` row is the pattern); Daisy's key `studio.ai.diterima_baris` |
+| 15 typed-field forms on the foundation | F1: `useBentuk`, `tolakBentuk`, `BidangTeks`, `GarisBidang`, `BidangBerkas`, `idBidang`/`idGalat` (`src/lib/bentuk.ts`, `components/bentuk/*`); `UbahJadwal` is the worked example; `integritas/page.tsx` and `definisi/page.tsx` already import `BidangTeks`; F1-B04 (the returned-field-name check), `PENUTUPAN-V01` (to restate) |
+| A line by its field where the code already names one | the existing sentences Daisy lists (`studio.koreksi.galat.correction_reason_required`, `studio.terbitan.kode.release_reason_required`, `studio.catatan.galat.note_text_invalid`, `galat.definition_*`, `studio.soal.v.*`); `kunciKode`/`kunciKodeKoreksi`/`kunciKodeSoal`/`kunciKodeCatatan` |
+| Form-level line elsewhere | `outcomeLine` + `BarisHasil` as today (`studio/_lib.ts:115`) |
+| A server pre-check for a blank field, if Sharon and Bob later choose it | M1's pattern: `bidangIsianBukaKembali` (one pure function over typed input, before the call; `src/lib/buka-kembali.ts`), the door's code-only redirect, `M1-F01`/`M1-F02`/`M1-F04` as the proof shapes. **Not in S1 by Bob's Q1** |
+| Typed values kept after a refusal | `SimpanIsian` and `src/lib/isian.ts` (kept as is for forms that do not convert) |
+| Locale and zone | `currentLocale()`, `kataStudio(locale)`, `when(iso, locale, zona)`, `zonaStudio`/`zonaDari` (`_lib.ts`), already used by seven pages |
+| Dead reader removal | `_lib.s` has no importer; the ratchet's list shrinks; a Studio-scoped assertion in S1's own test (Bob Q4) following `arc-lokal.test.ts`'s method (`bandingkanDenganDaftar`) and `h1-judul.test.ts`'s «not on the list» check |
+| Tests and plants | the K1/M1 pattern: red first on the unconverted tree, a plant per assertion, an exact-line check of journeys; `M1-D01`'s digest of untouched texts |
+| Key-correction page words | Daisy's `ars1-harapan.json`; the `.satu`/`.banyak` choice already used by `studio.kunci.selesai.kelas_mulai.*` |
+
+### 14.3 Coverage: the 12 routes and the `studio/_lib` exemption, with where each is verified
+| Route | Changed by S1? | Verified by (today) | To add or restate |
+|---|---|---|---|
+| `/studio` | no form; locale/shell unchanged | `studio3a.test.ts`, `experience.test.ts`, `audit/journey.mjs` | Z-UX S1-B (reading pass) |
+| `/studio/bank` | rows 1 (convert), filter | `experience.test.ts` (`kesehatan-`), `bob41.test.ts` | restate those reading the form; S1-B |
+| `/studio/definisi` | rows 2, 3 (convert) | `studio3b.test.ts`, `z-ux.test.ts` (`definisi-baru`) | restate; S1-B |
+| `/studio/integritas` | row 4 (convert) | `b5.test.ts`, `audit/staging/golden-school-b5.mjs`, `audit/b5-ujung.mjs` | restate; S1-D |
+| `/studio/kanonik` | rows 5, 6, 7 (convert) | `studio3b`, `e4a-app`, `d168`, `audit/e4a-penerima.mjs` | restate; S1-D |
+| `/studio/kanonik/[terbitan]` | none | `studio3b.test.ts` | S1-D (reading pass) |
+| `/studio/paket/[course]` | L-84 line, row 8, seven `when()` sites, AI forms | `c3w-layar`, `c1w-layar`, `c2w-catatan-layar`, `studio3a`, `e2a-app`, `e4a-app`, `d168` | new: accept-line test, locale site test; Z-UX S1-A |
+| `/studio/pratinjau/[pelajaran]` | none (reads `/api/assets/read-url`) | `studio3a.test.ts`, `audit/journey.mjs` | S1-B (reading pass) |
+| `/studio/tinjau` | row 11 (convert) | `e7-app.test.ts:74`, `audit/staging/golden-school-admin.mjs` | restate; S1-C |
+| `/studio/tinjau/kunci/[koreksi]` | row 13 (convert), Daisy's «sesi → pengerjaan» and `.satu` words | `c1w-layar.test.ts`, `c3w-z.test.ts`, `e7-kata.json` | restate; S1-C |
+| `/studio/unggah` | rows 14, 15, 17 (convert/keep) | `studio3b.test.ts` (`form-mudah`, `form-terstruktur`), `audit/studio-ujung.mjs`, `audit/journey.mjs` | restate; S1-B |
+| `/api/draf-ai` | none (the handler is untouched) | `c3w-layar.test.ts`, `c3w-jalur.test.ts`, `c3w-r3.test.ts`, `arb-l126.test.ts` | the same, green and unedited: that is the proof it did not change |
+| `studio/_lib.ts` exemption | `s` removed, `MASIH_ADA` entry dropped | `arc-lokal.test.ts` (the ratchet reads «a file on the known list no longer has a finding; remove it»: it **turns red until the entry is removed**, so the removal is forced) | S1's own Studio-scoped assertion (Bob Q4): no `export const s` and no `when(`/`outcomeLine(` call without a locale in `src/app/studio` and `src/components/studio` |
+
+Everything above is by reading; none of it was run.
