@@ -1,0 +1,122 @@
+# S1-r1 · step 0 (a draft for Sharon's review; no build before it)
+
+Measured on main `e9df266c` (the base Bob named; `5576e3e6` was this worktree's first checkout and is not used). Spec: `S1-r1` in the plan of record, `f5d383be` («16 Dec 04:35Z: S1 opened at step 0»). Method: reading the tree and running greps over it; **no browser was run, no test was run, nothing was built**. A reading is a hypothesis until a walk shows it; each such claim says so.
+
+## 1 · The surface: 11 pages and 1 handler (as Z-UX's list names them)
+
+| Route | File | Lines | Forms on it (§2) |
+|---|---|---|---|
+| `/studio` | `src/app/studio/page.tsx` | 206 | none (links, pills, «Menunggu Anda» block) |
+| `/studio/bank` | `bank/page.tsx` | 244 | 1 GET filter, 1 per-row review |
+| `/studio/definisi` | `definisi/page.tsx` | 256 | 2 (new definition; per-row edit) |
+| `/studio/integritas` | `integritas/page.tsx` | 248 | 1 per signal |
+| `/studio/kanonik` | `kanonik/page.tsx` | 268 | 3 (move, grant, withdraw) |
+| `/studio/kanonik/[terbitan]` | `kanonik/[terbitan]/page.tsx` | 63 | none |
+| `/studio/paket/[course]` | `paket/[course]/page.tsx` | 824 | 4 here + the components below |
+| `/studio/pratinjau/[pelajaran]` | `pratinjau/[pelajaran]/page.tsx` | 119 | none (reads `/api/assets/read-url`) |
+| `/studio/tinjau` | `tinjau/page.tsx` | 191 | 1 per report |
+| `/studio/tinjau/kunci/[koreksi]` | `tinjau/kunci/[koreksi]/page.tsx` | ~140 | 2 (confirm; refuse) |
+| `/studio/unggah` | `unggah/page.tsx` | 222 | 3 (+ the file picker) |
+| handler `/api/draf-ai` | `src/app/api/draf-ai/route.ts` | 51 | JSON POST from `DrafAi` |
+
+Shared files: `studio/_lib.ts` (132), `actions.ts` (594), `soal-actions.ts` (253), `laporan-kunci-aksi.ts` (27), `layout.tsx`, `loading.tsx`; components `src/components/studio/` (AsalAi, CatatanPeninjau, DrafAi, FokusJudul, FokusSoal, KepalaStudio, KonfirmasiDialog, LangkahTerbit, SoalKerja, TabStudio, TemuanKelompok, ai-kata, langkah) and `src/components/unggah/PanelUnggah.tsx`. `/api/assets/*` stays S4: Studio's own calls are `PanelUnggah.tsx:169` (`POST /api/assets/upload-url`) and `pratinjau/…/page.tsx:66` (`GET /api/assets/read-url?path=…&alih=1`); S1 only verifies those two.
+
+## 2 · Every form, its fields, how it refuses today, and what F1 conversion would mean
+
+How a refusal travels today (three mechanisms, read in `actions.ts`, `soal-actions.ts`, the components):
+- **A. redirect with a code** (`back(path, section, {ok, kode}, fd)` → `?hasil=…&kode=…#section`, drawn by `outcomeLine`): `actions.ts` lifecycle, definition, integrity, release moves, distribution, upload. The typed values come back through `SimpanIsian` (client, this tab only, `ditolak` flag) on 8 files: integritas, kanonik (×4), bank, paket (move), kunci-tolak, tinjau, definisi (×2), unggah (×2), plus CatatanPeninjau, TemuanKelompok, SoalKerja.
+- **B. redirect with the question page's own codes** (`alamatSoal(course, {c1h, c1, c1s, c1m, ref})`, `soal-actions.ts`): question save, delete, correction request, AI accept/discard.
+- **C. `useActionState`** returning a result object: `LangkahTerbit` (release steps; `HasilTerbitan`), `kembalikanPaketAksi` (`HasilAksi`), the upload family (`HasilPaket`), `CatatanPeninjau` (the note).
+- **D. client `fetch` to a handler**: `DrafAi` → `/api/draf-ai` (JSON codes `AI_*`), not a server action.
+
+| # | Page / component | Form id | Action | Fields (typed in bold) | Today's refusal | Marks |
+|---|---|---|---|---|---|---|
+| 1 | bank | `kesehatan-<item>` | `recordQuestionHealthReviewAction` | soal, keputusan (select), **catatan** | A + SimpanIsian | F1-candidate (note) |
+| 2 | definisi | `definisi-baru` | `saveDefinitionAction` | **judul, jumlah, keselamatan, ragu, tenggang_menit, percobaan**, komposisi (per chapter), mode, acak, jeda, luring, bank… (about 16 names, 3 `required`, 6 bounds) | A + SimpanIsian; the mix-total refusal is drawn by `mix(outcomeLine)` | F1-candidate (the one with real per-field refusals) |
+| 3 | definisi | `definisi-<id>` | `saveDefinitionAction` | definisi, **judul, jumlah**, hal | A + SimpanIsian | F1-candidate |
+| 4 | integritas | `integritas-sinyal-<id>` | `recordIntegrityReviewAction` | sinyal, keputusan, **catatan** (`BidangTeks`, max 500) | A + SimpanIsian; already uses `BidangTeks` | F1-candidate (partly there) |
+| 5 | kanonik | `koreksi-<id>` | `moveReleaseAction` | assignment, release (select), **alasan** (required) | A + SimpanIsian | F1-candidate |
+| 6 | kanonik | `izin-beri` | `grantDistributionAction` | institution, release, **alasan** (2 required) | A + SimpanIsian | F1-candidate |
+| 7 | kanonik | `izin-tarik` | `withdrawDistributionAction` | distribusi, **alasan** (2 required) | A + SimpanIsian | F1-candidate |
+| 8 | paket | `koreksi-<id>` | `moveReleaseAction` | assignment, course, release, **alasan** | A + SimpanIsian | same as 5 |
+| 9 | paket | (validation) | `runValidationAction` | hidden course | A | button only: no field |
+| 10 | paket | (discard draft) | `buangDrafAksi` | hidden course | B | button only |
+| 11 | tinjau | `tutup-<item>` | `tutupLaporanKunciAksi` | item, **sebab** (radio, required) | A + SimpanIsian | F1-candidate (radio) |
+| 12 | tinjau/kunci | (confirm) | `tegaskanKoreksiAksi` | hidden | A (`KonfirmasiBahaya`) | button only |
+| 13 | tinjau/kunci | `kunci-tolak` | `tolakKoreksiAksi` | **alasan** (textarea, required, 2 bounds) | A + SimpanIsian | F1-candidate |
+| 14 | unggah | `form-mudah` | `easyUploadAction` | **isi** (textarea) | A + SimpanIsian | F1-candidate (a long text) |
+| 15 | unggah | `form-terstruktur` | `structuredImportAction` | **isi** (textarea) | A + SimpanIsian | F1-candidate |
+| 16 | unggah | (confirm mapping) | `confirmMappingAction` | hidden batch | A | button only |
+| 17 | unggah | file picker | `PanelUnggah` + `unggahBukuKerjaAksi`/`siapkanPaketAksi`/`konfirmasiPaketAksi` | the school, the workbook | C | file field (`BidangBerkas` exists in the foundation) |
+| 18 | CatatanPeninjau | `catatan-…` | `tulisCatatanAksi` | **isi** (textarea, 1 bound), course, item… | C + SimpanIsian | F1-candidate |
+| 19 | TemuanKelompok | `temuan-…` | `acknowledgeFindingsGroupAction` | **catatan**, finding, kind | A + SimpanIsian | F1-candidate (note) |
+| 20 | LangkahTerbit | (release steps ×2) | `jalankan` → `buatTerbitanAksi`/`kunciTerbitanAksi`/`terbitkanAksi`/`tarikTerbitanAksi` | release, langkah, terus (hidden) | C | button only |
+| 21 | LangkahTerbit | (return / withdraw) | `jalankan` → `kembalikanPaketAksi`, `tarikTerbitanAksi` | **alasan** (textarea, required, 2 bounds) | C | F1-candidate (already `useActionState`) |
+| 22 | LangkahTerbit | (advance) | `advanceContentAction` | hidden | A | button only |
+| 23 | SoalKerja | `soal-…` | `simpanSoalAksi` / `tambahSoalAksi` | **pertanyaan, pilihan_x, alasan_x, miskonsepsi_x, bacaan**, kunci, tujuan, kegunaan | B; `noValidate` already; its own `c1m` MASALAH list | own mechanism: question whether it converts |
+| 24 | SoalKerja | (delete) | `hapusSoalAksi` | hidden | B | button only |
+| 25 | SoalKerja | `kunci-…` (GET) | request a key correction | **alasan**, baru (radio) | GET | question |
+| 26 | SoalKerja | (send correction) | `ajukanKoreksiAksi` | hidden + alasan | B | button only |
+| 27 | AsalAi | Terima / Hapus | `putuskanDrafAiAksi` | hidden | B | **L-84** (below) |
+| 28 | DrafAi | `draf-ai` | `fetch /api/draf-ai` | sumber (radio), **teks**, tujuan (checkboxes), jumlah, **hak** (checkbox) | D, own result slot (`role=alert`) | **L-125** (below); not a server action |
+| – | bank, paket | GET filters | none | select | – | no refusal |
+
+Counts: 26 forms + the picker + the GET filters; 9 are buttons with hidden fields only; 12 carry free typed text or numbers (F1-candidates by a first reading); 3 are special (SoalKerja ×2, DrafAi). **F1's rule** (plan of record, 14 Dec): a form on a page a later unit rewrites converts in that unit on the foundation; the F1 foundation is `useBentuk` (client) + `tolakBentuk` (server) + `BidangTeks`/`GarisBidang`/`BidangBerkas`, used today only by `UbahJadwal` and, since M1, the reopening page's `GarisBidang` alone.
+
+## 3 · The two findings, where they live
+
+- **L-84** («Terima» gives no confirmation line, J6-2). `putuskanDrafAiAksi` (`soal-actions.ts:127`) redirects `c1h=ok c1=AI_DITERIMA c1s=<item>`. The page draws a line for a `c1` code through `kalimatKodeC1` (`src/lib/soal-layar.ts`), and **line 107 reads `if (kode === "AI_DITERIMA") return null;`**: the accept is deliberately silent, while `AI_DIHAPUS` has its line (`studio.ai.dihapus`, drawn at `paket/[course]/page.tsx:494` as `BarisHasil nada="ok"`, and a `FokusJudul` moves focus to the card at line 525). So the finding is reproduced by reading; closing it needs a key (`studio.ai.diterima` or similar; Daisy's), the `soal-layar.ts` row, and the page's `BarisHasil`. Reads this code: `selftest/c3w-layar.test.ts:133` (asserts `c1h=ok` and `c1=AI_DITERIMA` in the redirect: the code stays, so it should hold; a walk confirms) and `selftest/w1-galat-kontrak.test.ts`/`.golden.json` (hold the `soal-layar` text set: a new row is a restatement).
+- **L-125** (after a refusal the rights statement comes back unticked while the source is kept, J6-5). `DrafAi.tsx:60` keeps `hak` as component state and unticks it **only** after `AI_DATA_PRIBADI` (line 111: `if (kode === "AI_DATA_PRIBADI") setHak(false)`), by design: «the source has to change» (its header comment). Every other refusal keeps the tick. **So on main the finding does not reproduce for the other codes by reading; it reproduces for the privacy refusal, and that refusal's own sentence (`galat.ai_data_pribadi`: «Hapus data murid dari sumbernya, lalu coba lagi.») does not say to tick again.** The plan said the L-125 control is confirmed at step 0: this reading says it is **a question, not a defect for the other nine codes**, and the choice for `AI_DATA_PRIBADI` is one of the two the finding names («Keep the tick, or say to tick it again»). Needs Z-UX's walk to confirm either way. Tests that read this: `c3w-layar.test.ts` (`data-draf-ai`), `c3w-jalur.test.ts`, `c3w-r3.test.ts`, `arb-l126.test.ts` (the idempotency key), `w1-galat-kontrak.test.ts`.
+
+## 4 · Studio's missing-locale findings
+
+- **The ratchet entry** (`selftest/arc-lokal.test.ts:35`): `"src/app/studio/_lib.ts": { jumlah: 1, pemilik: "S1 (the unused reader s at line 20 and the date helpers that default to id)" }`. `h1-judul.test.ts` imports `MASIH_ADA` only to assert `src/app/layout.tsx` is not on it. S1's acceptance removes the `_lib.ts` entry (the list only shrinks).
+- **`_lib.ts:20` `export const s = (event) => t(event, "staff")`** (Indonesian whatever the reader chose): **no file imports it** (grep over `src` and `selftest`): it can go.
+- **`when(iso, locale = "id", zona?)`** (`_lib.ts:125`) and **`outcomeLine(q, locale = "id")`** (`_lib.ts:115`): the callers that do not pass the locale draw Indonesian dates for an English reader. By reading: `paket/[course]/page.tsx` lines 312, 576 (`when(iso)`), 707, 719, 735, 794, 802, and `components/studio/SoalKerja.tsx:414`. All other callers (integritas, kanonik, tinjau, kunci, definisi, unggah, bank) pass `locale`. These are not flagged by the ratchet's scanner (it counts only the reader at `_lib.ts:20`), so «1» is the count it knows, and **eight call sites are on the same finding by my reading**; none has a zone either (a school's zone is read for the other pages through `zonaStudio`).
+- Copy-table coverage: **0 of 4,070 entries lack `en:`** (read from `src/lib/hle.ts`), so there is no missing key in the table; the Studio finding is a reader/locale one, not a missing translation. If Daisy's addendum names keys, they are additions.
+
+## 5 · H1 components Studio uses
+
+By reading (H1 merged in main): `pin-pill` ×9 in 5 files (`studio/page.tsx` 3, `integritas` 2, `paket/[course]` 1, `SoalKerja` 2, `AsalAi` 1), covered by `H1-PIL` and `H1-PILL-TEKS` (every pill has text); classless links in running text ×4 (`tinjau/page.tsx:129,143`, `DrafAi.tsx:96`, plus the tab link in `TabStudio`), which H1's opt-in underline rule (`H1-L01`) governs; the staff shell `CangkangStaf` + `NavKonteks` + `MemuatHalaman` (`layout.tsx`, `loading.tsx`); `BarisHasil`, `Kosong`, `HasilDi`, `TombolKirim`, `Ikon`, `TandaTautan`, `HalamanPenolakan`, `KonfirmasiBahaya`, `Teks`. S1 adds none of these; it must keep them intact (H1-G01, the cache/auth structural check, reads the diff's files).
+
+## 6 · Grants, policies, definer reads, sign-in rules, migrations
+
+**By this reading none changes.** Every Studio action is `supabase.rpc(…)` or an ordinary table write as the signed-in user (header of `actions.ts`: «Every action is a thin call to an existing database RPC… nothing here holds a privileged client»); the RPCs are `langkah_konten`, `validate_course_content`, `run_mcq_quality`, `acknowledge_finding`, `kembalikan_paket`, `create_release`, `freeze_release`, `publish_release`, `withdraw_release`, `create_course_revision`, `move_learning_assignment_release`, `grant_release_distribution`, `distribusi_tempat`, `withdraw_release_distribution`, `prepare_ingest_batch`, `confirm_ingest_batch`, `save_assessment_definition`, `record_integrity_review`, `record_question_health_review`, `ai_putuskan`, `buang_draf`, plus the question and note actions. L-84 adds a sentence, not a read. L-125 and the form conversion change client state and the shape a server action returns (`HasilBentuk`, the typed values given back), not who may call what. **So the role × object matrix and the exceptional-access checks are not required content** under the plan's rule (required only if S1 changes a grant, policy, definer read or sign-in rule); if the build finds one it must stop and say so. **Migrations: none expected; this step finds none needed.** One boundary note for Sharon: converting a form that returns typed values makes the **returned field names** the check (F-1: «no action result returns a field named like a secret»; `F1-B04` reads every `tolakBentuk(` call). No Studio field is a secret by name (alasan, catatan, judul, isi, numbers); the `isi` fields of the two upload forms carry pasted package text up to the action's `BATAS` and would come back whole.
+
+## 7 · Which tests and audit files read Studio markup or strings
+
+By name match (53 test files mention `src/app/studio`, `components/studio`, `/studio` or a `studio.*` key; 23 `audit/` and `scripts/` files mention Studio). By the form ids and markers the conversion would touch:
+
+| What a conversion could change | Read by |
+|---|---|
+| `definisi-baru` | `studio3b.test.ts`, `z-ux.test.ts` |
+| `izin-beri`, `izin-tarik` | `studio3b.test.ts`, `e4a-app.test.ts`, `d168.test.ts` |
+| `koreksi-<id>` (kanonik, paket) | `e4a-app`, `e4b1-app`, `penutupan`, `d168`, `ard-menunggu-db`, `audit/e4a-penerima.mjs`, `audit/admin-ujung.mjs`, `audit/staging/golden-school-pentadbiran.mjs` |
+| `integritas-sinyal-<id>` | `b5.test.ts`, `audit/staging/golden-school-b5.mjs` |
+| `kunci-tolak` | `c1w-layar.test.ts` |
+| `form-mudah`, `form-terstruktur` | `studio3b.test.ts` |
+| `kesehatan-<item>` | `experience.test.ts`, `bob41.test.ts` |
+| `data-draf-ai`, `AI_DITERIMA` | `c3w-layar.test.ts` |
+| `SimpanIsian` | `penutupan.test.ts`, `e7-app.test.ts` |
+| `outcomeLine` | `experience.test.ts`, `e4a-app`, `studio3a`, `studio3b`, `z-ux`, `galat.test.ts` |
+| the heaviest Studio readers by hit count | `experience.test.ts` (90), `studio3a` (60), `app.test.ts` (46), `studio3b` (41), `c1w-layar` (37), `retro` (30), `c2w-catatan-layar` (28), `ard-menunggu-app` (22), `z-ux` (21), `fable22` (20), `c3w-z` (17), `e4d-app` (14) |
+| the ratchet | `arc-lokal.test.ts` (the entry), `h1-judul.test.ts` |
+| journeys | `audit/journey.mjs` and `audit/staging/journey.mjs` (the Studio steps), `audit/studio-ujung.mjs`, `audit/staging/golden-school-studio.mjs`, `audit/b5-ujung.mjs`, `audit/rb-ujung.mjs`, `audit/e7*.mjs` |
+
+The K1 lesson applies: before freeze, a sweep of `audit/` and `scripts/` for every old Studio line the build changes (the accept line, any restated key), and **the whole suite** (not targeted tests) because shared markup and the copy table other tests read change (plan of record, 15 Dec lesson).
+
+## 8 · What S1 would build (proposal, for Sharon's and Bob's rulings)
+
+1. **L-84:** a confirmation line on «Terima» in `soal-layar.ts` + the page, announced (`BarisHasil nada="ok"`), focus where `AI_DIHAPUS` puts it; one new key (Daisy's words; EN too).
+2. **L-125:** per §3, a ruling needed; my recommendation: keep the tick for every refusal, and for `AI_DATA_PRIBADI` untick it **and** say so in the refusal's sentence (one sentence change, Daisy's) or keep it ticked; Z-UX walks the case first.
+3. **Form conversion (F1 foundation):** a ruling needed on the set. By my reading the 12 F1-candidates in §2 convert in one pattern; the 9 button-only forms need no field line; `DrafAi` and `SoalKerja` stay on their own results (DrafAi is a client fetch to a handler, SoalKerja already `noValidate` with its own `MASALAH` list) unless Sharon rules otherwise. The cost to name: every conversion changes the markup that the tests in §7 read.
+4. **Locale:** remove `_lib.s`; pass the reader's locale (and the school's zone where the page has one) to the eight `when()` sites; drop the `MASIH_ADA` entry; the ratchet then reads empty for Studio.
+5. **No migration, no grant, no handler change** (`/api/draf-ai` and `/api/assets/*` untouched).
+
+## 9 · Questions
+
+1. **Form set** (§8.3): which of the 12 convert, and do `DrafAi` and `SoalKerja` stay out? This decides the size of the whole-suite restatement list.
+2. **L-125** (§3): reading says nine of ten refusals already keep the tick. Is `AI_DATA_PRIBADI`'s untick the finding, and which of the finding's two answers does Sharon want?
+3. **L-84 wording and focus:** a new key for Daisy, and the focus rule (the card, as for the discard).
+4. **Locale sites** (§4): eight `when()` calls without a locale are on the same finding by my reading, while the ratchet counts one. Does S1 close them (my proposal), and does the ratchet's scanner get an extension (outside S1: it is a test)?
+5. **Whole suite:** S1 changes the copy table and shared form markup, so the full static gate and S2 before freeze, as the K1 lesson says. Confirmed?
