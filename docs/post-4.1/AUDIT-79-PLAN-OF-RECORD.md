@@ -4873,3 +4873,6 @@ All five teammates confirmed saved and stopped yesterday (Second Eye and Z-UX by
 
 ### 17 Dec · Owner assessment at restart (owner)
 Agreed: L1 before S2a (close the known exposure before extending the shared logging mechanism); KB-A on the free plan; the guard unit after S2a, which must also cover the silent loss of required tests across all runners; parallel preparation by Daisy and Z-UX. To watch: L1 logs must stay diagnosable without personal data (Sharon confirms per site class; one before/after line per class in the PR); S2a (33 Konfigurasi forms) needs substantially more preparation before freeze (per-form table and commit plan by concern from Second Eye; words and counts from Daisy; fixture and walk plan from Z-UX), so that it is frozen once. 4.1: seven of twelve original units closed; L1 and the guard unit are additional.
+
+### 17 Dec · KB-A setup steps relayed; second recovery key (owner)
+Sharon's owner-side setup steps for the restricted repository were relayed to the owner by message (no credentials). Owner decision: the second recovery key stays unassigned until he names a custodian. The resulting dependency, and its limits for a successor, are recorded in restricted material only; Sharon reflects it in the recovery draft review.
