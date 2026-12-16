@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
 import { tulisPaket, kodeKeluar } from "./paket.mjs";
-import { APP, LEBAR, jalan, muatUlang, pilihBahasa } from "./lib.mjs";
+import { APP, LEBAR, dunia, jalan, muatUlang, pilihBahasa } from "./lib.mjs";
 
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 const SEBELUM = process.env.AUDIT_M1_MODE === "sebelum";
@@ -26,7 +26,8 @@ const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi
 const HALAMAN = `${APP}/masuk/buka-kembali`;
 let merahSemua = 0;
 for (const lebar of LEBAR) {
-  muat();
+  muat("dua-sekolah", "dua-sekolah-koreksi");
+  const D = dunia();
   const j = await jalan({ perjalanan: "ar-m1", lebar, zona: "WIB", nama: "M1-r1 · keyboard and screen-reader walk on /masuk/buka-kembali", label: ["bukti SYNTHETIC, tanpa akun"] });
   const P = pemeriksa(j);
   const tunggu = async () => { await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1200); };
@@ -71,6 +72,7 @@ for (const lebar of LEBAR) {
       await j.page.evaluate(() => { window.__tanda = document.querySelector("[role=alert]"); window.__ada = 1; });
       await kirimKeyboard();
       const k = await keadaan(); const sr = await sekitar();
+      await j.page.waitForTimeout(800); const k2 = await keadaan(); const gulir = await j.page.evaluate(() => window.scrollY);
       const baru = await j.page.evaluate(() => { const b = document.querySelector("[role=alert]"); return !!b && (window.__ada !== 1 || b !== window.__tanda); });
       data("keadaan", k); data("aria", sr.slice(0, 1200)); await foto(`m1-${kode.toLowerCase()}`);
       const f = bidang === "identitas" ? k.identitas : k.pesan; const lain = bidang === "identitas" ? k.pesan : k.identitas;
@@ -80,7 +82,7 @@ for (const lebar of LEBAR) {
         garis_dalam_form: !!k.alerts[0]?.dalam_form, terlihat: !!k.alerts[0]?.terlihat,
         invalid: !!f?.invalid, describedby_garis: !!barisDekat && barisDekat.id === k.alerts[0]?.id,
         fokus_di_bidang: !!f?.fokus, pesan_tetap_ada_arti: bidang !== "pesan" || (f?.describedby ?? []).includes("bk-pesan-arti"),
-        lain_tidak_invalid: !lain?.invalid, wajib_tetap: !!f?.wajib, nilai_tetap: f?.nilai_panjang === nilai(bidang === "identitas" ? identitas : pesan),
+        fokus_sekali_tanpa_geser: k2.fokus_di === k.fokus_di && gulir <= 5, lain_tidak_invalid: !lain?.invalid, wajib_tetap: !!f?.wajib, nilai_tetap: f?.nilai_panjang === nilai(bidang === "identitas" ? identitas : pesan),
         tanpa_nilai_di_url: !/identitas=|pesan=/.test(k.url) && !(identitas.length > 3 && k.url.includes(encodeURIComponent(identitas))),
         garis_baru_diumumkan: baru, pembaca_layar_melihat_alert: /alert/i.test(sr), tanpa_gulir_datar: !k.gulir_datar, cincin_terlihat: k.cincin,
       };
@@ -90,8 +92,21 @@ for (const lebar of LEBAR) {
   };
   await tolak("M1-2", "empty identity, a good message", "", "Sintetis: pesan uji untuk audit M1.", "identitas");
   await tolak("M1-3", "the SAME refusal again, nothing retyped", "", "Sintetis: pesan uji untuk audit M1.", "identitas", false);
+  await tolak("M1-2b", "an identity of exactly 255 characters", "a".repeat(255), "Sintetis: pesan uji untuk audit M1.", "identitas");
+  await tolak("M1-2c", "an identity of 300 characters", "b".repeat(300), "Sintetis: pesan uji untuk audit M1.", "identitas");
+  await tolak("M1-2d", "an identity of spaces only", "     ", "Sintetis: pesan uji untuk audit M1.", "identitas");
   await tolak("M1-4", "a message of 9 characters", "sintetis.m1@contoh.invalid", "123456789", "pesan");
   await tolak("M1-5", "a message of 501 characters", "sintetis.m1@contoh.invalid", "x".repeat(501), "pesan");
+  await tolak("M1-5b", "a message of spaces only", "sintetis.m1@contoh.invalid", "              ", "pesan");
+  await j.langkah("M1-5c", "the same line for an existing and an unknown identity (message of 9 characters)", async ({ foto, data }) => {
+    const baris = {};
+    for (const [nama, idn] of [["tak_dikenal", "tidak.ada.m1@contoh.invalid"], ["ada", String(D["ds.a.guru"] ?? "").replace(/"/g, "")]]) {
+      await buka(); await isi(idn, "123456789"); await kirimKeyboard(); const k = await keadaan();
+      baris[nama] = { teks: k.alerts[0]?.teks ?? "", jumlah: k.jumlah_alert, url: k.url };
+    }
+    data("baris", baris); await foto("m1-5c");
+    P.nyatakan("M1-5c", "identical line, identical URL, whatever the identity", SEBELUM ? true : baris.ada.teks.length > 0 && baris.ada.teks === baris.tak_dikenal.teks && baris.ada.url === baris.tak_dikenal.url && baris.ada.jumlah === 1, { baris });
+  });
   await j.langkah("M1-6", "both fields wrong at once", async ({ foto, data }) => {
     await buka(); await isi("", "123456789"); await kirimKeyboard();
     const k = await keadaan(); const sr = await sekitar(); data("keadaan", k); data("aria", sr.slice(0, 1200)); await foto("m1-6");
