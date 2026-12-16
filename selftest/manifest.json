@@ -9668,6 +9668,16 @@
       "id": "M1-F04",
       "runner": "static",
       "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 1), selftest/m1-pintu.test.ts executes bidangIsianBukaKembali from the transpiled source of src/lib/buka-kembali.ts and reads its output: it gives IDENTITAS or PESAN or nothing exactly as the database's btrim and character count would (254 and 255, 9, 10, 500 and 501, spaces only, a tab kept, an emoji counted as one, the identity first when both fail) and isianBukaKembaliSah agrees; four source plants (a bound moved twice, a trim that takes tabs, a UTF-16 count) are each red"
+    },
+    {
+      "id": "M1-F01",
+      "runner": "app",
+      "proves": "AR-79 M1 (Sharon's pre-review 5.3), selftest/m1-form.test.ts, over HTTP against the running app, posting urlencoded as a browser without script does to the /masuk/buka-kembali/kirim route and reading its HTML output: six refusals (an empty and a 255-character identity, an empty message, 9, 501 and spaces only) answer a 303 whose Location carries only the field's code after the fixed wait, without using the pace; the page it names draws the line by that field in both languages (its own id, aria-invalid, described by it, autofocus, one alert, novalidate, Daisy's sentence); an unknown e-mail and an unknown PINTAR ID answer identically; a second valid post from one address reaches the pace line while a refusal after it still says its field's code; four plants of the page are each red"
+    },
+    {
+      "id": "M1-F02",
+      "runner": "app",
+      "proves": "AR-79 M1 (Sharon's pre-review 5.4), selftest/m1-form.test.ts, over HTTP against the running app, reads the route's every Location, header (set-cookie included) and body of the reopening door's answer and of the page it redirects to, for a valid post and for each field's refusal: what was typed is in none of them and neither answer is cacheable; three plants (the identity in the redirect, in a cookie, in the page) are each red"
     }
   ]
 }

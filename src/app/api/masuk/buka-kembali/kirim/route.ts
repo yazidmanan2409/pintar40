@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   const mulai = Date.now();
   if (!asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null)) return kembali({ kode: "DITOLAK" });
   const fd = await request.formData().catch(() => null);
-  const identitas = String(fd?.get("identitas") ?? "").slice(0, 254);
+  const identitas = String(fd?.get("identitas") ?? "").slice(0, 1000);
   const pesan = String(fd?.get("pesan") ?? "").slice(0, 600);
   const tunggu0 = async () => { const sisa = TUNGGU_MS - (Date.now() - mulai); if (sisa > 0) await new Promise((r) => setTimeout(r, sisa)); };
   // M1-r1: the field the typed input fails, from what was typed alone (after the same fixed wait, before the pace); the redirect carries the code and nothing typed
