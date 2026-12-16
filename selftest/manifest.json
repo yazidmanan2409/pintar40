@@ -9643,6 +9643,46 @@
       "id": "K1-D01",
       "runner": "app",
       "proves": "AR-79 K1, selftest/k1-murid.test.ts executes src/lib/tahap-belajar.ts (tahapPembelajar) against the local database through the real Auth and PostgREST under a seeded learner's own login, and reads its output and the rows the learner can read; as seeded (a school name with no primary word) the answer is null; a primary word in the school's name gives SD (a placement on the cohort and the class, and with the cohort membership ended so the parent is read through the class); a contrary stage word in the name and a cohort moved to another academic period (two periods) give null; the learner reads their own school's nodes and name and none of another school's; a signed-out client gets null; every row the test changed is put back"
+    },
+    {
+      "id": "M1-L01",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-PREREVIEW red-first item 1), selftest/m1-lupa.test.ts executes recovery_attempt against the database, rolled back, and reads its output: a held id (a live person, wrong PINs) and an unheld well-formed id walk the same eleven ladder steps to the same outcomes at every step (WRONG, WRONG, LOCKED, WRONG, WRONG, LOCKED, WRONG, WRONG, SUSPENDED, SUSPENDED, SUSPENDED); a planted body that names the unheld id apart is seen"
+    },
+    {
+      "id": "M1-L02",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's red-first item 2), selftest/m1-lupa.test.ts renders PesanPemulihanPin from src/components/aktifkan/LupaPassword.tsx to markup and reads its output in both languages: Sharon's line lupa.pin.reset_sekolah (data-l76) is drawn exactly once under the lock (PIN_TERKUNCI, with and without the wait flag) and the stop (PIN_DITANGGUHKAN), with its text; three plants (no line, the line twice, a stop without the line) are each seen"
+    },
+    {
+      "id": "M1-L03",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's red-first item 3), selftest/m1-lupa.test.ts executes the lookup and reads the eight lupa.pin sentences that a refusal, the lock, the stop or the way on can show, in both languages: none says that an id exists, is held, is unknown or is not registered; four plants (not registered, does not exist, is held, no such account) are each seen"
+    },
+    {
+      "id": "M1-F03",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 3), selftest/m1-pintu.test.ts reads src/app/api/masuk/buka-kembali/kirim/route.ts and src/app/masuk/buka-kembali/page.tsx and reads its output: every redirect code of the reopening door is in the closed set (DITOLAK, ISIAN, ISIAN_IDENTITAS, ISIAN_PESAN, TUNGGU, GAGAL), the door answers both field codes and the page draws both by their field; two source plants (a code added to the door, a field code the page does not draw) are each red"
+    },
+    {
+      "id": "M1-F04",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 1), selftest/m1-pintu.test.ts executes bidangIsianBukaKembali from the transpiled source of src/lib/buka-kembali.ts and reads its output: it gives IDENTITAS or PESAN or nothing exactly as the database's btrim and character count would (254 and 255, 9, 10, 500 and 501, spaces only, a tab kept, an emoji counted as one, the identity first when both fail) and isianBukaKembaliSah agrees; four source plants (a bound moved twice, a trim that takes tabs, a UTF-16 count) are each red"
+    },
+    {
+      "id": "M1-F01",
+      "runner": "app",
+      "proves": "AR-79 M1 (Sharon's pre-review 5.3), selftest/m1-form.test.ts, over HTTP against the running app, posting urlencoded as a browser without script does to the /masuk/buka-kembali/kirim route and reading its HTML output: six refusals (an empty and a 255-character identity, an empty message, 9, 501 and spaces only) answer a 303 whose Location carries only the field's code after the fixed wait, without using the pace; the page it names draws the line by that field in both languages (its own id, aria-invalid, described by it, autofocus, one alert, novalidate, Daisy's sentence); an unknown e-mail and an unknown PINTAR ID answer identically; a second valid post from one address reaches the pace line while a refusal after it still says its field's code; four plants of the page are each red"
+    },
+    {
+      "id": "M1-F02",
+      "runner": "app",
+      "proves": "AR-79 M1 (Sharon's pre-review 5.4), selftest/m1-form.test.ts, over HTTP against the running app, reads the route's every Location, header (set-cookie included) and body of the reopening door's answer and of the page it redirects to, for a valid post and for each field's refusal: what was typed is in none of them and neither answer is cacheable; three plants (the identity in the redirect, in a cookie, in the page) are each red"
+    },
+    {
+      "id": "M1-D01",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 6), selftest/m1-ringkas.test.ts reads the copy table src/lib/hle.ts and digests every entry (ID and EN) of the families lupa., masuk., buka_kembali. and aktifkan. (PIN-recovery statuses, sign-in's static non-match lines, the four reopening lines, code requests and activation codes) and finds the digest and count equal to those of main 710b5148, the tree before M1, apart from the two named new entries; two plants (one character changed, one entry removed) are each red"
     }
   ]
 }

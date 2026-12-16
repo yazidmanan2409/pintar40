@@ -3,7 +3,7 @@ import { supabaseService } from "@/lib/supabase/service";
 import { asalSendiri } from "@/lib/kartu-masuk";
 import { alamatKlien } from "@/lib/auth-forwarding";
 import { kunciIdentitas } from "@/lib/card";
-import { isianBukaKembaliSah } from "@/lib/buka-kembali";
+import { bidangIsianBukaKembali } from "@/lib/buka-kembali";
 
 /**
  * OWNER RULING 2 (9 Nov): «MINTA AKUN DIBUKA KEMBALI», served at `/masuk/buka-kembali/kirim` (next.config.ts rewrites it
@@ -34,12 +34,18 @@ export async function POST(request: NextRequest) {
   const mulai = Date.now();
   if (!asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null)) return kembali({ kode: "DITOLAK" });
   const fd = await request.formData().catch(() => null);
-  const identitas = String(fd?.get("identitas") ?? "").slice(0, 254);
+  const identitas = String(fd?.get("identitas") ?? "").slice(0, 1000);
   const pesan = String(fd?.get("pesan") ?? "").slice(0, 600);
   const tunggu0 = async () => { const sisa = TUNGGU_MS - (Date.now() - mulai); if (sisa > 0) await new Promise((r) => setTimeout(r, sisa)); };
-  if (!isianBukaKembaliSah(identitas, pesan)) {
+  // M1-r1: the field the typed input fails, from what was typed alone (after the same fixed wait, before the pace); the redirect carries the code and nothing typed
+  const bidang = bidangIsianBukaKembali(identitas, pesan);
+  if (bidang === "IDENTITAS") {
     await tunggu0();
-    return kembali({ kode: "ISIAN" });
+    return kembali({ kode: "ISIAN_IDENTITAS" });
+  }
+  if (bidang === "PESAN") {
+    await tunggu0();
+    return kembali({ kode: "ISIAN_PESAN" });
   }
   const layanan = supabaseService();
   const { data: tunggu, error: e0 } = await layanan.rpc("code_request_pace", { p_kunci: kunciIdentitas("buka-kembali-alamat", alamatKlien(request.headers) ?? "tanpa-alamat") });

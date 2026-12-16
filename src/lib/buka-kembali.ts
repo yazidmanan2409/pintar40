@@ -12,7 +12,19 @@
 const btrim = (s: string) => s.replace(/^ +| +$/g, "");
 const panjang = (s: string) => [...s].length;
 
-export function isianBukaKembaliSah(identitas: string, pesan: string): boolean {
+/**
+ * M1-r1 (L-77, L-88c; Sharon's M1-STEP0-REVIEW): WHICH FIELD the typed input fails, from the two lengths alone (identity first when both fail), so the
+ * door can answer with the field's own code and the page can draw the line by that field. The one rule, in one place: `isianBukaKembaliSah` is this
+ * function finding nothing. It says nothing about an account, so the code it gives discloses nothing.
+ */
+export type BidangBukaKembali = "IDENTITAS" | "PESAN";
+export function bidangIsianBukaKembali(identitas: string, pesan: string): BidangBukaKembali | null {
   const id = panjang(btrim(identitas)), p = panjang(btrim(pesan));
-  return id >= 1 && id <= 254 && p >= 10 && p <= 500;
+  if (id < 1 || id > 254) return "IDENTITAS";
+  if (p < 10 || p > 500) return "PESAN";
+  return null;
+}
+
+export function isianBukaKembaliSah(identitas: string, pesan: string): boolean {
+  return bidangIsianBukaKembali(identitas, pesan) === null;
 }

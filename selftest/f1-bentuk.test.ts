@@ -139,7 +139,9 @@ export function periksaKeamanan(repoRoot: string, ganti: Record<string, (s: stri
   if (/console\.[a-z]+\([^)]*(nilai|fd\b|alasan|mulai|sampai)/.test(aksi)) salah.push("the action logs what the person typed");
   const kelas = berkas.filter((f) => /\.tsx$/.test(f) && KECUALI.test(f) && /<form\b/.test(isi(f)));
   if (kelas.length < 8) salah.push(`only ${kelas.length} sign-in, activation, recovery and card forms found; the class is thirteen files`);
-  for (const f of kelas) if (/useBentuk|GarisBidang|tolakBentuk|@\/lib\/bentuk/.test(isi(f))) salah.push(`${f}: a sign-in, activation, recovery or card form uses the foundation (L-76/L-78 are Sharon's)`);
+  // RESTATED (M1-r1, Sharon's M1-STEP0-REVIEW, flagged to her): the reopening form (L-77, L-88c) is the one file of this class that draws the field's line with the foundation's GarisBidang, and only that; the hook and the helper stay forbidden to it
+  const BUKA_KEMBALI = "src/app/masuk/buka-kembali/page.tsx";
+  for (const f of kelas) if ((f === BUKA_KEMBALI ? /useBentuk|tolakBentuk|@\/lib\/bentuk/ : /useBentuk|GarisBidang|tolakBentuk|@\/lib\/bentuk/).test(isi(f))) salah.push(`${f}: a sign-in, activation, recovery or card form uses the foundation (L-76/L-78 are Sharon's)`);
   return salah;
 }
 const PLANT_AMAN: Array<{ nama: string; berkas: string; dari: string; jadi: string }> = [
