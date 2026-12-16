@@ -1,0 +1,12 @@
+{
+ "kunci": {
+  "buka_kembali.galat.identitas": {
+   "id": "Isi email atau username, paling banyak 254 karakter.",
+   "en": "Fill in the email or username, at most 254 characters."
+  },
+  "buka_kembali.galat.pesan": {
+   "id": "Tuliskan pesan 10 sampai 500 karakter.",
+   "en": "Write a message of 10 to 500 characters."
+  }
+ }
+}
