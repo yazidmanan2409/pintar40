@@ -1,5 +1,5 @@
 {
- "sumber": "S1-r1 words first (Daisy, 16 Dec 2026, from main e9df266c). L-84 line and the Studio key-correction page's «sesi» and singular forms. Position and count words only.",
+ "sumber": "S1-r1 words first (Daisy, 16 Dec 2026, from main e9df266c). L-84 line and the Studio key-correction page's «sesi» and singular forms. Position and count words only. Added 16 Dec (L-125 ruling, blank reason on a release move).",
  "kunci": {
   "studio.ai.diterima_baris": [
    "Soal {i} diterima.",
@@ -32,6 +32,14 @@
   "studio.kunci.selesai.satu": [
    "Selesai. 1 hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.",
    "Done. 1 result recalculated at {waktu}. The original result and the students' answers are kept."
+  ],
+  "galat.ai_data_pribadi": [
+   "Sumber ini tidak dapat dikirim. Pernyataan hak tidak dicentang lagi. Periksa sumbernya, centang pernyataan itu lagi, lalu coba lagi.",
+   "This source could not be sent. The rights statement has been unticked. Check the source, tick the statement again, then try again."
+  ],
+  "studio.terbitan.kode.release_move_reason_required": [
+   "Tuliskan alasan pemindahannya.",
+   "Write the reason for the move."
   ]
  }
 }
