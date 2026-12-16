@@ -23,7 +23,7 @@
   - Plan: `docs/post-4.1/AUDIT-79-AR79-PLAN.md`.
   - Running log: `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`.
   - Findings: `docs/post-4.1/AUDIT-79-LEDGER.md`.
-- **Audit 79 Part II** is approved in principle; its scope is set after Part I closes.
+- **Audit 79 Part II** is approved in principle; its scope is set after Part I closes. **Part II and rationalisation may run in parallel where dependencies permit** (owner, 16 Dec; ACTIVE-GOVERNANCE §7, «Parallel where independent»).
 - **The current state, today:** see [HANDOVER.md](HANDOVER.md).
 
 ## 2a · Recorded for after 4.1 (PROPOSALS and owner directions; none is built)
