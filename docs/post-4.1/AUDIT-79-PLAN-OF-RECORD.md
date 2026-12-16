@@ -4608,3 +4608,7 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 ### 16 Dec 04:09Z: Sharon withdraws the re-run ask; her CI-T1 checklist
 - K1 CLOSED on the first main ci success on a commit that holds K1, after the limit change; she states the commit.
 - CI-T1 checks: (1) only the selftest timeout value changes; (2) verdict job still fails on any job not run or not succeeded; (3) same manifest, nothing skipped or filtered; (4) no [skip ci], no other protected path; (5) the PR's own ci is a full run on its head. PR #90 @ 759d6cf3 meets (1), (2) and (4) by its diff; (3) and (5) come from its ci.
+
+### 16 Dec 04:11Z: M1 ci attempt 2 GREEN on 4c65424c
+- Run 49708654286 attempt 2: 19/19 success; selftest 03:44:35Z to 04:10:16Z (25.7 min, under the old limit); verdict success 04:10:21Z.
+- Order changed, cheaper path: M1 merges first on its own evidence (Sharon FINAL still needed). If CI-T1 went first, M1 would need main merged in, a new head and new ci, and every M1 verdict re-pinned. CI-T1 instead takes main after M1 (one-line diff, its own ci re-runs), and the first green main ci after CI-T1 closes K1 and M1 together.
