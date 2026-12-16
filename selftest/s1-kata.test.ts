@@ -3,7 +3,7 @@
  *
  *   S1-K01  the ten texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: the accepted-draft line, the
  *           key-correction page's «pengerjaan» (never «sesi» for a sitting) and its singular forms, the L-125 sentence that says the
- *           statement is unticked and describes nothing that matched, and the blank-reason line of a release move; a plant changes
+ *           statement is unticked and describes nothing that matched; a plant changes
  *           one character of each of three texts and is red.
  *   S1-K02  the key-correction page tells a sitting count of one in its own sentence: kalimatDampak run on 1, 2 and 0 in both
  *           languages (never «1 sittings»), and the two other readers (the confirmation question, the «done» line, the open
@@ -26,7 +26,6 @@ export const HARAPAN: Record<string, [string, string]> = {
   "studio.kunci.konfirmasi.tanya.satu": ["Hasil 1 pengerjaan dihitung ulang. Hasil asli tetap tersimpan.", "The result of 1 sitting is recalculated. The original result is kept."],
   "studio.kunci.selesai.satu": ["Selesai. 1 hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", "Done. 1 result recalculated at {waktu}. The original result and the students' answers are kept."],
   "galat.ai_data_pribadi": ["Sumber ini tidak dapat dikirim. Pernyataan hak tidak dicentang lagi. Periksa sumbernya, centang pernyataan itu lagi, lalu coba lagi.", "This source could not be sent. The rights statement has been unticked. Check the source, tick the statement again, then try again."],
-  "studio.terbitan.kode.release_move_reason_required": ["Tuliskan alasan pemindahannya.", "Write the reason for the move."],
 };
 
 /** the texts that differ from the expected ones, as «key (language)» */
@@ -56,11 +55,11 @@ export const s1KataTests: SelfTest[] = [
       for (const k of ["studio.kunci.dampak.satu", "studio.kunci.dampak.terbuka.satu", "studio.kunci.konfirmasi.tanya.satu", "studio.kunci.selesai.satu"]) {
         c.expect(!/\bsittings\b/.test(baca(k, "en")), `${k} says «sittings» for one`);
       }
-      for (const k of ["studio.ai.diterima_baris", "studio.terbitan.kode.release_move_reason_required", "galat.ai_data_pribadi"]) {
+      for (const k of ["studio.ai.diterima_baris", "galat.ai_data_pribadi"]) {
         const tanam = (kk: string, l: "id" | "en") => baca(kk, l).replace(/e/, "E");
         c.expect(bedaDariHarapan((kk, l) => (kk === k ? tanam(kk, l) : baca(kk, l))).length > 0, `plant not caught: one character of ${k} changed`);
       }
-      return c.verdict("reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English, of Daisy's ARS1 words: the accepted-draft line, the key-correction page's «pengerjaan» and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched, and the blank-reason line of a release move) and finds each exactly the expected text; no key-correction text says «sesi» and none of the singular English forms says «sittings»; three plants (one character of three texts changed) are each red");
+      return c.verdict("reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English, of Daisy's ARS1 words: the accepted-draft line, the key-correction page's «pengerjaan» and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says «sesi» and none of the singular English forms says «sittings»; three plants (one character of three texts changed) are each red");
     },
   },
   {

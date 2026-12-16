@@ -246,6 +246,8 @@ import { s1HakTests } from "./s1-hak.test";
 import { s1BentukTests } from "./s1-bentuk.test";
 import { s1TerbitTests } from "./s1-terbit.test";
 import { s1IsianTests } from "./s1-isian.test";
+import { s1AksiTests } from "./s1-aksi.test";
+import { s1NologTests } from "./s1-nolog.test";
 import { m1RingkasTests } from "./m1-ringkas.test";
 import { h1PagarTests } from "./h1-pagar.test";
 import { h1TautanTests } from "./h1-tautan.test";
@@ -2505,6 +2507,8 @@ export const staticTests: SelfTest[] = [
   ...s1BentukTests,
   ...s1TerbitTests,
   ...s1IsianTests,
+  ...s1AksiTests,
+  ...s1NologTests,
   ...m1RingkasTests,
   ...h1PagarTests,
   ...h1TautanTests,

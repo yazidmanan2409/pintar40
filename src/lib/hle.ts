@@ -1357,7 +1357,6 @@ export type HleEvent =
   | "studio.terbitan.kode.release_same_person"
   | "studio.terbitan.kode.release_not_ready"
   | "studio.terbitan.kode.release_reason_required"
-  | "studio.terbitan.kode.release_move_reason_required"
   | "studio.terbitan.kode.release_input_invalid"
   | "studio.terbitan.kode.release_failed"
   | "studio.paket.buat_terbitan"
@@ -6002,7 +6001,6 @@ const table: Table = {
   "studio.terbitan.kode.release_same_person": { default: "Penyusun paket tidak bisa mengunci terbitannya sendiri. Minta rekan yang lain.", en: "The author of a package cannot lock its own release. Ask a colleague." },
   "studio.terbitan.kode.release_not_ready": { default: "Paket ini belum siap terbit. Selesaikan temuan yang tercantum di halaman ini.", en: "This package is not ready to publish. Resolve the findings listed on this page." },
   "studio.terbitan.kode.release_reason_required": { default: "Tuliskan alasan penarikan.", en: "Write the reason for the withdrawal." },
-  "studio.terbitan.kode.release_move_reason_required": { default: "Tuliskan alasan pemindahannya.", en: "Write the reason for the move." },
   "studio.terbitan.kode.release_input_invalid": { default: "Terbitan atau paket tidak dikenali.", en: "The release or package was not recognised." },
   "studio.terbitan.kode.release_failed": { default: "Langkah ini belum berhasil. Coba lagi sebentar lagi.", en: "This step did not go through. Try again in a moment." },
   "studio.paket.buat_terbitan": { default: "Buat terbitan", en: "Create release" },

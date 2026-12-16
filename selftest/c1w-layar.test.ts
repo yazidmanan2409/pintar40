@@ -628,7 +628,7 @@ export const c1wLayarTests: SelfTest[] = [
         c.expect(teks(a1).includes("Perbaikan kunci menunggu konfirmasi") && new RegExp(`href="/studio/tinjau/kunci/${koreksi}"`).test(a1), "the queue does not list the waiting correction");
         const k1 = await (await kadep.halaman(`/studio/tinjau/kunci/${koreksi}`)).text();
         c.expect(/data-kunci-lama="">B</.test(tersusun(k1)) && /data-kunci-baru="">A</.test(tersusun(k1)) && teks(k1).includes(ALASAN) && /<dialog\b[^>]*class="pin-dialog"/.test(tersusun(k1))
-          && teks(k1).includes("Hasil 1 sesi dihitung ulang. Hasil asli tetap tersimpan."), "the second person's page lacks the keys side by side, the reason or the dialog's sentence");
+          && teks(k1).includes("Hasil 1 pengerjaan dihitung ulang. Hasil asli tetap tersimpan."), "the second person's page lacks the keys side by side, the reason or the dialog's sentence");
         const fk = formDengan(k1, "data-kunci-tegaskan", {});
         if (c.expect(typeof fk !== "string", `the confirmation's form: ${fk}`)) {
           const rk = await kadep.kirim(`/studio/tinjau/kunci/${koreksi}`, { form: fk as Record<string, string> });
@@ -681,7 +681,7 @@ export const c1wLayarTests: SelfTest[] = [
         return c.verdict("«a wrong key, found and corrected», through the running app with no engineer: the author writes the question's key (mistyped) in the editor; the head of "
           + "department approves and locks, the admin publishes; the class sits (the learner answers the truly right option, sealed 50%); the content owner opens «Kunci "
           + "jawaban keliru?» and walks the three steps, step 2 giving the exact counts and the learner by name; she sees «Menunggu konfirmasi orang kedua» and, on the "
-          + "second person's page, only her sentence; the head of department finds it in «Antrean Tinjauan», confirms through the dialog («Hasil 1 sesi dihitung ulang…») "
+          + "second person's page, only her sentence; the head of department finds it in «Antrean Tinjauan», confirms through the dialog («Hasil 1 pengerjaan dihitung ulang…») "
           + "and reads «Selesai. 1 hasil dihitung ulang…»; the sitting keeps its sealed 50% and gains one result in force, 100%; the teacher's report shows 100% with the "
           + "note and the correction's reason; the learner's result page (an Uji Penguasaan, counts only) shows «2 dari 2 soal dijawab tepat» as current, marked corrected, with no percentage; the class's assignment is on the corrected release");
       } finally {

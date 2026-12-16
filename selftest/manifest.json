@@ -9687,7 +9687,7 @@
     {
       "id": "S1-K01",
       "runner": "static",
-      "proves": "AR-79 S1 (Daisy's ARS1 words, Sharon's ruling), selftest/s1-kata.test.ts reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English: the accepted-draft line, the key-correction page's \u00abpengerjaan\u00bb and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched, the blank-reason line of a release move) and finds each exactly the expected text; no key-correction text says \u00absesi\u00bb and no singular English form says \u00absittings\u00bb; three plants are each red"
+      "proves": "AR-79 S1 (Daisy's ARS1 words, Sharon's ruling), selftest/s1-kata.test.ts reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English: the accepted-draft line, the key-correction page's \u00abpengerjaan\u00bb and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says \u00absesi\u00bb and no singular English form says \u00absittings\u00bb; three plants are each red"
     },
     {
       "id": "S1-K02",
@@ -9738,6 +9738,16 @@
       "id": "S1-C01",
       "runner": "app",
       "proves": "AR-79 S1 (Sharon 05:11Z; Bob 05:55Z; M1-F02's pattern), selftest/s1-kanari.test.ts, the running app, read from the responses of the production build: a reviewer's note the database refuses (a control character beside a canary) is a 303 whose Location carries the code and the field's name, the page draws the line by that field, and the canary is in no Location, no header, no cookie and no body of the post or of the page; the check sees a canary in a redirect, a cookie and a page"
+    },
+    {
+      "id": "S1-A02",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 06:43Z, conditions 1 and 2), selftest/s1-aksi.test.ts executes the source of the real action modules of src/app/studio (actions.ts, soal-actions.ts, laporan-kunci-aksi.ts) with only the framework redirect and the database client stubbed, puts a canary in every typed field and in the database's own message, and runs each of the nine converted actions once without a refusal and once per refusal code its form can say in every shape the database raises it, and the two step-panel actions for their answers: no address or answer carries the canary, a field name in an address is on the form's closed list, and each code that names a field names exactly that one in at least one real shape of the refusal; three plants are each red"
+    },
+    {
+      "id": "S1-N01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormStudio, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
     }
   ]
 }

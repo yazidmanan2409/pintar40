@@ -8,7 +8,7 @@
  *           paths (BarisSesi's form, MenuAkun and KeluarSemua after a signed-out answer). Plants: the empty-owner rule taken out, the clear removed, the
  *           foreign-owner test taken out, the check moved after the restore, a sign-out path without the clear.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 import { Checks, type SelfTest } from "./lib";
@@ -58,6 +58,18 @@ export function periksaIsian(isian: string, simpan: string, jalur: Record<string
   return salah;
 }
 
+const jalan = (d: string): string[] => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? jalan(f) : /\.tsx?$/.test(n) ? [f] : []; });
+/** every way out of the app in src: a sign-out form carries the clear, a call to the sign-out-of-every-device route clears after it, and the only server-side sign-outs go through src/lib/keluar.ts */
+export function periksaJalurKeluar(berkas: Record<string, string>): string[] {
+  const salah: string[] = [];
+  for (const [f, src] of Object.entries(berkas)) {
+    for (const m of src.matchAll(/<form action="\/keluar" method="post"[^>]*>\s*([\s\S]{0,120})/g)) if (!/^<BersihkanIsian \/>/.test(m[1]!)) salah.push(`${f}: a sign-out form without the clear`);
+    if (/fetch\("\/api\/sesi\/keluar-semua"/.test(src) && !/hapusSemuaIsian\(window\.sessionStorage\)/.test(src)) salah.push(`${f}: a sign-out of every device without the clear`);
+    if (f !== "src/lib/keluar.ts" && /\.auth\.signOut\(|\bsignOut\(/.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ""))) salah.push(`${f}: a sign-out that does not go through src/lib/keluar.ts`);
+  }
+  return salah;
+}
+
 const baca = (root: string, f: string) => readFileSync(join(root, f), "utf8");
 
 export const s1IsianTests: SelfTest[] = [
@@ -74,6 +86,9 @@ export const s1IsianTests: SelfTest[] = [
         "KeluarSemua": baca(repoRoot, "src/components/sesi/KeluarSemua.tsx"),
       };
       const nyata = periksaIsian(isian, simpan, jalur);
+      const semua: Record<string, string> = {};
+      for (const f of jalan(join(repoRoot, "src"))) semua[f.replace(repoRoot + "/", "")] = readFileSync(f, "utf8");
+      nyata.push(...periksaJalurKeluar(semua));
       c.expect(nyata.length === 0, nyata.join("; "));
       if (nyata.length > 0) return c.verdict("");
       const tanam: Array<[string, () => string[]]> = [
@@ -87,7 +102,10 @@ export const s1IsianTests: SelfTest[] = [
         ["KeluarSemua without the clear", () => periksaIsian(isian, simpan, { ...jalur, KeluarSemua: jalur.KeluarSemua.replace("hapusSemuaIsian(window.sessionStorage)", "0") })],
       ];
       for (const [kata, f] of tanam) c.expect(f().length > 0, `plant not caught: ${kata}`);
-      return c.verdict("executes the source of src/lib/isian.ts (compiled in memory) and reads SimpanIsian, BarisSesi, MenuAkun and KeluarSemua: an empty owner matches nothing and keeps nothing, another owner's entry is never restored, the clear empties every kept entry and only those, another owner's (or an unreadable) entry is found and a page with no viewer finds nothing; the different-owner check comes before anything is read back or restored; the sign-out form and both sign-out-of-every-device paths clear; eight plants are each red");
+      const lay = "src/components/sesi/LayarTerkunci.tsx";
+      c.expect(periksaJalurKeluar({ ...semua, [lay]: semua[lay]!.replace("<BersihkanIsian />", "") }).length > 0, "plant not caught: another sign-out form without the clear");
+      c.expect(periksaJalurKeluar({ ...semua, "src/app/x.ts": "await supabase.auth.signOut({ scope: 'local' });" }).length > 0, "plant not caught: a sign-out outside keluar.ts");
+      return c.verdict("executes the source of src/lib/isian.ts (compiled in memory) and reads SimpanIsian, BarisSesi, MenuAkun and KeluarSemua: an empty owner matches nothing and keeps nothing, another owner's entry is never restored, the clear empties every kept entry and only those, another owner's (or an unreadable) entry is found and a page with no viewer finds nothing; the different-owner check comes before anything is read back or restored; the sign-out form and both sign-out-of-every-device paths clear; ten plants are each red; every sign-out form in src carries the clear and no server-side sign-out is outside src/lib/keluar.ts");
     },
   },
 ];
