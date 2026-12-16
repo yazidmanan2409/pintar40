@@ -83,7 +83,7 @@ export const m1FormTests: SelfTest[] = [
         const lokasi = r.headers.get("location") ?? "";
         c.expect(r.status === 303 && kodeDari(lokasi) === `ISIAN_${bidang}` && lokasi === `${HALAMAN}?kode=ISIAN_${bidang}`, `${nama}: ${r.status} ${lokasi}`);
         c.expect(ms >= 780, `${nama}: answered in ${ms} ms, under the fixed wait`);
-        const kunci = bidang === "IDENTITAS" ? "buka_kembali.galat.identitas" : "buka_kembali.galat.pesan";
+        const kunci = bidang === "IDENTITAS" ? "buka_kembali.galat.isian_identitas" : "buka_kembali.galat.isian_pesan";
         for (const locale of ["id", "en"] as const) {
           const h = await ambilHalaman(asal, lokasi, locale);
           c.expect(h.status === 200, `${nama} (${locale}): the page answered ${h.status}`);
@@ -107,7 +107,7 @@ export const m1FormTests: SelfTest[] = [
       c.expect(kodeDari(p3.r.headers.get("location") ?? "") === "ISIAN_IDENTITAS", `a refused input from a paced address does not say its field's code: ${p3.r.headers.get("location")}`);
       // plants of the page predicate: each defect turns it red
       const baik = (await ambilHalaman(asal, `${HALAMAN}?kode=ISIAN_PESAN`, "id")).html;
-      const sam = kalimat("buka_kembali.galat.pesan", "id");
+      const sam = kalimat("buka_kembali.galat.isian_pesan", "id");
       for (const [kata, ubah] of [
         ["no line", (h: string) => h.replace('id="bk-pesan-galat"', 'id="lain"')],
         ["the field not invalid", (h: string) => h.replace('aria-invalid="true"', "")],

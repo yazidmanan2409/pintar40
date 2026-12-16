@@ -45,12 +45,12 @@ export default async function BukaKembali({ searchParams }: { searchParams: Prom
                 <label htmlFor="bk-identitas">{s("buka_kembali.identitas")}</label>
                 <input id="bk-identitas" name="identitas" className="pin-input" required maxLength={254} autoComplete="username"
                   aria-invalid={salahIdentitas || undefined} aria-describedby={salahIdentitas ? "bk-identitas-galat" : undefined} autoFocus={salahIdentitas} />
-                {salahIdentitas ? <GarisBidang id="bk-identitas-galat">{s("buka_kembali.galat.identitas")}</GarisBidang> : null}
+                {salahIdentitas ? <GarisBidang id="bk-identitas-galat">{s("buka_kembali.galat.isian_identitas")}</GarisBidang> : null}
                 <label htmlFor="bk-pesan">{s("buka_kembali.pesan")}</label>
                 <p className="pin-meta" id="bk-pesan-arti">{s("buka_kembali.pesan_arti")}</p>
                 <textarea id="bk-pesan" name="pesan" className="pin-input" rows={4} required minLength={10} maxLength={500}
                   aria-invalid={salahPesan || undefined} aria-describedby={salahPesan ? "bk-pesan-arti bk-pesan-galat" : "bk-pesan-arti"} autoFocus={salahPesan} />
-                {salahPesan ? <GarisBidang id="bk-pesan-galat">{s("buka_kembali.galat.pesan")}</GarisBidang> : null}
+                {salahPesan ? <GarisBidang id="bk-pesan-galat">{s("buka_kembali.galat.isian_pesan")}</GarisBidang> : null}
                 {/* R-26 item 1 (ruling 75): says «Mengirim…» at once and posts once on a double press; Back restores it */}
                 <TombolKirim asli className="pin-btn pin-primary" sibuk={s("tombol.mengirim")}>{s("buka_kembali.kirim")}</TombolKirim>
                 {/* Daisy (bcecb425, B5): a refused request keeps what the person typed (CR-84's one-press keep, this tab only);

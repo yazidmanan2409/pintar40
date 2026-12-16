@@ -272,10 +272,11 @@ export const zUxStaticTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const route = buang(readFileSync(join(repoRoot, "src", "app", "api", "masuk", "buka-kembali", "kirim", "route.ts"), "utf8"));
-      const periksa = route.indexOf("isianBukaKembaliSah(identitas, pesan)"), pace = route.indexOf('rpc("code_request_pace"');
+      const periksa = route.indexOf("bidangIsianBukaKembali(identitas, pesan)"), pace = route.indexOf('rpc("code_request_pace"');
       c.expect(periksa >= 0 && pace >= 0 && periksa < pace, "the reopening route uses the network's pace before it checks the input (S-12)");
-      c.expect(/if \(!isianBukaKembaliSah\(identitas, pesan\)\) \{\s*await tunggu0\(\);\s*return kembali\(\{ kode: "ISIAN" \}\);\s*\}/.test(route),
-        "a refused input is not answered as the input's own line (ISIAN), after the same fixed wait");
+      // RESTATED (M1-r1, flagged to Sharon): a refused input answers the field's own code (ISIAN_IDENTITAS or ISIAN_PESAN), each after the same fixed wait
+      c.expect(/if \(bidang === "IDENTITAS"\) \{\s*await tunggu0\(\);\s*return kembali\(\{ kode: "ISIAN_IDENTITAS" \}\);\s*\}\s*if \(bidang === "PESAN"\) \{\s*await tunggu0\(\);\s*return kembali\(\{ kode: "ISIAN_PESAN" \}\);\s*\}/.test(route),
+        "a refused input is not answered as the field's own line (ISIAN_IDENTITAS / ISIAN_PESAN), after the same fixed wait");
       // the check is minta_buka_kembali's own, so it never refuses what the database would take (spaces-only btrim, characters)
       const modul = join(repoRoot, "src", "lib", "buka-kembali.ts");
       if (!c.expect(existsSync(modul), "src/lib/buka-kembali.ts (the route's input check) does not exist")) return c.verdict("");
@@ -287,7 +288,7 @@ export const zUxStaticTests: SelfTest[] = [
         ["x".repeat(254), "Saya ingin kembali.", true],
       ];
       for (const [i, m, mau] of kasus) c.expect(sah(i, m) === mau, `isianBukaKembaliSah(${JSON.stringify(i.slice(0, 12))}, ${JSON.stringify(m.slice(0, 16))}) is ${!mau}, not ${mau}`);
-      return c.verdict("reads the reopening route's source file: the input is checked (isianBukaKembaliSah) before code_request_pace, and a refused input answers ISIAN after the same fixed wait; executes the check on twelve inputs, matching minta_buka_kembali's own rule (spaces-only btrim, characters not code units)");
+      return c.verdict("reads the reopening route's source file: the input is checked (isianBukaKembaliSah) before code_request_pace, and a refused input answers its field's own code after the same fixed wait; executes the check on twelve inputs, matching minta_buka_kembali's own rule (spaces-only btrim, characters not code units)");
     },
   },
   {
@@ -1016,7 +1017,9 @@ export const zUxAppTests: SelfTest[] = [
       const { randomBytes } = await import("node:crypto");
       const asal = ctx.appUrl!;
       const ke = (r: Response) => r.headers.get("location") ?? "";
-      const isian = t("buka_kembali.galat.isian", "public", { locale: "id" });
+      // RESTATED (M1-r1, flagged to Sharon): a refused input is now said by the field's own line (ISIAN_PESAN / ISIAN_IDENTITAS, drawn by the field), not by one top line for both
+      const isianPesan = t("buka_kembali.galat.isian_pesan", "public", { locale: "id" });
+      const isianIdentitas = t("buka_kembali.galat.isian_identitas", "public", { locale: "id" });
       const tunggu = t("buka_kembali.galat.tunggu", "public", { locale: "id" });
       // ISOLATION (the 8678de21 run): the reopening route is paced per client address (code_request_pace), so this test
       // posts from 192.0.2.0/24 (TEST-NET-1), its own range: ipUji (every other test's address) never draws it, nor twice
@@ -1030,12 +1033,12 @@ export const zUxAppTests: SelfTest[] = [
         const salah: string[] = [];
         const k = new Komputer(asal, alamat);
         // a refused input, twice from one address: each is said as the input's own line, and neither uses the pace
-        for (const [apa, form] of [["a message of spaces and 6 letters", { identitas: "seseorang@local.invalid", pesan: "    pendek    " }],
-          ["no identity", { identitas: "   ", pesan: "Saya ingin kembali mengajar di sekolah ini." }]] as const) {
+        for (const [apa, form, kodeBidang, kalimatBidang] of [["a message of spaces and 6 letters", { identitas: "seseorang@local.invalid", pesan: "    pendek    " }, "ISIAN_PESAN", isianPesan],
+          ["no identity", { identitas: "   ", pesan: "Saya ingin kembali mengajar di sekolah ini." }, "ISIAN_IDENTITAS", isianIdentitas]] as const) {
           const r = await k.kirim("/masuk/buka-kembali/kirim", { form: { ...form } });
-          if (!(r.status === 303 && /kode=ISIAN/.test(ke(r)))) salah.push(`${apa}: answered ${r.status} ${ke(r)}, not the input's own line (kode=ISIAN)`);
+          if (!(r.status === 303 && new RegExp(`kode=${kodeBidang}$`).test(ke(r)))) salah.push(`${apa}: answered ${r.status} ${ke(r)}, not the input's own line (kode=${kodeBidang})`);
           const h = await (await k.halaman(ke(r))).text();
-          if (!(h.includes(isian) && !h.includes(tunggu))) salah.push(`${apa}: the page does not say the input's own line, or says «a request was just sent»`);
+          if (!(h.includes(kalimatBidang) && !h.includes(tunggu))) salah.push(`${apa}: the page does not say the input's own line, or says «a request was just sent»`);
         }
         // the pace still holds for requests the database takes: the first is sent, the second at once is paced
         const r1 = await k.kirim("/masuk/buka-kembali/kirim", { form: { identitas: `tiada-s12-${Date.now()}@local.invalid`, pesan } });
@@ -1052,7 +1055,7 @@ export const zUxAppTests: SelfTest[] = [
       const tertanam = await jalankan(lain);
       c.expect(tertanam.some((m) => m.startsWith("a well-formed request after two refused ones was not sent")),
         `the plant (this test given another test's address, just paced) did not turn it red: ${JSON.stringify(tertanam)}`);
-      return c.verdict("posts to the running app's reopening route from its own address in 192.0.2.0/24, which ipUji (2000 draws, none repeated) never gives another test: a message of spaces and six letters, then an empty identity, each answer kode=ISIAN and the page says buka_kembali.galat.isian, never «a request was just sent»; neither used the pace, so a well-formed request then is sent (hasil=terkirim), and a second at once is still paced (kode=TUNGGU). The plant, the same test given an address another test has just been paced on, turns it red");
+      return c.verdict("posts to the running app's reopening route from its own address in 192.0.2.0/24, which ipUji (2000 draws, none repeated) never gives another test: a message of spaces and six letters, then an empty identity, each answer its field's own code (ISIAN_PESAN, ISIAN_IDENTITAS) and the page says that field's line (buka_kembali.galat.isian_pesan, buka_kembali.galat.isian_identitas), never «a request was just sent»; neither used the pace, so a well-formed request then is sent (hasil=terkirim), and a second at once is still paced (kode=TUNGGU). The plant, the same test given an address another test has just been paced on, turns it red");
     },
   },
   {

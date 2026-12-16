@@ -9678,6 +9678,11 @@
       "id": "M1-F02",
       "runner": "app",
       "proves": "AR-79 M1 (Sharon's pre-review 5.4), selftest/m1-form.test.ts, over HTTP against the running app, reads the route's every Location, header (set-cookie included) and body of the reopening door's answer and of the page it redirects to, for a valid post and for each field's refusal: what was typed is in none of them and neither answer is cacheable; three plants (the identity in the redirect, in a cookie, in the page) are each red"
+    },
+    {
+      "id": "M1-D01",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 6), selftest/m1-ringkas.test.ts reads the copy table src/lib/hle.ts and digests every entry (ID and EN) of the families lupa., masuk., buka_kembali. and aktifkan. (PIN-recovery statuses, sign-in's static non-match lines, the four reopening lines, code requests and activation codes) and finds the digest and count equal to those of main 710b5148, the tree before M1, apart from the two named new entries; two plants (one character changed, one entry removed) are each red"
     }
   ]
 }
