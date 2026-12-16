@@ -7,7 +7,7 @@ import { adalahBagian, alamatBagian } from "@/lib/bagian-konfigurasi";
 import { supabaseServer } from "@/lib/supabase/server";
 import { adaAdminSekolah, akarSekolah, calonAdminPertama, orangSekolah } from "@/lib/admin-pertama";
 import { kodeGalatStruktur, rujukanGalat, type HasilStruktur } from "@/lib/struktur-kontrak";
-import { kodeAntarSekolah, kodeGalat, queryHasil, type HasilAksi } from "@/lib/galat-kontrak";
+import { kodeAntarSekolah, kodeGalat, queryHasil, type HasilAksi, catatGalat } from "@/lib/galat-kontrak";
 import { bacaPersen } from "@/lib/batas-ketuntasan";
 import { ALASAN_LAINNYA_MAKS, KONFIRMASI_HENTIKAN, kodeAlasan, waktuSekolah } from "@/lib/pemeliharaan-kontrak";
 import { batasHari } from "@/lib/hle";
@@ -49,7 +49,7 @@ function ditolak(fn: string, error: { code?: string | null; message?: string | n
   const kode = kodeGalat(error);
   if (kode !== "ACTION_FAILED") return { ok: false, kode };
   const ref = rujukanGalat();
-  console.error(`[konfigurasi ${ref}] ${fn} failed`, error?.code, error?.message);
+  catatGalat("konfigurasi", ref, fn, error);
   return { ok: false, kode, ref };
 }
 
@@ -543,7 +543,7 @@ async function struktur(fn: string, args: Record<string, string | boolean | null
     const code = kodeGalatStruktur(error);
     if (code !== "STRUCTURE_FAILED") return { ok: false, code };
     const ref = rujukanGalat();
-    console.error(`[struktur ${ref}] ${fn} failed`, error?.code, error?.message);
+    catatGalat("struktur", ref, fn, error);
     return { ok: false, code, ref };
   }
   revalidatePath("/konfigurasi", "layout");

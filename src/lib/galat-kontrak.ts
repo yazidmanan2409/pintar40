@@ -499,9 +499,9 @@ export function asalHasil(v: unknown): string | null {
  * database's code and, for a constraint violation only, the constraint's NAME: never the message (it can name a value that was typed), nor the details, the
  * hint, the stack or the error object. Every Studio failure log goes through it.
  */
-export function catatGalat(label: string, ref: string, fn: string, error: { code?: string | null; message?: string | null } | null | undefined): void {
+export function catatGalat(label: string, ref: string | null, fn: string, error: { code?: string | null; message?: string | null } | null | undefined): void {
   const kendala = /constraint "([^"]+)"/.exec(String(error?.message ?? ""))?.[1];
-  console.error(`[${label} ${ref}] ${fn} failed`, error?.code ?? "", kendala ? `constraint ${kendala}` : "");
+  console.error(`[${ref ? `${label} ${ref}` : label}] ${fn} failed`, error?.code ?? "", kendala ? `constraint ${kendala}` : "");
 }
 
 export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?: string): URLSearchParams {

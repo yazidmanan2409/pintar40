@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { supabaseServer } from "@/lib/supabase/server";
 import { adalahCookieSesi } from "@/lib/sesi";
 import { bacaDaftarKelola, bacaStatusSaya, STATUS_KOSONG, type DaftarKelola, type StatusSaya } from "@/lib/pemeliharaan-kontrak";
+import { catatGalat } from "@/lib/galat-kontrak";
 
 export * from "@/lib/pemeliharaan-kontrak";
 
@@ -21,7 +22,7 @@ export async function statusSaya(): Promise<StatusSaya> {
       // a shared computer's locked or ended session (BOB-29, PT423/PT401) reads nothing until it is opened: expected,
       // so not logged; its page is the lock screen or the sign-in, which say what they need to
       if (error.code !== "PT423" && error.code !== "PT401") {
-        console.error("[pemeliharaan] pintar_status_saya failed", error.code, error.message);
+        catatGalat("pemeliharaan", null, "pintar_status_saya", error);
       }
       return STATUS_KOSONG;
     }
@@ -42,7 +43,7 @@ export async function daftarKelola(halaman: { jendela?: number; pengumuman?: num
     p_hal_jendela: halaman.jendela ?? 1, p_hal_pengumuman: halaman.pengumuman ?? 1, p_sekolah: halaman.sekolah ?? null,
   });
   if (error) {
-    console.error("[pemeliharaan] maintenance_list failed", error.code, error.message);
+    catatGalat("pemeliharaan", null, "maintenance_list", error);
     return null;
   }
   return bacaDaftarKelola(data);

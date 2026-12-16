@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect, RedirectType } from "next/navigation";
 import { alamatBagian } from "@/lib/bagian-konfigurasi";
 import { supabaseServer } from "@/lib/supabase/server";
-import { rujukan } from "@/lib/galat-kontrak";
+import { rujukan, catatGalat } from "@/lib/galat-kontrak";
 import { halamanLaporan, kodeGalatLaporan, rujukanLaporan } from "@/lib/lapor-masalah-kontrak";
 
 /**
@@ -38,7 +38,7 @@ export async function kirimLaporanAksi(fd: FormData): Promise<void> {
     const kode = kodeGalatLaporan(error);
     if (kode !== "REPORT_FAILED") balik({ kode });
     const r = rujukan();
-    console.error(`[lapor ${r}] submit_support_report failed`, error.code, error.message);
+    catatGalat("lapor", r, "submit_support_report", error);
     balik({ kode, rujukan: r });
   }
   revalidatePath("/lapor/saya");
@@ -65,7 +65,7 @@ export async function pindahkanLaporanAksi(fd: FormData): Promise<void> {
   const { error } = await supabase.rpc("move_support_report", { p_report: laporan, p_status: status, p_next_step: langkah });
   if (error) {
     const kode = kodeGalatLaporan(error);
-    if (kode === "REPORT_FAILED") console.error("[lapor] move_support_report failed", error.code, error.message);
+    if (kode === "REPORT_FAILED") catatGalat("lapor", null, "move_support_report", error);
     balik({ lapor: kode });
   }
   revalidatePath("/konfigurasi");
