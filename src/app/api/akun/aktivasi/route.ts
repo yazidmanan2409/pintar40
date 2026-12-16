@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
 import { cardEmail, deriveCardSecret } from "@/lib/card";
-import { rujukan } from "@/lib/galat-kontrak";
+import { catatGalat, rujukan } from "@/lib/galat-kontrak";
 import { sasaranDalamKonteks, sekolahOrang } from "@/lib/konteks-server";
 import { galatBuat } from "@/components/aktivasi/hasil";
 
@@ -120,13 +120,13 @@ export async function POST(request: Request) {
  */
 function refused(fn: string, error: { code?: string | null; message?: string | null } | null) {
   const ref = rujukan();
-  console.error(`[aktivasi ${ref}] ${fn} refused`, error?.code, error?.message);
+  catatGalat("aktivasi", ref, fn, error);
   return jawab({ status: 403, body: { ok: false, error: "refused", ref } });
 }
 
 function gagalBuat(created: { code?: string | null; status?: number; message?: string | null }) {
   const ref = rujukan();
-  console.error(`[aktivasi ${ref}] auth.admin.createUser failed`, created.code ?? created.status, created.message);
+  catatGalat("aktivasi", ref, "auth.admin.createUser", { code: created.code ?? String(created.status ?? ""), message: created.message });
   // S-15: an address already registered is said apart from an outage or a limit (galatBuat)
   return jawab({ status: 409, body: { ok: false, error: galatBuat(created), ref } });
 }
