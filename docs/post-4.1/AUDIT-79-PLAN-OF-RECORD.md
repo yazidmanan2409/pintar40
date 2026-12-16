@@ -4639,3 +4639,4 @@ Each unit's step 0 pins the affected pages, shared callers, expected behaviour a
 - Missing locale in Studio: NONE left on main (her read); a dead export s in src/app/studio/_lib.ts:20. Step 0 confirms; the owner's «both languages» check then covers the new and changed keys.
 - Carry 17 (typed /studio/pratinjau without ?kanonik=1) uses the existing refusal line.
 - Refusal lines: she needs the code-to-field list from Second Eye's step-0 map, then words any missing line the same day.
+- 04:41Z Z-UX S1 routes confirmed on e9df266c (12 files unchanged); walk plan draft 23e6cea5 (S1-A..D per language). S1-A reshaped to the owner's one author journey. Open to Second Eye's step 0: an accept-able AI draft in the walk world (stub harness or pre-ingested fixture), and the persona for kanonik, integritas and tinjau. L-144: observation only, not S1 scope.
