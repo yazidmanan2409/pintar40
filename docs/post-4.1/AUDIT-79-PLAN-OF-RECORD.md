@@ -4898,3 +4898,6 @@ Journeys run 49898945213, job A («every role's screens in the seeded world», 1
 
 ### 17 Dec 20:50Z · Docker Hub pulls failing across workflows (Bob)
 Same fault now in the PR ci selftest job (153787241360, run 49897860018 on 87dc601d): «docker: Error response from daemon: authentication required - incorrect username or password», exit 125, while starting the mailpit sink, before any test body. Together with both journeys jobs (20:37-20:40Z, «toomanyrequests: Rate exceeded»), this is an external registry fault, not L1. The 87dc601d head is superseded anyway by Sharon's one-line fix. If the next head hits it again, the durable fix (pulling the mailpit image from another registry or caching it) is a workflow change for the owner's approval.
+
+### 17 Dec · Restricted messages: summaries only (owner)
+Owner decision: restricted messages carry only summaries, section numbers and record IDs; the owner writes full restricted entries into KB-A himself. Accepted consequence: future restricted records may be less detailed than today's. KB-A first content: material already in the public records, copied in by the owner, then reduced in the public versions by new commits.
