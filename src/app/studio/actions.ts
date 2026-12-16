@@ -47,7 +47,7 @@ function ditolak(fn: string, error: { code?: string | null; details?: string | n
                  kode: KodeGalat | KodeKonten = kodeGalat(error)): HasilAksi {
   if (kode !== "ACTION_FAILED") return { ok: false, kode };
   const ref = rujukan();
-  console.error(`[studio ${ref}] ${fn} failed`, error?.code, error?.message);
+  console.error(`[studio ${ref}] ${fn} failed`, error?.code);
   return { ok: false, kode, ref };
 }
 
@@ -206,7 +206,7 @@ function gagalTerbitan(fn: string, error: { code?: string | null; details?: stri
   const code = kodeGalatTerbitan(error);
   if (code !== "RELEASE_FAILED") return { ok: false, code, release };
   const ref = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "0");
-  console.error(`[terbitan ${ref}] ${fn} failed`, error?.code, error?.message);
+  console.error(`[terbitan ${ref}] ${fn} failed`, error?.code);
   return { ok: false, code, release, ref };
 }
 
@@ -440,7 +440,7 @@ function gagal(fn: string, error: { code?: string | null; details?: string | nul
   const code = kodeGalatPaket(error);
   if (code !== "PACKAGE_FAILED") return { ok: false, code };
   const ref = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "0");
-  console.error(`[paket ${ref}] ${fn} failed`, error?.code, error?.message);
+  console.error(`[paket ${ref}] ${fn} failed`, error?.code);
   return { ok: false, code, ref };
 }
 

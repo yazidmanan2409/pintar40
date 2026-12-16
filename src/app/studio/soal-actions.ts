@@ -28,7 +28,7 @@ const pelajaranDari = (fd: FormData) => (/^[1-9]\d{0,3}$/.test(str(fd, "pelajara
 
 function catat(fn: string, e: { code?: string | null; message?: string | null } | null): string {
   const ref = rujukan();
-  console.error(`[studio ${ref}] ${fn} failed`, e?.code, e?.message);
+  console.error(`[studio ${ref}] ${fn} failed`, e?.code);
   return ref;
 }
 

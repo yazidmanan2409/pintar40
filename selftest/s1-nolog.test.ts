@@ -18,6 +18,9 @@ export const BERKAS = [
 const TERLARANG = /\b(fd|str\(|num\(|alamat|redirect|url|Location|tulis|alasan|catatan|isi|judul|sebab|keputusan|nilai|body)\b|fd\.get|formData/i;
 const PANGGILAN = /\b(console\.[a-z]+|logger\.[a-z]+|log\.(?:info|warn|error|debug)|throw new \w*Error)\(/g;
 
+/** a log of the database's own message: its text can carry what was typed (a constraint's or an rpc's message names values), so only its code may be logged */
+const PESAN_DB = /\b(?:error|e|created)\??\.message\b/;
+
 export function periksaLog(berkas: Record<string, string>): string[] {
   const salah: string[] = [];
   for (const [f, mentah] of Object.entries(berkas)) {
@@ -27,6 +30,7 @@ export function periksaLog(berkas: Record<string, string>): string[] {
       let dalam = 1, i = m.index! + m[0].length;
       while (i < src.length && dalam > 0) { const k = src[i++]; if (k === "(") dalam++; else if (k === ")") dalam--; }
       const arg = src.slice(m.index! + m[0].length, i - 1);
+      if (m[1]!.startsWith("console") && PESAN_DB.test(arg) && f.startsWith("src/app/studio/")) salah.push(`${f}: ${m[1]}(${arg.replace(/\s+/g, " ").slice(0, 60)}…) logs the database's own message`);
       if (TERLARANG.test(arg)) salah.push(`${f}: ${m[1]}(${arg.replace(/\s+/g, " ").slice(0, 60)}…) is built from a typed value or the address`);
     }
   }
@@ -54,8 +58,10 @@ export const s1NologTests: SelfTest[] = [
         if (!berkas[f]!.includes(titik)) throw new Error(`PLANT_MISSED: ${kata}`);
         c.expect(periksaLog({ ...berkas, [f]: berkas[f]!.replace(titik, titik + sisip[n]!) }).length > 0, `plant not caught: ${kata}`);
       });
+      const pesan = "src/app/studio/actions.ts";
+      c.expect(periksaLog({ ...berkas, [pesan]: berkas[pesan]!.replace("failed`, error?.code);", "failed`, error?.code, error?.message);") }).length > 0, "plant not caught: the database's own message put back in a log");
       c.expect(periksaLog({ x: 'logger.info(`saved ${nilai}`)' }).length > 0 && periksaLog({ x: 'console.error("[studio] failed", error?.code)' }).length === 0, "the control: a logger call with a typed value is caught and a log of an error code is not");
-      return c.verdict("reads the source of the converted action files, the shared address builder and the files that keep typed text: no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants (a field logged, the address logged, a throw built from a field) and a control are each red");
+      return c.verdict("reads the source of the converted action files, the shared address builder and the files that keep typed text: no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants (a field logged, the address logged, a throw built from a field), a fourth (the database's own message put back in a log: a log of the code only is allowed) and a control are each red");
     },
   },
 ];
