@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { kunciKode } from "@/lib/galat-kontrak";
 import { kunciKodeKoreksi, type KodeKoreksi } from "@/lib/soal-kontrak";
+import { kunciKodeCatatan, type KodeCatatan } from "@/lib/catatan-kontrak";
 import { idBidang, idGalat, type HasilBentuk } from "@/lib/bentuk";
 import BarisHasil from "@/components/BarisHasil";
 import GarisBidang from "@/components/bentuk/GarisBidang";
@@ -29,7 +30,7 @@ const useStudio = () => {
 };
 
 /** which family of codes the form's refusals come from: the sentence of a code is its family's (a fixed key of the copy table) */
-export type KamusKode = "umum" | "koreksi";
+export type KamusKode = "umum" | "koreksi" | "catatan";
 
 export default function FormStudio({ aksi, awalan, locale, khusus, kamus = "umum", id, className, data, children }: {
   aksi: (prev: HasilBentuk, fd: FormData) => Promise<HasilBentuk>;
@@ -45,7 +46,8 @@ export default function FormStudio({ aksi, awalan, locale, khusus, kamus = "umum
   data?: Record<string, string>;
   children: ReactNode;
 }) {
-  const kunci = (kode: string): HleEvent => (kamus === "koreksi" && kode.startsWith("CORRECTION_") ? kunciKodeKoreksi(kode as KodeKoreksi) : kunciKode(kode));
+  const kunci = (kode: string): HleEvent => (kamus === "koreksi" && kode.startsWith("CORRECTION_") ? kunciKodeKoreksi(kode as KodeKoreksi)
+    : kamus === "catatan" && kode.startsWith("NOTE_") ? kunciKodeCatatan(kode as KodeCatatan) : kunciKode(kode));
   const kalimat = (kode: string, bidang: string | null) => t(khusus?.[`${kode}:${bidang ?? ""}`] ?? kunci(kode), "staff", { locale });
   const b = useBentuk(aksi, awalan, kalimat);
   const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));

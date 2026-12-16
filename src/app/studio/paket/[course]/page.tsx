@@ -599,7 +599,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                                 <CatatanPeninjau s={sl} mode="studio" item={q.id} label={q.opsi.map((o) => o.label)}
                                   catatan={catatanDari.get(q.id) ?? null} day={(iso) => (iso ? tanggalUtuh(tanggal(iso, "baca", locale, zona)) : "—")}
                                   form={bolehCatatan ? {
-                                    course: courseId, pelajaran: iniPelajaran, pemilik,
+                                    course: courseId, pelajaran: iniPelajaran, pemilik, locale,
                                     buka: bukaCatatan?.item === q.id ? bukaCatatan.label : null,
                                     galat: bukaCatatan?.item === q.id && kodeCatatan
                                       ? `${sl(kunciKodeCatatan(kodeCatatan))}${sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}` : null,

@@ -238,7 +238,10 @@ export async function putuskanTinjauanAksi(fd: FormData): Promise<void> {
  * neighbour who replaced it first are the database's (PR210). The text is never put in the address: a refused form gets
  * it back from the tab's own storage (SimpanIsian, CR-84 (3)).
  */
-export async function tulisCatatanAksi(fd: FormData): Promise<void> {
+/** the typed field a refused reviewer note gives back (S1 allow-list) */
+const NAMA_CATATAN = ["isi"] as const;
+
+export async function tulisCatatanAksi(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
   const course = id(fd, "course");
   const item = id(fd, "item");
   const opsi = /^[A-E]$/.test(str(fd, "opsi")) ? str(fd, "opsi") : null;
@@ -248,12 +251,18 @@ export async function tulisCatatanAksi(fd: FormData): Promise<void> {
   const sasaran = `${item}:${opsi}`;
   const jangkar = `catatan-${item}-${opsi}`;
   await wajibDalamKonteks({ sekolah: await sekolahDari("soal", item) }, jangkar);
+  // S1: the note's own rule (catatan_peninjau_tulis: one to a thousand characters once the spaces at its ends are cut, and no control
+  // character), read from the typed text alone, names the field before the database is asked; the rpc keeps the same check as its last line
+  const tulis = String(fd.get("isi") ?? "");
+  const panjang = [...tulis.replace(/^ +| +$/g, "")].length;
+  if (panjang < 1 || panjang > 1000 || /[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(tulis)) return tolakBentuk(prev, fd, NAMA_CATATAN, "NOTE_TEXT_INVALID", "isi");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("catatan_peninjau_tulis", {
     p_item: item, p_opsi: opsi, p_isi: String(fd.get("isi") ?? ""), p_menggantikan: id(fd, "menggantikan"),
   });
   if (error) {
     const kode = kodeCatatanDariGalat(error);
+    if (kode === "NOTE_TEXT_INVALID") return tolakBentuk(prev, fd, NAMA_CATATAN, kode, "isi");
     const ref = kode === "NOTE_FAILED" ? catat("catatan_peninjau_tulis", error) : undefined;
     // the form stays open, with its sentence, and the tab puts back what was typed
     redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar }));

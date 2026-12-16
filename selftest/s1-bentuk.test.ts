@@ -103,6 +103,8 @@ export function periksaPraPeriksa(actions: string, lib: string): string[] {
   const def = badan("saveDefinitionAction");
   if (!/kode === "DEFINITION_MIX_TOTAL" && \(!existing \|\| num\(fd, "jumlah"\) !== null\)\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, kode, "jumlah"\)/.test(def)) salah.push("saveDefinitionAction: the mix refusal is not drawn by its number-of-questions field");
   if (!/kode === "DEFINITION_SAFETY_OVER" && !existing\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, kode, "keselamatan"\)/.test(def)) salah.push("saveDefinitionAction: the safety refusal is not drawn by its field (for the new-rule form only)");
+  sebelumRpc("tulisCatatanAksi", /if \(panjang < 1 \|\| panjang > 1000 \|\| \/\[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F\]\/\.test\(tulis\)\) return tolakBentuk\(prev, fd, NAMA_CATATAN, "NOTE_TEXT_INVALID", "isi"\);/, "catatan_peninjau_tulis");
+  if (!/if \(kode === "NOTE_TEXT_INVALID"\) return tolakBentuk\(prev, fd, NAMA_CATATAN, kode, "isi"\);/.test(badan("tulisCatatanAksi"))) salah.push("tulisCatatanAksi: the database's own NOTE_TEXT_INVALID is not drawn by the note's field");
   sebelumRpc("tolakKoreksiAksi", /if \(panjang < 10 \|\| panjang > 300\) return tolakBentuk\(prev, fd, NAMA_TOLAK_KOREKSI, "CORRECTION_REASON_REQUIRED", "alasan"\);/, "tolak_koreksi_kunci");
   if (!/"ACTION_INPUT_INVALID:alasan": "studio\.terbitan\.kode\.release_move_reason_required"/.test(lib)) salah.push("a blank reason on a move is not drawn with Daisy's sentence");
   return salah;
@@ -132,6 +134,7 @@ export const s1BentukTests: SelfTest[] = [
         ["the dismissal pre-check removed", '  if (!(TUTUP as readonly string[]).includes(sebab)) return tolakBentuk(prev, fd, NAMA_TUTUP, "ACTION_INPUT_INVALID", "sebab");\n', ""],
         ["the new rule's blank title reaches the database", '  if (!existing && str(fd, "judul") === "") return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul");\n', ""],
         ["the safety refusal drawn on a row that has no such field", 'kode === "DEFINITION_SAFETY_OVER" && !existing', 'kode === "DEFINITION_SAFETY_OVER"'],
+        ["the note's length rule read after the database", '  if (panjang < 1 || panjang > 1000 || /[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/.test(tulis)) return tolakBentuk(prev, fd, NAMA_CATATAN, "NOTE_TEXT_INVALID", "isi");\n', ""],
         ["the withdrawal pre-check moved after the database", '  if (str(fd, "alasan") === "") return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan");\n', ""],
         ["the rpc no longer called", 'supabase.rpc("grant_release_distribution"', 'supabase.rpc("grant_release_distributionx"'],
         ["the key-decline range loosened", "if (panjang < 10 || panjang > 300)", "if (panjang < 1 || panjang > 3000)"],

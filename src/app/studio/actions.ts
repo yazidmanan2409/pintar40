@@ -131,6 +131,10 @@ export async function kembalikanPaketAksi(_prev: HasilAksi | null, fd: FormData)
   const course = uuidOrNull(str(fd, "course"));
   if (!course) return TIDAK_DIKENALI;
   await wajibDalamKonteks({ sekolah: await sekolahDari("kursus", course) }, "paket");
+  // S1: the reason's own rule (ten to a thousand characters, as the rpc reads it), read from the typed text alone, is SENDBACK_REASON_MISSING
+  // before the database is asked; the form draws it by the reason's field. The rpc keeps the same check as its last line.
+  const panjang = [...str(fd, "alasan")].length;
+  if (panjang < 10 || panjang > 1000) return { ok: false, kode: "SENDBACK_REASON_MISSING" };
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("kembalikan_paket", { p_course: course, p_alasan: str(fd, "alasan") });
   // a refusal of the step it takes inside (enforce_content_status) is named as a content step's is
@@ -261,6 +265,8 @@ async function terbitkan(release: string | null): Promise<HasilTerbitan> {
 async function tarikTerbitan(release: string | null, alasan: string): Promise<HasilTerbitan> {
   await wajibDalamKonteks({ sekolah: await sekolahDari("terbitan", release) });
   if (!release) return { ok: false, code: "RELEASE_INPUT_INVALID" };
+  // S1: a blank reason is RELEASE_REASON_REQUIRED from the typed text alone, before the database is asked (the rpc keeps its own check)
+  if (alasan === "") return { ok: false, code: "RELEASE_REASON_REQUIRED", release };
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("withdraw_release", { p_release: release, p_reason: alasan });
   if (error) return gagalTerbitan("withdraw_release", error, release);
