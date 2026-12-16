@@ -50,6 +50,7 @@ import { arcC2AppTests } from "./arc-c2-app.test";
 import { arcC5AppTests } from "./arc-c5-app.test";
 import { c3wLayarTests } from "./c3w-layar.test";
 import { c2wCatatanLayarTests } from "./c2w-catatan-layar.test";
+import { s1KanariTests } from "./s1-kanari.test";
 import { b1AppTests } from "./b1-layar.test";
 
 /** Synthetic personas (supabase/seed/synthetic.sql). Passwords are seed constants, not secrets. */
@@ -3640,6 +3641,7 @@ export const appTests: SelfTest[] = [
   ...arcC5AppTests,
   ...c3wLayarTests,
   ...c2wCatatanLayarTests.filter((x) => x.id !== "C2W-K01"),
+  ...s1KanariTests,
   // B1 · accountability events through the running app (every sign-in path, a failing writer, the reader)
   ...b1AppTests,
   ...b2AppTests,

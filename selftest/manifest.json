@@ -9733,6 +9733,11 @@
       "id": "S1-I01",
       "runner": "static",
       "proves": "AR-79 S1 (the owner's shared-device rule; Bob 05:24Z and 05:39Z), selftest/s1-isian.test.ts executes the source of src/lib/isian.ts (compiled in memory) and reads the source of SimpanIsian, BarisSesi, MenuAkun and KeluarSemua: an empty owner matches nothing and keeps nothing, another owner's entry is never restored, the clear empties every kept entry and only those, another owner's or an unreadable entry is found and a page with no viewer finds nothing; the different-owner check comes before anything is read back or restored; the sign-out form and both sign-out-of-every-device paths clear; eight plants are each red"
+    },
+    {
+      "id": "S1-C01",
+      "runner": "app",
+      "proves": "AR-79 S1 (Sharon 05:11Z; Bob 05:55Z; M1-F02's pattern), selftest/s1-kanari.test.ts, the running app, read from the responses of the production build: a reviewer's note the database refuses (a control character beside a canary) and a new assessment rule without its chapter (the canary in its title) are each a 303 whose Location carries the code and the field's name, the page draws the line by that field, and the canary is in no Location, no header, no cookie and no body of the post or of the page; the check sees a canary in a redirect, a cookie and a page"
     }
   ]
 }
