@@ -1,0 +1,38 @@
+58 keys, 68 files, 37 lines hit
+b8-jalan.mjs:185 <- hasil.diakhiri_guru « ini diakhiri» | harus(rec, akhir.includes("PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri."), `after three wron
+e4a-penerima.mjs:181 <- umpanbalik.kirim.sudah «untuk kelas ini» | && (await bagianD.count()) === 1 && kataD.includes("sudah tidak dapat dipilih untuk kelas ini") && (await page
+e4a-penerima.mjs:229 <- umpanbalik.kirim.sudah «untuk kelas ini» | && (await bagianP.count()) === 1 && kataP.includes("sudah tidak dapat dipilih untuk kelas ini") && (await page
+fixtures/pd-uji-bab2.paket.json:4 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "title": "[UJI INTERNAL] Praktik Mengajar · Bab 2: Umpan Balik yang Menggerakkan",
+fixtures/pd-uji-bab2.paket.json:12 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "title": "[UJI INTERNAL] Umpan Balik yang Menggerakkan",
+fixtures/pd-uji-bab2.paket.json:16 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "title": "[UJI INTERNAL] Ciri umpan balik yang berguna",
+fixtures/pd-uji-bab2.paket.json:17 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "summary": "Umpan balik yang berguna menunjuk satu langkah berikutnya yang dapat dicoba murid.",
+fixtures/pd-uji-bab2.paket.json:19 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "statement": "Peserta mengenali ciri umpan balik yang membantu murid melangkah.",
+fixtures/pd-uji-bab2.paket.json:22 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "body_markdown": "## Menunjuk langkah berikutnya\n\nUmpan balik yang berguna menyebut apa yang sudah berhasil,
+fixtures/pd-uji-bab2.paket.json:80 <- umpanbalik.kirim.bukan_milik «umpan balik yang» | "stem": "Apa yang sebaiknya disebut dalam umpan balik yang berguna?",
+journey.mjs:1579 <- umpanbalik.kirim.sudah «untuk kelas ini» | await a.getByRole("button", { name: "Buat kartu untuk kelas ini", exact: true }).click();
+journey.mjs:1599 <- umpanbalik.kirim.sudah «untuk kelas ini» | return `enrolled in Kelas 1A: ${enrolled}; one press on «Buat kartu untuk kelas ini» made ${set.length} card(s
+journey.mjs:1679 <- sync.offline «dan dikirim saat» (+3) | const luringOk = !!l && /^Kamu sedang luring\. Jawabanmu disimpan dan dikirim saat tersambung lagi\.$/.test(l.
+journey.mjs:1849 <- hasil.target.belum_gerbang «bab ini sudah» | // («Belum lulus. Bab ini sudah selesai dikerjakan.» is false then, and a second «Lihat bagian…» sat under the
+journey.mjs:1927 <- siklus.habis.isi «di halaman belajar» (+1) | const ok = /Tidak ada lagi yang menunggu/i.test(habis) && /Materi baru, kalau ada, muncul di halaman Belajar\.
+journey.mjs:2041 <- hasil.diakhiri_guru « jawaban yang» | const TIDAK = "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan."; // hasil.tidak
+journey.mjs:2467 <- hasil.diakhiri_guru «jawaban yang sudah» (+5) | const terkumpul = Number(halaman.match(/Jawaban yang sudah dikumpulkan · (\d+)/)?.[1] ?? -1);
+journey.mjs:3217 <- belajar.tanpa_kelas «admin sekolah anda» | || !saya1.langkah.includes("Laporan ini sudah tersimpan. Admin sekolah Anda dan tim PINTAR dapat membacanya.")
+journey.mjs:3702 <- map.kunci_terkini «yang sudah diperbaiki» | const caraUbah = /unggah buku kerja yang sudah diperbaiki/i.test(await bodyText(h));                // hle.ts:
+journey.mjs:3960 <- hasil.diakhiri_guru « jawaban yang» (+1) | await f.locator("textarea[name=alasan]").fill("Perjalanan AR-C: diakhiri guru, jawaban yang tersimpan dinilai.
+journey.mjs:3978 <- hasil.diakhiri_guru «diakhiri oleh guru» | if (!/diakhiri oleh gurumu pada .+(WIB|WITA|WIT)\./.test(kalimat)) rec.verdict = "FAIL";
+journey.mjs:4568 <- hasil.diakhiri_guru «jawaban yang sudah» (+5) | const terkumpul = Number(norm(await bodyText(t)).match(/Jawaban yang sudah dikumpulkan · (\d+)/)?.[1] ?? -1);
+l142-layar.mjs:10 <- umpanbalik.kirim.sudah «kelas ini sudah» | *            class leaves the choice and the sheet says «Semua murid di kelas ini sudah punya kartu.»; the lea
+l142-layar.mjs:39 <- umpanbalik.kirim.sudah «kelas ini sudah» | semua: "Semua murid di kelas ini sudah punya kartu.",
+l142-layar.mjs:159 <- umpanbalik.kirim.sudah «kelas ini sudah» | await step("L142-K3", "a whole class: each PIN once on the sheet; the counts read again, «Semua murid di kelas
+l142-layar.mjs:165 <- umpanbalik.kirim.sudah «untuk kelas ini» | await page.getByRole("button", { name: "Buat kartu untuk kelas ini" }).click();
+perf/seed-l1.mjs:14 <- umpanbalik.kirim.sudah «untuk kelas ini» | //      untuk kelas ini» makes, one per learner. The card numbers and PINs are never printed or kept: the load
+staging/golden-school-laporan.mjs:46 <- pretest.intro «anda dipakai untuk» | //       J2.13 (CR-20): the teacher's own notice «PINTAR ID dan PIN Anda dipakai untuk memulihkan akun» arrive
+staging/golden-school-laporan.mjs:899 <- umpanbalik.kirim.sudah «untuk kelas ini» | await A.getByRole("button", { name: "Buat kartu untuk kelas ini", exact: true }).click();
+staging/golden-school-murid.mjs:170 <- umpanbalik.kirim.sudah «untuk kelas ini» | await A.getByRole("button", { name: "Buat kartu untuk kelas ini", exact: true }).click();
+staging/golden-school-studio.mjs:389 <- umpanbalik.kirim.sudah «untuk kelas ini» | // Daisy, J1Terbit step 7: the way on is the class, whose «Materi untuk kelas ini» lists it «✓ Tersedia» with 
+staging/golden-school-studio.mjs:393 <- umpanbalik.kirim.sudah «untuk kelas ini» | const materi = G.locator(".pin-sec", { has: G.getByRole("heading", { name: "Materi untuk kelas ini" }) }).loca
+staging/journey.mjs:701 <- hasil.diakhiri_guru « jawaban yang» | const tidakDitampilkan = h.t.includes("Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditam
+studio-ujung.mjs:480 <- umpanbalik.kirim.sudah «untuk kelas ini» | const hasil = norm(await g.getByText("Materi disediakan untuk kelas ini.").first().innerText().catch(() => "")
+studio-ujung.mjs:483 <- umpanbalik.kirim.sudah «untuk kelas ini» | harus(rec, /Materi disediakan untuk kelas ini\./.test(hasil), `the result line: «${hasil}»`);
+studio-ujung.mjs:489 <- umpanbalik.kirim.sudah «untuk kelas ini» | // Daisy, J1Terbit step 7: the way on is the class, whose «Materi untuk kelas ini» lists it «✓ Tersedia» with 
+studio-ujung.mjs:493 <- umpanbalik.kirim.sudah «untuk kelas ini» | const materi = g.locator(".pin-sec", { has: g.getByRole("heading", { name: "Materi untuk kelas ini" }) }).loca

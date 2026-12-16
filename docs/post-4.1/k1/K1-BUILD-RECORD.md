@@ -20,3 +20,8 @@ As seeded the learner (`alpha-siswa-1`) holds TWO open memberships, the cohort �
 
 ## Restated tests (not loosened)
 `UX1-TUR-TAHAP-01` (the tour call is `varianBelajar(stage === "SD" ? "sd" : null)`, never a course stage or a literal), `DAISY-17-KIRIM-01` (the refusal page's lookup may carry `stage`), `UX1-S0-SAPAAN-01` (earlier, stage-SD tellings are not held to «Anda»; K1-G01/G02 hold them).
+
+## The journey sweep (Sharon's mechanical form; evidence for the FINAL, not a gate)
+`scripts/k1/sweep-journey.py` (run: `python3 -I scripts/k1/sweep-journey.py <hle.ts> <ark1-harapan.json> <audit dir>`) over `ar79/k1-stage` @ `460b0f89`: 58 keys, 68 files of `audit/`, **37 lines hit**; the output is `docs/post-4.1/k1/K1-SWEEP-OUTPUT-460b0f89.txt`. Each hit read by hand:
+- **3 are the restated lines**, exact SD form since `460b0f89`: `journey.mjs` 1679 (J6.8, offline), 1927 (S21f, nothing waiting), 3978 (the sitting-ended sentence); K1-J01 holds all three with plants.
+- **34 are not an SD learner step** (I wrote «31» in my message to Sharon; 3 + 34 = 37 is the count): teacher and admin steps and buttons (`Buat kartu untuk kelas ini`, e4a-penerima, l142-layar, studio-ujung, staging golden-school-*, journey 3217 the teacher's report step, 3702 the head's), another key's text sharing a run (journey 2041 and staging/journey 701, 2467 and 4568, b8-jalan 185), fixtures (`pd-uji-bab2.paket.json` ×7), comments (1849, golden-school-laporan 46, l142-layar 10, studio-ujung 489, perf/seed-l1 14) and a fill value (3960).
