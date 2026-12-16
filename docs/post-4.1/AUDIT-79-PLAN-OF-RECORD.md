@@ -4947,3 +4947,6 @@ Second Eye started S2a on ar79/s2a-konfigurasi from ef43813b; coverage plan as S
 
 ### 17 Dec 23:25Z · Owner decision: L2 after S2a
 Owner: L2 goes directly after S2a, before the guard unit. Order now: S2a → L2 → guard unit → S2b → S3a → S3b → S4. L2 scope per Sharon record 33fee79f (close engine message in one place, keep three known tokens, readers use code/detail, validate [tugas] and penugasan as uuids, empty L1-N01 allow-list); no migration, no words; red-first tests.
+
+### 17 Dec 23:21Z · Unit count corrected (owner)
+Owner: count every built unit. Sixteen units: P1 W1 F1 H1 K1 M1 S1 CI-T3 L1 (done, 9) · S2a (in build) · L2 · guard unit · S2b · S3a · S3b · S4. The docs trim (#96) is a records change, not a unit. Progress is reported against this list from now on.
