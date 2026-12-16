@@ -65,6 +65,19 @@ jobs:
     runs-on: ${{ matrix.image }}
     timeout-minutes: 20
     steps:
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

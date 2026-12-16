@@ -9688,6 +9688,11 @@
       "id": "CIT2-D01",
       "runner": "static",
       "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads .github/actions/local-stack/action.yml: when a stack start fails the step prints, for ports 54320-54329 only, the listening and the connected sockets with their owning process (ss -tanpe), the reserved-ports value read back and the containers, at the first failure and again when the retry fails; each line ends in || true so it cannot fail the step, and the action holds no environment dump, secret or process list; six plants are each red. A diagnostic, not a proven root-cause correction of CI-W54322"
+    },
+    {
+      "id": "CIT2-P01",
+      "runner": "static",
+      "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads .github/actions/local-stack/reserve-ports.sh and every job of every .github/workflows file that starts a stack: the script appends 54320-54329 to the reserved-ports setting it finds (never replaces), reads it back and fails on a miss; the same lines are the first step of every stack-starting job, in the same words, and no workflow or action still carries the replacing form; the local-stack action runs the script; eight plants are each red. Preventive, not a proven root-cause correction of CI-W54322"
     }
   ]
 }
