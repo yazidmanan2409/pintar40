@@ -29,7 +29,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { t, format, type HleEvent, type Locale } from "@/lib/hle";
+import { t, format, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { PaperEntry, AssistanceState, AssistanceLevel } from "@/lib/assessment-engine";
 import { TeksBaris } from "@/components/teks/Teks";
 import { belumDisimpan, sameAnswer, soalAwal, type Answer, type Entry } from "@/lib/kumpulkan";
@@ -66,6 +66,8 @@ export type ItemPlayerProps = {
   kiniServer?: number;
   /** J6.14 (STU-20): the reader's language for the player's own words; questions and options are never translated. */
   locale: Locale;
+  /** K1: the learner's register for this request (SD, or none): the words of the learner persona only. Not `stage`, which is the assessment's own. */
+  tahapBelajar?: Stage;
   actions: {
     submitAnswer: (presentedItemId: string, clientSeq: number, value: Answer,
                    receiptMode?: "LIVE" | "REPLAYED" | "LATE_SYNC") =>
@@ -170,7 +172,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const { sessionId, paper, mode, stage, allowsPause, actions, finishHref, memintaSertifikat } = props;
   const router = useRouter();
   const formal = mode === "PENGUASAAN";
-  const kata = (k: HleEvent) => t(k, "learner", { locale: props.locale });
+  const kata = (k: HleEvent) => t(k, "learner", { locale: props.locale, stage: props.tahapBelajar });
 
   // W3: a reload opens the first question without a saved answer, not question 1
   const [index, setIndex] = useState(() => soalAwal(paper.map((p) => p.presentedItemId), props.accepted));
@@ -587,13 +589,13 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   useEffect(() => {
     if (diakhiri || lain || !jamSesi?.tenggat || jamSesi.ditahan) return;
     const tick = () => {
-      setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, Date.now() + selisih.current, props.locale));
+      setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, Date.now() + selisih.current, props.locale, props.tahapBelajar));
       if (perluSisaLima(jamSesi, Date.now() + selisih.current, limaSudah.current)) { limaSudah.current = true; setSisaLima(true); }
     };
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, [diakhiri, lain, jamSesi, props.locale]);
+  }, [diakhiri, lain, jamSesi, props.locale, props.tahapBelajar]);
 
   // Sharon C-R3-G3: the first server now is the route's request time (a mount effect: the device clock is read here, not in render)
   useEffect(() => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Ikon from "@/components/Ikon";
 import { TeksBaris } from "@/components/teks/Teks";
-import { format, t, type HleEvent, type Locale } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
 import { alasanBelum, hitunganSegel, ketuntasan } from "@/lib/siklus";
 import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
@@ -22,8 +22,8 @@ import { isi } from "@/lib/isi";
  * Never «tidak lulus». No per-question row, no key, no explanation, no mastery figure per objective: the database
  * withholds them (20270124100000) and the engine refuses a result that carries one (jagaHasil). Staff views are unchanged.
  */
-export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangDalamBatas = false, kalimatUlang = null, ulangBerjalan = false, diakhiriGuru = null }: {
-  outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale;
+export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, stage, dihitungUlang, sertifikat = null, disetujui = false, ulangDalamBatas = false, kalimatUlang = null, ulangBerjalan = false, diakhiriGuru = null }: {
+  outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale; stage?: Stage;
   dihitungUlang: boolean;
   /** Daisy's §9 and her ruling on the null case (keadaanSertifikat): DISIAPKAN, the line and the link; ADA, the link
    *  alone; null, nothing */
@@ -39,7 +39,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   /** AR-C row 4, ARC-KATA §6 (L-63): the teacher ended and scored this sitting, said under the decision (kalimatDiakhiriGuru) */
   diakhiriGuru?: string | null;
 }) {
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
   const keputusan = ketuntasan(outcome);
   const gerbang = alasanBelum(outcome) === "GERBANG";
   // ruling 74a item 2 (the owner, via Bob 04:02Z): the sections still to learn are advice on EVERY certifying result, a

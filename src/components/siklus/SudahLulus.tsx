@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import FokusAwal from "@/components/masuk/FokusAwal";
@@ -11,8 +11,8 @@ import FokusAwal from "@/components/masuk/FokusAwal";
  * redirect. Focus moves to its heading. The lessons come first, the result second, and nothing here starts anything:
  * no start control of any kind (not even a disabled one) and no answer hint.
  */
-export default function SudahLulus({ tugas, eyebrow, locale }: { tugas: string; eyebrow: string; locale: Locale }) {
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+export default function SudahLulus({ tugas, eyebrow, locale, stage }: { tugas: string; eyebrow: string; locale: Locale; stage?: Stage }) {
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
   return (
     <>
       <CangkangPengalaman locale={locale} current="belajar" />

@@ -4,7 +4,7 @@
  * putuskan_percobaan, percobaan_antrean, ubah_jadwal_penugasan, daftar_pengerjaan, pengerjaan_saya).
  * Pure: no database, no React.
  */
-import { t, format, type HleEvent, type Locale } from "./hle";
+import { t, format, type HleEvent, type Locale, type Stage } from "./hle";
 import { tanggal } from "./tanggal";
 import { isi } from "@/lib/isi";
 
@@ -268,12 +268,12 @@ export function catatanDari(instrumen: CatatanBab["instrumen"], status: string |
  * not-counted ending, the school's), with no end time, or with no read: never a guessed time. Pure.
  */
 export function kalimatDiakhiriGuru(k: Pick<PengerjaanSaya, "penutupan" | "berakhir_pada" | "zona"> | null | undefined,
-                                    mode: string, locale: "id" | "en"): string | null {
+                                    mode: string, locale: "id" | "en", stage?: Stage): string | null {
   if (!k || k.penutupan !== "TEACHER_SCORED" || !k.berakhir_pada) return null;
   const waktu = tanggal(k.berakhir_pada, "cap", locale, k.zona ?? null);
   if (!waktu) return null;
-  const instrumen = t(`jenis.mode.${mode}` as HleEvent, "learner", { locale });
-  return isi(t("hasil.diakhiri_guru", "learner", { locale }), { instrumen, waktu });
+  const instrumen = t(`jenis.mode.${mode}` as HleEvent, "learner", { locale, stage });
+  return isi(t("hasil.diakhiri_guru", "learner", { locale, stage }), { instrumen, waktu });
 }
 
 /** AR-C row 4 (Sharon's Q2.1, 04:42Z): the schedule is still open, now < closes_at, decided on the server. Pure. */
@@ -287,20 +287,20 @@ export function masihTerbuka(closes: string | null | undefined, kini: number): b
  * quiet, the time left rounded down («sisa 2 jam», format.sisa); nothing once the schedule has closed or with no close.
  * closes_at comes from the authorised orientation read, never a direct select. Pure.
  */
-export function kalimatDitutupSisa(closes: string | null | undefined, locale: "id" | "en", kini: number): string | null {
+export function kalimatDitutupSisa(closes: string | null | undefined, locale: "id" | "en", kini: number, stage?: Stage): string | null {
   if (!closes || !masihTerbuka(closes, kini)) return null;
-  return isi(t("siklus.ditutup_sisa", "learner", { locale }), { durasi: format.sisa((Date.parse(closes) - kini) / 1000, locale) });
+  return isi(t("siklus.ditutup_sisa", "learner", { locale, stage }), { durasi: format.sisa((Date.parse(closes) - kini) / 1000, locale) });
 }
 
 /**
  * AR-C row 4, ARC-KATA §9 (L-47): the sitting's time left, «Sisa waktu 12 menit», from pengerjaan_saya's tenggat (a
  * timed sitting's deadline, or the schedule's close), rounded down (format.sisa); null with no deadline. Pure.
  */
-export function kalimatSisaJadwal(tenggat: string | null | undefined, kini: number, locale: "id" | "en"): string | null {
+export function kalimatSisaJadwal(tenggat: string | null | undefined, kini: number, locale: "id" | "en", stage?: Stage): string | null {
   const t0 = tenggat ? Date.parse(tenggat) : NaN;
   // Sharon C-R3-G1 (10:46Z): never a time left once the deadline has passed (no «kurang dari 1 menit» after zero)
   if (!Number.isFinite(t0) || t0 <= kini) return null;
-  return isi(t("pengerjaan.sisa_jadwal", "learner", { locale }), { durasi: format.sisa((t0 - kini) / 1000, locale) });
+  return isi(t("pengerjaan.sisa_jadwal", "learner", { locale, stage }), { durasi: format.sisa((t0 - kini) / 1000, locale) });
 }
 
 /**

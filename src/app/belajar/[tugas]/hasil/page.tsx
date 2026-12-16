@@ -3,6 +3,7 @@ import { namaBab } from "@/lib/nama-bab";
 import Ikon from "@/components/Ikon";
 import { notFound } from "next/navigation";
 import { t, format, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
@@ -45,7 +46,9 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   const { tugas } = await params;
   const locale = await currentLocale();
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
@@ -82,7 +85,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             {bab ? <p className="pin-eyebrow">{namaBab(bab.subject, bab.title)}</p> : null}
             <h1 className="pin-h1">{s("hasil.title")}</h1>
           </div>
-          <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} />
+          <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} stage={stage} />
           {ulangBatas ? (
           <div className="pin-actions" data-ulang-dalam-batas="">
             {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
@@ -116,7 +119,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
     // AR-C row 4 (ARC-KATA §6, L-63): how the result in force ended and when, on its school's clock; a failed read says nothing
     pengerjaanSaya(state.post_in_force).catch(() => null),
   ]);
-  const diakhiriGuru = kalimatDiakhiriGuru(keadaanSesi, "POST_TEST", locale);
+  const diakhiriGuru = kalimatDiakhiriGuru(keadaanSesi, "POST_TEST", locale, stage);
   // Daisy's §9 and her ruling on the null case: being prepared, the line and the link; a certificate that exists, the
   // link alone; none (a pass never to be certified) or a failed read, nothing
   const sertifikat = bersertifikasi && outcome.lulus === true
@@ -178,7 +181,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
+          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} stage={stage} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
         ) : (
           <>
         {/* The result, and what it is out of. */}

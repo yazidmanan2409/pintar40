@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
+import { tahapSaya } from "@/lib/tahap-saya";
 import * as engine from "@/lib/assessment-engine";
 import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -28,6 +29,7 @@ export const dynamic = "force-dynamic";
 export default async function Asesmen({ params }: { params: Promise<{ penugasan: string }> }) {
   const { penugasan } = await params;
   const locale = await currentLocale();
+  const stage = await tahapSaya(); // K1: this learner's register (SD, or none), handed to the components that speak to them
   const supabase = await supabaseServer();
   const db = supabase as unknown as engine.EngineClient;
 
@@ -55,6 +57,7 @@ export default async function Asesmen({ params }: { params: Promise<{ penugasan:
       penugasan={penugasan}
       sesi={sesi}
       locale={locale}
+      stage={stage}
       eyebrow={ini ? ini.node_name : ""}
       kembali={{ href: "/belajar", key: "siklus.beranda" }}
       diriHref={`/belajar/asesmen/${penugasan}`}

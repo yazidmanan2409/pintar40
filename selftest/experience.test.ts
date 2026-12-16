@@ -4406,12 +4406,14 @@ export const experienceTests: SelfTest[] = [
         "the stage-guess scanner does not catch a course stage");
       c.expect(TEBAK.test('if (murid.age < 12) {'), "the stage-guess scanner does not catch an age");
 
-      // 4. THE CALL SITE PASSES NOTHING, and it is read rather than trusted.
+      // 4. THE CALL SITE PASSES ONLY THE LEARNER'S OWN DERIVED STAGE, and it is read rather than trusted.
+      // RESTATED, AR-79 K1 (ruling 117; K1-STEP0-MAP §10, Sharon's rulings): there is now a person-scoped source, `tahapSaya()` (src/lib/tahap-saya.ts,
+      // affirmative evidence only, every doubt null). The call is `varianBelajar(stage === "SD" ? "sd" : null)`; a course stage, an age or a literal «sd» stays refused.
       const belajar = code(readFileSync(join(repoRoot, "src", "app", "belajar", "page.tsx"), "utf8"));
       const panggilan = [...belajar.matchAll(/varianBelajar\(([^)]*)\)/g)].map((m) => m[1].trim());
       c.expect(panggilan.length === 1, `varianBelajar is called ${panggilan.length} times on the learner landing`);
-      c.expect(panggilan[0] === "null",
-        `the learner landing passes \`${panggilan[0]}\` as a stage; no legitimate person-scoped source exists`);
+      c.expect(panggilan[0] === 'stage === "SD" ? "sd" : null',
+        `the learner landing passes \`${panggilan[0]}\` as a stage; only the learner's own derived stage (tahapSaya) is a legitimate source`);
 
       // 5. THE MACHINERY IS NEVER SHOWN. Not on a tour surface, not in its copy.
       const MESIN = /\bRasch\b|\btheta\b|\blogit\b|\bIRT\b|ability|discrimination|p-?value|difficulty|calibration/i;
@@ -11193,7 +11195,8 @@ export const experienceTests: SelfTest[] = [
           `(${locale}) a staff refusal still sends an adult to a teacher, or a learner's no longer does: ${staf} / ${murid}`);
       }
       const tolak = code(readFileSync(join(repoRoot, "src", "components", "HalamanPenolakan.tsx"), "utf8"));
-      c.expect(/const s = \(k: HleEvent\) => t\(k, persona, \{ locale \}\);/.test(tolak) && /\{s\("tolak\.arti"\)\}/.test(tolak),
+      // RESTATED, AR-79 K1: the refusal page may also carry the learner's derived stage (`{ locale, stage }`), still through the reader's own persona
+      c.expect(/const s = \(k: HleEvent\) => t\(k, persona, \{ locale(?:, stage)? \}\);/.test(tolak) && /\{s\("tolak\.arti"\)\}/.test(tolak),
         "the refusal page does not say tolak.arti in its reader's own register");
       // RESTATED (Z, R-10): the page and its one navigation source, NavKonfigurasi, which it draws
       const konf = code(readFileSync(join(repoRoot, "src", "app", "konfigurasi", "page.tsx"), "utf8")) + code(readFileSync(join(repoRoot, "src", "components", "konfigurasi", "NavKonfigurasi.tsx"), "utf8"));

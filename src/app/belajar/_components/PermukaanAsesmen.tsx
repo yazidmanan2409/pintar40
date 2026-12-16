@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { detikTersisa } from "@/lib/pengerjaan-tampil";
-import { format, t, type HleEvent, type Locale } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import { supabaseServer } from "@/lib/supabase/server";
 import * as engine from "@/lib/assessment-engine";
 import * as actions from "../actions";
@@ -54,6 +54,7 @@ export default async function PermukaanAsesmen({
   penugasan,
   sesi: sesiDiberikan,
   locale,
+  stage,
   eyebrow,
   kembali,
   diriHref,
@@ -66,6 +67,8 @@ export default async function PermukaanAsesmen({
   /** The learner's existing session for it, if one is already open. */
   sesi: string | null;
   locale: Locale;
+  /** K1: the learner's register for this request (SD, or none) */
+  stage?: Stage;
   /** Course and chapter, or the class a Quick assessment was opened to. */
   eyebrow: string;
   kembali: { href: string; key: HleEvent };
@@ -79,7 +82,7 @@ export default async function PermukaanAsesmen({
   bab?: { jenis: "PRE_TEST" | "POST_TEST"; judul: string };
 }) {
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   // A1 (O41-17, Daisy Q5): a held sitting is not played (its teacher resumes or closes it), and one the teacher ended as
   // not counted is behind the learner: the orientation is offered again, or the sentence that says it was not counted
@@ -88,7 +91,7 @@ export default async function PermukaanAsesmen({
     return (
       <>
         <CangkangPengalaman locale={locale} current="belajar" />
-        <HalamanPenolakan locale={locale} persona={personaPembelajaran(await peranSaya())} messageKey="siklus.kartu.ditahan" backHref={kembali.href} backKey={kembali.key} />
+        <HalamanPenolakan locale={locale} stage={stage} persona={personaPembelajaran(await peranSaya())} messageKey="siklus.kartu.ditahan" backHref={kembali.href} backKey={kembali.key} />
       </>
     );
   }
@@ -113,7 +116,7 @@ export default async function PermukaanAsesmen({
         <CangkangPengalaman locale={locale} kind="focus" />
         <main id="isi" tabIndex={-1} className="pin-col">
           <p className="pin-meta">{eyebrow}</p>
-          <LanjutkanDiSini sesi={sesi} perluIzin={keadaan.perlu_izin === true} judul={judulGuru} zona={zona} locale={locale}
+          <LanjutkanDiSini sesi={sesi} perluIzin={keadaan.perlu_izin === true} judul={judulGuru} zona={zona} locale={locale} stage={stage}
             lanjutkan={actions.lanjutkanDiSini} />
         </main>
       </>
@@ -138,7 +141,7 @@ export default async function PermukaanAsesmen({
       kiniPermintaan(),
     ]);
     if (!orientasi) {
-      return <HalamanPenolakan locale={locale} persona={persona} backHref={kembali.href} backKey={kembali.key}
+      return <HalamanPenolakan locale={locale} stage={stage} persona={persona} backHref={kembali.href} backKey={kembali.key}
         messageKey={tidakDihitung ? "siklus.kartu.tidak_dihitung" : undefined} />;
     }
     // DAISY-26 (UX-05): the assessment is called by its own kind, so an Uji
@@ -166,6 +169,7 @@ export default async function PermukaanAsesmen({
           <OrientasiAsesmen
             orientasi={orientasi}
             locale={locale}
+            stage={stage}
             zona={zona}
             tidakDihitung={tidakDihitung}
             kini={kini}
@@ -227,7 +231,7 @@ export default async function PermukaanAsesmen({
           </p>
         ) : null}
         {/* A3 (Daisy §1, §2.3): after a recovery, its quiet line */}
-        <BarisLanjut sesi={sesi} izinDipakai={keadaan?.izin_dipakai === true} locale={locale} />
+        <BarisLanjut sesi={sesi} izinDipakai={keadaan?.izin_dipakai === true} locale={locale} stage={stage} />
         <ItemPlayer
           sessionId={sesi}
           paper={paper}
@@ -244,6 +248,7 @@ export default async function PermukaanAsesmen({
           keadaanAwal={keadaan}
           kiniServer={kiniPemain}
           locale={locale}
+          tahapBelajar={stage}
           actions={actions}
         />
       </main>

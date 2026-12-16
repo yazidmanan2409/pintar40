@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t, format, type Locale } from "@/lib/hle";
+import { t, format, type Locale, type Stage } from "@/lib/hle";
 import type { Orientation } from "@/lib/assessment-engine/types";
 import { tanggal } from "@/lib/tanggal";
 import { kalimatDitutupSisa, masihTerbuka } from "@/lib/pengerjaan-kontrak";
@@ -35,6 +35,7 @@ import { kalimatDitutupSisa, masihTerbuka } from "@/lib/pengerjaan-kontrak";
 export default function OrientasiAsesmen({
   orientasi,
   locale,
+  stage,
   mode,
   eyebrow,
   judul,
@@ -46,6 +47,8 @@ export default function OrientasiAsesmen({
 }: {
   orientasi: Orientation;
   locale: Locale;
+  /** K1: the learner's register for this request (SD, or none): the words of the learner persona only */
+  stage?: Stage;
   /** The assessment's school's zone (the owner's ruling, 10 Nov): its closing day on that clock; WIB when none. */
   zona?: string | null;
   /**
@@ -68,7 +71,7 @@ export default function OrientasiAsesmen({
    *  without it neither is said (a static render) */
   kini?: number;
 }) {
-  const s = (k: Parameters<typeof t>[0]) => t(k, "learner", { locale });
+  const s = (k: Parameters<typeof t>[0]) => t(k, "learner", { locale, stage });
 
   // Only affordances that actually exist. Pause is shown when the definition
   // allows it and hidden when it does not, rather than promised and refused.
@@ -78,7 +81,7 @@ export default function OrientasiAsesmen({
 
   // AR-C row 4 (Sharon's Q2.1): «still open» and the time left are decided here, on the server, from the orientation's
   // own closes_at (the authorised read) at the request's instant; a page served after the close says neither
-  const ditutupSisa = kini === undefined ? null : kalimatDitutupSisa(orientasi.closes_at, locale, kini);
+  const ditutupSisa = kini === undefined ? null : kalimatDitutupSisa(orientasi.closes_at, locale, kini, stage);
 
   return (
     <>

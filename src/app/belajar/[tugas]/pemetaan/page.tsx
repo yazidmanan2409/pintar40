@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { namaBab } from "@/lib/nama-bab";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
+import { tahapSaya } from "@/lib/tahap-saya";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
 import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
@@ -29,6 +30,7 @@ export default async function Pemetaan({ params }: { params: Promise<{ tugas: st
   const { tugas } = await params;
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
   const locale = await currentLocale();
+  const stage = await tahapSaya(); // K1: this learner's register (SD, or none), handed to the components that speak to them
 
   // A test that is not there is never a 404 (BOB-04, D-008): it says so, and the way back is to the lesson. R-8 (X-2;
   // Daisy, X2-CATATAN-DESAIN.md): an assignment that is not the reader's answers «not found», as the assignment's own
@@ -37,14 +39,14 @@ export default async function Pemetaan({ params }: { params: Promise<{ tugas: st
   const state = await engine.cycleState(db, tugas).catch(() => null);
   // W2.16 (DAISY-35 item 2): a refusal here speaks to the reader's own context (an educator reads as an educator)
   const persona = personaPembelajaran(await peranSaya());
-  if (!state) return <HalamanPenolakan locale={locale} persona={persona} />;
+  if (!state) return <HalamanPenolakan locale={locale} stage={stage} persona={persona} />;
   if (!state.pre_assignment) {
     // W2.12 (RV-7): nothing offers this any more (src/lib/siklus.ts tanpaPemetaan); reached by its address, it is
     // said inside the learner's shell, never as a dead end without one
     return (
       <>
         <CangkangPengalaman locale={locale} current="belajar" />
-        <HalamanPenolakan locale={locale} persona={persona} messageKey="cycle.pemetaan.belum_ada" backHref={`/belajar/${tugas}`} backKey="cycle.title" />
+        <HalamanPenolakan locale={locale} stage={stage} persona={persona} messageKey="cycle.pemetaan.belum_ada" backHref={`/belajar/${tugas}`} backKey="cycle.title" />
       </>
     );
   }
@@ -58,6 +60,7 @@ export default async function Pemetaan({ params }: { params: Promise<{ tugas: st
       penugasan={state.pre_assignment}
       sesi={sekaliLagi ? null : state.pre_session}
       locale={locale}
+      stage={stage}
       eyebrow={namaBab(mine.subject, mine.title, mine.grade_label)}
       kembali={{ href: `/belajar/${tugas}`, key: "cycle.title" }}
       diriHref={`/belajar/${tugas}/pemetaan`}

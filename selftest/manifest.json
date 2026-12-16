@@ -9628,6 +9628,16 @@
       "id": "H1-L06",
       "runner": "static",
       "proves": "AR-79 H1 (L-06), selftest/h1-struktur-hasil.test.ts reads src/components/struktur/PanelStruktur.tsx and reads its output: the structure panel's two result lines sit in wrappers with no live-region attribute so a refusal or a success is announced once by the line's own role; three source plants each turn the predicate red; no word changes"
+    },
+    {
+      "id": "K1-W01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-pasang.test.ts reads every .ts and .tsx file under src/ and reads its output: the stage is read once per request (cache, through tahapPembelajar, a failed read is undefined), every learner page of the impact table asks for it, every learner lookup in the pages, components and helper of the table carries stage, every use of a component of the table hands it down, the teacher-side lookup carries none and no official surface asks; eleven source plants each turn the predicate red"
+    },
+    {
+      "id": "K1-R01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-render.test.ts renders to markup the certified result (HasilBersertifikasi), the set-aside result (HasilTanpaPutusan) and the reading map (PetaBacaan) and reads the output with and without the stage: Indonesian under stage SD has no Anda and says kamu or -mu, with no stage it keeps Anda, the English is byte-identical and the markup is equal apart from the words; six plants each turn the predicate red"
     }
   ]
 }
