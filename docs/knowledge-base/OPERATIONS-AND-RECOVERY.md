@@ -25,6 +25,21 @@
 
 - **Scheduled jobs and what they do:** [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md).
 - **Procedures:** `docs/recovery/RUNBOOK-NATIVE-RESTORE.md` (the primary restore path); `scripts/recovery/` (the secondary path and the drills); `docs/recovery/OFFSITE-BACKUP-DESIGN.md` and `docs/recovery/W9.12-RESTORE-POSTURE.md` (design and the posture after a restore); `docs/recovery/EVIDENCE-INDEX-150.md` (what the recovery work has and has not proved).
+- **Who executes each step of the native restore** (from `docs/recovery/RUNBOOK-NATIVE-RESTORE.md`, which governs; **production is reconstructed only on the owner's word**):
+
+  | Step | Executed by |
+  |---|---|
+  | 1 Restore the database to a new project, then put back the scheduled jobs | the owner |
+  | 2 New credentials for the new project | the owner |
+  | 3 Repoint the workflows, once, in one reviewed commit | the coordinator (engineering lead), on the owner's decision |
+  | 4 Re-apply Auth and email settings and read them back | the coordinator |
+  | 5 Put back the files from the independent bundle | a custodian and the coordinator, with the owner's storage key |
+  | 6 Keep or recover the two durable secrets | the coordinator (a custodian for a recovery) |
+  | 7 Redeploy the application against the new project | the coordinator |
+  | 8 Verify from outside and through the application | the coordinator; staff sign-in and Storage checks by the owner in production |
+  | 9 Reopen, and record | the owner |
+
+  Which of these have been rehearsed, and which await approval, is read from the readiness register (it is not restated here). Rows of this table that depend on an unadopted procedure are **awaiting approval or rehearsal**.
 - **A documented procedure is not a proven one.** Before relying on any of them, read the register's state for it and the evidence it cites.
 - **Detail that would help an attacker** (what is and is not watched, and the recovery verdict) is held in the restricted knowledge base (KB-A) once it exists, not on this page.
 

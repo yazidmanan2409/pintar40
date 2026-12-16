@@ -1,6 +1,6 @@
 # HANDOVER · the current state of PINTAR
 
-**As of 16 Dec 2026, morning, main `666a6336` (updated by Pete from the plan of record and the merge reports, 16 Dec 06:20Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
+**As of 16 Dec 2026, morning, main `666a6336` (updated by Pete from the plan of record and the merge reports, 16 Dec 06:20Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **Read this first: on main, the plan of record and the other working records are older than their live copies on `claude/bob-41-master-plan` (see [README §4](README.md)); a handover that quotes «on main» must say which copy it read.** **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
 
 ## 1 · Versions
 

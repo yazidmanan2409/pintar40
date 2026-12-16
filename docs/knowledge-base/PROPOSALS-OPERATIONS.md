@@ -5,6 +5,38 @@
 
 Drafted 14 Dec 2026 by Pete from the repository and the plan of record. TO VERIFY: Sharon and Bob (accuracy of what exists); the owner (every question below).
 
+## At a glance: who can act, what triggers it, who is told, what needs the owner
+
+**All of this is proposed.** Roles, not people, are named; the owner decides who holds each role. «Engineering lead» is the role the owner has delegated 4.1 coordination to ([B · Governance §1a](B-governance.md)). «Security reviewer» is the independent security and privacy role. «Platform administrator» is the product role that can schedule platform-wide maintenance and call an emergency stop. «Custodians» hold the recovery keys.
+
+| | Who can act | What triggers it | Who is contacted | What needs the owner's approval |
+|---|---|---|---|---|
+| **O-1 Access** | The owner grants; the engineering lead requests for the team | A new or departing team member or successor; a scheduled review | The owner, or the owner's named delegate | Every grant of access to a platform, and every credential (entered by the owner personally) |
+| **O-2 Maintenance** | A school's administrator for their own school; the platform administrator for chosen schools or the platform; **an emergency stop is the platform administrator's alone** | A planned change that affects sittings (for example a production migration); a confirmed security or integrity event (emergency) | The people affected (a one-line notice); the owner for anything touching production or an emergency stop | The underlying production change (always); proposed: an emergency stop is allowed at once with the owner told immediately |
+| **O-3 Alerting** | The people the owner names as watchers of the repository; the engineering lead triages | An alert from the production watch, once switched on | The engineering lead; the owner if production is affected | Switching the watch on; any new monitoring service or spend |
+| **O-4 Incident** | The engineering lead declares and coordinates; the security reviewer classifies; the platform administrator contains | Confirmed or suspected harm to people's data, to the integrity of results or certificates, or to availability | The owner at once; affected schools' administrators; counsel where personal data may be involved; users, in plain words, through a notice | Any production change (restore, redeploy, configuration); any notification outside PINTAR; anything the owner reserves in ACTIVE-GOVERNANCE §2 |
+
+**Marking:** every row above is **awaiting the owner's adoption**. Rows that depend on a restore or a switched-off safeguard are also **awaiting rehearsal or switch-on**; the state of each safeguard is in the readiness register.
+
+## Recovery: who executes each step
+
+The restore runbook (`docs/recovery/RUNBOOK-NATIVE-RESTORE.md`) names who executes each step; those roles are reproduced in [OPERATIONS-AND-RECOVERY §3](OPERATIONS-AND-RECOVERY.md). The state of rehearsal and the latest demonstrated evidence are the readiness register's rows and the recovery evidence index (`docs/recovery/EVIDENCE-INDEX-150.md`, `docs/recovery/W9.12-RESTORE-POSTURE.md`, `docs/recovery/JOURNEY-LOG.md`); they are pointed to, not restated, so this page cannot drift from them. Nothing here authorises a restore: **production is reconstructed only on the owner's word.**
+
+## Policy decisions for the owner: one short list, with a recommendation for each
+
+These are the decisions that need the owner's authority. **Each recommendation is Pete's proposal for the owner to accept, change or refuse.**
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Who is the owner's named delegate when the owner is unavailable (for access requests and the first hour of an incident)? | Name one delegate in the engineering-lead role, with authority limited to containment and read-only inspection, never production changes. |
+| 2 | Who may call an emergency stop, and who must be told? | The platform administrator may act alone for a confirmed security or integrity event; the owner is told at once. Planned maintenance still follows the owner's authorisation of the underlying change. |
+| 3 | How much notice for planned maintenance? | At least 24 hours, no certifying sitting scheduled across the window, by a notice on the platform. Emergencies excepted. |
+| 4 | Who watches for alerts, and when? | Switch the production watch on at the start of the pilot with two named watchers and a business-hours response promise only; no round-the-clock promise without a process behind it. |
+| 5 | Is a further monitoring service wanted before the pilot? | No new paid service before the pilot; revisit with the pilot's evidence. |
+| 6 | What counts as an incident, and what must PINTAR notify? | Three severity levels (contained / affects some people / affects many people or personal data). Notification duties to be confirmed by counsel before the pilot holds real data (readiness items PR-1 and PR-19). |
+| 7 | Break-glass access if the owner cannot be reached | Sealed written instructions held with the recovery-key custodians, usable only for restore and only under the owner's prior written authorisation; reviewed quarterly. |
+| 8 | Rehearsal before the pilot | One timed restore rehearsal on the release candidate's data shape (the register's restore row) before real data enters production. |
+
 ---
 
 ## O-1 · Obtaining authorised access

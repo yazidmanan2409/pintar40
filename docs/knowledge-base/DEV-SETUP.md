@@ -2,6 +2,8 @@
 
 > ~~**SUPERSEDED, NOT FOR CONSOLIDATION (Bob 15:12Z).** Second Eye's F page on `claude/kb-next3` (`a9610437`) is the page; this draft is kept only as a record. What it adds that F lacks is listed in `audit/79/F-UJI-JALAN.md` (§ What F §2 needs).~~ **Struck (Bob 15:18Z, the messages crossed): this page IS the setup runbook, taken onto `claude/kb-next3` (`cae4c9a8`); F §2 points here. Only the F draft beside it is superseded.**
 
+> **Corrections applied 16 Dec (Pete), from the setup test drive of 7 Dec** (`claude/kb-gap2-testdrive` `faf8607a`, `docs/knowledge-base/gap2/TEST-DRIVE-2026-12-07.md`; a run of this page from zero by a new engineer on main `f0a03fd0`: 36 steps, 28 green, 5 red, 3 not run). Its 15 proposals are applied below where the repository still supports them (checked at main `666a6336`): shallow clones, the exported stack variables, `npm run preflight` as the shortest route, the strict-suite limit, the reset before a whole-manifest run, the `selftest:db` verdict, `db:golden`, the skip count, the crawl's four variables, detached `next start`, the counts and the dead-daemon note. **What is still not proved:** a run of the corrected page from zero by a fresh reader on the closing commit (see [COLD-TAKEOVER](COLD-TAKEOVER.md)). TO VERIFY: Second Eye, each correction against the scripts.
+
 > **Currency note (Pete, 14 Dec, main `407c5eed`; the checked items are unchanged at `1c3d6829` apart from the migration count).** Re-checked against the repository: Node 22 (`ci.yml` `NODE_VERSION`), the Supabase CLI as a devDependency (`^2.117.0`), the `siap.sh` options and its disk minimum, and the variable names in `.env.example`. **Still true as written. Not re-checked:** the run results below (1 Dec, `e9567c40`), the test counts, and the 1 Dec corrections' application (F §2). **New since this page was written:** `npm run preflight` (`scripts/dev/preflight.sh`) mirrors CI locally and is run before every push; see F · Development §2a. **Setup from zero has not been re-run green by a fresh session** (GAPS). TO VERIFY: Second Eye.
 
 **Owner: Second Eye (accuracy); drafted by Z-UX, 1 Dec 2026, against main `e9567c40`.** It fills INVENTORY §3 gap 2. It points to `scripts/dev/README.md` (the dev loop) and, for the journeys, to `audit/79/MENJALANKAN.md` on `claude/audit-79-world`; it adds only what neither covers. **Nothing here touches staging or production, and no value of any key appears here: names only.**
@@ -28,7 +30,7 @@ git clone <the repository> && cd pintar40
 npm ci                 # from the lock file, exactly as CI
 npm run prepare        # sets core.hooksPath to .githooks: the pre-commit sensitive scan runs on every commit
 ```
-`prepare`: run here (the hook ran the scan on this page's commit). `npm ci` itself: **not run here**; the checkout used `node_modules` from an earlier install of the same `package-lock.json` as `e9567c40`.
+**A cloud session's checkout may be shallow and may have no `origin/main`.** Before `npm run preflight`, run `git fetch origin main:refs/remotes/origin/main` (or `git fetch --unshallow`); otherwise the forward-only and upgrade steps cannot be evaluated and are reported as not run. `npm ci` already runs `prepare`; the second line is a check, not a second step. `npm` prints an audit summary after `npm ci`; it is not a failure of the install. `prepare`: run here (the hook ran the scan on this page's commit). `npm ci` itself: **not run here**; the checkout used `node_modules` from an earlier install of the same `package-lock.json` as `e9567c40`.
 
 `supabase/config.toml` is in the repository (project `pintar40`, database port 54322, API 54321). **Never commit a local change to it** (CLAUDE.md).
 
@@ -37,7 +39,7 @@ npm run prepare        # sets core.hooksPath to .githooks: the pre-commit sensit
 ```bash
 scripts/dev/siap.sh            # READY, or one named cause: INFRA disk|runtime|image|registry|stack|port
 ```
-It does what CI's `.github/actions/local-stack` and «Mailpit sink (BOB-25)» do:
+**Dead Docker daemons at the start of a cloud session are normal:** siap.sh restarts them, and the first run takes about two minutes with the image pulls. It does what CI's `.github/actions/local-stack` and «Mailpit sink (BOB-25)» do:
 - checks the disk;
 - (re)starts containerd and dockerd;
 - checks each image against `scripts/dev/images.lock`, and pulls a missing one by digest;
@@ -70,10 +72,14 @@ The contract is `.env.example` (placeholders only); CI's values are in the `self
 | `SELFTEST_APP_PORT` | the port the self-test runner starts the app on (3999) |
 | `PINTAR_BUILD_SHA` | optional locally; CI sets the commit |
 
-Read the stack's values into your shell and never echo them:
+Read the stack's values into your shell and never echo them. **The names the stack prints are not the names the code reads, and unexported shell variables are invisible to child processes**, so map and export them:
 ```bash
 eval "$(npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY|DB_URL)=')"
+export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY" \
+       SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" \
+       SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" SUPABASE_DB_URL="$DB_URL"
 ```
+The synthetic constants and the mail settings already live in `scripts/dev/preflight.sh` (the `export CARD_PEPPER=…` and `NEXT_PUBLIC_APP_URL` lines), which is the one place to copy them from. **`npm run preflight` sets its own environment and resets the database itself; it needs nothing from this section.** It is the shortest route from §3 to a full answer.
 
 ## 5 · Building: the order matters
 
@@ -99,15 +105,15 @@ To restart it, stop `next-server` (not only `next start`); `siap.sh` stops a lea
 |---|---|---|
 | one or more ids, or a suite pattern | `npm run selftest:only -- 'F01-T0*'` (runs every suite that owns the ids) | **run here**: 15:05:57–15:06:13Z, 23 passed, 0 failed, 0 skipped, GREEN |
 | one app id | `npm run selftest:only -- F01-R01`, with §4's env | **run here**: 15:07:06–15:07:55Z, the runner built the bundle (fingerprint recorded), 24 passed, GREEN |
-| the whole manifest, local | `npm run selftest:local` (accepts justified skips) | not run here |
-| the whole manifest, strict (as CI) | `npm run selftest` | not run here |
-| the db functions | `npm run selftest:db` | not run here |
+| the whole manifest, local | `npm run selftest:local` (accepts justified skips). **Reset the database first** (`npx --no-install supabase db reset --local`): `F37-R05` once died in a deadlock on an unreset database and did not recur on a reset one (7 Dec; a test-reliability item, not an exception) | not run here on 1 Dec; **run 7 Dec on `f0a03fd0`**: 1632 passed, 1 failed (`F37-R05`, as above), 1 justified skip |
+| the whole manifest, strict (as CI) | `npm run selftest`. **It cannot be green on a laptop:** `F01-R04` needs the `ci` facility, which exists only in a CI run. The local whole-manifest answer is `selftest:local` or the suite step of `npm run preflight` | **run 7 Dec**: 1633 passed, 0 failed, 1 skipped (`F01-R04`), RED by design |
+| the db functions | `npm run selftest:db`. **It prints a psql table with no verdict line:** count the `t` and `f` in the result column (all must be `t`) | **run 7 Dec**: 187 rows, all `t` |
 | plants | `npm run plants -- list`, then `run --gate=<gate> --db-url=…`. **Without `--db-url` (or `$PINTAR_PLANT_DB_URL`, `$DB_URL`, `$SUPABASE_DB_URL`) it stops: «plants: no database url»** | **run here**: `--gate=db-bob12-gates bob12-1 --db-url=<stack DB_URL>`, 15:16:55–15:16:59Z, «1/1 plant(s) proved their gate» |
-| the whole local candidate | `scripts/dev/preflight.sh`: GREEN, RED or VOID, under a heartbeat | not run here |
+| the whole local candidate | `npm run preflight` (`scripts/dev/preflight.sh`): GREEN, RED or VOID, under a heartbeat. **Read the last line, never the rows.** Its suite step accepts justified skips, so it is not CI's strict run. A step that did not run is reported NOT RUN and is never a PASS (fixed since 7 Dec; before that a shallow clone printed PASS rows) | **run 7 Dec on `f0a03fd0`** (73 minutes): suite 1633/0/0 plus 1 justified skip, plants 195/195, red cases 11/11 |
 | lint, types | `npm run lint`, `npm run typecheck` | not run here |
 | the sensitive scan | `npm run guard:scan` | runs on every commit through the hook |
 
-A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`. **It needs pg_cron** set in the server's config, exactly as `scripts/dev/README.md` says; this was not run here.
+A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`. **It needs its own superuser Postgres with pg_cron on `PINTAR_PG`** (default `localhost:55432`), as `scripts/dev/README.md` says. **No recipe for that server is written down, so treat `db:golden` as unavailable in a cloud session**; the stack, `supabase db reset --local` and `npm run selftest:only` are the inner loop there (the 7 Dec run failed `db:golden` with «connection refused» on 55432).
 
 **Not run here, and why (tried 15:14Z):** `golden-db.sh` builds on its own server, `PINTAR_PG` (default `postgresql://postgres@localhost:55432`), not on the stack. With nothing on 55432: «Connection refused». Pointed at the stack's database: «"supabase_auth_admin" role memberships are reserved, only superusers can grant them». It needs a separate **superuser** Postgres with pg_cron preloaded and `cron.database_name` set, which this container doesn't have. The stack plus `supabase db reset --local` (§3) is the route that works here. A failed build leaves `pintar_golden_<fp>_building` behind; drop it.
 
@@ -115,7 +121,7 @@ A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`
 
 - **«GREEN» with «0 passed» is not a run.** Without `SUPABASE_DB_URL` exported, every db row becomes a justified skip and `selftest:only` still prints GREEN. Seen here, 15:14:48Z: «0 passed, 0 failed, 0 skipped, 9 justified skips accepted (local only) … → GREEN». Read the counts, not only the word.
 
-- **The strict suite has no skips.** CI never passes `--accept-justified-skips`. Locally, `selftest:local` accepts the 268 rows with a `skip_justification`. Most need a reachable Postgres; with the stack up they run.
+- **The strict suite has no skips.** CI never passes `--accept-justified-skips`. Locally, `selftest:local` accepts rows that carry a `skip_justification` (268 at `f0a03fd0`). Most need a reachable Postgres, so **with the stack and Mailpit up only `F01-R04` is skipped.**
 - **The mail-sink tests** (22) skip without Mailpit. `siap.sh` starts it.
 - **Never run the self-tests or plants on a database holding the audit world.** `scripts/dev/titik-lokal.mjs` refuses it. Run `supabase db reset --local` first.
 - **Never skip, disable or quarantine a test or plant to get green** (CLAUDE.md).
@@ -154,23 +160,23 @@ These live on `claude/audit-79-world` until KB-D's move is approved. Follow **`a
 The workflow's steps, and what a local machine needs that CI doesn't (each one met here):
 1. In your checkout's `supabase/config.toml` **only, never committed**: `site_url` and `additional_redirect_urls` to `http://127.0.0.1:3999`, and the first `enable_signup = true` set to `false` (the workflow's sed lines). Restore it afterwards with `git checkout supabase/config.toml`.
 2. **Locally, first remove `siap.sh`'s Mailpit** (`docker rm -f mailpit`). It holds 54324/54325, which the workflow's stack start wants for its own mail service. A CI runner has none, so it never meets this; seen here as «supabase start» failing.
-3. `supabase stop`, then `supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta` (Mailpit NOT excluded), then `supabase db reset --local`.
+3. `supabase stop`, then `supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta` (Mailpit NOT excluded), then `supabase db reset --local`. This start pulls the stack's own Mailpit image by tag, which `scripts/dev/images.lock` does not pin; a registry rate limit seen on 7 Dec cleared on retry.
 4. The app's own sink: `docker run -d --name pintar-mailpit -p 127.0.0.1:54335:1025 -p 127.0.0.1:54334:8025 axllent/mailpit:v1.31.3 …` (the workflow's line).
-5. Export the build env exactly as the workflow's «Build and start the release» step does (names in §4; `PINTAR_SMTP_PORT` is **54335** here). Then `npm run build` and `npx next start -p 3999 -H 127.0.0.1`.
-6. `cd audit`, then `APP_URL=http://127.0.0.1:3999 APP_DIR=<the checkout> OUT_DIR=<somewhere> node crawl.mjs`. **CI runs `npm install` in `audit/` (playwright 1.55.0, axe-core) and `npx playwright install`.** Where a second Playwright may not be installed (a cloud session), link the preinstalled one: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright`. ES module imports don't search the global folder, so without the link it stops at `ERR_MODULE_NOT_FOUND: Cannot find package 'playwright'`. Here that ran Playwright **1.63.0, not the pinned 1.55.0**; axe-core resolves from the app's own `node_modules`.
+5. Export the build env exactly as the workflow's «Build and start the release» step does (names in §4; `PINTAR_SMTP_PORT` is **54335** here). Then `npm run build` and `npx next start -p 3999 -H 127.0.0.1`, **detached (`setsid nohup … &`)** so it outlives the shell.
+6. **`crawl.mjs` itself reads `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL`** (the workflow sets them; export them from §4 or the crawl stops at once with «Your project's URL and Key are required»). `cd audit`, then `APP_URL=http://127.0.0.1:3999 APP_DIR=<the checkout> OUT_DIR=<somewhere> node crawl.mjs`. **CI runs `npm install` in `audit/` (playwright 1.55.0, axe-core) and `npx playwright install`.** Where a second Playwright may not be installed (a cloud session), link the preinstalled one: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright`. ES module imports don't search the global folder, so without the link it stops at `ERR_MODULE_NOT_FOUND: Cannot find package 'playwright'`. Here that ran Playwright **1.63.0, not the pinned 1.55.0**; axe-core resolves from the app's own `node_modules`.
 7. Afterwards: stop the app, `docker rm -f pintar-mailpit`, restore `config.toml`, `supabase stop`, then `scripts/dev/siap.sh` (READY again).
 
 ## 10 · What a full run checks (for reading a result)
 
-**The self-tests at `e9567c40`** (`selftest/manifest.json`, 1,536 ids):
+**The self-tests**, as counted at `f0a03fd0` on 7 Dec (`selftest/manifest.json`, 1,634 ids; **recount from the manifest at the commit you are on, the numbers grow with every unit**):
 
 | Runner | What it reads | Ids |
 |---|---|---|
-| `static` | the repository and the production build | 874 |
+| `static` | the repository and the production build | 969 |
 | `db` | `selftest/db/*.sql` against `SUPABASE_DB_URL` (build records call a full db run «the sweep») | 531 |
-| `app` | black-box HTTP against the production-mode app, with real persona JWTs | 131 |
+| `app` | black-box HTTP against the production-mode app, with real persona JWTs | 134 |
 
-268 ids carry a `skip_justification`. CI never accepts them. The 22 mail-sink tests need Mailpit up.
+268 ids carry a `skip_justification` (at `f0a03fd0`). CI never accepts them. The 22 mail-sink tests need Mailpit up.
 
 **CI's jobs** (`.github/workflows/ci.yml`), by the name the API gives:
 - `proof · runners free, code not already proven`

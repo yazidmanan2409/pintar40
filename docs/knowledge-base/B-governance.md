@@ -29,6 +29,17 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 - material security or integrity changes, destructive data operations, unresolved disagreements, Critical findings, and changes to authorisation boundaries;
 - approval of a roadmap revision. **Approving a direction is not authority to build or release it:** build and release each need their own sequencing and, for production, the owner's separate authorisation.
 
+**Where each authority is written (verified 16 Dec by Pete against the live records; TO VERIFY: Bob):**
+
+| Authority | Written in |
+|---|---|
+| Who decides what (security, words, engineering, architecture, the owner's reserved list) | ACTIVE-GOVERNANCE §1 and §2 |
+| Merge and staging delegation, with its conditions and when it lapses | ACTIVE-GOVERNANCE §2 (ruling 117) |
+| The engineering lead's full command of 4.1; team members open pull requests; only the lead merges routine ones; escalate only production, spending, material scope | **the plan of record, 8 Dec 07:05Z** (the owner's standing instruction). **It is not written in ACTIVE-GOVERNANCE**, so a reader of governance alone would miss it; adding it there is a decision for the owner (see [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) §3) |
+| Entry conditions and the revision discipline | the plan of record, 15 Dec 01:30Z and 04:30Z; §2b below |
+| No AI or model identification in commits | ACTIVE-GOVERNANCE §3 (owner ruling, 7 Dec) |
+| The «Never» list (production, merges, protections, tests, data, credentials, supply chain) | CLAUDE.md |
+
 **Who reviews what:** security, privacy and integrity classification belong to Sharon (a FAIL blocks a merge); words, screens and accessibility to Daisy; engineering design and test design to the builder (Second Eye); architecture and sequencing to Bob. Where records conflict: [README](README.md) §4 and [INVENTORY](INVENTORY.md) §4 name the authority for each subject; a later ruling prevails over an earlier one; a delayed message never reverses a newer agreed decision; when two instructions conflict, ask. **When to escalate:** the table in ACTIVE-GOVERNANCE §1 gives, for each decision, the only conditions that justify bringing it to the owner.
 
 **A formal handover** is: the outgoing role reconciles its knowledge into the permanent records (RECONCILIATION), the incoming one reads its pack and passes the three-point continuity check (sources; its exact task and commit; its limits and prohibited actions) against the records, and only then is the old session retired (`docs/coordination/handover/`). Session identifiers never enter the repository.
