@@ -4888,3 +4888,7 @@ KB-A is created private and owner-only for now: no collaborator and no app while
 
 ### 17 Dec · Recovery draft r5 reviewed (Sharon)
 Sharon: r5 meets the owner's three matters, nothing unsafe; six edits before final, five applied by Pete now (detail restricted), one awaiting an owner decision. Detail held by message only.
+
+### 17 Dec 20:37Z · L1 open as PR #94; backup correction (Second Eye, Sharon, Bob)
+- L1: PR #94, head 87dc601d (confirmed from the API before dispatch), base main 1dbd4144; 18 sites through the shared helper with diagnostic fields kept (closed detail token, Auth status and code, mode in the label); app-wide static test with one allowed entry («L2: thrown messages»); executed tests including the activation route in its three modes; no user-visible text, no screen change, no protected files. Counted ci 49897860018; journeys 49898945213 on that sha. Sharon asked for FINAL «L1-r1 @ 87dc601d». Carry 19 does not fit L1 (a page change) and stays its own item.
+- Correction (Sharon): the production offsite encrypted backup does not run until both recovery keys have proven custodians (by design, D-109(c)); production therefore has no off-platform encrypted backup by that route today. Bob had told the owner otherwise; corrected to the owner. The recovery authorisation cannot be in force until both keys have custodians other than the owner.
