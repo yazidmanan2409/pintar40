@@ -4879,3 +4879,6 @@ Sharon's owner-side setup steps for the restricted repository were relayed to th
 
 ### 17 Dec · Release-move walk and finding (Z-UX); placed in S2a (Bob)
 Z-UX built a synthetic movable-release fixture (s2a-pindah.sql) and walked the release move on the S1 code: a blank reason gives the form-level line three times in a row, target kept (S1's named gap now walked for that case). Finding: pressing with no target chosen sends the person to the Studio home with the generic line, losing the form (actions.ts treats an empty target as a hand-made post). Placed in S2a as its first item with a red-first executed test and a walk; Second Eye checks for the same pattern in other actions so they are fixed together. L1 stays logging only.
+
+### 17 Dec · KB-A access held (owner)
+The owner creates the empty private restricted repository and locks it down first. No access is granted until Sharon names the exact GitHub identity meant by «the engineering account» and whether it is dedicated or shared. If shared, KB-A stays owner-only for now (inviting a shared identity would give every session using it access, which reverses the decision to keep the shared account out). For the GitHub App: only the restricted repository selected, permissions reviewed before granting. Each account holder completes their own sign-in and two-factor setup.
