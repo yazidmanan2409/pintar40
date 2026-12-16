@@ -4798,3 +4798,7 @@ Sharon's KB-A advice, sent by message only and recorded here without detail: min
 - Parallel after S1 (owner): governance consolidation, Pete's handover PR and the fresh reader do not delay S2a. S2a step-0 preparation (read-only) proceeds now; shared-main merges are coordinated so they do not invalidate expensive verification evidence.
 - AI attribution footer on PR bodies: being investigated as a small independent configuration correction, not assumed to be a GitHub requirement; S1 is not delayed by it.
 - Owner's provisional preferences for the recovery authorisation (not final): recorded privately with the draft, not here.
+
+### 16 Dec 08:20Z · S1 words finding; attribution footer source (Daisy, Bob)
+- Daisy, S1-r1 @ a921bc1a (the same src at 847c924d): words NOT YET PASS on one row: studio.kunci.dampak.kosong still says «sesi»; it must be «pengerjaan». 9 of 10 keys match, no other text changed, her removal holds, banned-word scan clean. Second Eye changes that one string only; new head; static checks, ci, journeys and all three verdicts on the new sha. Journeys run 49751396044 (847c924d) cancelled.
+- AI footer on PR bodies: the documented attribution setting controls text Claude writes into commits and PRs; no documented control covers a footer added on the platform's GitHub write path. Observed: a body PATCHed without the footer comes back with it. Next: a test (attribution settings on a branch-cloned session) and a platform report; a repository .claude settings change needs the owner's approval.
