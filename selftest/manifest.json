@@ -9742,7 +9742,7 @@
     {
       "id": "S1-A02",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon 06:43Z, conditions 1 and 2), selftest/s1-aksi.test.ts executes the source of the real action modules of src/app/studio (actions.ts, soal-actions.ts, laporan-kunci-aksi.ts) with only the framework redirect and the database client stubbed, puts a canary in every typed field and in the database's own message, and runs each of the nine converted actions once without a refusal and once per refusal code its form can say in every shape the database raises it, and the two step-panel actions for their answers: no address or answer carries the canary, a field name in an address is on the form's closed list, and each code that names a field names exactly that one in at least one real shape of the refusal; three plants are each red"
+      "proves": "AR-79 S1 (Sharon 06:43Z, conditions 1 and 2), selftest/s1-aksi.test.ts executes the source of the real action modules of src/app/studio (actions.ts, soal-actions.ts, laporan-kunci-aksi.ts) with only the framework redirect and the database client stubbed, puts a canary in every typed field and in the database's own message, and runs each of the nine converted actions once without a refusal and once per refusal code its form can say in every shape the database raises it, and the two step-panel actions for their answers, with a spy on the console for the whole run and a value the form does not offer for mode, bank and acak: no address, answer or console output carries the canary, a field name in an address is on the form's closed list, and each code that names a field names exactly that one in at least one real shape of the refusal; three plants are each red"
     },
     {
       "id": "S1-N01",

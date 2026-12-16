@@ -29,7 +29,7 @@ export const NAMA_DITERIMA: Record<string, string[]> = {
   recordQuestionHealthReviewAction: ["keputusan"],
   tolakKoreksiAksi: ["alasan"],
   tutupLaporanKunciAksi: ["sebab"],
-  saveDefinitionAction: ["course", "judul", "jumlah", "keselamatan"],
+  saveDefinitionAction: ["course", "judul", "jumlah", "keselamatan", "mode", "bank", "acak"],
   tulisCatatanAksi: ["isi"],
 };
 
@@ -58,6 +58,7 @@ function namaAksi(actions: string, aksi: string): string[] {
   for (const m of b.matchAll(/bidang(?:Def)?[:=]\s*"([A-Za-z_]+)"/g)) nama.add(m[1]!);
   for (const m of b.matchAll(/\? "([A-Za-z_]+)"/g)) if (/bidang/i.test(b.slice(Math.max(0, m.index! - 160), m.index!))) nama.add(m[1]!);
   for (const m of b.matchAll(/bidang=([A-Za-z_]+)/g)) nama.add(m[1]!);
+  for (const m of b.matchAll(/\? undefined : "([A-Za-z_]+)"/g)) nama.add(m[1]!);
   const peta = /BIDANG_[A-Z_]+/.exec(b)?.[0];
   if (peta) { const d = new RegExp(`const ${peta}[^=]*=\\s*\\{([^}]*)\\}`).exec(actions); if (d) for (const m of d[1]!.matchAll(/:\s*"([A-Za-z_]+)"/g)) nama.add(m[1]!); }
   return [...nama].sort();
@@ -108,6 +109,9 @@ export function periksaPraPeriksa(actions: string, lib: string): string[] {
   sebelum("saveDefinitionAction", /if \(!existing && !course\) back\("\/studio\/definisi", "definisi", KURANG, fd, "course"\);/, "save_assessment_definition");
   sebelum("saveDefinitionAction", /if \(!existing && str\(fd, "judul"\) === ""\) back\("\/studio\/definisi", "definisi", KURANG, fd, "judul"\);/, "save_assessment_definition");
   sebelum("saveDefinitionAction", /if \(!existing && num\(fd, "jumlah"\) === null\) back\("\/studio\/definisi", "definisi", KURANG, fd, "jumlah"\);/, "save_assessment_definition");
+  for (const [n, l] of [["mode", "MODE_ATURAN"], ["bank", "BANK_ATURAN"], ["acak", "ACAK_ATURAN"]]) {
+    sebelum("saveDefinitionAction", new RegExp(`if \\(bukanPilihan\\("${n}", ${l}\\)\\) back\\("/studio/definisi", existing \\? "definisi-baris" : "definisi", KURANG, fd, existing \\? undefined : "${n}"\\);`), "save_assessment_definition");
+  }
   for (const a of ["moveReleaseAction", "grantDistributionAction", "withdrawDistributionAction"]) {
     if (/alasan"\)\s*(===|\.length|<|>)|\[\.\.\.str\(fd, "alasan"\)\]/.test(badan(actions, a))) salah.push(`${a}: the reason has a pre-check (the rpc keeps the rule)`);
   }
@@ -177,6 +181,7 @@ export const s1BentukTests: SelfTest[] = [
       if (nyata.length > 0) return c.verdict("");
       const tanam: Array<[string, string, string]> = [
         ["the decision pre-check removed", 'if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) {', 'if (false) {'],
+        ["the closed-choice pre-check of the bank removed", '  if (bukanPilihan("bank", BANK_ATURAN)) back("/studio/definisi", existing ? "definisi-baris" : "definisi", KURANG, fd, existing ? undefined : "bank");\n', ""],
         ["the title pre-check removed", '  if (!existing && str(fd, "judul") === "") back("/studio/definisi", "definisi", KURANG, fd, "judul");\n', ""],
         ["a length pre-check added to a reason", 'export async function withdrawDistributionAction(fd: FormData): Promise<void> {', 'export async function withdrawDistributionAction(fd: FormData): Promise<void> {\n  if (str(fd, "alasan") === "") back("/studio/kanonik", "izin-tarik", KURANG, fd, "alasan");'],
       ];

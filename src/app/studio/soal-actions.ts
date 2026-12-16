@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
-import { kodeGalat, rujukan, tandaJawaban } from "@/lib/galat-kontrak";
+import { catatGalat, kodeGalat, rujukan, tandaJawaban } from "@/lib/galat-kontrak";
 import { sekolahDari, wajibDalamKonteks } from "@/lib/konteks-server";
 import { sekolahSertifikat } from "@/lib/sertifikat-sekolah";
 import {
@@ -28,7 +28,7 @@ const pelajaranDari = (fd: FormData) => (/^[1-9]\d{0,3}$/.test(str(fd, "pelajara
 
 function catat(fn: string, e: { code?: string | null; message?: string | null } | null): string {
   const ref = rujukan();
-  console.error(`[studio ${ref}] ${fn} failed`, e?.code);
+  catatGalat("studio", ref, fn, e);
   return ref;
 }
 

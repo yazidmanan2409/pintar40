@@ -115,6 +115,10 @@ async function jalankan(root: string, perubahan: (u: string) => string = (u) => 
   const salah: string[] = [];
   const holder = { aktif: { jawab: () => ({ data: null, error: null }) } as Peta };
   const m = muat(root, holder);
+  // Sharon 08:52Z: a spy on every console method for the whole run: the canary (it is in the database's message) is in no console output
+  const konsol: string[] = [];
+  const asliKonsol = { error: console.error, warn: console.warn, log: console.log, info: console.info };
+  for (const k of ["error", "warn", "log", "info"] as const) console[k] = (...a: unknown[]) => { konsol.push(a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ")); };
   try {
     for (const [aksi, masuk] of Object.entries(MASUKAN)) {
       const fn = m.sumber[MODUL[aksi]!]![aksi]!;
@@ -150,7 +154,20 @@ async function jalankan(root: string, perubahan: (u: string) => string = (u) => 
         if (perubahan(hasil).includes(CANARY)) salah.push(`${fn.name}: the answer carries the canary: ${hasil.slice(0, 90)}`);
       }
     }
-  } finally { m.pulihkan(); }
+    // a value the form does not offer for a closed choice (only a hand-made post): named by its field, never echoed
+    for (const nama of ["mode", "bank", "acak"]) {
+      holder.aktif = { jawab: () => ({ data: null, error: { code: "23514", message: `check ${CANARY}` } }) };
+      let alamat = ""; try { await m.sumber.a!.saveDefinitionAction!(bentuk({ ...MASUKAN.saveDefinitionAction!, [nama]: CANARY })); } catch (e) { alamat = e instanceof Alihkan ? e.url : `THROW:${(e as Error).message}`; }
+      const q = new URL(alamat || "/", "http://x").searchParams;
+      if (q.get("bidang") !== nama) salah.push(`saveDefinitionAction: a value the form does not offer for «${nama}» names «${q.get("bidang")}»`);
+      salah.push(...periksaAlamat("saveDefinitionAction", perubahan(alamat), null, NAMA_DITERIMA.saveDefinitionAction!));
+    }
+  } finally {
+    m.pulihkan();
+    Object.assign(console, asliKonsol);
+  }
+  if (konsol.length === 0) salah.push("the console spy saw no output at all: the run never reached a failure log, so it proves nothing");
+  for (const l of konsol) if (perubahan(l).includes(CANARY)) salah.push(`the console carries the canary: ${l.slice(0, 80)}`);
   return salah;
 }
 
@@ -169,7 +186,7 @@ export const s1AksiTests: SelfTest[] = [
         ["a field name outside the list", (u) => `${u}&bidang=lain`],
       ];
       for (const [kata, f] of tanam) c.expect((await jalankan(repoRoot, f)).length > 0, `plant not caught: ${kata}`);
-      return c.verdict("loads the real action modules with only the framework and the client stubbed, puts a canary in every typed field and in the database's own message, and runs each of the nine converted actions once without a refusal and once per refusal code its form can say in every shape the database raises it: no address carries the canary, a field name is on the form's closed list, and each code that names a field names exactly that one; three plants are each red");
+      return c.verdict("loads the real action modules with only the framework and the client stubbed, puts a canary in every typed field and in the database's own message, and runs each of the nine converted actions once without a refusal and once per refusal code its form can say in every shape the database raises it: no address carries the canary, a field name is on the form's closed list, and each code that names a field names exactly that one; three plants are each red; a spy on the console for the whole run finds the canary in no output, and a value the form does not offer for a closed choice (mode, bank, acak) is named by its field and never echoed");
     },
   },
 ];

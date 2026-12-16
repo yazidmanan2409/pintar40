@@ -114,7 +114,7 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
       </section>
 
       <section className={card} id="definisi">
-        <FormStudio aksi={saveDefinitionAction} awalan="definisi-baru" hasil={hasilBidang(sp, "definisi", ["course", "judul", "jumlah", "keselamatan"], s)} id="definisi-baru" className="pin-formulir">
+        <FormStudio aksi={saveDefinitionAction} awalan="definisi-baru" hasil={hasilBidang(sp, "definisi", ["course", "judul", "jumlah", "keselamatan", "mode", "bank", "acak"], s)} id="definisi-baru" className="pin-formulir">
           <p className="pin-ket">{s("studio.definisi.wajib")}</p>
           {/* CR-84 (4): only chapters still being drafted, each with its school; the school is the chapter's own */}
           <PilihStudio nama="course" kelasLabel={label} kelas={field} label={s("studio.paket.judul")} required

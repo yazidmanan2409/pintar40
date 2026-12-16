@@ -494,6 +494,16 @@ export function asalHasil(v: unknown): string | null {
   return typeof v === "string" && ASAL_HASIL.test(v) ? v : null;
 }
 
+/**
+ * S1 (Sharon 08:52Z, the owner's request): THE ONE LOG OF A FAILURE NOBODY NAMED. It writes the label, the reference the page shows, the function and the
+ * database's code and, for a constraint violation only, the constraint's NAME: never the message (it can name a value that was typed), nor the details, the
+ * hint, the stack or the error object. Every Studio failure log goes through it.
+ */
+export function catatGalat(label: string, ref: string, fn: string, error: { code?: string | null; message?: string | null } | null | undefined): void {
+  const kendala = /constraint "([^"]+)"/.exec(String(error?.message ?? ""))?.[1];
+  console.error(`[${label} ${ref}] ${fn} failed`, error?.code ?? "", kendala ? `constraint ${kendala}` : "");
+}
+
 /** S1: a mark that makes each refusal's address its own (so a second refusal with the same code and field is still a new answer to draw and announce): six random characters, never typed text */
 export const tandaJawaban = (): string => Math.random().toString(36).slice(2, 8).padEnd(6, "0");
 

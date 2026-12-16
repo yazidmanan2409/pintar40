@@ -16,7 +16,7 @@ import {
   kodeGalatTerbitan, type Hambatan, type HasilTerbitan, type KesiapanTerbit,
 } from "@/lib/terbitan-kontrak";
 import {
-  kodeGalat, kodeGalatKonten, queryHasil, rujukan, type HasilAksi, type KodeGalat, type KodeKonten,
+  catatGalat, kodeGalat, kodeGalatKonten, queryHasil, rujukan, type HasilAksi, type KodeGalat, type KodeKonten,
 } from "@/lib/galat-kontrak";
 
 /**
@@ -47,7 +47,7 @@ function ditolak(fn: string, error: { code?: string | null; details?: string | n
                  kode: KodeGalat | KodeKonten = kodeGalat(error)): HasilAksi {
   if (kode !== "ACTION_FAILED") return { ok: false, kode };
   const ref = rujukan();
-  console.error(`[studio ${ref}] ${fn} failed`, error?.code);
+  catatGalat("studio", ref, fn, error);
   return { ok: false, kode, ref };
 }
 
@@ -206,7 +206,7 @@ function gagalTerbitan(fn: string, error: { code?: string | null; details?: stri
   const code = kodeGalatTerbitan(error);
   if (code !== "RELEASE_FAILED") return { ok: false, code, release };
   const ref = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "0");
-  console.error(`[terbitan ${ref}] ${fn} failed`, error?.code);
+  catatGalat("terbitan", ref, fn, error);
   return { ok: false, code, release, ref };
 }
 
@@ -440,7 +440,7 @@ function gagal(fn: string, error: { code?: string | null; details?: string | nul
   const code = kodeGalatPaket(error);
   if (code !== "PACKAGE_FAILED") return { ok: false, code };
   const ref = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "0");
-  console.error(`[paket ${ref}] ${fn} failed`, error?.code);
+  catatGalat("paket", ref, fn, error);
   return { ok: false, code, ref };
 }
 
@@ -545,6 +545,11 @@ export async function konfirmasiPaketAksi(_prev: HasilPaket | null, fd: FormData
 
 // ------------------------------------------------------------------ panels
 
+/** the closed choices the assessment-rule form offers (its radio groups): the page draws them, the action checks a posted value against them */
+const MODE_ATURAN = ["PRE_TEST", "POST_TEST"] as const;
+const BANK_ATURAN = ["PRACTICE", "TEST", "EXAM"] as const;
+const ACAK_ATURAN = ["NONE", "ITEMS", "ITEMS_AND_OPTIONS"] as const;
+
 export async function saveDefinitionAction(fd: FormData): Promise<void> {
   const supabase = await supabaseServer();
   const existing = uuidOrNull(str(fd, "definisi"));
@@ -557,6 +562,14 @@ export async function saveDefinitionAction(fd: FormData): Promise<void> {
   if (!existing && !course) back("/studio/definisi", "definisi", KURANG, fd, "course");
   if (!existing && str(fd, "judul") === "") back("/studio/definisi", "definisi", KURANG, fd, "judul");
   if (!existing && num(fd, "jumlah") === null) back("/studio/definisi", "definisi", KURANG, fd, "jumlah");
+  // S1 (Sharon 08:52Z): the three closed choices the form offers, read from the typed input alone against the form's own lists: a value it does not offer
+  // (only a hand-made post) is named by its field and never reaches the database, whose message could echo it. An empty one is left out as before.
+  if (existing) fd.set("baris", existing);
+  const bukanPilihan = (nama: string, daftar: readonly string[]) => str(fd, nama) !== "" && !daftar.includes(str(fd, nama));
+  // (a row's form has none of the three: a hand-made post for a row is the form's one line, naming no field)
+  if (bukanPilihan("mode", MODE_ATURAN)) back("/studio/definisi", existing ? "definisi-baris" : "definisi", KURANG, fd, existing ? undefined : "mode");
+  if (bukanPilihan("bank", BANK_ATURAN)) back("/studio/definisi", existing ? "definisi-baris" : "definisi", KURANG, fd, existing ? undefined : "bank");
+  if (bukanPilihan("acak", ACAK_ATURAN)) back("/studio/definisi", existing ? "definisi-baris" : "definisi", KURANG, fd, existing ? undefined : "acak");
   if (existing && !course) await wajibDalamKonteks({ sekolah: await sekolahDari("definisi", existing) }, "definisi");
   if (course) {
     const { data: bab } = await supabase.from("courses").select("institution_id").eq("id", course).maybeSingle();
