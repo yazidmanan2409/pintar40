@@ -4597,3 +4597,10 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - K1 NOT closed: no main run that holds K1 has concluded success. Cut at 30.2 min with test bodies running; no test result failed.
 - She asks one re-run of the failed job on 49705703980. That falls outside our re-run rule (no test body ran), so it goes to the owner with the limit question.
 - Her durations add 5a18d49b (main) 29.9 min, passed: headroom is gone. Permanent fix is its own unit under .github/workflows (raise the limit, or split the manifest across two jobs with the same coverage), owner approval, her review; never inside a unit PR.
+
+### 16 Dec 04:05Z: owner decision on the selftest time limit; CI-T1 opened
+- Owner approved a dedicated, minimal PR raising the selftest timeout 30 → 45, subject to Sharon's review and normal gates. No re-run of K1's cancelled main job. Tests, coverage, plants and acceptance unchanged.
+- K1 closure evidence: a successful complete main ci on the CI-T1 merge commit, exact commits recorded.
+- M1 stays on its own ci and reviews; if attempt 2 times out, record it, no further re-run.
+- After M1: CI-W54322 investigation now also covers selftest runtime variability. No other scope change.
+- CI-T1 = PR #90, branch claude/ci-t1-selftest-timeout @ 759d6cf3 (one line, ci.yml 2118). Order: CI-T1 merges before M1.
