@@ -13,5 +13,10 @@
       "Bash(gh api -X DELETE*)",
       "Bash(gh api*-X DELETE*)"
     ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   }
 }
