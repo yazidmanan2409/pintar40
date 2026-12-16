@@ -40,6 +40,10 @@
   "studio.terbitan.kode.release_move_reason_required": [
    "Tuliskan alasan pemindahannya.",
    "Write the reason for the move."
+  ],
+  "studio.kunci.dampak.kosong": [
+   "Tidak ada pengerjaan selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya.",
+   "No finished sitting used this question. The correction applies to the next sittings."
   ]
  }
 }
