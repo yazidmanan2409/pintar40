@@ -56,12 +56,20 @@ begin
   }$j$::jsonb);
   kursus := (w ->> 'kursus')::uuid; modul := (w ->> 'modul')::uuid;
   select array_agg(x::uuid) into pel from jsonb_array_elements_text(w -> 'pelajaran') x;
+  -- one question whose correct option is much longer than its distractors, so that the product's own check (run_mcq_quality, as the author) raises a quality finding
+  -- (CORRECT_OPTION_LENGTH_IMBALANCE): the reviewer then finds the finding group and its note forms on the package page. The option text is set by the harness's hand while the package is still a draft.
+  update public.item_options set body = 'Dua puluh empat potong kue dibagi sama banyak ke enam kotak, sehingga setiap kotak berisi empat potong kue.'
+   where is_correct and item_id = (select i.id from public.items i where i.lesson_id = any (pel) order by i.id limit 1);
   foreach k in array array['STRUCTURED','VALIDATED','IN_REVIEW'] loop
     update public.courses set status = k::public.content_status where id = kursus;
     update public.modules set status = k::public.content_status where course_id = kursus;
     update public.lessons set status = k::public.content_status where module_id = modul;
     update public.items set status = k::public.content_status where lesson_id = any (pel);
   end loop;
+  perform dunia.sebagai('w18.guru');
+  perform public.run_mcq_quality(kursus);
+  perform dunia.sebagai(null);
+  if not exists (select 1 from public.mcq_quality_findings where course_id = kursus) then raise exception 'S1-tinjau: no quality finding was raised'; end if;
   if (select status::text from public.courses where id = kursus) <> 'IN_REVIEW' then raise exception 'S1-tinjau: the package is not in review'; end if;
   -- question health: the product computes, the harness sets two states (as fable05.sql)
   perform dunia.sebagai('w18.kaprodi');
