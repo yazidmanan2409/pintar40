@@ -37,7 +37,7 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 | **Operate or recover PINTAR** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) (and the four unadopted proposals in [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)); [G · Release](G-release.md); [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) |
 | **Lead the work, and know what you may decide** | [B · Governance](B-governance.md); `docs/completion-4.1/ACTIVE-GOVERNANCE.md` (§1 who decides; §2 the owner's gates); [I · Roadmap](I-roadmap.md); how a handover works: `docs/coordination/handover/` |
 | **Find what is missing** | [GAPS](GAPS.md) |
-| **Take over cold; close 4.1** | [COLD-TAKEOVER](COLD-TAKEOVER.md) (acceptance exercise), [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) (handover record, prepared not complete), [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md) (the reader's whole brief), [DRAFT-STANDING-RECOVERY-AUTHORISATION](DRAFT-STANDING-RECOVERY-AUTHORISATION.md) (draft for the owner; not an authorisation) |
+| **Take over cold; close 4.1** | [COLD-TAKEOVER](COLD-TAKEOVER.md) (acceptance exercise), [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) (handover record, prepared not complete), [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md) (the reader's whole brief), [standing recovery authorisation: public principle](DRAFT-STANDING-RECOVERY-AUTHORISATION.md) |
 
 ## 2 · Domains
 
