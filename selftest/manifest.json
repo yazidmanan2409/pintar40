@@ -9698,6 +9698,11 @@
       "id": "S1-L01",
       "runner": "static",
       "proves": "AR-79 S1 (Sharon's ruling 4, Bob's Q4), selftest/s1-lokal.test.ts runs the type-checker scanner of W1-L01 over src/app/studio, src/components/studio and src/app/api/draf-ai alone and finds no lookup without a locale and no call that leaves a defaulted locale out; src/app/studio/_lib.ts is off the known list in selftest/arc-lokal.test.ts, exports no Indonesian-only reader and gives when and outcomeLine a required locale; two plants on an in-memory copy of the source are each found"
+    },
+    {
+      "id": "S1-A01",
+      "runner": "static",
+      "proves": "AR-79 S1 (L-84; Sharon's ruling 3, Daisy's key studio.ai.diterima_baris), selftest/s1-terima.test.ts executes kalimatKodeC1 (src/lib/soal-layar.ts) in both languages: the accepted-draft code gives the line \u00abSoal {i} diterima.\u00bb / \u00abQuestion {i} accepted.\u00bb (it gave none), filled with the question's number, saying nothing of correctness or publication, and the discard keeps its line; reads the drafting action's redirect and the package page source: the code and the card still travel, the card draws the result line with the number and takes focus, the top of the page excludes this code so the line shows once; four plants are each red"
     }
   ]
 }

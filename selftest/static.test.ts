@@ -241,6 +241,7 @@ import { k1RenderTests } from "./k1-render.test";
 import { k1MuridTests } from "./k1-murid.test";
 import { s1KataTests } from "./s1-kata.test";
 import { s1LokalTests } from "./s1-lokal.test";
+import { s1TerimaTests } from "./s1-terima.test";
 import { m1RingkasTests } from "./m1-ringkas.test";
 import { h1PagarTests } from "./h1-pagar.test";
 import { h1TautanTests } from "./h1-tautan.test";
@@ -2495,6 +2496,7 @@ export const staticTests: SelfTest[] = [
   ...k1MuridTests,
   ...s1KataTests,
   ...s1LokalTests,
+  ...s1TerimaTests,
   ...m1RingkasTests,
   ...h1PagarTests,
   ...h1TautanTests,

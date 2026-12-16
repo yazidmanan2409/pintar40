@@ -454,7 +454,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           <p className="pin-ket">{sl("studio.soal.arti")}</p>
           {/* Daisy Q5: a submitted draft offers no «Ubah», and says why */}
           {course.status === "IN_REVIEW" && can(inst, "CAN_DRAFT") ? <p className="pin-meta" data-soal-ditinjau="">{sl("studio.soal.sedang_ditinjau")}</p> : null}
-          {c1Kalimat && !sp.c1s && !ubahIni && !tambahIni && sp.c1 !== "MASALAH" ? (
+          {c1Kalimat && !sp.c1s && !ubahIni && !tambahIni && sp.c1 !== "MASALAH" && sp.c1 !== "AI_DITERIMA" ? (
             <BarisHasil nada={sp.c1h === "ok" ? "ok" : "gagal"}>{c1Kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil>
           ) : null}
           {!soal.ok ? (
@@ -519,7 +519,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                         return (
                           <li key={q.id} className="pin-soal" id={`soal-${q.id}`}>
                             {c1Kalimat && sp.c1s === q.id && !(kunciIni === q.id && sp.c1h === "gagal") ? (
-                              <BarisHasil nada={sp.c1h === "ok" ? "ok" : "gagal"}>{c1Kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil>
+                              <BarisHasil nada={sp.c1h === "ok" ? "ok" : "gagal"}>{sp.c1 === "AI_DITERIMA" ? isi(c1Kalimat, { i: format.number(sebelumIni + qi + 1, locale) }) : c1Kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil>
                             ) : null}
                             {/* after a save, the keyboard lands on the question it changed (its heading), not the page's top */}
                             {sp.c1h === "ok" && sp.c1s === q.id ? <FokusJudul id={`pin-soal-${q.id}`} /> : null}

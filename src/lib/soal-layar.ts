@@ -104,7 +104,9 @@ export function kalimatKodeC1(kode: string | undefined, s: (k: HleEvent) => stri
     // C3w-1 (Daisy, TAMBAHAN §2): a removed draft says so; a kept one is said by its chip, so no line
     AI_DIHAPUS: "studio.ai.dihapus",
   };
-  if (kode === "AI_DITERIMA") return null;
+  // S1 (L-84, Sharon's ruling 3): accepting a draft says so: «Soal {i} diterima.». `{i}` is the question's number in the package, which only the page
+  // knows (it fills it where it draws the card); the line says the draft was accepted and nothing about its correctness or that it is published
+  if (kode === "AI_DITERIMA") return s("studio.ai.diterima_baris");
   if (sendiri[kode]) return s(sendiri[kode]);
   // C3w-1: the AI decision's refusals, by their code's sentence
   if ((KODE_AI as readonly string[]).includes(kode)) return s(kunciKode(kode));
