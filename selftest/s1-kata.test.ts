@@ -1,7 +1,7 @@
 /**
- * AR-79 · S1 · THE WORDS (Daisy's ARS1-KATA.md and alat/ars1-harapan.json, 16 Dec, ten keys; Sharon's S1 ruling).
+ * AR-79 · S1 · THE WORDS (Daisy's ARS1-KATA.md and alat/ars1-harapan.json, 16 Dec, eleven keys; Sharon's S1 ruling).
  *
- *   S1-K01  the ten texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: the accepted-draft line, the
+ *   S1-K01  the eleven texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: the accepted-draft line, the
  *           key-correction page's «pengerjaan» (never «sesi» for a sitting) and its singular forms, the L-125 sentence that says the
  *           statement is unticked and describes nothing that matched; a plant changes
  *           one character of each of three texts and is red.
@@ -19,6 +19,7 @@ import { kalimatDampak } from "../src/lib/soal-layar";
 export const HARAPAN: Record<string, [string, string]> = {
   "studio.ai.diterima_baris": ["Soal {i} diterima.", "Question {i} accepted."],
   "studio.kunci.dampak": ["Soal ini ada di {n} pengerjaan yang sudah selesai. Jumlah sekolah: {k}.", "This question is in {n} finished sittings. Schools: {k}."],
+  "studio.kunci.dampak.bila": ["Bila kunci diperbaiki: {a} hasil berubah · {b} keputusan target berubah · {c} sertifikat akan ditinjau sekolahnya · {d} sertifikat baru dapat diterbitkan.", "If the key is corrected: results that change: {a} · target decisions that change: {b} · certificates their schools will review: {c} · new certificates that can be issued: {d}."],
   "studio.kunci.dampak.kosong": ["Tidak ada pengerjaan selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya.", "No finished sitting used this question. The correction applies to the next sittings."],
   "studio.kunci.dampak.satu": ["Soal ini ada di 1 pengerjaan yang sudah selesai. Jumlah sekolah: {k}.", "This question is in 1 finished sitting. Schools: {k}."],
   "studio.kunci.dampak.terbuka": ["{n} pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.", "{n} sittings not yet finished are scored with the correct key when they finish."],
@@ -56,11 +57,11 @@ export const s1KataTests: SelfTest[] = [
       for (const k of ["studio.kunci.dampak.satu", "studio.kunci.dampak.terbuka.satu", "studio.kunci.konfirmasi.tanya.satu", "studio.kunci.selesai.satu"]) {
         c.expect(!/\bsittings\b/.test(baca(k, "en")), `${k} says «sittings» for one`);
       }
-      for (const k of ["studio.ai.diterima_baris", "galat.ai_data_pribadi"]) {
+      for (const k of ["studio.ai.diterima_baris", "galat.ai_data_pribadi", "studio.kunci.dampak.bila"]) {
         const tanam = (kk: string, l: "id" | "en") => baca(kk, l).replace(/e/, "E");
         c.expect(bedaDariHarapan((kk, l) => (kk === k ? tanam(kk, l) : baca(kk, l))).length > 0, `plant not caught: one character of ${k} changed`);
       }
-      return c.verdict("reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English, of Daisy's ARS1 words: the accepted-draft line, the key-correction page's «pengerjaan» and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says «sesi» and none of the singular English forms says «sittings»; three plants (one character of three texts changed) are each red");
+      return c.verdict("reads the copy table src/lib/hle.ts (the eleven texts, Indonesian and English, of Daisy's ARS1 words: the accepted-draft line, the key-correction page's «pengerjaan» and its singular forms, the impact line's English sentence, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says «sesi» and none of the singular English forms says «sittings»; three plants (one character of three texts changed) are each red");
     },
   },
   {
