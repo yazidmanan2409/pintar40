@@ -1,9 +1,89 @@
 {
- "sumber": "S2a-r1 words first (Daisy, 16 Dec 2026, from main e9df266c; step 0 at ar79/s2a-records 90cf0f9ef). Carry item 15 only; the L-91 list words are a proposal in ARS2A-KATA.md §3, not built until ruled.",
+ "sumber": "S2a-r1 words first (Daisy, 16 Dec 2026, from main 1dbd4144; step 0 at ar79/s2a-records 90cf0f9ef). ID is byte-identical to main for every key but config.menunggu.judul; the EN rows are agreement-free at counts 0, 1 and many.",
  "kunci": {
   "config.menunggu.judul": [
    "Menunggu Anda",
    "Waiting for you"
+  ],
+  "staf.ubah.antrean_arti": [
+   "Di {tempat} tidak akan ada lagi yang memutuskan. {n} keputusan yang menunggu tetap menunggu dan tidak dialihkan; tetapkan pemegang baru agar ada yang memutuskannya.",
+   "At {tempat} no one will be left to decide. Waiting decisions: {n}. They keep waiting and are not passed on; name a new holder so someone decides them."
+  ],
+  "config.koreksi_kunci.pemberitahuan": [
+   "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.",
+   "The marking in {paket} was corrected on {tanggal}. Results at this school recalculated: {a}; certificates under review: {c}."
+  ],
+  "kesempatan.baris.dipakai": [
+   "{n} kesempatan dipakai",
+   "Attempts used: {n}"
+  ],
+  "koleksi.cari.cocok": [
+   "{n} {benda} cocok dengan «{q}»",
+   "In the list of {benda}, matches for «{q}»: {n}"
+  ],
+  "koleksi.menampilkan": [
+   "Menampilkan {dari}–{sampai} dari {total} {benda}",
+   "Showing {dari}–{sampai} of {total} in the list of {benda}"
+  ],
+  "koleksi.menampilkan_tanpa_total": [
+   "Menampilkan {dari}–{sampai} {benda}",
+   "Showing {dari}–{sampai} in the list of {benda}"
+  ],
+  "kenaikan.murid.intro": [
+   "{n} murid. Setiap murid perlu satu keputusan sebelum hasilnya dapat ditinjau.",
+   "Students: {n}. Each student needs one decision before the outcome can be reviewed."
+  ],
+  "kenaikan.selesai.ok": [
+   "Selesai. {n} murid diproses pada {waktu}. Inilah hasil untuk setiap murid.",
+   "Done. Students processed at {waktu}: {n}. This is the outcome for each student."
+  ],
+  "kenaikan.selesai.tidak_sesuai": [
+   "{n} murid tidak sesuai:",
+   "Students who do not match ({n}):"
+  ],
+  "kenaikan.semua.diterapkan": [
+   "Diterapkan ke {n} murid; {sisa} tidak diubah karena sudah dipilih, ada di Tingkat, atau sedang pindah.",
+   "Applied to: {n}. Left as they were because already chosen, in the Tingkat, or transferring: {sisa}."
+  ],
+  "kenaikan.semua.diterapkan_semua": [
+   "Diterapkan ke {n} murid.",
+   "Students applied to: {n}."
+  ],
+  "kenaikan.tinjau.kalimat": [
+   "{n} murid akan diproses: {ringkas}. Semuanya diterapkan bersama atau tidak sama sekali.",
+   "Students to be processed: {n} ({ringkas}). Everything is applied together or not at all."
+  ],
+  "kenaikan.hasil.asesmen": [
+   "{n} asesmen yang masih terbuka diakhiri; jawabannya tetap tersimpan",
+   "Open assessments ended: {n}; the answers are kept"
+  ],
+  "kenaikan.selesai.guru_kosong": [
+   "{n} Kelas tahun {tahun} belum punya guru: {daftar}. Beri perannya di Peran & akses.",
+   "Classes of {tahun} with no teacher yet ({n}): {daftar}. Give the role in Roles & access."
+  ],
+  "audit.kenaikan.ringkas": [
+   "{n} murid: {rincian}",
+   "Students: {n} ({rincian})"
+  ],
+  "audit.kenaikan.n.pindah": [
+   "{n} mengikuti perpindahan",
+   "{n} following their transfer"
+  ],
+  "audit.kenaikan.n.tinggal": [
+   "{n} tinggal kelas",
+   "{n} repeating the year"
+  ],
+  "config.persiapan.murid.tanpa_kelas": [
+   "{n} murid belum punya kelas: tempatkan di Pindah",
+   "Students with no class yet: {n}. Place them in Move."
+  ],
+  "config.pemeliharaan.darurat.dampak": [
+   "Anda akan menghentikan seketika: {kelas} · {sekolah}. Saat ini {n} murid masuk dan {m} asesmen sedang dikerjakan.",
+   "You will stop at once: {kelas} · {sekolah}. Right now, students signed in: {n}; assessments in progress: {m}."
+  ],
+  "config.pemeliharaan.darurat.akhiri_tanya": [
+   "Akhiri penghentian untuk kelas {kelas}? Murid dan guru kelas ini dapat memakai PINTAR lagi. {m} asesmen yang ditahan dapat dibuka lagi dengan sisa waktunya.",
+   "End the stop for class {kelas}? The class's students and teachers can use PINTAR again. Held assessments can be reopened with the time they had left: {m}."
   ]
  }
 }
