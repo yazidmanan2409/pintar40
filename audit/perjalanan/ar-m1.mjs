@@ -46,7 +46,8 @@ for (const lebar of LEBAR) {
   });
   const sekitar = async () => RAPI(await j.page.locator("main").first().ariaSnapshot().catch(() => ""));
   const isi = async (identitas, pesan) => {
-    await j.page.locator("#bk-identitas").fill(identitas);
+    // set by script, not typed: «fill» stops at the field's maxlength (254), so an identity of 255 or 300 characters could never reach the door otherwise
+    await j.page.locator("#bk-identitas").evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, identitas);
     await j.page.locator("#bk-pesan").evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, pesan);
   };
   const kirimKeyboard = async () => { const tb = j.page.locator("form#buka-kembali button[type=submit], form#buka-kembali button:not([type])").first(); await j.tekan(tb, 120); await tunggu(); };
@@ -61,7 +62,7 @@ for (const lebar of LEBAR) {
     await buka(); await j.page.evaluate(() => document.activeElement?.blur?.()); const urut = [];
     for (let i = 0; i < 9; i++) { await j.page.keyboard.press("Tab"); const d = await j.page.evaluate(() => { const a = document.activeElement; return a ? `${a.tagName.toLowerCase()}#${a.id || "-"}` : "-"; }); urut.push(d); }
     const ix = (s) => urut.findIndex((x) => x.endsWith(s));
-    const ok = ix("#bk-identitas") >= 0 && ix("#bk-pesan") > ix("#bk-identitas") && urut.findIndex((x) => x.startsWith("button")) > ix("#bk-pesan");
+    const ok = ix("#bk-identitas") >= 0 && ix("#bk-pesan") > ix("#bk-identitas") && urut.findIndex((x, i) => i > ix("#bk-pesan") && x.startsWith("button")) > ix("#bk-pesan");
     data("urut", urut); await foto("m1-tab");
     P.nyatakan("M1-1", "tab order: identity, message, send", ok, { urut });
   });
