@@ -4870,3 +4870,6 @@ Main push ci 49801264461 on merge commit 1dbd4144: success, attempt 1, 19/19, co
 
 ### 17 Dec · Restart (owner, Bob)
 All five teammates confirmed saved and stopped yesterday (Second Eye and Z-UX by their restart notes at 13:51Z). Main 1dbd4144 unchanged. Owner decisions at restart, recorded in ACTIVE-GOVERNANCE §7: logging unit L1 before S2a (activation route first); guard unit after S2a; KB-A on the free plan with detection and a manual backup. Recovery authorisation: the owner's three clarifications go to Pete for r5 and then Sharon, by message only.
+
+### 17 Dec · Owner assessment at restart (owner)
+Agreed: L1 before S2a (close the known exposure before extending the shared logging mechanism); KB-A on the free plan; the guard unit after S2a, which must also cover the silent loss of required tests across all runners; parallel preparation by Daisy and Z-UX. To watch: L1 logs must stay diagnosable without personal data (Sharon confirms per site class; one before/after line per class in the PR); S2a (33 Konfigurasi forms) needs substantially more preparation before freeze (per-form table and commit plan by concern from Second Eye; words and counts from Daisy; fixture and walk plan from Z-UX), so that it is frozen once. 4.1: seven of twelve original units closed; L1 and the guard unit are additional.
