@@ -4876,3 +4876,6 @@ Agreed: L1 before S2a (close the known exposure before extending the shared logg
 
 ### 17 Dec · KB-A setup steps relayed; second recovery key (owner)
 Sharon's owner-side setup steps for the restricted repository were relayed to the owner by message (no credentials). Owner decision: the second recovery key stays unassigned until he names a custodian. The resulting dependency, and its limits for a successor, are recorded in restricted material only; Sharon reflects it in the recovery draft review.
+
+### 17 Dec · Release-move walk and finding (Z-UX); placed in S2a (Bob)
+Z-UX built a synthetic movable-release fixture (s2a-pindah.sql) and walked the release move on the S1 code: a blank reason gives the form-level line three times in a row, target kept (S1's named gap now walked for that case). Finding: pressing with no target chosen sends the person to the Studio home with the generic line, losing the form (actions.ts treats an empty target as a hand-made post). Placed in S2a as its first item with a red-first executed test and a walk; Second Eye checks for the same pattern in other actions so they are fixed together. L1 stays logging only.
