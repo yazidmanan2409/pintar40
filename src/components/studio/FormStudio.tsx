@@ -16,7 +16,7 @@ import GarisBidang from "@/components/bentuk/GarisBidang";
  *
  * It holds no state of a refusal: the fields below are small client pieces only so that the mark leaves a field when the reader types.
  */
-export type HasilForm = { bidang: string; kalimat: string; nomor?: string } | null;
+export type HasilForm = { bidang: string; kalimat: string } | null;
 type Ctx = { hasil: HasilForm; awalan: string; diubah: string[]; ubah: (nama: string) => void };
 const Konteks = createContext<Ctx | null>(null);
 const useStudio = () => {
@@ -44,7 +44,6 @@ function useB() {
     awalan: k.awalan,
     b: {
       nomor: 0,
-      jawab: k.hasil?.nomor ?? "0",
       nilai: (_nama: string, awal = "") => awal,
       galat: (nama: string) => (k.hasil && k.hasil.bidang === nama && !k.diubah.includes(nama) ? k.hasil.kalimat : undefined),
       sifat: (nama: string, ...hint: string[]) => sifatBidang(k, nama, ...hint).sifat,
@@ -63,12 +62,7 @@ export default function FormStudio({ aksi, awalan, hasil = null, id, className, 
   data?: Record<string, string>;
   children: ReactNode;
 }) {
-  // each refusal is its own answer (its address carries a mark that is not typed text): the fields changed since the last one are forgotten
-  // when the next arrives, so the same code on the same field a second time is marked, said and focused again
-  const nomor = hasil?.nomor ?? "";
-  const [diubah, setDiubahMentah] = useState<{ nomor: string; nama: string[] }>({ nomor, nama: [] });
-  const ubahan = diubah.nomor === nomor ? diubah.nama : [];
-  const setDiubah = (f: (d: string[]) => string[]) => setDiubahMentah((d) => ({ nomor, nama: f(d.nomor === nomor ? d.nama : []) }));
+  const [diubah, setDiubah] = useState<string[]>([]);
   const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
   // focus goes to the field the refusal is about, once, when the page has drawn it
   useEffect(() => {
@@ -76,9 +70,9 @@ export default function FormStudio({ aksi, awalan, hasil = null, id, className, 
     const sasaran = document.getElementById(idBidang(awalan, hasil.bidang));
     if (sasaran instanceof HTMLElement) sasaran.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nomor]);
+  }, []);
   return (
-    <Konteks.Provider value={{ hasil, awalan, diubah: ubahan, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
+    <Konteks.Provider value={{ hasil, awalan, diubah, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
       <form id={id} action={aksi} noValidate className={className} {...dataAttr}>
         {children}
       </form>
@@ -90,7 +84,7 @@ export default function FormStudio({ aksi, awalan, hasil = null, id, className, 
 function Garis({ nama }: { nama: string }) {
   const { b, awalan } = useB();
   const g = b.galat(nama);
-  return g ? <GarisBidang key={b.jawab} id={idGalat(awalan, nama)}>{g}</GarisBidang> : null;
+  return g ? <GarisBidang id={idGalat(awalan, nama)}>{g}</GarisBidang> : null;
 }
 
 /** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */

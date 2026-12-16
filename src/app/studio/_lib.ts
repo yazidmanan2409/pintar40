@@ -137,13 +137,13 @@ export const zonaStudio = cache(async () =>
  * The sentence is the code's, from the copy table: `kunci` maps a code to its key (the family the form's codes belong to).
  */
 export function hasilBidang(
-  q: { hasil?: string; bagian?: string; kode?: string; bidang?: string; baris?: string; u?: string },
+  q: { hasil?: string; bagian?: string; kode?: string; bidang?: string; baris?: string },
   bagian: string, daftar: readonly string[], s: Kata,
   opsi: { baris?: string; kunci?: (kode: string) => HleEvent; kode?: string } = {},
-): { bidang: string; kalimat: string; nomor: string } | null {
+): { bidang: string; kalimat: string } | null {
   if (q.hasil !== "gagal" || q.bagian !== bagian || !q.bidang || !daftar.includes(q.bidang)) return null;
   if (opsi.baris !== undefined && q.baris !== opsi.baris) return null;
   const kode = opsi.kode ?? q.kode;
   if (!kode || !/^[A-Z][A-Z0-9_]{2,60}$/.test(kode)) return null;
-  return { bidang: q.bidang, kalimat: s((opsi.kunci ?? kunciKode)(kode)), nomor: /^[a-z0-9]{6}$/.test(q.u ?? "") ? q.u! : "0" };
+  return { bidang: q.bidang, kalimat: s((opsi.kunci ?? kunciKode)(kode)) };
 }

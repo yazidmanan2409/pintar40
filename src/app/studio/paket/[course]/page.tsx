@@ -93,7 +93,7 @@ type Search = Promise<{ hasil?: string; kode?: string; ref?: string; n?: string;
   ubah?: string; tambah?: string; kunci?: string; langkah?: string; baru?: string; alasan?: string;
   c1?: string; c1h?: string; c1s?: string; c1m?: string;
   // C2w: the note form the address opens, and a note's answer (Daisy, C2W-CATATAN-KATA.md)
-  catatan?: string; c2?: string; c2h?: string; c2s?: string; u?: string }>;
+  catatan?: string; c2?: string; c2h?: string; c2s?: string }>;
 
 type Finding = Temuan;
 
@@ -599,7 +599,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                                 <CatatanPeninjau s={sl} mode="studio" item={q.id} label={q.opsi.map((o) => o.label)}
                                   catatan={catatanDari.get(q.id) ?? null} day={(iso) => (iso ? tanggalUtuh(tanggal(iso, "baca", locale, zona)) : "—")}
                                   form={bolehCatatan ? {
-                                    course: courseId, pelajaran: iniPelajaran, pemilik, bidang: sp.bidang === "isi", nomor: /^[a-z0-9]{6}$/.test(sp.u ?? "") ? sp.u : undefined,
+                                    course: courseId, pelajaran: iniPelajaran, pemilik, bidang: sp.bidang === "isi",
                                     buka: bukaCatatan?.item === q.id ? bukaCatatan.label : null,
                                     galat: bukaCatatan?.item === q.id && kodeCatatan
                                       ? `${sl(kunciKodeCatatan(kodeCatatan))}${sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}` : null,

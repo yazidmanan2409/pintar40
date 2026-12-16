@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
-import { catatGalat, kodeGalat, rujukan, tandaJawaban } from "@/lib/galat-kontrak";
+import { catatGalat, kodeGalat, rujukan } from "@/lib/galat-kontrak";
 import { sekolahDari, wajibDalamKonteks } from "@/lib/konteks-server";
 import { sekolahSertifikat } from "@/lib/sertifikat-sekolah";
 import {
@@ -194,7 +194,7 @@ export async function tolakKoreksiAksi(fd: FormData): Promise<void> {
   if (error) {
     const kode = kodeKoreksiDariGalat(error);
     if (kode === "CORRECTION_FAILED") kembaliKoreksi(koreksi, { hasil: "gagal", kode, ref: catat("tolak_koreksi_kunci", error) });
-    kembaliKoreksi(koreksi, { hasil: "gagal", kode, ...(kode === "CORRECTION_REASON_REQUIRED" ? { bidang: "alasan", u: tandaJawaban() } : {}) });
+    kembaliKoreksi(koreksi, { hasil: "gagal", kode, ...(kode === "CORRECTION_REASON_REQUIRED" ? { bidang: "alasan" } : {}) });
   }
   kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITOLAK" });
 }
@@ -250,7 +250,7 @@ export async function tulisCatatanAksi(fd: FormData): Promise<void> {
     const kode = kodeCatatanDariGalat(error);
     const ref = kode === "NOTE_FAILED" ? catat("catatan_peninjau_tulis", error) : undefined;
     // the form stays open, with its sentence (by the field when the code names it), and the tab puts back what was typed
-    redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar, ...(kode === "NOTE_TEXT_INVALID" ? { bidang: "isi", u: tandaJawaban() } : {}) }));
+    redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar, ...(kode === "NOTE_TEXT_INVALID" ? { bidang: "isi" } : {}) }));
   }
   redirect(alamatSoal(course, { pelajaran, c2h: "ok", c2: "TERSIMPAN", c2s: sasaran, jangkar }));
 }

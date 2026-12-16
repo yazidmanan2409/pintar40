@@ -37,8 +37,6 @@ export type FormCatatan = {
   course: string; pelajaran: number; pemilik: string;
   /** S1: the refusal is about the note's own field (the address names it); the form says it there, not as a line above */
   bidang: boolean;
-  /** the mark of this refusal's address (not typed text), so a second refusal with the same field is a new answer */
-  nomor?: string;
   /** the option whose form the address opened, and a refusal said to it */
   buka: string | null; galat: string | null;
   /** the option a save was just made on */
@@ -118,7 +116,7 @@ export default function CatatanPeninjau({ s, mode, item, label, catatan, day, fo
                 <Fragment key={bagian}>
             {form && form.tersimpan === b.label ? <BarisHasil nada="ok">{s("studio.catatan.tersimpan")}</BarisHasil> : null}
             {form && formIni ? (
-              <FormStudio aksi={tulisCatatanAksi} awalan={formId} hasil={form.bidang && form.galat ? { bidang: "isi", kalimat: form.galat, nomor: form.nomor } : null} id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
+              <FormStudio aksi={tulisCatatanAksi} awalan={formId} hasil={form.bidang && form.galat ? { bidang: "isi", kalimat: form.galat } : null} id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
                 <input type="hidden" name="course" value={form.course} />
                 <input type="hidden" name="pelajaran" value={String(form.pelajaran)} />
                 <input type="hidden" name="item" value={item} />

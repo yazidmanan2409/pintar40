@@ -10,17 +10,11 @@
  *   S1-F05  the close-report form says a refusal that names its reason by that field ALONE (Z-UX's walk, 16 Dec): the section's generic line («Ada kendala…»,
  *           which promises a reference code) is drawn only for a failure that names no field, so a refusal with `bidang=sebab` has exactly one line. Plant: the
  *           condition taken out (two alerts), and the field line taken out (none).
- *   S1-F04  the same refusal twice (Sharon's R1: refuse, edit, refuse again with the same code and field): the two addresses differ by a mark that is
- *           not typed text (queryHasil executed twenty times: every mark is six characters of a-z0-9 and no two are alike, and the field's name and
- *           the code are the same), and the form treats each mark as a new answer: its changed-field memory is keyed to the mark, its focus effect
- *           depends on it and the line's key is the mark. Plants: the memory not keyed, the focus effect with no dependency, the line unkeyed,
- *           the mark taken out of the address.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
-import { queryHasil } from "../src/lib/galat-kontrak";
 
 const SKRIP = `
 const { createElement: h } = await import("react");
@@ -69,18 +63,6 @@ export function periksaMarkup(html: string, salah: string | null): string[] {
   return m;
 }
 
-/** the problems of the same refusal being said twice */
-export function periksaDuaKali(form: string, alamat: string[]): string[] {
-  const m: string[] = [];
-  const tanda = alamat.map((a) => new URLSearchParams(a).get("u"));
-  if (tanda.some((t) => !t || !/^[a-z0-9]{6}$/.test(t))) m.push("a refusal's address carries no mark of six characters");
-  if (new Set(tanda).size !== tanda.length) m.push("two refusals of the same code and field have the same address");
-  if (!/diubah\.nomor === nomor \? diubah\.nama : \[\]/.test(form)) m.push("the fields changed since the last answer are not forgotten when the mark changes");
-  if (!/\}, \[nomor\]\);/.test(form)) m.push("the focus effect does not depend on the mark");
-  if (!/<GarisBidang key=\{b\.jawab\}/.test(form)) m.push("the line is not keyed to the answer, so a second one is not announced afresh");
-  return m;
-}
-
 export const s1RenderTests: SelfTest[] = [
   {
     id: "S1-F03",
@@ -117,30 +99,6 @@ export const s1RenderTests: SelfTest[] = [
         c.expect(periksaMarkup(doktor, salah).length > 0, `plant not caught: ${kata}`);
       }
       return c.verdict("renders the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
-    },
-  },
-  {
-    id: "S1-F04",
-    requires: [],
-    run: async ({ repoRoot }) => {
-      const c = new Checks();
-      const form = readFileSync(join(repoRoot, "src/components/studio/FormStudio.tsx"), "utf8");
-      const alamat = Array.from({ length: 20 }, () => queryHasil("koreksi", { ok: false, kode: "ACTION_INPUT_INVALID" }, undefined, "release").toString());
-      const nyata = periksaDuaKali(form, alamat);
-      c.expect(nyata.length === 0, nyata.join("; "));
-      c.expect(alamat.every((a) => a.includes("bidang=release") && a.includes("kode=ACTION_INPUT_INVALID")), "the address lost the code or the field's name");
-      if (nyata.length > 0) return c.verdict("");
-      const tanam: Array<[string, string, string]> = [
-        ["the memory not keyed to the mark", "diubah.nomor === nomor ? diubah.nama : []", "diubah.nama"],
-        ["the focus effect with no dependency", "}, [nomor]);", "});"],
-        ["the line unkeyed", "<GarisBidang key={b.jawab}", "<GarisBidang"],
-      ];
-      for (const [kata, dari, ke] of tanam) {
-        if (!form.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
-        c.expect(periksaDuaKali(form.split(dari).join(ke), alamat).length > 0, `plant not caught: ${kata}`);
-      }
-      c.expect(periksaDuaKali(form, alamat.map((a) => a.replace(/&?u=[a-z0-9]{6}/, ""))).length > 0, "plant not caught: the mark taken out of the address");
-      return c.verdict("executes queryHasil twenty times for the same refusal (the same code and field) and reads the source of src/components/studio/FormStudio.tsx: every address carries its own six-character mark that is not typed text, the form forgets the fields changed since the last answer when the mark changes, its focus effect depends on the mark and the line is keyed to the answer; four plants are each red");
     },
   },
   {
