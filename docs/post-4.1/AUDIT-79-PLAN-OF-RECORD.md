@@ -4904,3 +4904,7 @@ Owner decision: restricted messages carry only summaries, section numbers and re
 
 ### 17 Dec 21:00Z · S2a step 0 answered and reviewed (Second Eye, Sharon)
 Sharon reviewed Second Eye's S2a answers (477eb358): the certificate forms move to S3b (her field review first); three maintenance forms move onto the shared wrapper (a pre-existing issue in main, recorded in Sharon's review; the per-form table is re-checked for the same pattern on every form); eligibility for refill is a per-field allow-list, default not eligible. Everything else in the plan stands. S2a builds after L1, on Bob's go.
+
+### 17 Dec 21:05Z · CI-T3 opened (owner-approved); recovery decisions (owner)
+- CI-T3, owner-approved workflow change: PR #95 (ar79/ci-t3-mailpit, head 05abe971). The Mailpit sink in ci.yml and audit-journeys.yml pulls the same image from GHCR, pinned by the digest already in scripts/dev/images.lock; nothing else changes. Cause: Docker Hub refused the image on every job from 20:37Z, before any test body, blocking all units. Built by Bob; ci 49903963212 and journeys 49903974722 on that head; Sharon reviews. L1 merges main in after CI-T3.
+- Recovery authorisation: an unverified stop holds indefinitely for now; the owner will identify the second key's custodian; the authorisation stays unsigned until the custodians demonstrate the isolated restore.
