@@ -106,3 +106,25 @@ export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required,
     </>
   );
 }
+
+/** a closed choice drawn as a group of radio buttons under one legend; the choice made is given back and a refusal is drawn under the group */
+export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, required }: {
+  nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: string }>; kelasPilihan?: string; required?: boolean
+}) {
+  const { b } = useStudio();
+  const sifat = b.sifat(nama);
+  const dipilih = b.nilai(nama, "");
+  return (
+    <>
+      <fieldset key={`${nama}${b.nomor}`} {...sifat}>
+        <legend>{legenda}</legend>
+        {pilihan.map((p) => (
+          <label key={p.nilai} className={kelasPilihan}>
+            <input type="radio" name={nama} value={p.nilai} required={required} defaultChecked={dipilih === p.nilai} /> {p.teks}
+          </label>
+        ))}
+      </fieldset>
+      <Garis nama={nama} />
+    </>
+  );
+}

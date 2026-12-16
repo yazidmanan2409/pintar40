@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
-import { t, type HleEvent } from "@/lib/hle";
+import { t, type HleEvent, type Locale } from "@/lib/hle";
 import Kosong from "@/components/Kosong";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { studioInstitutions, tabSaya, when, zonaStudio } from "../_lib";
@@ -12,6 +12,7 @@ import BarisHasil from "@/components/BarisHasil";
 import TombolKirim from "@/components/TombolKirim";
 import SimpanIsian from "@/components/SimpanIsian";
 import { tutupLaporanKunciAksi } from "../laporan-kunci-aksi";
+import FormStudio, { RadioStudio } from "@/components/studio/FormStudio";
 import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/tinjau");
@@ -128,7 +129,7 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                       {l.catatan ? <span>{isi(s("studio.tinjau.laporan.catatan"), { catatan: l.catatan })}</span> : null}
                       {l.milik && l.course ? <Link href={`/studio/paket/${l.course}`}>{s("studio.tinjau.laporan.buka")}</Link> : null}
                       {l.milik && l.item && l.status === "OPEN" && laporanSekolah.findIndex((x) => x.item === l.item && x.status === "OPEN") === i
-                        ? <FormTutup item={l.item} s={s} ditolak={tutup === "gagal" && soalTutup === l.item} pemilik={me ?? ""} /> : null}
+                        ? <FormTutup locale={locale} item={l.item} s={s} ditolak={tutup === "gagal" && soalTutup === l.item} pemilik={me ?? ""} /> : null}
                     </span>
                   </div>
                 ))}
@@ -141,7 +142,7 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                       })}</span>
                       {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
                       <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
-                      <FormTutup item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} pemilik={me ?? ""} />
+                      <FormTutup locale={locale} item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} pemilik={me ?? ""} />
                     </span>
                   </div>
                 ))}
@@ -172,20 +173,14 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
 }
 
 /** E7: the owner's decider closes a question's open reports without changing the key: a required closed reason, the one button. */
-function FormTutup({ item, s, ditolak, pemilik }: { item: string; s: (k: HleEvent) => string; ditolak: boolean; pemilik: string }) {
+function FormTutup({ item, s, locale, ditolak, pemilik }: { item: string; s: (k: HleEvent) => string; locale: Locale; ditolak: boolean; pemilik: string }) {
   return (
-    <form action={tutupLaporanKunciAksi} id={`tutup-${item}`} className="pin-form" data-tutup={item}>
+    <FormStudio aksi={tutupLaporanKunciAksi} awalan={`tutup-${item}`} locale={locale} id={`tutup-${item}`} className="pin-form" data={{ tutup: item }}>
       <SimpanIsian form={`tutup-${item}`} ditolak={ditolak} pemilik={pemilik} />
       <input type="hidden" name="item" value={item} />
-      <fieldset>
-        <legend>{s("studio.tinjau.laporan.tutup.sebab")}</legend>
-        {TUTUP.map((k) => (
-          <label key={k} className="pin-check">
-            <input type="radio" name="sebab" value={k} required /> {s(KUNCI_TUTUP_SEBAB[k])}
-          </label>
-        ))}
-      </fieldset>
+      <RadioStudio nama="sebab" legenda={s("studio.tinjau.laporan.tutup.sebab")} kelasPilihan="pin-check" required
+        pilihan={TUTUP.map((k) => ({ nilai: k, teks: s(KUNCI_TUTUP_SEBAB[k]) }))} />
       <TombolKirim sibuk={s("tombol.memproses")}>{s("studio.tinjau.laporan.tutup")}</TombolKirim>
-    </form>
+    </FormStudio>
   );
 }
