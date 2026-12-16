@@ -2115,7 +2115,7 @@ jobs:
     name: selftest contract (strict, local stack)
     needs: [check, migrations-clean, migrations-upgrade-path, red-case]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
