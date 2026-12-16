@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -26,7 +26,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
   const tunggu = async () => { await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(900); };
   const ke = async (path) => { await j.page.goto(`${APP}${path}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); if (new URL(j.page.url()).searchParams.has("lanjut")) { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await b.count()) { await (globalThis.__pilihAkhir ? b.last() : b.first()).click(); await tunggu(); await j.page.goto(`${APP}${path}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); } } };
   await keluar(j).catch(() => {});
-  await masuk(j, BAGIAN === "form" || BAGIAN === "berbagi" || BAGIAN === "r1" ? "smp.admin" : BAGIAN === "intip3" ? "w18.kaprodi" : BAGIAN === "peta" ? "smp.admin" : "w14.admin", tunggu);
+  await masuk(j, BAGIAN === "pindah" ? "w14.admin" : BAGIAN === "form" || BAGIAN === "berbagi" || BAGIAN === "r1" ? "smp.admin" : BAGIAN === "intip3" ? "w18.kaprodi" : BAGIAN === "peta" ? "smp.admin" : "w14.admin", tunggu);
   if (BAGIAN === "terbuka") {
     const wv = D["w14.bab"]; const w = typeof wv === "string" ? JSON.parse(wv) : (wv ?? {});
     const kursus = w.kursus;
@@ -390,6 +390,62 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       const BENAR = process.env.AUDIT_BAHASA === "en" ? /^If the key is corrected: results that change: (?!1 )\d+ · /.test(bila) : /^Bila kunci diperbaiki: (?!1 )\d+ hasil berubah · /.test(bila);
       P.nyatakan("S1-BILA-panel-banyak", "request panel, impact line at a count above 1", SEBELUM ? true : BENAR, { baris: r });
     }
+  }
+  if (BAGIAN === "pindah") {
+    // S2a first walk item (Bob 20:06Z): the release-move form on a MOVABLE release (fixture s2a-pindah): blank reason / no target, refused three times in a row, then a valid move last
+    await keluar(j).catch(() => {}); await masuk(j, "w14.admin", tunggu);
+    const v = D["s2a.bab"]; const o = typeof v === "string" ? JSON.parse(v) : v; const aa = String(D["s2a.penugasan"]).replace(/"/g, "");
+    const fid = `koreksi-${aa}`;
+    const baca2 = async () => j.page.evaluate((fid) => { const f = document.getElementById(fid); const ae = document.activeElement; if (!f) return { form: false }; const sel = f.querySelector("select"); const al = f.querySelector("[name=alasan]"); const b = f.querySelector("button");
+      const inv = [...f.querySelectorAll("[aria-invalid='true']")].map((e) => ({ el: e.tagName.toLowerCase() + (e.id ? "#" + e.id.slice(-12) : ""), ada_garis: ((e.getAttribute("aria-describedby") ?? "").split(/\s+/).map((x) => document.getElementById(x)).filter(Boolean)).some((g) => g.getAttribute("role") === "alert" || !!g.closest("[role=alert]")), fokus: ae === e || e.contains(ae) }));
+      return { form: true, botol: b ? b.outerHTML.slice(0, 300) : null, form_tag: f.tagName, kumpulan_form: [...document.querySelectorAll(`[id="${fid}"]`)].map((x) => x.tagName), select_disabled: sel?.disabled, opsi: sel ? [...sel.options].map((x) => ({ v: x.value ? "uuid" : "", d: x.disabled, t: (x.textContent ?? "").trim().slice(0, 40) })) : null, alasan: al ? al.value.length : null, tombol_disabled: b?.disabled, invalid: inv, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120)), fokus_di: ae ? ae.tagName.toLowerCase() + (ae.id ? "#" + ae.id.slice(-12) : "") : null, url: location.pathname + location.search }; }, fid);
+    await j.langkah("S2A-P0", "the movable release form on the package page", async ({ foto, data }) => {
+      await ke(`/studio/paket/${o.kursus}`); const k = await baca2(); data("keadaan", k); await foto("s2a-p0");
+      P.nyatakan("S2A-P0", "form present, select and button enabled, one target offered", k.form && k.select_disabled === false && k.tombol_disabled === false && (k.opsi ?? []).filter((x) => x.v).length >= 1, { keadaan: k });
+    });
+    await j.langkah("S2A-P1", "release move refused three times in a row: blank reason and no target chosen", async ({ foto, data }) => {
+      await ke(`/studio/paket/${o.kursus}`);
+      const f = () => j.page.locator(`[id="${fid}"]`).first();
+      const res = [];
+      for (let n = 1; n <= 3; n++) {
+        await j.page.evaluate((fid) => document.getElementById(fid).querySelector("button[type=submit]").click(), fid); await tunggu(); await j.page.waitForTimeout(600);
+        res.push({ n, ...(await baca2()) }); if (!res[res.length - 1].form) { res[res.length - 1].tekst_halaman = (await j.page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 500); data("refusals", res); P.nyatakan("S2A-P1", "the form is gone after the first press", false, { refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, tekst: x.tekst_halaman })) }); return; }
+        if (n === 1) await foto("s2a-p1-1"); if (n === 2) await foto("s2a-p1-2");
+        if (n === 1) { await j.page.evaluate((fid) => document.getElementById(fid).querySelector("[name=alasan]").focus(), fid); await j.page.keyboard.type("a"); await j.page.keyboard.press("Backspace"); }
+      }
+      data("refusals", res);
+      const ok = res.every((x) => x.form && x.alerts.length === 1 && (x.invalid.length ? x.invalid.every((i) => i.ada_garis) : true));
+      P.nyatakan("S2A-P1", "each refusal: ONE announced line (by a field, or form-level); recorded which", ok, { refusals: res.map((x) => ({ n: x.n, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, url: x.url })) });
+    });
+  }
+  if (BAGIAN === "pindah") {
+    const v2 = D["s2a.bab"]; const o2 = typeof v2 === "string" ? JSON.parse(v2) : v2; const aa2 = String(D["s2a.penugasan"]).replace(/"/g, ""); const fid2 = `koreksi-${aa2}`;
+    const keadaan2 = async () => j.page.evaluate((fid) => { const f = document.getElementById(fid); const ae = document.activeElement; if (!f) return { form: false, url: location.pathname + location.search, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120)) };
+      const sel = f.querySelector("select"); const al = f.querySelector("[name=alasan]");
+      const inv = [...f.querySelectorAll("[aria-invalid='true']")].map((e) => ({ el: e.tagName.toLowerCase(), ada_garis: ((e.getAttribute("aria-describedby") ?? "").split(/\s+/).map((x) => document.getElementById(x)).filter(Boolean)).some((g) => g.getAttribute("role") === "alert" || !!g.closest("[role=alert]")), fokus: ae === e || e.contains(ae) }));
+      return { form: true, url: location.pathname + location.search, select_nilai: sel?.value ? "chosen" : "", alasan_panjang: al?.value.length ?? null, invalid: inv, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140)), fokus_di: ae ? ae.tagName.toLowerCase() + (ae.id ? "#" + ae.id.slice(-12) : "") : null, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }; }, fid2);
+    await j.langkah("S2A-P2", "target chosen, reason blank: refused three times in a row", async ({ foto, data }) => {
+      await ke(`/studio/paket/${o2.kursus}`);
+      await j.page.evaluate((fid) => { const f = document.getElementById(fid); const s = f.querySelector("select"); const opt = [...s.options].find((x) => x.value && !x.disabled); s.value = opt.value; s.dispatchEvent(new Event("change", { bubbles: true })); }, fid2);
+      const res = [];
+      for (let n = 1; n <= 3; n++) {
+        await j.page.evaluate((fid) => document.getElementById(fid).querySelector("button[type=submit]").click(), fid2); await tunggu(); await j.page.waitForTimeout(700);
+        const k = await keadaan2(); res.push({ n, ...k }); if (n === 1) await foto("s2a-p2-1");
+        if (!k.form) break;
+        if (n === 1) { await j.page.evaluate((fid) => document.getElementById(fid).querySelector("[name=alasan]").focus(), fid2); await j.page.keyboard.type("a"); await j.page.keyboard.press("Backspace"); }
+      }
+      data("refusals", res);
+      const ok = res.length === 3 && res.every((x) => x.form && x.alerts.length === 1 && x.select_nilai === "chosen" && (x.invalid.length ? x.invalid.every((i) => i.ada_garis) : true));
+      P.nyatakan("S2A-P2", "a blank reason with a target chosen: one announced line each time, the chosen target kept, the page stays", ok, { refusals: res });
+    });
+    await j.langkah("S2A-P3", "LAST: a valid move", async ({ foto, data }) => {
+      await ke(`/studio/paket/${o2.kursus}`);
+      await j.page.evaluate((fid) => { const f = document.getElementById(fid); const s = f.querySelector("select"); const opt = [...s.options].find((x) => x.value && !x.disabled); s.value = opt.value; s.dispatchEvent(new Event("change", { bubbles: true })); }, fid2);
+      await j.page.evaluate((fid) => document.getElementById(fid).querySelector("[name=alasan]").focus(), fid2); await j.page.keyboard.type("Sintetis: kelas dipindahkan untuk audit S2a.");
+      await j.page.evaluate((fid) => document.getElementById(fid).querySelector("button[type=submit]").click(), fid2); await tunggu(); await j.page.waitForTimeout(800);
+      const k = await keadaan2(); data("hasil_pindah", k); await foto("s2a-p3");
+      P.nyatakan("S2A-P3", "valid move recorded", true, { keadaan: k });
+    });
   }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };

@@ -1,0 +1,16 @@
+EVIDENCE PACKAGE · S1-r1 walk pindah
+Run validity: FAILED (1 assertion(s) MERAH)
+Product commit: fd1260d2055859ab15b4c5067d74bb2caf0d4844 (siap.sh --app READY: siap: disk ok (45.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 6803 from /home/user/ard2, stamped fd1260d20558); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-s1-pd6-id); READY; last migration after load 20270202100000)
+Script commit: 9ccb80ca9ee4de34d3a792a2d959353fe276b880
+Run: 2026-12-16T20:18:21.054Z to 2026-12-16T20:19:40.188Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: ar79/s1-studio: fd1260d2055859ab15b4c5067d74bb2caf0d4844 at the start (2026-12-16T20:18:22.231Z), fd1260d2055859ab15b4c5067d74bb2caf0d4844 at the end (2026-12-16T20:19:39.793Z); asked fd1260d2055859ab15b4c5067d74bb2caf0d4844: SAME
+Steps: 4 REACHED, 0 STOPPED. Assertions: 3 HIJAU, 1 MERAH (1 file(s) ar-s1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 3 PNG(s).
+Stated limit: the screen reader is read through the browser's accessibility tree, not a live reader
+Files:
+  ar-s1/standar-id-1280/ar-s1.jsonl
+  ar-s1/standar-id-1280/langkah.json
+  ar-s1/standar-id-1280/01-s2a-p0.png
+  ar-s1/standar-id-1280/02-s2a-p2-1.png
+  ar-s1/standar-id-1280/03-s2a-p3.png
