@@ -4604,3 +4604,7 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - M1 stays on its own ci and reviews; if attempt 2 times out, record it, no further re-run.
 - After M1: CI-W54322 investigation now also covers selftest runtime variability. No other scope change.
 - CI-T1 = PR #90, branch claude/ci-t1-selftest-timeout @ 759d6cf3 (one line, ci.yml 2118). Order: CI-T1 merges before M1.
+
+### 16 Dec 04:09Z: Sharon withdraws the re-run ask; her CI-T1 checklist
+- K1 CLOSED on the first main ci success on a commit that holds K1, after the limit change; she states the commit.
+- CI-T1 checks: (1) only the selftest timeout value changes; (2) verdict job still fails on any job not run or not succeeded; (3) same manifest, nothing skipped or filtered; (4) no [skip ci], no other protected path; (5) the PR's own ci is a full run on its head. PR #90 @ 759d6cf3 meets (1), (2) and (4) by its diff; (3) and (5) come from its ci.
