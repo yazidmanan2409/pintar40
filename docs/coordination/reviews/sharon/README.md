@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | **CI-T3-r1 FINAL** PR #95 @ 05abe971: ci 49903963212 success 21:41:55Z 19/19; journeys 49903974722 success; supply chain MET; Mailpit pulled from ghcr.io | CI-T3-r1-FINAL-05abe971.md |
 | 2026-12-16 | **CI-T3 supply-chain review** PR #95 @ 05abe971 (Mailpit from ghcr.io, same digest as images.lock, digest confirmed from the registry): MET; not a FINAL, ci and journeys still running | CI-T3-r1-REVIEW-05abe971.md |
 | 2026-12-16 | **S2a step-0 answers** @ 477eb358: (i) certificate forms not S2a; (ii) class K moves onto the wrapper (its restore puts typed text in the address); (iii) name list only as a second net, eligibility allow-list per field | S2A-STEP0-ANSWERS-REVIEW-477eb358.md |
 | 2026-12-16 | **L1 review** PR #94 @ 87dc601d: content sound; one required text fix (L1-R1 manifest says allow-list empty, it holds one entry); named limit L1-R2; not a FINAL | L1-r1-REVIEW-87dc601d.md |
