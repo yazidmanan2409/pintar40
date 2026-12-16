@@ -91,8 +91,8 @@
 - **Billing:** no payment method; auto-reload off.
 - **Key:** workspace-scoped, 30-day expiry. No Admin API.
 - **K-1 met:**
-  - environment «pintar-api» (env_014fRuGY6eiz9iEEoZXuW4Pn): no hosts, no package registries, no MCP;
-  - a dedicated runner session (session_01FXjU1i9rSej3h3fdZaDVsC) asks for the key there and runs K-2's free `count_tokens` check.
+  - environment «pintar-api» ([environment id removed]): no hosts, no package registries, no MCP;
+  - a dedicated runner session ([session id removed]) asks for the key there and runs K-2's free `count_tokens` check.
 - **Pilots must run before 5 Dec.**
 
 ## 8 · Network secrets can't hold an Anthropic key (30 Nov 14:00Z)
@@ -129,7 +129,7 @@
 - **Billing:** private repositories draw on the included Actions compute, and usage is blocked at the limit only when no payment method is on file.
 - **Logs:** private, but readable by the same sessions.
 
-**Bob's view:** no real isolation gain over route B, at the cost of a second repository, workflow upkeep and a second allowance. Sent to Sharon for her recommendation (trig_01J7vBgspVGAkXpUsvSPcDnk). **Nothing is built until she answers.**
+**Bob's view:** no real isolation gain over route B, at the cost of a second repository, workflow upkeep and a second allowance. Sent to Sharon for her recommendation ([trigger id removed]). **Nothing is built until she answers.**
 
 ## 11 · Sharon's verdict: route B, amended (b21b45e5, 30 Nov 14:10Z)
 - **Actions alternative rejected:**
