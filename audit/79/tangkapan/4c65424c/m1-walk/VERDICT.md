@@ -1,6 +1,6 @@
 # M1-r1 @ 4c65424c17c867f1421c8f111a8c80b7b51a019e (ar79/m1-masuk, PR #89) - /masuk/buka-kembali, keyboard and screen reader (accessibility tree)
 
-Run 2 (the verdict run): ID and EN, 1280/390/320, 14 steps per width, 0 red, package ACCEPTED. Remote head 7... = 4c65424c at start and end: ID 03:35:10Z / 03:40:42Z, EN 03:40:44Z / 03:46:15Z, SAME.
+Run 2 (the verdict run): ID and EN, 1280/390/320, 14 steps per width, 0 red, package ACCEPTED. Remote head of ar79/m1-masuk = 4c65424c at start and end: ID 03:35:10Z / 03:40:42Z, EN 03:40:44Z / 03:46:15Z, SAME.
 Run 1 (superseded, kept): 4 red per width, all my own walk's errors (identity set with fill() was cut at the field's 254 limit so the 255- and 300-character cases never reached the door and a valid post then met the pace line; tab-order criterion counted a header button). Fixed in the walk at claude/audit-79-world, then run 2.
 Judged per refusal: one announced line (role alert) drawn by its field, field aria-invalid, aria-describedby the line (message field also keeps bk-pesan-arti), focus on that field and stable after 800 ms with no scroll, typed value kept, nothing typed in the URL, no horizontal scroll, ring visible, no browser bubble (form novalidate; required kept).
 Cases: empty identity (and the same refusal again, line announced again); 255 and 300 characters; spaces only; message of 9, 501 and spaces only; both wrong at once; held vs unknown identity (same line, same URL); TUNGGU, GAGAL, DITOLAK, ISIAN and an unknown code: one top line, nothing by a field; a good send ends in hasil=terkirim.
