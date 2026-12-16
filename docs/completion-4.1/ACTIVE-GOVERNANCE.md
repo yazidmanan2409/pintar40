@@ -170,7 +170,7 @@ Additionally:
 
 ## 6 · Scope and roadmap
 - **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, Revision 3.3 of 16 Nov, **as amended by the approved owner decisions since 16 Nov:**
-  - the **rationalisation milestone** (ruling 54; deferred, opening after Audit 79 Part II and before substantive 4.5 work);
+  - the **rationalisation milestone** (ruling 54; before substantive 4.5 work, in the order set in §7, «Sequence after 4.1»);
   - **one continuous development sequence 4.1 → 4.5 → 5.0**, with the comprehensive walkthrough after 5.0 (ruling 71);
   - **4.5 absorbs the complete approved scope of 4.2**, and 4.2 is retired as a delivery milestone (ruling 72);
   - **the strategic audits:** Audit 79 (ruling 79; Part I's eight-batch sequence, rulings 99 and 111; Part II approved in principle, ruling 117) and the post-4.5 audit the owner names in his First Experience vision;
@@ -202,7 +202,13 @@ Additionally:
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
 - **Session renewal (owner, 7 Dec):** at each completed batch, sessions are renewed from handover packs (docs/coordination/handover/). **Knowledge reconciliation (RECONCILIATION.md) is a mandatory prerequisite for every session retirement, Bob's included**, followed by the new session's three-point continuity check.
-- **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
+- **Sequence after 4.1 (reconciled 16 Dec, owner's instruction of 16 Dec 06:55Z; this line governs where older wording differs).** One order, nothing dropped:
+  1. **4.1-closure assurance:** S1 to S4 under the F/G/H plan, the closure record and the authorised read-only production baseline. Formal 4.1 closure is the owner's.
+  2. **Audit 79 Part II, preserved:** approved in principle (117); its scope is set by the owner after Part I closes. It is an audit, so it adds assurance, not development. Part II work already done inside F/G/H is named in the closure record and not repeated.
+  3. **Rationalisation (54), the first development priority after formal 4.1 closure:** it begins with the shared component foundation and design grammar (owner, 7 Dec), then the focused examination of engineering resilience and verification efficiency (owner, 14 Dec) and test isolation (owner, 11 Dec). Each structural change is a reviewed unit.
+  4. **Substantive 4.5 development,** after rationalisation's foundation and the owner's approval.
+  - Older wording («follows Audit 79 Part II», «immediately after 4.1») is read through this line: Part II is assurance and rationalisation is the first development. Whether foundation work may run alongside Part II, rather than after it, is the owner's call when he sets Part II's scope.
+- **Rationalisation milestone (54):** see the sequence above; it comes before substantive 4.5 development.
   - **First priority within it (owner, 7 Dec):** «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and a shared component architecture come first, immediately after 4.1 and before any 4.5 build, as a priority rather than a backlog item.
   - The aim is that fundamental behaviours are guaranteed once by shared components, each tested once: anchor landing, focus visibility, tap targets and wrapping, and block presentation. The evidence is plan of record dea50629.
   - Each guarantee is verified once, at its proper level (unit, component or browser), and named with that level in the inventory. The shared foundation is rationalisation's **first deliverable**, not something introduced gradually during 4.5. **From 4.5 onward, every new screen inherits these guarantees by default** (owner, 7 Dec).
