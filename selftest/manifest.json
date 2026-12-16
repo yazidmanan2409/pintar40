@@ -9703,6 +9703,11 @@
       "id": "S1-A01",
       "runner": "static",
       "proves": "AR-79 S1 (L-84; Sharon's ruling 3, Daisy's key studio.ai.diterima_baris), selftest/s1-terima.test.ts executes kalimatKodeC1 (src/lib/soal-layar.ts) in both languages: the accepted-draft code gives the line \u00abSoal {i} diterima.\u00bb / \u00abQuestion {i} accepted.\u00bb (it gave none), filled with the question's number, saying nothing of correctness or publication, and the discard keeps its line; reads the drafting action's redirect and the package page source: the code and the card still travel, the card draws the result line with the number and takes focus, the top of the page excludes this code so the line shows once; four plants are each red"
+    },
+    {
+      "id": "S1-R01",
+      "runner": "static",
+      "proves": "AR-79 S1 (L-125; Sharon's ruling 2, Daisy's sentence), selftest/s1-hak.test.ts reads the drafting form (src/components/studio/DrafAi.tsx), its route and src/lib/ai: only AI_DATA_PRIBADI unticks the rights statement at once, every other answered refusal keeps the tick, the objectives, the number and the pasted source; after an answered refusal editing the pasted source unticks the statement again and a success clears that; nothing in the form, the route or the drafting library logs the source or a request value; seven plants are each red"
     }
   ]
 }
