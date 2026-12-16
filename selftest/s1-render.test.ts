@@ -7,6 +7,9 @@
  *           «alasan» that field alone is aria-invalid and described by its line (`<awalan>-alasan-galat`), the line is an alert with the code's
  *           sentence, and no other field is marked; no typed value is in the markup (a field has no value but the page's first value). Plants: a
  *           field whose name changed, its id changed, a mark on the wrong field, a missing line, a value put in the markup.
+ *   S1-F05  the close-report form says a refusal that names its reason by that field ALONE (Z-UX's walk, 16 Dec): the section's generic line («Ada kendala…»,
+ *           which promises a reference code) is drawn only for a failure that names no field, so a refusal with `bidang=sebab` has exactly one line. Plant: the
+ *           condition taken out (two alerts), and the field line taken out (none).
  *   S1-F04  the same refusal twice (Sharon's R1: refuse, edit, refuse again with the same code and field): the two addresses differ by a mark that is
  *           not typed text (queryHasil executed twenty times: every mark is six characters of a-z0-9 and no two are alike, and the field's name and
  *           the code are the same), and the form treats each mark as a new answer: its changed-field memory is keyed to the mark, its focus effect
@@ -138,6 +141,32 @@ export const s1RenderTests: SelfTest[] = [
       }
       c.expect(periksaDuaKali(form, alamat.map((a) => a.replace(/&?u=[a-z0-9]{6}/, ""))).length > 0, "plant not caught: the mark taken out of the address");
       return c.verdict("executes queryHasil twenty times for the same refusal (the same code and field) and reads the source of src/components/studio/FormStudio.tsx: every address carries its own six-character mark that is not typed text, the form forgets the fields changed since the last answer when the mark changes, its focus effect depends on the mark and the line is keyed to the answer; four plants are each red");
+    },
+  },
+  {
+    id: "S1-F05",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const src = readFileSync(join(repoRoot, "src/app/studio/tinjau/page.tsx"), "utf8");
+      const salah = (t: string): string[] => {
+        const m: string[] = [];
+        if (!/\{tutup === "gagal" && bidang !== "sebab" \? <BarisHasil nada="gagal">\{s\("galat\.action_failed"\)\}<\/BarisHasil> : null\}/.test(t)) m.push("the section's generic line is drawn for a refusal that names the reason's field (two alerts)");
+        if (!/hasil=\{bidangTutup \? \{ bidang: "sebab", kalimat: s\(kunciKode\("ACTION_INPUT_INVALID"\)\)/.test(t)) m.push("the refusal that names the reason has no line by its field");
+        return m;
+      };
+      const nyata = salah(src);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      const tanam: Array<[string, string, string]> = [
+        ["the condition taken out (two alerts)", 'tutup === "gagal" && bidang !== "sebab" ?', 'tutup === "gagal" ?'],
+        ["the field line taken out (none)", 'hasil={bidangTutup ? {', 'hasil={false ? {'],
+      ];
+      for (const [kata, dari, ke] of tanam) {
+        if (!src.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
+        c.expect(salah(src.split(dari).join(ke)).length > 0, `plant not caught: ${kata}`);
+      }
+      return c.verdict("reads the source of the review page src/app/studio/tinjau/page.tsx: the section's generic line is drawn only for a close-report failure that names no field, and the refusal that names the reason has its line by that field, so exactly one line is said; two plants (the condition taken out, the field line taken out) are each red");
     },
   },
 ];

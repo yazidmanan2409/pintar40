@@ -111,7 +111,8 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
         <section className="pin-studio-halaman" aria-labelledby="pin-laporan-kunci" data-laporan-kunci={laporanSekolah.length + laporanMasuk.length}>
           <h3 id="pin-laporan-kunci" className="pin-studio-h3">{s("studio.tinjau.laporan.judul")}</h3>
           {tutup === "ok" ? <BarisHasil nada="ok">{s("studio.tinjau.laporan.tutup.selesai")}</BarisHasil> : null}
-          {tutup === "gagal" ? <BarisHasil nada="gagal">{s("galat.action_failed")}</BarisHasil> : null}
+          {/* S1: a refusal that names the reason's field is said by that field alone (FormTutup); the section's generic line is for the failures nobody named */}
+          {tutup === "gagal" && bidang !== "sebab" ? <BarisHasil nada="gagal">{s("galat.action_failed")}</BarisHasil> : null}
           {laporanSekolah.length === 0 && laporanMasuk.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("studio.tinjau.laporan.kosong")} />
           ) : (

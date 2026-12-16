@@ -9773,6 +9773,11 @@
       "id": "S1-F04",
       "runner": "static",
       "proves": "AR-79 S1 (Sharon S1-r1, R1), selftest/s1-render.test.ts executes queryHasil twenty times for the same refusal and reads the source of src/components/studio/FormStudio.tsx: every address carries its own six-character mark that is not typed text, the form forgets the fields changed since the last answer when the mark changes, its focus effect depends on the mark and the line is keyed to the answer; four plants are each red"
+    },
+    {
+      "id": "S1-F05",
+      "runner": "static",
+      "proves": "AR-79 S1 (Z-UX's walk, 16 Dec), selftest/s1-render.test.ts reads the source of the review page src/app/studio/tinjau/page.tsx: the section's generic line is drawn only for a close-report failure that names no field, and the refusal that names the reason has its line by that field, so exactly one line is said; two plants are each red"
     }
   ]
 }
