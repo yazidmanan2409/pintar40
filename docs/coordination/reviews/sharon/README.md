@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | **M1-r1 @ 4c65424c FINAL** (PR #89): ci attempt 2 19/19 (attempt 1: CI-W54322 runner fault), journeys 86 PASS RELEASE_SHA 4c65424c, walk and words; no S8; closes on main ci success after CI-T1 | M1-r1-FINAL-4c65424c.md |
 | 2026-12-16 | **K1-r5 @ 460b0f89 FINAL** (PR #88): ci 19/19, journeys 86 PASS RELEASE_SHA 460b0f89, reviews carried by file list; no S8 | K1-r5-FINAL-460b0f89.md |
 | 2026-12-16 | M1-r1 step 0 @ 18f6b377: tier B empty confirmed; tier A accepted with 7 conditions | M1-STEP0-REVIEW-18f6b377.md |
 | 2026-12-16 | H1-r1 CLOSED: #86 merged 86acf88b, main ci 49677782822 success 19/19 (00:33:31Z); no S8 | H1-r1-FINAL-829668c9.md |
