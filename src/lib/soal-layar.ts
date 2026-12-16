@@ -20,6 +20,8 @@ export type AlamatSoal = {
   ubah?: string; tambah?: string; kunci?: string; langkah?: string; jangkar?: string;
   /** C2w: the note form the address opens, the answer's code and the note it is about («<item>:<label>») */
   catatan?: string; c2h?: "ok" | "gagal"; c2?: string; c2s?: string;
+  /** S1: the NAME of the field a refusal is about (the form's closed list), never a typed value */
+  bidang?: string;
 };
 export function alamatSoal(course: string, q: AlamatSoal): string {
   const p = new URLSearchParams();
@@ -104,7 +106,9 @@ export function kalimatKodeC1(kode: string | undefined, s: (k: HleEvent) => stri
     // C3w-1 (Daisy, TAMBAHAN §2): a removed draft says so; a kept one is said by its chip, so no line
     AI_DIHAPUS: "studio.ai.dihapus",
   };
-  if (kode === "AI_DITERIMA") return null;
+  // S1 (L-84, Sharon's ruling 3): accepting a draft says so: «Soal {i} diterima.». `{i}` is the question's number in the package, which only the page
+  // knows (it fills it where it draws the card); the line says the draft was accepted and nothing about its correctness or that it is published
+  if (kode === "AI_DITERIMA") return s("studio.ai.diterima_baris");
   if (sendiri[kode]) return s(sendiri[kode]);
   // C3w-1: the AI decision's refusals, by their code's sentence
   if ((KODE_AI as readonly string[]).includes(kode)) return s(kunciKode(kode));
@@ -135,7 +139,10 @@ export function kalimatDampak(d: Pick<DampakKoreksi, "sesi_selesai" | "sekolah" 
   | "sertifikat_ditinjau" | "sertifikat_baru_layak">, s: (k: HleEvent) => string, angka: (n: number) => string): string[] {
   if (d.sesi_selesai === 0) return [s("studio.kunci.dampak.kosong")];
   return [
-    isi(s("studio.kunci.dampak"), { n: angka(d.sesi_selesai), k: angka(d.sekolah) }),
+    // Daisy (ARS1): the singular is its own sentence, so the English never says «1 sittings»
+    d.sesi_selesai === 1
+      ? isi(s("studio.kunci.dampak.satu"), { k: angka(d.sekolah) })
+      : isi(s("studio.kunci.dampak"), { n: angka(d.sesi_selesai), k: angka(d.sekolah) }),
     isi(s("studio.kunci.dampak.bila"), {
       a: angka(d.hasil_berubah),
       b: angka(d.putusan_target_berubah),

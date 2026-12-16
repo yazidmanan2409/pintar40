@@ -1,5 +1,6 @@
 "use client";
 
+import BersihkanIsian from "@/components/sesi/BersihkanIsian";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { useSiap } from "@/components/masuk/siap";
@@ -190,6 +191,7 @@ export default function WizardAktivasi({ locale }: { locale: Locale }) {
       {isi}
       {/* Stopping is allowed: the set-up waits, and the next sign-in returns here. */}
       <form action="/keluar" method="post" className="pin-akt-keluar">
+        <BersihkanIsian />
         <button type="submit" className="pin-tautan">{s("aktifkan.keluar")}</button>
       </form>
     </>

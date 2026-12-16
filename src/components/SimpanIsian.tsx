@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { KUNCI_ISIAN, bacaIsian, isianDari, pulihkanIsian, type Bidang } from "@/lib/isian";
+import { KUNCI_ISIAN, adaIsianAsing, bacaIsian, hapusSemuaIsian, isianDari, pulihkanIsian, type Bidang } from "@/lib/isian";
 
 /**
  * CR-84 (3): keeps what the person sent in the form named `form`, for one press, and puts it back when the page says
@@ -13,6 +13,8 @@ export default function SimpanIsian({ form, ditolak, pemilik }: { form: string; 
     const kunci = KUNCI_ISIAN + form;
     let lalu: string | null = null;
     try {
+      // S1: the check of another owner's entry comes FIRST, before anything is read back or drawn: it empties every kept entry of the device
+      if (adaIsianAsing(window.sessionStorage, pemilik)) hapusSemuaIsian(window.sessionStorage);
       lalu = window.sessionStorage.getItem(kunci);
       window.sessionStorage.removeItem(kunci);
     } catch { /* storage refused: nothing is kept, nothing restored */ }

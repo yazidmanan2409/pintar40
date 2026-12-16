@@ -338,7 +338,7 @@ export function PerbaikiKunci({
           <div data-kunci-dampak="" data-sesi={dampak.sesi_selesai}>
             <p className="pin-studio-h3">{s("studio.kunci.l2")}</p>
             {kalimatDampak(dampak, s, angka).map((k) => <p key={k}>{k}</p>)}
-            {dampak.sesi_terbuka > 0 ? <p className="pin-ket">{isi(s("studio.kunci.dampak.terbuka"), { n: angka(dampak.sesi_terbuka) })}</p> : null}
+            {dampak.sesi_terbuka > 0 ? <p className="pin-ket">{dampak.sesi_terbuka === 1 ? s("studio.kunci.dampak.terbuka.satu") : isi(s("studio.kunci.dampak.terbuka"), { n: angka(dampak.sesi_terbuka) })}</p> : null}
             {dampak.konten_platform ? <p className="pin-ket">{s("studio.kunci.dampak.platform")}</p> : null}
             {dampak.penjelasan_hilang && dampak.penjelasan_hilang.length > 0 ? <PenjelasanHilang s={s} daftar={dampak.penjelasan_hilang} /> : null}
             {langkah === 2 && dampak.daftar && dampak.daftar.length > 0 ? <DaftarDampak s={s} locale={locale} daftar={dampak.daftar} /> : null}

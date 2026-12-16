@@ -667,8 +667,8 @@ export const zUxStaticTests: SelfTest[] = [
       ], "staff");
       const baca = (...f: string[]) => buang(readFileSync(join(repoRoot, ...f), "utf8"));
       const def = baca("src", "app", "studio", "definisi", "page.tsx");
-      const baru = /<form action=\{saveDefinitionAction\} id="definisi-baru"[\s\S]*?<\/form>/.exec(def)?.[0] ?? "";
-      const baris = /<form action=\{saveDefinitionAction\} id=\{`definisi-\$\{d\.id\}`\}[\s\S]*?<\/form>/.exec(def)?.[0] ?? "";
+      const baru = /<FormStudio aksi=\{saveDefinitionAction\} awalan="definisi-baru"[\s\S]*?<\/FormStudio>/.exec(def)?.[0] ?? "";
+      const baris = /<FormStudio aksi=\{saveDefinitionAction\} awalan=\{`definisi-\$\{d\.id\}`\}[\s\S]*?<\/FormStudio>/.exec(def)?.[0] ?? "";
       c.expect(/sibuk=\{s\("tombol\.menyimpan"\)\}>\{s\("studio\.definisi\.buat"\)\}<\/TombolKirim>/.test(baru), "the new rule's button is not «Buat aturan» (studio.definisi.buat)");
       c.expect(/sibuk=\{s\("tombol\.menyimpan"\)\}>\{s\("studio\.definisi\.simpan"\)\}<\/TombolKirim>/.test(baris), "a rule's edit row is not «Simpan perubahan» (studio.definisi.simpan)");
       const kan = baca("src", "app", "studio", "kanonik", "page.tsx");

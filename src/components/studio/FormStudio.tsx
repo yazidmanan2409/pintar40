@@ -1,0 +1,171 @@
+"use client";
+
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { idBidang, idGalat } from "@/lib/bentuk";
+import GarisBidang from "@/components/bentuk/GarisBidang";
+
+/**
+ * AR-79 · S1 · A STUDIO FORM THAT SAYS ITS REFUSAL BY THE FIELD (M1's pattern; Sharon's 05:11Z ruling, Bob's 05:12Z): NO TYPED TEXT IS EVER
+ * IN A RESPONSE. The server action decides (a pre-check from the typed input alone, then the database through the same rpc, which keeps
+ * its own authority check as the last line) and answers with a redirect that carries the CODE and, where the code names one field, that
+ * field's NAME from the form's closed list: never a typed value. The page reads both (hasilBidang, _lib.ts), says the sentence of the
+ * code (the copy table's, never the database's) and gives it here as `hasil`; this draws the line by that field (announced, the field
+ * marked invalid and described by it, focus there once). What was typed comes back from the tab's own storage (SimpanIsian, the form's
+ * own id; the owner rule of src/lib/isian.ts). A refusal about no one field, or a failure nobody named, is the section's one line
+ * (HasilDi) as before.
+ *
+ * It holds no state of a refusal: the fields below are small client pieces only so that the mark leaves a field when the reader types.
+ */
+export type HasilForm = { bidang: string; kalimat: string } | null;
+type Ctx = { hasil: HasilForm; awalan: string; diubah: string[]; ubah: (nama: string) => void };
+const Konteks = createContext<Ctx | null>(null);
+const useStudio = () => {
+  const k = useContext(Konteks);
+  if (!k) throw new Error("a Studio field is drawn outside its FormStudio");
+  return k;
+};
+/** what a field needs of its form: its mark, its line, the id its line has */
+function sifatBidang(k: Ctx, nama: string, ...hint: string[]) {
+  const salah = !!k.hasil && k.hasil.bidang === nama && !k.diubah.includes(nama);
+  return {
+    salah,
+    sifat: {
+      "aria-invalid": salah ? ("true" as const) : undefined,
+      "aria-describedby": [...hint, salah ? idGalat(k.awalan, nama) : ""].filter(Boolean).join(" ") || undefined,
+      onInput: () => k.ubah(nama),
+    },
+  };
+}
+
+/** the field's view of its form: the first value is the page's own (what was typed is put back by SimpanIsian, never by a response) */
+function useB() {
+  const k = useStudio();
+  return {
+    awalan: k.awalan,
+    b: {
+      nomor: 0,
+      nilai: (_nama: string, awal = "") => awal,
+      galat: (nama: string) => (k.hasil && k.hasil.bidang === nama && !k.diubah.includes(nama) ? k.hasil.kalimat : undefined),
+      sifat: (nama: string, ...hint: string[]) => sifatBidang(k, nama, ...hint).sifat,
+    },
+  };
+}
+
+export default function FormStudio({ aksi, awalan, hasil = null, id, className, data, children }: {
+  aksi: (fd: FormData) => Promise<void>;
+  /** the prefix of this form's field and line ids (idBidang / idGalat) */
+  awalan: string;
+  hasil?: HasilForm;
+  id?: string;
+  className?: string;
+  /** data-* attributes the page's tests and walks already read */
+  data?: Record<string, string>;
+  children: ReactNode;
+}) {
+  const [diubah, setDiubah] = useState<string[]>([]);
+  const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
+  // focus goes to the field the refusal is about, once, when the page has drawn it
+  useEffect(() => {
+    if (!hasil) return;
+    const sasaran = document.getElementById(idBidang(awalan, hasil.bidang));
+    if (sasaran instanceof HTMLElement) sasaran.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <Konteks.Provider value={{ hasil, awalan, diubah, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
+      <form id={id} action={aksi} noValidate className={className} {...dataAttr}>
+        {children}
+      </form>
+    </Konteks.Provider>
+  );
+}
+
+/** a field's own line, drawn afresh for every refusal */
+function Garis({ nama }: { nama: string }) {
+  const { b, awalan } = useB();
+  const g = b.galat(nama);
+  return g ? <GarisBidang id={idGalat(awalan, nama)}>{g}</GarisBidang> : null;
+}
+
+/** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */
+export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional }: {
+  nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; textarea?: boolean; rows?: number; maxLength?: number; minLength?: number;
+  required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
+  inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string
+}) {
+  const { b, awalan } = useB();
+  const sifat = b.sifat(nama, ...(hint ? [hint.id] : []));
+  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, ...sifat };
+  return (
+    <>
+      <label className={kelasLabel}>
+        <span>{label}{opsional ? <span className="pin-opsional"> {opsional}</span> : null}</span>
+        {textarea ? <textarea key={`${nama}${b.nomor}`} rows={rows ?? 3} {...umum} /> : <input key={`${nama}${b.nomor}`} type={type ?? "text"} {...umum} />}
+      </label>
+      {hint ? <p id={hint.id} className="pin-hint">{hint.teks}</p> : null}
+      <Garis nama={nama} />
+    </>
+  );
+}
+
+/** a choice from a list the server drew, with the first (empty) option disabled; the choice made is given back */
+export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy, awal }: {
+  nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; pilihan: Array<{ nilai: string; teks: string; mati?: boolean }>;
+  required?: boolean; disabled?: boolean; describedBy?: string; awal?: string
+}) {
+  const { b, awalan } = useB();
+  const sifat = b.sifat(nama, ...(describedBy ? [describedBy] : []));
+  return (
+    <>
+      <label className={kelasLabel}>
+        <span>{label}</span>
+        <select id={idBidang(awalan, nama)} name={nama} className={kelas} required={required} disabled={disabled} defaultValue={b.nilai(nama, awal ?? "")} key={`${nama}${b.nomor}`} {...sifat}>
+          <option value="" disabled>—</option>
+          {pilihan.map((p) => <option key={p.nilai} value={p.nilai} disabled={p.mati}>{p.teks}</option>)}
+        </select>
+      </label>
+      <Garis nama={nama} />
+    </>
+  );
+}
+
+/** a closed choice drawn as a group of radio buttons under one legend; the choice made is given back and a refusal is drawn under the group */
+export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal }: {
+  nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: ReactNode }>; kelasPilihan?: string; kelas?: string; required?: boolean; awal?: string
+}) {
+  const { b, awalan } = useB();
+  const sifat = b.sifat(nama);
+  const dipilih = b.nilai(nama, awal ?? "");
+  return (
+    <>
+      <fieldset key={`${nama}${b.nomor}`} id={idBidang(awalan, nama)} tabIndex={-1} role="radiogroup" className={kelas} {...sifat}>
+        <legend>{legenda}</legend>
+        {pilihan.map((p) => (
+          <label key={p.nilai} className={kelasPilihan}>
+            <input type="radio" name={nama} value={p.nilai} required={required} defaultChecked={dipilih === p.nilai} /> <span>{p.teks}</span>
+          </label>
+        ))}
+      </fieldset>
+      <Garis nama={nama} />
+    </>
+  );
+}
+
+/** a tick box with its words and its small help; a refused form gives back whether it was ticked ("on") or not (""), the first state is `awal` */
+export function CentangStudio({ nama, label, bantuan, kelasPilihan, awal }: {
+  nama: string; label: ReactNode; bantuan?: ReactNode; kelasPilihan?: string; awal?: boolean
+}) {
+  const { b, awalan } = useB();
+  const sifat = b.sifat(nama);
+  const nilai = b.nilai(nama, awal ? "on" : "");
+  return (
+    <>
+      <label className={kelasPilihan}>
+        <input key={`${nama}${b.nomor}`} type="checkbox" id={idBidang(awalan, nama)} name={nama} defaultChecked={nilai === "on"} {...sifat} />
+        <span>{label}</span>
+        {bantuan ? <small>{bantuan}</small> : null}
+      </label>
+      <Garis nama={nama} />
+    </>
+  );
+}

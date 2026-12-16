@@ -10,6 +10,7 @@ import PanelPernyataan, { KalimatPonsel } from "@/components/masuk/PanelPernyata
 import FokusAwal from "@/components/masuk/FokusAwal";
 import TombolKirim from "@/components/TombolKirim";
 import { keluarDariSesi, lanjutkanSesi } from "./actions";
+import BersihkanIsian from "@/components/sesi/BersihkanIsian";
 import { judulHalaman } from "@/lib/judul-halaman";
 
 export const generateMetadata = judulHalaman("/masuk");
@@ -86,6 +87,7 @@ export default async function Masuk({
                   <TombolKirim className="pin-mbtn pin-mbtn-1" sibuk={s("tombol.memproses")}>{s("auth.in_go")}</TombolKirim>
                 </form>
                 <form action={keluarDariSesi}>
+                  <BersihkanIsian />
                   <TombolKirim className="pin-mbtn pin-mbtn-2" sibuk={s("tombol.memproses")}>{s("auth.in_out")}</TombolKirim>
                 </form>
               </div>

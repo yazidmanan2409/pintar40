@@ -9685,6 +9685,71 @@
       "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 6), selftest/m1-ringkas.test.ts reads the copy table src/lib/hle.ts and digests every entry (ID and EN) of the families lupa., masuk., buka_kembali. and aktifkan. (PIN-recovery statuses, sign-in's static non-match lines, the four reopening lines, code requests and activation codes) and finds the digest and count equal to those of main 710b5148, the tree before M1, apart from the two named new entries; two plants (one character changed, one entry removed) are each red"
     },
     {
+      "id": "S1-K01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Daisy's ARS1 words, Sharon's ruling), selftest/s1-kata.test.ts reads the copy table src/lib/hle.ts (the eleven texts, Indonesian and English: the accepted-draft line, the key-correction page's \u00abpengerjaan\u00bb and its singular forms, the impact line's English sentence, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says \u00absesi\u00bb and no singular English form says \u00absittings\u00bb; three plants are each red"
+    },
+    {
+      "id": "S1-K02",
+      "runner": "static",
+      "proves": "AR-79 S1, selftest/s1-kata.test.ts executes kalimatDampak (src/lib/soal-layar.ts) on one and two finished sittings in both languages with the real copy table and reads the key-correction page's and SoalKerja's source: the done line, the confirmation question and the open-sittings line each take their singular key at a count of one; three plants are each red"
+    },
+    {
+      "id": "S1-L01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon's ruling 4, Bob's Q4), selftest/s1-lokal.test.ts runs the type-checker scanner of W1-L01 over src/app/studio, src/components/studio and src/app/api/draf-ai alone and finds no lookup without a locale and no call that leaves a defaulted locale out; src/app/studio/_lib.ts is off the known list in selftest/arc-lokal.test.ts, exports no Indonesian-only reader and gives when and outcomeLine a required locale; two plants on an in-memory copy of the source are each found"
+    },
+    {
+      "id": "S1-A01",
+      "runner": "static",
+      "proves": "AR-79 S1 (L-84; Sharon's ruling 3, Daisy's key studio.ai.diterima_baris), selftest/s1-terima.test.ts executes kalimatKodeC1 (src/lib/soal-layar.ts) in both languages: the accepted-draft code gives the line \u00abSoal {i} diterima.\u00bb / \u00abQuestion {i} accepted.\u00bb (it gave none), filled with the question's number, saying nothing of correctness or publication, and the discard keeps its line; reads the drafting action's redirect and the package page source: the code and the card still travel, the card draws the result line with the number and takes focus, the top of the page excludes this code so the line shows once; four plants are each red"
+    },
+    {
+      "id": "S1-R01",
+      "runner": "static",
+      "proves": "AR-79 S1 (L-125; Sharon's ruling 2, Daisy's sentence), selftest/s1-hak.test.ts reads the drafting form (src/components/studio/DrafAi.tsx), its route and src/lib/ai: only AI_DATA_PRIBADI unticks the rights statement at once, every other answered refusal keeps the tick, the objectives, the number and the pasted source; after an answered refusal editing the pasted source unticks the statement again and a success clears that; nothing in the form, the route or the drafting library logs the source or a request value; seven plants are each red"
+    },
+    {
+      "id": "S1-F01",
+      "runner": "static",
+      "proves": "AR-79 S1 (M1's pattern; Sharon 05:11Z, 05:17Z; Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of every FormStudio block of the Studio pages, the Studio action files and the shared query in src/lib/galat-kontrak.ts: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the field names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red"
+    },
+    {
+      "id": "S1-F02",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 05:16Z, Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of the Studio action files: the pre-checks that stay (a decision the form does not offer, a rule's missing course, title and number) come before the database is asked with the rpc still called after them, and the reasons of a move, a grant and a withdrawal have none; three plants are each red"
+    },
+    {
+      "id": "S1-T01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon's rulings 1 and 6, row 21), selftest/s1-terbit.test.ts reads the source of the step panel src/components/studio/LangkahTerbit.tsx and src/app/studio/actions.ts: the send-back's reason and the withdrawal's reason have NO pre-check (the rpc's own codes name the field); the panel draws each by the reason's field (invalid mark, described by its line, focus once per answer, the mark gone when the reader types) and not a second time in the whole-step line; ten plants are each red"
+    },
+    {
+      "id": "S1-T02",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon's ruling 6, rows 16 and 17), selftest/s1-terbit.test.ts reads the source of the drafting form, its route, the question editor and the question and Studio action files: a refusal is announced in the form, what the author typed comes back (the drafting form from its own state, the editor from the tab's own storage), no address carries a typed value and no log carries one; six plants are each red"
+    },
+    {
+      "id": "S1-I01",
+      "runner": "static",
+      "proves": "AR-79 S1 (the owner's shared-device rule; Bob 05:24Z and 05:39Z), selftest/s1-isian.test.ts executes the source of src/lib/isian.ts (compiled in memory) and reads the source of SimpanIsian, BarisSesi, MenuAkun and KeluarSemua: an empty owner matches nothing and keeps nothing, another owner's entry is never restored, the clear empties every kept entry and only those, another owner's or an unreadable entry is found and a page with no viewer finds nothing; the different-owner check comes before anything is read back or restored; the sign-out form and both sign-out-of-every-device paths clear; eight plants are each red"
+    },
+    {
+      "id": "S1-C01",
+      "runner": "app",
+      "proves": "AR-79 S1 (Sharon 05:11Z; Bob 05:55Z; M1-F02's pattern), selftest/s1-kanari.test.ts, the running app, read from the responses of the production build: a reviewer's note the database refuses (a control character beside a canary) is a 303 whose Location carries the code and the field's name, the page draws the line by that field, and the canary is in no Location, no header, no cookie and no body of the post or of the page; the check sees a canary in a redirect, a cookie and a page"
+    },
+    {
+      "id": "S1-A02",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 06:43Z, conditions 1 and 2), selftest/s1-aksi.test.ts executes the source of the real action modules of src/app/studio (actions.ts, soal-actions.ts, laporan-kunci-aksi.ts) with only the framework redirect and the database client stubbed, puts a canary in every typed field and in the database's own message, and runs each of the nine converted actions once without a refusal and once per refusal code its form can say in every shape the database raises it, and the two step-panel actions for their answers, with a spy on the console for the whole run and a value the form does not offer for mode, bank and acak: no address, answer or console output carries the canary, a field name in an address is on the form's closed list, and each code that names a field names exactly that one in at least one real shape of the refusal; three plants are each red"
+    },
+    {
+      "id": "S1-N01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormStudio, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
+    },
+    {
       "id": "CIT2-D01",
       "runner": "static",
       "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads .github/actions/local-stack/action.yml: when a stack start fails the step prints, for ports 54320-54329 only, the listening and the connected sockets with their owning process (ss -tanpe), the reserved-ports value read back and the containers, at the first failure and again when the retry fails; each line ends in || true so it cannot fail the step, and the action holds no environment dump, secret or process list; six plants are each red. A diagnostic, not a proven root-cause correction of CI-W54322"
@@ -9698,6 +9763,21 @@
       "id": "CIT2-T01",
       "runner": "static",
       "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads selftest/run.ts and the CI selftest job in .github/workflows/ci.yml and runs the helper in selftest/waktu.ts: with SELFTEST_TIMING_FILE set, one JSON line is written per test (exactly id, kind, ms, runner, status), per section (db, build, static, app, total) and one header; unset, nothing is written; a write to a missing folder is dropped without error; the result line each test adds is unchanged; the CI job sets the file and uploads that file alone, whatever the result; seven plants are each red. Instrumentation only, no results or tests changed"
+    },
+    {
+      "id": "S1-F03",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormStudio and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
+    },
+    {
+      "id": "S1-F05",
+      "runner": "static",
+      "proves": "AR-79 S1 (Z-UX's walk, 16 Dec), selftest/s1-render.test.ts reads the source of the review page src/app/studio/tinjau/page.tsx: the section's generic line is drawn only for a close-report failure that names no field, and the refusal that names the reason has its line by that field, so exactly one line is said; two plants are each red"
+    },
+    {
+      "id": "S1-M01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Bob 09:04Z), selftest/s1-manifest.test.ts reads selftest/manifest.json as text and as data and the ids registered in the static and the app test files: no manifest entry has a key twice (a lost brace between two entries makes the later key win and hides the first entry), and every registered test has an entry; three plants are each red"
     }
   ]
 }
