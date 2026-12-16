@@ -9708,6 +9708,16 @@
       "id": "S1-R01",
       "runner": "static",
       "proves": "AR-79 S1 (L-125; Sharon's ruling 2, Daisy's sentence), selftest/s1-hak.test.ts reads the drafting form (src/components/studio/DrafAi.tsx), its route and src/lib/ai: only AI_DATA_PRIBADI unticks the rights statement at once, every other answered refusal keeps the tick, the objectives, the number and the pasted source; after an answered refusal editing the pasted source unticks the statement again and a success clears that; nothing in the form, the route or the drafting library logs the source or a request value; seven plants are each red"
+    },
+    {
+      "id": "S1-F01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon's ruling 1, conditions a-e), selftest/s1-bentuk.test.ts reads every FormStudio block of the Studio pages and components and the Studio action files: each form's action takes the form's state and returns it, its refusals come back through tolakBentuk with one named allow-list that is exactly the form's visible typed fields, holds none of the form's hidden ids and no secret by name, and the converted actions log nothing typed; four plants are each red"
+    },
+    {
+      "id": "S1-F02",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon's ruling 1 and her blank-field answer), selftest/s1-bentuk.test.ts reads the source of the release and distribution actions in src/app/studio/actions.ts and src/app/studio/_lib.ts: a blank reason on a release move, a blank target, a blank school and a blank withdrawal reason are each returned as ACTION_INPUT_INVALID by their field from the typed input alone, before the database is asked and with the rpc still called after it; a blank move reason is drawn with Daisy's own sentence; four plants are each red"
     }
   ]
 }

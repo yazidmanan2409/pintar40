@@ -653,6 +653,17 @@ export const penutupanTests: SelfTest[] = [
           const nama = id.startsWith('"') ? id : id;
           c.expect(src.includes(`<SimpanIsian form=${nama} ditolak={`), `${f}: the ${m[1]} form ${nama} does not keep what was sent`);
         }
+        // RESTATED (S1-r1, flagged to Sharon): a form on the AR-F foundation is a <FormStudio aksi={…}> block whose fields are TeksStudio/PilihStudio;
+        // it gives back what was typed itself for a refusal the contract names, and keeps SimpanIsian for the one it does not (a failure with a
+        // reference redirects): so it is counted and held to the same two conditions as a plain form
+        for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormStudio>/g)) {
+          if (!/<(?:TeksStudio|PilihStudio|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
+          n++;
+          const id = /\bid=(\{`[^`]+`\}|"[^"]+")/.exec(m[2])?.[1];
+          c.expect(!!id, `${f}: the ${m[1]} form has no id to keep what was sent`);
+          if (!id) continue;
+          c.expect(src.includes(`<SimpanIsian form=${id} ditolak={`), `${f}: the ${m[1]} form ${id} does not keep what was sent`);
+        }
       }
       c.expect(n >= 9, `only ${n} Studio form(s) with a field found`);
       const komponen = readFileSync(join(ctx.repoRoot, "src", "components", "SimpanIsian.tsx"), "utf8");

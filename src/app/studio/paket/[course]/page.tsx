@@ -12,7 +12,8 @@ import { KODE_HAMBATAN, kalimatHambatan, type Hambatan } from "@/lib/terbitan-ko
 import { bacaHasil, kalimatHasil, kunciKode, rujukan, KODE_PINDAH } from "@/lib/galat-kontrak";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
-import { button, can, card, field, label, studioInstitutions } from "../../_lib";
+import { KHUSUS_PINDAH, button, can, card, field, label, studioInstitutions } from "../../_lib";
+import FormStudio, { PilihStudio, TeksStudio } from "@/components/studio/FormStudio";
 import {
   moveReleaseAction, runValidationAction,
 } from "../../actions";
@@ -785,7 +786,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
             const semuaTertutup = tujuanA.length > 0 && tujuanA.every((r) => kodeDi(r).length > 0);
             return (
             <div key={a.id}>
-            <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi">
+            <FormStudio aksi={moveReleaseAction} awalan={`koreksi-${a.id}`} locale={locale} khusus={KHUSUS_PINDAH} id={`koreksi-${a.id}`} className="pin-baris-aksi">
               <input type="hidden" name="course" value={courseId} />
               <input type="hidden" name="assignment" value={a.id} />
               <p className="pin-ket">
@@ -794,21 +795,12 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                   ? ` · ${s("studio.paket.pindah.sekarang")} ${when(sekarangDi(a.plp_release_id as string) ?? null)}`
                   : ""}
               </p>
-              <label className={label}>
-                <span>{s("studio.paket.pindah.tujuan")}</span>
-                <select className={field} name="release" defaultValue="" disabled={sudahMulai} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>
-                  <option value="" disabled>—</option>
-                  {tujuanA.map((r) => (
-                    <option key={r.id} value={r.id} disabled={kodeDi(r).length > 0}>{when(r.published_at)}</option>
-                  ))}
-                </select>
-              </label>
-              <label className={label}>
-                <span>{s("studio.paket.koreksi_alasan")}</span>
-                <input className={field} name="alasan" required />
-              </label>
+              <PilihStudio nama="release" label={s("studio.paket.pindah.tujuan")} kelasLabel={label} kelas={field} disabled={sudahMulai}
+                describedBy={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}
+                pilihan={tujuanA.map((r) => ({ nilai: String(r.id), teks: when(r.published_at), mati: kodeDi(r).length > 0 }))} />
+              <TeksStudio nama="alasan" label={s("studio.paket.koreksi_alasan")} kelasLabel={label} kelas={field} required />
               <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>{s("studio.paket.pindah.tombol")}</TombolKirim>
-            </form>
+            </FormStudio>
             {/* E3a, E4b1: the offered state says why, by the move's own code (the words the refusal uses), through AlasanNonaktif and named by the button and the select */}
             {sudahMulai ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_STARTED"))}</AlasanNonaktif>
               : tanpaSiklus ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</AlasanNonaktif> : null}

@@ -129,3 +129,11 @@ export const when = (iso: string | null, locale: Locale, zona?: string | null) =
  */
 export const zonaStudio = cache(async () =>
   zonaSekolahBanyak(await supabaseServer(), (await studioInstitutions()).map((i) => i.id)));
+
+/**
+ * S1 · the sentence of a refusal that is about ONE field of a Studio form, where the field's own sentence is not the code's (a fixed key of the
+ * copy table, never a database message): `KODE:bidang` → key. A refusal about a field that is not listed here is drawn with its code's sentence.
+ */
+export const KHUSUS_PINDAH: Record<string, HleEvent> = {
+  "ACTION_INPUT_INVALID:alasan": "studio.terbitan.kode.release_move_reason_required",
+};

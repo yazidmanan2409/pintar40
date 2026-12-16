@@ -14,7 +14,7 @@ import { idBidang, idGalat, type HasilBentuk } from "@/lib/bentuk";
  *
  * Without script nothing here runs: the form posts, the action answers, and the server renders the same state.
  */
-export function useBentuk(aksi: (prev: HasilBentuk, fd: FormData) => Promise<HasilBentuk>, awalan: string, kalimat: (kode: string) => string) {
+export function useBentuk(aksi: (prev: HasilBentuk, fd: FormData) => Promise<HasilBentuk>, awalan: string, kalimat: (kode: string, bidang: string | null) => string) {
   const [hasil, kirim] = useActionState(aksi, null as HasilBentuk);
   const [diubah, setDiubah] = useState<{ nomor: number; nama: string[] }>({ nomor: 0, nama: [] });
   const nomor = hasil?.nomor ?? 0;
@@ -30,13 +30,13 @@ export function useBentuk(aksi: (prev: HasilBentuk, fd: FormData) => Promise<Has
   return {
     hasil, kirim, nomor,
     nilai: (nama: string, awal = "") => hasil?.nilai[nama] ?? awal,
-    galat: (nama: string) => (hasil && salah(nama) ? kalimat(hasil.kode) : undefined),
+    galat: (nama: string) => (hasil && salah(nama) ? kalimat(hasil.kode, hasil.bidang) : undefined),
     sifat: (nama: string, ...hint: string[]) => ({
       "aria-invalid": salah(nama) ? ("true" as const) : undefined,
       "aria-describedby": [...hint, salah(nama) ? idGalat(awalan, nama) : ""].filter(Boolean).join(" ") || undefined,
       onInput: () => setDiubah((d) => ({ nomor, nama: [...(d.nomor === nomor ? d.nama : []), nama] })),
     }),
     /** the whole-form sentence, when the refusal is about no one field */
-    umum: hasil && !hasil.bidang ? kalimat(hasil.kode) : null,
+    umum: hasil && !hasil.bidang ? kalimat(hasil.kode, null) : null,
   };
 }
