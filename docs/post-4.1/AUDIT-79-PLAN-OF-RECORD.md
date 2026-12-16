@@ -4901,3 +4901,6 @@ Same fault now in the PR ci selftest job (153787241360, run 49897860018 on 87dc6
 
 ### 17 Dec · Restricted messages: summaries only (owner)
 Owner decision: restricted messages carry only summaries, section numbers and record IDs; the owner writes full restricted entries into KB-A himself. Accepted consequence: future restricted records may be less detailed than today's. KB-A first content: material already in the public records, copied in by the owner, then reduced in the public versions by new commits.
+
+### 17 Dec 21:00Z · S2a step 0 answered and reviewed (Second Eye, Sharon)
+Sharon reviewed Second Eye's S2a answers (477eb358): the certificate forms move to S3b (her field review first); three maintenance forms move onto the shared wrapper (a pre-existing issue in main, recorded in Sharon's review; the per-form table is re-checked for the same pattern on every form); eligibility for refill is a per-field allow-list, default not eligible. Everything else in the plan stands. S2a builds after L1, on Bob's go.
