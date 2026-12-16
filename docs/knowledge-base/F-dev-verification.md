@@ -2,6 +2,8 @@
 
 **Owner: Second Eye** (journeys: the audit builder). This page is an index and a route through the tools. Where it and a named record differ, the record governs. **Nothing here authorises a merge, a staging promotion or any production change** (see G · Release).
 
+> **Before you start a unit, read the entry conditions in [B · Governance §2b](B-governance.md):** one full-suite result on the tree S2 freezes (the preflight's own line counts); a freshness check and a «unit-rN @ sha» pin on every assignment and verdict; no «[skip ci]» on a pull request's head commit; no mutual waiting, and a measure counts as delivered only when the builder confirms it. A step that skips one does not count.
+
 ## 1 · What governs how we build and prove
 
 | Record | Standing |
