@@ -4554,3 +4554,4 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - ci 49678601841 (pull_request, head 4fdb7de3): SUCCESS 19/19, verdict success. Content verified at 23:58Z (docs/knowledge-base only). Merged sha-pinned to 4fdb7de3; main 5a18d49b. One PR, first time.
 - Main ci on 86acf88b (Pete's «TO VERIFY: Bob»): run 49677782822 SUCCESS; carried to the next KB state refresh.
 - K1-r5: Second Eye merges 5a18d49b into ar79/k1-stage (docs-only delta), then S2 once on that sha = freeze. Nothing queued ahead of K1, so main stays put until K1 merges.
+- 00:45Z K1-r5 FROZEN @ 7cf78502 (878bad0b + plain merge of main 5a18d49b; Bob checked: the merge adds docs/knowledge-base only, no [skip ci], remote head matches). S2 running on that sha, the one full-suite run; expected ~01:50Z. PR on PASS only.
