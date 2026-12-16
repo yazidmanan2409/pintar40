@@ -64,7 +64,7 @@ for (const lebar of LEBAR) {
     const pair = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await pair.count()) { await pair.first().click(); await tunggu(); await j.page.waitForTimeout(1000); }
     let halaman = ["/belajar", "/belajar/hasil", "/belajar/sertifikat", "/akun"];
     await j.page.goto(`${APP}/belajar`).catch(() => {}); await tunggu();
-    const ambilTautan = () => j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href^='/belajar/']")].map((a) => a.getAttribute("href").split("#")[0]))].filter((h) => !/^\/belajar\/(hasil|sertifikat)$/.test(h) && (SITTINGS || !/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(h))));
+    const ambilTautan = () => j.page.evaluate((boleh) => [...new Set([...document.querySelectorAll("main a[href^='/belajar/']")].map((a) => a.getAttribute("href").split("#")[0]))].filter((h) => !/^\/belajar\/(hasil|sertifikat)$/.test(h) && (boleh || !/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(h))), SITTINGS);
     const tautan = (await ambilTautan()).slice(0, 6); const dalam = [];
     // depth 2: the pages those pages link to (a chapter's map, a lesson, its result, the feedback page); the sittings themselves (Pemetaan, Penguasaan, asesmen) are not opened: opening one starts a sitting
     for (const h of tautan) { await j.page.goto(`${APP}${h}`).catch(() => {}); await tunggu(); for (const x of (await ambilTautan()).slice(0, 8)) if (!tautan.includes(x) && !dalam.includes(x)) dalam.push(x); }
