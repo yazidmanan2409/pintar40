@@ -51,7 +51,7 @@ function useB() {
   };
 }
 
-export default function FormAksi({ aksi, awalan, hasil = null, id, className, data, children }: {
+export default function FormAksi({ aksi, awalan, hasil = null, id, className, data, ariaLabel, children }: {
   aksi: (fd: FormData) => Promise<void>;
   /** the prefix of this form's field and line ids (idBidang / idGalat) */
   awalan: string;
@@ -60,6 +60,8 @@ export default function FormAksi({ aksi, awalan, hasil = null, id, className, da
   className?: string;
   /** data-* attributes the page's tests and walks already read */
   data?: Record<string, string>;
+  /** the form's accessible name, where the page names it (a row's own form) */
+  ariaLabel?: string;
   children: ReactNode;
 }) {
   const [diubah, setDiubah] = useState<string[]>([]);
@@ -73,7 +75,7 @@ export default function FormAksi({ aksi, awalan, hasil = null, id, className, da
   }, []);
   return (
     <Konteks.Provider value={{ hasil, awalan, diubah, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
-      <form id={id} action={aksi} noValidate className={className} {...dataAttr}>
+      <form id={id} action={aksi} noValidate className={className} aria-label={ariaLabel} {...dataAttr}>
         {children}
       </form>
     </Konteks.Provider>
@@ -130,16 +132,22 @@ export function PilihAksi({ nama, label, kelasLabel, kelas, pilihan, required, d
 }
 
 /** a closed choice drawn as a group of radio buttons under one legend; the choice made is given back and a refusal is drawn under the group */
-export function RadioAksi({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal }: {
-  nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: ReactNode }>; kelasPilihan?: string; kelas?: string; required?: boolean; awal?: string
+export function RadioAksi({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal, hint, data }: {
+  nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: ReactNode }>; kelasPilihan?: string; kelas?: string; required?: boolean; awal?: string;
+  /** a small help under the legend, described by the group */
+  hint?: { id: string; teks: ReactNode };
+  /** data-* attributes the page's tests already read */
+  data?: Record<string, string>;
 }) {
   const { b, awalan } = useB();
-  const sifat = b.sifat(nama);
+  const sifat = b.sifat(nama, ...(hint ? [hint.id] : []));
+  const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
   const dipilih = b.nilai(nama, awal ?? "");
   return (
     <>
-      <fieldset key={`${nama}${b.nomor}`} id={idBidang(awalan, nama)} tabIndex={-1} role="radiogroup" className={kelas} {...sifat}>
+      <fieldset key={`${nama}${b.nomor}`} id={idBidang(awalan, nama)} tabIndex={-1} role="radiogroup" className={kelas} {...dataAttr} {...sifat}>
         <legend>{legenda}</legend>
+        {hint ? <p id={hint.id} className="pin-hint">{hint.teks}</p> : null}
         {pilihan.map((p) => (
           <label key={p.nilai} className={kelasPilihan}>
             <input type="radio" name={nama} value={p.nilai} required={required} defaultChecked={dipilih === p.nilai} /> <span>{p.teks}</span>

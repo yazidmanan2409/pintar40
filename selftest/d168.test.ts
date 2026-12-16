@@ -574,7 +574,8 @@ export const d168Tests: SelfTest[] = [
         ["transferTerimaAction", "transfers", "terima"], ["jadwalkanPemeliharaanAction", "pemeliharaan", "jadwal"], ["ubahPemeliharaanAction", "pemeliharaan", "jendela"],
         ["terbitkanPengumumanAction", "pemeliharaan", "umumkan"], ["tarikPengumumanAction", "pemeliharaan", "tarik"], ["hentikanSekarangAction", "pemeliharaan", "henti"]];
       for (const [aksi, bagian, asal] of ASAL) {
-        const form = new RegExp(`<form\\b[^>]*action=\\{${aksi}\\}[^>]*><input type="hidden" name="asal" value="${asal}" />`);
+        // RESTATED, S2a: a maintenance form is a FormAksi (aksi=), with its SimpanIsian before the origin; the origin is still the form's first hidden field
+        const form = new RegExp(`(?:<form\\b[^>]*action=\\{${aksi}\\}[^>]*>|<FormAksi\\b[^>]*aksi=\\{${aksi}\\}[^>]*>\\s*<SimpanIsian[^>]*/>\\s*)<input type="hidden" name="asal" value="${asal}" />`);
         c.expect(form.test(konf) && konf.includes(`{result("${bagian}", "${asal}")}`), `Konfigurasi: ${aksi} is not answered at its form («${asal}»)`);
       }
       c.expect(/action=\{grantRoleAction\}[^>]*><input type="hidden" name="asal" value="angkat" \/>/.test(konf) && konf.includes('{result("roles", "angkat")}'), "the appointment's confirmation is not answered at itself");

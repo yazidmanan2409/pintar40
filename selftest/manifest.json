@@ -9808,6 +9808,11 @@
       "id": "S2A-A01",
       "runner": "static",
       "proves": "AR-79 S2a (Bob 20:29Z; Z-UX's 20:23Z finding), selftest/s2a-aksi.test.ts executes the real Studio actions (src/app/studio/actions.ts) with only the framework and the client stubbed: pressing Pindahkan with no target chosen (from the package page and from Pustaka) and the library grant with no school chosen are refused where the form is, by the field the form names, never at /studio, and the same press twice gives the same address; a post without the page's own hidden ids still goes to /studio; no typed value is in any address"
+    },
+    {
+      "id": "S2A-K01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Sharon 20:49Z (ii) and 23:24Z; the owner's S2a rule 3), selftest/s2a-alamat.test.ts executes every plain server action of src/app/konfigurasi (actions.ts, kenaikan-aksi.ts, staf/actions.ts, kesempatan/actions.ts) with only the framework and the client stubbed and a canary in every text field and in the database's message, details and hint: no redirect address carries the canary and every query key is on a closed list with its shape (a row's uuid, a closed code, a bounded number, a real calendar date or date-time); an unknown key, a free-text key, an unreal date and a name where an id belongs are each red"
     }
   ]
 }

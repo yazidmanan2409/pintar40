@@ -13,7 +13,9 @@ import Penomoran, { UKURAN, halamanDiminta, rentang, satuHalaman, tautanHalaman 
 const UKURAN_JEJAK = 50;
 /** W2.17: the people pickers offer at most this many, the newest or those a name search finds. */
 const UKURAN_ORANG = 50;
-import { asalHasil, kalimatHasil, rujukan, catatGalat } from "@/lib/galat-kontrak";
+import { asalHasil, kalimatHasil, rujukan, catatGalat, hasilBidang } from "@/lib/galat-kontrak";
+import FormAksi, { CentangAksi, RadioAksi, TeksAksi } from "@/components/bentuk/FormAksi";
+import SimpanIsian from "@/components/SimpanIsian";
 import { nilaiSkema } from "@/lib/kesehatan-skema";
 import KartuKesehatan, { type KeadaanKesehatan } from "@/components/konfigurasi/KartuKesehatan";
 import { currentViewer, isSystemAdmin } from "@/lib/auth";
@@ -131,14 +133,16 @@ type SearchParams = Promise<{
   bagian?: string; hasil?: string; kode?: string; ref?: string; n?: string; sekolah?: string; periksa?: string; dari?: string; lapor?: string;
   /** E-K4: the report row a move answers (checked against the rows on this page). */
   baris?: string;
+  /** S2a: the NAME of the field a refusal is about, from the form's own closed list (never a typed value) */
+  bidang?: string;
   // W2.15 (F-10): the directory search, a plain GET
   cari_sekolah?: string;
   cari_orang?: string;
   // #148: the first step of scheduling, asked by a plain GET so the second step can show what the window would meet
   pm_cek?: string; pm_platform?: string; pm_sekolah?: string | string[]; pm_mulai?: string; pm_selesai?: string; pm_kelas?: string | string[]; panjang?: string; pp_selesai?: string;
-  // A2b (Daisy, BL-1): a refused form's entered values, drawn again
-  pm_pesan?: string; pm_alasan_kode?: string; pm_alasan?: string; pm_umumkan?: string; pp_alasan?: string;
-  pu_platform?: string; pu_sekolah?: string | string[]; pu_pesan?: string; pu_terbit?: string; pu_sampai?: string;
+  // A2b (Daisy, BL-1), S2a: the selection a refused maintenance form needs drawn again (ids, flags, strict dates); what was typed comes back from the tab (SimpanIsian), never from the address
+  pm_umumkan?: string;
+  pu_platform?: string; pu_sekolah?: string | string[]; pu_terbit?: string; pu_sampai?: string;
   // A2a (Daisy A1): the emergency form's class step, a plain GET: the one school, then its classes
   hk_sekolah?: string; hk_kelas?: string | string[];
   // D-101 (2): «Admin sekolah» named on Peran & akses, waiting for its second press
@@ -166,6 +170,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   const s = (event: HleEvent) => { const v = t(event, "staff"); return isiPm.jam ? isi(v, { jam_zona: isiPm.jam }) : v; };
   // The viewer (DAISY-02/03); their roles are read by the shared navigation (NavKonfigurasi, R-10).
   const viewer = await currentViewer();
+  const pemilik = viewer?.personId ?? "";
   const supabase = await supabaseServer();
   const sp = await searchParams;
   // B1 (D-166(a)): the index (/konfigurasi) or one section's page (/konfigurasi/<section>), the same page drawn either
@@ -533,8 +538,9 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
       {sl(sp.lapor === "MOVED" ? "lapor.triase.ok" : kunciKodeLaporan(sp.lapor as KodeLaporan))}
     </BarisHasil>
   ) : null;
+  // S2a: a refusal that names a field is said by that field alone (FormAksi), never also by the section's line
   const result = (section: string, asal?: string) =>
-    sp.bagian === section && sp.hasil && (asal ? asalKini === asal : asalKini === null) ? (
+    sp.bagian === section && sp.hasil && !(sp.hasil === "gagal" && sp.bidang) && (asal ? asalKini === asal : asalKini === null) ? (
       <BarisHasil nada={sp.hasil === "ok" ? "ok" : "gagal"}>
         {kalimatHasil(sp, s, { ok: "config.result.ok", gagal: "config.result.failed" })}
       </BarisHasil>
@@ -1490,37 +1496,28 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                   ) : galatTabrakan ? (
                     <BarisHasil nada="gagal">{sl(galatTabrakan.details === "MAINTENANCE_NODE_INVALID" ? "galat.maintenance_planned_node_invalid" : "galat.maintenance_input_invalid")}</BarisHasil>
                   ) : null}
-                  <form action={jadwalkanPemeliharaanAction} className="grid gap-2"><input type="hidden" name="asal" value="jadwal" />
+                  <FormAksi aksi={jadwalkanPemeliharaanAction} awalan="pm-jadwal" id="pm-jadwal" className="grid gap-2"
+                    hasil={asalKini === "jadwal" ? hasilBidang(sp, "pemeliharaan", ["alasan_kode"], sl) : null}>
+                    <SimpanIsian form="pm-jadwal" ditolak={sp.hasil === "gagal" && asalKini === "jadwal"} pemilik={pemilik} />
+                    <input type="hidden" name="asal" value="jadwal" />
                     {pmPlatform ? <input type="hidden" name="platform" value="1" /> : null}
                     {pmPlatform ? null : pmSekolah.map((id) => <input key={id} type="hidden" name="sekolah" value={id} />)}
                     {pmKelas.map((k) => <input key={k} type="hidden" name="kelas" value={k} />)}
                     <input type="hidden" name="mulai" value={sp.pm_mulai ?? ""} />
                     <input type="hidden" name="selesai" value={sp.pm_selesai ?? ""} />
-                    <label className={label}>{sl("config.pemeliharaan.pesan")} <span className="pin-opsional">{sl("bentuk.opsional")}</span>
-                      <textarea name="pesan" className={field} maxLength={500} rows={2} defaultValue={sp.pm_pesan ?? ""} />
-                    </label>
+                    <TeksAksi nama="pesan" label={sl("config.pemeliharaan.pesan")} opsional={sl("bentuk.opsional")} kelasLabel={label} kelas={field} textarea rows={2} maxLength={500} />
                     {/* A2b D2 (Daisy, A2-KATA-DESAIN B1): the reason from the list, required; «Lainnya» with its text */}
-                    <fieldset className="grid gap-1 text-sm" aria-describedby="pin-pm-alasan-petunjuk" data-pm-alasan="">
-                      <legend className="text-ink-2">{sl("config.pemeliharaan.alasan.legenda")}</legend>
-                      <p id="pin-pm-alasan-petunjuk" className="text-ink-2">{sl("config.pemeliharaan.alasan.petunjuk")}</p>
-                      {KODE_ALASAN.map((k) => (
-                        <label key={k} className="flex items-center gap-2">
-                          <input type="radio" name="alasan_kode" value={k} defaultChecked={sp.pm_alasan_kode === k} required /> {sl(`pemeliharaan.alasan.${k}`)}
-                        </label>
-                      ))}
-                      <label className={label}>{sl("config.pemeliharaan.alasan.jelaskan")}
-                        <input name="alasan" className={field} maxLength={120} autoComplete="off" defaultValue={sp.pm_alasan ?? ""} />
-                      </label>
-                    </fieldset>
-                    <label className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" name="umumkan" value="1" defaultChecked={sp.pm_umumkan === "1"} /> {sl("config.pemeliharaan.umumkan")}
-                    </label>
+                    <RadioAksi nama="alasan_kode" legenda={sl("config.pemeliharaan.alasan.legenda")} kelas="grid gap-1 text-sm" kelasPilihan="flex items-center gap-2" required data={{ "pm-alasan": "" }}
+                      hint={{ id: "pin-pm-alasan-petunjuk", teks: sl("config.pemeliharaan.alasan.petunjuk") }}
+                      pilihan={KODE_ALASAN.map((k) => ({ nilai: k, teks: sl(`pemeliharaan.alasan.${k}`) }))} />
+                    <TeksAksi nama="alasan" label={sl("config.pemeliharaan.alasan.jelaskan")} kelasLabel={label} kelas={field} maxLength={120} />
+                    <CentangAksi nama="umumkan" label={sl("config.pemeliharaan.umumkan")} kelasPilihan="flex items-center gap-2 text-sm" awal={sp.pm_umumkan === "1"} />
                     <div><TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.pemeliharaan.jadwalkan")}</TombolKirim></div>
-                  </form>
+                  </FormAksi>
                 </div>
               ) : null}
               {result("pemeliharaan", "jadwal")}
-              {sp.hasil === "gagal" && asalKini === "jadwal" ? <FokusPeringatan /> : null}
+              {sp.hasil === "gagal" && !sp.bidang && asalKini === "jadwal" ? <FokusPeringatan /> : null}
             </section>
 
             <section className="mt-4" aria-labelledby="pin-pm-daftar">
@@ -1648,18 +1645,18 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                               <p role="status">{sl("config.pemeliharaan.tabrakan.nihil")}</p>
                             ) : null}
                             {ppSelesai ? (
-                              <form action={perpanjangPemeliharaanAction} className="flex flex-wrap items-end gap-2" aria-label={`${sl("config.pemeliharaan.perpanjang.judul")} · ${nama}`}>
+                              <FormAksi aksi={perpanjangPemeliharaanAction} awalan={`pp-${w.id}`} id={`pp-${w.id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${sl("config.pemeliharaan.perpanjang.judul")} · ${nama}`}
+                                hasil={asalKini === "jendela" ? hasilBidang(sp, "pemeliharaan", ["alasan"], sl, { baris: w.id }) : null}>
+                                <SimpanIsian form={`pp-${w.id}`} ditolak={sp.hasil === "gagal" && asalKini === "jendela" && sp.baris === w.id} pemilik={pemilik} />
                                 <input type="hidden" name="asal" value="jendela" /><input type="hidden" name="hal_jendela" value={String(halJendela)} />
                                 <input type="hidden" name="jendela" value={w.id} /><input type="hidden" name="baris" value={w.id} />
                                 <input type="hidden" name="selesai" value={sp.pp_selesai ?? ""} />
-                                <label className={label}>{sl("config.pemeliharaan.alasan")}
-                                  <input name="alasan" className={field} required maxLength={300} autoComplete="off" defaultValue={sp.pp_alasan ?? ""} />
-                                </label>
+                                <TeksAksi nama="alasan" label={sl("config.pemeliharaan.alasan")} kelasLabel={label} kelas={field} required maxLength={300} />
                                 <TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.pemeliharaan.perpanjang.simpan")}</TombolKirim>
                                 <Link href={tautanUbah(null, `jendela-${w.id}`)} className={tautanTempat}>
                                   {sl("config.pemeliharaan.perpanjang.batal")}
                                 </Link>
-                              </form>
+                              </FormAksi>
                             ) : (
                               <div><Link href={tautanUbah(null, `jendela-${w.id}`)} className={tautanTempat}>
                                 {sl("config.pemeliharaan.perpanjang.batal")}
@@ -1676,7 +1673,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                 <Kosong jenis="belum" kalimat={sl("config.pemeliharaan.kosong")} />
               )}
               {result("pemeliharaan", "jendela")}
-              {sp.hasil === "gagal" && asalKini === "jendela" ? <FokusPeringatan /> : null}
+              {sp.hasil === "gagal" && !sp.bidang && asalKini === "jendela" ? <FokusPeringatan /> : null}
               <Penomoran halaman={halJendela} lagi={kelola?.lagiPemeliharaan === true} ke={(n) => tautanHalaman(jalanIni, sp, "hal_jendela", n, "pemeliharaan")} locale={locale}
                 benda={sl("koleksi.benda.jendela")} jumlah={kelola?.pemeliharaan.length ?? 0} />
             </section>
@@ -1727,7 +1724,10 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
               {result("pemeliharaan", "tarik")}
               <Penomoran halaman={halPengumuman} lagi={kelola?.lagiPengumuman === true} ke={(n) => tautanHalaman(jalanIni, sp, "hal_pengumuman", n, "pemeliharaan")} locale={locale}
                 benda={sl("koleksi.benda.pengumuman")} jumlah={kelola?.pengumuman.length ?? 0} />
-              <form action={terbitkanPengumumanAction} className="mt-3 grid max-w-[var(--measure-narrow)] gap-2"><input type="hidden" name="asal" value="umumkan" />
+              <FormAksi aksi={terbitkanPengumumanAction} awalan="pm-umumkan" id="pm-umumkan" className="mt-3 grid max-w-[var(--measure-narrow)] gap-2"
+                hasil={null}>
+                <SimpanIsian form="pm-umumkan" ditolak={sp.hasil === "gagal" && asalKini === "umumkan"} pemilik={pemilik} />
+                <input type="hidden" name="asal" value="umumkan" />
                 <fieldset className="grid gap-1 text-sm">
                   <legend className="text-ink-2">{sl("config.pemeliharaan.cakupan")}</legend>
                   {platformIni ? (
@@ -1737,9 +1737,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                     <label key={i.id} className="flex items-center gap-2"><input type="checkbox" name="sekolah" value={i.id} defaultChecked={puSekolah.includes(i.id)} /> {i.name}</label>
                   ))}
                 </fieldset>
-                <label className={label}>{sl("config.pemeliharaan.pengumuman.pesan")}
-                  <input name="pesan" className={field} required maxLength={500} autoComplete="off" defaultValue={sp.pu_pesan ?? ""} />
-                </label>
+                <TeksAksi nama="pesan" label={sl("config.pemeliharaan.pengumuman.pesan")} kelasLabel={label} kelas={field} required maxLength={500} />
                 <div className="pin-baris-isian">
                   <div className={label}>
                     <label htmlFor="cfg-pengumuman-terbit">{isi(sl("config.pemeliharaan.pengumuman.terbit"), { zona: kataZona(zonaPm) })}</label>
@@ -1751,9 +1749,9 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                   </div>
                 </div>
                 <div><TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.pemeliharaan.pengumuman.terbitkan")}</TombolKirim></div>
-              </form>
+              </FormAksi>
               {result("pemeliharaan", "umumkan")}
-              {sp.hasil === "gagal" && asalKini === "umumkan" ? <FokusPeringatan /> : null}
+              {sp.hasil === "gagal" && !sp.bidang && asalKini === "umumkan" ? <FokusPeringatan /> : null}
             </section>
 
             {hentiDiSini ? (

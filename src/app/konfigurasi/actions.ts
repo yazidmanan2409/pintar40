@@ -34,13 +34,23 @@ function back(section: string, h: HasilAksi, fd?: FormData): never {
   redirect(adalahBagian(section) ? alamatBagian(section, queryHasil(section, h, fd), section) : `/konfigurasi?${queryHasil(section, h, fd).toString()}#${section}`);
 }
 
-/** A2b (Daisy's batch 2 review, BL-1 and its sweep): a refused form comes back with every value the person entered,
- *  under its form's own names, so the page draws it again as it was (a class kept, never silently a whole school).
- *  Only a refusal carries them; a done act returns to the empty form. The page reads each back as a field's default
- *  value; none reaches the result line. */
-function kembaliDenganIsian(h: HasilAksi, fd: FormData, isian: Array<[string, string]>, jangkar: string): never {
-  const q = queryHasil("pemeliharaan", h, fd);
-  if (!h.ok) for (const [k, v] of isian) if (v !== "") q.append(k, v.slice(0, 500));
+/** A2b (Daisy's batch 2 review, BL-1 and its sweep), S2a: a refused maintenance form comes back to ITS OWN PLACE with what the next step of the page needs to be
+ *  drawn again: the schools and classes chosen (ids) and the dates (a strict date-time), each only in its closed shape, NEVER a typed reason or message (Sharon
+ *  20:58Z: no free text in any address; what was typed comes back from this tab's own storage, by the form's eligible fields, SimpanIsian). The code names the
+ *  field it is about, from the form's closed list, or none. Only a refusal carries them; a done act returns to the empty form. */
+const BENTUK_PILIHAN: Record<string, (v: string) => boolean> = {
+  pm_cek: (v) => v === "1", pm_platform: (v) => v === "1", pm_umumkan: (v) => v === "1", pu_platform: (v) => v === "1",
+  pm_sekolah: (v) => uuidOrNull(v) !== null, pm_kelas: (v) => uuidOrNull(v) !== null, pu_sekolah: (v) => uuidOrNull(v) !== null, panjang: (v) => uuidOrNull(v) !== null,
+  pm_mulai: bentukWaktu, pm_selesai: bentukWaktu, pp_selesai: bentukWaktu, pu_terbit: bentukWaktu, pu_sampai: bentukWaktu,
+};
+function bentukWaktu(v: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)) return false;
+  const t = new Date(`${v}:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 16) === v;
+}
+function kembaliDenganPilihan(h: HasilAksi, fd: FormData, pilihan: Array<[string, string]>, jangkar: string, bidang?: string): never {
+  const q = queryHasil("pemeliharaan", h, fd, bidang);
+  if (!h.ok) for (const [k, v] of pilihan) if (v !== "" && BENTUK_PILIHAN[k]?.(v)) q.append(k, v);
   redirect(alamatBagian("pemeliharaan", q, jangkar));
 }
 
@@ -616,21 +626,20 @@ function cakupan(fd: FormData): { platform: boolean; sekolah: string[] } {
 
 const kembaliPemeliharaan = (h: HasilAksi, fd?: FormData): never => back("pemeliharaan", h, fd);
 const semua = (fd: FormData, k: string) => fd.getAll(k).map((v) => String(v).trim()).filter((v) => v !== "");
-const kembaliJadwal = (h: HasilAksi, fd: FormData): never => kembaliDenganIsian(h, fd, [
+const kembaliJadwal = (h: HasilAksi, fd: FormData, bidang?: string): never => kembaliDenganPilihan(h, fd, [
   ["pm_cek", "1"], ["pm_platform", str(fd, "platform") === "1" ? "1" : ""],
   ...semua(fd, "sekolah").filter((v) => uuidOrNull(v)).map((v): [string, string] => ["pm_sekolah", v]),
   ...semua(fd, "kelas").filter((v) => uuidOrNull(v)).map((v): [string, string] => ["pm_kelas", v]),
-  ["pm_mulai", str(fd, "mulai")], ["pm_selesai", str(fd, "selesai")], ["pm_pesan", str(fd, "pesan")],
-  ["pm_alasan_kode", str(fd, "alasan_kode")], ["pm_alasan", str(fd, "alasan")], ["pm_umumkan", str(fd, "umumkan") === "1" ? "1" : ""],
-], "pin-pm-jadwal");
-const kembaliPanjang = (h: HasilAksi, fd: FormData): never => kembaliDenganIsian(h, fd, [
-  ["panjang", uuidOrNull(str(fd, "jendela")) ?? ""], ["pp_selesai", str(fd, "selesai")], ["pp_alasan", str(fd, "alasan")],
-], `jendela-${uuidOrNull(str(fd, "jendela")) ?? "pin-pm-daftar"}`);
-const kembaliUmumkan = (h: HasilAksi, fd: FormData): never => kembaliDenganIsian(h, fd, [
+  ["pm_mulai", str(fd, "mulai")], ["pm_selesai", str(fd, "selesai")], ["pm_umumkan", str(fd, "umumkan") === "1" ? "1" : ""],
+], "pin-pm-jadwal", bidang);
+const kembaliPanjang = (h: HasilAksi, fd: FormData, bidang?: string): never => kembaliDenganPilihan(h, fd, [
+  ["panjang", uuidOrNull(str(fd, "jendela")) ?? ""], ["pp_selesai", str(fd, "selesai")],
+], `jendela-${uuidOrNull(str(fd, "jendela")) ?? "pin-pm-daftar"}`, bidang);
+const kembaliUmumkan = (h: HasilAksi, fd: FormData, bidang?: string): never => kembaliDenganPilihan(h, fd, [
   ["pu_platform", str(fd, "platform") === "1" ? "1" : ""],
   ...semua(fd, "sekolah").filter((v) => uuidOrNull(v)).map((v): [string, string] => ["pu_sekolah", v]),
-  ["pu_pesan", str(fd, "pesan")], ["pu_terbit", str(fd, "terbit")], ["pu_sampai", str(fd, "sampai")],
-], "pin-pm-umum");
+  ["pu_terbit", str(fd, "terbit")], ["pu_sampai", str(fd, "sampai")],
+], "pin-pm-umum", bidang);
 
 /** The zone a window's or notice's typed times are read in: its one school's; WIB for the platform or several. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -660,7 +669,7 @@ export async function jadwalkanPemeliharaanAction(fd: FormData): Promise<void> {
   const kode = kodeAlasan(str(fd, "alasan_kode"));
   const teksAlasan = str(fd, "alasan");
   if (!kode || (kode === "LAINNYA" && (teksAlasan.length === 0 || [...teksAlasan].length > ALASAN_LAINNYA_MAKS))) {
-    kembaliJadwal({ ok: false, kode: "MAINTENANCE_REASON_INVALID" }, fd);
+    kembaliJadwal({ ok: false, kode: "MAINTENANCE_REASON_INVALID" }, fd, "alasan_kode");
   }
   // A2b D1 (Daisy, A2B-PILIH-KELAS-KATA): the chosen classes of one school; the database refuses any other shape (K10)
   const kelas = Array.from(new Set(fd.getAll("kelas").map((v) => uuidOrNull(String(v))).filter((v): v is string => Boolean(v))));
@@ -715,7 +724,7 @@ export async function perpanjangPemeliharaanAction(fd: FormData): Promise<void> 
   const tempat = await tempatJendela(supabase, jendela, fd);
   await cakupanDalamKonteks(tempat);
   const selesaiBaru = waktuSekolah(str(fd, "selesai"), tempat.zona ?? null);
-  if (!str(fd, "alasan")) kembaliPanjang({ ok: false, kode: "MAINTENANCE_EXTEND_REASON" }, fd);
+  if (!str(fd, "alasan")) kembaliPanjang({ ok: false, kode: "MAINTENANCE_EXTEND_REASON" }, fd, "alasan");
   const akhirKini = tempat.selesai ?? null;
   if (!selesaiBaru || (akhirKini !== null && Date.parse(selesaiBaru) <= Date.parse(akhirKini))) {
     kembaliPanjang({ ok: false, kode: "MAINTENANCE_EXTEND_NOT_LATER" }, fd);

@@ -1,0 +1,153 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/**
+ * AR-79 · S2a · NO REDIRECT BUILT IN KONFIGURASI CARRIES FREE TEXT (Sharon 20:49Z (ii) and 23:24Z (a)(b)(c); the owner's S2a rule 3).
+ *
+ *   S2A-K01  executes every plain server action of src/app/konfigurasi/actions.ts (and kenaikan-aksi.ts, staf/actions.ts, kesempatan/actions.ts) with only
+ *            the framework and the client stubbed, a canary in EVERY text field of the form and in the database's own message, details and hint, once with
+ *            no refusal and once per refusal shape: no address carries the canary, and every query key of every address is on the closed list below with
+ *            its shape (a row's uuid, a closed code, a bounded number, a real calendar date or date-time in its strict shape, "1"): any other key, and any
+ *            value outside its shape, is red.
+ */
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Checks, type SelfTest } from "./lib";
+
+export const CANARY = "KANARI-alamat-9b3e";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const U = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+class Alihkan extends Error { constructor(public url: string) { super("redirect"); } }
+
+/** the query keys an address built in Konfigurasi may carry, each with its closed shape (the page reads each back against the same check) */
+const TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
+const WAKTU = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+const NYATA = (v: string) => { const t = new Date(`${v.slice(0, 10)}T${v.length > 10 ? v.slice(11) : "00:00"}:00Z`); return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === v.slice(0, 10); };
+export const KUNCI_ALAMAT: Record<string, (v: string) => boolean> = {
+  // where the answer is said, and what it is: a section, an origin, a result and a code from a closed list
+  bagian: (v) => /^[a-z][a-z0-9-]{1,30}$/.test(v), asal: (v) => /^[a-z][a-z0-9-]{0,30}$/.test(v), hasil: (v) => v === "ok" || v === "gagal",
+  kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), bidang: (v) => /^[a-z][a-z0-9_]{1,40}$/.test(v), ref: (v) => /^[A-Z0-9]{4,12}$/.test(v), n: (v) => /^\d{1,6}$/.test(v),
+  baris: (v) => UUID.test(v) || /^[a-z0-9-]{1,60}$/.test(v),
+  // the list pages a result comes back to
+  hal_jendela: (v) => /^[1-9]\d{0,4}$/.test(v), hal_lapor: (v) => /^[1-9]\d{0,4}$/.test(v), hal_pengumuman: (v) => /^[1-9]\d{0,4}$/.test(v), hal_peran: (v) => /^[1-9]\d{0,4}$/.test(v), hal_pindah: (v) => /^[1-9]\d{0,4}$/.test(v),
+  // rows the caller may see
+  sekolah: (v) => UUID.test(v), dari: (v) => UUID.test(v), akhiri: (v) => UUID.test(v), pilih: (v) => UUID.test(v), orang: (v) => UUID.test(v), untuk: (v) => UUID.test(v), panjang: (v) => UUID.test(v),
+  // the maintenance forms' selection (ids, flags, dates in their strict shape; never the reason or the message)
+  pm_cek: (v) => v === "1", pm_platform: (v) => v === "1", pm_sekolah: (v) => UUID.test(v), pm_kelas: (v) => UUID.test(v), pm_umumkan: (v) => v === "1",
+  pm_mulai: (v) => WAKTU.test(v) && NYATA(v), pm_selesai: (v) => WAKTU.test(v) && NYATA(v), pp_selesai: (v) => WAKTU.test(v) && NYATA(v),
+  pu_platform: (v) => v === "1", pu_sekolah: (v) => UUID.test(v), pu_terbit: (v) => WAKTU.test(v) && NYATA(v), pu_sampai: (v) => WAKTU.test(v) && NYATA(v),
+  // the confirm steps of a grant (Sharon 23:24Z (a)): a person's id, a scope's id, a real date
+  angkat: (v) => UUID.test(v), lingkup: (v) => UUID.test(v), sampai: (v) => TANGGAL.test(v) && NYATA(v), pertama: (v) => UUID.test(v),
+  // the promotion screen and the staff screen (closed codes and ids)
+  kn_kelas: (v) => UUID.test(v), kn_tahun: (v) => UUID.test(v), kn_langkah: (v) => ["keputusan", "tinjau", "selesai"].includes(v), kn_kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), kn_n: (v) => /^\d{1,6}$/.test(v), kn_ref: (v) => /^[A-Z0-9]{4,12}$/.test(v),
+  jenis: (v) => v === "ubah" || v === "akhiri", k_kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), k_hasil: (v) => v === "setuju" || v === "tolak",
+};
+
+/** the problems of a set of addresses, as text */
+export function periksaAlamat(h: Array<{ aksi: string; kasus: string; alamat: string }>): string[] {
+  const salah: string[] = [];
+  for (const x of h) {
+    if (x.alamat.includes(CANARY) || decodeURIComponent(x.alamat).includes(CANARY)) salah.push(`${x.aksi} (${x.kasus}): the canary is in the address ${x.alamat.slice(0, 100)}`);
+    for (const [k, v] of new URL(x.alamat, "http://x").searchParams) {
+      const ok = KUNCI_ALAMAT[k];
+      if (!ok) salah.push(`${x.aksi}: the address carries the key «${k}», which is not on the list`);
+      else if (!ok(v)) salah.push(`${x.aksi}: «${k}» holds a value outside its shape (${v.slice(0, 30)})`);
+    }
+  }
+  return [...new Set(salah)];
+}
+
+const FILES = ["src/app/konfigurasi/actions.ts", "src/app/konfigurasi/kenaikan-aksi.ts", "src/app/konfigurasi/staf/actions.ts", "src/app/konfigurasi/kesempatan/actions.ts"];
+
+/** a chain that answers anything: every method returns it, awaiting it gives no row and no error */
+function rantai(): any {
+  const f: any = new Proxy(function () { /* callable */ }, {
+    get: (_t, p) => (p === "then" ? (res: (v: unknown) => void) => res({ data: null, error: null, count: 0 }) : f),
+    apply: () => f,
+  });
+  return f;
+}
+
+const BENTUK_GALAT = (n: number) => [
+  { code: "PR110", message: `db ${CANARY} ${n}`, details: "MAINTENANCE_NODE_INVALID", hint: `${CANARY} hint` },
+  { code: "PR190", message: `db ${CANARY}`, details: `Key (nama)=(${CANARY}) already exists.` },
+  { code: "23505", message: `duplicate key value violates unique constraint "uq" ${CANARY}`, details: `Key (a)=(${CANARY})` },
+  { code: "XX000", message: CANARY },
+];
+
+/** every address the plain actions give, with a canary in every text field */
+export async function kumpulkan(root: string): Promise<Array<{ aksi: string; kasus: string; alamat: string }>> {
+  const req = createRequire(join(root, "package.json"));
+  const Module = req("node:module") as { _load: (r: string, ...a: unknown[]) => unknown };
+  const asli = Module._load;
+  const bersih = () => { for (const k of Object.keys(req.cache)) if (k.startsWith(join(root, "src"))) delete req.cache[k]; };
+  bersih();
+  let galat: Record<string, unknown> | null = null;
+  const klien = () => {
+    const c: any = rantai();
+    return new Proxy(c, { get: (t, p) => (p === "rpc" ? async () => ({ data: galat ? null : { ok: true, changed: true }, error: galat }) : p === "auth" ? { getUser: async () => ({ data: { user: { id: U(5) } } }) } : t[p as string]) });
+  };
+  const stub: Record<string, unknown> = {
+    "next/navigation": { redirect: (u: string) => { throw new Alihkan(u); }, RedirectType: { replace: "replace" } },
+    "next/cache": { revalidatePath: () => undefined },
+    "@/lib/supabase/server": { supabaseServer: async () => klien() },
+    "@/lib/konteks-server": { sekolahDari: async () => U(9), wajibDalamKonteks: async () => undefined, sekolahKonteks: async () => U(9), sasaranDalamKonteks: async () => true },
+    "@/lib/auth": { isSystemAdmin: async () => true },
+  };
+  const hasil: Array<{ aksi: string; kasus: string; alamat: string }> = [];
+  Module._load = function (request: string, ...rest: unknown[]) { return request in stub ? stub[request] : asli.call(this, request, ...rest); };
+  try {
+    const teks = ["pesan", "alasan", "reason", "keterangan", "langkah", "catatan", "isi", "judul", "nama", "cari", "cari_orang", "cari_sekolah", "konfirmasi", "title_key", "persen", "email"];
+    const uuid = ["jendela", "pengumuman", "transfer", "assignment", "person", "orang", "sekolah", "kelas", "tempat", "penempatan", "pendaftaran", "dari", "pelajaran", "kursus", "institution", "to_institution", "from_enrollment", "to_period", "to_place", "to_programme", "simpul", "induk", "tahun", "id", "laporan", "kelas_id", "sertifikat", "standard_report", "putusan"];
+    const bentukPenuh = (): FormData => {
+      const fd = new FormData();
+      for (const k of teks) fd.set(k, `${CANARY} ${k}`);
+      for (const k of uuid) fd.set(k, U(7));
+      fd.set("alasan_kode", "LAINNYA"); fd.set("aksi", "MULAI"); fd.set("platform", "0");
+      fd.set("mulai", "2027-03-01T08:00"); fd.set("selesai", "2027-03-01T10:00"); fd.set("terbit", "2027-03-01T08:00"); fd.set("sampai", "2027-03-02");
+      fd.set("valid_until", "2027-03-02"); fd.set("jenis", "RETURN"); fd.set("role", "EDUCATOR"); fd.set("scope", U(7)); fd.set("asal", "jadwal"); fd.set("yakin", "ya");
+      fd.set("hal_lapor", "2"); fd.set("hal_pindah", "2"); fd.set("hal_peran", "2"); fd.set("hal_jendela", "2"); fd.set("hal_pengumuman", "2");
+      return fd;
+    };
+    for (const f of FILES) {
+      let m: Record<string, unknown>;
+      try { m = req(join(root, f)) as Record<string, unknown>; } catch { continue; }
+      for (const [nama, fn] of Object.entries(m)) {
+        if (typeof fn !== "function" || fn.length !== 1) continue;
+        for (const [k, g] of [["tanpa galat", null] as const, ...BENTUK_GALAT(1).map((x, i) => [`galat ${i}`, x] as const)]) {
+          galat = g as Record<string, unknown> | null;
+          for (const variasi of ["penuh", "kosong"]) {
+            const fd = variasi === "penuh" ? bentukPenuh() : (() => { const x = new FormData(); for (const key of teks) x.set(key, `${CANARY} ${key}`); return x; })();
+            try { await (fn as (fd: FormData) => Promise<unknown>)(fd); } catch (e) { if (e instanceof Alihkan) hasil.push({ aksi: `${f.split("/").slice(-2).join("/")}:${nama}`, kasus: `${k} ${variasi}`, alamat: e.url }); }
+          }
+        }
+      }
+    }
+  } finally { Module._load = asli; bersih(); }
+  return hasil;
+}
+void readFileSync;
+export const s2aAlamatTests: SelfTest[] = [
+  {
+    id: "S2A-K01",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const h = await kumpulkan(repoRoot);
+      c.expect(h.length > 100, `the run reached only ${h.length} addresses`);
+      const aksiDilihat = new Set(h.map((x) => x.aksi));
+      for (const wajib of ["jadwalkanPemeliharaanAction", "perpanjangPemeliharaanAction", "terbitkanPengumumanAction", "ubahPemeliharaanAction", "hentikanSekarangAction", "tarikPengumumanAction", "tetapkanBatasAction", "grantRoleAction"]) {
+        c.expect([...aksiDilihat].some((a) => a.endsWith(`:${wajib}`)), `the run never reached ${wajib}`);
+      }
+      const nyata = periksaAlamat(h);
+      c.expect(nyata.length === 0, nyata.slice(0, 8).join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      const sampel = h[0]!;
+      const sisip = (a: string, kv: string) => (a.includes("#") ? a.replace("#", `&${kv}#`) : `${a}&${kv}`);
+      c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, `x=${CANARY}`) }]).length > 0, "plant not caught: a canary under an unknown key");
+      c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "pm_pesan=halo") }]).length > 0, "plant not caught: the old free-text key pm_pesan");
+      c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "sampai=2027-02-31") }]).length > 0, "plant not caught: a date that is not a real date");
+      c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "pm_sekolah=nama-sekolah") }]).length > 0, "plant not caught: a name where an id belongs");
+      return c.verdict("executes every plain server action of src/app/konfigurasi (actions.ts, kenaikan-aksi.ts, staf/actions.ts, kesempatan/actions.ts) with only the framework and the client stubbed, a canary in every text field and in the database's message, details and hint, with no refusal and under four refusal shapes, once with the form full and once with only the text fields: no address carries the canary, and every query key of every address is on the closed list with its shape (a row's uuid, a closed code, a bounded number, \"1\", a real calendar date or date-time); an unknown key, a free-text key, an unreal date and a name where an id belongs are each red");
+    },
+  },
+];
