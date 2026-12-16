@@ -73,7 +73,7 @@
   - a fresh session must still run DEV-SETUP from zero, green, to close it.
 - **Still on branches**, to come through their owners:
   - Sharon's public review records since PR #46;
-  - Daisy's current word lists and reviews (`lane-daisy`, with its working branches). **The owner decided on 16 Dec that this lane's history stays intact: no rewrite is authorised, and it is revisited only if new evidence changes the exposure assessment;**
+  - Daisy's current word lists and reviews (`lane-daisy`, with its working branches). **The owner decided on 16 Dec that this lane's history stays intact: no rewrite is authorised;**
   - Pete's design direction (`docs/design/ux-elevate`, proposals; standing headers added 7 Dec; in PR #56, so on main once that merges; TO VERIFY: Bob);
   - the walk tooling and guards (`claude/audit-79-world`, through a scripts/dev PR).
 - **The restricted repository (KB-A)** is approved; the owner creates it and Sharon maintains it (still pending at last record; TO VERIFY: Bob).
