@@ -4932,3 +4932,6 @@ Sharon confirmed the KB-A extract fingerprints; her two branch records are reduc
 
 ### 17 Dec 22:12Z · Platform identifiers in public records (Bob)
 Bob's own scan found platform session, trigger and environment identifiers in 11 files on main (20 occurrences), some written by Bob, despite the rule that such identifiers never enter the repository. They are scrubbed mechanically in the same docs-only PR (replaced by role labels), with Sharon's confirmation; prevention is a sensitive-scan rule for those identifier shapes in the guard unit after S2a.
+
+### 17 Dec 22:28Z · Public-record trim staged (Bob)
+Branch ar79/kb-a-trim at 9715d6b1 (from main 96367553): Sharon's consolidated cuts to the API assessment (including the owner-approved shortening of the §12 probe bullet), the two reviewer-index rows and their stub files, account money figures replaced by «held in KB-A», and every platform session, trigger and environment identifier in 10 files replaced by a placeholder. Sharon reviews it now; the docs-only PR opens after L1 merges.
