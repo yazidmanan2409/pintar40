@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -222,7 +222,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
   }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
-    const daftar = [["smp.wakasek", ["/studio/integritas"]], ["w18.kaprodi", ["/studio/tinjau", "/studio/bank", "/studio/definisi"]], ["smp.guru8a", ["/studio", "/studio/bank"]], ["pintar.admin1", ["/studio/kanonik", "/studio/tinjau", "/studio/bank"]], ["ds.a.admin", ["/studio", "/studio/kanonik", "/studio/tinjau"]], ["w14.kaprodi", ["/studio/tinjau", "/studio/bank"]]];
+    const daftar = [["w18.kaprodi", ["/studio/tinjau", "/studio/bank", "/studio/paket/" + String((typeof D["s1.tinjau"] === "string" ? JSON.parse(D["s1.tinjau"]) : D["s1.tinjau"] ?? {}).kursus)]], ["smp.guru8a", ["/studio", "/studio/bank"]], ["pintar.admin1", ["/studio/kanonik"]]];
     for (const [kunci, rute] of daftar) {
       if (!D[kunci]) { P.nyatakan(`PETA-${kunci}`, `persona ${kunci}`, true, { tidak_ada_di_dunia: true }); continue; }
       await keluar(j).catch(() => {}); await masuk(j, kunci, tunggu);
@@ -230,9 +230,10 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       for (const r of rute) {
         await ke(r); let u = j.page.url().replace(APP, "");
         let kons = null;
-        if (u.startsWith("/?") || u === "/" || u.includes("lanjut=")) { kons = await pilihKonteks(); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await b.count()) { await b.first().click(); await tunggu(); await ke(r); u = j.page.url().replace(APP, ""); } }
+        if (u.startsWith("/?") || u === "/" || u.includes("lanjut=")) { kons = await pilihKonteks(); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (kunci === "pintar.admin1" && await b.count()) { const namaAkhir = RAPI(await b.last().innerText().catch(() => "")); kons = { ...(kons ?? {}), dipilih: namaAkhir }; await b.last().click(); await tunggu(); await ke(r); u = j.page.url().replace(APP, ""); } else if (await b.count()) { await b.first().click(); await tunggu(); await ke(r); u = j.page.url().replace(APP, ""); } }
         const f = await j.page.evaluate(() => [...document.querySelectorAll("form")].filter((x) => x.id).map((x) => ({ id: x.id.length > 40 ? x.id.slice(0, 40) : x.id, noval: x.noValidate, tombol: [...x.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 20)).slice(0, 3) })));
-        P.nyatakan(`PETA-${kunci}-${r}`, `forms on ${r} as ${kunci}`, true, { akhir: u, konteks: kons, form: f });
+        const extra = await j.page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent ?? null, tombol: [...document.querySelectorAll("main button, main summary")].map((b) => (b.textContent ?? "").replace(/\\s+/g, " ").trim().slice(0, 40)).filter(Boolean).slice(0, 16), teks: (document.querySelector("main")?.innerText ?? "").replace(/\\s+/g, " ").slice(0, 500) }));
+        P.nyatakan(`PETA-${kunci}-${r}`, `forms on ${r} as ${kunci}`, true, { akhir: u, konteks: kons, form: f, extra });
       }
     }
   }
