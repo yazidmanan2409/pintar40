@@ -3438,6 +3438,8 @@ export type HleEvent =
   | "buka_kembali.kirim"
   | "buka_kembali.terkirim"
   | "buka_kembali.galat.isian"
+  | "buka_kembali.galat.identitas"
+  | "buka_kembali.galat.pesan"
   | "buka_kembali.galat.umum"
   | "buka_kembali.galat.tunggu"
   | "buka_kembali.ke_masuk"
@@ -7515,6 +7517,9 @@ const table: Table = {
   "buka_kembali.terkirim": { default: "Terima kasih. Jika akun itu memang sudah ditutup, permintaan Anda kini menunggu di Admin PINTAR. Akun dibuka kembali hanya setelah Admin PINTAR memastikan identitas Anda.", en: "Thank you. If that account has been closed, your request is now waiting with an Admin PINTAR. The account is reopened only after an Admin PINTAR has confirmed who you are." },
   // R-27(a) (ruling 77): the field is labelled «Email atau username», and the refusal names it so
   "buka_kembali.galat.isian": { default: "Isi email atau username, dan pesan 10 sampai 500 karakter.", en: "Fill in the email or username, and a message of 10 to 500 characters." },
+  // M1-r1 (L-77, L-88c; Daisy 02:55Z): the refusal BY THE FIELD, from what was typed alone; nothing about an account
+  "buka_kembali.galat.identitas": { default: "Isi email atau username, paling banyak 254 karakter.", en: "Fill in the email or username, at most 254 characters." },
+  "buka_kembali.galat.pesan": { default: "Tuliskan pesan 10 sampai 500 karakter.", en: "Write a message of 10 to 500 characters." },
   // N-16 (Daisy, Z4 review; S-12's approved wording): the pace, with no claim that a request was sent
   "buka_kembali.galat.tunggu": { default: "Tunggu sebentar, lalu coba lagi.", en: "Wait a little, then try again." },
   "buka_kembali.galat.umum": { default: "Permintaan belum terkirim. Coba lagi.", en: "The request was not sent. Try again." },

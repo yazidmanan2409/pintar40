@@ -39,9 +39,13 @@ export async function POST(request: NextRequest) {
   const tunggu0 = async () => { const sisa = TUNGGU_MS - (Date.now() - mulai); if (sisa > 0) await new Promise((r) => setTimeout(r, sisa)); };
   // M1-r1: the field the typed input fails, from what was typed alone (after the same fixed wait, before the pace); the redirect carries the code and nothing typed
   const bidang = bidangIsianBukaKembali(identitas, pesan);
-  if (bidang) {
+  if (bidang === "IDENTITAS") {
     await tunggu0();
-    return kembali({ kode: bidang === "IDENTITAS" ? "ISIAN_IDENTITAS" : "ISIAN_PESAN" });
+    return kembali({ kode: "ISIAN_IDENTITAS" });
+  }
+  if (bidang === "PESAN") {
+    await tunggu0();
+    return kembali({ kode: "ISIAN_PESAN" });
   }
   const layanan = supabaseService();
   const { data: tunggu, error: e0 } = await layanan.rpc("code_request_pace", { p_kunci: kunciIdentitas("buka-kembali-alamat", alamatKlien(request.headers) ?? "tanpa-alamat") });
