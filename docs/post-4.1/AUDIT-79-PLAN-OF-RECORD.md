@@ -4698,3 +4698,9 @@ Each unit's step 0 pins the affected pages, shared callers, expected behaviour a
 - **K1 and M1 post-merge verification stays visible (OPEN)** until main's complete ci succeeds after CI-T1 merges.
 - No additional procedures.
 - 05:17Z Sharon: blank reason on a release move ACCEPTED at FORM LEVEL (table check 23514 → ACTION_INPUT_INVALID → the code's own sentence, one announced line, focus once, typed values restored in the tab; no database text). This REPLACES the server pre-check in the 05:03Z entry for S1; a field line by pre-check stays possible later, not in S1. Length bounds shown only through the code's sentence.
+
+### 16 Dec 05:20Z: CI-T1 MERGED; K1 and M1 still OPEN
+- Sharon FINAL «CI-T1-r1 @ a1f4c4c3» (05:10Z, her branch). Fresh check: head a1f4c4c3, main e9df266c, one file +1 -1, clean. Merged pinned: PR #90 → main 901a6647bc2487011474f718ab1f9f07b68257f9.
+- Main ci 49717493288 on e9df266c (M1 merge): CANCELLED, selftest 04:38:20Z to 05:08:36Z at the old 30-min limit (tests ran), verdict failed. Recorded, no re-run (owner).
+- **K1 and M1 post-merge verification OPEN** until main ci on 901a6647 concludes success (Sharon reads and states it).
+- Next on main: Pete's KB PR, then CI-T2, then S1 freeze.
