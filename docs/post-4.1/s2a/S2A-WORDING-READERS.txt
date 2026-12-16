@@ -1,0 +1,143 @@
+# keys searched: 559; needles: 1340; files scanned: 628
+audit/journey.mjs	97 hit(s)	203:config.pemeliharaan.platform; 225:config.pertama.judul; 243:config.pertama.judul; 244:config.pertama.yakin; 245:config.angkat.ya; 249:config.pertama.judul; 258:config.pertama.yakin; 259:config.angkat.ya; 268:config.pertama.judul; 295:config.pemeliharaan.platform; 307:config.pemeliharaan.platform; 391:config.card.health.periksa …
+selftest/experience.test.ts	78 hit(s)	385:config.peserta.catatan; 1780:config.section.pemeliharaan; 1788:config.peserta.catatan; 1910:config.section.struktur; 2067:pindah.tujuan; 2132:config.section.rollover; 2327:pindah.tujuan; 2328:galat.transfer_tak_dapat_dijalankan; 2329:pindah.tujuan; 2331:pindah.tujuan; 2363:config.kesehatan.cek.public_buckets; 2417:config.kesehatan.cek.public_buckets …
+selftest/a2b-batas.test.ts	63 hit(s)	918:config.card.cohorts; 918:config.persiapan.kelas; 1011:config.pemeliharaan.akhiri; 1015:config.pemeliharaan.mulai_sekarang; 1868:config.pemeliharaan.alasan; 1868:config.pemeliharaan.alasan.legenda; 1869:config.pemeliharaan.alasan; 1869:config.pemeliharaan.alasan.petunjuk; 1872:config.pemeliharaan.alasan; 1872:config.pemeliharaan.alasan.jelaskan; 1873:config.pemeliharaan.alasan.jelaskan; 1916:config.pemeliharaan.perpanjang …
+selftest/app.test.ts	60 hit(s)	578:config.refused; 579:config.card.health; 599:config.section.audit; 599:config.section.struktur; 599:config.title; 694:config.section.struktur; 837:config.pemeliharaan.platform; 893:config.result.failed; 1330:config.pertama.arti; 1330:config.pertama.judul; 1330:config.pertama.yakin; 1338:config.pertama.judul …
+selftest/kenaikan.test.ts	56 hit(s)	2:config.section.rollover; 8:kenaikan.semua.label; 35:config.akhiri.alasan.deceased; 35:kenaikan.berakhir.deceased; 301:kenaikan.semua.label; 306:kenaikan.semua.label; 311:kenaikan.murid.tingkat_saja; 313:kenaikan.semua.label; 335:kenaikan.hasil.tinggal; 335:kenaikan.hitung.tinggal_di; 335:kenaikan.opsi.tinggal; 336:kenaikan.tinjau.dari_tingkat …
+selftest/arb-l155-layar.test.ts	46 hit(s)	6:config.peserta.orang; 10:config.peserta.orang; 13:kenaikan.guru.ke_peran; 13:peran.saya.buka; 14:peran.perpanjang.judul; 14:peran.perpanjang.simpan; 15:config.persiapan.staf_tanpa_peran; 16:config.persiapan.staf_tanpa_peran.cara; 32:config.section.roles; 35:config.peserta.orang; 36:config.menunggu.alasan.kartu; 37:config.menunggu.alasan.kartu …
+audit/l155-layar.mjs	36 hit(s)	5:config.peserta.orang; 6:config.peserta.orang; 7:config.peserta.orang; 8:config.peserta.orang; 9:kenaikan.guru.ke_peran; 9:peran.saya.buka; 10:peran.perpanjang.judul; 10:peran.perpanjang.simpan; 11:config.persiapan.staf_tanpa_peran; 11:config.persiapan.staf_tanpa_peran.cara; 111:config.peserta.orang; 121:config.peserta.orang …
+selftest/db/fable38.sql	31 hit(s)	26:config.section.rollover; 30:sertifikat.ganti.judul; 75:kenaikan.berakhir.other; 632:kenaikan.berakhir.other; 640:kenaikan.berakhir.other; 700:sertifikat.ganti.gagal.cert_replacement_invalid; 710:config.akhiri.alasan.withdrawn; 710:kenaikan.berakhir.withdrawn; 712:config.akhiri.alasan.withdrawn; 712:kenaikan.berakhir.withdrawn; 713:config.akhiri.alasan.withdrawn; 713:kenaikan.berakhir.withdrawn …
+selftest/z-ux.test.ts	31 hit(s)	89:peran.perpanjang.judul; 89:peran.perpanjang.sendiri; 89:peran.perpanjang.simpan; 90:peran.saya.berakhir; 90:peran.saya.berakhir_platform; 90:peran.saya.berakhir_sendiri; 91:config.section.roles; 91:peran.perpanjang.sendiri; 91:peran.saya.berakhir; 91:peran.saya.berakhir_platform; 91:peran.saya.berakhir_sendiri; 94:config.kesehatan.bukan_admin …
+selftest/d168.test.ts	27 hit(s)	6:config.pemeliharaan.platform; 72:config.section.laporan_masalah; 82:config.pemeliharaan.platform; 83:config.section.laporan_masalah; 116:config.pemeliharaan.platform; 118:config.pemeliharaan.platform; 653:config.pemeliharaan.platform; 654:config.pemeliharaan.tabrakan.saran; 654:config.pemeliharaan.tabrakan.terakhir; 784:config.action.revoke; 784:config.ketuntasan.tombol; 786:config.action.reject …
+selftest/c1w-layar.test.ts	25 hit(s)	16:config.tinjau_sertifikat.judul; 18:config.tinjau_sertifikat.judul; 18:config.tinjau_sertifikat.konfirmasi; 19:config.tinjau_sertifikat.dikonfirmasi; 270:config.koreksi_kunci.pemberitahuan; 270:config.koreksi_kunci.pemberitahuan.tanpa_hasil; 273:config.koreksi_kunci.pemberitahuan; 273:config.koreksi_kunci.pemberitahuan.tanpa_hasil; 276:config.koreksi_kunci.pemberitahuan; 276:config.koreksi_kunci.pemberitahuan.tanpa_hasil; 277:config.tinjau_sertifikat.judul; 278:config.tinjau_sertifikat.baris …
+selftest/db/fable37.sql	25 hit(s)	492:pindah.tujuan; 631:pindah.tujuan; 635:config.tempatkan.judul; 642:config.tempatkan.judul; 717:config.akhiri.buka; 717:config.akhiri.judul; 717:config.akhiri.tombol; 717:config.kembali.tombol; 842:config.kembali.jenis.kembali; 855:config.kembali.jenis.kembali; 866:config.section.rollover; 1186:config.kembali.judul …
+audit/staging/golden-school-admin.mjs	22 hit(s)	8:config.section.struktur; 10:config.persiapan.judul; 18:config.persiapan.judul; 23:config.section.ketuntasan; 170:config.persiapan.judul; 180:config.section.struktur; 246:config.persiapan.judul; 246:config.section.struktur; 270:config.persiapan.judul; 338:config.persiapan.judul; 351:config.persiapan.judul; 424:config.ketuntasan.belum …
+selftest/b0-layar.test.ts	19 hit(s)	17:config.pemeliharaan.platform; 203:peran.berakhir.judul; 212:peran.berakhir.judul; 212:peran.berakhir.jumlah; 247:peran.perpanjang.judul; 262:peran.galat.role_renew_reason_required; 265:peran.galat.role_renew_until_invalid; 269:peran.perpanjang.judul; 269:peran.perpanjang.simpan; 271:peran.galat.role_renew_self; 317:config.result.failed; 317:peran.galat.role_last_school_admin …
+selftest/a2b-s1.test.ts	18 hit(s)	5:config.pemeliharaan.akhiri; 5:config.pemeliharaan.mulai_sekarang; 13:config.pemeliharaan.akhiri; 13:config.pemeliharaan.mulai_sekarang; 17:config.pemeliharaan.akhiri; 162:config.pemeliharaan.alasan; 165:config.pemeliharaan.dijadwalkan_oleh; 166:config.pemeliharaan.alasan; 167:config.pemeliharaan.alasan; 168:config.pemeliharaan.akhiri; 177:config.pemeliharaan.akhiri; 177:config.pemeliharaan.alasan …
+audit/staging/golden-school-pd.mjs	17 hit(s)	9:config.section.struktur; 12:config.section.peserta; 13:config.peserta.daftarkan; 27:config.section.ketuntasan; 32:config.pemeliharaan.platform; 73:config.peserta.tempat; 118:config.section.struktur; 135:config.section.struktur; 207:config.section.struktur; 254:config.section.peserta; 270:config.peserta.daftarkan; 274:config.peserta.daftarkan …
+selftest/e7-db.test.ts	17 hit(s)	16:pindah.tujuan; 22:pindah.tujuan; 178:pindah.tujuan; 186:pindah.tujuan; 332:pindah.tujuan; 344:pindah.tujuan; 345:pindah.tujuan; 347:pindah.tujuan; 355:pindah.tujuan; 359:pindah.tujuan; 361:pindah.tujuan; 362:pindah.tujuan …
+selftest/b4.test.ts	16 hit(s)	140:galat.transfer_search_short; 140:pindah.cari.kosong; 140:pindah.keluar.judul; 140:pindah.masuk.judul; 140:pindah.tujuan; 147:pindah.tujuan; 158:config.pemeliharaan.platform; 159:config.section.laporan_masalah; 182:config.pemeliharaan.platform; 182:config.section.laporan_masalah; 196:config.menunggu.aktivasi; 208:config.menunggu.aktivasi …
+audit/c12.mjs	15 hit(s)	123:config.section.struktur; 146:config.peserta.tempat; 149:config.struktur.untuk_guru; 151:config.section.struktur; 151:config.struktur.untuk_guru; 165:config.pertama.judul; 167:config.pertama.judul; 188:config.section.peserta; 193:config.section.peserta; 200:config.peserta.daftarkan; 209:config.peserta.daftarkan; 259:config.section.ketuntasan …
+selftest/kc1-app.test.ts	15 hit(s)	25:config.koreksi_kunci.pemberitahuan; 25:config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak; 25:config.koreksi_kunci.pemberitahuan.kelas_tetap.satu; 26:config.koreksi_kunci.pemberitahuan; 26:config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak; 26:config.koreksi_kunci.pemberitahuan.kelas_tetap.satu; 28:config.koreksi_kunci.pemberitahuan; 28:config.koreksi_kunci.pemberitahuan.tanpa_hasil; 29:config.koreksi_kunci.pemberitahuan; 29:config.koreksi_kunci.pemberitahuan.tanpa_hasil; 56:config.koreksi_kunci.pemberitahuan; 56:config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak …
+selftest/e4d-db.test.ts	14 hit(s)	8:pindah.tujuan; 11:pindah.tujuan; 15:pindah.tujuan; 45:pindah.tujuan; 139:pindah.tujuan; 144:pindah.tujuan; 150:pindah.tujuan; 163:pindah.tujuan; 174:pindah.tujuan; 188:pindah.tujuan; 197:pindah.tujuan; 207:pindah.tujuan …
+selftest/b5a.test.ts	13 hit(s)	396:config.peserta.catatan; 426:config.peserta.tempat; 442:config.peserta.catatan; 457:config.peserta.catatan; 462:config.peserta.catatan; 533:config.peserta.catatan; 680:config.laporan.sekolah; 682:config.laporan.sekolah; 706:config.peserta.orang; 707:config.peserta.orang; 899:config.laporan.sekolah; 944:config.laporan.sekolah …
+selftest/e5-app.test.ts	13 hit(s)	9:galat.transfer_tak_dapat_dijalankan; 19:galat.transfer_tak_dapat_dijalankan; 20:galat.transfer_tak_dapat_dijalankan; 38:pindah.tujuan; 74:galat.transfer_source_closed; 75:galat.transfer_tak_dapat_dijalankan; 77:galat.transfer_tak_dapat_dijalankan; 80:galat.transfer_source_closed; 81:galat.transfer_source_closed; 101:galat.transfer_source_closed; 103:galat.transfer_source_closed; 103:galat.transfer_tak_dapat_dijalankan …
+audit/staging/golden-school-pentadbiran.mjs	11 hit(s)	9:config.pemeliharaan.platform; 18:pindah.tujuan; 20:pindah.tujuan; 50:pindah.tujuan; 58:pindah.tujuan; 120:pindah.tujuan; 262:config.action.request_transfer; 267:pindah.tujuan; 282:pindah.tujuan; 286:pindah.masuk.terima; 306:pindah.tujuan
+selftest/bob49.test.ts	11 hit(s)	28:config.ketuntasan.belum; 28:config.section.ketuntasan; 287:config.ketuntasan.arti; 287:config.ketuntasan.belum; 287:config.section.ketuntasan; 293:config.ketuntasan.belum; 293:config.section.ketuntasan; 294:config.ketuntasan.belum; 294:config.section.ketuntasan; 316:config.ketuntasan.belum; 316:config.section.ketuntasan
+audit/staging/golden-school-laporan.mjs	10 hit(s)	14:config.laporan.sekolah; 16:config.laporan.sekolah; 18:config.laporan.sekolah; 236:config.section.ketuntasan; 401:config.laporan.sekolah; 404:config.laporan.sekolah; 431:config.laporan.sekolah; 445:config.laporan.sekolah; 458:config.laporan.sekolah; 477:config.laporan.sekolah
+selftest/a1-layar.test.ts	10 hit(s)	100:config.peserta.tempat; 131:config.peserta.tempat; 720:peran.galat.role_renew_reason_required; 720:sertifikat.ganti.gagal.cert_reason_required; 851:peran.galat.role_renew_reason_required; 851:sertifikat.ganti.gagal.cert_reason_required; 855:peran.galat.role_renew_reason_required; 855:sertifikat.ganti.gagal.cert_reason_required; 861:peran.galat.role_renew_reason_required; 861:sertifikat.ganti.gagal.cert_reason_required
+selftest/ara.test.ts	10 hit(s)	54:sertifikat.ganti.hasil; 54:sertifikat.ganti.hasil_arti; 55:sertifikat.ganti.hasil; 55:sertifikat.ganti.hasil_dihitung_ulang; 56:config.tinjau_sertifikat.cabut.tanya; 59:config.tinjau_sertifikat.ok_cabut; 59:config.tinjau_sertifikat.ok_konfirmasi; 269:config.tinjau_sertifikat.cabut.tanya; 283:config.tinjau_sertifikat.konfirmasi; 288:config.tinjau_sertifikat.konfirmasi
+selftest/db/fable24.sql	10 hit(s)	18:pindah.tujuan; 360:pindah.tujuan; 388:pindah.tujuan; 396:pindah.tujuan; 437:pindah.tujuan; 439:pindah.tujuan; 627:pindah.tujuan; 651:kenaikan.akhir.transferred_out; 651:kenaikan.berakhir; 656:pindah.tujuan
+selftest/m148.test.ts	10 hit(s)	10:config.pemeliharaan.darurat.judul; 247:config.pemeliharaan.darurat.judul; 251:config.pemeliharaan.darurat.judul; 252:config.pemeliharaan.darurat.judul; 355:config.pemeliharaan.darurat.judul; 415:config.pemeliharaan.darurat.judul; 415:config.pemeliharaan.platform; 419:config.pemeliharaan.darurat.judul; 439:config.pemeliharaan.darurat.judul; 523:config.pemeliharaan.darurat.judul
+audit/staging/golden-school-pindah-lanjut.mjs	9 hit(s)	1:pindah.tujuan; 9:pindah.tujuan; 10:config.section.transfers; 10:pindah.tujuan; 12:pindah.tujuan; 14:pindah.tujuan; 38:pindah.tujuan; 86:pindah.tujuan; 100:config.section.transfers
+selftest/db/fable06.sql	9 hit(s)	2110:kenaikan.berakhir.other; 2122:kenaikan.berakhir.other; 2134:kenaikan.berakhir.other; 2148:kenaikan.berakhir.other; 2173:kenaikan.berakhir.other; 2182:kenaikan.berakhir.other; 3215:kenaikan.berakhir.other; 3228:kenaikan.berakhir.other; 3238:kenaikan.berakhir.other
+selftest/e5-db.test.ts	9 hit(s)	2:pindah.tujuan; 4:pindah.tujuan; 11:pindah.tujuan; 34:pindah.tujuan; 149:pindah.tujuan; 155:pindah.tujuan; 172:pindah.tujuan; 191:pindah.tujuan; 227:galat.transfer_tak_dapat_dijalankan
+audit/admin-ujung.mjs	8 hit(s)	6:config.pemeliharaan.platform; 16:kenaikan.akhir.transferred_out; 16:kenaikan.berakhir; 250:pindah.tujuan; 291:pindah.masuk.terima; 352:config.menunggu.aktivasi; 409:config.pemeliharaan.periksa; 421:config.pemeliharaan.jadwalkan
+audit/staging/golden-school.mjs	8 hit(s)	14:config.persiapan.judul; 97:config.pemeliharaan.platform; 105:config.pemeliharaan.platform; 136:config.pertama.judul; 145:config.pertama.yakin; 146:config.angkat.ya; 154:config.angkat.ya; 177:config.persiapan.judul
+selftest/adm09.test.ts	8 hit(s)	75:config.section.struktur; 107:config.section.struktur; 175:config.section.struktur; 177:config.section.struktur; 185:config.section.struktur; 231:config.pindah.arti; 233:config.pindah.grup_kelas; 233:config.pindah.grup_tingkat
+selftest/z-v5.test.ts	8 hit(s)	7:pindah.tujuan; 8:galat.transfer_source_closed; 53:pindah.tujuan; 59:galat.transfer_source_closed; 62:config.action.request_transfer; 62:galat.transfer_source_closed; 63:galat.transfer_source_closed; 64:pindah.tujuan
+audit/staging/auth-probe-41.mjs	7 hit(s)	247:kenaikan.akhir.transferred_out; 247:kenaikan.berakhir; 270:config.akhiri.judul; 270:config.akhiri.tombol; 287:config.pemeliharaan.platform; 352:kenaikan.akhir.transferred_out; 352:kenaikan.berakhir
+selftest/db/fable22.sql	7 hit(s)	9:config.pemeliharaan.platform; 140:config.pemeliharaan.platform; 273:config.pemeliharaan.platform; 282:config.pemeliharaan.platform; 491:config.pemeliharaan.platform; 494:config.pemeliharaan.platform; 498:config.pemeliharaan.platform
+audit/staging/journey.mjs	6 hit(s)	404:config.section.ketuntasan; 405:config.section.ketuntasan; 412:config.ketuntasan.sekarang; 412:config.section.ketuntasan; 427:config.ketuntasan.sekarang; 427:config.section.ketuntasan
+selftest/db/fable05.sql	6 hit(s)	1317:kenaikan.berakhir.other; 1506:kenaikan.berakhir.other; 1522:kenaikan.berakhir.other; 1538:kenaikan.berakhir.other; 1563:kenaikan.berakhir.other; 1960:kenaikan.berakhir.other
+selftest/db/fable07.sql	6 hit(s)	999:pindah.tujuan; 1031:pindah.tujuan; 1035:pindah.tujuan; 1040:pindah.tujuan; 1046:pindah.tujuan; 1052:pindah.tujuan
+selftest/fable22.test.ts	6 hit(s)	244:config.section.rollover; 282:sertifikat.ganti.judul; 414:config.pemeliharaan.platform; 424:config.pemeliharaan.platform; 468:config.pemeliharaan.platform; 557:config.pemeliharaan.platform
+selftest/b5.test.ts	5 hit(s)	21:config.menunggu.aktivasi; 61:sertifikat.ganti.judul; 167:sertifikat.ganti.judul; 214:sertifikat.ganti.judul; 297:keamanan.akun.kategori
+selftest/c12.test.ts	5 hit(s)	4:config.peserta.tempat; 11:config.peserta.tempat; 175:config.peserta.tempat; 178:config.peserta.tempat; 187:config.peserta.tempat
+selftest/d101.test.ts	5 hit(s)	284:config.pemeliharaan.platform; 288:config.pemeliharaan.platform; 293:config.persiapan.judul; 304:config.persiapan.judul; 428:config.pemeliharaan.platform
+selftest/db/fable26.sql	5 hit(s)	14:config.menunggu.aktivasi; 214:kenaikan.akhir.transferred_out; 214:kenaikan.berakhir; 260:config.cari_orang.tombol; 404:config.menunggu.aktivasi
+selftest/db/fable33.sql	5 hit(s)	16:config.card.cohorts; 16:config.persiapan.kelas; 31:config.peserta.catatan; 368:config.peserta.catatan; 404:config.peserta.catatan
+selftest/e4c-app.test.ts	5 hit(s)	5:config.tinjau_sertifikat.konfirmasi; 14:config.tinjau_sertifikat.konfirmasi; 24:config.tinjau_sertifikat.konfirmasi; 44:config.tinjau_sertifikat.cabut; 47:config.tinjau_sertifikat.konfirmasi
+selftest/e4d-app.test.ts	5 hit(s)	5:pindah.tujuan; 14:pindah.tujuan; 37:pindah.tujuan; 145:pindah.tujuan; 149:pindah.tujuan
+selftest/w10.test.ts	5 hit(s)	34:kenaikan.keputusan.keluar; 80:config.card.cohorts; 80:config.persiapan.kelas; 102:config.card.cohorts; 102:config.persiapan.kelas
+selftest/zona.test.ts	5 hit(s)	180:config.pemeliharaan.mulai; 180:config.pemeliharaan.pengumuman; 180:config.pemeliharaan.pengumuman.sampai; 180:config.pemeliharaan.pengumuman.terbit; 180:config.pemeliharaan.selesai
+audit/b5-ujung.mjs	4 hit(s)	6:config.pemeliharaan.platform; 8:config.tinjau_sertifikat.cabut.tanya; 236:config.tinjau_sertifikat.cabut.tanya; 317:config.menunggu.aktivasi
+audit/b8-jalan.mjs	4 hit(s)	556:config.pemeliharaan.periksa; 563:config.pemeliharaan.jadwalkan; 634:config.pemeliharaan.akhiri; 776:keamanan.atur_ulang
+audit/staging/platform-operator.mjs	4 hit(s)	83:config.pemeliharaan.platform; 86:config.pemeliharaan.platform; 152:config.pemeliharaan.platform; 161:config.pemeliharaan.platform
+selftest/bob28.test.ts	4 hit(s)	2:keamanan.a.account.card_reissued; 21:keamanan.a.account.card_reissued; 386:config.pemeliharaan.platform; 433:config.pemeliharaan.platform
+selftest/bob43.test.ts	4 hit(s)	537:config.peserta.daftarkan; 559:config.section.peserta; 573:config.kesehatan.perhatian; 574:config.struktur.untuk_guru
+selftest/c1w.test.ts	4 hit(s)	1169:sertifikat.ganti.tercetak; 1173:config.tinjau_sertifikat.judul; 1174:config.tinjau_sertifikat.judul; 1261:config.tinjau_sertifikat.judul
+selftest/ci1.test.ts	4 hit(s)	3:config.tinjau_sertifikat.konfirmasi; 15:config.tinjau_sertifikat.judul; 314:sertifikat.ganti.tercetak; 328:sertifikat.ganti.tercetak
+selftest/db/fable35.sql	4 hit(s)	20:config.laporan.sekolah; 334:config.section.ketuntasan; 386:config.laporan.sekolah; 455:config.laporan.sekolah
+selftest/db/r1.sql	4 hit(s)	10:pindah.tujuan; 55:pindah.tujuan; 57:config.kembali.akhir.transferred_out; 137:pindah.tujuan
+selftest/run.ts	4 hit(s)	1243:kenaikan.berakhir.other; 1259:config.section.struktur; 1307:config.section.struktur; 1402:kenaikan.berakhir.other
+audit/e4d-penerima.mjs	3 hit(s)	1:pindah.tujuan; 101:pindah.tujuan; 112:pindah.tujuan
+audit/rb-ujung.mjs	3 hit(s)	185:config.laporan.sekolah; 190:config.laporan.sekolah; 193:config.laporan.sekolah
+audit/staging/checkpoint-41.mjs	3 hit(s)	197:config.pemeliharaan.platform; 374:config.pemeliharaan.platform; 437:keamanan.a.identity.password_set
+scripts/recovery/functional.mjs	3 hit(s)	8:config.pemeliharaan.platform; 76:config.pemeliharaan.platform; 118:config.pemeliharaan.platform
+selftest/a2a-c-darurat.test.ts	3 hit(s)	417:kenaikan.akhir.transferred_out; 417:kenaikan.berakhir; 1110:config.pemeliharaan.darurat.judul
+selftest/a2b-r2.test.ts	3 hit(s)	12:pindah.tujuan; 154:pindah.tujuan; 161:pindah.tujuan
+selftest/a3-layar.test.ts	3 hit(s)	136:config.tinjau_sertifikat.alasan.arti; 145:peran.galat.role_renew_reason_required; 145:sertifikat.ganti.gagal.cert_reason_required
+selftest/adm02.test.ts	3 hit(s)	76:config.section.struktur; 78:config.section.struktur; 87:config.section.struktur
+selftest/b1.test.ts	3 hit(s)	794:config.pemeliharaan.platform; 817:pindah.tujuan; 819:config.kembali.akhir.transferred_out
+selftest/ci2.test.ts	3 hit(s)	24:keamanan.a.identity.password_set; 576:keamanan.a.identity.password_set; 624:keamanan.a.identity.password_set
+selftest/db/fable01.sql	3 hit(s)	329:pindah.tujuan; 339:config.kembali.akhir.transferred_out; 433:config.kesehatan.menyimpang
+selftest/db/fable34.sql	3 hit(s)	125:config.peserta.tempat; 140:config.peserta.tempat; 144:config.peserta.tempat
+selftest/db/l1f2.sql	3 hit(s)	9:keamanan.a.identity.password_set; 93:keamanan.a.identity.password_set; 206:sertifikat.ganti.judul
+selftest/e4b1-db.test.ts	3 hit(s)	106:pindah.tujuan; 208:pindah.tujuan; 216:pindah.tujuan
+selftest/e7-app.test.ts	3 hit(s)	10:pindah.tujuan; 73:pindah.tujuan; 93:pindah.tujuan
+selftest/rand-db.test.ts	3 hit(s)	454:config.section.peserta; 755:kenaikan.berakhir.other; 866:kenaikan.berakhir.other
+audit/b6-cetak.mjs	2 hit(s)	16:config.peserta.catatan; 284:config.peserta.catatan
+audit/crawl.mjs	2 hit(s)	53:config.pemeliharaan.platform; 250:config.pemeliharaan.platform
+audit/e4a-penerima.mjs	2 hit(s)	4:pindah.tujuan; 107:pindah.tujuan
+audit/e7-laporan.mjs	2 hit(s)	7:pindah.tujuan; 151:pindah.tujuan
+audit/perf/journey.mjs	2 hit(s)	63:config.laporan.sekolah; 67:config.section.struktur
+audit/staging/golden-school-b5.mjs	2 hit(s)	17:config.pemeliharaan.platform; 137:config.tinjau_sertifikat.cabut.tanya
+audit/staging/masuk.mjs	2 hit(s)	251:config.pemeliharaan.platform; 264:config.pemeliharaan.platform
+audit/staging/pendataan.mjs	2 hit(s)	20:config.peserta.orang; 21:config.peserta.orang
+selftest/aturan.test.ts	2 hit(s)	343:config.struktur.galat.masih_ada_staf; 343:config.struktur.intro
+selftest/bob51.test.ts	2 hit(s)	91:config.pemeliharaan.platform; 239:config.pemeliharaan.platform
+selftest/db/fable04.sql	2 hit(s)	401:kenaikan.berakhir.other; 409:kenaikan.berakhir.other
+selftest/db/fable14.sql	2 hit(s)	16:config.laporan.sekolah; 144:config.laporan.sekolah
+selftest/e7b-db.test.ts	2 hit(s)	380:config.kesehatan.cek.functions_without_search_path; 382:config.kesehatan.cek.functions_without_search_path
+selftest/eff.test.ts	2 hit(s)	154:config.pemeliharaan.platform; 180:config.pemeliharaan.platform
+selftest/k1-kata.test.ts	2 hit(s)	8:sertifikat.ganti.tercetak; 74:sertifikat.ganti.tercetak
+selftest/penutupan.test.ts	2 hit(s)	110:sertifikat.ganti.tercetak; 716:config.pemeliharaan.platform
+selftest/plants/plants.json	2 hit(s)	21:config.section.struktur; 1168:sertifikat.ganti.tercetak
+selftest/w1-galat-kontrak.test.ts	2 hit(s)	34:config.result.failed; 34:config.result.ok
+audit/e4b1-siapkan.mjs	1 hit(s)	1:pindah.tujuan
+audit/fixtures/laporan-lokal.mjs	1 hit(s)	205:config.section.ketuntasan
+audit/perf/concurrency.mjs	1 hit(s)	53:config.laporan.sekolah
+audit/siap-jalan.mjs	1 hit(s)	275:config.tempatkan.tombol
+audit/staging/golden-school-studio.mjs	1 hit(s)	352:config.section.ketuntasan
+audit/studio-ujung.mjs	1 hit(s)	449:config.section.ketuntasan
+selftest/a2a-skala.ts	1 hit(s)	141:config.pemeliharaan.darurat.judul
+selftest/adm06.test.ts	1 hit(s)	28:config.section.roles
+selftest/aktifkan.test.ts	1 hit(s)	567:config.peserta.orang
+selftest/akun-terkunci.test.ts	1 hit(s)	353:keamanan.akun.ditutup
+selftest/arb-l155.test.ts	1 hit(s)	9:config.peserta.orang
+selftest/arc-c2-app.test.ts	1 hit(s)	123:sertifikat.ganti.tercetak
+selftest/arc-kata.test.ts	1 hit(s)	140:config.label.period_from
+selftest/ard-menunggu-app.test.ts	1 hit(s)	373:config.pemeliharaan.platform
+selftest/b1-layar.test.ts	1 hit(s)	324:keamanan.akun.ditutup
+selftest/b2-layar.test.ts	1 hit(s)	196:config.laporan.sekolah
+selftest/b2.test.ts	1 hit(s)	128:config.kembali.akhir.transferred_out
+selftest/bob06.test.ts	1 hit(s)	84:config.laporan.sekolah
+selftest/bob26.test.ts	1 hit(s)	124:config.pemeliharaan.platform
+selftest/bob27.test.ts	1 hit(s)	359:keamanan.a.identity.password_set
+selftest/d006.test.ts	1 hit(s)	48:config.pemeliharaan.platform
+selftest/d088i.test.ts	1 hit(s)	173:kenaikan.tahun.label
+selftest/d78.test.ts	1 hit(s)	10:config.laporan.sekolah
+selftest/daisy40.test.ts	1 hit(s)	75:kenaikan.tahun.label
+selftest/db/b2.sql	1 hit(s)	128:config.kembali.akhir.transferred_out
+selftest/db/fable03.sql	1 hit(s)	844:kenaikan.berakhir.other
+selftest/db/fable10.sql	1 hit(s)	1146:kenaikan.keputusan.keluar
+selftest/db/fable19.sql	1 hit(s)	110:sertifikat.ganti.tercetak
+selftest/db/fable39.sql	1 hit(s)	501:sertifikat.ganti.tercetak
+selftest/db/l1f4.sql	1 hit(s)	244:kenaikan.berakhir.other
+selftest/dr150.test.ts	1 hit(s)	369:config.kesehatan.cek.functions_without_search_path
+selftest/dr150c.test.ts	1 hit(s)	433:config.pemeliharaan.platform
+selftest/e2a-app.test.ts	1 hit(s)	29:config.card.health.periksa
+selftest/e4a-db.test.ts	1 hit(s)	37:pindah.tujuan
+selftest/e4c-db.test.ts	1 hit(s)	6:config.tinjau_sertifikat.konfirmasi
+selftest/e7-kata.json	1 hit(s)	132:kenaikan.berakhir.other
+selftest/fixtures/z/d1-pembaca-300.sql	1 hit(s)	142:config.peserta.catatan
+selftest/kata-terlarang.json	1 hit(s)	165:config.kesehatan.cek.learner_rpcs_guarded_ok
+selftest/pita.test.ts	1 hit(s)	58:config.section.ketuntasan
+selftest/plants/bob26-8.sql	1 hit(s)	1:keamanan.a.identity.password_set
+selftest/retro.test.ts	1 hit(s)	127:config.struktur.kosong
+selftest/rilis40.test.ts	1 hit(s)	108:sertifikat.ganti.tercetak
+selftest/static.test.ts	1 hit(s)	1949:config.label.action
+selftest/struktur.test.ts	1 hit(s)	158:config.section.struktur
+selftest/w1-render.test.ts	1 hit(s)	73:keamanan.akun.ditangguhkan
+selftest/z-r15.test.ts	1 hit(s)	303:config.section.roles
