@@ -9737,7 +9737,7 @@
     {
       "id": "S1-C01",
       "runner": "app",
-      "proves": "AR-79 S1 (Sharon 05:11Z; Bob 05:55Z; M1-F02's pattern), selftest/s1-kanari.test.ts, the running app, read from the responses of the production build: a reviewer's note the database refuses (a control character beside a canary) and a new assessment rule without its chapter (the canary in its title) are each a 303 whose Location carries the code and the field's name, the page draws the line by that field, and the canary is in no Location, no header, no cookie and no body of the post or of the page; the check sees a canary in a redirect, a cookie and a page"
+      "proves": "AR-79 S1 (Sharon 05:11Z; Bob 05:55Z; M1-F02's pattern), selftest/s1-kanari.test.ts, the running app, read from the responses of the production build: a reviewer's note the database refuses (a control character beside a canary) is a 303 whose Location carries the code and the field's name, the page draws the line by that field, and the canary is in no Location, no header, no cookie and no body of the post or of the page; the check sees a canary in a redirect, a cookie and a page"
     }
   ]
 }
