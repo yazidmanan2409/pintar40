@@ -4950,3 +4950,6 @@ Owner: L2 goes directly after S2a, before the guard unit. Order now: S2a → L2 
 
 ### 17 Dec 23:21Z · Unit count corrected (owner)
 Owner: count every built unit. Sixteen units: P1 W1 F1 H1 K1 M1 S1 CI-T3 L1 (done, 9) · S2a (in build) · L2 · guard unit · S2b · S3a · S3b · S4. The docs trim (#96) is a records change, not a unit. Progress is reported against this list from now on.
+
+### 17 Dec 23:40Z · L2 spec ready; one finding withdrawn (Sharon)
+L2 spec: Sharon record 9ccc560d. Finding L2-F1 (address segment to the log) withdrawn: every /belajar/[tugas]/ page runs the ownership guard first, before any database call. L2 now: the penugasan field in mulaiAsesmen (Low, log only), the closed engine message (empties L1-N01 allow-list), and the three contract tokens read from the message. No migration, no words. S2a commits 1b26613d (wrapper and field allow-list, accepted as one commit) and 23fadc8b (release-move fix) on ar79/s2a-konfigurasi, not frozen; Sharon rulings a20141c2.
