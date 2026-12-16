@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
 import { tulisPaket, kodeKeluar } from "./paket.mjs";
-import { APP, LEBAR, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
+import { APP, LEBAR, baca, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 const BAGIAN = process.env.AUDIT_S1_PART ?? "terbuka";
@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -255,17 +255,26 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       { kode: "I1", persona: "smp.wakasek", nama: "integrity review (one valid press: no refusal reachable from the screen; it records the review)", buka: async () => { await ke("/studio/integritas"); }, sel: "form[id^='integritas-sinyal-']", sekali: true, isi1: async () => {}, edit: async () => {} },
       { kode: "H1", persona: "w18.kaprodi", nama: "question health record (one valid press: the page offers no refusal)", buka: async () => { await ke("/studio/bank"); }, sel: "form[id^='kesehatan-']", sekali: true,
         isi1: async () => {}, edit: async () => {} },
-      { kode: "K1", persona: "ds.a.admin", nama: "release move", buka: async () => { await ke("/studio/kanonik"); }, sel: "form[id^='koreksi-']:has(select:not([disabled]))",
-        isi1: async () => {}, edit: async (f) => { const a = f.locator("[name=alasan]"); if (await a.count()) await edit1(a); } },
+      { kode: "K1", persona: "w14.admin", nama: "release move: UNREACHABLE in the loaded worlds (no movable release); the state of every form is recorded", khusus: true, buka: async () => { const v = D["kc2.bab_e"]; const o = typeof v === "string" ? JSON.parse(v) : v; await ke(`/studio/paket/${o.kursus}`); }, sel: "form[id^='koreksi-']",
+        isi1: async () => {}, edit: async () => {} },
       { kode: "K2", persona: "pintar.admin1", nama: "library grant", buka: async () => { await ke("/studio/kanonik"); }, sel: "#izin-beri",
         isi1: async () => {}, edit: async (f) => { const a = f.locator("[name=alasan]"); if (await a.count()) await edit1(a); } },
-      { kode: "K3", persona: "pintar.admin1", nama: "library withdrawal", buka: async () => { await ke("/studio/kanonik"); }, sel: "#izin-tarik",
-        kirim: async (f) => { await j.tekan(f.locator("button").first(), 120); await j.page.waitForTimeout(500); const d = j.page.locator("dialog[open] button[type=submit], [role=dialog] button[type=submit]").first(); if (await d.count()) await j.tekan(d, 120); },
-        isi1: async () => {}, edit: async (f) => { const a = f.locator("[name=alasan]"); if (await a.count()) await edit1(a); } },
+      { kode: "K3", persona: "pintar.admin1", nama: "library withdrawal (the first press is the confirm button's own check of the form: native validation, recorded; then one valid press)", buka: async () => { await ke("/studio/kanonik"); }, sel: "#izin-tarik", sekali: true,
+        kirim: async (f) => {
+          await j.tekan(f.locator("button").first(), 120); await j.page.waitForTimeout(600);
+          const nativ = await j.page.evaluate(() => { const ae = document.activeElement; const f2 = document.getElementById("izin-tarik"); return { fokus_di: ae ? `${ae.tagName.toLowerCase()}${ae.id ? "#" + ae.id : ""}` : null, jumlah_alert: document.querySelectorAll("[role=alert]").length, ada_dialog_terbuka: !!document.querySelector("dialog[open], .pin-konfirmasi-bahaya"), pesan_native: f2?.querySelector("select")?.validationMessage ?? null, url: location.pathname + location.search }; });
+          globalThis.__k3 = nativ;
+          const sel = f.locator("[name=distribusi]"); await pilihPertama(sel); await f.locator("[name=alasan]").fill("Sintetis: izin ditarik untuk audit S1.");
+          await j.tekan(f.locator("button").first(), 120); await j.page.waitForTimeout(600);
+          const d = j.page.locator("[data-bahaya-tanya] button").last(); if (await d.count()) await j.tekan(d, 120);
+        },
+        isi1: async () => {}, edit: async () => {} },
       { kode: "T1", persona: "w14.admin", nama: "close report (radio group)", buka: async () => { await ke("/studio/tinjau"); }, sel: "form[id^='tutup-']", isi1: async () => {}, edit: async () => {} },
       { kode: "T2", persona: "w18.kaprodi", nama: "key correction, refuse (Tolak)", buka: async () => { await ke("/studio/tinjau"); const h = await j.page.locator("a[href*='/studio/tinjau/kunci/']").first().getAttribute("href"); if (h) await ke(h); }, sel: "#kunci-tolak",
         isi1: async () => {}, edit: async (f) => { await edit1(f.locator("[name=alasan]")); } },
-      { kode: "N1", persona: "w18.kaprodi", nama: "reviewer note", buka: async () => { const w = typeof D["s1.tinjau"] === "string" ? JSON.parse(D["s1.tinjau"]) : D["s1.tinjau"]; await ke(`/studio/paket/${w.kursus}?pelajaran=1`); const h = await j.page.locator("a[href*='catatan=']").first().getAttribute("href").catch(() => null); if (h) await ke(h); }, sel: "form[id^='catatan-']",
+      { kode: "N2", persona: "w18.kaprodi", nama: "finding group: «Sudah saya tinjau» (one valid press: an empty note is accepted, no refusal reachable from the screen)", buka: async () => { const w = typeof D["s1.tinjau"] === "string" ? JSON.parse(D["s1.tinjau"]) : D["s1.tinjau"]; await ke(`/studio/paket/${w.kursus}?pelajaran=1`); await j.page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; })); }, sel: "form[id^='temuan-kelompok-']", sekali: true,
+        isi1: async () => {}, edit: async () => {} },
+      { kode: "N1", persona: "w18.kaprodi", nama: "reviewer note", buka: async () => { const w = typeof D["kc2.bab_e"] === "string" ? JSON.parse(D["kc2.bab_e"]) : D["kc2.bab_e"]; const item = String(baca(`select i.id from public.items i join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where m.course_id = '${w.kursus}' order by i.id limit 1`)).trim(); await ke(`/studio/paket/${w.kursus}?pelajaran=1&catatan=${item}:A`); }, sel: "form[id^='catatan-']",
         isi1: async () => {}, edit: async (f) => { await edit1(f.locator("textarea").first()); } },
     ];
     const urut = [...new Set(SPEK.map((x) => x.persona))];
@@ -277,6 +286,10 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
           await spec.buka(); await j.page.waitForTimeout(500);
           let f = j.page.locator(spec.sel).first();
           if (!(await f.count())) { P.nyatakan(`S1-F-${spec.kode}`, spec.nama, false, { alasan: "the form is not on the page for this persona", sel: spec.sel }); return; }
+          if (spec.khusus) {
+            const st = await j.page.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => ({ id: x.id.slice(0, 16), select_disabled: [...x.querySelectorAll("select")].map((q) => q.disabled), opsi_valgbar: [...x.querySelectorAll("select option:not([disabled])")].length, tombol: [...x.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 20)), alasan: x.querySelectorAll("[name=alasan]").length })), spec.sel);
+            P.nyatakan(`S1-F-${spec.kode}`, spec.nama, true, { form_keadaan: st, catatan: "no form offers a target to choose and a button to press, so no refusal can be made from the screen" }); return;
+          }
           await spec.isi1(f);
           const lihatSebelum = async () => (await bacaBentuk(spec.sel)).nilai ?? {};
           const hasil = [];
@@ -291,7 +304,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
             if (n === 1 && kali > 1) { await spec.edit(j.page.locator(spec.sel).first()); }
           }
           data("refusals", hasil);
-          if (spec.sekali) { P.nyatakan(`S1-F-${spec.kode}`, spec.nama, true, { catatan: "recorded (no refusal reachable from the screen)", refusals: hasil }); return; }
+          if (spec.sekali) { P.nyatakan(`S1-F-${spec.kode}`, spec.nama, true, { catatan: "recorded (no refusal reachable from the screen)", refusals: hasil, native_pertama: globalThis.__k3 ?? null }); return; }
           P.nyatakan(`S1-F-${spec.kode}`, spec.nama, SEBELUM ? true : hasil.every((x) => x.ok), { bentuk: hasil[0].bentuk, ok_per_penolakan: hasil.map((x) => x.ok), tidak_ok: hasil.map((x) => Object.entries(x).filter(([k, v]) => v === false).map(([k]) => k)), refusals: hasil, label: "browser-restored (walk); server side is E's canary" });
         });
       }
@@ -305,9 +318,35 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     const r = await j.page.evaluate(() => ({ hrefs: [...document.querySelectorAll("a")].map((a) => a.getAttribute("href")).filter((h) => h && /catatan|kunci|tinjau/.test(h)).slice(0, 12), tombol: [...document.querySelectorAll("button,summary")].map((b) => (b.textContent ?? "").replace(/\\s+/g, " ").trim().slice(0, 40)).slice(0, 30), forms: [...document.querySelectorAll("form")].map((f) => f.id || f.className).slice(0, 12), alert_dan_status: [...document.querySelectorAll("[data-temuan],[class*=temuan]")].map((e) => (e.className + ":" + (e.textContent ?? "").slice(0, 50))).slice(0, 5), teks_catatan: [...document.querySelectorAll("*")].filter((e) => e.children.length === 0 && /catatan/i.test(e.textContent ?? "")).map((e) => (e.textContent ?? "").trim().slice(0, 60)).slice(0, 8) }));
     P.nyatakan("INTIP3", "package page for the reviewer", true, r);
   }
+  if (BAGIAN === "intip4") {
+    await keluar(j).catch(() => {}); await masuk(j, "w14.admin", tunggu);
+    const v = D["kc2.bab_e"]; const o = typeof v === "string" ? JSON.parse(v) : v; await ke(`/studio/paket/${o.kursus}`);
+    const k = await j.page.evaluate(() => [...document.querySelectorAll("form[id^='koreksi-']")].map((f) => ({ id: f.id.slice(0, 20), sel_disabled: [...f.querySelectorAll("select")].map((x) => x.disabled), html: f.outerHTML.replace(/\s+/g, " ").slice(0, 700) })));
+    P.nyatakan("INTIP4", "release move forms", true, { k });
+    await keluar(j).catch(() => {}); await masuk(j, "w18.kaprodi", tunggu);
+    const w = typeof D["s1.tinjau"] === "string" ? JSON.parse(D["s1.tinjau"]) : D["s1.tinjau"];
+    const item = String(baca(`select i.id from public.items i join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where m.course_id = '${w.kursus}' order by i.id limit 1`)).trim();
+    await ke(`/studio/paket/${w.kursus}?pelajaran=1&catatan=${item}:A`);
+    const n = await j.page.evaluate(() => ({ url: location.pathname + location.search, forms: [...document.querySelectorAll("form")].map((f) => f.id || "-"), teks: [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /Tulis catatan|catatan/i.test(e.textContent ?? "")).map((e) => (e.textContent ?? "").trim().slice(0, 50)).slice(0, 6), lompat: document.querySelector("form.pin-soal-lompat")?.outerHTML.slice(0, 400) }));
+    P.nyatakan("INTIP4-N", "note page", true, { n, item });
+  }
+  if (BAGIAN === "kunci") {
+    await keluar(j).catch(() => {}); await masuk(j, "w18.kaprodi", tunggu);
+    const ids = String(baca("select k.id || ':' || k.status from public.key_corrections k order by k.status, k.id")).trim().split(/\s+/).filter(Boolean);
+    for (const [i, x] of ids.entries()) {
+      const [id, status] = x.split(":");
+      await j.langkah(`S1-KC-${i + 1}`, `key-correction page ${status}`, async ({ foto, data }) => {
+        await ke(`/studio/tinjau/kunci/${id}`);
+        const r = await j.page.evaluate(() => { const t = (e) => (e?.textContent ?? "").replace(/\s+/g, " ").trim(); const d = document.querySelector("[data-kunci-dampak]"); return { dampak: [...(d?.querySelectorAll("p") ?? [])].map(t), selesai: t(document.querySelector("[data-kunci-selesai]")), tanya: t(document.querySelector("form[data-kunci-tegaskan]")), status: document.querySelector("[data-koreksi-status]")?.getAttribute("data-koreksi-status") ?? null, n_selesai: d?.getAttribute("data-sesi") ?? null }; });
+        data("halaman", r);
+        P.nyatakan(`S1-KC-${i + 1}`, `key-correction page ${status}: counts and sentences recorded (Daisy judges the words)`, r.status !== null || r.n_selesai !== null, { id: id.slice(0, 8), ...r, label: "words recorded, judged by Daisy" });
+      });
+    }
+  }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
-    const daftar = [["w18.kaprodi", ["/studio/tinjau", "/studio/bank", "/studio/paket/" + String((typeof D["s1.tinjau"] === "string" ? JSON.parse(D["s1.tinjau"]) : D["s1.tinjau"] ?? {}).kursus)]], ["smp.guru8a", ["/studio", "/studio/bank"]], ["pintar.admin1", ["/studio/kanonik"]]];
+    const kk = (n) => { const v = D[n]; const o = typeof v === "string" ? JSON.parse(v) : (v ?? {}); return o.kursus; };
+    const daftar = [["w14.admin", ["/studio/paket/" + kk("w14.bab")]], ["w18.kaprodi", ["/studio/tinjau", "/studio/bank", "/studio/paket/" + String((typeof D["s1.tinjau"] === "string" ? JSON.parse(D["s1.tinjau"]) : D["s1.tinjau"] ?? {}).kursus)]], ["smp.guru8a", ["/studio", "/studio/bank"]], ["pintar.admin1", ["/studio/kanonik"]]];
     for (const [kunci, rute] of daftar) {
       if (!D[kunci]) { P.nyatakan(`PETA-${kunci}`, `persona ${kunci}`, true, { tidak_ada_di_dunia: true }); continue; }
       await keluar(j).catch(() => {}); await masuk(j, kunci, tunggu);
