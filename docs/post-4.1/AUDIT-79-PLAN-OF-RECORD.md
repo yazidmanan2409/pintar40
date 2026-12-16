@@ -4885,3 +4885,6 @@ The owner creates the empty private restricted repository and locks it down firs
 
 ### 17 Dec · KB-A owner-only; restricted-message discipline; S2a eligible fields (owner)
 KB-A is created private and owner-only for now: no collaborator and no app while the engineering identity is confirmed. Restricted material: messages carry summaries, section numbers and record IDs only; the owner enters full text into KB-A through his own sign-in; drafts in sessions are deleted once he confirms entry. S2a: walking each converted form before freeze is the approach; «typed input comes back» means only eligible fields, while destructive confirmations and sensitive recovery inputs stay cleared (explicit walk rows with plants); final verification stays on the frozen commit.
+
+### 17 Dec · Recovery draft r5 reviewed (Sharon)
+Sharon: r5 meets the owner's three matters, nothing unsafe; six edits before final, five applied by Pete now (detail restricted), one awaiting an owner decision. Detail held by message only.
