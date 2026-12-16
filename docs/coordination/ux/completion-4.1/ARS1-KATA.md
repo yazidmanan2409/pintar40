@@ -15,7 +15,7 @@ Today `kalimatKodeC1` returns nothing for `AI_DITERIMA` (`src/lib/soal-layar.ts:
 - `AI_DIHAPUS` already has its line (`studio.ai.dihapus`, «Draf dihapus.»); unchanged.
 
 ## 2 · The key-correction page (`/studio/tinjau/kunci/[koreksi]`): carried from ARG-KATA §4 (G3c), still on main
-Main still says «sesi» for a sitting (ID) and «1 sittings» (EN). Both are Studio's, so S1 takes them. Rows in the harapan:
+Main still says «sesi» for a sitting (ID) and «1 sittings» (EN). Both are Studio's, so S1 takes them. Where they are drawn (Z-UX, 16 Dec): the kunci page carries `.dampak`, `.konfirmasi.tanya` (pending only) and `.selesai` (confirmed only); **`.dampak.terbuka` is drawn by `SoalKerja.tsx:341` in the key-correction request panel on `/studio/paket/[course]`, only while a sitting is still open** (not on the kunci page, as I first wrote). Rows in the harapan:
 - **«sesi» → «pengerjaan»:** `studio.kunci.dampak`, `.dampak.terbuka`, `.konfirmasi.tanya` (a session is a sign-in).
 - **EN at n = 1:** `.satu` forms for `studio.kunci.dampak`, `.dampak.terbuka`, `.konfirmasi.tanya`, `studio.kunci.selesai` (the page picks by the count, as `studio.kunci.selesai.kelas_mulai.satu`/`.banyak` do; the unit adds the `HleEvent` entries).
 - **One change to ARG-KATA's table:** `studio.kunci.dampak` no longer carries «at {k} schools». That needed four forms (n and k each at 1). It now reads «… Jumlah sekolah: {k}.» / «… Schools: {k}.», so only n changes the form. Same facts, one set fewer.
