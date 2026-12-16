@@ -21,6 +21,8 @@ export function periksaJalan(src: string): string[] {
   if (/\(guru Anda\|gurumu\)|\(gurumu\|guru Anda\)/.test(src)) salah.push("an alternation «guru Anda|gurumu» would pass in both registers");
   if (!/&& \/Materi baru, kalau ada, muncul di halaman Belajar\\\.\/\.test\(habis\)/.test(src)) salah.push("the «nothing waiting» sentence is not asserted in its exact SD form «Materi baru, kalau ada, muncul di halaman Belajar.»");
   if (/\/akan muncul di halaman Belajar\/\.test\(habis\)/.test(src)) salah.push("the old «akan muncul di halaman Belajar» is still asserted");
+  if (!/!!l && \/\^Kamu sedang luring\\\. Jawabanmu disimpan dan dikirim saat tersambung lagi\\\.\$\/\.test\(l\.tanda\)/.test(src)) salah.push("the offline sentence (J6.8) is not asserted in its exact SD form «Kamu sedang luring. Jawabanmu disimpan …»");
+  if (/\/Sedang luring\/\.test\(l\.tanda\)/.test(src)) salah.push("the old «Sedang luring» is still asserted");
   return salah;
 }
 
@@ -31,6 +33,7 @@ export const k1JalanTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const sd = (k: string) => t(k as never, "learner", { locale: "id", stage: "SD" });
+      c.expect(sd("sync.offline") === "Kamu sedang luring. Jawabanmu disimpan dan dikirim saat tersambung lagi." && /^Sedang luring\. Jawaban Anda/.test(t("sync.offline", "learner", { locale: "id" })), "sync.offline: the SD sentence or the neutral one is not what the journey line pins");
       const tanpa = (k: string) => t(k as never, "learner", { locale: "id" });
       c.expect(/diakhiri oleh gurumu pada \{waktu\}\./.test(sd("hasil.diakhiri_guru")) && !/Anda/.test(sd("hasil.diakhiri_guru")), "hasil.diakhiri_guru with stage SD is not the «gurumu» sentence");
       c.expect(/diakhiri oleh guru Anda pada \{waktu\}\./.test(tanpa("hasil.diakhiri_guru")), "hasil.diakhiri_guru with no stage no longer reads «guru Anda» (the school with no SD word)");
@@ -44,6 +47,7 @@ export const k1JalanTests: SelfTest[] = [
         ["the old «guru Anda» form restored", "/diakhiri oleh gurumu pada .+(WIB|WITA|WIT)\\./.test(kalimat)", "/diakhiri oleh guru Anda pada .+(WIB|WITA|WIT)\\./.test(kalimat)"],
         ["an alternation instead of the exact form", "/diakhiri oleh gurumu pada .+(WIB|WITA|WIT)\\./.test(kalimat)", "/diakhiri oleh (guru Anda|gurumu) pada .+(WIB|WITA|WIT)\\./.test(kalimat)"],
         ["the old «akan muncul» restored", "/Materi baru, kalau ada, muncul di halaman Belajar\\./.test(habis)", "/akan muncul di halaman Belajar/.test(habis)"],
+        ["the old «Sedang luring» restored", "/^Kamu sedang luring\\. Jawabanmu disimpan dan dikirim saat tersambung lagi\\.$/.test(l.tanda)", "/Sedang luring/.test(l.tanda)"],
         ["the SD sentence changed", "Materi baru, kalau ada, muncul di halaman Belajar", "Materi baru, kalau ada, tampil di halaman Belajar"],
       ];
       for (const [kata, dari, ke] of tanam) {
