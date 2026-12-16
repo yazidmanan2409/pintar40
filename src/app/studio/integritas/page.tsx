@@ -6,7 +6,7 @@ import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { button, card, field, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
 import { recordIntegrityReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
@@ -155,7 +155,7 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
                   {group.map((g) => (
                     <li key={g.id} className="pin-integritas-catatan">
                       <p className="pin-ket">{enumLabel("integritas", g.category, locale)} · {when(g.observed_at, locale, zonaDari(g.institution_id))}</p>
-                      <FormStudio aksi={recordIntegrityReviewAction} awalan={`integritas-sinyal-${g.id}`} locale={locale} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
+                      <FormStudio aksi={recordIntegrityReviewAction} awalan={`integritas-sinyal-${g.id}`} hasil={hasilBidang(sp, "integritas", ["keputusan"], s, { baris: g.id })} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
                         <input type="hidden" name="sinyal" value={g.id} />
                         <PilihStudio nama="keputusan" label={s("studio.integritas.tindak")} kelasLabel={label} kelas={field} awal="NO_CONCERN"
                           pilihan={["NO_CONCERN", "DISCUSSED_WITH_LEARNER", ...(g.may_refer ? ["REFERRED_TO_INSTITUTION"] : [])].map((d) => ({ nilai: d, teks: s(`studio.integritas.${d}` as never) }))} />

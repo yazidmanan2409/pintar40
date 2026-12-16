@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { KHUSUS_PINDAH, button, card, field, kataStudio, label, outcomeLine, peranStudio, studioInstitutions, when, tabSaya } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, peranStudio, studioInstitutions, when, tabSaya } from "../_lib";
 import { currentLocale } from "@/lib/locale";
 import Kosong from "@/components/Kosong";
 import TandaTautan from "@/components/TandaTautan";
@@ -185,7 +185,7 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
             const tertahan = sudahMulai || semuaTertutup;
             return (
               <div key={a.id}>
-                <FormStudio aksi={moveReleaseAction} awalan={`koreksi-${a.id}`} locale={locale} khusus={KHUSUS_PINDAH} id={`koreksi-${a.id}`} className="pin-baris-aksi" data={{ "koreksi-penerima": a.id }}>
+                <FormStudio aksi={moveReleaseAction} awalan={`koreksi-${a.id}`} hasil={hasilBidang(sp, "koreksi", ["release"], s, { baris: a.id as string })} id={`koreksi-${a.id}`} className="pin-baris-aksi" data={{ "koreksi-penerima": a.id }}>
                   <input type="hidden" name="dari" value="kanonik" />
                   <input type="hidden" name="assignment" value={a.id} />
                   {/* Daisy (04:56Z): the release the class is on now, with the same date-and-time stamp as the options (a correction is often published the same day); it is the school's own distributed row, never an owner fact */}
@@ -210,7 +210,7 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
       {mayGrant ? (
         <section className={card} id="izin">
           <h3 className="pin-studio-h3">{s("studio.kanonik.judul")}</h3>
-          <FormStudio aksi={grantDistributionAction} awalan="izin-beri" locale={locale} id="izin-beri" className="pin-baris-aksi">
+          <FormStudio aksi={grantDistributionAction} awalan="izin-beri" hasil={hasilBidang(sp, "izin-beri", ["release", "institution"], s)} id="izin-beri" className="pin-baris-aksi">
             <PilihStudio nama="release" label={s("studio.paket.judul")} kelasLabel={label} kelas={field} required
               pilihan={paketPustaka.map((r) => ({ nilai: String(r.id), teks: String(r.nama) }))} />
             <PilihStudio nama="institution" label={s("studio.sekolah")} kelasLabel={label} kelas={field} required
@@ -221,7 +221,7 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
           <SimpanIsian form="izin-beri" ditolak={ditolak("izin-beri")} pemilik={pemilik} />
           <HasilDi q={sp} bagian="izin-beri" kalimat={banner} />
           {izinBerlaku.length > 0 ? (
-            <FormStudio aksi={withdrawDistributionAction} awalan="izin-tarik" locale={locale} id="izin-tarik" className="pin-baris-aksi">
+            <FormStudio aksi={withdrawDistributionAction} awalan="izin-tarik" hasil={hasilBidang(sp, "izin-tarik", ["distribusi", "alasan"], s)} id="izin-tarik" className="pin-baris-aksi">
               <PilihStudio nama="distribusi" label={s("studio.kanonik.izin_berlaku")} kelasLabel={label} kelas={field} required
                 pilihan={izinBerlaku.map((d) => ({ nilai: String(d.id), teks: String(d.nama) }))} />
               <TeksStudio nama="alasan" label={s("studio.langkah.tarik.alasan")} kelasLabel={label} kelas={field} required />

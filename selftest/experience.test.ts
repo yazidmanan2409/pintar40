@@ -11113,7 +11113,7 @@ export const experienceTests: SelfTest[] = [
           if (!new RegExp(bungkus ? "\\baksi=\\{" : "\\baction=\\{").test(m[2])) continue;
           const akhir = src.indexOf(bungkus ? "</FormStudio>" : "</form>", m.index!);
           const isi = src.slice(m.index! + m[0].length, akhir < 0 ? undefined : akhir);
-          if (!bungkus && /\{children\}/.test(isi) && /\baction=\{b\.kirim\}/.test(m[2])) continue;
+          if (!bungkus && /\{children\}/.test(isi) && /\baction=\{(?:b\.kirim|aksi)\}/.test(m[2])) continue;
           n++;
           const polos = [...isi.matchAll(/<button\b[^>]*>/g)].map((b) => b[0]).filter((b) => !/type="button"/.test(b));
           // Readiness B4 (Daisy, 8 Nov): a destructive act submits through KonfirmasiBahaya, whose confirmed act is its own

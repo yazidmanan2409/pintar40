@@ -14,6 +14,7 @@ import SimpanIsian from "@/components/SimpanIsian";
 import { tutupLaporanKunciAksi } from "../laporan-kunci-aksi";
 import FormStudio, { RadioStudio } from "@/components/studio/FormStudio";
 import { isi } from "@/lib/isi";
+import { kunciKode } from "@/lib/galat-kontrak";
 
 export const generateMetadata = judulHalaman("/studio/tinjau");
 
@@ -28,8 +29,8 @@ export const generateMetadata = judulHalaman("/studio/tinjau");
  * its author with a reason (kembalikan_paket). The queue is Daisy's list (as J1Terbit draws Studio's), in the reader's
  * language (UX-25), and an empty queue is the Empty state.
  */
-export default async function Tinjau({ searchParams }: { searchParams: Promise<{ tutup?: string; q?: string }> }) {
-  const { tutup, q: soalTutup } = await searchParams;
+export default async function Tinjau({ searchParams }: { searchParams: Promise<{ tutup?: string; q?: string; bidang?: string }> }) {
+  const { tutup, q: soalTutup, bidang } = await searchParams;
   // CR-87: a tab not this person's sends them to Studio's home (src/lib/studio-tab.ts); the database still decides
   if (!(await tabSaya()).includes("tinjau")) redirect("/studio");
   const supabase = await supabaseServer();
@@ -129,7 +130,7 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                       {l.catatan ? <span>{isi(s("studio.tinjau.laporan.catatan"), { catatan: l.catatan })}</span> : null}
                       {l.milik && l.course ? <Link href={`/studio/paket/${l.course}`}>{s("studio.tinjau.laporan.buka")}</Link> : null}
                       {l.milik && l.item && l.status === "OPEN" && laporanSekolah.findIndex((x) => x.item === l.item && x.status === "OPEN") === i
-                        ? <FormTutup locale={locale} item={l.item} s={s} ditolak={tutup === "gagal" && soalTutup === l.item} pemilik={me ?? ""} /> : null}
+                        ? <FormTutup item={l.item} s={s} ditolak={tutup === "gagal" && soalTutup === l.item} bidangTutup={tutup === "gagal" && soalTutup === l.item && bidang === "sebab"} pemilik={me ?? ""} /> : null}
                     </span>
                   </div>
                 ))}
@@ -142,7 +143,7 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                       })}</span>
                       {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
                       <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
-                      <FormTutup locale={locale} item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} pemilik={me ?? ""} />
+                      <FormTutup item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} bidangTutup={tutup === "gagal" && soalTutup === m.item && bidang === "sebab"} pemilik={me ?? ""} />
                     </span>
                   </div>
                 ))}
@@ -173,9 +174,9 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
 }
 
 /** E7: the owner's decider closes a question's open reports without changing the key: a required closed reason, the one button. */
-function FormTutup({ item, s, locale, ditolak, pemilik }: { item: string; s: (k: HleEvent) => string; locale: Locale; ditolak: boolean; pemilik: string }) {
+function FormTutup({ item, s, ditolak, bidangTutup, pemilik }: { item: string; s: (k: HleEvent) => string; ditolak: boolean; bidangTutup: boolean; pemilik: string }) {
   return (
-    <FormStudio aksi={tutupLaporanKunciAksi} awalan={`tutup-${item}`} locale={locale} id={`tutup-${item}`} className="pin-form" data={{ tutup: item }}>
+    <FormStudio aksi={tutupLaporanKunciAksi} awalan={`tutup-${item}`} hasil={bidangTutup ? { bidang: "sebab", kalimat: s(kunciKode("ACTION_INPUT_INVALID")) } : null} id={`tutup-${item}`} className="pin-form" data={{ tutup: item }}>
       <SimpanIsian form={`tutup-${item}`} ditolak={ditolak} pemilik={pemilik} />
       <input type="hidden" name="item" value={item} />
       <RadioStudio nama="sebab" legenda={s("studio.tinjau.laporan.tutup.sebab")} kelasPilihan="pin-check" required

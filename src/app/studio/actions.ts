@@ -18,7 +18,6 @@ import {
 import {
   kodeGalat, kodeGalatKonten, queryHasil, rujukan, type HasilAksi, type KodeGalat, type KodeKonten,
 } from "@/lib/galat-kontrak";
-import { tolakBentuk, type HasilBentuk } from "@/lib/bentuk";
 
 /**
  * Studio actions (FABLE-05).
@@ -36,10 +35,11 @@ import { tolakBentuk, type HasilBentuk } from "@/lib/bentuk";
  * nobody named), and draws its sentence from the copy table. The database's
  * own words go to the server log beside the same reference, never to the page.
  */
-function back(path: string, section: string, h: HasilAksi, fd?: FormData): never {
+function back(path: string, section: string, h: HasilAksi, fd?: FormData, bidang?: string): never {
   // a path may carry its own query (L4: the page and the row a refused edit came from), joined, never replaced;
-  // E-K4: with the form, the row it acted on comes back too (queryHasil)
-  redirect(`${path}${path.includes("?") ? "&" : "?"}${queryHasil(section, h, fd).toString()}#${section}`);
+  // E-K4: with the form, the row it acted on comes back too (queryHasil); S1: and the NAME of the field a refusal is about, from the
+  // form's own closed list (never a typed value)
+  redirect(`${path}${path.includes("?") ? "&" : "?"}${queryHasil(section, h, fd, bidang).toString()}#${section}`);
 }
 
 /** A refusal as its code; one nobody named is logged with the reference the page shows. */
@@ -52,16 +52,13 @@ function ditolak(fn: string, error: { code?: string | null; details?: string | n
 }
 
 /**
- * S1 (AR-F, Sharon's ruling 1): THE REFUSAL OF A CONVERTED FORM. A refusal the contract names comes back as the form's state (the typed
- * values of the form's allow-list only, the field it is about, never a hidden id and never a value the server made); a failure nobody
- * named carries a reference to quote and still redirects with it, as before (the reference is in the address, no typed value is).
- * `bidangDari` says which code is about which field: only where the code already names one; every other code is about the whole form.
- * Each action calls `tolakBentuk` itself with its own named allow-list (F1-B04 and S1-F01 read it there).
+ * S1 (M1's pattern; Sharon's 05:11Z ruling, Bob's 05:12Z): THE REFUSAL OF A FORM IS A CODE AND, WHERE THE CODE NAMES ONE FIELD, THAT FIELD'S
+ * NAME. Nothing typed goes into a response: the address carries the code and the name only, the page draws the line by the field and the
+ * tab's own storage puts back what was typed (SimpanIsian). `BIDANG_*` says which code is about which field (the form's closed list); a
+ * failure nobody named (it carries a reference) and every other code are about the whole form and say it as the section's one line.
  */
-function putusForm(h: HasilAksi, bidangDari: Readonly<Record<string, string>>, pulang: () => never): { kode: string; bidang: string | null } {
-  if (h.ok || h.ref) return pulang();
-  const kode = h.kode ?? "ACTION_FAILED";
-  return { kode, bidang: bidangDari[kode] ?? null };
+function bidangDari(h: HasilAksi, peta: Readonly<Record<string, string>>): string | undefined {
+  return h.ok || h.ref ? undefined : peta[h.kode];
 }
 
 const str = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
@@ -131,10 +128,6 @@ export async function kembalikanPaketAksi(_prev: HasilAksi | null, fd: FormData)
   const course = uuidOrNull(str(fd, "course"));
   if (!course) return TIDAK_DIKENALI;
   await wajibDalamKonteks({ sekolah: await sekolahDari("kursus", course) }, "paket");
-  // S1: the reason's own rule (ten to a thousand characters, as the rpc reads it), read from the typed text alone, is SENDBACK_REASON_MISSING
-  // before the database is asked; the form draws it by the reason's field. The rpc keeps the same check as its last line.
-  const panjang = [...str(fd, "alasan")].length;
-  if (panjang < 10 || panjang > 1000) return { ok: false, kode: "SENDBACK_REASON_MISSING" };
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("kembalikan_paket", { p_course: course, p_alasan: str(fd, "alasan") });
   // a refusal of the step it takes inside (enforce_content_status) is named as a content step's is
@@ -265,8 +258,6 @@ async function terbitkan(release: string | null): Promise<HasilTerbitan> {
 async function tarikTerbitan(release: string | null, alasan: string): Promise<HasilTerbitan> {
   await wajibDalamKonteks({ sekolah: await sekolahDari("terbitan", release) });
   if (!release) return { ok: false, code: "RELEASE_INPUT_INVALID" };
-  // S1: a blank reason is RELEASE_REASON_REQUIRED from the typed text alone, before the database is asked (the rpc keeps its own check)
-  if (alasan === "") return { ok: false, code: "RELEASE_REASON_REQUIRED", release };
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("withdraw_release", { p_release: release, p_reason: alasan });
   if (error) return gagalTerbitan("withdraw_release", error, release);
@@ -310,70 +301,60 @@ export async function createRevisionAction(fd: FormData): Promise<void> {
   back(`/studio/paket/${data as string}`, "paket", { ok: true, kode: "REVISION_CREATED" });
 }
 
-/** the typed fields a refused release move gives back (S1: an allow-list; the ids are hidden and never returned) */
-const NAMA_PINDAH = ["release", "alasan"] as const;
 /** the codes of a release move that are about one field (the target release); every other is about the whole form */
 const BIDANG_PINDAH: Readonly<Record<string, string>> = {
   RELEASE_MOVE_TARGET_UNAVAILABLE: "release", RELEASE_MOVE_NO_CYCLE_DEFINITION: "release",
 };
 
-export async function moveReleaseAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function moveReleaseAction(fd: FormData): Promise<void> {
   const course = uuidOrNull(str(fd, "course"));
   const assignment = uuidOrNull(str(fd, "assignment"));
   const release = uuidOrNull(str(fd, "release"));
   // E4a rebuild: a receiving school moves ITS OWN class from Pustaka (it cannot open the owner's package page), so the form says so
   const dariKanonik = str(fd, "dari") === "kanonik";
-  // a hand-made post without the page's own ids: nothing to give back
-  if ((!course && !dariKanonik) || !assignment) back("/studio", "koreksi", KURANG);
-  // S1 (Sharon: a pre-check from the typed input alone, the rpc keeping its own check as the last line): the target and the reason are
-  // named by their field before the database is asked; ACTION_INPUT_INVALID is the code, the field says which
-  if (!release) return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "release");
-  const alasan = str(fd, "alasan");
-  if (alasan === "") return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan");
+  // a hand-made post without the page's own ids
+  if ((!course && !dariKanonik) || !assignment || !release) back("/studio", "koreksi", KURANG);
   // E-K4: the section the package page reads («koreksi»; `koreksi-<id>` matched nothing)
+  fd.set("baris", assignment!);
+  const pulang = (h: HasilAksi, bidang?: string): never => back(dariKanonik ? "/studio/kanonik" : `/studio/paket/${course}`, "koreksi", h, fd, bidang);
+  // S1: no pre-check of the reason or the target (Bob 05:55Z, Sharon 05:16Z): the rpc and the table keep the rules; a refusal that names the
+  // target by its own code is drawn by that field, any other is the form's one line
+  const alasan = str(fd, "alasan");
   // E4a: the target is the ASSIGNMENT's school, not the course owner's: on distributed content they differ
   await wajibDalamKonteks({ sekolah: await sekolahDari("penugasan", assignment) }, "koreksi");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("move_learning_assignment_release", {
     p_assignment: assignment, p_to_release: release, p_reason: alasan,
   });
-  fd.set("baris", assignment!);
-  const pulang = (h: HasilAksi): never => back(dariKanonik ? "/studio/kanonik" : `/studio/paket/${course}`, "koreksi", h, fd);
   if (error) {
     const h = ditolak("move_learning_assignment_release", error);
-    const r = putusForm(h, BIDANG_PINDAH, () => pulang(h));
-    return tolakBentuk(prev, fd, NAMA_PINDAH, r.kode, r.bidang);
+    pulang(h, bidangDari(h, BIDANG_PINDAH));
   }
-  return pulang({ ok: true, kode: "ASSIGNMENT_MOVED" });
+  pulang({ ok: true, kode: "ASSIGNMENT_MOVED" });
 }
 
 // ------------------------------------------------------------- distribution
 
-/** the typed fields a refused library grant gives back (S1 allow-list) */
-const NAMA_BERI_IZIN = ["release", "institution", "alasan"] as const;
 /** the codes of a grant about one field: the school chosen (it is already given this release) */
 const BIDANG_BERI_IZIN: Readonly<Record<string, string>> = { ACTION_ALREADY_EXISTS: "institution" };
 
-export async function grantDistributionAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function grantDistributionAction(fd: FormData): Promise<void> {
   const release = uuidOrNull(str(fd, "release"));
   const institution = uuidOrNull(str(fd, "institution"));
-  // the two choices are the form's own fields: a pre-check from the typed input, named by the field (the rpc keeps its own check)
-  if (!release) return tolakBentuk(prev, fd, NAMA_BERI_IZIN, "ACTION_INPUT_INVALID", "release");
-  if (!institution) return tolakBentuk(prev, fd, NAMA_BERI_IZIN, "ACTION_INPUT_INVALID", "institution");
+  // E-K4: each form is answered at itself (its CONTEXT_OTHER_PLACE return already named it, «izin-beri» / «izin-tarik»)
+  const pulang = (h: HasilAksi, bidang?: string): never => back("/studio/kanonik", "izin-beri", h, undefined, bidang);
+  if (!release || !institution) back("/studio/kanonik", "izin-beri", KURANG);
   // L3 (§2.11, C7): giving the library is the library's act, in Pustaka PINTAR's context; the school is named here
   await wajibDalamKonteks({ sekolah: await sekolahDari("terbitan", release) }, "izin-beri");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("grant_release_distribution", {
     p_release: release, p_institution: institution, p_reason: str(fd, "alasan") || null,
   });
-  // E-K4: each form is answered at itself (its CONTEXT_OTHER_PLACE return already named it, «izin-beri» / «izin-tarik»)
-  const pulang = (h: HasilAksi): never => back("/studio/kanonik", "izin-beri", h);
   if (error) {
     const h = ditolak("grant_release_distribution", error);
-    const r = putusForm(h, BIDANG_BERI_IZIN, () => pulang(h));
-    return tolakBentuk(prev, fd, NAMA_BERI_IZIN, r.kode, r.bidang);
+    pulang(h, bidangDari(h, BIDANG_BERI_IZIN));
   }
-  return pulang({ ok: true, kode: "DISTRIBUTION_GRANTED" });
+  pulang({ ok: true, kode: "DISTRIBUTION_GRANTED" });
 }
 
 /** A2B-R2 (C2w): a grant's owning library, read through distribusi_tempat, the controller-only read under
@@ -390,28 +371,23 @@ async function tempatDistribusi(supabase: any, distribution: string): Promise<st
   return pemilik;
 }
 
-/** the typed fields a refused library withdrawal gives back (S1 allow-list) */
-const NAMA_TARIK_IZIN = ["distribusi", "alasan"] as const;
 /** the codes of a withdrawal about one field: the permission chosen (it is already withdrawn) */
 const BIDANG_TARIK_IZIN: Readonly<Record<string, string>> = { ACTION_UNCHANGED: "distribusi" };
 
-export async function withdrawDistributionAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function withdrawDistributionAction(fd: FormData): Promise<void> {
+  const pulang = (h: HasilAksi, bidang?: string): never => back("/studio/kanonik", "izin-tarik", h, undefined, bidang);
   const distribution = uuidOrNull(str(fd, "distribusi"));
-  if (!distribution) return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, "ACTION_NOT_FOUND", "distribusi");
-  // the database keeps «a withdrawal records why» (non-empty after btrim, no range); the pre-check says it by the field first
-  if (str(fd, "alasan") === "") return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan");
+  if (!distribution) back("/studio/kanonik", "izin-tarik", TIDAK_DIKENALI);
   const supabase = await supabaseServer();
-  await wajibDalamKonteks({ sekolah: await tempatDistribusi(supabase, distribution) }, "izin-tarik");
+  await wajibDalamKonteks({ sekolah: await tempatDistribusi(supabase, distribution!) }, "izin-tarik");
   const { error } = await supabase.rpc("withdraw_release_distribution", {
     p_distribution: distribution, p_reason: str(fd, "alasan"),
   });
-  const pulang = (h: HasilAksi): never => back("/studio/kanonik", "izin-tarik", h);
   if (error) {
     const h = ditolak("withdraw_release_distribution", error);
-    const r = putusForm(h, BIDANG_TARIK_IZIN, () => pulang(h));
-    return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, r.kode, r.bidang);
+    pulang(h, bidangDari(h, BIDANG_TARIK_IZIN));
   }
-  return pulang({ ok: true, kode: "DISTRIBUTION_WITHDRAWN" });
+  pulang({ ok: true, kode: "DISTRIBUTION_WITHDRAWN" });
 }
 
 // ----------------------------------------------------------------- ingestion
@@ -569,24 +545,18 @@ export async function konfirmasiPaketAksi(_prev: HasilPaket | null, fd: FormData
 
 // ------------------------------------------------------------------ panels
 
-/** the typed fields a refused assessment-rule form gives back: the new-rule form's, which holds the row's two (S1 allow-list) */
-const NAMA_DEFINISI = [
-  "course", "judul", "mode", "bank", "jumlah", "keselamatan", "ragu", "tenggang_menit", "percobaan",
-  "komposisi_MUDAH", "komposisi_SEDANG", "komposisi_SULIT", "acak", "jeda", "luring",
-] as const;
-
-export async function saveDefinitionAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function saveDefinitionAction(fd: FormData): Promise<void> {
   const supabase = await supabaseServer();
   const existing = uuidOrNull(str(fd, "definisi"));
   const payload: Record<string, unknown> = {};
   const put = (k: string, v: unknown) => { if (v !== null && v !== "" && v !== undefined) payload[k] = v; };
   // CR-84 (4): the school is the chapter's own, never a second choice that could disagree with it (INV-13)
   const course = uuidOrNull(str(fd, "course"));
-  // S1: a new rule's three required fields, named by their field from the typed input alone before the database is asked (a blank
-  // one reached it unnamed); a row's edit leaves a blank field as it is (the rpc keeps its own checks, below)
-  if (!existing && !course) return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "course");
-  if (!existing && str(fd, "judul") === "") return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul");
-  if (!existing && num(fd, "jumlah") === null) return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "jumlah");
+  // S1: a new rule's three required fields, named by their field (a name from the form's closed list) from the typed input alone before
+  // the database is asked (a blank one reached it unnamed); a row's edit leaves a blank field as it is (the rpc keeps its own checks, below)
+  if (!existing && !course) back("/studio/definisi", "definisi", KURANG, fd, "course");
+  if (!existing && str(fd, "judul") === "") back("/studio/definisi", "definisi", KURANG, fd, "judul");
+  if (!existing && num(fd, "jumlah") === null) back("/studio/definisi", "definisi", KURANG, fd, "jumlah");
   if (existing && !course) await wajibDalamKonteks({ sekolah: await sekolahDari("definisi", existing) }, "definisi");
   if (course) {
     const { data: bab } = await supabase.from("courses").select("institution_id").eq("id", course).maybeSingle();
@@ -623,12 +593,10 @@ export async function saveDefinitionAction(prev: HasilBentuk, fd: FormData): Pro
   });
   const row = Array.isArray(data) ? data[0] : data;
   // S1: the two refusals whose code names one field are drawn by that field (the mix and the number of questions, the safety
-  // minimum); a row's form has no safety field, so that one stays the row's line below. Anything else is as it was.
-  if (error) {
-    const kode = kodeGalatKonten(error);
-    if (kode === "DEFINITION_MIX_TOTAL" && (!existing || num(fd, "jumlah") !== null)) return tolakBentuk(prev, fd, NAMA_DEFINISI, kode, "jumlah");
-    if (kode === "DEFINITION_SAFETY_OVER" && !existing) return tolakBentuk(prev, fd, NAMA_DEFINISI, kode, "keselamatan");
-  }
+  // minimum); a row's form has no safety field, so that one stays the row's line. Anything else is as it was.
+  const kodeDef = error ? kodeGalatKonten(error) : null;
+  const bidangDef = kodeDef === "DEFINITION_MIX_TOTAL" && (!existing || num(fd, "jumlah") !== null) ? "jumlah"
+    : kodeDef === "DEFINITION_SAFETY_OVER" && !existing ? "keselamatan" : undefined;
   // L4 (CR-88, CR-84 (3)): a row's edit returns to its own page; a refused edit also reopens that row, so the form whose
   // typed values SimpanIsian gives back is there. A saved edit opens no row (a new version leaves the old one listed).
   // A new rule returns to the first page.
@@ -642,18 +610,17 @@ export async function saveDefinitionAction(prev: HasilBentuk, fd: FormData): Pro
   if (existing) fd.set("baris", existing);
   back(kembali, existing ? "definisi-baris" : "definisi", error
     ? ditolak("save_assessment_definition", error, kodeGalatKonten(error))
-    : { ok: true, kode: row?.created_new_version ? "DEFINITION_NEW_VERSION" : "DEFINITION_KEPT" }, fd);
+    : { ok: true, kode: row?.created_new_version ? "DEFINITION_NEW_VERSION" : "DEFINITION_KEPT" }, fd, bidangDef);
 }
 
-/** the typed fields a refused integrity review gives back (S1 allow-list) and the decisions the form offers */
-const NAMA_TINJAUAN_INTEGRITAS = ["keputusan", "catatan"] as const;
+/** the decisions the integrity form offers */
 const KEPUTUSAN_INTEGRITAS = ["NO_CONCERN", "DISCUSSED_WITH_LEARNER", "REFERRED_TO_INSTITUTION"] as const;
 
-export async function recordIntegrityReviewAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function recordIntegrityReviewAction(fd: FormData): Promise<void> {
   const signal = uuidOrNull(str(fd, "sinyal"));
   if (!signal) back("/studio/integritas", "integritas", TIDAK_DIKENALI);
   // a decision the form does not offer (only a hand-made post): named by its field before the database is asked; the rpc keeps its own check
-  if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) return tolakBentuk(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan");
+  if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) { fd.set("baris", signal!); back("/studio/integritas", "integritas", KURANG, fd, "keputusan"); }
   await wajibDalamKonteks({ sekolah: await sekolahDari("sinyal", signal) }, "integritas");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("record_integrity_review", {
@@ -661,22 +628,17 @@ export async function recordIntegrityReviewAction(prev: HasilBentuk, fd: FormDat
   });
   if (signal) fd.set("baris", signal);
   const pulang = (h: HasilAksi): never => back("/studio/integritas", "integritas", h, fd);
-  if (error) {
-    const h = ditolak("record_integrity_review", error);
-    const r = putusForm(h, {}, () => pulang(h));
-    return tolakBentuk(prev, fd, NAMA_TINJAUAN_INTEGRITAS, r.kode, r.bidang);
-  }
-  return pulang({ ok: true, kode: "REVIEW_RECORDED" });
+  if (error) pulang(ditolak("record_integrity_review", error));
+  pulang({ ok: true, kode: "REVIEW_RECORDED" });
 }
 
-/** the typed fields a refused Question Health review gives back (S1 allow-list) and the decisions the form offers */
-const NAMA_TINJAUAN_KESEHATAN = ["keputusan", "catatan"] as const;
+/** the decisions the Question Health form offers */
 const KEPUTUSAN_KESEHATAN = ["UNDER_REVIEW", "ACKNOWLEDGED_OK", "ACTION_TAKEN"] as const;
 
-export async function recordQuestionHealthReviewAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function recordQuestionHealthReviewAction(fd: FormData): Promise<void> {
   const item = uuidOrNull(str(fd, "soal"));
   if (!item) back("/studio/bank", "kesehatan", TIDAK_DIKENALI);
-  if (!(KEPUTUSAN_KESEHATAN as readonly string[]).includes(str(fd, "keputusan"))) return tolakBentuk(prev, fd, NAMA_TINJAUAN_KESEHATAN, "ACTION_INPUT_INVALID", "keputusan");
+  if (!(KEPUTUSAN_KESEHATAN as readonly string[]).includes(str(fd, "keputusan"))) { fd.set("baris", item!); back("/studio/bank", "kesehatan", KURANG, fd, "keputusan"); }
   await wajibDalamKonteks({ sekolah: await sekolahDari("soal", item) }, "kesehatan");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("record_question_health_review", {
@@ -684,12 +646,8 @@ export async function recordQuestionHealthReviewAction(prev: HasilBentuk, fd: Fo
   });
   if (item) fd.set("baris", item);
   const pulang = (h: HasilAksi): never => back("/studio/bank", "kesehatan", h, fd);
-  if (error) {
-    const h = ditolak("record_question_health_review", error);
-    const r = putusForm(h, {}, () => pulang(h));
-    return tolakBentuk(prev, fd, NAMA_TINJAUAN_KESEHATAN, r.kode, r.bidang);
-  }
-  return pulang({ ok: true, kode: "REVIEW_RECORDED" });
+  if (error) pulang(ditolak("record_question_health_review", error));
+  pulang({ ok: true, kode: "REVIEW_RECORDED" });
 }
 
 // CR-84 (D-127 Q4): Studio's own Uji Cepat launcher and its certificate layout picker left the human UI with their

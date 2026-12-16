@@ -25,18 +25,11 @@ const badan = (src: string, nama: string) => {
 export function periksaTerbit(actions: string, panel: string): string[] {
   const salah: string[] = [];
   const kembali = badan(actions, "kembalikanPaketAksi");
-  const iPra = kembali.search(/if \(panjang < 10 \|\| panjang > 1000\) return \{ ok: false, kode: "SENDBACK_REASON_MISSING" \};/);
-  const iRpc = kembali.indexOf('rpc("kembalikan_paket"');
-  if (iPra < 0) salah.push("the send-back's reason is not refused by SENDBACK_REASON_MISSING from the typed text");
-  else if (iRpc < 0) salah.push("the send-back no longer asks the database");
-  else if (iPra > iRpc) salah.push("the send-back's reason is checked after the database is asked");
-  if (!/const panjang = \[\.\.\.str\(fd, "alasan"\)\]\.length;/.test(kembali)) salah.push("the send-back's length is not read from the text the rpc is given");
   const tarik = badan(actions, "tarikTerbitan");
-  const jPra = tarik.search(/if \(alasan === ""\) return \{ ok: false, code: "RELEASE_REASON_REQUIRED", release \};/);
-  const jRpc = tarik.indexOf('rpc("withdraw_release"');
-  if (jPra < 0) salah.push("the withdrawal's blank reason is not refused by RELEASE_REASON_REQUIRED from the typed text");
-  else if (jRpc < 0) salah.push("the withdrawal no longer asks the database");
-  else if (jPra > jRpc) salah.push("the withdrawal's reason is checked after the database is asked");
+  // no pre-check of either reason (Bob 05:55Z): the rpc's own codes name the field
+  if (/\[\.\.\.str\(fd, "alasan"\)\]|alasanKembaliSah|SENDBACK_REASON_MISSING/.test(kembali)) salah.push("the send-back's reason is checked before the database is asked");
+  if (/alasan === ""|alasanTerisi|RELEASE_REASON_REQUIRED/.test(tarik)) salah.push("the withdrawal's reason is checked before the database is asked");
+  if (!kembali.includes('rpc("kembalikan_paket"') || !tarik.includes('rpc("withdraw_release"')) salah.push("a step no longer asks the database");
   if (!/aria-invalid=\{kembaliSalah \? true : undefined\} aria-describedby=\{kembaliSalah \? "lt-kembali-arti lt-kembali-alasan-galat" : "lt-kembali-arti"\}/.test(panel)) salah.push("the send-back's reason is not marked and described when refused");
   if (!/\{kembaliSalah \? <GarisBidang [^>]*id="lt-kembali-alasan-galat">/.test(panel)) salah.push("the send-back's reason has no line of its own");
   if (!/hasilKembali\.kode !== "SENDBACK_REASON_MISSING" \? \(/.test(panel)) salah.push("the whole-step line says the send-back's reason a second time");
@@ -80,9 +73,8 @@ export const s1TerbitTests: SelfTest[] = [
       c.expect(nyata.length === 0, nyata.join("; "));
       if (nyata.length > 0) return c.verdict("");
       const tanam: Array<[string, "aksi" | "panel", string, string]> = [
-        ["the send-back pre-check removed", "aksi", '  if (panjang < 10 || panjang > 1000) return { ok: false, kode: "SENDBACK_REASON_MISSING" };\n', ""],
-        ["the send-back pre-check moved after the rpc", "aksi", '  const panjang = [...str(fd, "alasan")].length;\n  if (panjang < 10 || panjang > 1000) return { ok: false, kode: "SENDBACK_REASON_MISSING" };\n  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("kembalikan_paket", { p_course: course, p_alasan: str(fd, "alasan") });', '  const panjang = [...str(fd, "alasan")].length;\n  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("kembalikan_paket", { p_course: course, p_alasan: str(fd, "alasan") });\n  if (panjang < 10 || panjang > 1000) return { ok: false, kode: "SENDBACK_REASON_MISSING" };'],
-        ["the withdrawal pre-check removed", "aksi", '  if (alasan === "") return { ok: false, code: "RELEASE_REASON_REQUIRED", release };\n', ""],
+        ["a send-back pre-check added", "aksi", '  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("kembalikan_paket"', '  if ([...str(fd, "alasan")].length < 10) return { ok: false, kode: "SENDBACK_REASON_MISSING" };\n  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("kembalikan_paket"'],
+        ["a withdrawal pre-check added", "aksi", '  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("withdraw_release",', '  if (alasan === "") return { ok: false, code: "RELEASE_REASON_REQUIRED", release };\n  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("withdraw_release",'],
         ["the send-back's field mark removed", "panel", 'aria-invalid={kembaliSalah ? true : undefined} ', ""],
         ["the send-back's own line removed", "panel", '{kembaliSalah ? <GarisBidang', '{false ? <GarisBidang'],
         ["the whole-step line says the send-back's reason too", "panel", 'hasilKembali.kode !== "SENDBACK_REASON_MISSING" ? (', "true ? ("],
@@ -90,7 +82,7 @@ export const s1TerbitTests: SelfTest[] = [
         ["the withdrawal's whole-step line kept", "panel", 'if (langkah === "tarik" && h.code === "RELEASE_REASON_REQUIRED") return null;', ""],
         ["focus never moved", "panel", "if (kembaliSalah) isianKembali.current?.focus();", "if (false) isianKembali.current?.focus();"],
         ["the mark kept while typing", "panel", "setAlasanKembali(e.target.value); setDibersihkan(jawaban);", "setAlasanKembali(e.target.value);"],
-        ["the reason logged", "aksi", '  const panjang = [...str(fd, "alasan")].length;', '  console.log(str(fd, "alasan"));\n  const panjang = [...str(fd, "alasan")].length;'],
+        ["the reason logged", "aksi", '  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("kembalikan_paket"', '  console.log(str(fd, "alasan"));\n  const supabase = await supabaseServer();\n  const { error } = await supabase.rpc("kembalikan_paket"'],
       ];
       for (const [nama, onde, dari, ke] of tanam) {
         const src = onde === "aksi" ? aksi : panel;
@@ -100,7 +92,7 @@ export const s1TerbitTests: SelfTest[] = [
         c.expect(masalah.length > 0, `the plant «${nama}» was not seen`);
       }
       return c.verdict(
-        "reads the step panel (src/components/studio/LangkahTerbit.tsx) and src/app/studio/actions.ts: the send-back's reason (ten to a thousand characters) and the withdrawal's blank reason are each refused by their own code from the typed text before the database is asked, the rpc still called after it; the panel draws each by the reason's field (invalid mark, described by its line, focus once per answer, the mark gone when the reader types) and not a second time in the whole-step line; eleven plants (each pre-check removed or moved after the rpc, the mark, the line, the focus and the double drawing taken away, the reason logged) are each red",
+        "reads the step panel (src/components/studio/LangkahTerbit.tsx) and src/app/studio/actions.ts: the send-back's reason and the withdrawal's reason have NO pre-check (the rpc's own codes name the field); the panel draws each by the reason's field (invalid mark, described by its line, focus once per answer, the mark gone when the reader types) and not a second time in the whole-step line; ten plants (a pre-check added to either reason, the mark, the line, the focus and the double drawing taken away, the reason logged) are each red",
       );
     },
   },
@@ -120,7 +112,7 @@ export const s1TerbitTests: SelfTest[] = [
       const tanam: Array<[string, () => string[]]> = [
         ["the question editor's announcement removed", () => periksaCara(draf, route, soal.split('<BarisHasil nada="gagal"').join('<BarisHasil nada="ok"'), aksiSoal, aksi)],
         ["what the editor's author typed no longer kept", () => periksaCara(draf, route, soal.split("<SimpanIsian form={formId}").join("<span data-x={formId}"), aksiSoal, aksi)],
-        ["a typed value added to an address", () => periksaCara(draf, route, soal, aksiSoal.replace('redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar }));', 'redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: str(fd, "isi"), catatan: sasaran, ref, jangkar }));'), aksi)],
+        ["a typed value added to an address", () => { const d = 'c2: kode, catatan: sasaran, ref, jangkar,'; if (!aksiSoal.includes(d)) throw new Error("PLANT_MISSED: address"); return periksaCara(draf, route, soal, aksiSoal.split(d).join('c2: str(fd, "isi"), catatan: sasaran, ref, jangkar,'), aksi); }],
         ["a console call carrying the pasted source in the route", () => periksaCara(draf, route + '\nconsole.log(isi);\n', soal, aksiSoal, aksi)],
         ["a console call carrying a typed field in the question actions", () => periksaCara(draf, route, soal, aksiSoal + '\nconsole.log(fd);\n', aksi)],
         ["the drafting form's state removed", () => periksaCara(draf.split("setTeks").join("setX"), route, soal, aksiSoal, aksi)],

@@ -10,7 +10,6 @@ import {
 } from "@/lib/soal-kontrak";
 import { LABEL_PILIHAN, alamatSoal, kemasMasalah, soalDariIsian } from "@/lib/soal-layar";
 import { kodeCatatanDariGalat } from "@/lib/catatan-kontrak";
-import { tolakBentuk, type HasilBentuk } from "@/lib/bentuk";
 
 /**
  * C1w on the screens: the item workbench's acts (Daisy, TINJAUAN-A1-C1W Q5 and Q6, O41-19).
@@ -185,25 +184,19 @@ export async function tegaskanKoreksiAksi(fd: FormData): Promise<void> {
   kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITEGASKAN" });
 }
 
-/** the typed field a refused key-correction decline gives back (S1 allow-list) */
-const NAMA_TOLAK_KOREKSI = ["alasan"] as const;
-
-export async function tolakKoreksiAksi(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function tolakKoreksiAksi(fd: FormData): Promise<void> {
   const koreksi = id(fd, "koreksi");
   if (!koreksi) redirect("/studio/tinjau");
-  // the database's own range (10 to 300 characters after the trim), known from the typed reason alone: named by its field first, with the
-  // code the database would give (CORRECTION_REASON_REQUIRED); the rpc below keeps its own check as the last line
-  const panjang = [...str(fd, "alasan")].length;
-  if (panjang < 10 || panjang > 300) return tolakBentuk(prev, fd, NAMA_TOLAK_KOREKSI, "CORRECTION_REASON_REQUIRED", "alasan");
+  // S1: no pre-check of the reason: the rpc's own CORRECTION_REASON_REQUIRED names the field; the address carries the code and the field's name, never the reason
   await wajibDalamKonteks({ sekolah: await sekolahDari("kursus", str(fd, "course")), atauPlatform: true }, "hasil");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("tolak_koreksi_kunci", { p_correction: koreksi, p_alasan: str(fd, "alasan") });
   if (error) {
     const kode = kodeKoreksiDariGalat(error);
     if (kode === "CORRECTION_FAILED") kembaliKoreksi(koreksi, { hasil: "gagal", kode, ref: catat("tolak_koreksi_kunci", error) });
-    return tolakBentuk(prev, fd, NAMA_TOLAK_KOREKSI, kode, kode === "CORRECTION_REASON_REQUIRED" ? "alasan" : null);
+    kembaliKoreksi(koreksi, { hasil: "gagal", kode, bidang: kode === "CORRECTION_REASON_REQUIRED" ? "alasan" : undefined });
   }
-  return kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITOLAK" });
+  kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITOLAK" });
 }
 
 // ───────────────────────────────────────────────────────────── the certificate under review (O41-19)
@@ -238,10 +231,7 @@ export async function putuskanTinjauanAksi(fd: FormData): Promise<void> {
  * neighbour who replaced it first are the database's (PR210). The text is never put in the address: a refused form gets
  * it back from the tab's own storage (SimpanIsian, CR-84 (3)).
  */
-/** the typed field a refused reviewer note gives back (S1 allow-list) */
-const NAMA_CATATAN = ["isi"] as const;
-
-export async function tulisCatatanAksi(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
+export async function tulisCatatanAksi(fd: FormData): Promise<void> {
   const course = id(fd, "course");
   const item = id(fd, "item");
   const opsi = /^[A-E]$/.test(str(fd, "opsi")) ? str(fd, "opsi") : null;
@@ -251,21 +241,16 @@ export async function tulisCatatanAksi(prev: HasilBentuk, fd: FormData): Promise
   const sasaran = `${item}:${opsi}`;
   const jangkar = `catatan-${item}-${opsi}`;
   await wajibDalamKonteks({ sekolah: await sekolahDari("soal", item) }, jangkar);
-  // S1: the note's own rule (catatan_peninjau_tulis: one to a thousand characters once the spaces at its ends are cut, and no control
-  // character), read from the typed text alone, names the field before the database is asked; the rpc keeps the same check as its last line
-  const tulis = String(fd.get("isi") ?? "");
-  const panjang = [...tulis.replace(/^ +| +$/g, "")].length;
-  if (panjang < 1 || panjang > 1000 || /[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(tulis)) return tolakBentuk(prev, fd, NAMA_CATATAN, "NOTE_TEXT_INVALID", "isi");
+  // S1: no pre-check of the note: the rpc's own NOTE_TEXT_INVALID names the field; the address carries the code and the field's name, never the note
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("catatan_peninjau_tulis", {
     p_item: item, p_opsi: opsi, p_isi: String(fd.get("isi") ?? ""), p_menggantikan: id(fd, "menggantikan"),
   });
   if (error) {
     const kode = kodeCatatanDariGalat(error);
-    if (kode === "NOTE_TEXT_INVALID") return tolakBentuk(prev, fd, NAMA_CATATAN, kode, "isi");
     const ref = kode === "NOTE_FAILED" ? catat("catatan_peninjau_tulis", error) : undefined;
-    // the form stays open, with its sentence, and the tab puts back what was typed
-    redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar }));
+    // the form stays open, with its sentence (by the field when the code names it), and the tab puts back what was typed
+    redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar, bidang: kode === "NOTE_TEXT_INVALID" ? "isi" : undefined }));
   }
   redirect(alamatSoal(course, { pelajaran, c2h: "ok", c2: "TERSIMPAN", c2s: sasaran, jangkar }));
 }

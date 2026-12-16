@@ -9712,22 +9712,27 @@
     {
       "id": "S1-F01",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon's ruling 1, conditions a-e), selftest/s1-bentuk.test.ts reads every FormStudio block of the Studio pages and components and the Studio action files: each form's action takes the form's state and returns it, its refusals come back through tolakBentuk with one named allow-list that is exactly the form's visible typed fields, holds none of the form's hidden ids and no secret by name, and the converted actions log nothing typed; four plants are each red"
+      "proves": "AR-79 S1 (M1's pattern; Sharon 05:11Z, 05:17Z; Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of every FormStudio block of the Studio pages, the Studio action files and the shared query in src/lib/galat-kontrak.ts: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the field names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red"
     },
     {
       "id": "S1-F02",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon's ruling 1 and her blank-field answer), selftest/s1-bentuk.test.ts reads the source of the release and distribution actions in src/app/studio/actions.ts and src/app/studio/_lib.ts: a blank reason on a release move, a blank target, a blank school and a blank withdrawal reason are each returned as ACTION_INPUT_INVALID by their field from the typed input alone, before the database is asked and with the rpc still called after it; a blank move reason is drawn with Daisy's own sentence; four plants are each red"
+      "proves": "AR-79 S1 (Sharon 05:16Z, Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of the Studio action files: the pre-checks that stay (a decision the form does not offer, a rule's missing course, title and number) come before the database is asked with the rpc still called after them, and the reasons of a move, a grant and a withdrawal have none; three plants are each red"
     },
     {
       "id": "S1-T01",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon's rulings 1 and 6, row 21), selftest/s1-terbit.test.ts reads the source of the step panel src/components/studio/LangkahTerbit.tsx and src/app/studio/actions.ts: the send-back's reason (ten to a thousand characters) and the withdrawal's blank reason are each refused by their own code from the typed text before the database is asked, the rpc still called after it; the panel draws each by the reason's field (invalid mark, described by its line, focus once per answer, the mark gone when the reader types) and not a second time in the whole-step line; eleven plants are each red"
+      "proves": "AR-79 S1 (Sharon's rulings 1 and 6, row 21), selftest/s1-terbit.test.ts reads the source of the step panel src/components/studio/LangkahTerbit.tsx and src/app/studio/actions.ts: the send-back's reason and the withdrawal's reason have NO pre-check (the rpc's own codes name the field); the panel draws each by the reason's field (invalid mark, described by its line, focus once per answer, the mark gone when the reader types) and not a second time in the whole-step line; ten plants are each red"
     },
     {
       "id": "S1-T02",
       "runner": "static",
       "proves": "AR-79 S1 (Sharon's ruling 6, rows 16 and 17), selftest/s1-terbit.test.ts reads the source of the drafting form, its route, the question editor and the question and Studio action files: a refusal is announced in the form, what the author typed comes back (the drafting form from its own state, the editor from the tab's own storage), no address carries a typed value and no log carries one; six plants are each red"
+    },
+    {
+      "id": "S1-I01",
+      "runner": "static",
+      "proves": "AR-79 S1 (the owner's shared-device rule; Bob 05:24Z and 05:39Z), selftest/s1-isian.test.ts executes the source of src/lib/isian.ts (compiled in memory) and reads the source of SimpanIsian, BarisSesi, MenuAkun and KeluarSemua: an empty owner matches nothing and keeps nothing, another owner's entry is never restored, the clear empties every kept entry and only those, another owner's or an unreadable entry is found and a page with no viewer finds nothing; the different-owner check comes before anything is read back or restored; the sign-out form and both sign-out-of-every-device paths clear; eight plants are each red"
     }
   ]
 }

@@ -4,7 +4,7 @@ import { enumLabel } from "@/lib/hle";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
-import { button, can, card, field, kataStudio, label, outcomeLine, studioInstitutions, tabSaya } from "../_lib";
+import { button, can, card, field, hasilBidang, kataStudio, label, outcomeLine, studioInstitutions, tabSaya } from "../_lib";
 import { saveDefinitionAction } from "../actions";
 import { kunciKode } from "@/lib/galat-kontrak";
 import { batasDalamKata, petunjukAturan, type BatasMode } from "@/lib/aturan-asesmen";
@@ -114,7 +114,7 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
       </section>
 
       <section className={card} id="definisi">
-        <FormStudio aksi={saveDefinitionAction} awalan="definisi-baru" locale={locale} id="definisi-baru" className="pin-formulir">
+        <FormStudio aksi={saveDefinitionAction} awalan="definisi-baru" hasil={hasilBidang(sp, "definisi", ["course", "judul", "jumlah", "keselamatan"], s)} id="definisi-baru" className="pin-formulir">
           <p className="pin-ket">{s("studio.definisi.wajib")}</p>
           {/* CR-84 (4): only chapters still being drafted, each with its school; the school is the chapter's own */}
           <PilihStudio nama="course" kelasLabel={label} kelas={field} label={s("studio.paket.judul")} required
@@ -190,8 +190,8 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
                   <Link href={`/studio/definisi?hal=${halaman}&ubah=${d.id}#definisi-${d.id}`} className="pin-tautan">{s("koleksi.ubah")}<TandaTautan /></Link>
                 ) : null}
                 {bab?.status === "INGESTED" && bukaUbah(d.id) ? (
-                  <FormStudio aksi={saveDefinitionAction} awalan={`definisi-${d.id}`} locale={locale} id={`definisi-${d.id}`} className="pin-baris-aksi"
-                    khusus={{ "DEFINITION_MIX_TOTAL:jumlah": "galat.definition_mix_total_baris" }}>
+                  <FormStudio aksi={saveDefinitionAction} awalan={`definisi-${d.id}`} id={`definisi-${d.id}`} className="pin-baris-aksi"
+                    hasil={hasilBidang(sp, "definisi-baris", ["jumlah"], s, { baris: d.id, kunci: (k) => (k === "DEFINITION_MIX_TOTAL" ? "galat.definition_mix_total_baris" : kunciKode(k)) })}>
                     <input type="hidden" name="definisi" value={d.id} />
                     <input type="hidden" name="hal" value={halaman} />
                     <TeksStudio nama="judul" kelasLabel={label} kelas={field} label={s("studio.definisi.f.judul")} awal={d.title} />

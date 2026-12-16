@@ -1,60 +1,79 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
-import { kunciKode } from "@/lib/galat-kontrak";
-import { kunciKodeKoreksi, type KodeKoreksi } from "@/lib/soal-kontrak";
-import { kunciKodeCatatan, type KodeCatatan } from "@/lib/catatan-kontrak";
-import { idBidang, idGalat, type HasilBentuk } from "@/lib/bentuk";
-import BarisHasil from "@/components/BarisHasil";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { idBidang, idGalat } from "@/lib/bentuk";
 import GarisBidang from "@/components/bentuk/GarisBidang";
-import { useBentuk } from "@/components/bentuk/useBentuk";
 
 /**
- * AR-79 · S1 · A STUDIO FORM ON THE AR-F FOUNDATION (F1; Sharon's S1 ruling 1). One client form that owns the refusal's state and gives it to
- * the fields by context, so a server page keeps drawing its labels, options and hidden ids and only the fields that can be refused are
- * client pieces. It decides nothing: the server action decides (a pre-check from the typed input alone, then the database through the
- * same rpc, which keeps its own authority check as the last line); a refusal comes back as THIS form's state: the values typed given back
- * (only the names the action's allow-list names), the sentence by its field where the refusal is about one field, the whole-form line
- * otherwise, focus moved once. A refusal nobody named (it carries a reference to quote) is not state: the action redirects with it, as before.
+ * AR-79 · S1 · A STUDIO FORM THAT SAYS ITS REFUSAL BY THE FIELD (M1's pattern; Sharon's 05:11Z ruling, Bob's 05:12Z): NO TYPED TEXT IS EVER
+ * IN A RESPONSE. The server action decides (a pre-check from the typed input alone, then the database through the same rpc, which keeps
+ * its own authority check as the last line) and answers with a redirect that carries the CODE and, where the code names one field, that
+ * field's NAME from the form's closed list: never a typed value. The page reads both (hasilBidang, _lib.ts), says the sentence of the
+ * code (the copy table's, never the database's) and gives it here as `hasil`; this draws the line by that field (announced, the field
+ * marked invalid and described by it, focus there once). What was typed comes back from the tab's own storage (SimpanIsian, the form's
+ * own id; the owner rule of src/lib/isian.ts). A refusal about no one field, or a failure nobody named, is the section's one line
+ * (HasilDi) as before.
  *
- * The sentence is the code's own (`kunciKode`), or, for a refusal that is about one field, `khusus["KODE:bidang"]`: a fixed key of the copy
- * table. No database message text reaches the page.
+ * It holds no state of a refusal: the fields below are small client pieces only so that the mark leaves a field when the reader types.
  */
-type B = ReturnType<typeof useBentuk>;
-const Konteks = createContext<{ b: B; awalan: string } | null>(null);
+export type HasilForm = { bidang: string; kalimat: string } | null;
+type Ctx = { hasil: HasilForm; awalan: string; diubah: string[]; ubah: (nama: string) => void };
+const Konteks = createContext<Ctx | null>(null);
 const useStudio = () => {
   const k = useContext(Konteks);
   if (!k) throw new Error("a Studio field is drawn outside its FormStudio");
   return k;
 };
+/** what a field needs of its form: its mark, its line, the id its line has */
+function sifatBidang(k: Ctx, nama: string, ...hint: string[]) {
+  const salah = !!k.hasil && k.hasil.bidang === nama && !k.diubah.includes(nama);
+  return {
+    salah,
+    sifat: {
+      "aria-invalid": salah ? ("true" as const) : undefined,
+      "aria-describedby": [...hint, salah ? idGalat(k.awalan, nama) : ""].filter(Boolean).join(" ") || undefined,
+      onInput: () => k.ubah(nama),
+    },
+  };
+}
 
-/** which family of codes the form's refusals come from: the sentence of a code is its family's (a fixed key of the copy table) */
-export type KamusKode = "umum" | "koreksi" | "catatan";
+/** the field's view of its form: the first value is the page's own (what was typed is put back by SimpanIsian, never by a response) */
+function useB() {
+  const k = useStudio();
+  return {
+    awalan: k.awalan,
+    b: {
+      nomor: 0,
+      nilai: (_nama: string, awal = "") => awal,
+      galat: (nama: string) => (k.hasil && k.hasil.bidang === nama && !k.diubah.includes(nama) ? k.hasil.kalimat : undefined),
+      sifat: (nama: string, ...hint: string[]) => sifatBidang(k, nama, ...hint).sifat,
+    },
+  };
+}
 
-export default function FormStudio({ aksi, awalan, locale, khusus, kamus = "umum", id, className, data, children }: {
-  aksi: (prev: HasilBentuk, fd: FormData) => Promise<HasilBentuk>;
+export default function FormStudio({ aksi, awalan, hasil = null, id, className, data, children }: {
+  aksi: (fd: FormData) => Promise<void>;
   /** the prefix of this form's field and line ids (idBidang / idGalat) */
   awalan: string;
-  locale: Locale;
-  /** `KODE:bidang` → the copy-table key of the sentence for a refusal about that field */
-  khusus?: Record<string, HleEvent>;
-  kamus?: KamusKode;
+  hasil?: HasilForm;
   id?: string;
   className?: string;
   /** data-* attributes the page's tests and walks already read */
   data?: Record<string, string>;
   children: ReactNode;
 }) {
-  const kunci = (kode: string): HleEvent => (kamus === "koreksi" && kode.startsWith("CORRECTION_") ? kunciKodeKoreksi(kode as KodeKoreksi)
-    : kamus === "catatan" && kode.startsWith("NOTE_") ? kunciKodeCatatan(kode as KodeCatatan) : kunciKode(kode));
-  const kalimat = (kode: string, bidang: string | null) => t(khusus?.[`${kode}:${bidang ?? ""}`] ?? kunci(kode), "staff", { locale });
-  const b = useBentuk(aksi, awalan, kalimat);
+  const [diubah, setDiubah] = useState<string[]>([]);
   const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
+  // focus goes to the field the refusal is about, once, when the page has drawn it
+  useEffect(() => {
+    if (!hasil) return;
+    const sasaran = document.getElementById(idBidang(awalan, hasil.bidang));
+    if (sasaran instanceof HTMLElement) sasaran.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
-    <Konteks.Provider value={{ b, awalan }}>
-      <form id={id} action={b.kirim} noValidate className={className} {...dataAttr}>
-        {b.umum ? <BarisHasil key={b.nomor} nada="gagal" id={idGalat(awalan, null)} fokus>{b.umum}</BarisHasil> : null}
+    <Konteks.Provider value={{ hasil, awalan, diubah, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
+      <form id={id} action={aksi} noValidate className={className} {...dataAttr}>
         {children}
       </form>
     </Konteks.Provider>
@@ -63,7 +82,7 @@ export default function FormStudio({ aksi, awalan, locale, khusus, kamus = "umum
 
 /** a field's own line, drawn afresh for every refusal */
 function Garis({ nama }: { nama: string }) {
-  const { b, awalan } = useStudio();
+  const { b, awalan } = useB();
   const g = b.galat(nama);
   return g ? <GarisBidang key={b.nomor} id={idGalat(awalan, nama)}>{g}</GarisBidang> : null;
 }
@@ -74,7 +93,7 @@ export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, max
   required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
   inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string
 }) {
-  const { b, awalan } = useStudio();
+  const { b, awalan } = useB();
   const sifat = b.sifat(nama, ...(hint ? [hint.id] : []));
   const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, ...sifat };
   return (
@@ -94,7 +113,7 @@ export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required,
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; pilihan: Array<{ nilai: string; teks: string; mati?: boolean }>;
   required?: boolean; disabled?: boolean; describedBy?: string; awal?: string
 }) {
-  const { b, awalan } = useStudio();
+  const { b, awalan } = useB();
   const sifat = b.sifat(nama, ...(describedBy ? [describedBy] : []));
   return (
     <>
@@ -114,7 +133,7 @@ export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required,
 export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal }: {
   nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: ReactNode }>; kelasPilihan?: string; kelas?: string; required?: boolean; awal?: string
 }) {
-  const { b } = useStudio();
+  const { b } = useB();
   const sifat = b.sifat(nama);
   const dipilih = b.nilai(nama, awal ?? "");
   return (
@@ -136,7 +155,7 @@ export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, kelas, requi
 export function CentangStudio({ nama, label, bantuan, kelasPilihan, awal }: {
   nama: string; label: ReactNode; bantuan?: ReactNode; kelasPilihan?: string; awal?: boolean
 }) {
-  const { b } = useStudio();
+  const { b } = useB();
   const sifat = b.sifat(nama);
   const nilai = b.nilai(nama, awal ? "on" : "");
   return (

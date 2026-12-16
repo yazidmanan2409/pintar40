@@ -1,30 +1,39 @@
 /**
- * AR-79 · S1 · THE STUDIO FORMS ON THE AR-F FOUNDATION (Sharon's S1 ruling 1: conditions a-e for every converted form).
+ * AR-79 · S1 · THE STUDIO FORMS SAY A REFUSAL BY ITS FIELD AND NOTHING TYPED GOES INTO A RESPONSE (M1's pattern; Sharon's 05:11Z, 05:16Z and
+ * 05:17Z rulings; Bob 05:12Z and 05:55Z).
  *
- *   S1-F02  the pre-checks of the release and distribution forms (Sharon: a blank required field comes back named by its field from the
- *           typed input alone; the rpc keeps its own check as the last line): a blank reason on a release move, a blank target, a blank
- *           school, a blank withdrawal reason are each returned as ACTION_INPUT_INVALID by the field BEFORE the database is asked; the reason
- *           of a move is drawn by Daisy's own sentence (studio.terbitan.kode.release_move_reason_required, through the form's `khusus`);
- *           the rpc is still called after the pre-check. Plants: a pre-check moved after the rpc, removed, or named by the wrong field.
- *   S1-F01  for every Studio page block `<FormStudio aksi={X} …>`: X is a server action that takes the form's state and returns it
- *           (`(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk>`), and its refusals come back through `tolakBentuk` with ONE
- *           named allow-list of the typed field names it may return; that allow-list is EXACTLY the form's visible typed fields
- *           (so the author loses nothing they typed and gets nothing back they did not), holds NO hidden id (the page's own hidden
- *           inputs of that form) and no secret by name; the converted actions log no typed value; a failure nobody named still
- *           redirects with its reference, never as state; the form is `noValidate` (FormStudio) and the response a POST of a
- *           server action, drawn by a page that holds no state. Plants: a hidden id added to an allow-list, a secret name added,
- *           a visible field left out, a console call carrying the form data added, the redirect of an unnamed failure turned
- *           into state.
+ *   S1-F01  every Studio form `<FormStudio aksi={X} …>`: X is a plain server action (`(fd: FormData): Promise<void>`), no Studio action or
+ *           component takes the foundation's value return (tolakBentuk, useBentuk), no `back(` / `redirect(` / `kembaliKoreksi(` /
+ *           `alamatSoal(` call in a converted action carries a typed value (no `str(fd`, no `fd.get`), and the field NAMES a refusal may
+ *           carry are a CLOSED list per form: the names the action can emit are exactly the expected ones, the page reads them back against
+ *           the same closed list (hasilBidang), and each is a visible field of its form and no hidden id. queryHasil, executed with a canary in
+ *           every field of a form, carries none of them, and drops a name of another shape. Plants: a name added to an action, to a page's
+ *           list, a typed value into a redirect, the foundation's return put back, a name that is a hidden id.
+ *   S1-F02  the pre-checks that stay (a decision or reason the form does not offer, a rule's missing course, title and number) are read before
+ *           the database is asked, with the rpc still called after them; the reasons and notes have NONE (the rpc's own codes name their
+ *           field). Plants: a pre-check moved after the rpc, removed; a length pre-check added to a reason.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
+import { queryHasil } from "../src/lib/galat-kontrak";
 
-const RAHASIA = /pass|sandi|(^|[_-])pin($|[_-])|secret|rahasia|token|otp|recovery|pulih|kartu|kode_?sekali|one_?time/i;
-const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? walk(f) : /\.tsx$/.test(n) ? [f] : []; });
+const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? walk(f) : /\.tsx?$/.test(n) ? [f] : []; });
 
-type Blok = { aksi: string; berkas: string; tampak: string[]; tersembunyi: string[] };
-/** every FormStudio block of the Studio pages and components: its action, its visible typed fields and its hidden inputs */
+/** the field names each converted action may put in an address (the closed lists), and the page's section of each */
+export const NAMA_DITERIMA: Record<string, string[]> = {
+  moveReleaseAction: ["release"],
+  grantDistributionAction: ["institution"],
+  withdrawDistributionAction: ["distribusi"],
+  recordIntegrityReviewAction: ["keputusan"],
+  recordQuestionHealthReviewAction: ["keputusan"],
+  tolakKoreksiAksi: ["alasan"],
+  tutupLaporanKunciAksi: ["sebab"],
+  saveDefinitionAction: ["course", "judul", "jumlah", "keselamatan"],
+  tulisCatatanAksi: ["isi"],
+};
+
+type Blok = { aksi: string; berkas: string; tampak: string[]; tersembunyi: string[]; daftarHalaman: string[] };
 export function blokForm(sumber: Record<string, string>): Blok[] {
   const out: Blok[] = [];
   for (const [berkas, src] of Object.entries(sumber)) {
@@ -32,81 +41,78 @@ export function blokForm(sumber: Record<string, string>): Blok[] {
       const b = m[0];
       const tersembunyi = [...b.matchAll(/<input[^>]*type="hidden"[^>]*name="([^"]+)"/g), ...b.matchAll(/<input[^>]*name="([^"]+)"[^>]*type="hidden"/g)].map((x) => x[1]!);
       const tampak = [...b.matchAll(/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
-      out.push({ berkas, aksi: m[1]!, tampak, tersembunyi });
+      const daftarHalaman = [...b.matchAll(/hasilBidang\([^,]+,\s*"[^"]+",\s*\[([^\]]*)\]/g)].flatMap((x) => [...x[1]!.matchAll(/"([^"]+)"/g)].map((y) => y[1]!));
+      out.push({ berkas, aksi: m[1]!, tampak, tersembunyi, daftarHalaman });
     }
   }
   return out;
 }
 
-/** the allow-list of one converted action: the const list its tolakBentuk calls are given */
-export function daftarAksi(actions: string, aksi: string): { nama: string[]; masalah: string[] } {
-  const masalah: string[] = [];
-  const a = actions.indexOf(`export async function ${aksi}(`);
-  if (a < 0) return { nama: [], masalah: [`${aksi} is not an exported action of the Studio action files`] };
-  const badan = actions.slice(a, actions.indexOf("\n}\n", a));
-  if (!new RegExp(`export async function ${aksi}\\(prev: HasilBentuk, fd: FormData\\): Promise<HasilBentuk>`).test(actions.slice(a, a + 200))) masalah.push(`${aksi} does not take and return the form's state`);
-  const pakai = [...badan.matchAll(/tolakBentuk\(prev, fd, (\w+)/g)].map((m) => m[1]!);
-  if (pakai.length === 0) masalah.push(`${aksi} returns no refusal as the form's state`);
-  const unik = [...new Set(pakai)];
-  if (unik.length > 1) masalah.push(`${aksi} uses ${unik.length} different allow-lists`);
-  const m = new RegExp(`const ${unik[0] ?? "?"}\\s*(?::[^=]+)?=\\s*(\\[[^\\]]*\\])`).exec(actions);
-  const nama = m ? [...m[1]!.matchAll(/"([^"]+)"/g)].map((x) => x[1]!) : [];
-  if (!m) masalah.push(`${aksi}'s allow-list is not a readable const list`);
-  if (/console\.[a-z]+\([^)]*\b(fd|alasan|catatan|isi)\b/.test(badan)) masalah.push(`${aksi} logs what was typed`);
-  if (!/\b(pulang|back|kembaliKoreksi|redirect)\(/.test(badan)) masalah.push(`${aksi} has no redirect for a failure nobody named and for success`);
-  return { nama, masalah };
+const badan = (src: string, nama: string) => { const a = src.indexOf(`export async function ${nama}(`); return a < 0 ? "" : src.slice(a, src.indexOf("\n}\n", a)); };
+
+/** the names an action can put in an address: its `back(…, "name")`, `bidang: "name"`, `redirect(…bidang=name…)` and the values of its BIDANG_* maps */
+function namaAksi(actions: string, aksi: string): string[] {
+  const b = badan(actions, aksi);
+  const nama = new Set<string>();
+  for (const m of b.matchAll(/\b(?:back|pulang)\([^;]*?,\s*"([A-Za-z_]+)"\);/g)) nama.add(m[1]!);
+  for (const m of b.matchAll(/bidang(?:Def)?[:=]\s*"([A-Za-z_]+)"/g)) nama.add(m[1]!);
+  for (const m of b.matchAll(/\? "([A-Za-z_]+)"/g)) if (/bidang/i.test(b.slice(Math.max(0, m.index! - 160), m.index!))) nama.add(m[1]!);
+  for (const m of b.matchAll(/bidang=([A-Za-z_]+)/g)) nama.add(m[1]!);
+  const peta = /BIDANG_[A-Z_]+/.exec(b)?.[0];
+  if (peta) { const d = new RegExp(`const ${peta}[^=]*=\\s*\\{([^}]*)\\}`).exec(actions); if (d) for (const m of d[1]!.matchAll(/:\s*"([A-Za-z_]+)"/g)) nama.add(m[1]!); }
+  return [...nama].sort();
 }
 
-/** the problems of the converted forms, as text */
 export function periksaBentukStudio(sumber: Record<string, string>, actions: string): string[] {
   const salah: string[] = [];
   const blok = blokForm(sumber);
-  if (blok.length < 4) salah.push(`only ${blok.length} converted form(s) found`);
+  if (blok.length < 11) salah.push(`only ${blok.length} Studio form(s) found`);
+  for (const [berkas, src] of Object.entries(sumber)) {
+    if (/\b(tolakBentuk|useBentuk|HasilBentuk)\b/.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ""))) salah.push(`${berkas} takes the foundation's value return`);
+  }
+  if (/\b(tolakBentuk|HasilBentuk)\b/.test(actions.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ""))) salah.push("a Studio action file takes the foundation's value return");
   const perAksi = new Map<string, Blok[]>();
   for (const b of blok) perAksi.set(b.aksi, [...(perAksi.get(b.aksi) ?? []), b]);
-  for (const [aksi, bs] of perAksi) {
-    const { nama, masalah } = daftarAksi(actions, aksi);
-    salah.push(...masalah);
-    const tampak = [...new Set(bs.flatMap((b) => b.tampak))].sort();
-    const sembunyi = new Set(bs.flatMap((b) => b.tersembunyi));
-    if (JSON.stringify([...nama].sort()) !== JSON.stringify(tampak)) salah.push(`${aksi}: the allow-list (${nama.join(", ")}) is not exactly the form's visible typed fields (${tampak.join(", ")})`);
-    for (const n of nama) {
-      if (sembunyi.has(n)) salah.push(`${aksi}: the allow-list returns «${n}», a hidden field of the form`);
-      if (RAHASIA.test(n)) salah.push(`${aksi}: the allow-list returns «${n}», a secret by name`);
+  for (const [aksi, harap] of Object.entries(NAMA_DITERIMA)) {
+    const bs = perAksi.get(aksi) ?? [];
+    if (bs.length === 0 && aksi !== "tutupLaporanKunciAksi") salah.push(`${aksi} has no FormStudio block`);
+    if (!new RegExp(`export async function ${aksi}\\(fd: FormData\\): Promise<void>`).test(actions)) salah.push(`${aksi} is not a plain server action (fd): Promise<void>`);
+    const dipakai = namaAksi(actions, aksi);
+    if (JSON.stringify(dipakai) !== JSON.stringify([...harap].sort())) salah.push(`${aksi} may put the names [${dipakai.join(", ")}] in an address; the closed list is [${harap.join(", ")}]`);
+    const body = badan(actions, aksi);
+    for (const m of body.matchAll(/\b(?:back|redirect|kembaliKoreksi|alamatSoal)\(([^;]*);/g)) {
+      if (/\bstr\(fd|\bfd\.get\(/.test(m[1]!)) salah.push(`${aksi}: an address carries a typed value: ${m[0].slice(0, 70)}`);
+    }
+    for (const b of bs) {
+      for (const n of b.daftarHalaman) {
+        if (!harap.includes(n) && !b.tampak.includes(n)) salah.push(`${b.berkas}: the page lists the name «${n}» for ${aksi}, outside the closed list`);
+        if (!b.tampak.includes(n)) salah.push(`${b.berkas}: «${n}» is not a visible field of its form`);
+        if (b.tersembunyi.includes(n)) salah.push(`${b.berkas}: «${n}» is a hidden id of its form`);
+      }
     }
   }
   return salah;
 }
 
-/** the pre-checks of the release and distribution actions, in their source */
+/** the pre-checks that stay, and the reasons and notes that have none */
 export function periksaPraPeriksa(actions: string, lib: string): string[] {
   const salah: string[] = [];
-  const badan = (nama: string) => { const a = actions.indexOf(`export async function ${nama}(`); return a < 0 ? "" : actions.slice(a, actions.indexOf("\n}\n", a)); };
-  const sebelumRpc = (nama: string, pola: RegExp, rpc: string) => {
-    const b = badan(nama), i = b.search(pola), j = b.indexOf(`rpc("${rpc}"`);
+  const sebelum = (nama: string, pola: RegExp, rpc: string) => {
+    const b = badan(actions, nama), i = b.search(pola), j = b.indexOf(`rpc("${rpc}"`);
     if (i < 0) salah.push(`${nama}: the pre-check ${pola} is missing`);
     else if (j < 0) salah.push(`${nama}: the rpc ${rpc} is no longer called (the database's own check is the last line)`);
     else if (i > j) salah.push(`${nama}: the pre-check ${pola} runs after the database is asked`);
   };
-  sebelumRpc("moveReleaseAction", /if \(!release\) return tolakBentuk\(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "release"\);/, "move_learning_assignment_release");
-  sebelumRpc("moveReleaseAction", /if \(alasan === ""\) return tolakBentuk\(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan"\);/, "move_learning_assignment_release");
-  sebelumRpc("grantDistributionAction", /if \(!release\) return tolakBentuk\(prev, fd, NAMA_BERI_IZIN, "ACTION_INPUT_INVALID", "release"\);/, "grant_release_distribution");
-  sebelumRpc("grantDistributionAction", /if \(!institution\) return tolakBentuk\(prev, fd, NAMA_BERI_IZIN, "ACTION_INPUT_INVALID", "institution"\);/, "grant_release_distribution");
-  sebelumRpc("withdrawDistributionAction", /if \(str\(fd, "alasan"\) === ""\) return tolakBentuk\(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan"\);/, "withdraw_release_distribution");
-  sebelumRpc("recordIntegrityReviewAction", /if \(!\(KEPUTUSAN_INTEGRITAS as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)\) return tolakBentuk\(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan"\);/, "record_integrity_review");
-  sebelumRpc("recordQuestionHealthReviewAction", /if \(!\(KEPUTUSAN_KESEHATAN as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)\) return tolakBentuk\(prev, fd, NAMA_TINJAUAN_KESEHATAN, "ACTION_INPUT_INVALID", "keputusan"\);/, "record_question_health_review");
-  sebelumRpc("tutupLaporanKunciAksi", /if \(!\(TUTUP as readonly string\[\]\)\.includes\(sebab\)\) return tolakBentuk\(prev, fd, NAMA_TUTUP, "ACTION_INPUT_INVALID", "sebab"\);/, "kunci_laporan_tolak");
-  sebelumRpc("saveDefinitionAction", /if \(!existing && !course\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "course"\);/, "save_assessment_definition");
-  sebelumRpc("saveDefinitionAction", /if \(!existing && str\(fd, "judul"\) === ""\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul"\);/, "save_assessment_definition");
-  sebelumRpc("saveDefinitionAction", /if \(!existing && num\(fd, "jumlah"\) === null\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "jumlah"\);/, "save_assessment_definition");
-  // the two refusals whose own code names one field, drawn by that field, and only for the form that has the field (a row has no safety field)
-  const def = badan("saveDefinitionAction");
-  if (!/kode === "DEFINITION_MIX_TOTAL" && \(!existing \|\| num\(fd, "jumlah"\) !== null\)\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, kode, "jumlah"\)/.test(def)) salah.push("saveDefinitionAction: the mix refusal is not drawn by its number-of-questions field");
-  if (!/kode === "DEFINITION_SAFETY_OVER" && !existing\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, kode, "keselamatan"\)/.test(def)) salah.push("saveDefinitionAction: the safety refusal is not drawn by its field (for the new-rule form only)");
-  sebelumRpc("tulisCatatanAksi", /if \(panjang < 1 \|\| panjang > 1000 \|\| \/\[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F\]\/\.test\(tulis\)\) return tolakBentuk\(prev, fd, NAMA_CATATAN, "NOTE_TEXT_INVALID", "isi"\);/, "catatan_peninjau_tulis");
-  if (!/if \(kode === "NOTE_TEXT_INVALID"\) return tolakBentuk\(prev, fd, NAMA_CATATAN, kode, "isi"\);/.test(badan("tulisCatatanAksi"))) salah.push("tulisCatatanAksi: the database's own NOTE_TEXT_INVALID is not drawn by the note's field");
-  sebelumRpc("tolakKoreksiAksi", /if \(panjang < 10 \|\| panjang > 300\) return tolakBentuk\(prev, fd, NAMA_TOLAK_KOREKSI, "CORRECTION_REASON_REQUIRED", "alasan"\);/, "tolak_koreksi_kunci");
-  if (!/"ACTION_INPUT_INVALID:alasan": "studio\.terbitan\.kode\.release_move_reason_required"/.test(lib)) salah.push("a blank reason on a move is not drawn with Daisy's sentence");
+  sebelum("recordIntegrityReviewAction", /KEPUTUSAN_INTEGRITAS as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)/, "record_integrity_review");
+  sebelum("recordQuestionHealthReviewAction", /KEPUTUSAN_KESEHATAN as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)/, "record_question_health_review");
+  sebelum("saveDefinitionAction", /if \(!existing && !course\) back\("\/studio\/definisi", "definisi", KURANG, fd, "course"\);/, "save_assessment_definition");
+  sebelum("saveDefinitionAction", /if \(!existing && str\(fd, "judul"\) === ""\) back\("\/studio\/definisi", "definisi", KURANG, fd, "judul"\);/, "save_assessment_definition");
+  sebelum("saveDefinitionAction", /if \(!existing && num\(fd, "jumlah"\) === null\) back\("\/studio\/definisi", "definisi", KURANG, fd, "jumlah"\);/, "save_assessment_definition");
+  for (const a of ["moveReleaseAction", "grantDistributionAction", "withdrawDistributionAction"]) {
+    if (/alasan"\)\s*(===|\.length|<|>)|\[\.\.\.str\(fd, "alasan"\)\]/.test(badan(actions, a))) salah.push(`${a}: the reason has a pre-check (the rpc keeps the rule)`);
+  }
+  if (/\[\.\.\.str\(fd, "alasan"\)\]|alasanKembaliSah|alasanTerisi/.test(actions)) salah.push("a reason is length-checked before the database is asked");
+  void lib;
   return salah;
 }
 
@@ -119,6 +125,47 @@ function bacaSumber(root: string): { sumber: Record<string, string>; actions: st
 
 export const s1BentukTests: SelfTest[] = [
   {
+    id: "S1-F01",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const { sumber, actions } = bacaSumber(repoRoot);
+      const nyata = periksaBentukStudio(sumber, actions);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      // the transport, executed: a canary in every field of a form is in no address, and a name of another shape is dropped
+      const CANARY = "KANARI-7f3a91";
+      const fd = new FormData();
+      for (const n of ["alasan", "catatan", "isi", "judul", "sebab", "release", "institution", "distribusi", "course"]) fd.set(n, `${CANARY}-${n}`);
+      fd.set("baris", "0c0c0c0c-1111-2222-3333-444444444444"); fd.set("hal", "2");
+      const q = queryHasil("koreksi", { ok: false, kode: "ACTION_INPUT_INVALID" }, fd, "release").toString();
+      c.expect(!q.includes(CANARY) && q.includes("bidang=release"), `the address carries a typed value, or not the field's name: ${q}`);
+      c.expect(!queryHasil("koreksi", { ok: false, kode: "ACTION_INPUT_INVALID" }, fd, `x${CANARY} y`).toString().includes("bidang="), "a name of another shape is carried");
+      c.expect(!queryHasil("koreksi", { ok: true }, fd, "release").toString().includes("bidang="), "a success carries a field name");
+      const tanam: Array<[string, "actions" | "sumber", string, string]> = [
+        ["a name added to an action", "actions", 'back("/studio/kanonik", "izin-beri", h, undefined, bidang)', 'back("/studio/kanonik", "izin-beri", h, undefined, "alasan")'],
+        ["a typed value into a redirect", "actions", 'back("/studio/kanonik", "izin-tarik", h, undefined, bidang)', 'back("/studio/kanonik", "izin-tarik", { ...h, kode: str(fd, "alasan") as never }, undefined, bidang)'],
+        ["the foundation's return put back", "actions", "import { alasanKembaliSah", "import { tolakBentuk } from \"@/lib/bentuk\"; import { alasanKembaliSah"],
+        ["a typed value in an address of the note", "actions", 'redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar,', 'redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: str(fd, "isi"), catatan: sasaran, ref, jangkar,'],
+      ];
+      for (const [kata, onde, dari, ke] of tanam) {
+        if (onde === "actions") {
+          if (!actions.includes(dari)) { if (kata === "the foundation's return put back") { c.expect(periksaBentukStudio(sumber, actions + '\nimport { tolakBentuk } from "@/lib/bentuk";').length > 0, `plant not caught: ${kata}`); continue; } throw new Error(`PLANT_MISSED: ${kata}`); }
+          c.expect(periksaBentukStudio(sumber, actions.split(dari).join(ke)).length > 0, `plant not caught: ${kata}`);
+        }
+      }
+      // a page that lists a name outside the closed list, and a hidden id offered as a field name
+      const kanonik = "src/app/studio/kanonik/page.tsx";
+      const dari = '"izin-tarik", ["distribusi", "alasan"], s)';
+      if (!sumber[kanonik]!.includes(dari)) throw new Error("PLANT_MISSED: page list");
+      c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.split(dari).join('"izin-tarik", ["distribusi", "alasan", "release"], s)') }, actions).length > 0, "plant not caught: a name added to a page's list");
+      const tarik = '<FormStudio aksi={withdrawDistributionAction}';
+      if (!sumber[kanonik]!.includes(tarik)) throw new Error("PLANT_MISSED: hidden id");
+      c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.replace(tarik, tarik.replace(">", "")).replace('className="pin-baris-aksi">\n              <PilihStudio nama="distribusi"', 'className="pin-baris-aksi">\n              <input type="hidden" name="alasan" value="x" />\n              <PilihStudio nama="distribusi"') }, actions).length > 0, "plant not caught: a name that is a hidden id");
+      return c.verdict("reads every FormStudio block of the Studio pages, the Studio action files and the shared query: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red");
+    },
+  },
+  {
     id: "S1-F02",
     requires: [],
     run: async ({ repoRoot }) => {
@@ -129,47 +176,15 @@ export const s1BentukTests: SelfTest[] = [
       c.expect(nyata.length === 0, nyata.join("; "));
       if (nyata.length > 0) return c.verdict("");
       const tanam: Array<[string, string, string]> = [
-        ["the reason pre-check removed", '  if (alasan === "") return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan");\n', ""],
-        ["the reason named by the wrong field", 'return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan");', 'return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "release");'],
-        ["the dismissal pre-check removed", '  if (!(TUTUP as readonly string[]).includes(sebab)) return tolakBentuk(prev, fd, NAMA_TUTUP, "ACTION_INPUT_INVALID", "sebab");\n', ""],
-        ["the new rule's blank title reaches the database", '  if (!existing && str(fd, "judul") === "") return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul");\n', ""],
-        ["the safety refusal drawn on a row that has no such field", 'kode === "DEFINITION_SAFETY_OVER" && !existing', 'kode === "DEFINITION_SAFETY_OVER"'],
-        ["the note's length rule read after the database", '  if (panjang < 1 || panjang > 1000 || /[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/.test(tulis)) return tolakBentuk(prev, fd, NAMA_CATATAN, "NOTE_TEXT_INVALID", "isi");\n', ""],
-        ["the withdrawal pre-check moved after the database", '  if (str(fd, "alasan") === "") return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan");\n', ""],
-        ["the rpc no longer called", 'supabase.rpc("grant_release_distribution"', 'supabase.rpc("grant_release_distributionx"'],
-        ["the key-decline range loosened", "if (panjang < 10 || panjang > 300)", "if (panjang < 1 || panjang > 3000)"],
-        ["the decision pre-check removed", 'if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) return tolakBentuk(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan");', ""],
+        ["the decision pre-check removed", 'if (!(KEPUTUSAN_INTEGRITAS as readonly string[]).includes(str(fd, "keputusan"))) {', 'if (false) {'],
+        ["the title pre-check removed", '  if (!existing && str(fd, "judul") === "") back("/studio/definisi", "definisi", KURANG, fd, "judul");\n', ""],
+        ["a length pre-check added to a reason", 'export async function withdrawDistributionAction(fd: FormData): Promise<void> {', 'export async function withdrawDistributionAction(fd: FormData): Promise<void> {\n  if (str(fd, "alasan") === "") back("/studio/kanonik", "izin-tarik", KURANG, fd, "alasan");'],
       ];
       for (const [kata, dari, ke] of tanam) {
         if (!actions.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
         c.expect(periksaPraPeriksa(actions.replace(dari, ke), lib).length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("reads the release and distribution actions and the Studio library: a blank reason on a release move, a blank target, a blank school and a blank withdrawal reason are each returned as ACTION_INPUT_INVALID by their field from the typed input alone, before the database is asked and with the rpc still called after it; a blank move reason is drawn with Daisy's own sentence; four plants (a pre-check removed, named by the wrong field, a pre-check removed from the withdrawal, the rpc no longer called) are each red");
-    },
-  },
-  {
-    id: "S1-F01",
-    requires: [],
-    run: async ({ repoRoot }) => {
-      const c = new Checks();
-      const { sumber, actions } = bacaSumber(repoRoot);
-      const nyata = periksaBentukStudio(sumber, actions);
-      c.expect(nyata.length === 0, nyata.join("; "));
-      if (nyata.length > 0) return c.verdict("");
-      const blok = blokForm(sumber);
-      c.expect(blok.some((b) => b.aksi === "moveReleaseAction") && blok.some((b) => b.aksi === "grantDistributionAction") && blok.some((b) => b.aksi === "withdrawDistributionAction"), "the release and distribution forms are not all on the foundation");
-      const tanam: Array<[string, string, string]> = [
-        ["a hidden id added to an allow-list", 'const NAMA_PINDAH = ["release", "alasan"] as const;', 'const NAMA_PINDAH = ["release", "alasan", "assignment"] as const;'],
-        ["a secret name added", 'const NAMA_TARIK_IZIN = ["distribusi", "alasan"] as const;', 'const NAMA_TARIK_IZIN = ["distribusi", "alasan", "token"] as const;'],
-        ["a hidden mark added to the rule allow-list", '"komposisi_SULIT", "acak", "jeda", "luring",\n] as const;', '"komposisi_SULIT", "acak", "jeda", "luring", "jeda_ada",\n] as const;'],
-        ["a visible field left out", 'const NAMA_BERI_IZIN = ["release", "institution", "alasan"] as const;', 'const NAMA_BERI_IZIN = ["release", "alasan"] as const;'],
-        ["the form data logged", "  const distribution = uuidOrNull(str(fd, \"distribusi\"));\n  if (!distribution) return tolakBentuk(prev, fd, NAMA_TARIK_IZIN", "  console.log(fd);\n  const distribution = uuidOrNull(str(fd, \"distribusi\"));\n  if (!distribution) return tolakBentuk(prev, fd, NAMA_TARIK_IZIN"],
-      ];
-      for (const [kata, dari, ke] of tanam) {
-        if (!actions.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
-        c.expect(periksaBentukStudio(sumber, actions.replace(dari, ke)).length > 0, `plant not caught: ${kata}`);
-      }
-      return c.verdict("reads every FormStudio block of the Studio pages and the Studio action files: each form's action takes the form's state and returns it, its refusals come back through tolakBentuk with one named allow-list that is exactly the form's visible typed fields, holds none of the form's hidden ids and no secret by name, and the converted actions log nothing typed; four plants (a hidden id added, a secret name added, a visible field left out, the form data logged) are each red");
+      return c.verdict("reads the Studio action files (source): the pre-checks that stay (a decision the form does not offer, a rule's missing course, title and number) come before the database is asked with the rpc still called after them, and the reasons of a move, a grant and a withdrawal have none; three plants are each red");
     },
   },
 ];

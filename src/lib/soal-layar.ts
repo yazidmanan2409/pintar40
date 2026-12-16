@@ -20,6 +20,8 @@ export type AlamatSoal = {
   ubah?: string; tambah?: string; kunci?: string; langkah?: string; jangkar?: string;
   /** C2w: the note form the address opens, the answer's code and the note it is about («<item>:<label>») */
   catatan?: string; c2h?: "ok" | "gagal"; c2?: string; c2s?: string;
+  /** S1: the NAME of the field a refusal is about (the form's closed list), never a typed value */
+  bidang?: string;
 };
 export function alamatSoal(course: string, q: AlamatSoal): string {
   const p = new URLSearchParams();

@@ -6,7 +6,7 @@ import { currentLocale } from "@/lib/locale";
 import Kosong from "@/components/Kosong";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { button, card, field, kataStudio, label, outcomeLine, short, studioInstitutions, tabSaya } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, short, studioInstitutions, tabSaya } from "../_lib";
 import { recordQuestionHealthReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
 import FormStudio, { PilihStudio, TeksStudio } from "@/components/studio/FormStudio";
@@ -218,7 +218,7 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
                   </p>
                 ) : null}
                 {pilihan.length > 0 && sehatDi.has(i.institution_id) ? (
-                  <FormStudio aksi={recordQuestionHealthReviewAction} awalan={`kesehatan-${i.id}`} locale={locale} id={`kesehatan-${i.id}`} className="pin-baris-aksi">
+                  <FormStudio aksi={recordQuestionHealthReviewAction} awalan={`kesehatan-${i.id}`} hasil={hasilBidang(sp, "kesehatan", ["keputusan"], s, { baris: i.id })} id={`kesehatan-${i.id}`} className="pin-baris-aksi">
                     <input type="hidden" name="soal" value={i.id} />
                     <PilihStudio nama="keputusan" label={s("studio.bank.kesehatan")} kelasLabel={label} kelas={field} awal={pilihan[0]}
                       pilihan={pilihan.map((p) => ({ nilai: p, teks: s(LABEL_TINJAUAN[p]) }))} />

@@ -9,7 +9,6 @@ import type { HleEvent } from "@/lib/hle";
 import { URUTAN_BLOK, blokCatatan, catatanKiniDi, type Catatan } from "@/lib/catatan-kontrak";
 import { tulisCatatanAksi } from "@/app/studio/soal-actions";
 import FormStudio, { TeksStudio } from "@/components/studio/FormStudio";
-import type { Locale } from "@/lib/hle";
 
 import { isi } from "@/lib/isi";
 /**
@@ -36,8 +35,8 @@ import { isi } from "@/lib/isi";
 type S = (k: HleEvent) => string;
 export type FormCatatan = {
   course: string; pelajaran: number; pemilik: string;
-  /** the reader's language, for the refusal the form says by its field */
-  locale: Locale;
+  /** S1: the refusal is about the note's own field (the address names it); the form says it there, not as a line above */
+  bidang: boolean;
   /** the option whose form the address opened, and a refusal said to it */
   buka: string | null; galat: string | null;
   /** the option a save was just made on */
@@ -117,13 +116,13 @@ export default function CatatanPeninjau({ s, mode, item, label, catatan, day, fo
                 <Fragment key={bagian}>
             {form && form.tersimpan === b.label ? <BarisHasil nada="ok">{s("studio.catatan.tersimpan")}</BarisHasil> : null}
             {form && formIni ? (
-              <FormStudio aksi={tulisCatatanAksi} awalan={formId} locale={form.locale} kamus="catatan" id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
+              <FormStudio aksi={tulisCatatanAksi} awalan={formId} hasil={form.bidang && form.galat ? { bidang: "isi", kalimat: form.galat } : null} id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
                 <input type="hidden" name="course" value={form.course} />
                 <input type="hidden" name="pelajaran" value={String(form.pelajaran)} />
                 <input type="hidden" name="item" value={item} />
                 <input type="hidden" name="opsi" value={b.label} />
                 {diganti ? <input type="hidden" name="menggantikan" value={diganti.id} /> : null}
-                {form.galat ? <BarisHasil nada="gagal">{form.galat}</BarisHasil> : null}
+                {form.galat && !form.bidang ? <BarisHasil nada="gagal">{form.galat}</BarisHasil> : null}
                 <TeksStudio nama="isi" textarea rows={4} maxLength={1000} kelasLabel="pin-label" kelas="pin-input pin-alasan-isian"
                   label={isi(s("studio.catatan.label"), { label: b.label })}
                   hint={{ id: `${formId}-petunjuk`, teks: <>{s("studio.catatan.petunjuk")}{diganti ? <> {s("studio.catatan.petunjuk_ganti")}</> : null}</> }} />

@@ -494,7 +494,7 @@ export function asalHasil(v: unknown): string | null {
   return typeof v === "string" && ASAL_HASIL.test(v) ? v : null;
 }
 
-export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSearchParams {
+export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?: string): URLSearchParams {
   const q = new URLSearchParams({ bagian, hasil: h.ok ? "ok" : "gagal" });
   const asal = asalHasil(fd?.get("asal"));
   if (asal) q.set("asal", asal);
@@ -506,6 +506,8 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSear
     if (/^hal(_[a-z]+)?$/.test(k) && typeof v === "string" && /^[1-9]\d{0,4}$/.test(v)) q.set(k, v);
   }
   if (h.kode) q.set("kode", h.kode);
+  // S1: the NAME of the field a refusal is about (the form's own closed list; a name of another shape is dropped): never a typed value
+  if (!h.ok && bidang && /^[A-Za-z][A-Za-z_]{0,23}$/.test(bidang)) q.set("bidang", bidang);
   if (h.ok && typeof h.n === "number" && Number.isFinite(h.n)) q.set("n", String(Math.trunc(h.n)));
   if (!h.ok && h.ref) q.set("ref", h.ref);
   if (!h.ok && h.masalah?.length) {
@@ -515,7 +517,7 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSear
   return q;
 }
 
-export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string };
+export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bidang?: string };
 
 /**
  * The query read back, trusting nothing: a code it does not know, a reference
