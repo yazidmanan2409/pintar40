@@ -9687,7 +9687,7 @@
     {
       "id": "S1-K01",
       "runner": "static",
-      "proves": "AR-79 S1 (Daisy's ARS1 words, Sharon's ruling), selftest/s1-kata.test.ts reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English: the accepted-draft line, the key-correction page's \u00abpengerjaan\u00bb and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says \u00absesi\u00bb and no singular English form says \u00absittings\u00bb; three plants are each red"
+      "proves": "AR-79 S1 (Daisy's ARS1 words, Sharon's ruling), selftest/s1-kata.test.ts reads the copy table src/lib/hle.ts (the eleven texts, Indonesian and English: the accepted-draft line, the key-correction page's \u00abpengerjaan\u00bb and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says \u00absesi\u00bb and no singular English form says \u00absittings\u00bb; three plants are each red"
     },
     {
       "id": "S1-K02",
@@ -9766,6 +9766,11 @@
       "id": "S1-F03",
       "runner": "static",
       "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormStudio and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
+    },
+    {
+      "id": "S1-F04",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon S1-r1, R1), selftest/s1-render.test.ts executes queryHasil twenty times for the same refusal and reads the source of src/components/studio/FormStudio.tsx: every address carries its own six-character mark that is not typed text, the form forgets the fields changed since the last answer when the mark changes, its focus effect depends on the mark and the line is keyed to the answer; four plants are each red"
     }
   ]
 }
