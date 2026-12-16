@@ -4833,3 +4833,6 @@ Second Eye reported his own defect: resolving the merge conflict in selftest/man
 
 ### 16 Dec 09:04Z · Policy 7 draft reviewed (Sharon)
 Sharon reviewed the restricted recovery draft r2: her edits are in as meant and nothing in it is unsafe; five further additions and the owner's two points go into the next revision, which she reads in full. Detail held by message only. She agrees that Pete's handover PR is built as one commit on main; no commit message, PR text or README line describes the earlier draft. S1: R1 prevention ships only with a test through the real component, otherwise it is dropped.
+
+### 16 Dec 09:16Z · Logging inventory unit proposed (Sharon)
+Sharon proposes a small mechanical unit after S1: the same shared logging helper applied to the remaining logging sites in src (about twenty), with one app-wide static test and an allow-list that starts empty; the account activation route first, as the most sensitive path. Proposed order: S1, then this unit, then S2a (which starts with the helper). It changes the agreed unit sequence, so Bob brings it to the owner as a recommendation at restart; no change to S1's scope. Open for Second Eye before FINAL: why the selftest contract check did not flag the test missing from the manifest; if that gap is real, its guard goes into S1's head.
