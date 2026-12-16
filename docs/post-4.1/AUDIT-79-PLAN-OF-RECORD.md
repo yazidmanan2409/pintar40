@@ -4953,3 +4953,6 @@ Owner: count every built unit. Sixteen units: P1 W1 F1 H1 K1 M1 S1 CI-T3 L1 (don
 
 ### 17 Dec 23:40Z · L2 spec ready; one finding withdrawn (Sharon)
 L2 spec: Sharon record 9ccc560d. Finding L2-F1 (address segment to the log) withdrawn: every /belajar/[tugas]/ page runs the ownership guard first, before any database call. L2 now: the penugasan field in mulaiAsesmen (Low, log only), the closed engine message (empties L1-N01 allow-list), and the three contract tokens read from the message. No migration, no words. S2a commits 1b26613d (wrapper and field allow-list, accepted as one commit) and 23fadc8b (release-move fix) on ar79/s2a-konfigurasi, not frozen; Sharon rulings a20141c2.
+
+### 17 Dec 23:45Z · Docs trim merged (Bob)
+PR #96: ci 49927010830 success 19/19 attempt 1; fresh check head 73bed196, main ef43813b, clean, docs only. Pinned merge → main 62911280. Sharon asked for the post-merge identifier grep and re-read of three records. Main push ci on ef43813b (49926916279) still running.
