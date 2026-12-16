@@ -248,6 +248,7 @@ import { s1TerbitTests } from "./s1-terbit.test";
 import { s1IsianTests } from "./s1-isian.test";
 import { s1AksiTests } from "./s1-aksi.test";
 import { s1NologTests } from "./s1-nolog.test";
+import { s1RenderTests } from "./s1-render.test";
 import { ciT2Tests } from "./ci-t2.test";
 import { m1RingkasTests } from "./m1-ringkas.test";
 import { h1PagarTests } from "./h1-pagar.test";
@@ -2510,6 +2511,7 @@ export const staticTests: SelfTest[] = [
   ...s1IsianTests,
   ...s1AksiTests,
   ...s1NologTests,
+  ...s1RenderTests,
   ...ciT2Tests,
   ...m1RingkasTests,
   ...h1PagarTests,

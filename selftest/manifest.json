@@ -9761,6 +9761,11 @@
       "id": "CIT2-T01",
       "runner": "static",
       "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads selftest/run.ts and the CI selftest job in .github/workflows/ci.yml and runs the helper in selftest/waktu.ts: with SELFTEST_TIMING_FILE set, one JSON line is written per test (exactly id, kind, ms, runner, status), per section (db, build, static, app, total) and one header; unset, nothing is written; a write to a missing folder is dropped without error; the result line each test adds is unchanged; the CI job sets the file and uploads that file alone, whatever the result; seven plants are each red. Instrumentation only, no results or tests changed"
+    },
+    {
+      "id": "S1-F03",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormStudio and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
     }
   ]
 }
