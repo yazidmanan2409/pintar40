@@ -72,7 +72,7 @@ Counts (rows 1–28 of the table, by my reading): 9 are buttons with hidden fiel
 
 - **The ratchet entry** (`selftest/arc-lokal.test.ts:35`): `"src/app/studio/_lib.ts": { jumlah: 1, pemilik: "S1 (the unused reader s at line 20 and the date helpers that default to id)" }`. `h1-judul.test.ts` imports `MASIH_ADA` only to assert `src/app/layout.tsx` is not on it. S1's acceptance removes the `_lib.ts` entry (the list only shrinks).
 - **`_lib.ts:20` `export const s = (event) => t(event, "staff")`** (Indonesian whatever the reader chose): **no file imports it** (grep over `src` and `selftest`): it can go.
-- **`when(iso, locale = "id", zona?)`** (`_lib.ts:125`) and **`outcomeLine(q, locale = "id")`** (`_lib.ts:115`): the callers that do not pass the locale draw Indonesian dates for an English reader. By reading: `paket/[course]/page.tsx` lines 312, 576 (`when(iso)`), 707, 719, 735, 794, 802, and `components/studio/SoalKerja.tsx:414`. All other callers (integritas, kanonik, tinjau, kunci, definisi, unggah, bank) pass `locale`. These are not flagged by the ratchet's scanner (it counts only the reader at `_lib.ts:20`), so «1» is the count it knows, and **eight call sites are on the same finding by my reading**; none has a zone either (a school's zone is read for the other pages through `zonaStudio`).
+- **`when(iso, locale = "id", zona?)`** (`_lib.ts:125`) and **`outcomeLine(q, locale = "id")`** (`_lib.ts:115`): the callers that do not pass the locale draw Indonesian dates for an English reader. By reading: `paket/[course]/page.tsx` lines 312, 576 (the `when` handed to `SoalKerja`, used at `SoalKerja.tsx:414`), 707, 719, 735, 794, 802. All other callers (integritas, kanonik, tinjau, kunci, definisi, unggah, bank) pass `locale`. These are not flagged by the ratchet's scanner (it counts only the reader at `_lib.ts:20`), so «1» is the count it knows, and **seven call sites (all in `paket/[course]/page.tsx`: 312, 576, 707, 719, 735, 794, 802; the `SoalKerja.tsx:414` use is the injected `when` of line 576, the same site) are on the same finding by my reading; run: `tanggal("2026-10-09T00:30:00Z","cap","id")` gives «9 Okt 2026, 07.30 WIB» and `"en"` gives «9 Oct 2026, 07.30 WIB», so an English reader sees «Okt» on these dates**; none has a zone either (a school's zone is read for the other pages through `zonaStudio`).
 - Copy-table coverage: **0 of 4,070 entries lack `en:`** (read from `src/lib/hle.ts`), so there is no missing key in the table; the Studio finding is a reader/locale one, not a missing translation. If Daisy's addendum names keys, they are additions.
 
 ## 5 · H1 components Studio uses
@@ -113,10 +113,14 @@ The K1 lesson applies: before freeze, a sweep of `audit/` and `scripts/` for eve
 4. **Locale:** remove `_lib.s`; pass the reader's locale (and the school's zone where the page has one) to the eight `when()` sites; drop the `MASIH_ADA` entry; the ratchet then reads empty for Studio.
 5. **No migration, no grant, no handler change** (`/api/draf-ai` and `/api/assets/*` untouched).
 
+## 8b · Code → field list
+
+The per-form list of which refusal code names which field (Daisy's request, Bob 04:40Z) is `S1-CODE-FIELD-LIST.md` in this folder. Its finding: almost no Studio code names a field; `ACTION_INPUT_INVALID` is one code for at least a dozen different database refusals. A per-field line needs a new specific code, a server pre-check from the typed input (as M1), or stays at form level. Also: with `noValidate` a blank reason on a release move reaches the database and no pattern names it (to measure).
+
 ## 9 · Questions
 
 1. **Form set** (§8.3): which of the 15 convert, and do `DrafAi` and `SoalKerja` stay out? This decides the size of the whole-suite restatement list.
 2. **L-125** (§3): reading says nine of ten refusals already keep the tick. Is `AI_DATA_PRIBADI`'s untick the finding, and which of the finding's two answers does Sharon want?
 3. **L-84 wording and focus:** a new key for Daisy, and the focus rule (the card, as for the discard).
-4. **Locale sites** (§4): eight `when()` calls without a locale are on the same finding by my reading, while the ratchet counts one. Does S1 close them (my proposal), and does the ratchet's scanner get an extension (outside S1: it is a test)?
+4. **Locale sites** (§4): seven `when()` calls without a locale are on the same finding by my reading, while the ratchet counts one. Does S1 close them (my proposal), and does the ratchet's scanner get an extension (outside S1: it is a test)?
 5. **Whole suite:** S1 changes the copy table and shared form markup, so the full static gate and S2 before freeze, as the K1 lesson says. Confirmed?
