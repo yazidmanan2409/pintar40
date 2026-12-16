@@ -9693,6 +9693,11 @@
       "id": "S1-K02",
       "runner": "static",
       "proves": "AR-79 S1, selftest/s1-kata.test.ts executes kalimatDampak (src/lib/soal-layar.ts) on one and two finished sittings in both languages with the real copy table and reads the key-correction page's and SoalKerja's source: the done line, the confirmation question and the open-sittings line each take their singular key at a count of one; three plants are each red"
+    },
+    {
+      "id": "S1-L01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Sharon's ruling 4, Bob's Q4), selftest/s1-lokal.test.ts runs the type-checker scanner of W1-L01 over src/app/studio, src/components/studio and src/app/api/draf-ai alone and finds no lookup without a locale and no call that leaves a defaulted locale out; src/app/studio/_lib.ts is off the known list in selftest/arc-lokal.test.ts, exports no Indonesian-only reader and gives when and outcomeLine a required locale; two plants on an in-memory copy of the source are each found"
     }
   ]
 }

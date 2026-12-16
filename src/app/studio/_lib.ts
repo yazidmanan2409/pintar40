@@ -17,13 +17,12 @@ import { konteksHalaman } from "@/lib/konteks-server";
  * would refuse, and hiding a control is never what makes something safe.
  */
 
-export const s = (event: HleEvent) => t(event, "staff");
-
 /** Studio's words, in one reader's language. */
 export type Kata = (event: HleEvent) => string;
 /**
- * W1.9 (UX-25, Batch 3): STUDIO SPEAKS ITS READER'S LANGUAGE. `s` above is Indonesian whatever the reader chose; a page
- * reads its reader's language once (currentLocale) and draws every word through this.
+ * W1.9 (UX-25, Batch 3): STUDIO SPEAKS ITS READER'S LANGUAGE. A page reads its reader's language once (currentLocale) and draws
+ * every word through this. S1: the Indonesian-only reader `s` that used to sit beside it is gone, and `outcomeLine` and `when` take
+ * the locale as a required argument (no default), so a caller that leaves it out does not compile.
  */
 export const kataStudio = (locale: Locale): Kata => (event) => t(event, "staff", { locale });
 
@@ -112,7 +111,7 @@ export function can(inst: StudioInstitution | undefined, capability: string): bo
  * nobody named); the sentence is the copy table's. Nothing typed into the
  * address reaches the banner: an unknown code, reference or count is dropped.
  */
-export function outcomeLine(q: QueryHasil, locale: Locale = "id"): string | null {
+export function outcomeLine(q: QueryHasil, locale: Locale): string | null {
   const s = kataStudio(locale);
   return kalimatHasil(q, s, { ok: "studio.hasil.ok", gagal: "studio.hasil.gagal" });
 }
@@ -122,7 +121,7 @@ export const short = (id: string | null | undefined) => (id ? id.slice(0, 8) : "
  * When something was recorded: the timestamp, with its year and its zone («9 Okt 2026, 07.30 WIB»; W3.3, RV-16), on the
  * clock of the school it happened at when the caller passes that school's zone (the owner's ruling, 10 Nov; zonaStudio).
  */
-export const when = (iso: string | null, locale: Locale = "id", zona?: string | null) => tanggal(iso, "cap", locale, zona) || "—";
+export const when = (iso: string | null, locale: Locale, zona?: string | null) => tanggal(iso, "cap", locale, zona) || "—";
 
 /**
  * The owner's ruling (10 Nov): the zone of each school Studio shows (studioInstitutions), read once per request beside
