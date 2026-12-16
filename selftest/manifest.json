@@ -9747,7 +9747,9 @@
     {
       "id": "S1-N01",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormStudio, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red",
+      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormStudio, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
+    },
+    {
       "id": "CIT2-D01",
       "runner": "static",
       "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads .github/actions/local-stack/action.yml: when a stack start fails the step prints, for ports 54320-54329 only, the listening and the connected sockets with their owning process (ss -tanpe), the reserved-ports value read back and the containers, at the first failure and again when the retry fails; each line ends in || true so it cannot fail the step, and the action holds no environment dump, secret or process list; six plants are each red. A diagnostic, not a proven root-cause correction of CI-W54322"
