@@ -409,13 +409,14 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       const res = [];
       for (let n = 1; n <= 3; n++) {
         await j.page.evaluate((fid) => document.getElementById(fid).querySelector("button[type=submit]").click(), fid); await tunggu(); await j.page.waitForTimeout(600);
-        res.push({ n, ...(await baca2()) }); if (!res[res.length - 1].form) { res[res.length - 1].tekst_halaman = (await j.page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 500); data("refusals", res); P.nyatakan("S2A-P1", "the form is gone after the first press", false, { refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, tekst: x.tekst_halaman })) }); return; }
+        res.push({ n, ...(await baca2()) }); if (!res[res.length - 1].form || true) { const cur = res[res.length - 1]; cur.url = cur.url ?? new URL(j.page.url()).pathname + new URL(j.page.url()).search; cur.gulir_datar = await j.page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1); } if (!res[res.length - 1].form) { res[res.length - 1].tekst_halaman = (await j.page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 500); data("refusals", res); P.nyatakan("S2A-P1", "the form is gone after the first press", false, { refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, tekst: x.tekst_halaman })) }); return; }
         if (n === 1) await foto("s2a-p1-1"); if (n === 2) await foto("s2a-p1-2");
         if (n === 1) { await j.page.evaluate((fid) => document.getElementById(fid).querySelector("[name=alasan]").focus(), fid); await j.page.keyboard.type("a"); await j.page.keyboard.press("Backspace"); }
       }
       data("refusals", res);
-      const ok = res.every((x) => x.form && x.alerts.length === 1 && (x.invalid.length ? x.invalid.every((i) => i.ada_garis) : true));
-      P.nyatakan("S2A-P1", "each refusal: ONE announced line (by a field, or form-level); recorded which", ok, { refusals: res.map((x) => ({ n: x.n, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, url: x.url })) });
+      const urlSama = res.every((x) => (x.url ?? "").startsWith(`/studio/paket/${o.kursus}`));
+      const ok = res.every((x) => x.form && x.alerts.length === 1 && x.invalid.length >= 1 && x.invalid.every((i) => i.ada_garis) && x.invalid.some((i) => i.fokus) && !x.gulir_datar) && urlSama;
+      P.nyatakan("S2A-P1", "no target chosen: the refusal stays on the package page, the target field is marked with its own line and takes the focus, three presses in a row", ok, { refusals: res.map((x) => ({ n: x.n, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, url: x.url })) });
     });
   }
   if (BAGIAN === "pindah") {
@@ -424,6 +425,18 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       const sel = f.querySelector("select"); const al = f.querySelector("[name=alasan]");
       const inv = [...f.querySelectorAll("[aria-invalid='true']")].map((e) => ({ el: e.tagName.toLowerCase(), ada_garis: ((e.getAttribute("aria-describedby") ?? "").split(/\s+/).map((x) => document.getElementById(x)).filter(Boolean)).some((g) => g.getAttribute("role") === "alert" || !!g.closest("[role=alert]")), fokus: ae === e || e.contains(ae) }));
       return { form: true, url: location.pathname + location.search, select_nilai: sel?.value ? "chosen" : "", alasan_panjang: al?.value.length ?? null, invalid: inv, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140)), fokus_di: ae ? ae.tagName.toLowerCase() + (ae.id ? "#" + ae.id.slice(-12) : "") : null, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }; }, fid2);
+    await j.langkah("S2A-P1b", "no target chosen, a reason typed: the reason is kept (twice in a row)", async ({ foto, data }) => {
+      await ke(`/studio/paket/${o2.kursus}`);
+      await j.page.evaluate((fid) => document.getElementById(fid).querySelector("[name=alasan]").focus(), fid2);
+      await j.page.keyboard.type("Sintetis: alasan uji tanpa tujuan.");
+      const res = [];
+      for (let n = 1; n <= 2; n++) {
+        await j.page.evaluate((fid) => document.getElementById(fid).querySelector("button[type=submit]").click(), fid2); await tunggu(); await j.page.waitForTimeout(700);
+        const k = await keadaan2(); k.alasan_isi_sama = await j.page.evaluate((fid) => document.getElementById(fid)?.querySelector("[name=alasan]")?.value === "Sintetis: alasan uji tanpa tujuan.", fid2); k.url_tanpa_teks = !new URL(j.page.url()).search.includes("alasan"); res.push({ n, ...k });
+      }
+      data("refusals", res); await foto("s2a-p1b");
+      P.nyatakan("S2A-P1b", "reason typed with no target: kept after each refusal, nothing typed in the address", res.every((x) => x.form && x.alasan_isi_sama && x.url_tanpa_teks && x.invalid.length >= 1), { refusals: res.map((x) => ({ n: x.n, alasan_kembali: x.alasan_isi_sama, url_tanpa_teks: x.url_tanpa_teks, invalid: x.invalid, fokus_di: x.fokus_di })) });
+    });
     await j.langkah("S2A-P2", "target chosen, reason blank: refused three times in a row", async ({ foto, data }) => {
       await ke(`/studio/paket/${o2.kursus}`);
       await j.page.evaluate((fid) => { const f = document.getElementById(fid); const s = f.querySelector("select"); const opt = [...s.options].find((x) => x.value && !x.disabled); s.value = opt.value; s.dispatchEvent(new Event("change", { bubbles: true })); }, fid2);
