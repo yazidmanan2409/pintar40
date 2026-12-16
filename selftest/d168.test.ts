@@ -568,7 +568,7 @@ export const d168Tests: SelfTest[] = [
       c.expect(/OK/.test(diBaris.html) && !/OK/.test(barisLain.html) && !/OK/.test(daftarAda.html) && /OK/.test(daftarTiada.html),
         "HasilDi does not answer a row in its row, and a row not on the page at the list");
       const konf = baca("src/app/konfigurasi/page.tsx");
-      c.expect(/const result = \(section: string, asal\?: string\) =>\s*sp\.bagian === section && sp\.hasil && \(asal \? asalKini === asal : asalKini === null\)/.test(konf), "Konfigurasi's result line does not follow the form's origin");
+      c.expect(/const result = \(section: string, asal\?: string\) =>\s*sp\.bagian === section && sp\.hasil && !\(sp\.hasil === "gagal" && sp\.bidang\) && \(asal \? asalKini === asal : asalKini === null\)/.test(konf), "Konfigurasi's result line does not follow the form's origin"); // RESTATED, S2a: a refusal that names a field is said by that field alone
       const ASAL: Array<[string, string, string]> = [["revokeRoleAction", "roles", "cabut"], ["tunjukAdminPertamaAction", "roles", "pertama"],
         ["transferAuthorizeAction", "transfers", "baris"], ["transferExecuteAction", "transfers", "baris"], ["transferRejectAction", "transfers", "baris"],
         ["transferTerimaAction", "transfers", "terima"], ["jadwalkanPemeliharaanAction", "pemeliharaan", "jadwal"], ["ubahPemeliharaanAction", "pemeliharaan", "jendela"],
