@@ -15,7 +15,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import { jam, kataZona } from "@/lib/tanggal";
 import { kunciKodePengerjaan, type HasilPulih, type KodePengerjaan } from "@/lib/pengerjaan-kontrak";
 import BarisHasil from "@/components/BarisHasil";
@@ -44,11 +44,12 @@ export default function LanjutkanDiSini(props: {
   judul: string;
   zona: string | null;
   locale: Locale;
+  stage?: Stage;
   lanjutkan: (sessionId: string) => Promise<HasilPulih>;
 }) {
-  const { sesi, perluIzin, judul, zona, locale, lanjutkan } = props;
+  const { sesi, perluIzin, judul, zona, locale, stage, lanjutkan } = props;
   const router = useRouter();
-  const kata = (k: HleEvent) => t(k, "learner", { locale });
+  const kata = (k: HleEvent) => t(k, "learner", { locale, stage });
   const [kode, setKode] = useState<KodePengerjaan | "OFFLINE" | null>(null);
   const [diperiksa, setDiperiksa] = useState<string | null>(null);
   const [sibuk, setSibuk] = useState(false);

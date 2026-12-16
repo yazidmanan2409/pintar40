@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { namaTempat } from "@/lib/nama-tempat";
-import { t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
+import { t, type HleEvent, type Locale, type Persona, type Stage } from "@/lib/hle";
 import KakiPintar from "./KakiPintar";
 import MerekPintar from "./MerekPintar";
 import SesiSaya from "./SesiSaya";
@@ -24,6 +24,7 @@ import SesiSaya from "./SesiSaya";
 export default function HalamanPenolakan({
   messageKey = "auth.not_yet",
   locale = "id",
+  stage,
   persona = "learner",
   backHref = "/belajar",
   backKey,
@@ -32,6 +33,8 @@ export default function HalamanPenolakan({
 }: {
   messageKey?: HleEvent;
   locale?: Locale;
+  /** K1: the learner's register (SD, or none), handed only by a learner's own refusal that names an SD key */
+  stage?: Stage;
   persona?: Persona;
   backHref?: string;
   backKey?: HleEvent;
@@ -41,7 +44,7 @@ export default function HalamanPenolakan({
    *  second main landmark or skip-link target; MemuatHalaman's own dalamBingkai does the same for the loading shell */
   dalamBingkai?: boolean;
 }) {
-  const s = (k: HleEvent) => t(k, persona, { locale });
+  const s = (k: HleEvent) => t(k, persona, { locale, stage });
   const Bungkus = dalamBingkai ? "div" : "main";
   return (
     <Bungkus id={dalamBingkai ? undefined : "isi"} tabIndex={dalamBingkai ? undefined : -1} className="pin-col">

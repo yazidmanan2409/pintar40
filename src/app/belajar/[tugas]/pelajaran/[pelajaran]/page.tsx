@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { t, format, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
@@ -44,7 +45,9 @@ export default async function Pelajaran(
   const ulang = ulangMentah && /^[0-9a-f-]{36}$/i.test(ulangMentah) ? ulangMentah : null;
   const locale = await currentLocale();
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
 // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);

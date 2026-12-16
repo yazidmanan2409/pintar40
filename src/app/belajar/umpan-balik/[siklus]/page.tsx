@@ -2,6 +2,7 @@ import { UMPAN_BALIK_TERBUKA } from "@/lib/umpanbalik-kontrak";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { t, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { currentLocale } from "@/lib/locale";
 import { currentViewer } from "@/lib/auth";
 import * as ub from "@/lib/umpanbalik";
@@ -49,7 +50,9 @@ export default async function BeriUmpanBalik({
   const viewer = await currentViewer();
   if (!viewer) redirect(`/masuk?lanjut=/belajar/umpan-balik/${siklus}`);
   const locale = await currentLocale();
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   const kuesioner = await ub.kuesioner(siklus);
   if (!kuesioner) {
@@ -93,7 +96,7 @@ export default async function BeriUmpanBalik({
           <LembarUmpanBalik
             kuesioner={kuesioner}
             kirim={kirimUmpanBalikAksi}
-            locale={locale}
+            locale={locale} stage={stage}
           />
         )}
       </main>

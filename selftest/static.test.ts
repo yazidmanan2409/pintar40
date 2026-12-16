@@ -233,6 +233,12 @@ import { e7AppTests } from "./e7-app.test";
 import { e7bDbTests } from "./e7b-db.test";
 import { randTests } from "./rand-db.test";
 import { f1BentukTests } from "./f1-bentuk.test";
+import { k1TahapTests } from "./k1-tahap.test";
+import { k1KataTests } from "./k1-kata.test";
+import { k1JalanTests } from "./k1-jalan.test";
+import { k1PasangTests } from "./k1-pasang.test";
+import { k1RenderTests } from "./k1-render.test";
+import { k1MuridTests } from "./k1-murid.test";
 import { h1PagarTests } from "./h1-pagar.test";
 import { h1TautanTests } from "./h1-tautan.test";
 import { h1KeluarTests } from "./h1-keluar.test";
@@ -2476,6 +2482,12 @@ export const staticTests: SelfTest[] = [
   ...e7bDbTests,
   ...randTests,
   ...f1BentukTests,
+  ...k1TahapTests,
+  ...k1KataTests,
+  ...k1JalanTests,
+  ...k1PasangTests,
+  ...k1RenderTests,
+  ...k1MuridTests,
   ...h1PagarTests,
   ...h1TautanTests,
   ...h1KeluarTests,

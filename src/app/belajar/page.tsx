@@ -5,6 +5,7 @@ import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import Ikon from "@/components/Ikon";
 import { t, format, type HleEvent, type Persona } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
@@ -98,7 +99,9 @@ export default async function Belajar({
   const peran = await peranSaya();
   const konteks = konteksPembelajaran(peran);
   const persona: Persona = konteks.mengajar ? "educator" : "learner";
-  const s = (k: HleEvent) => t(k, persona, { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = persona === "learner" ? await tahapSaya() : undefined; // a teacher who also holds a learner placement is read as a teacher: no stage
+  const s = (k: HleEvent) => t(k, persona, { locale, stage });
   // DAISY-10 (D-020). A learner is greeted by first name only, so the next
   // child on a shared tablet does not read a full name; somebody who also holds
   // a staff role may be greeted in full, as on the home page. The same rule as
@@ -202,12 +205,11 @@ export default async function Belajar({
 
   // ───────────────────────────────────────────────── the first-login tour (UX-1)
   //
-  // WHICH VARIANT. `varianBelajar` is handed nothing, and that is the whole of
-  // the stage decision: this release has no person-scoped stage signal, and the
-  // two it does have — `courses.stage` and the session's assessment stage —
-  // are properties of a course and of a session, not of a learner. Guessing
-  // from either would tell a fifteen-year-old that PINTAR thinks they are
-  // eight, so the stage-neutral variant is what runs (§L-1, Sauron 2026-09-18).
+  // WHICH VARIANT. AR-79 K1 (ruling 117): `varianBelajar` is handed the learner's own derived stage, and nothing else: «sd» only when
+  // tahapSaya() has affirmative evidence (the school name and every placement's Tingkat, src/lib/tahap-belajar.ts), otherwise null, the
+  // stage-neutral variant. `courses.stage` and the session's assessment stage are properties of a course and of a session, not of a
+  // learner, and are never used: guessing from either would tell a fifteen-year-old that PINTAR thinks they are eight (§L-1, Sauron
+  // 2026-09-18, which is why a doubt is always null).
   //
   // WHETHER IT OPENS BY ITSELF. Two exclusions on top of what the database
   // says, both of them about not interrupting work, and neither of them spends
@@ -539,7 +541,7 @@ export default async function Belajar({
       {konteks.turBelajar ? (
         <Tur
           kunci={TUR_BELAJAR}
-          varian={varianBelajar(null)}
+          varian={varianBelajar(stage === "SD" ? "sd" : null)}
           locale={locale}
           persona="learner"
           keadaan={keadaan}

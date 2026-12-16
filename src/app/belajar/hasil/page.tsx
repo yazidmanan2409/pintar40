@@ -1,6 +1,7 @@
 import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import { t, type HleEvent, type Persona } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { currentLocale } from "@/lib/locale";
 import { currentViewer } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -36,7 +37,9 @@ export default async function HasilBelajar() {
   const locale = await currentLocale();
   // the words of the reader's own learning: an educator learning is spoken to as on /belajar (WP6B), the figures the same
   const persona: Persona = konteksPembelajaran(await peranSaya()).mengajar ? "educator" : "learner";
-  const s = (k: HleEvent) => t(k, persona, { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, persona, { locale, stage });
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
   const bab = await hasilBelajar(db);
 
@@ -54,7 +57,7 @@ export default async function HasilBelajar() {
         {bab.length === 0 ? (
           <Kosong jenis="belum" kalimat={s("hasilbelajar.kosong")} aksi={{ href: "/belajar", label: s("nav.belajar") }} />
         ) : (
-          <KomposisiMurid bab={bab} locale={locale} persona={persona} />
+          <KomposisiMurid bab={bab} locale={locale} stage={stage} persona={persona} />
         )}
       </main>
       <KakiPintar className="pin-noprint" />

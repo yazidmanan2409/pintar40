@@ -9545,6 +9545,36 @@
       "proves": "AR-79 F1 (Sharon's W1-G01-style condition), selftest/f1-bentuk.test.ts executes the refusal sentence of every code of the sitting contract in Indonesian and English and compares a digest per code with selftest/f1-bentuk.golden.json captured from the page's own fill before the form showed it by its field; two plants change the digest"
     },
     {
+      "id": "K1-T01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapDariNama over Daisy's table of Tingkat names row by row, the shapes the closed set refuses (Unicode digits and look-alikes, a name over 40 characters) and 10,000-character and pathological names with a time bound, and reads its output: a digit 1 to 6 or null, nothing of the name; ten source plants each turn the table red"
+    },
+    {
+      "id": "K1-T02",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements and the institution's name and reads its output: SD only with affirmative evidence (a primary word as a whole word in the institution's name, or in every placement's Tingkat name), no contrary stage word in either, and every placement reading as a grade 1 to 6, Daisy's institution cases row by row; null otherwise, never a throw; twelve source plants each turn the table red"
+    },
+    {
+      "id": "K1-T03",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id and a Kelas's parent by id, the institution's name, and no other Tingkat of the school, all placements in one academic period; null on every failure, empty read, second institution, second period or institution without evidence; seven source plants each turn the table red"
+    },
+    {
+      "id": "K1-G01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-kata.test.ts reads src/lib/hle.ts and every .ts and .tsx file under src/ and reads its output: no stage row sits on an official, sign-in, recovery, printed or mailed key, looked up by prefix and by every file that writes the key; fifteen plants, one per class, are each caught"
+    },
+    {
+      "id": "K1-G02",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-kata.test.ts executes the lookup t() for every key of the stage table in both languages and every persona and reads its output: only the learner persona is given a stage row, the SD texts say no Anda and differ from the base, and the English of Daisy's rows is the neutral English"
+    },
+    {
+      "id": "K1-J01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-jalan.test.ts reads audit/journey.mjs and reads its output, and executes the lookup with and without a stage: the journey script asserts the exact SD sentences for the learners of «SD Zayd Pintar Selalu» (diakhiri oleh gurumu pada, Materi baru kalau ada muncul di halaman Belajar), the same keys with no stage still read guru Anda, untuk Anda and akan muncul, and four source plants (the old form restored on each line, an alternation, the SD sentence changed) each turn the predicate red"
+    },
+    {
       "id": "H1-G01",
       "runner": "static",
       "proves": "AR-79 H1, selftest/h1-pagar.test.ts executes the structural cache and auth guard (selftest/h1-pagar.ts) over fixture diffs and reads its output: every cache or auth path shape, every changed line that names a cache or header rule, an importer of the no-store helper and a path outside the allow-list is refused, clean layout and CSS diffs pass; seven source plants each let a forbidden diff through and are caught"
@@ -9598,6 +9628,21 @@
       "id": "H1-L06",
       "runner": "static",
       "proves": "AR-79 H1 (L-06), selftest/h1-struktur-hasil.test.ts reads src/components/struktur/PanelStruktur.tsx and reads its output: the structure panel's two result lines sit in wrappers with no live-region attribute so a refusal or a success is announced once by the line's own role; three source plants each turn the predicate red; no word changes"
+    },
+    {
+      "id": "K1-W01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-pasang.test.ts reads every .ts and .tsx file under src/ and reads its output: the stage is read once per request (cache, through tahapPembelajar, a failed read is undefined), every learner page of the impact table asks for it, every learner lookup in the pages, components and helper of the table carries stage, every use of a component of the table hands it down, the teacher-side lookup carries none and no official surface asks; eleven source plants each turn the predicate red"
+    },
+    {
+      "id": "K1-R01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-render.test.ts renders to markup the certified result (HasilBersertifikasi), the set-aside result (HasilTanpaPutusan) and the reading map (PetaBacaan) and reads the output with and without the stage: Indonesian under stage SD has no Anda and says kamu or -mu, with no stage it keeps Anda, the English is byte-identical and the markup is equal apart from the words; six plants each turn the predicate red"
+    },
+    {
+      "id": "K1-D01",
+      "runner": "app",
+      "proves": "AR-79 K1, selftest/k1-murid.test.ts executes src/lib/tahap-belajar.ts (tahapPembelajar) against the local database through the real Auth and PostgREST under a seeded learner's own login, and reads its output and the rows the learner can read; as seeded (a school name with no primary word) the answer is null; a primary word in the school's name gives SD (a placement on the cohort and the class, and with the cohort membership ended so the parent is read through the class); a contrary stage word in the name and a cohort moved to another academic period (two periods) give null; the learner reads their own school's nodes and name and none of another school's; a signed-out client gets null; every row the test changed is put back"
     }
   ]
 }

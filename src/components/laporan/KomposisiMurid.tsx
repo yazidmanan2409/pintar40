@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { format, t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale, type Persona, type Stage } from "@/lib/hle";
 import type { BabHasil } from "@/lib/hasil-belajar";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
@@ -18,8 +18,8 @@ import { isi } from "@/lib/isi";
  * C «Apa berikutnya»: continue the chapter under way; each chapter's own result page, kept as it is; the certificates.
  * Never a class figure, a peer or a rank. Its links are next/link (the learner's own pages).
  */
-export default function KomposisiMurid({ bab, locale, persona = "learner" }: { bab: readonly BabHasil[]; locale: Locale; persona?: Persona }) {
-  const s = (k: string) => t(k as HleEvent, persona, { locale });
+export default function KomposisiMurid({ bab, locale, persona = "learner", stage }: { bab: readonly BabHasil[]; locale: Locale; persona?: Persona; stage?: Stage }) {
+  const s = (k: string) => t(k as HleEvent, persona, { locale, stage });
   const selesai = bab.filter((b) => b.keadaan === "SELESAI");
   // AR-C row 5b (C-R5-1): a chapter whose Uji Penguasaan the record does not count is shown with its word and no figure,
   // and is never counted as «can't be decided yet» or drawn on the scale
