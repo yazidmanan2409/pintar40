@@ -4640,3 +4640,9 @@ Each unit's step 0 pins the affected pages, shared callers, expected behaviour a
 - Carry 17 (typed /studio/pratinjau without ?kanonik=1) uses the existing refusal line.
 - Refusal lines: she needs the code-to-field list from Second Eye's step-0 map, then words any missing line the same day.
 - 04:41Z Z-UX S1 routes confirmed on e9df266c (12 files unchanged); walk plan draft 23e6cea5 (S1-A..D per language). S1-A reshaped to the owner's one author journey. Open to Second Eye's step 0: an accept-able AI draft in the walk world (stub harness or pre-ingested fixture), and the persona for kanonik, integritas and tinjau. L-144: observation only, not S1 scope.
+
+### 16 Dec 04:45Z: CI reliability findings (Second Eye, read-only; ar79/ci-reliability 3ed4b1f17, CI-RELIABILITY-FINDINGS.md)
+- CI-W54322: six occurrences read in full (26 Nov, 30 Nov x2, 8 Dec, 10 Dec, 16 Dec); all red-case db jobs; the diagnostics show no listener and no container, the retry fails too. Rate: 3 port failures in 564 red-case db jobs (last 100 runs). Hypothesis (not shown): a connected socket with local port 54322; the reservation is set late in the local-stack action and never read back; ss -l cannot show a connected socket.
+- Proposals (each a .github change, owner approval, Sharon review): (1) diagnostic ss -tanpe on :54322 plus sysctl read-back; (2) reservation as the job's first step, read back; (3) move the published port only if the holder proves outside our control.
+- Selftest runtime: 78 green runs 16.5 to 29.9 min, median 21.9, p90 27.3; daily mean 19.7 (7 Dec) to 25.5 (16 Dec); three greens ended at 29.9. The cut run was slower on fixed steps too: runner speed, plus suite growth (manifest 1672 → 1835 ids). No per-test times in the logs; proposal 2.4(1): print per-test elapsed. CI-T1 (45) confirmed justified.
+- Owner decision needed on the proposals. Second Eye moves to the S1 step-0 map.
