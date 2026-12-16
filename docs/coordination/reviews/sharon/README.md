@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | **S2a step-0 answers** @ 477eb358: (i) certificate forms not S2a; (ii) class K moves onto the wrapper (its restore puts typed text in the address); (iii) name list only as a second net, eligibility allow-list per field | S2A-STEP0-ANSWERS-REVIEW-477eb358.md |
 | 2026-12-16 | **L1 review** PR #94 @ 87dc601d: content sound; one required text fix (L1-R1 manifest says allow-list empty, it holds one entry); named limit L1-R2; not a FINAL | L1-r1-REVIEW-87dc601d.md |
 | 2026-12-16 | Forward notes on H1-r1, K1-r5, M1-r1 FINAL and S1 step 0: my evidence acceptance of ci for the suite was case-specific, not authority over §4; S1 item 5 «S2 optional» withdrawn | the four records |
 | 2026-12-16 | **S1 CLOSED**: PR #93 merged 1dbd4144 (12:53:39Z, pinned fd1260d2); main ci 49801264461 success 13:43:31Z, 19/19; no S8; named gap «Pindahkan» and the carried items stay open | S1-r1-FINAL-fd1260d2.md |
