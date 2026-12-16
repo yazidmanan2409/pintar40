@@ -4764,3 +4764,6 @@ Each unit's step 0 pins the affected pages, shared callers, expected behaviour a
 
 ### 16 Dec 07:30Z · Part II and rationalisation reconciled (Bob)
 ACTIVE-GOVERNANCE §7 «Sequence after 4.1» (bb2aa93d): 4.1-closure assurance → Audit 79 Part II (preserved; scope by owner after Part I) → rationalisation, the first development priority, beginning with the shared component foundation → substantive 4.5. Older wording is read through it; nothing dropped. The only open point is the owner's: whether foundation work may run alongside Part II, decided when he sets Part II's scope. Sent to Pete for I-roadmap, GAPS and closure §4.
+
+### 16 Dec 07:28Z · S1 coverage equivalence (Second Eye confirms; Sharon asked)
+Second Eye's table, preflight.sh against ci.yml at ce705f23: lint, typecheck, build identity, build, scan, migration modes and the 30 red cases are the same; CI is stricter on the suite (strict, no accepted skip) and on baseline parity (full history). Separate demonstrations on the frozen sha: preflight:rpc last line, an empty diff on supabase/.github/src/lib/supabase, S1-A02 executing the nine actions. Second Eye confirms; Sharon asked to confirm under condition 4. Until both confirm, S1 stays on a full local preflight.
