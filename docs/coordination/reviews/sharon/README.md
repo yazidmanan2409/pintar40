@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | **L2 spec** for the builder (after S2a): close the message in call() keeping three contract tokens, readers use them, mulaiAsesmen validates penugasan, L1's allow-list emptied; **my L2 analysis corrected: the [tugas] finding is WITHDRAWN** (the ownership guard tugasSaya runs first) | L2-SPEC-ef43813b.md; L2-ANALYSIS-ef43813b.md |
 | 2026-12-16 | **S2a rulings addendum**: a checked closed-shape date, uuid or closed code may be in an address (the grant confirm steps stay as they are); free text never; staf kembali and kenaikan kn_d under the same test | S2A-RULINGS-ADDENDUM-ar79-s2a-konfigurasi.md |
 | 2026-12-16 | **L2 analysis** (main ef43813b, read-only): learner answers are positions only; two Low log-only findings (an address segment and a form value reach the log through the thrown message), one accepted platform-log note, one design hazard (the app reads three closed tokens from the message); fix = close the message in one place, validate two uuids, empty the L1 allow-list | L2-ANALYSIS-ef43813b.md |
 | 2026-12-16 | **L1-r1 FINAL** PR #94 @ 897c1e57: ci 49916093024 success 22:48:11Z 19/19, 1857 passed; journeys 49917430680 success; src+selftest identical to the reviewed 12072200; per-class diagnosability confirmed; no S8 | L1-r1-FINAL-897c1e57.md |
