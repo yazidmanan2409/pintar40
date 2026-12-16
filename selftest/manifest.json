@@ -9642,7 +9642,7 @@
     {
       "id": "K1-D01",
       "runner": "app",
-      "proves": "AR-79 K1, selftest/k1-murid.test.ts, against the local stack's real Auth and PostgREST under a seeded learner's own login: tahapPembelajar reads through that session's client; as seeded (a school name with no primary word) the answer is null; a primary word in the school's name gives SD (a placement on the cohort and the class, and with the cohort membership ended so the parent is read through the class); a contrary stage word in the name and a cohort moved to another academic period (two periods) give null; the learner reads their own school's nodes and name and none of another school's; a signed-out client gets null; every row the test changed is put back"
+      "proves": "AR-79 K1, selftest/k1-murid.test.ts executes src/lib/tahap-belajar.ts (tahapPembelajar) against the local database through the real Auth and PostgREST under a seeded learner's own login, and reads its output and the rows the learner can read; as seeded (a school name with no primary word) the answer is null; a primary word in the school's name gives SD (a placement on the cohort and the class, and with the cohort membership ended so the parent is read through the class); a contrary stage word in the name and a cohort moved to another academic period (two periods) give null; the learner reads their own school's nodes and name and none of another school's; a signed-out client gets null; every row the test changed is put back"
     }
   ]
 }
