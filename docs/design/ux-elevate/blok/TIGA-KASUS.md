@@ -43,6 +43,10 @@ Owner decisions applied: (1) insufficient evidence reads **«Belum dapat disimpu
 
 On the leader page a class cell shows the phrase alone. Numbers, the progress line and the «nobody» line appear only on the educator's own class and at the whole-school level. So the per-class rows lose their bars and counts (classes with figures read «Ada angka.»), and the Dekan's view of a class (8J, 8K) is the phrase alone, identical for both; the educator's own class views (8A, 8K) keep their count lines and dots. The earlier two-reader contrast therefore becomes: both reader types see byte-identical renders for 8J and 8K; only the educator over the class sees the difference. If Sharon allows the class participants figure for a Dekan, the Dekan pair returns as in the first version.
 
+## Revision after Sharon's second look (989066c40, 17 Dec)
+
+F1 closed. Sharon allows the «class» and «moved» aggregate sentences on the leader page under four conditions (same-metric audience; counted by objectives and never attached to a named row; no class, learner or learner count; and the one-objective «moved» sentence is kept because the school summary already prints it, not to be copied to any new surface), now stated in the drawing's note. F3 applied: subgroup figures (Kenaikan, Soal wajib, Capaian) are the phrase alone on the leader page; only the whole-school learner count keeps «Sekarang N murid; perlu M.». F2 was already applied in 9c6abc286 (per-class cells are the phrase alone or «Ada angka.»). F4 is open: the Dekan's class view is the phrase alone, identical for 8J and 8K (reading of her addendum); if she wants the pair to differ by the participants figure and its sentence, it returns as in the first version without any class-minimum count line.
+
 ## Open points (not invented away in the drawings)
 
 1. **Where decision 2 shows**: leader page (b) four-number state and per-class rows; leader page (c) per-class rows; class summary (b) first line. Sharon writes the condition; until then the drawings use the neutral sentence.
