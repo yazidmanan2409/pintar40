@@ -20,3 +20,23 @@ State after S1 closed. `main` = `1dbd41446` (S1 merged as PR #93, main CI 19/19)
 **Standing rules:** revision discipline (the plan of record decides; every verdict names the revision and the sha; no approval carries across a change it did not see); verdicts only when the remote head is the same at start and end (a later test-only head carries if `src/` is identical, say so); `INTERNAL_WORDS` guard on every words check (staff prefixes `studio.`, `config.`, `pimpinan.`, `pendataan.`, `audit.`, `menunggu.` exempt); the banned-word scan (`selftest/kata-terlarang.json`); no attribution lines or identifiers in commits or repository text; security weaknesses stay off the repository (neutral wording only, detail by message to Sharon and Second Eye); new commits only, no amend, no force-push; Bob merges.
 
 **How I report:** one-shot messages by `create_trigger` (`persistent_session_id`, `run_once_at` a few minutes ahead, `initiation: human_schedule`); ids are private, not in the repository. When a message goes to several people: one text, a trigger each. Scheduled messages of mine: none pending (every one was a one-shot that has fired).
+
+---
+
+## Update, 17 Dec 13:55Z (supersedes the open list above where they differ)
+
+**Merged since the note above:** S1-r1 (PR #93, `1dbd4144`); S2a-r1 (PR #105, final pin words and §2 PASS at `5e112351a2fa4f4f5954937d5caf92bf41422900`, main `05773d26`). K1-r5 and M1-r1 stay merged. Owner decision 17 Dec: K1 stays as is for 4.1; the programme-name proposal (K1-r6) is withdrawn.
+
+**Words records (docs-only branches):** `lane-daisy-k1-prep` carries `ARS1-KATA`, `ARS2A-KATA` (23 keys, closed), `ARS2B-KATA` (17 keys, S2b not yet a candidate) and the harapan files under `alat/`. `lane-daisy-fgh-prep` carries `ARG-KATA`. An identifier sweep was done in all three lane branches (neutral labels, new commits).
+
+**Design grammar:** `BLOK-DAISY.md` §A to §O on `lane-daisy` (34-key `alat/blok-harapan.json`). Owner decisions 17 Dec: Design Rules v1 approved; one phrase for insufficient evidence («Belum dapat disimpulkan» / «Not enough evidence to say yet»); a text status per pass condition; a single neutral withheld sentence, never naming an individual, class or objective. §O records the retirements (`ranah_tertahan.murid.*`, `.kelas.*`, `.pindah.*`; `.uji.*` stay) and the count-free «all withheld» sentence.
+
+**Open, in order**
+1. **S2b-r1**: when its candidate sha arrives, run `periksa-kata` on it against `alat/ars2b-harapan.json` (17 keys) and send SAMA or BEDA before CI; final verdict after Z-UX's walk of that exact sha, counts at 0, 1 and many in ID and EN. Measure the reason-field ranges (`orang.email.gagal.ALASAN_WAJIB`, `orang.gagal.REASON_REQUIRED`).
+2. **L1** (logging unit): pre-check only if its candidate changes text.
+3. **Carry 19** (the «kode rujukan» promise on a real database failure of the report close; its own unit, pairs with the logging inventory unit).
+4. **Design units:** D2 (grid and legends), S3a (`mengajar.bukti.intro`, `tur.pg.6.isi`), the S2b placement; both languages verified in every design unit; Second Eye's «Built from» lines.
+5. **G3a/G3b/G3c/G4 units**, the carry list, the M1 residual e-mail notice wording if ever built, the optional Paper-sheet record.
+6. Carried from S2a, not blocking: the person picker cap of 50 was code-read only; the platform-wide transfer form was not walked.
+
+**Reporting under the owner's eco mode:** messages to Bob only for blockers or a final pin he asks for; results go to Second Eye and Sharon directly. No scheduled action of mine is pending (all were one-shots that have fired).
