@@ -5032,3 +5032,6 @@ To be added to ACTIVE-GOVERNANCE §7 after #99 merges (governance edits paused u
 
 ### 17 Dec 07:06Z · Owner: one phrase everywhere
 Owner confirms one phrase on every surface for insufficient evidence, classes included: «Belum dapat disimpulkan» / «Not enough evidence to say yet», followed by the existing reason line. Daisy's class/figure split (8935aa93 §G.6) is superseded.
+
+### 17 Dec 07:09Z · One phrase carried through (Daisy e7ac510c)
+Daisy's keys for the one phrase: shared new key laporan.belum_dapat_disimpulkan; grid and report keys change in D2; pimpinan.kesiapan.catatan in S2b; teacher-side mengajar.bukti.intro and tour tur.pg.6.isi placed in S3a (Bob). «Nobody has sat» and «too few» wordings ready, pending Sharon's condition.
