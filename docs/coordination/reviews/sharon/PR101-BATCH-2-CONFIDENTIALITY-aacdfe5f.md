@@ -11,3 +11,6 @@ Not a security or confidentiality finding, for Pete's judgement: the packs carry
 
 ## Verdict
 **Confidentiality PASS for #101 once C101-1 is applied**: one new commit on #101 (no force-push; the commit message and PR text do not repeat the removed parenthesis); I re-read that one line and pin. Not a merge approval; lapses on any head or base move.
+
+## Final re-read, 09:03Z 17 Dec: #101 @ 1f75a7a23: confidentiality PASS; pin for the merge
+Head 1f75a7a2343b5bba9740d77f7af89c969df5e93d, one new commit on aacdfe5fc (no force-push), base main 5a9a3fa3 unchanged; 8 files, 257 insertions, 0 deletions. Diff aacdfe5fc..1f75a7a23 is exactly ONE line of handover/sharon.md (1 in, 1 out): the parenthesis is replaced by the pointer. C101-1 met: a search of the pack folder for the removed objects returns zero; the commit message carries none. The line now reads a little redundantly («the service-account correction (the service-account correction; …)»): harmless. **Confidentiality PASS for #101 pinned to 1f75a7a23: Bob may pin the merge after CI and a fresh check.** Not a merge approval; lapses on any head or base move.
