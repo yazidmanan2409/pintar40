@@ -9837,7 +9837,7 @@
     {
       "id": "S2A-B05",
       "runner": "static",
-      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi page: every plain form (<form action={…}>) draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red"
+      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi page: every plain form (<form action={…}>) with a required field is noValidate (PINTAR's own line answers, not the browser's bubble) and draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red"
     },
     {
       "id": "S2A-S01",

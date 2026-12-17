@@ -1161,7 +1161,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                           <li key={m.penempatan} className="grid gap-2 border-b border-line-1 px-3 py-2 sm:grid-cols-[1fr_auto] sm:items-center">
                             <span className="text-ink-1">{m.nama}</span>
                             {tujuan.length > 0 ? (
-                              <form action={pindahKelasAction} className="flex flex-wrap items-center gap-2">
+                              <form action={pindahKelasAction} noValidate className="flex flex-wrap items-center gap-2">
                                 <input type="hidden" name="penempatan" value={m.penempatan} />
                                 <input type="hidden" name="dari" value={kelasDari.node_id} />
                                 <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
@@ -1212,7 +1212,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                       {tanpaKelas.map((m) => (
                         <li key={m.person_id} className="grid gap-2 border-b border-line-1 px-3 py-2 sm:grid-cols-[1fr_auto] sm:items-center">
                           <span className="text-ink-1">{m.display_name} · <span className="pin-num">{m.institutional_id}</span></span>
-                          <form action={tempatkanMuridAction} className="flex flex-wrap items-center gap-2">
+                          <form action={tempatkanMuridAction} noValidate className="flex flex-wrap items-center gap-2">
                             <input type="hidden" name="orang" value={m.person_id} />
                             <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
                             <select name="kelas" className={field} required defaultValue="" aria-label={`${m.display_name}: ${sl("config.tempatkan.ke")}`}>
@@ -1293,7 +1293,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                   <p className="mt-3 text-sm text-ink-2" data-peserta-tanpa-calon="">{sl("config.peserta.tanpa_calon")}</p>
                 ) : null}
                 {peserta.tempat.length > 0 && peserta.calon.length > 0 ? (
-                  <form action={daftarkanPesertaAction} className="mt-3 grid max-w-[var(--measure-narrow)] gap-2">
+                  <form action={daftarkanPesertaAction} noValidate className="mt-3 grid max-w-[var(--measure-narrow)] gap-2">
                     <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
                     <div className="pin-baris-isian">
                     <label className={label}>{sl("config.peserta.orang")}
@@ -1890,7 +1890,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
           {platformIni && (institutions ?? []).length > 0 ? (
             <section id="zona" className={card} aria-labelledby="pin-zona">
               <h2 id="pin-zona" className="font-medium">{s("config.sekolah.zona.label")}</h2>
-              <form action={aturZonaWaktuAction} className="mt-2 flex flex-wrap items-end gap-2" data-zona-form="">
+              <form action={aturZonaWaktuAction} noValidate className="mt-2 flex flex-wrap items-end gap-2" data-zona-form="">
                 <input type="hidden" name="asal" value="zona" />
                 <label className="grid gap-1 text-xs text-ink-2">
                   {s("config.sekolah.zona.sekolah")}
@@ -1989,7 +1989,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
               <div className="mt-3 grid gap-2" data-pindah="masuk">
                 <h2 className="text-sm font-medium">{s("pindah.masuk.judul")}</h2>
                 {pindahMasuk.map((m) => (
-                  <form key={m.transfer_id} action={transferTerimaAction} className="grid gap-2 rounded-[var(--radius-1)] bg-surface-2 p-3 sm:grid-cols-2" data-pindah-masuk={m.transfer_id}><input type="hidden" name="asal" value="terima" />
+                  <form key={m.transfer_id} action={transferTerimaAction} noValidate className="grid gap-2 rounded-[var(--radius-1)] bg-surface-2 p-3 sm:grid-cols-2" data-pindah-masuk={m.transfer_id}><input type="hidden" name="asal" value="terima" />
                     <input type="hidden" name="transfer" value={m.transfer_id} />
                     <p className="sm:col-span-2 text-sm">
                       <strong>{m.nama_murid}</strong> · {s("pindah.masuk.dari")} {m.dari_sekolah}{m.dari_kode ? ` (${m.dari_kode})` : ""}
@@ -2041,7 +2041,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                 {cariSekolah && !galatCari && tujuanDitemukan.length === 0 ? <Kosong jenis="tidak_cocok" kalimat={s("pindah.cari.kosong")} /> : null}
                 {tujuanDitemukan.length > 0 ? cariOrangForm("transfers", { cari_sekolah: cariSekolah }) : null}
                 {tujuanDitemukan.length > 0 ? (
-                  <form action={transferMintaAction} className="grid gap-2 sm:grid-cols-2">
+                  <form action={transferMintaAction} noValidate className="grid gap-2 sm:grid-cols-2">
                     <fieldset className="sm:col-span-2 grid gap-1">
                       <legend className={label}>{s("pindah.tujuan")}</legend>
                       {tujuanDitemukan.map((x, i) => (
@@ -2438,7 +2438,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
             {myInstitutions.length === 0 || (metricDefs ?? []).length === 0 ? (
               <p className="mt-3 text-sm text-ink-3">{s("laporan.templat.tak_berwenang")}</p>
             ) : (
-              <form action={saveReportTemplateAction} className="mt-4 grid max-w-[var(--measure-narrow)] gap-3">
+              <form action={saveReportTemplateAction} noValidate className="mt-4 grid max-w-[var(--measure-narrow)] gap-3">
                 <div className="pin-baris-isian">
                 <label className={label}>{s("laporan.templat.institusi")}
                   <select name="institution" className={field} required defaultValue={myInstitutions[0]?.id}>

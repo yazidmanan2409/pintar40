@@ -69,12 +69,12 @@ export function idPencocokBasi(daftar: readonly string[], root: string): string[
 }
 
 /** the plain forms (<form action={…}>) of a source: [the action, whether the form draws a typed field] */
-export function formBiasa(t: string): Array<{ aksi: string; ketik: boolean }> {
-  const hasil: Array<{ aksi: string; ketik: boolean }> = [];
-  for (const m of t.matchAll(/<form\b[^>]*\baction=\{(\w+)\}[^>]*>([\s\S]*?)<\/form>/g)) {
-    const isi = m[2]!;
+export function formBiasa(t: string): Array<{ aksi: string; ketik: boolean; wajib: boolean; tanpaNoValidate: boolean }> {
+  const hasil: Array<{ aksi: string; ketik: boolean; wajib: boolean; tanpaNoValidate: boolean }> = [];
+  for (const m of t.matchAll(/(<form\b[^>]*\baction=\{(\w+)\}[^>]*>)([\s\S]*?)<\/form>/g)) {
+    const isi = m[3]!;
     const ketik = /<textarea\b|<TanggalDenganGema\b|<input\b(?![^>]*type="(?:hidden|radio|checkbox)")/.test(isi);
-    hasil.push({ aksi: m[1]!, ketik });
+    hasil.push({ aksi: m[2]!, ketik, wajib: /\brequired\b/.test(isi), tanpaNoValidate: !/\bnoValidate\b/.test(m[1]!) });
   }
   return hasil;
 }
@@ -420,11 +420,15 @@ export const s2aPulihTests: SelfTest[] = [
       // class P (Sharon's convert rule: a form converts only if its refusal discards typed text): a plain form draws no typed field, except the two named here
       const BERKETIK_P = ["transferMintaAction"]; // «Minta pindah»: its form exists only while the search term is in the address (Bob's ruling A, limit named in the PR)
       const salah = biasa.filter((f) => f.ketik && !BERKETIK_P.includes(f.aksi)).map((f) => f.aksi);
+      // L-130/L-150/C-10 by analogy: a plain form that asks for something answers with PINTAR's own line (the server holds the rule: its INPUT_INCOMPLETE codes), never the browser's bubble
+      const gelembung = biasa.filter((f) => f.wajib && f.tanpaNoValidate).map((f) => f.aksi);
+      c.expect(gelembung.length === 0, `a plain form with a required field is not noValidate, so the browser's bubble answers before PINTAR's line: ${gelembung.join(", ")}`);
       c.expect(biasa.length >= 8, `the read found only ${biasa.length} plain forms`);
       c.expect(salah.length === 0, `a plain form draws a typed field, so a refusal discards what was typed: ${salah.join(", ")}`);
       c.expect(biasa.some((f) => f.aksi === BERKETIK_P[0] && f.ketik), "the named exception no longer draws a typed field: remove it from the list");
-      c.expect(formBiasa(sumber.replace('<form action={pindahKelasAction} className="flex flex-wrap items-center gap-2">', '<form action={pindahKelasAction} className="flex flex-wrap items-center gap-2"><input name="catatan" />')).filter((f) => f.ketik && !BERKETIK_P.includes(f.aksi)).length > 0, "plant not caught: a typed field added to a plain form");
-      return c.verdict("reads the source of the Konfigurasi page: every plain form (<form action={…}>) draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red");
+      c.expect(formBiasa(sumber.replace('<form action={pindahKelasAction} noValidate className="flex flex-wrap items-center gap-2">', '<form action={pindahKelasAction} noValidate className="flex flex-wrap items-center gap-2"><input name="catatan" />')).filter((f) => f.ketik && !BERKETIK_P.includes(f.aksi)).length > 0, "plant not caught: a typed field added to a plain form");
+      c.expect(formBiasa(sumber.replace('<form action={pindahKelasAction} noValidate ', '<form action={pindahKelasAction} ')).some((f) => f.aksi === "pindahKelasAction" && f.wajib && f.tanpaNoValidate), "plant not caught: a form with a required field and no noValidate");
+      return c.verdict("reads the source of the Konfigurasi page: every plain form (<form action={…}>) with a required field is noValidate (PINTAR's own line answers, not the browser's bubble), and draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red");
     },
   },
 ];
