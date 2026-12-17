@@ -5077,3 +5077,6 @@ Sharon: the existing school summary (KomposisiSekolah) prints «ada murid yang p
 
 ### 17 Dec 08:22Z · Final design record: 82c79a8b
 Sharon PASS on the three cases at 82c79a8b (claude/design-final): the final neutral block sentence, plural, once after the withheld block heading, rows the phrase alone: ID «Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.» / EN «Figures are not shown here so that the result of a smaller part cannot be worked out from them.» This replaces 1a21e28c and bb0bcacf. Rule from here: the latest Sharon-passed sha governs; no further wording moves. #98 needs only README line 7 → 82c79a8b, merge of main, ci.
+
+### 17 Dec 09:09Z · Design rules v1 on main (#98)
+#98 merged, pinned at 48cda548 (Sharon confidentiality PASS, tree verified identical to her read; ci 19/19; fresh check clean) → main a177bcb1. The approved design language, blocks, adoption plan and final recommendations are now on main. Final three-case record: claude/design-final 867eb32f (PNGs stay on that branch). #100, #101 and #102 take a plain merge of main next.
