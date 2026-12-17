@@ -2068,47 +2068,26 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
             ) : null}
             {/* the evaluation persona's page keeps the platform-wide form it had (C10) */}
             {lama ? (
-            <form action={transferRequestAction} className="mt-3 grid gap-2 rounded-[var(--radius-1)] bg-surface-2 p-3 sm:grid-cols-2">
-              <label className={`${label} sm:col-span-2`}>{s("config.label.enrollment")}
-                <select name="from_enrollment" className={field} required defaultValue="">
-                  <option value="" disabled>—</option>
-                  {(enrollments ?? []).filter((e) => (platformIni || sekolahIni.includes(e.institution_id))
-                    && e.member_kind !== "PARTICIPANT").map((e) => (
-                    <option key={e.id} value={e.id}>
-                      {personName.get(e.person_id) ?? TANPA_NAMA} · {institutionName.get(e.institution_id) ?? TANPA_NAMA} · {periodName.get(e.academic_period_id) ?? ""}
-                    </option>
-                  ))}
-                </select>
-              </label>
+            <FormAksi aksi={transferRequestAction} awalan="cfg-minta-lama" id="form-minta-lama" className="mt-3 grid gap-2 rounded-[var(--radius-1)] bg-surface-2 p-3 sm:grid-cols-2" ariaLabel={s("config.action.request_transfer")}
+              hasil={asalKini === null ? hasilBidang(sp, "transfers", ["from_enrollment", "to_institution", "to_period"], sl) : null}>
+              <SimpanIsian form="form-minta-lama" ditolak={sp.hasil === "gagal" && sp.bagian === "transfers" && asalKini === null && !!sp.bidang} pemilik={pemilik} />
+              <PilihAksi nama="from_enrollment" label={s("config.label.enrollment")} kelasLabel={`${label} sm:col-span-2`} kelas={field} required
+                pilihan={(enrollments ?? []).filter((e) => (platformIni || sekolahIni.includes(e.institution_id)) && e.member_kind !== "PARTICIPANT").map((e) => ({
+                  nilai: e.id, teks: `${personName.get(e.person_id) ?? TANPA_NAMA} · ${institutionName.get(e.institution_id) ?? TANPA_NAMA} · ${periodName.get(e.academic_period_id) ?? ""}` }))} />
               {/* CR-41 (D-140(c)): the destination is chosen by name from the schools, school years and programmes this
                   reader may already read, never typed as an internal id. Nothing new becomes readable: a school the
                   reader cannot see is not offered (the application pass log, CR-41, records that limit). */}
-              <label className={label}>{s("config.label.destination_institution")}
-                <select name="to_institution" className={field} required defaultValue="">
-                  <option value="" disabled>—</option>
-                  {(institutions ?? []).map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
-                </select>
-              </label>
-              <label className={label}>{s("config.label.destination_period")}
-                <select name="to_period" className={field} required defaultValue="">
-                  <option value="" disabled>—</option>
-                  {(periods ?? []).map((p) => (
-                    <option key={p.id} value={p.id}>{institutionName.get(p.institution_id) ?? TANPA_NAMA} · {p.name}</option>
-                  ))}
-                </select>
-              </label>
-              <label className={label}>{s("config.label.destination_programme")} <span className="pin-opsional">{s("bentuk.opsional")}</span>
-                <select name="to_programme" className={field} defaultValue="">
-                  <option value="">—</option>
-                  {(nodes ?? []).filter((n) => n.kind === "PROGRAMME" && n.is_active).map((n) => (
-                    <option key={n.id} value={n.id}>{institutionName.get(n.institution_id) ?? TANPA_NAMA} · {n.name}{n.academic_period_id ? ` · ${periodName.get(n.academic_period_id) ?? ""}` : ""}</option>
-                  ))}
-                </select>
-              </label>
-              <label className={label}>{s("config.label.reason")}<input name="reason" className={field} /></label>
+              <PilihAksi nama="to_institution" label={s("config.label.destination_institution")} kelasLabel={label} kelas={field} required
+                pilihan={(institutions ?? []).map((i) => ({ nilai: i.id, teks: i.name }))} />
+              <PilihAksi nama="to_period" label={s("config.label.destination_period")} kelasLabel={label} kelas={field} required
+                pilihan={(periods ?? []).map((p) => ({ nilai: p.id, teks: `${institutionName.get(p.institution_id) ?? TANPA_NAMA} · ${p.name}` }))} />
+              <PilihAksi nama="to_programme" label={<>{s("config.label.destination_programme")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field} kosongBoleh
+                pilihan={(nodes ?? []).filter((n) => n.kind === "PROGRAMME" && n.is_active).map((n) => ({
+                  nilai: n.id, teks: `${institutionName.get(n.institution_id) ?? TANPA_NAMA} · ${n.name}${n.academic_period_id ? ` · ${periodName.get(n.academic_period_id) ?? ""}` : ""}` }))} />
+              <TeksAksi nama="reason" label={s("config.label.reason")} kelasLabel={label} kelas={field} />
               <p className="text-xs text-ink-3 sm:col-span-2">{s("config.label.destination_help")}</p>
               <div><TombolKirim className={primer} sibuk={s("tombol.mengirim")}>{s("config.action.request_transfer")}</TombolKirim></div>
-            </form>
+            </FormAksi>
             ) : null}
             {result("transfers")}
           </section>

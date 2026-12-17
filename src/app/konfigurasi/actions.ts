@@ -47,6 +47,8 @@ const BIDANG_PERPANJANG_PERAN: Readonly<Record<string, string>> = { ROLE_RENEW_U
 function bidangBeri(person: string | null, peranSah: boolean): string { return !person ? "person" : !peranSah ? "role" : "valid_until"; }
 /** the first-admin form's: the person, or the date (the school is hidden and no field of the form) */
 function bidangPertama(person: string | null, sekolah: string | null): string | undefined { return !person ? "person" : !sekolah ? undefined : "valid_until"; }
+/** the platform-wide transfer form's first wanting field (its closed list: the enrolment, the destination school, the destination school year) */
+function bidangMinta(dari: string | null, ke: string | null): string { return !dari ? "from_enrollment" : !ke ? "to_institution" : "to_period"; }
 const BIDANG_CABUT_PERAN: Readonly<Record<string, string>> = { ROLE_REASON_REQUIRED: "alasan" };
 
 /** A2b (Daisy's batch 2 review, BL-1 and its sweep), S2a: a refused maintenance form comes back to ITS OWN PLACE with what the next step of the page needs to be
@@ -92,8 +94,9 @@ export async function transferRequestAction(fd: FormData): Promise<void> {
   const toPeriod = uuidOrNull(str(fd, "to_period"));
   const toProgramme = uuidOrNull(str(fd, "to_programme"));
   const reason = str(fd, "reason");
+  // S2a: the platform-wide form names the first of its own fields that is wanting (the form's closed list), said before the database is asked: never a typed value
   if (!fromEnrollment || !toInstitution || !toPeriod) {
-    back("transfers", { ok: false, kode: "TRANSFER_INPUT_INCOMPLETE" }, fd);
+    back("transfers", { ok: false, kode: "TRANSFER_INPUT_INCOMPLETE" }, fd, bidangMinta(fromEnrollment, toInstitution));
   }
   const supabase = await supabaseServer();
   {

@@ -68,6 +68,17 @@ export function idPencocokBasi(daftar: readonly string[], root: string): string[
   return daftar.filter((n) => !tersembunyi.has(n));
 }
 
+/** the plain forms (<form action={…}>) of a source: [the action, whether the form draws a typed field] */
+export function formBiasa(t: string): Array<{ aksi: string; ketik: boolean }> {
+  const hasil: Array<{ aksi: string; ketik: boolean }> = [];
+  for (const m of t.matchAll(/<form\b[^>]*\baction=\{(\w+)\}[^>]*>([\s\S]*?)<\/form>/g)) {
+    const isi = m[2]!;
+    const ketik = /<textarea\b|<TanggalDenganGema\b|<input\b(?![^>]*type="(?:hidden|radio|checkbox)")/.test(isi);
+    hasil.push({ aksi: m[1]!, ketik });
+  }
+  return hasil;
+}
+
 /** the problems of the classification, as text */
 export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly string[], tidak: readonly string[], deny: RegExp): string[] {
   const salah: string[] = [];
@@ -97,7 +108,7 @@ export const PEMASANGAN: Record<string, [number, string[]]> = {
     ]
   ],
   "src/app/konfigurasi/page.tsx": [
-    15,
+    16,
     [
       "alasan",
       "alasan_kode",
@@ -394,6 +405,23 @@ export const s2aPulihTests: SelfTest[] = [
       c.expect(idGanda({ [konf]: `${asli}\n<li id=${kunci}>x</li>` }).length > 0, "plant not caught: a list row with the id of a SimpanIsian form");
       c.expect(idGanda({ [konf]: `${asli}\n<KonfirmasiBahaya id=${kunci} />` }).length === 0, "the control: KonfirmasiBahaya's id is only the base of its question's id");
       return c.verdict("reads the source of every .tsx file under src: no element other than the form itself carries the id that its SimpanIsian is given as the form key (document.getElementById would return the first element, which is not a form, and nothing would be kept or restored); a plant (a list row with a form's key as its id) is red and KonfirmasiBahaya's id, which is only the base of its question's id, is the control");
+    },
+  },
+  {
+    id: "S2A-B05",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const sumber = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");
+      const biasa = formBiasa(sumber);
+      // class P (Sharon's convert rule: a form converts only if its refusal discards typed text): a plain form draws no typed field, except the two named here
+      const BERKETIK_P = ["transferMintaAction"]; // «Minta pindah»: its form exists only while the search term is in the address (Bob's ruling A, limit named in the PR)
+      const salah = biasa.filter((f) => f.ketik && !BERKETIK_P.includes(f.aksi)).map((f) => f.aksi);
+      c.expect(biasa.length >= 8, `the read found only ${biasa.length} plain forms`);
+      c.expect(salah.length === 0, `a plain form draws a typed field, so a refusal discards what was typed: ${salah.join(", ")}`);
+      c.expect(biasa.some((f) => f.aksi === BERKETIK_P[0] && f.ketik), "the named exception no longer draws a typed field: remove it from the list");
+      c.expect(formBiasa(sumber.replace('<form action={pindahKelasAction} className="flex flex-wrap items-center gap-2">', '<form action={pindahKelasAction} className="flex flex-wrap items-center gap-2"><input name="catatan" />')).filter((f) => f.ketik && !BERKETIK_P.includes(f.aksi)).length > 0, "plant not caught: a typed field added to a plain form");
+      return c.verdict("reads the source of the Konfigurasi page: every plain form (<form action={…}>) draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red");
     },
   },
 ];

@@ -195,6 +195,9 @@ export const KASUS_BIDANG: Array<[string, string, Record<string, string>, string
   ["src/app/konfigurasi/actions.ts", "grantRoleAction", { person: "", role: "EDUCATOR", scope: U(8), valid_until: "2027-03-01" }, "person", "ROLE_INPUT_INCOMPLETE"],
   ["src/app/konfigurasi/actions.ts", "grantRoleAction", { person: U(7), role: "EDUCATOR", scope: U(8), valid_until: "" }, "valid_until", "ROLE_INPUT_INCOMPLETE"],
   ["src/app/konfigurasi/actions.ts", "grantRoleAction", { person: U(7), role: "EDUCATOR", scope: "", valid_until: "2027-03-01" }, "scope", "ROLE_SCOPE_REQUIRED"],
+  ["src/app/konfigurasi/actions.ts", "transferRequestAction", { from_enrollment: "", to_institution: U(7), to_period: U(8), reason: "x" }, "from_enrollment", "TRANSFER_INPUT_INCOMPLETE"],
+  ["src/app/konfigurasi/actions.ts", "transferRequestAction", { from_enrollment: U(6), to_institution: "", to_period: U(8), reason: "x" }, "to_institution", "TRANSFER_INPUT_INCOMPLETE"],
+  ["src/app/konfigurasi/actions.ts", "transferRequestAction", { from_enrollment: U(6), to_institution: U(7), to_period: "", reason: "x" }, "to_period", "TRANSFER_INPUT_INCOMPLETE"],
   ["src/app/konfigurasi/actions.ts", "tunjukAdminPertamaAction", { person: U(7), sekolah: U(9), valid_until: "" }, "valid_until", "ROLE_INPUT_INCOMPLETE"],
 ];
 
