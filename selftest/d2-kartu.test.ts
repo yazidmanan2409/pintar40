@@ -7,7 +7,7 @@
  *   D2-U02  order and empty state: the empty line only after a read that succeeded and as plain text (no live region); a failed read draws nothing, never the empty line
  *   D2-U03  one card name per meaning: the card takes no label of its own (its heading is the one key menunggu.judul)
  *   D2-U04  a row is a count and a place: its sentence holds the count and no name, id or reason; every route is a fixed path or anchor
- *   D2-U05  the headline sums exactly the kinds the block draws (/pimpinan passes ONE list to its count and to the block)
+ *   D2-U05  (restated, D2-W1) no count line beside the card on /pimpinan (the card is the headline); each row's count is its own kind's
  *   D2-U06  counts at 1 and many, ID and EN, for the keys D2 adds or changes: the number once, the English agreement-free (the number after its label), no bracketed plural
  *   D2-K01  the administrator's waiting kinds are rows of the one card on /konfigurasi (the old count-first block is gone), each a count and a place, the reasons under their rows
  *   D2-K02  the retired fragments are gone from the dictionary and the page («Yang menunggu», config.menunggu.* sentences, pimpinan.menunggu.satu and .banyak)
@@ -126,22 +126,33 @@ export const d2KartuTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const sumber = baca(repoRoot, "src/app/pimpinan/page.tsx");
+      // D2-W1 (Z-UX blocker; Pete, Daisy): the card is the headline. No count line beside it (it printed the same sentence twice,
+      // and summed key corrections and integrity notes under «decisions»); each row's count is its own kind's.
       const periksa = (src: string) => {
         const m: string[] = [];
-        const hitung = (src.match(/jumlah\(tungguAnda, JENIS_PIMPINAN\)/g) ?? []).length;
-        const kartu = /<MenungguAnda\b[^>]*jenis=\{JENIS_PIMPINAN\}/.test(src);
-        if (hitung < 1) m.push("page: D2-U05: the headline does not sum the leader's kinds (JENIS_PIMPINAN)");
-        if (!kartu) m.push("page: D2-U05: the block does not draw exactly the leader's kinds (jenis={JENIS_PIMPINAN})");
-        if (/jumlah\(tungguAnda\)/.test(src) || /jumlah\(tungguAnda,\s*\[/.test(src)) m.push("page: D2-U05: a headline that sums another list than the block draws");
+        if (/jumlah\(/.test(src) || /pin-lede/.test(src.slice(src.indexOf("pin-antre")))) m.push("page: D2-U05: a count line is drawn above the card on /pimpinan");
+        if (/menunggu\.pimpinan\.keputusan/.test(src)) m.push("page: D2-U05: /pimpinan draws the row's key itself, a second time");
+        if (!/<MenungguAnda\b[^>]*jenis=\{JENIS_PIMPINAN\}/.test(src)) m.push("page: D2-U05: the block does not draw exactly the leader's kinds (jenis={JENIS_PIMPINAN})");
         return m;
       };
       c.expect(periksa(sumber).length === 0, periksa(sumber).join("; "));
-      tolak(c, "a headline summing every kind (a held sitting included)", periksa(sumber.replaceAll("jumlah(tungguAnda, JENIS_PIMPINAN)", "jumlah(tungguAnda)")), /does not sum the leader's kinds|another list/);
+      tolak(c, "a count line back above the card", periksa(sumber.replace("<MenungguAnda baris={tungguAnda}", '<p className="pin-lede">{jumlah(tungguAnda, JENIS_PIMPINAN)}</p><MenungguAnda baris={tungguAnda}')), /count line is drawn/);
+      tolak(c, "the row's key drawn by the page", periksa(sumber.replace("<MenungguAnda baris={tungguAnda}", '<p>{s("menunggu.pimpinan.keputusan")}</p><MenungguAnda baris={tungguAnda}')), /second time/);
       tolak(c, "the block drawing every kind", periksa(sumber.replace("jenis={JENIS_PIMPINAN}", "")), /does not draw exactly/);
       const lib = baca(repoRoot, "src/lib/menunggu.ts");
       const jp = /JENIS_PIMPINAN = \[([^\]]*)\]/.exec(lib)?.[1] ?? "";
       c.expect(!/lepas|lanjut/.test(jp), `the leader's kinds hold the teacher's («${jp}»)`);
-      return c.verdict("reads the source of /pimpinan: the count above the block sums exactly the kinds the block draws (one list, JENIS_PIMPINAN, passed to both) and that list holds none of the teacher's kinds (held sittings, continue requests); plants: a headline summing every kind and a block drawing every kind are each red");
+      // each row's count is its own kind's: the four leader kinds, each with a different count, each row's sentence holds only its own
+      const render = muat(repoRoot, {}, KARTU);
+      const baris = [{ jenis: "keputusan", n: 1 }, { jenis: "ulang", n: 2 }, { jenis: "koreksi", n: 3 }, { jenis: "integritas", n: 4 }].map((b) => ({ ...b, tertua: null, lingkup: null }));
+      for (const bahasa of ["id", "en"]) {
+        const html = render({ baris, locale: bahasa, persona: "staff", jenis: ["keputusan", "ulang", "koreksi", "integritas"] }, "");
+        for (const b of baris) {
+          const li = (html.match(new RegExp(`<li[^>]*data-menunggu-jenis="${b.jenis}"[^>]*>[\\s\\S]*?</li>`)) ?? [""])[0].replace(/<[^>]+>/g, " ");
+          c.expect(new RegExp(`(^|[^\\d])${b.n}([^\\d]|$)`).test(li) && !baris.some((o) => o.n !== b.n && new RegExp(`(^|[^\\d])${o.n}([^\\d]|$)`).test(li)), `the row ${b.jenis} (${bahasa}) does not carry its own count ${b.n} alone: «${li.trim()}»`);
+        }
+      }
+      return c.verdict("reads the source of /pimpinan: no count line beside the card (the card is the headline), the page does not draw the row's key itself, the block draws exactly JENIS_PIMPINAN (holding none of the teacher's kinds); renders the real card with the four leader kinds at four different counts in Indonesian and English: each row's sentence carries its own kind's count and no other; plants: a count line back above the card, the row's key drawn by the page, and a block drawing every kind are each red");
     },
   },
   {
@@ -211,8 +222,9 @@ export const d2KartuTests: SelfTest[] = [
       c.expect(!/"menunggu\.admin\.perpindahan"/.test(hle), "the key menunggu.admin.perpindahan exists: «Perpindahan» is not in D2 (no row, no read)");
       tolak(c, "a retired key back in the dictionary", ada(hle + '\n  "config.menunggu.judul": { default: "x", en: "y" },'), /retired key/);
       const pim = baca(repoRoot, "src/app/pimpinan/page.tsx");
-      c.expect(/s\("menunggu\.pimpinan\.keputusan"\)/.test(pim) && !/pimpinan\.menunggu\.(?:satu|banyak)/.test(pim), "/pimpinan's count line is not the one key menunggu.pimpinan.keputusan");
-      return c.verdict("reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: its count line is the one key menunggu.pimpinan.keputusan; a plant (a retired key back) is red");
+      // D2-W1: the page draws no count line of its own (the key is the row's text, once), and the two retired pimpinan.menunggu keys stay gone
+      c.expect(!/menunggu\.pimpinan\.keputusan/.test(pim) && !/pimpinan\.menunggu\.(?:satu|banyak)/.test(pim), "/pimpinan draws a count line of its own again (the key menunggu.pimpinan.keputusan is the row's text, once)");
+      return c.verdict("reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: it draws no count line of its own (the key menunggu.pimpinan.keputusan is the card row's text, once); a plant (a retired key back) is red");
     },
   },
   {

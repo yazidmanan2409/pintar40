@@ -211,7 +211,8 @@ export const ardMenungguAppTests: SelfTest[] = [
       }
       c.expect(!hal.mengajar.includes("mengajar.layak.kosong"), "/mengajar: the card's own empty line is retired");
       c.expect(!hal.pimpinan.includes("pimpinan.menunggu.nihil") && !hal.pimpinan.includes('data-menunggu-jenis="kesempatan"'), "/pimpinan: no separate «nihil» and no separate kesempatan line");
-      c.expect(/jumlah\(\s*tungguAnda/.test(hal.pimpinan), "/pimpinan: the count line is the reading's sum");
+      // RESTATED, D2-W1 (Pete, Daisy; Z-UX): old: «/pimpinan: the count line is the reading's sum». The card is the headline, so the page draws no second count sentence above it (it printed the same sentence twice and called every kind a decision). New: no sum, no count line.
+      c.expect(!/jumlah\(/.test(hal.pimpinan) && !/menunggu\.pimpinan\.keputusan/.test(hal.pimpinan), "/pimpinan: no count line above the card (the card is the headline)");
       c.expect(!/antre\.length\s*===\s*1[\s\S]{0,40}pimpinan\.menunggu\.satu/.test(hal.pimpinan), "/pimpinan: the count line is not decided from its own queue's length");
       c.expect(/tak_ada_tugas/.test(hal.studio) && /garisKosong\(/.test(hal.studio), "Studio home: the empty line is guarded by the reading (garisKosong)");
       c.expect(/garisKosong\(/.test(hal.tinjau) && /antre\.length\s*===\s*0/.test(hal.tinjau), "/studio/tinjau: «Tidak ada yang menunggu tinjauan Anda» only when no correction waits (the reading) and none is listed");
@@ -343,9 +344,10 @@ export const ardMenungguAppTests: SelfTest[] = [
       const src = sumber(repoRoot, "src/app/pimpinan/page.tsx");
       const bare = (src.match(/jumlah\(tungguAnda\)/g) ?? []).length;
       c.expect(bare === 0, `/pimpinan sums every kind in ${bare} place(s): the headline and the block must read the same kinds`);
-      c.expect((src.match(/jumlah\(tungguAnda, JENIS_PIMPINAN\)/g) ?? []).length >= 1, "/pimpinan's headline does not sum JENIS_PIMPINAN");
+      // RESTATED, D2-W1: old: «/pimpinan's headline sums JENIS_PIMPINAN» (at least one place). New: the page sums nowhere (no headline); the block still draws JENIS_PIMPINAN.
+      c.expect((src.match(/jumlah\(/g) ?? []).length === 0, "/pimpinan still sums a count above the card (D2-W1: the card is the headline)");
       c.expect(/<MenungguAnda\b[^>]*jenis=\{JENIS_PIMPINAN\}/.test(src), "/pimpinan's block does not draw JENIS_PIMPINAN");
-      return c.verdict("the /pimpinan headline and its block read one list of kinds: a held sitting or a continue request never raises the headline above the lines drawn");
+      return c.verdict("the /pimpinan block draws one list of kinds (a held sitting or a continue request never appears), and since D2-W1 the page carries no second count above it");
     },
   },
   {
@@ -657,7 +659,7 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(/margin-bottom:\s*var\(--space-7\)/.test(blok), `the block has the one gap after it (the class page's block touched the stat row): ${blok}`);
       c.expect(/\.pin-studio-halaman\s*>\s*\[data-menunggu-anda\]\s*\{[^}]*margin-bottom:\s*0/.test(css), "inside the Studio's own spaced column the block adds no second gap");
       const pim = sumber(repoRoot, "src/app/pimpinan/page.tsx");
-      c.expect(/<MenungguAnda\b[^>]*\btanpaJudul\b/.test(pim.replace(/\s+/g, " ")), "/pimpinan draws the block without its label (the count line above already says «menunggu Anda»)");
+      c.expect(/<MenungguAnda\b[^>]*\btanpaJudul\b/.test(pim.replace(/\s+/g, " ")), "/pimpinan draws the block without its label (the section's own heading above it already says «menunggu Anda»)");
       c.expect(/tertib\.length\s*>\s*0\s*\?\s*\(?\s*<p className="pin-mm">\{s\("pimpinan\.memutuskan"\)\}<\/p>/.test(pim),
         "«PINTAR mengusulkan, manusia memutuskan.» is not guarded by the decision cards being drawn (it stood under a retake request and a key correction)");
       const tin = sumber(repoRoot, "src/app/studio/tinjau/page.tsx");

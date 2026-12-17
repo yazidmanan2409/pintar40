@@ -9997,7 +9997,7 @@
     {
       "id": "D2-U05",
       "runner": "static",
-      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §2), selftest/d2-kartu.test.ts reads the source of /pimpinan: the count above the block sums exactly the kinds the block draws (one list, JENIS_PIMPINAN, passed to both) and that list holds none of the teacher's kinds (held sittings, continue requests); plants: a headline summing every kind and a block drawing every kind are each red"
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md \u00a72; restated for D2-W1: Z-UX's blocker, Pete's and Daisy's rulings), selftest/d2-kartu.test.ts reads the source of /pimpinan: no count line is drawn beside the card (the card is the headline; the page neither sums nor draws menunggu.pimpinan.keputusan itself), the block draws exactly JENIS_PIMPINAN and that list holds none of the teacher's kinds; renders the real card (its source compiled and run) with the four leader kinds at four different counts in Indonesian and English: each row's rendered sentence carries its own kind's count and no other; plants (a count line back above the card, the row's key drawn by the page, a block drawing every kind) are each red."
     },
     {
       "id": "D2-U07",
@@ -10017,7 +10017,7 @@
     {
       "id": "D2-K02",
       "runner": "static",
-      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: its count line is the one key menunggu.pimpinan.keputusan; a plant (a retired key back) is red"
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: it draws no count line of its own (the key menunggu.pimpinan.keputusan is the card row's text, once); a plant (a retired key back) is red"
     }
   ]
 }

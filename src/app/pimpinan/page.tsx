@@ -2,10 +2,9 @@ import PeranSayaBerakhir from "@/components/peran/PeranSayaBerakhir";
 import DaftarAntrean from "@/components/kesempatan/DaftarAntrean";
 import FokusPanel from "@/components/FokusPanel";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
-import { JENIS_PIMPINAN, jumlah, menungguSaya, rute } from "@/lib/menunggu";
+import { JENIS_PIMPINAN, menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
-import { isi } from "@/lib/isi";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import { JudulBagian } from "@/components/laporan/tata";
 import KepalaCetak from "@/components/laporan/KepalaCetak";
@@ -187,12 +186,10 @@ export default async function Pimpinan({
         <section className="pin-sec" aria-labelledby="pin-antre">
           {judulBagian("pin-antre", s("pimpinan.menunggu.judul"))}
 
-          {/* AR-D (L-58): ONE count and ONE list. The count is every kind of decision this reader owns (the reading's sum:
-              decisions, requests for another attempt, key corrections, integrity notes); the rows say which; and when none
-              waits, the one empty line (menunggu.kosong), never a second one of this page's own. */}
-          {jumlah(tungguAnda, JENIS_PIMPINAN) > 0 ? (
-            <p className="pin-lede">{isi(s("menunggu.pimpinan.keputusan"), { n: format.number(jumlah(tungguAnda, JENIS_PIMPINAN), locale) })}</p>
-          ) : null}
+          {/* AR-D (L-58), D2 (Pete, Daisy, Z-UX D2-W1): ONE list and no second sentence above it. The card is the headline: each row says
+              its own kind with its own count (a decision, a request for another attempt, a key correction, an integrity note), so a
+              total sentence would say the same line twice and call every kind a decision. When none waits, the card's own empty line
+              (menunggu.kosong), never a second one of this page's own. */}
           <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={JENIS_PIMPINAN}
             judulSebagai="h3" tanpaJudul tautan={rute(tempat)} />
 
