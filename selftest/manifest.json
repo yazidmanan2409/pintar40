@@ -9818,6 +9818,11 @@
       "id": "S2A-K02",
       "runner": "static",
       "proves": "AR-79 S2a, selftest/s2a-alamat.test.ts executes the real Konfigurasi actions (the source of src/app/konfigurasi/actions.ts) on the forms whose refusal is about one field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address"
+    },
+    {
+      "id": "S2A-B03",
+      "runner": "static",
+      "proves": "AR-79 S2a (Sharon's rolling review RV-3), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed; four plants are each red"
     }
   ]
 }

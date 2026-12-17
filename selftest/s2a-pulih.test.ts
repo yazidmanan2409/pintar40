@@ -63,6 +63,163 @@ export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly strin
   return salah;
 }
 
+
+/**
+ * EVERY SimpanIsian MOUNT, with the eligible field names its file draws (Sharon's rolling review RV-3, 02:46Z). Eligibility is by field NAME across the app and only
+ * the mount of SimpanIsian bounds it: a form that mounts SimpanIsian can restore any eligible name it draws. A new mount, or a new eligible name in a file that
+ * mounts, is red until it is listed here, which is where Sharon's line is given. file → [number of mounts, the eligible names the file draws]
+ */
+export const PEMASANGAN: Record<string, [number, string[]]> = {
+  "src/app/konfigurasi/page.tsx": [
+    12,
+    [
+      "alasan",
+      "alasan_kode",
+      "institution",
+      "jenis",
+      "keterangan",
+      "pelajaran",
+      "persen",
+      "pesan",
+      "reason",
+      "umumkan",
+      "valid_until"
+    ]
+  ],
+  "src/app/masuk/buka-kembali/page.tsx": [
+    1,
+    [
+      "pesan"
+    ]
+  ],
+  "src/app/studio/bank/page.tsx": [
+    1,
+    [
+      "bank",
+      "catatan",
+      "keputusan",
+      "tingkat"
+    ]
+  ],
+  "src/app/studio/definisi/page.tsx": [
+    2,
+    [
+      "acak",
+      "bank",
+      "course",
+      "jeda",
+      "judul",
+      "jumlah",
+      "keselamatan",
+      "komposisi_MUDAH",
+      "komposisi_SEDANG",
+      "komposisi_SULIT",
+      "luring",
+      "mode",
+      "percobaan",
+      "ragu",
+      "tenggang_menit"
+    ]
+  ],
+  "src/app/studio/integritas/page.tsx": [
+    1,
+    [
+      "catatan",
+      "keputusan"
+    ]
+  ],
+  "src/app/studio/kanonik/page.tsx": [
+    3,
+    [
+      "alasan",
+      "distribusi",
+      "institution",
+      "release"
+    ]
+  ],
+  "src/app/studio/paket/[course]/page.tsx": [
+    1,
+    [
+      "alasan",
+      "course",
+      "pelajaran",
+      "release"
+    ]
+  ],
+  "src/app/studio/tinjau/kunci/[koreksi]/page.tsx": [
+    1,
+    [
+      "alasan",
+      "course"
+    ]
+  ],
+  "src/app/studio/tinjau/page.tsx": [
+    1,
+    [
+      "sebab"
+    ]
+  ],
+  "src/app/studio/unggah/page.tsx": [
+    2,
+    [
+      "institution",
+      "isi"
+    ]
+  ],
+  "src/components/studio/CatatanPeninjau.tsx": [
+    1,
+    [
+      "course",
+      "isi",
+      "pelajaran"
+    ]
+  ],
+  "src/components/studio/SoalKerja.tsx": [
+    1,
+    [
+      "alasan",
+      "bacaan",
+      "baru",
+      "course",
+      "kegunaan",
+      "kunci",
+      "pelajaran",
+      "pertanyaan",
+      "tujuan"
+    ]
+  ],
+  "src/components/studio/TemuanKelompok.tsx": [
+    1,
+    [
+      "catatan",
+      "course"
+    ]
+  ]
+};
+
+export function petaPemasangan(root: string, pulih: readonly string[]): Record<string, [number, string[]]> {
+  const hasil: Record<string, [number, string[]]> = {};
+  const jalan = (d: string) => {
+    for (const n of readdirSync(d)) {
+      const p = join(d, n);
+      if (statSync(p).isDirectory()) jalan(p);
+      else if (n.endsWith(".tsx") && n !== "SimpanIsian.tsx") {
+        const t = readFileSync(p, "utf8");
+        const jumlah = (t.match(/<SimpanIsian\b/g) ?? []).length;
+        if (jumlah === 0) continue;
+        const nama = new Set<string>();
+        for (const m of t.matchAll(/\b(?:name|nama)="([A-Za-z_][A-Za-z0-9_]*)"/g)) {
+          const tag = [...t.slice(0, m.index).matchAll(/<([A-Za-z][A-Za-z0-9]*)\b/g)].pop()?.[1] ?? "?";
+          if (tag !== "Ikon" && tag !== "form" && pulih.includes(m[1]!)) nama.add(m[1]!);
+        }
+        hasil[relative(root, p).split("\\").join("/")] = [jumlah, [...nama].sort()];
+      }
+    }
+  };
+  jalan(join(root, "src"));
+  return hasil;
+}
+
 const medan = (): Bidang[] => [
   { name: "alasan", type: "text", value: "isi alasan" },
   { name: "item", type: "hidden", value: "i-1" },
@@ -137,6 +294,33 @@ export const s2aPulihTests: SelfTest[] = [
         c.expect(periksa(rusak).length > 0, `plant not caught: ${kata}`);
       }
       return c.verdict("executes src/lib/isian.ts (compiled in memory) on one form carrying an eligible field, a hidden identity field, a field nobody classified, a PIN, a confirmation box, a password and a file: the save keeps the eligible field and the hidden identity and nothing else, and the restore from an entry that carries everything puts back the eligible field only; three plants (the default flipped to eligible, a PIN and a confirmation declared eligible with the never-restore net taken out, the eligibility test taken out) are each red");
+    },
+  },
+  {
+    id: "S2A-B03",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = muat(readFileSync(join(repoRoot, "src/lib/isian.ts"), "utf8"));
+      const nyata = petaPemasangan(repoRoot, m.PULIH);
+      const beda = (a: Record<string, [number, string[]]>): string[] => {
+        const salah: string[] = [];
+        for (const f of new Set([...Object.keys(a), ...Object.keys(PEMASANGAN)])) {
+          const x = JSON.stringify(a[f] ?? null), y = JSON.stringify(PEMASANGAN[f] ?? null);
+          if (x !== y) salah.push(`${f}: found ${x}, listed ${y}`);
+        }
+        return salah;
+      };
+      const selisih = beda(nyata);
+      c.expect(selisih.length === 0, `a SimpanIsian mount or an eligible name is not as listed (Sharon's line is given by listing it): ${selisih.join("; ")}`);
+      if (selisih.length > 0) return c.verdict("");
+      const acuan = Object.keys(nyata)[0]!;
+      c.expect(beda({ ...nyata, "src/app/baru/page.tsx": [1, ["alasan"]] }).length > 0, "plant not caught: a new mount in a file not listed");
+      c.expect(beda({ ...nyata, [acuan]: [nyata[acuan]![0] + 1, nyata[acuan]![1]] }).length > 0, "plant not caught: a second mount in a listed file");
+      c.expect(beda({ ...nyata, [acuan]: [nyata[acuan]![0], [...nyata[acuan]![1], "catatan_baru"]] }).length > 0, "plant not caught: a new eligible name drawn by a mounting file");
+      const tanpa = { ...nyata }; delete tanpa[acuan];
+      c.expect(beda(tanpa).length > 0, "plant not caught: a listed mount that is gone");
+      return c.verdict("reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed; four plants are each red");
     },
   },
 ];
