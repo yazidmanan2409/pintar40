@@ -45,7 +45,7 @@ flowchart TD
 
   O1[Y: C1 token B3 + pooler]:::owner
   O2[Y+X: AWS, keys, C2 · B4/B9]:::ext
-  O3[Y: custodian B, second admins · B5/B6]:::owner
+  O3[Y: second admins · B5/B6]:::owner
   O4[Y: compute tier + forwarding · Q2/Q3]:::owner
   O5[Y+X: legal gate, counsel]:::ext
   O6[Y: F-5 · technical upgrade to the full candidate, see batch-0/07]:::owner
@@ -56,7 +56,7 @@ flowchart TD
 
   O1 --> UPG[production upgrade rehearsal W9.10]
   O6 --> UPG
-  UPG --> ESC[#150 escrow + production bundle]
+  UPG --> ESC[#150 operational resilience step]
   O2 --> ESC
   O3 --> ESC
   ESC --> B9
@@ -139,13 +139,12 @@ Built once, they are applied everywhere. **Doing screens first would mean doing 
 ### 2.9 The production track (independent of batches 1–8; on the critical path)
 
 1. **C1 token (W9.1).**
-2. **G6 can see production's backups** (W9.1 done), so production migrations become possible.
+2. **G6** (W9.1 done): production migrations become possible.
 3. **Production upgrade rehearsal** (W9.10).
 4. **Migration 162 on production.**
-   - **Observed:** every production backup needs `pintar_backup`, which only migration 162 creates.
    - `db push` applies in order, so 162 means the database upgrade from 111 to at least 162.
-   - So #150's production bundle (B4) and escrow (B5) **cannot happen before a production database upgrade** → **F-5**.
-5. Then production bundle + escrow to R1+R2 (needs custodian B), then O8 rehearsal (B8), then **#150 PASS**.
+   - So #150's operational resilience steps (B4, B5) **cannot happen before a production database upgrade** → **F-5**.
+5. Then the remaining #150 operational resilience steps (B8; status is held in the restricted repository.), then **#150 PASS**.
 6. Also before the release:
    - compute tier and L1 (W9.3, W9.4);
    - legal gate (W9.11);
@@ -170,7 +169,7 @@ Built once, they are applied everywhere. **Doing screens first would mean doing 
 
 ## 4. The critical path
 
-1. **The owner track is the true critical path:** C1 → upgrade rehearsal → 162 on production → escrow with custodian B → #150 PASS, plus legal and capacity. Its lead times (AWS account, counsel, people) are weeks, and engineering cannot shorten them.
+1. **The owner track is the true critical path:** C1 → upgrade rehearsal → 162 on production → operational resilience steps → #150 PASS, plus legal and capacity. Its lead times (AWS account, counsel, people) are weeks, and engineering cannot shorten them.
 2. **The engineering critical path is batch 0 → 1 → 2 → 3 → 8.**
    - Studio carries the most open work.
    - The Studio proof (W6.5) is the mandate's named end-to-end evidence.

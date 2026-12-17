@@ -13,7 +13,7 @@ Batches are ordered by dependency and risk (`D-DEPENDENCY-MAP`), not by module. 
 
 **Rollback:**
 - **Application-only batches** roll back by redeploying the previous commit.
-- **Batches with migrations** have no tested reversal. A migration is not claimed reversible. Recovery is restore-forward: a corrective migration, rehearsed on a clone first.
+- **Batches with migrations** have no tested reversal. A migration is not claimed reversible. Recovery is forward: a corrective migration, rehearsed on a clone first.
 
 ---
 
@@ -118,9 +118,9 @@ Batches are ordered by dependency and risk (`D-DEPENDENCY-MAP`), not by module. 
 | | |
 |---|---|
 | **Closes** | W9.1–W9.7, W9.9–W9.12, W9.16, W9.17 |
-| **Order inside it** | C1 token → G6 reads production backups → production upgrade rehearsal on a restored copy of production (W9.10, R-1 … R-5 of `batch-0/07-MIGRATION-162-BRIEF.md`) → #150 work that does not need production at 162 (R1/R2 custody, AWS, keys, escrow procedure proven on staging). Capacity: tier → forwarding → L1 at the tier on the candidate. Legal gate. Second admins, break-glass. **Where production's upgrade sits is an owner choice (F-5, restated 2 Nov):** **(B, recommended)** one production change only, in batch 11, on the accepted candidate; #150's production-only steps (bundle from production, escrow of it, O8 on it) move from Gate 4 to Gate 6, before Dr Gladys and before real users. **(A)** a separate no-users technical upgrade here, so #150 passes at Gate 4; this is a production change before internal acceptance, and production is changed twice |
+| **Order inside it** | C1 token → production upgrade rehearsal (W9.10, R-1 … R-5 of `batch-0/07-MIGRATION-162-BRIEF.md`) → #150 work that does not need production at 162 (operational resilience steps; status is held in the restricted repository). Capacity: tier → forwarding → L1 at the tier on the candidate. Legal gate. Second admins, break-glass. **Where production's upgrade sits is an owner choice (F-5, restated 2 Nov):** **(B, recommended)** one production change only, in batch 11, on the accepted candidate; #150's production-only steps move from Gate 4 to Gate 6, before Dr Gladys and before real users. **(A)** a separate no-users technical upgrade here, so #150 passes at Gate 4; this is a production change before internal acceptance, and production is changed twice |
 | **Why here** | Its engineering parts depend on owner actions with long lead times. It runs alongside batches 1–8 so it does not add to the end |
-| **Exit gate (Gate 4)** | #150 PASS by its confirmed criteria (under option B: every criterion that does not need production at 162; the rest at Gate 6); L1 PASS at the chosen tier; CAP-01 burst passes; legal gate closed in writing; CR-91 enforced; accounts and custody named and proven; support tiers named |
+| **Exit gate (Gate 4)** | #150 PASS by its confirmed criteria (under option B: every criterion that does not need production at 162; the rest at Gate 6); L1 PASS at the chosen tier; CAP-01 burst passes; legal gate closed in writing; CR-91 enforced; accounts named and proven; support tiers named |
 
 ## Batch 10 · Staging release candidate and internal human acceptance: Gate 5 (3–4 days + participants)
 
@@ -137,7 +137,7 @@ Batches are ordered by dependency and risk (`D-DEPENDENCY-MAP`), not by module. 
 | | |
 |---|---|
 | **Closes** | W9.8, W9.13–W9.15, W9.18; R.1, R.8 (release part) |
-| **Steps** | The mandate §10 list on the **accepted** candidate: exact baseline; rehearsal on a representative copy; compatibility; Auth and mail; account transition and emergency recovery; backup verified; checklist; evidence pack; **owner authorisation of the production change**; deploy; production facts and critical journeys; **the production-applicable acceptance checks repeated** (G §4 Gate 6); monitoring and support on |
+| **Steps** | The mandate §10 list on the **accepted** candidate: exact baseline; rehearsal on a representative copy; compatibility; Auth and mail; account transition and emergency recovery; operational resilience step; checklist; evidence pack; **owner authorisation of the production change**; deploy; production facts and critical journeys; **the production-applicable acceptance checks repeated** (G §4 Gate 6); monitoring and support on |
 | **Exit gate (Gate 6)** | G §4 Gate 6; **explicit owner approval** → then, and only then, Dr Gladys is invited |
 
 ---
@@ -157,8 +157,8 @@ Batches are ordered by dependency and risk (`D-DEPENDENCY-MAP`), not by module. 
 | **Dr Gladys** | Written terminology (F-13, `batch-0/08`) | Batch 7 | 2–4 weeks from the written request (assumption) |
 | **Owner: brand** | Font licence + print proofs (F-11) | Batch 6 | 1–2 weeks (assumption) |
 | **Owner + Supabase** | C1 token (O2), pooler values; rehearsal project (F-18) | Batch 9 rehearsal | Days for the token; the rehearsal project is billable |
-| **Owner + AWS** | Account, S3 Singapore with Object Lock (O3), keys (O5) | Batch 9 escrow | 1–2 weeks |
-| **People** | Custodian B, second admins (F-6); support tiers (F-17); acceptance participants | Batch 9; batch 10 | Owner's network; unknown |
+| **Owner + AWS** | Account, S3 Singapore with Object Lock (O3), keys (O5) | Batch 9 operational resilience step | 1–2 weeks |
+| **People** | Second admins (F-6); support tiers (F-17); acceptance participants | Batch 9; batch 10 | Owner's network; unknown |
 | **Counsel** | Legal gate (F-16) | **Before real student data**; Gate 4 | **4–8+ weeks; the longest and least certain** |
 
 ### The critical path
@@ -193,7 +193,7 @@ Counsel:       engage ───────────────────�
 ## CI and verification resources
 
 - **Per batch (measured in Batch 0, rounded up per job):** CI **61** (18 jobs; 41375753148, 41378821622) + journeys **45** (41377773745) + Golden School walk ≈ 50 (D-139 ledger, not run in Batch 0) + facts ≈ 2 ≈ **160 min**. Budget **≈ 200 per batch** with one re-run for a root-caused failure. Batch 0 itself used 187 of its 400.
-- **Batches 1–11:** ≈ 11 × 200 = **2,200 min**, plus ≈ 300 for L1 capacity runs, the release rehearsal and the off-platform backup drills: **≈ 2,500 minutes**. GitHub bills **0 ms** on this public repository (verified 2 Nov), so the allowance is a governance limit, granted per batch with the owner's GO.
+- **Batches 1–11:** ≈ 11 × 200 = **2,200 min**, plus ≈ 300 for L1 capacity runs, the release rehearsal and operational resilience drills: **≈ 2,500 minutes**. GitHub bills **0 ms** on this public repository (verified 2 Nov), so the allowance is a governance limit, granted per batch with the owner's GO.
 - **Optimisations already in place and kept:**
   - E1 (main reuses a proven CI);
   - documents-only commits skip CI;

@@ -175,7 +175,7 @@ Next: your walk of J1–J7 and the stripe; then Daisy's corrections and APPLICAT
 | CR-09 | One certificate per eligible learner; no number collision | JP (GS-18 C1), TESTED (ADM18-K01) | — | — | — | — | — | Closed | closed |
 | CR-10 | Stale "the issuer copies the photo" (JOURNEY-LOG waiting list :137) | Superseded by item 47 | Annotate | — | — | — | — | A docs note | **A** · docs |
 | CR-11 | The verification domain `verifikasi.pintarselalu.com` (D-080(8)) | Not set (DNS); staging uses the app's own route | DNS | — | — | yes | owner action | DNS resolves; V1 on the domain | **D** · RELEASE-DAY |
-| CR-12 | Production keys in dual-recipient escrow (J8.7, REL-09) | BUILT on stand-ins | #150 B5: O3, O4, R2, O7 | — | — | yes | — | #150 | **D** · #150 |
+| CR-12 | Operational resilience step (J8.7, REL-09) | Status is held in the restricted repository. | #150 B5 | — | — | yes | — | #150 | **D** · #150 |
 
 ### Identity and people
 
@@ -314,10 +314,10 @@ Both were found reading the code for L3's design (§8 of `PINTAR-4.0-L3-WORKING-
 
 | ID | Item | State | Bucket |
 |---|---|---|---|
-| CR-66 | #150 (pre-O3, O2–O12, custodian B, the production rulings, the O8 rehearsal) | NOT PASS; checkpoint GREEN to proceed (D-111) | **D** · #150 |
+| CR-66 | #150 operational resilience steps | Status is held in the restricted repository. | **D** · #150 |
 | CR-67 | Capacity: L1 at the chosen tier (CAP-01, 02, 07, 08, 09); IP forwarding and the forwarding key (BOB-12 staging acceptance) | L1 failed on Micro (D-089) | **D** · CAPACITY (Q2, Q3) |
 | CR-68 | The production upgrade rehearsed from 111 to 165 | Not done | **D** · RELEASE-DAY |
-| CR-69 | Break-glass for the sole production admin (J1.7, C-11); a second SYSTEM_ADMIN (SYS-08, O9). **D-122(2):** a named, accountable person who accepts the role, credentials and recovery independently controlled; also CR-51's second approver; open until Yazid designates them | Not done | **D** · RELEASE-DAY |
+| CR-69 | Break-glass for the sole production admin (J1.7, C-11); a second SYSTEM_ADMIN (SYS-08, O9). **D-122(2):** a named, accountable person who accepts the role, with credentials independently controlled; also CR-51's second approver; open until Yazid designates them | Not done | **D** · RELEASE-DAY |
 | CR-70 | Production email: SMTP password, Gate 8 settings, a production send with SPF, DKIM and DMARC (REL-08) | PARTIAL | **D** · RELEASE-DAY |
 | CR-71 | Support: tier people named, the same-day answer (REL-13) | Owner | **D** · RELEASE-DAY |
 | CR-72 | REL-02 (every P0 PASS on the candidate, zero operator steps); REL-12 | Open | **D** · RELEASE-DAY |
@@ -407,7 +407,7 @@ Built and believed correct; each gets a test or a walk, not a rewrite:
 3. **#13 shown as "parked":** the status report (§4) and the survey call J4.10 "parked by D-098(d)". D-098(d) parked it "until the remaining build is complete", and that build is complete. **Not parked now** (CR-50). The status report is corrected.
 4. **The spend figure** in the status report (§14, 4,194 minutes) is the measure's overstatement (CR-64). Corrected there.
 5. **The leaked-password check:** D-033(c) vs D-082(a) (CR-23).
-6. **The offline key copy:** REL-09 and RECOVERY-CHARTER :139 vs D-107 D8 (escrow). REL-09 is annotated; the charter still says "verified offline copies".
+6. **Operational resilience item.** Status is held in the restricted repository.
 7. **Assignment windows:** EDU-11 / J5.9 expect a deadline extension, but since D-093 T1 no path changes an assignment's window (CR-28).
 8. **Briefings:** the J7.5 / DEA-04 screens exist; no producer exists (CR-37).
 9. **ENGINEERING COMPLETE (5 Oct) was declared with EC lines open:** J8.3, J8.4, J8.8, J2.7, J1.5, and J4.10 now that it is unparked.

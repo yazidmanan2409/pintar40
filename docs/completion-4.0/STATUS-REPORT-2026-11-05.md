@@ -41,7 +41,7 @@ authorisation.
 **What 4.0 still needs:**
 - the Batch 8 proof work (performance, the 50-student test, the release checklist, assistive technology);
 - the external words and designs (Dr Gladys, Daisy);
-- the owner's and counsel's Batch 9–10 release gates (capacity, recovery, legal, production mail, DNS).
+- the owner's and counsel's Batch 9–10 release gates (capacity, legal, production mail, DNS).
 
 ---
 
@@ -97,7 +97,7 @@ authorisation.
 | 5 | **W9.19** the efficiency items (Auth round trip, /pimpinan cache, prefetch) | in progress |
 | 6 | **W6.12** assistive technology: the 200 % zoom, colour-vision and keyboard parts | the NVDA and TalkBack parts need a real device run |
 | 7 | **W9.18** release mechanics (`RELEASE_SHA` in both deploy workflows; Node 20 actions) | workflow edits |
-| 8 | **W9.12** recovery readiness after a logical restore; **W9.14** the staff transition and retiring the magic link | rehearsals |
+| 8 | **W9.12** operational resilience step; **W9.14** the staff transition and retiring the magic link | rehearsals |
 | 9 | **W6.9** release checklist v2.8, stale PASS rows re-proved | last, after 2–8 |
 | — | **W2.13** UX-09 «nomor induk»; **W2.14** «ditugaskan» residue; **W4.3 / W4.4** copy review | the build is ready; they wait on the words (§3.3) |
 
@@ -112,12 +112,12 @@ or asset to buy.
 | **P-1** | **Authorise the consolidated staging promotion** (merge, migrations 194–196, deploy) | Batch 6 onward reaching staging; W6.5 on staging; staging walks | `batch-8/02-STAGING-PROMOTION-PROPOSAL.md` |
 | W5.3 | Branch protection on `main`: the register still says BLOCKED, though Batches 1–5 were merged through protected PRs. **Confirm it is in force** | the record | register W5.3 |
 | F-5 | How production reaches migration 162, then the candidate | the production upgrade (W9.10) | F-5 |
-| F-6 | Name the second production SYSTEM_ADMIN and custodian B | J1.2, J1.5, W6.6 (the PINTAR-standard chain), W9.7 | F-6 |
+| F-6 | Name the second production SYSTEM_ADMIN | J1.2, J1.5, W6.6 (the PINTAR-standard chain), W9.7 | F-6 |
 | F-9 | A production school-founding path | W2.20 | F-9 |
-| F-14 | The #150 owner actions (O2 token, O3, O5–O7 escrow). **Note:** D-190 stopped the backup project, so **staging Storage files have no independent backup**; O2 is deferred for staging only (D-188) | W9.1, W9.5, W9.6 | F-14 |
+| F-14 | The #150 owner actions (O2 token, O3, O5–O7). **Note:** O2 is deferred for staging only (D-188). Status is held in the restricted repository. | W9.1, W9.5, W9.6 | F-14 |
 | F-15 | Capacity: first deployment size (Q3), then compute tier (Q2), then Auth IP forwarding | W9.3, W9.4 | F-15 |
 | F-17 | Support tiers and same-day answers; pilot mail capacity; separate staging and production mailboxes | W9.16, W9.17 | F-17 |
-| F-18 | The production upgrade rehearsal method (restore a production backup to a scratch project, billable) | W9.10 | F-18 |
+| F-18 | The production upgrade rehearsal method (operational resilience step) | W9.10 | F-18 |
 | W9.13 / W9.15 | Production SMTP password, Auth settings, SPF/DKIM/DMARC; DNS `verifikasi.pintarselalu.com` | production email and verification | register |
 | F-19 / W1.15 | Dr Gladys's Studio notes (where and as whom she tried) | closes D-141(b) | F-19 |
 | F-20 | The owner's own walk with Lana's packages | J9.8 | F-20 |
@@ -146,7 +146,7 @@ or asset to buy.
    Gladys's walkthrough.
 5. **Batch 9–10, release readiness:**
    - capacity (F-15);
-   - recovery: backups, escrow, second administrators, break-glass (F-6, F-14);
+   - operational resilience: second administrators, break-glass (F-6, F-14);
    - the production upgrade rehearsal (F-5, F-18);
    - production email and DNS;
    - support;
@@ -163,8 +163,7 @@ decide is not.
 
 ## 5 · Risks to know
 
-- **Staging Storage has no independent backup** (D-190 stopped the project). The database has Supabase's own backups;
-  uploaded files do not.
+- **Operational resilience:** Status is held in the restricted repository.
 - **The branch is 161 commits and three migrations ahead of staging.** The longer P-1 waits, the larger the single
   promotion. The rollback is tested; the risk is the size of the change, not an untested path.
 - **Real assessment content stays blocked** until the real-content safeguards are verified (D-191 K6; E-K6-1, E-K6-2). The exposure flag (D-183) keeps the exposed chapters
@@ -183,4 +182,4 @@ decide is not.
 | `30deb670` | W6.4: the narrow bar's page name wraps instead of being cut off |
 | `c256cd69` | **W2.17**: people pickers at 10× scale: a read that timed out now answers in about 160 ms; migration 196 |
 | `715f6f7d` | **W5.4**: the security suite on the candidate (843/0, launch readiness 24/24); Next.js 16.4.5 |
-| (earlier today) | D-187 P-2; D-188 to D-190, the backup project started, then stopped; the promotion proposal; the rollback tested from every state; the 96-sitting correction |
+| (earlier today) | D-187 P-2; D-188 to D-190 (operational resilience decisions); the promotion proposal; the rollback tested from every state; the 96-sitting correction |
