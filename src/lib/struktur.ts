@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseServer } from "@/lib/supabase/server";
+import { catatGalat } from "@/lib/galat-kontrak";
 import {
   kodeGalatStruktur,
   rujukanGalat,
@@ -29,7 +30,7 @@ export async function bacaStruktur(institusi: string): Promise<HasilDaftarStrukt
     const code = kodeGalatStruktur(error);
     if (code !== "STRUCTURE_FAILED") return { ok: false, code };
     const ref = rujukanGalat();
-    console.error(`[struktur ${ref}] school_structure failed`, error?.code, error?.message);
+    catatGalat("struktur", ref, "school_structure", error);
     return { ok: false, code, ref };
   }
   return { ok: true, rows: data as SimpulStruktur[] };

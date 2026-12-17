@@ -1,5 +1,6 @@
 "use client";
 
+import BersihkanIsian from "@/components/sesi/BersihkanIsian";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { bacaJawabanBuka, pinSahUntuk } from "@/lib/penjaga-sesi-kontrak";
@@ -85,6 +86,7 @@ export default function LayarTerkunci(p: {
 
   const keluar = (
     <form action="/keluar" method="post" className="pin-stack">
+        <BersihkanIsian />
       <p className="pin-msg pin-msg-note" id="kunci-bukan">
         <strong>{t("sesi.bukan_anda", p.persona, { locale: p.locale })}</strong> {s("kunci.bukan_anda.arti")}
       </p>

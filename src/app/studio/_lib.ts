@@ -3,7 +3,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
-import { kalimatHasil, type QueryHasil } from "@/lib/galat-kontrak";
+import { kalimatHasil, kunciKode, type QueryHasil } from "@/lib/galat-kontrak";
 import { peranSaya } from "@/lib/tur-negara";
 import { KEMAMPUAN_STUDIO, tabStudio, type TabStudio } from "@/lib/studio-tab";
 import { konteksHalaman } from "@/lib/konteks-server";
@@ -17,13 +17,12 @@ import { konteksHalaman } from "@/lib/konteks-server";
  * would refuse, and hiding a control is never what makes something safe.
  */
 
-export const s = (event: HleEvent) => t(event, "staff");
-
 /** Studio's words, in one reader's language. */
 export type Kata = (event: HleEvent) => string;
 /**
- * W1.9 (UX-25, Batch 3): STUDIO SPEAKS ITS READER'S LANGUAGE. `s` above is Indonesian whatever the reader chose; a page
- * reads its reader's language once (currentLocale) and draws every word through this.
+ * W1.9 (UX-25, Batch 3): STUDIO SPEAKS ITS READER'S LANGUAGE. A page reads its reader's language once (currentLocale) and draws
+ * every word through this. S1: the Indonesian-only reader `s` that used to sit beside it is gone, and `outcomeLine` and `when` take
+ * the locale as a required argument (no default), so a caller that leaves it out does not compile.
  */
 export const kataStudio = (locale: Locale): Kata => (event) => t(event, "staff", { locale });
 
@@ -112,7 +111,7 @@ export function can(inst: StudioInstitution | undefined, capability: string): bo
  * nobody named); the sentence is the copy table's. Nothing typed into the
  * address reaches the banner: an unknown code, reference or count is dropped.
  */
-export function outcomeLine(q: QueryHasil, locale: Locale = "id"): string | null {
+export function outcomeLine(q: QueryHasil, locale: Locale): string | null {
   const s = kataStudio(locale);
   return kalimatHasil(q, s, { ok: "studio.hasil.ok", gagal: "studio.hasil.gagal" });
 }
@@ -122,7 +121,7 @@ export const short = (id: string | null | undefined) => (id ? id.slice(0, 8) : "
  * When something was recorded: the timestamp, with its year and its zone («9 Okt 2026, 07.30 WIB»; W3.3, RV-16), on the
  * clock of the school it happened at when the caller passes that school's zone (the owner's ruling, 10 Nov; zonaStudio).
  */
-export const when = (iso: string | null, locale: Locale = "id", zona?: string | null) => tanggal(iso, "cap", locale, zona) || "—";
+export const when = (iso: string | null, locale: Locale, zona?: string | null) => tanggal(iso, "cap", locale, zona) || "—";
 
 /**
  * The owner's ruling (10 Nov): the zone of each school Studio shows (studioInstitutions), read once per request beside
@@ -130,3 +129,21 @@ export const when = (iso: string | null, locale: Locale = "id", zona?: string | 
  */
 export const zonaStudio = cache(async () =>
   zonaSekolahBanyak(await supabaseServer(), (await studioInstitutions()).map((i) => i.id)));
+
+/**
+ * S1: THE LINE BY A FIELD, FROM THE ADDRESS. A refusal's address carries the code and, where the code names one field, that field's NAME
+ * (never a typed value). This reads them back trusting nothing: the result must be a refusal of THIS section (and this row), the name
+ * must be on the form's own closed list, the code a code; anything else is no line by a field (the section's one line says it).
+ * The sentence is the code's, from the copy table: `kunci` maps a code to its key (the family the form's codes belong to).
+ */
+export function hasilBidang(
+  q: { hasil?: string; bagian?: string; kode?: string; bidang?: string; baris?: string },
+  bagian: string, daftar: readonly string[], s: Kata,
+  opsi: { baris?: string; kunci?: (kode: string) => HleEvent; kode?: string } = {},
+): { bidang: string; kalimat: string } | null {
+  if (q.hasil !== "gagal" || q.bagian !== bagian || !q.bidang || !daftar.includes(q.bidang)) return null;
+  if (opsi.baris !== undefined && q.baris !== opsi.baris) return null;
+  const kode = opsi.kode ?? q.kode;
+  if (!kode || !/^[A-Z][A-Z0-9_]{2,60}$/.test(kode)) return null;
+  return { bidang: q.bidang, kalimat: s((opsi.kunci ?? kunciKode)(kode)) };
+}

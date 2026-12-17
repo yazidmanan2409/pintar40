@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { button, card, field, kataStudio, label, outcomeLine, peranStudio, studioInstitutions, when, tabSaya } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, peranStudio, studioInstitutions, when, tabSaya } from "../_lib";
 import { currentLocale } from "@/lib/locale";
 import Kosong from "@/components/Kosong";
 import TandaTautan from "@/components/TandaTautan";
@@ -13,6 +13,7 @@ import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
 import { barisHasilTanpaFormulir } from "@/lib/koreksi-hasil";
 import SimpanIsian from "@/components/SimpanIsian";
+import FormStudio, { PilihStudio, TeksStudio } from "@/components/studio/FormStudio";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
@@ -184,27 +185,18 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
             const tertahan = sudahMulai || semuaTertutup;
             return (
               <div key={a.id}>
-                <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi" data-koreksi-penerima={a.id}>
+                <FormStudio aksi={moveReleaseAction} awalan={`koreksi-${a.id}`} hasil={hasilBidang(sp, "koreksi", ["release"], s, { baris: a.id as string })} id={`koreksi-${a.id}`} className="pin-baris-aksi" data={{ "koreksi-penerima": a.id }}>
                   <input type="hidden" name="dari" value="kanonik" />
                   <input type="hidden" name="assignment" value={a.id} />
                   {/* Daisy (04:56Z): the release the class is on now, with the same date-and-time stamp as the options (a correction is often published the same day); it is the school's own distributed row, never an owner fact */}
                   <p className="pin-ket" data-sekarang-di={a.plp_release_id}>{namaKelas.get(a.node_id) ?? "—"}
                     {terbitSekarang.get(a.plp_release_id) ? ` · ${s("studio.paket.pindah.sekarang")} ${when(terbitSekarang.get(a.plp_release_id) ?? null, locale, zonaDari(a.institution_id))}` : ""}</p>
-                  <label className={label}>
-                    <span>{s("studio.paket.pindah.tujuan")}</span>
-                    <select className={field} name="release" defaultValue="" disabled={sudahMulai} aria-describedby={tertahan ? alasanId : undefined}>
-                      <option value="" disabled>—</option>
-                      {opsi.map((o) => (
-                        <option key={o.release_id} value={o.release_id} disabled={o.codes.length > 0}>{when(o.published_at, locale, zonaDari(a.institution_id))}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className={label}>
-                    <span>{s("studio.paket.koreksi_alasan")}</span>
-                    <input className={field} name="alasan" required />
-                  </label>
+                  <PilihStudio nama="release" label={s("studio.paket.pindah.tujuan")} kelasLabel={label} kelas={field} disabled={sudahMulai}
+                    describedBy={tertahan ? alasanId : undefined}
+                    pilihan={opsi.map((o) => ({ nilai: String(o.release_id), teks: when(o.published_at, locale, zonaDari(a.institution_id)), mati: o.codes.length > 0 }))} />
+                  <TeksStudio nama="alasan" label={s("studio.paket.koreksi_alasan")} kelasLabel={label} kelas={field} required />
                   <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={tertahan} aria-describedby={tertahan ? alasanId : undefined}>{s("studio.paket.pindah.tombol")}</TombolKirim>
-                </form>
+                </FormStudio>
                 {sudahMulai ? <AlasanNonaktif id={alasanId}>{s(kunciKode("RELEASE_MOVE_STARTED"))}</AlasanNonaktif>
                   : tanpaSiklus ? <AlasanNonaktif id={alasanId}>{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</AlasanNonaktif> : null}
                 <SimpanIsian form={`koreksi-${a.id}`} ditolak={ditolak("koreksi")} pemilik={pemilik} />
@@ -218,45 +210,24 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
       {mayGrant ? (
         <section className={card} id="izin">
           <h3 className="pin-studio-h3">{s("studio.kanonik.judul")}</h3>
-          <form action={grantDistributionAction} id="izin-beri" className="pin-baris-aksi">
-            <label className={label}>
-              <span>{s("studio.paket.judul")}</span>
-              <select className={field} name="release" defaultValue="" required>
-                <option value="" disabled>—</option>
-                {paketPustaka.map((r) => <option key={r.id} value={r.id}>{r.nama}</option>)}
-              </select>
-            </label>
-            <label className={label}>
-              <span>{s("studio.sekolah")}</span>
-              <select className={field} name="institution" defaultValue="" required>
-                <option value="" disabled>—</option>
-                {sekolahTujuan.map((x) => <option key={x.id} value={x.id}>{x.nama}</option>)}
-              </select>
-            </label>
-            <label className={label}>
-              <span>{s("config.ketuntasan.alasan")}</span>
-              <input className={field} name="alasan" />
-            </label>
+          <FormStudio aksi={grantDistributionAction} awalan="izin-beri" hasil={hasilBidang(sp, "izin-beri", ["release", "institution"], s)} id="izin-beri" className="pin-baris-aksi">
+            <PilihStudio nama="release" label={s("studio.paket.judul")} kelasLabel={label} kelas={field} required
+              pilihan={paketPustaka.map((r) => ({ nilai: String(r.id), teks: String(r.nama) }))} />
+            <PilihStudio nama="institution" label={s("studio.sekolah")} kelasLabel={label} kelas={field} required
+              pilihan={sekolahTujuan.map((x) => ({ nilai: String(x.id), teks: String(x.nama) }))} />
+            <TeksStudio nama="alasan" label={s("config.ketuntasan.alasan")} kelasLabel={label} kelas={field} />
             <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.kanonik.beri")}</TombolKirim>
-          </form>
+          </FormStudio>
           <SimpanIsian form="izin-beri" ditolak={ditolak("izin-beri")} pemilik={pemilik} />
           <HasilDi q={sp} bagian="izin-beri" kalimat={banner} />
           {izinBerlaku.length > 0 ? (
-            <form action={withdrawDistributionAction} id="izin-tarik" className="pin-baris-aksi">
-              <label className={label}>
-                <span>{s("studio.kanonik.izin_berlaku")}</span>
-                <select className={field} name="distribusi" defaultValue="" required>
-                  <option value="" disabled>—</option>
-                  {izinBerlaku.map((d) => <option key={d.id} value={d.id}>{d.nama}</option>)}
-                </select>
-              </label>
-              <label className={label}>
-                <span>{s("studio.langkah.tarik.alasan")}</span>
-                <input className={field} name="alasan" required />
-              </label>
+            <FormStudio aksi={withdrawDistributionAction} awalan="izin-tarik" hasil={hasilBidang(sp, "izin-tarik", ["distribusi", "alasan"], s)} id="izin-tarik" className="pin-baris-aksi">
+              <PilihStudio nama="distribusi" label={s("studio.kanonik.izin_berlaku")} kelasLabel={label} kelas={field} required
+                pilihan={izinBerlaku.map((d) => ({ nilai: String(d.id), teks: String(d.nama) }))} />
+              <TeksStudio nama="alasan" label={s("studio.langkah.tarik.alasan")} kelasLabel={label} kelas={field} required />
               <KonfirmasiBahaya sibuk={s("tombol.memproses")} id="izin-tarik" tombol={s("studio.paket.tarik")} tanya={s("studio.kanonik.tarik.tanya")}
                 akibat={<p>{s("studio.kanonik.tarik.akibat")}</p>} ya={s("studio.paket.tarik")} batal={s("bahaya.batal")} />
-            </form>
+            </FormStudio>
           ) : null}
           {izinBerlaku.length > 0 ? <SimpanIsian form="izin-tarik" ditolak={ditolak("izin-tarik")} pemilik={pemilik} /> : null}
           {/* E-K4: a withdrawal is answered under its form (drawn also when the last permission has gone with it) */}

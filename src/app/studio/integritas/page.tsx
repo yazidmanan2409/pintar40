@@ -6,12 +6,12 @@ import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { button, card, field, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
 import { recordIntegrityReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
-import BidangTeks from "@/components/bentuk/BidangTeks";
+import FormStudio, { PilihStudio, TeksStudio } from "@/components/studio/FormStudio";
 import Penomoran, { halamanDiminta, tautanHalaman } from "@/components/koleksi/Penomoran";
 import { tampilPintarId } from "@/lib/aktivasi-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -155,20 +155,14 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
                   {group.map((g) => (
                     <li key={g.id} className="pin-integritas-catatan">
                       <p className="pin-ket">{enumLabel("integritas", g.category, locale)} · {when(g.observed_at, locale, zonaDari(g.institution_id))}</p>
-                      <form action={recordIntegrityReviewAction} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
+                      <FormStudio aksi={recordIntegrityReviewAction} awalan={`integritas-sinyal-${g.id}`} hasil={hasilBidang(sp, "integritas", ["keputusan"], s, { baris: g.id })} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
                         <input type="hidden" name="sinyal" value={g.id} />
-                        <label className={label}>
-                          <span>{s("studio.integritas.tindak")}</span>
-                          <select className={field} name="keputusan" defaultValue="NO_CONCERN">
-                            {["NO_CONCERN", "DISCUSSED_WITH_LEARNER", ...(g.may_refer ? ["REFERRED_TO_INSTITUTION"] : [])].map((d) => (
-                              <option key={d} value={d}>{s(`studio.integritas.${d}` as never)}</option>
-                            ))}
-                          </select>
-                        </label>
-                        <BidangTeks id={`integritas-catatan-${g.id}`} name="catatan" maxLength={500}
-                          label={s("studio.paket.catatan")} opsional={s("bentuk.opsional")} petunjuk={s("studio.integritas.catatan.arti")} />
+                        <PilihStudio nama="keputusan" label={s("studio.integritas.tindak")} kelasLabel={label} kelas={field} awal="NO_CONCERN"
+                          pilihan={["NO_CONCERN", "DISCUSSED_WITH_LEARNER", ...(g.may_refer ? ["REFERRED_TO_INSTITUTION"] : [])].map((d) => ({ nilai: d, teks: s(`studio.integritas.${d}` as never) }))} />
+                        <TeksStudio nama="catatan" maxLength={500} label={<>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field}
+                          hint={{ id: `integritas-sinyal-${g.id}-catatan-arti`, teks: s("studio.integritas.catatan.arti") }} />
                         <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.integritas.catat")}</TombolKirim>
-                      </form>
+                      </FormStudio>
                       <HasilDi q={sp} bagian="integritas" baris={g.id} kalimat={banner} />
                       <SimpanIsian form={`integritas-sinyal-${g.id}`} ditolak={ditolak("integritas")} pemilik={pemilik} />
                     </li>

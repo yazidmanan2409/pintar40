@@ -494,7 +494,31 @@ export function asalHasil(v: unknown): string | null {
   return typeof v === "string" && ASAL_HASIL.test(v) ? v : null;
 }
 
-export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSearchParams {
+/**
+ * S1 (Sharon 08:52Z, the owner's request): THE ONE LOG OF A FAILURE NOBODY NAMED. It writes the label, the reference the page shows, the function and the
+ * database's code and, for a constraint violation only, the constraint's NAME: never the message (it can name a value that was typed), nor the details, the
+ * hint, the stack or the error object. Every Studio failure log goes through it.
+ */
+export function catatGalat(label: string, ref: string | null, fn: string, error: { code?: string | null; message?: string | null; details?: string | null } | null | undefined): void {
+  const kendala = /constraint "([^"]+)"/.exec(String(error?.message ?? ""))?.[1];
+  // L1 (Sharon 20:23Z): the DETAIL only when the whole string is a closed code token (the app's own coded refusals carry theirs there: PR040 +
+  // MAINTENANCE_PLACE); «Failing row contains (…)» and «Key (…)=(…)» cannot match, so a typed value cannot get through
+  const rinci = typeof error?.details === "string" && /^[A-Z][A-Z0-9_]{2,60}$/.test(error.details) ? error.details : "";
+  console.error(`[${ref ? `${label} ${ref}` : label}] ${fn} failed`, error?.code ?? "", kendala ? `constraint ${kendala}` : "", rinci ? `detail ${rinci}` : "");
+}
+
+/**
+ * L1: THE ONE LOG OF AN AUTH FAILURE. The HTTP status, the Auth error's code and its class name, each only when it has the closed shape (a number; lower-case
+ * snake_case such as email_exists, weak_password, over_request_rate_limit; a class name such as AuthApiError): never the message, which can carry an address.
+ */
+export function catatGalatAuth(label: string, ref: string | null, fn: string, error: { status?: number | null; code?: string | null; name?: string | null } | null | undefined): void {
+  const status = typeof error?.status === "number" && Number.isInteger(error.status) ? error.status : "";
+  const kode = typeof error?.code === "string" && /^[a-z][a-z0-9_]{1,60}$/.test(error.code) ? error.code : "";
+  const nama = typeof error?.name === "string" && /^[A-Za-z]{3,40}$/.test(error.name) ? error.name : "";
+  console.error(`[${ref ? `${label} ${ref}` : label}] ${fn} failed`, status !== "" ? `status ${status}` : "", kode ? `auth ${kode}` : "", nama ? `name ${nama}` : "");
+}
+
+export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?: string): URLSearchParams {
   const q = new URLSearchParams({ bagian, hasil: h.ok ? "ok" : "gagal" });
   const asal = asalHasil(fd?.get("asal"));
   if (asal) q.set("asal", asal);
@@ -506,6 +530,8 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSear
     if (/^hal(_[a-z]+)?$/.test(k) && typeof v === "string" && /^[1-9]\d{0,4}$/.test(v)) q.set(k, v);
   }
   if (h.kode) q.set("kode", h.kode);
+  // S1: the NAME of the field a refusal is about (the form's own closed list; a name of another shape is dropped): never a typed value
+  if (!h.ok && bidang && /^[A-Za-z][A-Za-z_]{0,23}$/.test(bidang)) q.set("bidang", bidang);
   if (h.ok && typeof h.n === "number" && Number.isFinite(h.n)) q.set("n", String(Math.trunc(h.n)));
   if (!h.ok && h.ref) q.set("ref", h.ref);
   if (!h.ok && h.masalah?.length) {
@@ -515,7 +541,7 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSear
   return q;
 }
 
-export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string };
+export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bidang?: string };
 
 /**
  * The query read back, trusting nothing: a code it does not know, a reference

@@ -1,6 +1,7 @@
 import { t, type Locale, type Persona } from "@/lib/hle";
 import Ikon from "@/components/Ikon";
 import MenuAkun from "@/components/sesi/MenuAkun";
+import BersihkanIsian from "@/components/sesi/BersihkanIsian";
 
 /**
  * WHO IS SIGNED IN, AND THE WAY OUT (DAISY-02, D-009).
@@ -76,6 +77,7 @@ export default function BarisSesi({
       {/* DAISY-20: Akun saya — the PINTAR ID and card — for the reader the strip names; W3.5: it lives in the account
           menu, with Laporan saya and «Keluar dari semua perangkat…» */}
       <form action="/keluar" method="post">
+        <BersihkanIsian />
         <button type="submit" className="pin-sesi-keluar" aria-describedby={idKet} data-tip-host="">
           {/* W3.3: Daisy's 08 row — «Keluar» is the quiet button with the log-out icon (one meaning per icon) */}
           <Ikon nama="log-out" />

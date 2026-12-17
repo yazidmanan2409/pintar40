@@ -1,5 +1,6 @@
 "use client";
 
+import { hapusSemuaIsian } from "@/lib/isian";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import Ikon from "@/components/Ikon";
@@ -59,7 +60,7 @@ export default function MenuAkun({ locale, nama, children }: { locale: Locale; n
     } catch {
       ok = false;
     }
-    if (ok) { window.location.replace("/masuk"); return; }
+    if (ok) { try { hapusSemuaIsian(window.sessionStorage); } catch { /* nothing kept */ } window.location.replace("/masuk"); return; }
     setKeadaan("gagal");
   }
 

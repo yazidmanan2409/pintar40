@@ -1,3 +1,4 @@
+import BersihkanIsian from "@/components/sesi/BersihkanIsian";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { t, type HleEvent } from "@/lib/hle";
@@ -147,6 +148,7 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
             <div className="pin-form">
               {isiHalaman}
               <form action="/keluar" method="post" className="pin-stack">
+        <BersihkanIsian />
                 <button type="submit" className="pin-mbtn pin-mbtn-2">{t("sesi.keluar", "learner", { locale })}</button>
               </form>
             </div>

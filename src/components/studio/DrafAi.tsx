@@ -58,6 +58,9 @@ export default function DrafAi({
   }, [fokus]);
   const [jumlah, setJumlah] = useState(3);
   const [hak, setHak] = useState(false);
+  // S1 (L-125): after an answered refusal the rights statement is kept (the source was as sent), but it attests to the source AS SENT:
+  // once the pasted source is edited the statement is unticked again
+  const [ditolak, setDitolak] = useState(false);
   const [sibuk, setSibuk] = useState(false);
   const [hasil, setHasil] = useState<{ nada: "ok" | "gagal"; isi: ReactNode } | null>(null);
   const kunci = useRef<string | null>(null);
@@ -97,6 +100,7 @@ export default function DrafAi({
             })}</>
           : (n === 1 ? s("studio.ai.siap_satu") : isi(s("studio.ai.siap"), { n: format.number(n, locale) }));
         setHasil({ nada: "ok", isi: kal });
+        setDitolak(false);
         const pertama = Array.isArray(j.items) && typeof j.items[0] === "string" ? j.items[0] : null;
         if (!di && pertama) setFokus(pertama);
         kunci.current = null;
@@ -110,6 +114,8 @@ export default function DrafAi({
       // the package was checked during the call: that state's sentence, without «Tidak ada yang dikirim» (§5)
       const kal = kode === "AI_PAKET_LOLOS_PERIKSA" && j?.terkirim ? s("galat.ai_paket_lolos_periksa_setelah") : s(kunciKode(kode));
       setHasil({ nada: "gagal", isi: <Tebal teks={kal} /> });
+      if (j) setDitolak(true);
+      // the one refusal that unticks at once: the source has to change (Daisy's sentence says so; nothing that matched is named)
       if (kode === "AI_DATA_PRIBADI") setHak(false);
     } catch {
       setHasil({ nada: "gagal", isi: s("galat.ai_gagal") });
@@ -146,7 +152,7 @@ export default function DrafAi({
       {sumber === "TEMPEL" ? (
         <label className="pin-lt-isian">
           <span className="pin-meta">{s("studio.ai.teks")}</span>
-          <textarea className="pin-input" value={teks} onChange={(e) => setTeks(e.target.value)} required maxLength={MAKS_TEKS} rows={6}
+          <textarea className="pin-input" value={teks} onChange={(e) => { setTeks(e.target.value); if (ditolak) setHak(false); }} required maxLength={MAKS_TEKS} rows={6}
             aria-describedby="draf-ai-teks-arti" />
           <span id="draf-ai-teks-arti" className="pin-hint">{isi(s("studio.ai.teks_petunjuk"), { n: format.number(MAKS_TEKS, locale) })}</span>
         </label>

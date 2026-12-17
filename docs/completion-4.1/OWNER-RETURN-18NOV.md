@@ -211,7 +211,7 @@ The harness commit `4f904638` was explained and pushed under `0959a62c`. A full 
 
 **23 Nov, 05:36 UTC · The ruling 40 reading has started** (owner, option 1).
 - **The environment:** `pintar40-e-evaluation` was confirmed to have exactly six read-only hosts and no secrets. Default is unchanged.
-- **The reader:** session `session_01FXjU1nR7a38dx8d1SqpcfP`. It follows `ruling40/READING-BRIEF.md` and writes `ruling40/RULING40-READING.md` on `claude/ruling40-reading`.
+- **The reader:** session `[session id removed]`. It follows `ruling40/READING-BRIEF.md` and writes `ruling40/RULING40-READING.md` on `claude/ruling40-reading`.
 - **Bounds:** no API call, key, spend or activation. D-7 is preserved.
 
 **23 Nov, 05:48 UTC · C3w-1 round 2 received** (`bc6e50da`, code `3ab40cd3`; pushed at 04:40). Second Eye's message did not arrive; found by Bob's branch check.
@@ -262,7 +262,7 @@ The harness commit `4f904638` was explained and pushed under `0959a62c`. A full 
 
 **23 Nov, 09:35 UTC · Z runs in two streams** (owner's request; `batches/z/Z-PARALLEL-PLAN.md`).
 - **A, Second Eye:** data and verdict, all SQL.
-- **B, the Z-UX builder** (`session_01FXjU1mft4BFWiDHFccgN5x`, `claude/z-ux`): UX and words, no SQL, owns `TombolKirim`.
+- **B, the Z-UX builder** (`[session id removed]`, `claude/z-ux`): UX and words, no SQL, owns `TombolKirim`.
 - **Integration:** merges at Z2 and before the candidate. Reviews and promotion evidence run in parallel.
 - **The critical path is about 11 working days**, against 15.5 + 3. **4.1's gates close in about 3.5–4 weeks.**
 

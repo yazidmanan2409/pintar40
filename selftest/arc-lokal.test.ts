@@ -32,7 +32,6 @@ type Temuan = { berkas: string; baris: number; jenis: "t-tanpa-locale" | "bawaan
  * lowered: the list can only shrink, and no one extends it without the owner.
  */
 export const MASIH_ADA: Record<string, { jumlah: number; pemilik: string }> = {
-  "src/app/studio/_lib.ts": { jumlah: 1, pemilik: "S1 (the unused reader s at line 20 and the date helpers that default to id)" },
   "src/components/pelajaran/Halaman.tsx": { jumlah: 1, pemilik: "the lesson page (pelajaran.visual.pecahan)" },
   "src/app/evaluasi/page.tsx": { jumlah: 1, pemilik: "S4 (the whole page is Indonesian)" },
   "src/app/konfigurasi/page.tsx": { jumlah: 2, pemilik: "S2a (the reader s, 182 uses, and the transfers language L-135, L-136, L-140)" },
@@ -59,7 +58,7 @@ export function periksaLokal(ts: typeof import("typescript"), root: string, daft
   return periksaProgram(ts, program, root);
 }
 
-function periksaProgram(ts: typeof import("typescript"), program: import("typescript").Program, root: string): Temuan[] {
+export function periksaProgram(ts: typeof import("typescript"), program: import("typescript").Program, root: string): Temuan[] {
   const checker = program.getTypeChecker();
   const HLE = join(root, "src/lib/hle.ts");
   const out: Temuan[] = [];
