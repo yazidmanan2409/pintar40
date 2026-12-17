@@ -4874,7 +4874,7 @@ All five teammates confirmed saved and stopped yesterday (Second Eye and Z-UX by
 ### 17 Dec · Owner assessment at restart (owner)
 Agreed: L1 before S2a (close the known exposure before extending the shared logging mechanism); KB-A on the free plan; the guard unit after S2a, which must also cover the silent loss of required tests across all runners; parallel preparation by Daisy and Z-UX. To watch: L1 logs must stay diagnosable without personal data (Sharon confirms per site class; one before/after line per class in the PR); S2a (33 Konfigurasi forms) needs substantially more preparation before freeze (per-form table and commit plan by concern from Second Eye; words and counts from Daisy; fixture and walk plan from Z-UX), so that it is frozen once. 4.1: seven of twelve original units closed; L1 and the guard unit are additional.
 
-### 17 Dec · KB-A setup steps relayed; second recovery key (owner)
+### 17 Dec · Restricted matter (owner); held in KB-A
 Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec · Release-move walk and finding (Z-UX); placed in S2a (Bob)
@@ -4889,7 +4889,7 @@ KB-A is created private and owner-only for now: no collaborator and no app while
 ### 17 Dec · Recovery draft r5 reviewed (Sharon)
 Sharon: r5 meets the owner's three matters, nothing unsafe; six edits before final, five applied by Pete now (detail restricted), one awaiting an owner decision. Detail held by message only.
 
-### 17 Dec 20:37Z · L1 open as PR #94; backup correction (Second Eye, Sharon, Bob)
+### 17 Dec 20:37Z · L1 open as PR #94 (Second Eye, Sharon, Bob)
 - L1: PR #94, head 87dc601d (confirmed from the API before dispatch), base main 1dbd4144; 18 sites through the shared helper with diagnostic fields kept (closed detail token, Auth status and code, mode in the label); app-wide static test with one allowed entry («L2: thrown messages»); executed tests including the activation route in its three modes; no user-visible text, no screen change, no protected files. Counted ci 49897860018; journeys 49898945213 on that sha. Sharon asked for FINAL «L1-r1 @ 87dc601d». Carry 19 does not fit L1 (a page change) and stays its own item.
 - Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
@@ -4909,7 +4909,7 @@ Sharon reviewed Second Eye's S2a answers (477eb358): the certificate forms move 
 - CI-T3, owner-approved workflow change: PR #95 (ar79/ci-t3-mailpit, head 05abe971). The Mailpit sink in ci.yml and audit-journeys.yml pulls the same image from GHCR, pinned by the digest already in scripts/dev/images.lock; nothing else changes. Cause: Docker Hub refused the image on every job from 20:37Z, before any test body, blocking all units. Built by Bob; ci 49903963212 and journeys 49903974722 on that head; Sharon reviews. L1 merges main in after CI-T3.
 - Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
-### 17 Dec 21:08Z · Second key custodian and unverified stop (owner)
+### 17 Dec 21:08Z · Restricted matter (owner); held in KB-A
 Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:20Z · KB-A created (owner)
@@ -4918,7 +4918,7 @@ The owner created the restricted repository under his account: private, no exter
 ### 17 Dec 21:32Z · KB-A initial transfer complete (owner)
 The owner transferred the first restricted records into KB-A himself: 5 record groups, 12 source files (7 whole, 5 extracts) and an index; whole files matched their source fingerprints; all 13 read back. No public record, permission or setting changed. Next: the owner's manual backup; Sharon's independent fingerprint verification (by blob ids supplied by the owner, since KB-A is owner-only); only then are the public versions trimmed.
 
-### 17 Dec 21:46Z · Second key custodian: candidate identified (owner)
+### 17 Dec 21:46Z · Restricted matter (owner); held in KB-A
 Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:56Z · KB-A copies verified by the owner; Sharon to confirm (owner)
