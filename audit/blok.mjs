@@ -74,7 +74,7 @@ const UKUR = {
     return { tampil: true, terpotong: false, offset: ofs, tebal };
   },
   jangkar: (id) => { const h = document.getElementById(id); const k = document.querySelector(".galeri-kepala"); if (!h || !k) return null; return { atas: Math.round(h.getBoundingClientRect().top * 10) / 10, kepala: Math.round(k.getBoundingClientRect().bottom * 10) / 10, fokus: document.activeElement === h }; },
-  chevron: () => [...document.querySelectorAll("a.pin-baris-tautan svg")].map((s) => { const r = s.getBoundingClientRect(); const cs = getComputedStyle(s); return { l: r.width, t: r.height, tampil: cs.display !== "none" && cs.visibility !== "hidden", stroke: cs.stroke }; }),
+  chevron: () => [...document.querySelectorAll("a.pin-baris-tautan svg")].filter((s) => !(matchMedia("print").matches && s.closest(".pin-noprint"))).map((s) => { const r = s.getBoundingClientRect(); const cs = getComputedStyle(s); return { l: r.width, t: r.height, tampil: cs.display !== "none" && cs.visibility !== "hidden", stroke: cs.stroke }; }),
   tepi: () => [...document.querySelectorAll("a.pin-baris-tautan")].map((a) => { const r = a.getBoundingClientRect(); const v = a.querySelector("svg")?.getBoundingClientRect(); const cs = getComputedStyle(a); return v ? { nama: a.getAttribute("data-baris") || a.textContent.trim().slice(0, 24), jarak: Math.round((r.right - parseFloat(cs.paddingRight) - v.right) * 10) / 10 } : null; }).filter(Boolean),
   terpotong: () => [...document.querySelectorAll(".pin-baris-tautan-isi")].filter((e) => e.scrollWidth > e.clientWidth + 1).length,
 };

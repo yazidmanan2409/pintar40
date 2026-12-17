@@ -42,8 +42,9 @@ export const TANAM = {
 
 const { default: BarisTautan } = await import(join(repo, "src/components/blok/BarisTautan.tsx"));
 const { default: Bagian } = await import(join(repo, "src/components/blok/Bagian.tsx"));
+const { default: Kartu } = await import(join(repo, "src/components/menunggu/MenungguAnda.tsx"));
 const unwrap = (m) => (m && m.default ? m.default : m);
-const Baris = unwrap(BarisTautan), Seksi = unwrap(Bagian);
+const Baris = unwrap(BarisTautan), Seksi = unwrap(Bagian), KartuMenunggu = unwrap(Kartu);
 
 const kata = "Pengaturan sekolah yang cukup panjang untuk membungkus menjadi tiga baris pada layar tiga ratus dua puluh piksel";
 const panjang = "Superkalifragilistikekspialidosisantiinstitusionalisasiberkelanjutanbertingkatnasional";
@@ -56,6 +57,8 @@ const isi = h("main", { style: { padding: "16px" } },
     daftar("satu", [["/konfigurasi/staf", "Staf"], ["/konfigurasi/kelas", "Kelas dan murid"], [null, "Satu baris tanpa rute (teks biasa)"], ["/konfigurasi/audit", kata], ["/konfigurasi/panjang", panjang], ["/konfigurasi/terakhir", "Baris terakhir"]]),
     daftar("dua", [["/mengajar", "Daftar kedua, baris pertama"], ["/mengajar/kelas", "Daftar kedua, baris terakhir"]]),
   ),
+  // D2: the decision card (MenungguAnda), its rows are the row-link too, so every browser check measures them (one row with a route, one without)
+  h("div", { "data-galeri": "kartu" }, h(KartuMenunggu, { baris: [{ jenis: "lanjut", n: 2, tertua: null, lingkup: null }, { jenis: "ulang", n: 1, tertua: null, lingkup: null }, { jenis: "keputusan", n: 12, tertua: null, lingkup: null }], locale: "id", persona: "staff", tautan: { lanjut: "/mengajar#berjalan", keputusan: "/pimpinan#pin-antre" } })),
   h("div", { style: { height: "900px" }, "aria-hidden": "true" }),
   h(Seksi, { id: "b", tingkat: 2, label: "Bagian", judul: "Bagian dengan label saja" },
     h(Seksi, { id: "b1", tingkat: 3, huruf: "B", label: "Sub", judul: "Sub-bagian pada tingkat tiga dengan lencana huruf" }, h("p", null, "Isi sub-bagian."))),
