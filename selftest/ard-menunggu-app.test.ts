@@ -494,22 +494,24 @@ export const ardMenungguAppTests: SelfTest[] = [
       if (c.expect(anak.status === 0, `the block could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
         const li = (jenis: string) => (r.tertaut.match(new RegExp(`<li[^>]*data-menunggu-jenis="${jenis}"[^>]*>[\\s\\S]*?</li>`)) ?? [""])[0];
         const lanjut = li("lanjut"), ulang = li("ulang");
-        c.expect(/^<li[^>]*><a [^>]*href="\/mengajar#berjalan"[^>]*><span class="pin-menunggu-kata">2 murid meminta izin melanjutkan<\/span><\/a><\/li>$/.test(lanjut),
-          `a row with a route is one link whose text is the row's sentence and nothing else: ${lanjut}`);
+        // RESTATED, D2: the row is D1's row-link (BarisTautan). Old: <a><span class="pin-menunggu-kata">sentence</span></a>. New: the same one link whose
+        // text is the sentence, plus the row-link's own two hidden marks (the chevron svg and TandaTautan's dot, both aria-hidden). Why: D2 makes the card's rows the one primitive.
+        c.expect(/^<li[^>]*><a class="pin-baris-tautan pin-baris-tautan-tautan" href="\/mengajar#berjalan"><span class="pin-baris-tautan-isi">2 murid meminta izin melanjutkan<\/span><svg [^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span aria-hidden="true" class="pin-tanda-tautan"><\/span><\/a><\/li>$/.test(lanjut),
+          `a row with a route is one link whose text is the row's sentence and nothing else visible to a reader (the chevron and the dot are hidden): ${lanjut}`);
         c.expect((lanjut.match(/<a\b/g) ?? []).length === 1, "a row is one link, not a sentence and a second link");
-        c.expect(/class="[^"]*\bpin-menunggu-tautan\b/.test(lanjut), "the linked row carries the class that draws the chevron and the 44 px target");
-        c.expect(!/<a\b/.test(ulang) && !/pin-menunggu-tautan/.test(ulang) && ulang.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"),
+        c.expect(/class="[^"]*\bpin-baris-tautan-tautan\b/.test(lanjut), "the linked row carries the row-link's class (the chevron and the 44 px target)");
+        c.expect(!/<a\b/.test(ulang) && !/pin-baris-tautan-tautan/.test(ulang) && !/<svg/.test(ulang) && ulang.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"),
           `a row that cannot be opened is plain text with no link look: ${ulang}`);
         c.expect(!/>Buka<|siklus\.buka/i.test(r.tertaut), "no bare «Buka» stands in for the sentence");
       }
+      // RESTATED, D2: the stylesheet of the row is D1's (src/app/globals.css, .pin-baris-tautan, tokens only; D1-U02 and D1-T01 hold its sizes and contrast); the card adds
+      // its hairline and the underlined sentence in experience.css. Old: a.pin-menunggu-tautan in experience.css (44 px, a «›» content with no alternative text, .pin-menunggu-kata underlined).
       const css = kode(readFileSync(join(repoRoot, "src/app/experience.css"), "utf8"));
-      const aturan = (css.match(/(?:^|\})\s*a\.pin-menunggu-tautan\s*\{[^}]*\}/m) ?? [""])[0];
-      c.expect(/min-height:\s*44px/.test(aturan), "the linked row is at least 44 px tall (a.pin-menunggu-tautan)");
-      c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["'][›>]/.test(css), "the chevron is drawn at the end of the row (a.pin-menunggu-tautan::after)");
-      // Daisy 02:59Z/03:00Z: the glyph is not read out (empty alternative text), the sentence is underlined so the row is not a link
-      // by colour alone (WCAG 1.4.1), and the anchor leaves the heading clear of the sticky header
-      c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["']›["']\s*\/\s*["']["']/.test(css), "the chevron has no alternative text (content: \"›\" / \"\"), so a screen reader announces it");
-      c.expect(/\.pin-menunggu-kata\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
+      const dasar = kode(readFileSync(join(repoRoot, "src/app/globals.css"), "utf8"));
+      c.expect(/\.pin-baris-tautan\s*\{[^}]*min-height:\s*var\(--control-md\)/.test(dasar) && /--control-md:\s*44px/.test(dasar), "the linked row is at least 44 px tall (.pin-baris-tautan, min-height var(--control-md) = 44px)");
+      c.expect(/aria-hidden="true"/.test(r.tertaut ?? "") && (/<svg[^>]*aria-hidden="true"/.test(r.tertaut ?? "")), "the chevron is a drawn mark hidden from assistive technology (svg aria-hidden), so a screen reader does not announce it");
+      // Daisy 02:59Z/03:00Z: the sentence is underlined so the row is not a link by colour alone (WCAG 1.4.1), and the anchor leaves the heading clear of the sticky header
+      c.expect(/\[data-menunggu-anda\]\s*\.pin-baris-tautan-tautan\s*\.pin-baris-tautan-isi\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
       c.expect(/#berjalan\s*\{[^}]*scroll-margin-top/.test(css), "#berjalan has no scroll-margin-top: the heading lands under the sticky header");
       // Z-UX 05:26Z (red on 608d9389): at 320 px the sticky header wraps to two lines and is taller than the one-line margin, so the
       // heading landed 11 px under it. #berjalan carries the same pair of rules as .pin-koleksi: the bar plus a gap below 1024 px
@@ -529,10 +531,10 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(/\.pin-list\s*\{[^}]*overflow:\s*hidden/.test(css), "premise: .pin-list still clips, which is why the ring must be drawn inside the row");
       c.expect(/\.pin-row:focus-visible\s*\{[^}]*outline:\s*var\(--border-focus\)\s+solid\s+var\(--pintar-primary\)[^}]*outline-offset:\s*-2px/.test(css),
         ".pin-row has no focus-visible rule drawn inside the row (outline-offset -2px): the ring is clipped to a hairline by .pin-list");
-      c.expect(/a\.pin-menunggu-tautan:focus-visible\s*\{[^}]*outline/.test(css), "the focus ring shows on the linked row (a.pin-menunggu-tautan:focus-visible)");
-      c.expect(/a\.pin-menunggu-tautan\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css) || /a\.pin-menunggu-tautan\s*\{[^}]*min-width:\s*0/.test(css), "the linked row wraps rather than overflows at 320 px");
-      // plant: a chevron drawn by a second element beside the sentence would make two things to tab to or read
-      c.expect(!/<svg|<img/.test(r.tertaut ?? ""), "plant: a drawn icon inside the row");
+      c.expect(/\.pin-baris-tautan-tautan:focus-visible\s*\{[^}]*outline-offset/.test(dasar), "the focus ring shows on the linked row, drawn inside it (.pin-baris-tautan-tautan:focus-visible)");
+      c.expect(/\.pin-baris-tautan-isi\s*\{[^}]*overflow-wrap:\s*anywhere/.test(dasar) && /\.pin-baris-tautan-isi\s*\{[^}]*min-width:\s*0/.test(dasar), "the linked row wraps rather than overflows at 320 px");
+      // plant (restated): the only drawn mark in a linked row is its ONE chevron; a second icon beside the sentence would make two things to read
+      c.expect((((r.tertaut ?? "").match(/<svg/g) ?? []).length) === 1, "plant: a second drawn icon inside the card");
       return c.verdict("the linked row rendered: one link, the sentence as its text, a chevron and a 44 px target in the stylesheet, a visible focus ring; a row with no route is plain text");
     },
   },
