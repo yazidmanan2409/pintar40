@@ -290,7 +290,7 @@ export const guardUnitTests: SelfTest[] = [
         const hasil = jalan(pasangan);
         c.expect(hasil.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("runs the real scripts/dev/preflight.sh --statik in a fixture clone (stand-ins for the static steps' commands): exactly all steps minus DB_STEPS ran, no database step has a row, the last line begins «preflight: STATIC PASS (» and names what did not run, the bare «preflight: PASS» never appears and the exit code is exactly 10; five plants (the list hard-coded while a database step is added, the last line without its not-run clause, the exit codes 0, 1 and 3) are each red");
+      return c.verdict("reads the source of scripts/dev/preflight.sh and runs it with --statik in a fixture clone (stand-ins for the static steps' commands): exactly all steps minus DB_STEPS ran, no database step has a row, the last line begins «preflight: STATIC PASS (» and names what did not run, the bare «preflight: PASS» never appears and the exit code is exactly 10; five plants (the list hard-coded while a database step is added, the last line without its not-run clause, the exit codes 0, 1 and 3) are each red");
     },
   },
   {
