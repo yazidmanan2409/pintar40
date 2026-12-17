@@ -50,7 +50,7 @@ recommends none.
 
 | Option | What it needs | Trade-off |
 |---|---|---|
-| **(a) Production, upgraded to the accepted 4.1** | The upgrade rehearsal on the 4.1 candidate (PR-17); owner authorisation of the upgrade; the watch, the backup and the drill switched on and each proved once (PR-4 to PR-6); a timed restore (PR-7) | It tests the real product and the real data handling. Production's records start clean and stay. **More preparation** |
+| **(a) Production, upgraded to the accepted 4.1** | The upgrade rehearsal on the 4.1 candidate (PR-17); owner authorisation of the upgrade; operational resilience steps (PR-4 to PR-7): Status is held in the restricted repository. | It tests the real product and the real data handling. Production's records start clean and stay. **More preparation** |
 | **(b) Staging** | Fixtures written with the owner's authorisation; no production change | Fast. But staging is the engineering promotion target: every promotion during the pilot touches the participants' data, and staging is not run as a service for real people |
 
 **Bob recommends (a).**
@@ -64,8 +64,8 @@ recommends none.
 |---|---|---|
 | Capacity at 10 adults | PR-10 | **Already evidenced, no upgrade.** 10 learners starting together on Micro: database CPU 3%, save p95 819 ms (efficiency audit, run 36963146820); the real app at 50 learners is proven (§9) |
 | The leader page's fan-out | PR-11 | **Not needed:** one class means about 7 requests, not 210 |
-| The watch, the backup and the drill | PR-4 to PR-6 | **Yes:** switched on and each proved once (owner) |
-| Restore, recovery point | PR-7, PR-9 | **Yes:** one timed restore; the owner accepts the recovery point (about 24 h without point-in-time recovery) for a 10-adult pilot |
+| Operational resilience steps | PR-4 to PR-6 | Status is held in the restricted repository. |
+| Operational resilience steps | PR-7, PR-9 | Status is held in the restricted repository. |
 | Email | PR-14 | **Yes:** activation is by email |
 | Support and a second administrator | PR-15, PR-16 | **Yes:** a named contact; a second production administrator |
 | Error capture | PR-12 | **The smallest form:** problem reports and server errors reach the named contact |
@@ -170,6 +170,6 @@ defect, and goes to the 4.2 evidence.
 | P-2 | **The first-line support contact,** and a second production administrator | Name both | Before preparation |
 | P-3 | **No certificates in the pilot** | No certificates | Before preparation |
 | P-4 | **Legal route:** answer §7's 8 questions with counsel (a separate approval of the engagement and its fee), or decide which can be answered internally | Ask counsel only §7's questions, as one bounded engagement | When convenient; it is the longest lead |
-| P-5 | **The recovery point** (about 24 h without point-in-time recovery) is acceptable for 10 adults | Accept | With P-1 |
+| P-5 | **Operational resilience decision.** Status and text are held in the restricted repository. | Accept | With P-1 |
 | P-6 | **Participant source** (one school's staff, or educators from several) | One school's staff: simpler roles and support | Before recruiting |
 | P-7 | **The launch itself,** and creating the accounts | — | At the end of preparation |

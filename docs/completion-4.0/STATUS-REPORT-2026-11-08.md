@@ -50,7 +50,7 @@ same app code plus staging-walk scripts and records only. **Production:** not to
 | Promotion | PR | `main` | Migrations | What it carried |
 |---|---|---|---|---|
 | P-1 | #10 | `38d7e701` | 194–196 | Batches 6 and 8, Daisy's design-completion builds, the retrospective's corrections |
-| P-2 | #11 | `12d357ce` | — | the Konfigurasi audit read, Node 22, the restore posture, harness fixes |
+| P-2 | #11 | `12d357ce` | — | the Konfigurasi audit read, Node 22, harness fixes |
 | P-3 | #12 | `4d325a33` | — | W9.19 (the proxy checked the session token itself): **a regression**, see §5 |
 | P-4 | #13 | `d672a94a` | — | W9.19 reversed; the journeys pinned to the exact candidate |
 | P-5 | #14 | `ebc53ee2` | 197 | transferred learners placed in a class; certificates kept after the year changes; the Inter wordmark |
@@ -130,10 +130,10 @@ Daisy's reviews are reconciled: fidelity #1–#28 and X5-1–X5-9; her X5 patch 
 
 | # | Decision or action | What it unblocks | Where |
 |---|---|---|---|
-| **F-5 / F-18 → W9.10** | **The production upgrade path and its rehearsal**: production is at 111 and needs 112 → 200 (89 migrations) with the app in one window; rehearse first on a restore of production's backup to a temporary project (billable) | any production release | `batch-0/07-MIGRATION-162-BRIEF.md`; §5 below |
-| F-6 | Name the second production SYSTEM_ADMIN and custodian B | J1.2, J1.5, W6.6 (the PINTAR-standard chain), W9.7, break-glass | F-6 |
+| **F-5 / F-18 → W9.10** | **The production upgrade path and its rehearsal**: production is at 111 and needs 112 → 200 (89 migrations) with the app in one window; rehearse first on a temporary project (billable). Status is held in the restricted repository. | any production release | `batch-0/07-MIGRATION-162-BRIEF.md`; §5 below |
+| F-6 | Name the second production SYSTEM_ADMIN | J1.2, J1.5, W6.6 (the PINTAR-standard chain), W9.7, break-glass | F-6 |
 | F-15 | Capacity: first deployment size, compute tier, Auth IP forwarding | W9.3, W9.4; W6.8's load figure at the real tier | F-15 |
-| F-14 | #150 owner actions (O2 token, escrow). **Staging Storage still has no independent backup** (D-190) | W9.1, W9.5, W9.6 | F-14 |
+| F-14 | **Operational resilience decision.** Status and text are held in the restricted repository. | W9.1, W9.5, W9.6 | F-14 |
 | F-17 | Support tiers; pilot mail capacity; separate staging and production mailboxes | W9.16, W9.17 | F-17 |
 | W9.13 / W9.15 | Production SMTP password, Auth settings, SPF/DKIM/DMARC; DNS `verifikasi.pintarselalu.com` | production email, public certificate check | register |
 | W6.2 / W6.8 | **A regional measurement**: a runner or a person in Indonesia (the app and database answer in ≤ 492 ms co-located; the delay is the US runner's distance) | closing W6.2 and W6.8 | `batch-8/evidence/w69-bukti-pemeriksaan.md` §2d |
@@ -161,13 +161,13 @@ Daisy's reviews are reconciled: fidelity #1–#28 and X5-1–X5-9; her X5 patch 
    tests already waiting for it; the screens are built.
 3. **Batch 8's last proofs:** W6.2 and W6.8 from the region; W6.12's two device passes; the checklist re-rendered.
 4. **Then Dr Gladys's walkthrough** on the evaluation schools (D-194), once the readiness gate is met.
-5. **Batch 9–10, release readiness:** capacity (F-15); recovery: backups, escrow, second administrators, break-glass
+5. **Batch 9–10, release readiness:** capacity (F-15); operational resilience: Status is held in the restricted repository.
    (F-6, F-14); **the production upgrade rehearsal** (F-5, F-18); production email and DNS; support; **the legal gate**
    (F-16); the production watch.
 6. **Production release:** a separate owner authorisation, after all of the above.
 
 **Critical path:** human acceptance and the words (Dr Gladys) → counsel (F-16) → the production upgrade rehearsal and
-capacity (F-18, F-5, F-15) → recovery (F-6, F-14). Engineering is not the bottleneck.
+capacity (F-18, F-5, F-15) → operational resilience (F-6, F-14). Engineering is not the bottleneck.
 
 ---
 
@@ -183,7 +183,7 @@ capacity (F-18, F-5, F-15) → recovery (F-6, F-14). Engineering is not the bott
   - **149/153/154** add sign-in and per-request checks whose defect would block every user;
   - the old app breaks on a database at 162 or later, so database and app must move together.
 
-  The rehearsal on a restored copy (F-18) turns each into a known quantity; without it the upgrade is a gamble.
+  The rehearsal (F-18) turns each into a known quantity; without it the upgrade is a gamble.
 - **No person has walked staging.** Every green above is an automated walk. The owner's own rule: automated journeys do
   not stand in for human acceptance.
 - **P-3 shipped a session regression to staging for about four hours on 6 Nov** (W9.19: a session ended elsewhere stayed
@@ -194,7 +194,7 @@ capacity (F-18, F-5, F-15) → recovery (F-6, F-14). Engineering is not the bott
   re-run until green.
 - **Two intermittent results are unexplained:** UX1-UB-ALUR-01 (once) and journeys job B's 21-minute stall on
   `99494abd` (once). Neither recurred on the promoted candidate.
-- **Staging Storage has no independent backup** (D-190). The database has Supabase's own backups; uploaded files do not.
+- Operational resilience: Status is held in the restricted repository.
 - **Real assessment content stays blocked** until counsel and K6's residency answer (E-K6-1); the exposure flag keeps the
   exposed chapters from giving a real verdict.
 
@@ -206,7 +206,7 @@ capacity (F-18, F-5, F-15) → recovery (F-6, F-14). Engineering is not the bott
 |---|---|---|
 | 5 Nov | `38d7e701` (P-1) | Batches 6 and 8 and Daisy's builds on staging; migrations 194–196 |
 | 6 Nov | P-2 → P-4 | Node 22; W9.19 promoted, found to keep ended sessions alive, reversed within the day; journeys pinned to the exact SHA |
-| 6 Nov | 42174482669 | W9.12: a restored copy passes 24/24 launch-readiness checks |
+| 6 Nov | 42174482669 | W9.12: operational resilience step. Status is held in the restricted repository. |
 | 7 Nov | `ebc53ee2` (P-5) | transfers placed in a class (197); the Inter wordmark (D-193); evaluator access prepared (D-194) |
 | 7 Nov | `002852ab` (P-6) | «Kenaikan» paired within each chapter (198, MC-8) |
 | 7 Nov | D-195, D-196 | the reports' open questions closed; X5 ruled |

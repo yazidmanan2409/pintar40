@@ -24,7 +24,7 @@ The recommendations are the coordinator's. **Nothing here is a ruling.** Per D-0
 | 1 | Misconception-code registration | **A: the lesson package carries its own codes**, registered for the importing school when the package is imported | Misconception diagnosis is in 4.0, and its codes are registered by package import |
 | 2 | Proof of class figures built on official evidence | **A: prove it on the production-posture audit stack**, confirmed at the pilot; keep synthetic-only data on staging | Accept that proof as PASS evidence for EDU-12 and X-10 |
 | 3a | REL-08 (Supabase settings) | **Restate it** to fit the identity design (D-054 to D-058) and have the coordinator verify it with the read-only workflow | Approve the restated wording and the verifier |
-| 3b | REL-09 (offline copies of the two production secrets) | **Generate fresh production values at the Gate 8 release, store them offline at the moment they are created**, and record only the fact | Name the custodian and the offline location type, and confirm before the first real card or certificate |
+| 3b | Operational resilience decision | **Operational resilience decision.** Status and text are held in the restricted repository. | Status is held in the restricted repository. |
 
 ---
 
@@ -165,7 +165,7 @@ Since D-057, PINTAR sends its own emails (BOB-25). Password sign-in follows the 
 
 **Can wait until after 4.0:** nothing substantive. The settings are set as part of Gates 3 and 8.
 
-### 3b. REL-09: offline copies of `CARD_PEPPER` and `CERT_SECRET_KEY_V1`
+### 3b. REL-09: production secrets `CARD_PEPPER` and `CERT_SECRET_KEY_V1`
 
 **The current problem.** Both are production secrets held only as Vercel environment variables. Neither is in the database, and the coordinator never sees them (standing rule). Losing either is permanent:
 
@@ -174,30 +174,12 @@ Since D-057, PINTAR sends its own emails (BOB-25). Password sign-in follows the 
 
 Production today holds **0 class cards and no certificates**. Nothing is at risk yet; the risk begins with the first real card or certificate, which is the pilot.
 
-**Why 4.0 needs a ruling.** It is a P0 release check, and custody (who, where, how many copies) is a governance decision only Yazid can make and confirm.
+**Operational resilience decision.** Status and text are held in the restricted repository.
 
-**Options:**
-
-- **(a) Confirm the current values.** Yazid copies the values already in Vercel into a password manager plus one sealed offline copy (paper or USB in a safe), and confirms: "exists, where (type), custodian". Simple, but relies on the current values' history.
-- **(b) Two-person custody** (Yazid plus one named person). More resilient against a single loss; one more person holds production secrets.
-- **(c) Generate fresh production values at the Gate 8 controlled release, store them offline at the moment they are created, then set them in Vercel.** Production has no cards and no certificates, so rotating now breaks nothing, and custody starts clean.
-
-**Recommendation:** **(c) with (a)'s storage.** Generate fresh values at Gate 8 and store them in a password manager plus one sealed offline copy. Record in `RELEASES.md` only that the copy exists, its location type and its custodian, never the value. Two rules follow:
+Two design rules apply:
 
 - **`CARD_PEPPER` is never rotated once the first card exists.**
 - **Certificate keys only ever gain versions (V2 and later); none is ever removed.**
-
-**Minimum ruling for 4.0:**
-
-1. Name the custodian (and a second, if any) and the offline location type.
-2. Confirm before Gate 8, that is, before the first real card or certificate.
-3. Adopt the two rules above.
-
-**Can wait until after 4.0:**
-
-- Formal key management (KMS or HSM).
-- Multi-person custody procedures.
-- Periodic recovery drills beyond Gate 8's break-glass rehearsal.
 
 ---
 
