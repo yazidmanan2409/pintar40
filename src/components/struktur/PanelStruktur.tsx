@@ -229,6 +229,15 @@ function FormTambah({
   const [jejak, kirim, sibuk] = useAksi(aksi, "dibuat", (h) => {
     if (h.ok) { setNama(""); setUntuk("murid"); }
   });
+  // the focus goes where the next keystroke belongs: the name field after a success (its text is selected on focus), the refused field after a refusal
+  const isianNama = useRef<HTMLInputElement>(null);
+  const isianTahun = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!jejak) return;
+    if (jejak.hasil.ok) isianNama.current?.focus();
+    else if (tentang(jejak, "tahun_ajaran")) isianTahun.current?.focus();
+    else if (tentang(jejak, "nama")) isianNama.current?.focus();
+  }, [jejak]);
   const idNama = `str-nama-${tingkatan}-${induk.id}`;
   const idTahun = `str-tahun-${induk.id}`;
   return (
@@ -238,6 +247,7 @@ function FormTambah({
         <div className="pin-str-isian">
           <label htmlFor={idNama}>{s(KUNCI_JENIS[tingkatan])}</label>
           <input
+            ref={isianNama}
             id={idNama}
             name="nama"
             className="pin-input"
@@ -271,6 +281,7 @@ function FormTambah({
           <div className="pin-str-isian pin-str-isian-tahun">
             <label htmlFor={idTahun}>{s("config.struktur.tahun")}</label>
             <input
+              ref={isianTahun}
               id={idTahun}
               name="tahun_ajaran"
               className="pin-input"

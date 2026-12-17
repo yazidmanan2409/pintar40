@@ -9842,7 +9842,7 @@
     {
       "id": "S2A-S01",
       "runner": "static",
-      "proves": "AR-79 S2a (L-88a, L-90), selftest/s2a-struktur.test.ts reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A); four plants are each red"
+      "proves": "AR-79 S2a (L-88a, L-90), selftest/s2a-struktur.test.ts reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A), and the add forms put the focus on the name field after a success and on the refused field after a refusal; five plants are each red"
     },
     {
       "id": "S2A-L01",

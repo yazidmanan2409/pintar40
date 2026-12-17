@@ -22,6 +22,8 @@ export function periksaPanel(t: string): string[] {
   // L-91 Option A (one at a time, fast): a name field takes the focus with its text selected, so the next name replaces the last without clearing it by hand
   const pilih = [...t.matchAll(/onFocus=\{\(e\) => e\.currentTarget\.select\(\)\}/g)].length;
   if (pilih < 2) salah.push(`${pilih} name field(s) select their text on focus (the add form and the rename form need it)`);
+  // the add forms put the focus back: on the refused field after a refusal, on the name field after a success (so a second name can be typed at once)
+  if (!/isianNama\.current\?\.focus\(\)/.test(t) || !/isianTahun\.current\?\.focus\(\)/.test(t)) salah.push("the add forms do not put the focus on the name field after a success or on the refused field after a refusal");
   return salah;
 }
 
@@ -37,9 +39,10 @@ export const s2aStrukturTests: SelfTest[] = [
       if (nyata.length > 0) return c.verdict("");
       c.expect(periksaPanel(t.replace(" noValidate", "")).length > 0, "plant not caught: a form without noValidate");
       c.expect(periksaPanel(t + '\n<BarisHasil nada="ok">x</BarisHasil>').length > 0, "plant not caught: a second success line");
+      c.expect(periksaPanel(t.split("isianNama.current?.focus()").join("isianNama.current?.blur()")).length > 0, "plant not caught: no focus on the name field after a success");
       c.expect(periksaPanel(t.split("e.currentTarget.select()").join("e.currentTarget.blur()")).length > 0, "plant not caught: a name field that does not select on focus");
       c.expect(periksaPanel(t.split("aria-invalid=").join("data-x=")).length > 0, "plant not caught: a field not marked invalid");
-      return c.verdict("reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A); four plants are each red");
+      return c.verdict("reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A), and the add forms put the focus on the name field after a success and on the refused field after a refusal; five plants are each red");
     },
   },
 ];
