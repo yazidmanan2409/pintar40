@@ -9798,6 +9798,11 @@
       "id": "GU-I01",
       "runner": "static",
       "proves": "AR-79 guard unit Part D, selftest/guard-unit.test.ts runs scripts/guard/sensitive-scan.mjs on planted text: for each of the six prefixes (session, cse, trig, env, ccpool, agent) a platform identifier in plain text, a code block, a table cell, JSON, a comment and quotes or brackets is refused, a tail of twenty is refused and nineteen is not; a prefix at the end of a longer name, a tail that begins with a letter, a snake_case word tail, a short tail, a UUID, a bare hash and a digits-only run id stay clean; a line break at the underscore is not caught (a known limit); the tree scan finds none and the test file itself passes the rule"
+    },
+    {
+      "id": "GU-S01",
+      "runner": "static",
+      "proves": "AR-79 guard unit Part B, selftest/guard-unit.test.ts runs the real scripts/dev/preflight.sh --statik in a fixture clone (stand-ins for the static steps' commands): exactly all steps minus DB_STEPS ran, no database step has a row, the last line begins «preflight: STATIC PASS (» and names what did not run, the bare «preflight: PASS» never appears and the exit code is exactly 10; five plants (the list hard-coded while a database step is added, the last line without its not-run clause, the exit codes 0, 1 and 3) are each red"
     }
   ]
 }

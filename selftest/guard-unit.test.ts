@@ -5,8 +5,14 @@
  *           begins with a digit and has at least nineteen more letters or digits) anywhere in the tree: one case per prefix, in plain text, a code block, a table cell, JSON, a comment and quotes; the controls
  *           that must stay clean (a snake_case name with a word tail, a short tail, a tail that begins with a letter however long, a UUID, a bare hash, a digits-only run id, a prefix that is the end of a longer name); a
  *           line break at the underscore is NOT caught (a known limit, said by the test); the tree has none (the count is quoted); and this file itself passes the rule (its identifiers are built at run time from parts).
+ *
+ *   GU-S01  (Part B) `scripts/dev/preflight.sh --statik` runs exactly the steps that need no database (all steps minus DB_STEPS, read from the same list), starts no stack, and answers with a last line
+ *           that cannot be mistaken for the full answer: it begins `preflight: STATIC PASS (` and names what did not run; the bare `preflight: PASS` never appears; the exit code is exactly 10. Run against the
+ *           real script in a fixture clone; plants: the step list hard-coded (a database step added to DB_STEPS is then missed), the last line without its «not run» clause, the exit code 0, 1 and 3.
  */
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Checks, type SelfTest } from "./lib";
@@ -27,7 +33,88 @@ const IDENTIFIER_RULE = "pengenal-platform";
 const ekor = (n = 24) => `7${"Ab3Cd5Ef7Gh9Jk2Lm4Np6Qr8St".repeat(2).slice(0, n - 1)}`;
 const id = (awalan: string, e = ekor()) => [awalan, e].join("_");
 
+// ---------------------------------------------------------------------------------------------------------------- Part B
+const SKRIP = ["preflight.sh", "migrasi.sh", "kelas.sh", "tapis.sh"];
+function git(cwd: string, ...args: string[]) {
+  const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...args], { cwd, encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`git ${args.join(" ")}: ${(r.stderr || "").trim()}`);
+}
+/** a fixture clone with the real scripts (with a text replacement for a plant) and stand-ins for what the static steps call, so each of them passes at once */
+function klon(root: string, repoRoot: string, tanam?: Array<[string, string]>): string {
+  const o = join(root, "origin");
+  mkdirSync(join(o, "supabase", "migrations"), { recursive: true });
+  mkdirSync(join(o, "scripts", "dev"), { recursive: true });
+  mkdirSync(join(o, "scripts", "guard"), { recursive: true });
+  git(o, "init", "-q", "-b", "main");
+  for (const f of SKRIP) {
+    let src = readFileSync(join(repoRoot, "scripts", "dev", f), "utf8");
+    if (f === "preflight.sh") for (const [dari, ke] of tanam ?? []) { if (!src.includes(dari)) throw new Error(`PLANT_MISSED: «${dari.slice(0, 50)}» not found in preflight.sh`); src = src.split(dari).join(ke); }
+    writeFileSync(join(o, "scripts", "dev", f), src);
+  }
+  writeFileSync(join(o, "package.json"), JSON.stringify({ scripts: { lint: "true", typecheck: "true", "selftest:build-identity": "true", build: "true" } }));
+  writeFileSync(join(o, "scripts", "guard", "sensitive-scan.mjs"), "process.exit(0);\n");
+  writeFileSync(join(o, "scripts", "baseline-parity.mjs"), "console.log('baseline stand-in');\n");
+  writeFileSync(join(o, "supabase", "migrations", "20270101000000_a.sql"), "select 1;\n");
+  git(o, "add", "-A"); git(o, "commit", "-qm", "A");
+  writeFileSync(join(o, "supabase", "migrations", "20270102000000_b.sql"), "select 2;\n");
+  git(o, "add", "-A"); git(o, "commit", "-qm", "B");
+  const k = join(root, "klon");
+  git(root, "clone", "-q", o, k);
+  return k;
+}
+type Jalan = { kode: number; keluar: string; akhir: string; ringkas: string };
+function statik(cwd: string): Jalan {
+  const out = join(cwd, "..", "out-statik");
+  const r = spawnSync("bash", ["scripts/dev/preflight.sh", "--statik", `--keluar=${out}`], { cwd, encoding: "utf8", env: { ...process.env, SIAP_JEJAK_DIR: join(cwd, "..", "jejak") } });
+  let ringkas = ""; try { ringkas = readFileSync(join(out, "SUMMARY.txt"), "utf8"); } catch { /* the check says so */ }
+  const baris = (r.stdout ?? "").split("\n").filter((l) => l.trim() !== "");
+  return { kode: r.status ?? -1, keluar: r.stdout ?? "", akhir: baris[baris.length - 1] ?? "", ringkas };
+}
+/** what a static run must look like; empty when it does */
+function periksaStatik(j: Jalan, semua: string, dbSteps: string): string[] {
+  const salah: string[] = [];
+  const mau = semua.split(",").filter((x) => !` ${dbSteps.trim()} `.includes(` ${x} `)).join(",");
+  const nyata = /^steps (.*)$/m.exec(j.ringkas)?.[1] ?? "(none)";
+  if (j.kode !== 10) salah.push(`the exit code is ${j.kode}, expected exactly 10`);
+  if (!j.akhir.startsWith("preflight: STATIC PASS (")) salah.push(`the last line is «${j.akhir.slice(0, 80)}», expected «preflight: STATIC PASS (…»`);
+  if (!/not run: [^)]*migrations/.test(j.akhir)) salah.push("the last line does not name what did not run");
+  if (/^preflight: PASS/m.test(j.keluar)) salah.push("the bare «preflight: PASS» line was printed");
+  if (nyata !== mau) salah.push(`the steps run are «${nyata}», expected «${mau}» (all steps minus DB_STEPS)`);
+  if (/^(PASS|FAIL|INFRA|NOT RUN) +(migrations|upgrade|suite|plants|redcase)\b/m.test(j.ringkas)) salah.push("a database step has a row");
+  return salah;
+}
+
 export const guardUnitTests: SelfTest[] = [
+  {
+    id: "GU-S01",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const teks = readFileSync(join(repoRoot, "scripts/dev/preflight.sh"), "utf8");
+      const semua = /^ALL="([^"]+)"/m.exec(teks)?.[1] ?? "";
+      const dbSteps = /^DB_STEPS="([^"]+)"/m.exec(teks)?.[1] ?? "";
+      c.expect(semua.includes("lint") && dbSteps.includes("suite"), "the two lists of preflight.sh could not be read");
+      const jalan = (tanam?: Array<[string, string]>) => {
+        const dir = mkdtempSync(join(tmpdir(), "gu-s01-"));
+        try { return periksaStatik(statik(klon(dir, repoRoot, tanam)), semua, dbSteps); } finally { rmSync(dir, { recursive: true, force: true }); }
+      };
+      const nyata = jalan();
+      c.expect(nyata.length === 0, nyata.join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      const tanam: Array<[string, Array<[string, string]>]> = [
+        ["the step list hard-coded while a database step is added to DB_STEPS", [['statik_langkah)"', 'echo lint,typecheck,build-identity,build,scan,baseline,forward-only)"'], ['DB_STEPS=" migrations upgrade suite plants redcase "', 'DB_STEPS=" migrations upgrade suite plants redcase build "']]],
+        ["the last line without its «not run» clause", [['STATIC PASS (not run: ', 'STATIC PASS (all: ']]],
+        ["the exit code 0", [["code=10", "code=0"]]],
+        ["the exit code 1", [["code=10", "code=1"]]],
+        ["the exit code 3", [["code=10", "code=3"]]],
+      ];
+      for (const [kata, pasangan] of tanam) {
+        const hasil = jalan(pasangan);
+        c.expect(hasil.length > 0, `plant not caught: ${kata}`);
+      }
+      return c.verdict("runs the real scripts/dev/preflight.sh --statik in a fixture clone (stand-ins for the static steps' commands): exactly all steps minus DB_STEPS ran, no database step has a row, the last line begins «preflight: STATIC PASS (» and names what did not run, the bare «preflight: PASS» never appears and the exit code is exactly 10; five plants (the list hard-coded while a database step is added, the last line without its not-run clause, the exit codes 0, 1 and 3) are each red");
+    },
+  },
   {
     id: "GU-I01",
     requires: [],
