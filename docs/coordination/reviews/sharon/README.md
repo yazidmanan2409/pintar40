@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #113 (status statements replaced by a pointer): confidentiality NOT YET PASS** @ 5e232c0bc (one commit on main 05773d262, 7 files; neutral pointer text throughout; one small change CI-1, lines by message; second PR for further files) | 5e232c0bc | `PR113-STATUS-POINTER-CONFIDENTIALITY-5e232c0b.md` |
 | 2026-12-17 | **L2 (PR #107) FINAL** @ d328ac2f5 (ci 50068379773 `success` 14:40:19Z, 19/19, selftest 1873 passed 0 failed; journeys 50069320431 `success` 14:33:17Z; base = main 05773d262; merge changed nothing of L2; empty diffs on guarded paths; no migration so no S8) | d328ac2f5 | `L2-FINAL-d328ac2f.md` |
 | 2026-12-17 | **PR #112 (moves internal documents to the restricted repository): confidentiality PASS** @ 32b163fa4 (one commit on main 05773d262; 14 files removed, 23 reworded to a neutral pointer; three of seventeen kept for a test; merge only after the owner's confirmation) | 32b163fa4 | `PR112-MOVE-INTERNAL-DOCUMENTS-CONFIDENTIALITY-32b163fa.md` |
 | 2026-12-17 | **PR #111 (neutral wording in coordination documents): confidentiality PASS** @ 061e038bb (one commit on main d2b1a2bc, 8 files, 12 lines, exactly the asked lines; title and body neutral) | 061e038bb | `PR111-NEUTRAL-WORDING-CONFIDENTIALITY-061e038b.md` |
