@@ -1,5 +1,5 @@
 {
- "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built). 17 Dec (v1.2): the owner's one phrase «Belum dapat disimpulkan» / «Not enough evidence to say yet» across the blocks. 17 Dec (v1.3): block 05 text status for each pass condition (owner's decision 2), standard and SD (kamu) rows; 'sd' rows are checked with periksa-kata-sd.py when built.",
+ "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built). 17 Dec (v1.2): the owner's one phrase «Belum dapat disimpulkan» / «Not enough evidence to say yet» across the blocks. 17 Dec (v1.3): block 05 text status for each pass condition (owner's decision 2), standard and SD (kamu) rows; 'sd' rows are checked with periksa-kata-sd.py when built. 17 Dec (v1.4): the one neutral reason line under a named withheld row.",
  "kunci": {
   "menunggu.guru.lepas": [
    "{n} pengerjaan ditahan, menunggu keputusan Anda",
@@ -120,6 +120,10 @@
   "hasil.syarat.dua_belum": [
    "Dua syarat belum terpenuhi.",
    "Neither condition is met yet."
+  ],
+  "laporan.belum_dapat_disimpulkan.alasan": [
+   "Angka ini tidak ditampilkan agar hasil perorangan tidak dapat dibaca darinya.",
+   "This figure is not shown so that no individual's result can be worked out from it."
   ]
  },
  "sd": {
