@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **The three live cases vs the «Never» lines: PASS except one ruling that is not mine (F3: subgroup counts at school level)** @ 9c6abc286 (F2, F4 closed; class participants figure for a Dekan stays out unless item 2 is amended a second time) | 9c6abc286 | TIGA-KASUS-NEVER-CHECK-9c6abc28.md |
 | 2026-12-17 | **The three live cases, second look: NOT YET PASS** @ 989066c40 (F1 closed; F2 counts per class, F3 subgroup counts, F4 Dekan pair open; reasons «class» and «moved» may be named in aggregate under four conditions) | 989066c40 | TIGA-KASUS-NEVER-CHECK-989066c4.md |
 | 2026-12-17 | **D1 foundation spec review** @ 8f7d6661b: acceptable once D1-S1 (gallery cannot be dev-only and run in the production-started journeys; recommend a static page with no app route) is settled; S2 to S6 written in | 8f7d6661b | D1-SPEC-REVIEW-8f7d6661.md |
 | 2026-12-17 | **PR #98 (the design text) confidentiality: PASS with one confirmation** @ a4bd135d (identifier grep zero; no credential, email, restricted material; names in concept mocks to be confirmed invented) | a4bd135d | PR98-CONFIDENTIALITY-PASS-a4bd135d.md |
