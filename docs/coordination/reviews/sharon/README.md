@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #105 (S2a) freeze read r1: NOT FINAL** @ f34ade215 (CI run 50019969757 `failure` 10:15:58Z: selftest contract 1865 passed, 3 failed: D168-B1-6, W217-SKALA-01, A2B-B2K; main green; journeys 50021082090 `success`; condition 4 empty; my three conditions on 4cecf5cb met) | f34ade215 | `S2A-FREEZE-r1-f34ade21.md` |
 | 2026-12-17 | **PR #104 (batch 2 on a fresh branch, replaces #101): confidentiality PASS** @ 86d1870cf (one commit on main a177bcb1; the eight files' blobs are identical to #101's reviewed head 1f75a7a23) | 86d1870cf | PR104-BATCH-2-CLEAN-CONFIDENTIALITY-86d1870c.md |
 | 2026-12-17 | **PR #103 (governance 1b on a fresh branch, replaces #100): confidentiality PASS** @ 2447beca5 (one commit on main a177bcb1; the two files' blobs are identical to #100's reviewed head 40ff6dbc4) | 2447beca5 | PR103-GOVERNANCE-1B-CLEAN-CONFIDENTIALITY-2447beca.md |
 | 2026-12-17 | **Batches 1b, 2 and 6 after the merge of main (a177bcb10): confidentiality PASS stands at the merge heads** #100 @ 40ff6dbc4, #101 @ 9c7adad04, #102 @ b37704b5e (each PR's own diff against main unchanged; only #98's files came in) | merge heads | BATCH-MERGES-OF-MAIN-a177bcb1.md |
