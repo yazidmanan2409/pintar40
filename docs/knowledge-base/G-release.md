@@ -39,7 +39,7 @@ Worked examples with evidence: `docs/completion-4.1/batches/*/…-promotion/`, `
 
 ## 3a · What changed in the release path since 7 Dec
 
-- **Preflight before push** is standard practice; its database half also runs in CI (owner, 7 Dec).
+- **Preflight before push** was standard practice (owner, 7 Dec); its database half also runs in CI. **Amended by the owner on 16 Dec: see ACTIVE-GOVERNANCE §4** (effective for a unit once Second Eye and Sharon confirm coverage equivalence).
 - **The CI proof-reuse gate** was repaired (#80, 14 Dec): pull requests into main skip the historical-run lookup and always run in full; an unreadable job list is never proof.
 - **Each merge is sha-pinned** and its changed files read for protected paths first; staging BEFORE and AFTER are read-only reads checked against the migration's own assertions. TO VERIFY: Sharon.
 
