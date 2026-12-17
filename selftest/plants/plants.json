@@ -112,13 +112,8 @@
     },
     "db-zr1-gates": {
       "suite": "selftest.run_r1()",
-      "control_green": 3,
-      "what": "R-1 (Z-READINESS, 4.1 closure): a learner who has left, been transferred or rolled over can neither start, resume, answer nor submit by address, and the sitting ends with the enrolment"
-    },
-    "db-u19-gates": {
-      "suite": "selftest.run_u19()",
-      "control_green": 5,
-      "what": "Unit 19: start_learning_session, run as the signed-in learner, refuses another class's assignment (NO_ACTIVE_MEMBERSHIP), another school's (NO_ACTIVE_ENROLMENT) and a suspended learner's own (PERSON_SUSPENDED) by the database's own words, writes no sitting for anyone, and names no id, class or school"
+      "control_green": 8,
+      "what": "R-1 (Z-READINESS, 4.1 closure): a learner who has left, been transferred or rolled over can neither start, resume, answer nor submit by address, and the sitting ends with the enrolment; and (Unit 19) the start refuses another class's assignment, another school's and a suspended learner's own by the database's own words, writing no sitting"
     }
   },
   "plants": [
@@ -1294,25 +1289,25 @@
     },
     {
       "name": "u19-1",
-      "gate": "db-u19-gates",
+      "gate": "db-zr1-gates",
       "expect_red": "U19-K01",
       "expect_detail": "NO_ACTIVE_MEMBERSHIP"
     },
     {
       "name": "u19-2",
-      "gate": "db-u19-gates",
+      "gate": "db-zr1-gates",
       "expect_red": "U19-K02",
       "expect_detail": "NO_ACTIVE_ENROLMENT"
     },
     {
       "name": "u19-3",
-      "gate": "db-u19-gates",
+      "gate": "db-zr1-gates",
       "expect_red": "U19-K03",
       "expect_detail": "PERSON_SUSPENDED"
     },
     {
       "name": "u19-4",
-      "gate": "db-u19-gates",
+      "gate": "db-zr1-gates",
       "expect_red": "U19-K04",
       "expect_detail": "sitting(s) exist for the learner on the refused assignment"
     }
