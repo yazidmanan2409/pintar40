@@ -91,16 +91,16 @@ function Garis({ nama }: { nama: string }) {
 }
 
 /** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */
-export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional, autoFocus, describedBy, autoComplete }: {
+export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional, autoFocus, describedBy, autoComplete, placeholder }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; textarea?: boolean; rows?: number; maxLength?: number; minLength?: number;
   required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
   inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string;
   /** a form opened in place takes the focus on its first field (a refusal's focus goes to the field it is about) */
-  autoFocus?: boolean; describedBy?: string; autoComplete?: string
+  autoFocus?: boolean; describedBy?: string; autoComplete?: string; placeholder?: string
 }) {
   const { b, awalan } = useB();
   const sifat = b.sifat(nama, ...(hint ? [hint.id] : []), ...(describedBy ? [describedBy] : []));
-  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, autoFocus, autoComplete, ...sifat };
+  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, autoFocus, autoComplete, placeholder, ...sifat };
   return (
     <>
       <label className={kelasLabel}>

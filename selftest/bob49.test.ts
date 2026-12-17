@@ -295,7 +295,7 @@ export const bob49Tests: SelfTest[] = [
 
       const konf = buang(readFileSync(join(repoRoot, "src", "app", "konfigurasi", "page.tsx"), "utf8"));
       c.expect(/id="ketuntasan"/.test(konf) && /pelajaranDanBatas\(supabase, sekolahStruktur\.id\)/.test(konf)
-        && /action=\{tetapkanBatasAction\}/.test(konf) && /name="persen"[^>]*step=\{1\}/.test(konf) && /p\.history\.map/.test(konf),
+        && /(?:action|aksi)=\{tetapkanBatasAction\}/.test(konf) && /(?:name|nama)="persen"[^>]*step=\{1\}/.test(konf) /* RESTATED, S2a: a FormAksi and its TeksAksi */ && /p\.history\.map/.test(konf),
         "Konfigurasi does not set each lesson's mark, whole numbers only, with its history");
       const aksi = readFileSync(join(repoRoot, "src", "app", "konfigurasi", "actions.ts"), "utf8");
       c.expect(/rpc\("set_school_pass_mark"/.test(aksi) && /bacaPersen\(/.test(aksi), "the action does not set the mark through set_school_pass_mark");

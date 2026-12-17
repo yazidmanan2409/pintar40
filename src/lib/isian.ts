@@ -36,7 +36,7 @@ export const PULIH: readonly string[] = [
   "keputusan", "keselamatan", "komposisi_MUDAH", "komposisi_SEDANG", "komposisi_SULIT", "kunci", "luring", "mode", "pelajaran", "percobaan",
   "pertanyaan", "ragu", "release", "sebab", "sumber", "tenggang_menit", "tingkat", "tujuan",
   // S2a: the maintenance forms (the message, the planned reason and its words, whether to announce); their selection (schools, classes, dates) stays in the address in its closed shapes
-  "alasan_kode", "pesan", "umumkan", "reason", "valid_until",
+  "alasan_kode", "pesan", "umumkan", "reason", "valid_until", "persen", "keterangan", "jenis",
 ];
 /** the second net: a pattern of names that are never kept, whatever the form declares */
 export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|^kode$|kode_(masuk|verifikasi|pemulihan|sekali)|otp|kartu|token|rahasia|secret|identitas|^email$|^username$/i;
@@ -49,10 +49,10 @@ export const TIDAK_PULIH: readonly string[] = [
   "a", "akhiri_berjalan", "aksi", "asal", "assignment", "b", "bab", "bagian", "baris", "batch", "berkas", "butir", "cabut", "cara",
   "cari", "cari_orang", "cari_sekolah", "d", "dari", "darurat", "definisi", "diverifikasi", "email", "finding", "from_enrollment", "guru_ditinjau",
   "hal", "hal_jendela", "hal_lapor", "hal_pengumuman", "hal_peran", "hal_pindah", "harapan", "hasil", "hentikan", "hk_kelas", "hk_sekolah", "id",
-  "identitas", "institusi", "item", "jeda_ada", "jendela", "jenis", "kartu", "kategori", "ke", "kelas", "kelas_banyak", "kembali", "keterangan",
+  "identitas", "institusi", "item", "jeda_ada", "jendela", "kartu", "kategori", "ke", "kelas", "kelas_banyak", "kembali", 
   "kind", "kn_kelas", "kn_semua", "kn_tahun", "kode", "konfirmasi", "konfirmasi_admin", "koreksi", "kursus", "lakukan", "langkah", "lanjut",
   "laporan", "lesson", "luring_ada", "menggantikan", "menit", "mulai", "murid", "nama", "nilai", "opsi", "orang", "ordinal", "panjang", "pasangan",
-  "password", "pekerjaan", "pendaftaran", "penempatan", "pengumuman", "penugasan", "permintaan", "persen", "person", "persona_id", "pid",
+  "password", "pekerjaan", "pendaftaran", "penempatan", "pengumuman", "penugasan", "permintaan", "person", "persona_id", "pid",
   "pin", "platform", "pm_cek", "pm_kelas", "pm_mulai", "pm_platform", "pm_sekolah", "pm_selesai", "pp_selesai", "putusan", "ref", "revisi",
   "ringkasan", "role", "sampai", "scope", "sekolah", "selesai", "sertifikat", "sesi", "sesudah", "sidik", "simpul", "sinyal", "soal", "staf",
   "standard_report", "status", "tahap", "tahun", "tahun_ajaran", "tambah_peran", "tambah_sampai", "tambah_tempat", "tanggal", "tangkapan", "tempat",

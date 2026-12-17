@@ -166,6 +166,11 @@ export const KASUS_BIDANG: Array<[string, string, Record<string, string>, string
   ["src/app/konfigurasi/actions.ts", "perpanjangPeranAction", { assignment: U(7), valid_until: "", alasan: "cukup panjang sekali" }, "valid_until", "ROLE_RENEW_UNTIL_INVALID"],
   ["src/app/konfigurasi/actions.ts", "perpanjangPeranAction", { assignment: U(7), valid_until: "2027-03-02", alasan: "pendek" }, "alasan", "ROLE_RENEW_REASON_REQUIRED"],
   ["src/app/konfigurasi/actions.ts", "perpanjangPemeliharaanAction", { jendela: U(7), selesai: "2027-03-01T10:00", alasan: "" }, "alasan", "MAINTENANCE_EXTEND_REASON"],
+  ["src/app/konfigurasi/actions.ts", "tetapkanBatasAction", { sekolah: U(7), pelajaran: U(8), persen: "150", alasan: "karena" }, "persen", "PASS_MARK_INPUT_INCOMPLETE"],
+  ["src/app/konfigurasi/actions.ts", "tetapkanBatasAction", { sekolah: U(7), pelajaran: U(8), persen: "70", alasan: "" }, "alasan", "PASS_MARK_INPUT_INCOMPLETE"],
+  ["src/app/konfigurasi/actions.ts", "akhiriPendaftaranAction", { penempatan: U(7), dari: U(8), sekolah: U(9), alasan: "" }, "alasan", "ENROL_REASON_INVALID"],
+  ["src/app/konfigurasi/actions.ts", "daftarkanKembaliAction", { orang: U(7), sekolah: U(9), pendaftaran: U(8), baris: U(8), jenis: "", alasan: "x" }, "jenis", "ENROL_KIND_INVALID"],
+  ["src/app/konfigurasi/actions.ts", "daftarkanKembaliAction", { orang: U(7), sekolah: U(9), pendaftaran: U(8), baris: U(8), jenis: "RETURN", alasan: "" }, "alasan", "ENROL_REASON_REQUIRED"],
   ["src/app/konfigurasi/actions.ts", "jadwalkanPemeliharaanAction", { sekolah: U(7), mulai: "", selesai: "2027-03-01T10:00", alasan_kode: "", alasan: "" }, "alasan_kode", "MAINTENANCE_REASON_INVALID"],
 ];
 
@@ -183,6 +188,8 @@ export const s2aAlamatTests: SelfTest[] = [
         const q = new URL(dua[0] ?? "/", "http://x").searchParams;
         c.expect(q.get("bidang") === bidang && q.get("kode") === kode, `${nama}: the refusal does not name «${bidang}» with ${kode}: ${dua[0]?.slice(0, 120)}`);
         c.expect(!q.has("sampai") || q.get("sampai") !== "", `${nama}: an empty date in the address`);
+        if (nama === "tetapkanBatasAction") c.expect(q.get("ubah") === U(8), `${nama}: the refusal does not keep the row's form open (ubah): ${dua[0]?.slice(0, 120)}`);
+        if (nama === "daftarkanKembaliAction") c.expect(q.get("baris") === U(8), `${nama}: the refusal does not name its row (baris): ${dua[0]?.slice(0, 120)}`);
         if (nama === "revokeRoleAction") c.expect(q.get("ubah") === U(7), `${nama}: the refusal does not keep the row's form open (ubah): ${dua[0]?.slice(0, 120)}`);
         if (nama === "perpanjangPeranAction") c.expect(q.get("perpanjang") === U(7), `${nama}: the refusal does not keep the renewal form open (perpanjang): ${dua[0]?.slice(0, 120)}`);
       }

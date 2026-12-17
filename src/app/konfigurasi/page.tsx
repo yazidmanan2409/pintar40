@@ -14,7 +14,7 @@ const UKURAN_JEJAK = 50;
 /** W2.17: the people pickers offer at most this many, the newest or those a name search finds. */
 const UKURAN_ORANG = 50;
 import { asalHasil, kalimatHasil, rujukan, catatGalat, hasilBidang } from "@/lib/galat-kontrak";
-import FormAksi, { CentangAksi, RadioAksi, TeksAksi } from "@/components/bentuk/FormAksi";
+import FormAksi, { CentangAksi, PilihAksi, RadioAksi, TeksAksi } from "@/components/bentuk/FormAksi";
 import SimpanIsian from "@/components/SimpanIsian";
 import { nilaiSkema } from "@/lib/kesehatan-skema";
 import KartuKesehatan, { type KeadaanKesehatan } from "@/components/konfigurasi/KartuKesehatan";
@@ -1075,19 +1075,16 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                             {sl("config.ketuntasan.tombol")}<span className="pin-sr"> · {p.title}</span>
                           </Link>
                         ) : (
-                        <form action={tetapkanBatasAction} className="flex flex-wrap items-end gap-2" aria-label={`${sl("config.ketuntasan.tombol")} · ${p.title}`}>
+                        <FormAksi aksi={tetapkanBatasAction} awalan={`batas-${p.course_id}`} id={`batas-${p.course_id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${sl("config.ketuntasan.tombol")} · ${p.title}`}
+                          hasil={sp.ubah === p.course_id ? hasilBidang(sp, "ketuntasan", ["persen", "alasan"], sl) : null}>
+                          <SimpanIsian form={`batas-${p.course_id}`} ditolak={sp.hasil === "gagal" && sp.bagian === "ketuntasan" && sp.ubah === p.course_id} pemilik={pemilik} />
                           <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
                           <input type="hidden" name="pelajaran" value={p.course_id} />
-                          <label className={label}>{sl("config.ketuntasan.nilai")}
-                            <input name="persen" type="number" inputMode="numeric" min={1} max={100} step={1} required
-                              defaultValue={p.percent ?? undefined} className={`${field} w-24`} />
-                          </label>
-                          <label className={label}>{sl("config.ketuntasan.alasan")}
-                            <input name="alasan" type="text" required maxLength={300} placeholder={sl("config.ketuntasan.alasan_contoh")} className={field} />
-                          </label>
+                          <TeksAksi nama="persen" label={sl("config.ketuntasan.nilai")} kelasLabel={label} kelas={`${field} w-24`} type="number" inputMode="numeric" min={1} step={1} required awal={p.percent === null ? "" : String(p.percent)} />
+                          <TeksAksi nama="alasan" label={sl("config.ketuntasan.alasan")} kelasLabel={label} kelas={field} required maxLength={300} placeholder={sl("config.ketuntasan.alasan_contoh")} />
                           <TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.ketuntasan.tombol")}</TombolKirim>
                           <Link href={tautanUbah(null, `batas-${p.course_id}`)} className={tautanTempat}>{s("config.angkat.batal")}</Link>
-                        </form>
+                        </FormAksi>
                         )}
                         {p.history.length > 0 ? (
                           <details className="pin-disclosure">
@@ -1173,28 +1170,24 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                             ) : null}
                             <a className="pin-tautan text-sm" href={`/konfigurasi/pindah?${new URLSearchParams({ dari: kelasDari.node_id, sekolah: sekolahStruktur.id, akhiri: m.penempatan }).toString()}#akhiri-${m.penempatan}`} data-akhiri={m.penempatan}>{sl("config.akhiri.buka")}<span className="pin-sr"> · {m.nama}</span></a>
                             {sp.akhiri === m.penempatan ? (
-                              <form id={`akhiri-${m.penempatan}`} action={akhiriPendaftaranAction} className="grid gap-2 sm:col-span-2 rounded-[var(--radius-1)] bg-surface-2 p-3" data-akhiri-form={m.penempatan}>
+                              <FormAksi aksi={akhiriPendaftaranAction} awalan={`akhiri-${m.penempatan}`} id={`akhiri-${m.penempatan}`} className="grid gap-2 sm:col-span-2 rounded-[var(--radius-1)] bg-surface-2 p-3" data={{ "akhiri-form": m.penempatan }}
+                                hasil={sp.bagian === "akhiri" ? hasilBidang(sp, "akhiri", ["alasan"], sl) : null}>
+                                <SimpanIsian form={`akhiri-${m.penempatan}`} ditolak={sp.hasil === "gagal" && sp.bagian === "akhiri"} pemilik={pemilik} />
                                 <h3 className="text-sm font-medium text-ink-1">{sl("config.akhiri.judul")} · {m.nama}</h3>
                                 <p className="text-sm text-ink-2">{sl("config.akhiri.arti")}</p>
                                 <input type="hidden" name="penempatan" value={m.penempatan} />
                                 <input type="hidden" name="dari" value={kelasDari.node_id} />
                                 <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
-                                <label className={label}>{sl("config.akhiri.alasan")}
-                                  <select name="alasan" className={field} required defaultValue="">
-                                    <option value="" disabled>—</option>
-                                    {ALASAN_AKHIRI.map((a) => <option key={a} value={a}>{sl(`config.akhiri.alasan.${a.toLowerCase()}` as HleEvent)}</option>)}
-                                  </select>
-                                </label>
+                                <PilihAksi nama="alasan" label={sl("config.akhiri.alasan")} kelasLabel={label} kelas={field} required
+                                  pilihan={ALASAN_AKHIRI.map((a) => ({ nilai: a, teks: sl(`config.akhiri.alasan.${a.toLowerCase()}` as HleEvent) }))} />
                                 <div className={label}>
                                   <label htmlFor="akhiri-tanggal">{sl("config.akhiri.tanggal")}</label>
                                   <TanggalDenganGema jenis="date" id="akhiri-tanggal" name="tanggal" className={field} required defaultValue={hariIni} max={hariIni} locale={locale} />
                                 </div>
-                                <label className={label}>{sl("config.akhiri.keterangan")}
-                                  <textarea name="keterangan" className={field} maxLength={300} rows={2} />
-                                </label>
+                                <TeksAksi nama="keterangan" label={sl("config.akhiri.keterangan")} kelasLabel={label} kelas={field} textarea rows={2} maxLength={300} />
                                 <div><TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.akhiri.tombol")}<span className="pin-sr"> · {m.nama}</span></TombolKirim></div>
                                 {result("akhiri")}
-                              </form>
+                              </FormAksi>
                             ) : null}
 
                           </li>
@@ -1246,28 +1239,24 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                           {m.di_sekolah_lain ? (
                             <p className="text-sm text-ink-3">{sl("config.kembali.di_sekolah_lain")}</p>
                           ) : (
-                            <form action={daftarkanKembaliAction} className="grid gap-2 sm:grid-cols-[auto_auto_1fr_auto] sm:items-end">
+                            <FormAksi aksi={daftarkanKembaliAction} awalan={`kembali-${m.enrollment_id}`} id={`kembali-${m.enrollment_id}`} className="grid gap-2 sm:grid-cols-[auto_auto_1fr_auto] sm:items-end"
+                              hasil={hasilBidang(sp, "kembali", ["jenis", "alasan"], sl, { baris: m.enrollment_id })}>
+                              <SimpanIsian form={`kembali-${m.enrollment_id}`} ditolak={sp.hasil === "gagal" && sp.bagian === "kembali" && sp.baris === m.enrollment_id} pemilik={pemilik} />
                               <input type="hidden" name="orang" value={m.person_id} />
                               <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
                               <input type="hidden" name="pendaftaran" value={m.enrollment_id} />
-                              <label className={label}>{sl("config.kembali.jenis")}
-                                <select name="jenis" className={field} required defaultValue={m.bisa_dikoreksi ? "" : "RETURN"}>
-                                  <option value="" disabled>—</option>
-                                  {m.bisa_dikoreksi ? <option value="CORRECTION">{sl("config.kembali.jenis.koreksi")}</option> : null}
-                                  <option value="RETURN">{sl("config.kembali.jenis.kembali")}</option>
-                                </select>
-                              </label>
+                              <input type="hidden" name="baris" value={m.enrollment_id} />
+                              <PilihAksi nama="jenis" label={sl("config.kembali.jenis")} kelasLabel={label} kelas={field} required awal={m.bisa_dikoreksi ? "" : "RETURN"}
+                                pilihan={[...(m.bisa_dikoreksi ? [{ nilai: "CORRECTION", teks: sl("config.kembali.jenis.koreksi") }] : []), { nilai: "RETURN", teks: sl("config.kembali.jenis.kembali") }]} />
                               <label className={label}>{sl("config.kembali.kelas")}
                                 <select name="kelas" className={field} defaultValue="">
                                   <option value="">{sl("config.kembali.kelas_semula")}</option>
                                   {kelasMurid.map((k) => <option key={k.node_id} value={k.node_id}>{namaKelas(k)}</option>)}
                                 </select>
                               </label>
-                              <label className={label}>{sl("config.kembali.alasan")}
-                                <input name="alasan" className={field} required maxLength={300} />
-                              </label>
+                              <TeksAksi nama="alasan" label={sl("config.kembali.alasan")} kelasLabel={label} kelas={field} required maxLength={300} />
                               <TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.kembali.tombol")}<span className="pin-sr"> · {m.display_name}</span></TombolKirim>
-                            </form>
+                            </FormAksi>
                           )}
                         </li>
                       ))}

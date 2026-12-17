@@ -374,14 +374,15 @@ export async function akhiriPendaftaranAction(fd: FormData): Promise<void> {
   const alasan = str(fd, "alasan");
   const keterangan = str(fd, "keterangan");
   const tanggal = /^\d{4}-\d{2}-\d{2}$/.test(str(fd, "tanggal")) ? str(fd, "tanggal") : null;
-  const kembali = (h: HasilAksi): never => {
-    const q = queryHasil("akhiri", h);
+  const kembali = (h: HasilAksi, bidang?: string): never => {
+    const q = queryHasil("akhiri", h, undefined, bidang);
     if (dari) q.set("dari", dari);
     if (sekolah) q.set("sekolah", sekolah);
     if (!h.ok && penempatan) q.set("akhiri", penempatan);
     redirect(alamatBagian("pindah", q, "pindah"));
   };
-  if (!penempatan || !alasan) kembali({ ok: false, kode: "ENROL_REASON_INVALID" });
+  if (!penempatan) kembali({ ok: false, kode: "ENROL_REASON_INVALID" });
+  if (!alasan) kembali({ ok: false, kode: "ENROL_REASON_INVALID" }, "alasan");
   const supabase = await supabaseServer();
   const { data: m } = await supabase.from("memberships").select("enrollment_id").eq("id", penempatan!).maybeSingle();
   const pendaftaran = (m as { enrollment_id?: string } | null)?.enrollment_id ?? null;
@@ -407,13 +408,14 @@ export async function daftarkanKembaliAction(fd: FormData): Promise<void> {
   const alasan = str(fd, "alasan");
   const kelas = uuidOrNull(str(fd, "kelas"));
   const pendaftaran = uuidOrNull(str(fd, "pendaftaran"));
-  const kembali = (h: HasilAksi): never => {
-    const q = queryHasil("kembali", h);
+  const kembali = (h: HasilAksi, bidang?: string): never => {
+    const q = queryHasil("kembali", h, fd, bidang);
     if (sekolah) q.set("sekolah", sekolah);
     redirect(alamatBagian("pindah", q, "kembali"));
   };
-  if (!orang || !sekolah || (jenis !== "CORRECTION" && jenis !== "RETURN")) kembali({ ok: false, kode: "ENROL_KIND_INVALID" });
-  if (!alasan) kembali({ ok: false, kode: "ENROL_REASON_REQUIRED" });
+  if (!orang || !sekolah) kembali({ ok: false, kode: "ENROL_KIND_INVALID" });
+  if (jenis !== "CORRECTION" && jenis !== "RETURN") kembali({ ok: false, kode: "ENROL_KIND_INVALID" }, "jenis");
+  if (!alasan) kembali({ ok: false, kode: "ENROL_REASON_REQUIRED" }, "alasan");
   await wajibDalamKonteks({ sekolah }, "pindah");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("daftarkan_kembali", {
@@ -458,14 +460,17 @@ export async function tetapkanBatasAction(fd: FormData): Promise<void> {
   const pelajaran = uuidOrNull(str(fd, "pelajaran"));
   const persen = bacaPersen(str(fd, "persen"));
   const alasan = str(fd, "alasan");
-  const kembali = (h: HasilAksi): never => {
-    const q = queryHasil("ketuntasan", h);
+  const kembali = (h: HasilAksi, bidang?: string): never => {
+    const q = queryHasil("ketuntasan", h, undefined, bidang);
     if (sekolah) q.set("sekolah", sekolah);
+    // S2a: a refusal of the row's form opened in place keeps it open (the course's id, a row the caller may see)
+    if (!h.ok && pelajaran) q.set("ubah", pelajaran);
     redirect(alamatBagian("ketuntasan", q, "ketuntasan"));
   };
-  if (!sekolah || !pelajaran || persen === null || !alasan || alasan.length > 300) {
-    kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" });
-  }
+  // the refusals are about the field they name (a pass mark that is no whole number from 1 to 100; no reason, or one too long); the ids are the form's own
+  if (!sekolah || !pelajaran) kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" });
+  if (persen === null) kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" }, "persen");
+  if (!alasan || alasan.length > 300) kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" }, "alasan");
   await wajibDalamKonteks({ sekolah }, "ketuntasan");
   const supabase = await supabaseServer();
   const { data, error } = await supabase.rpc("set_school_pass_mark", {
