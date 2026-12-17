@@ -4976,3 +4976,6 @@ Owner: «parallel work whenever feasible. you lead, command, and control the tea
 
 ### 17 Dec 02:50Z · S2b preparation; rulings (Bob)
 Daisy S2b words ready (386b0f0f; 14 keys). Sharon S2b step 0 ready (d505ea04): findings F1–F6, to be walked. Rulings: S2b handlers provisionally simpanKodeAksi, putuskanAksi, laporKunciAksi and the aktivasi handlers, Z-UX reconciles; R-3 is in S2b; F5 (hidden-field values stored in the tab by isian.ts) goes into S2a before freeze; /api/sertifikat/ganti is S3b per Sharon; F3 (one identical refusal on decisions) binds the S2b build.
+
+### 17 Dec 02:55Z · Z-UX S2b preparation; rulings (Bob)
+Z-UX S2b preparation draft d96988d8 (13 pages, 4 handlers, 17 forms, personas, fixtures, R-3 as a diff of two walks). Rulings: the plan line «account language and school language differ» is overtaken by the owner Option 1 (no stored language); the walk proves instead that ID↔EN changes words, never names or entered data; the transfer-screen language walk belongs to S2a; /pengembangan/[simpul] goes to S3a with HoD and Dekan personas, S2b asserts the link; one local read-only probe of the 13 pages allowed now, S2a walks first. Two S2a REDs from Z-UX open with Second Eye.
