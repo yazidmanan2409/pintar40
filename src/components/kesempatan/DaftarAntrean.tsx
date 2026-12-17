@@ -6,8 +6,6 @@ import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import TombolKirim from "@/components/TombolKirim";
 import FormAksi, { TeksAksi } from "@/components/bentuk/FormAksi";
-import SimpanIsian from "@/components/SimpanIsian";
-import { currentViewer } from "@/lib/auth";
 import { antreanKesempatan } from "@/lib/pengerjaan";
 import { kodePengerjaanDari, kunciHasilAntrean, kunciKodePengerjaan, type TempatAntrean } from "@/lib/pengerjaan-kontrak";
 import { isi } from "@/lib/isi";
@@ -43,8 +41,7 @@ export default async function DaftarAntrean({ tempat, sekolah, locale, hasil, ko
   const kode = kodePengerjaanDari(kodeMentah);
   // S2a: a refusal for want of a reason is said by the reason field alone (the one code of this form that names a field); the others, at the row
   const sebutBidang = kode === "SITTING_REASON_REQUIRED";
-  const viewer = await currentViewer();
-  const pemilik = viewer?.personId ?? "";
+  // the reason is NOT kept in the tab: the decision is the integrity reviewer's (CAN_REVIEW_INTEGRITY), and its reason may speak of an integrity matter (Sharon, pass 5)
   const persen = (x: number) => format.percent(x, locale);
 
   return (
@@ -83,7 +80,6 @@ export default async function DaftarAntrean({ tempat, sekolah, locale, hasil, ko
                 ) : (
                   <FormAksi aksi={putuskanKesempatanAksi} awalan={`k-${r.id}`} id={`form-k-${r.id}`} className="pin-ulang" data={{ "kesempatan-putus": r.id }}
                     hasil={sebutBidang && untuk === r.id ? { bidang: "alasan", kalimat: s(kunciKodePengerjaan(kode!)) } : null}>
-                    <SimpanIsian form={`form-k-${r.id}`} ditolak={kode !== null && untuk === r.id} pemilik={pemilik} />
                     <input type="hidden" name="permintaan" value={r.id} />
                     <input type="hidden" name="tempat" value={tempat} />
                   {r.kelas_id ? <input type="hidden" name="kelas" value={r.kelas_id} /> : null}

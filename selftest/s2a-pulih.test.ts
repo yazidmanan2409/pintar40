@@ -96,12 +96,6 @@ export const PEMASANGAN: Record<string, [number, string[]]> = {
       "alasan"
     ]
   ],
-  "src/components/kesempatan/DaftarAntrean.tsx": [
-    1,
-    [
-      "alasan"
-    ]
-  ],
   "src/app/konfigurasi/page.tsx": [
     15,
     [
