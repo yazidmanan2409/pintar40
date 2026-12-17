@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **Open point 1 («— · 10 murid»): reading, with one live read still to do; class participants row live-confirmed (seed = live, MC-1 to MC-10)** | main (read) | OPEN-POINT-1-WITHHELD-OBJECTIVE-REASON.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: NOT YET PASS, findings F1 to F5** @ 269ebb9b7 (counts below minimum on leader pages: per-objective, per-class bars, subgroup counts; the Dekan pair differs by more than the participants figure; open point 1 hypothesis: mixed tests, not for the phrase) | 269ebb9b7 | TIGA-KASUS-NEVER-CHECK-269ebb9b.md |
 | 2026-12-17 | **PR #99 (governance 1a) confidentiality: PASS** @ 41b3bf820 (C99-1 met: the KB-A line struck through and superseded; diff 092b436f..41b3bf820 is one line; identifier grep zero) | 41b3bf820 | GOV-1A-PR99-CONFIDENTIALITY-PASS-41b3bf82.md |
 | 2026-12-17 | **Owner decision 2 («nobody has sat» vs «too few»): the condition as block 03's Never item 7** and the table of who holds the authority today (school: Dekan and administrator; class: its educator, the head of department over it, Dean and administrator; period: all official sittings, no filter); where it touches S2b | DECISION-NOBODY-SAT-VS-TOO-FEW.md; BLOCKS-NEVER-LINES-V1.md |
