@@ -1256,9 +1256,9 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         await foto("d1k-" + pers);
         // whole-row click: the far right edge of the first row leads to the row's address
         let klik = null;
-        if (n > 0) { const a = tautan.first(); const href = await a.getAttribute("href"); const b = await a.boundingBox(); await j.page.mouse.click(b.x + b.width - 3, b.y + b.height / 2); await tunggu(); klik = { dari: href, ke: new URL(j.page.url()).pathname + new URL(j.page.url()).search }; }
+        if (n > 0) { klik = []; for (const [i, pos] of [[0, "kanan"], [0, "tengah"], [1, "kanan"]]) { await ke("/konfigurasi"); await j.page.waitForTimeout(500); const a = j.page.locator("main a.pin-baris-tautan, main a[data-bagian-ke]").nth(i); if (!(await a.count())) continue; const href = await a.getAttribute("href"); const b = await a.boundingBox(); await j.page.mouse.click(pos === "kanan" ? b.x + b.width - 3 : b.x + b.width / 2, b.y + b.height / 2); await tunggu(); await j.page.waitForTimeout(500); const u = new URL(j.page.url()); klik.push({ baris: i, di: pos, dari: href, ke: u.pathname + u.search, judul: ((await j.page.locator("h1").first().textContent().catch(() => "")) ?? "").replace(/\s+/g, " ").trim().slice(0, 50) }); } }
         data("biasa", biasa); data("paksa", paksa); data("cetak", cetak); data("cincin", ring); data("klik_tepi_kanan", klik);
-        P.nyatakan("D1K-" + pers, "menu index captured (rows " + biasa.jumlah + ")", biasa.jumlah > 0, { jumlah: biasa.jumlah, lebar_dok: biasa.lebar_dok, lebar_jendela: biasa.lebar_jendela });
+        const rk = biasa.rataKananChevron; const sebaran = rk.length ? Math.max(...rk) - Math.min(...rk) : null; const semuaKanan = rk.length === 0 ? false : sebaran <= 1; const tinggiOk = biasa.rows.filter((r) => r.chevron).every((r) => r.kotak.h >= 44); P.nyatakan("D1K-" + pers, "menu index: chevron at the same distance from the row's right edge on every row (spread " + sebaran + " px), every row >= 44 px, no overflow", biasa.jumlah > 0 && semuaKanan && tinggiOk && biasa.lebar_dok <= biasa.lebar_jendela && biasa.annotasi === 0, { sebaran, jumlah: biasa.jumlah, lebar_dok: biasa.lebar_dok, lebar_jendela: biasa.lebar_jendela });
       });
     }
   }
