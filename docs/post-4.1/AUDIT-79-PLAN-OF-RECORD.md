@@ -4874,7 +4874,7 @@ All five teammates confirmed saved and stopped yesterday (Second Eye and Z-UX by
 ### 17 Dec · Owner assessment at restart (owner)
 Agreed: L1 before S2a (close the known exposure before extending the shared logging mechanism); KB-A on the free plan; the guard unit after S2a, which must also cover the silent loss of required tests across all runners; parallel preparation by Daisy and Z-UX. To watch: L1 logs must stay diagnosable without personal data (Sharon confirms per site class; one before/after line per class in the PR); S2a (33 Konfigurasi forms) needs substantially more preparation before freeze (per-form table and commit plan by concern from Second Eye; words and counts from Daisy; fixture and walk plan from Z-UX), so that it is frozen once. 4.1: seven of twelve original units closed; L1 and the guard unit are additional.
 
-### 17 Dec · KB-A setup relayed (owner)
+### 17 Dec · Restricted matter (owner); held in KB-A
 Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec · Release-move walk and finding (Z-UX); placed in S2a (Bob)
@@ -4909,7 +4909,7 @@ Sharon reviewed Second Eye's S2a answers (477eb358): the certificate forms move 
 - CI-T3, owner-approved workflow change: PR #95 (ar79/ci-t3-mailpit, head 05abe971). The Mailpit sink in ci.yml and audit-journeys.yml pulls the same image from GHCR, pinned by the digest already in scripts/dev/images.lock; nothing else changes. Cause: Docker Hub refused the image on every job from 20:37Z, before any test body, blocking all units. Built by Bob; ci 49903963212 and journeys 49903974722 on that head; Sharon reviews. L1 merges main in after CI-T3.
 - Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
-### 17 Dec 21:08Z · Recovery authorisation and backup custody (owner)
+### 17 Dec 21:08Z · Restricted matter (owner); held in KB-A
 Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:20Z · KB-A created (owner)
@@ -4918,7 +4918,7 @@ The owner created the restricted repository under his account: private, no exter
 ### 17 Dec 21:32Z · KB-A initial transfer complete (owner)
 The owner transferred the first restricted records into KB-A himself: 5 record groups, 12 source files (7 whole, 5 extracts) and an index; whole files matched their source fingerprints; all 13 read back. No public record, permission or setting changed. Next: the owner's manual backup; Sharon's independent fingerprint verification (by blob ids supplied by the owner, since KB-A is owner-only); only then are the public versions trimmed.
 
-### 17 Dec 21:46Z · Recovery authorisation and backup custody (owner)
+### 17 Dec 21:46Z · Restricted matter (owner); held in KB-A
 Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:56Z · KB-A copies verified by the owner; Sharon to confirm (owner)
@@ -5065,3 +5065,30 @@ Sharon rates the learner count printed beside a withheld objective on the leader
 
 ### 17 Dec 08:05Z · #99 merged; governance updated (Bob)
 #99: Sharon PASS @ 41b3bf82, ci 19/19, fresh check clean; pinned merge → main 5a9a3fa3. ACTIVE-GOVERNANCE §7 now records the owner's design decisions of 17 Dec (v1 approved and its rulings) and the team working rule. Batch 1b can now be built.
+
+### 17 Dec 08:17Z · Catalogue consistency; severity of the eight-row cut raised to Medium (Sharon)
+Catalogue and rules: a documented precedence rule plus tests in S2b, no migration (the catalogue says what a reader may be given; item 2 of 1edea684 says what a leader page may draw; the stricter governs). S2b replaces the per-class «Sudah ada yang mengerjakan / Belum ada angka» distinction on /pimpinan (page.tsx 287-288) with the phrase alone or «Ada angka.»; KomposisiKelas draws the phrase alone for a leader; red-first byte-identical renders and a static test that no leader surface reads class.participants. Narrowing the catalogue is post-4.1 (migration, owner). Severities: learner count beside a withheld objective Low; the leader list cut at eight raised to MEDIUM (rows are ordered by figure, so with nine or more figured objectives the cut silently drops the lowest-attaining ones). Fix with S2b unless a release of main is planned first, in which case a smallest separate change goes first (owner's call). Sharon adds checks P (privacy of explanations) and A (no design annotations in production) to D1 and S2b reviews.
+
+### 17 Dec 08:20Z · Owner refinements drawn and passed; neutral wording confirmed (Sharon)
+Sharon PASS on the three cases at 1a21e28c (claude/design-final), carrying the owner's three refinements. The one neutral sentence, checked against six conditions and cleared to ship as the owner asked: ID «Angka ini tidak ditampilkan agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.» / EN «This figure is not shown, so that the result of a smaller part cannot be worked out from it.» (once, at block level, on no row). Learner result: one bar, no segments. Remaining before #98 merges: README pointer to 1a21e28c (W98-2), Daisy's word on the learner attempt line (hasil/nilai), merge of main, CI. Bob's plural variant of 08:22Z withdrawn: what Sharon passed ships.
+
+### 17 Dec 08:21Z · New finding: school summary names the moved-learner event (S2b)
+Sharon: the existing school summary (KomposisiSekolah) prints «ada murid yang pindah kelas…» and «di salah satu kelas…» with counts of objectives (laporan.sekolah.ranah_tertahan.pindah.*, .kelas.* and «semua» variants). Under the owner's rule (no reason pointing to a learner, class or named objective) this changes too: S2b fixes it in the same shared-component sweep, red first (Low to Medium). Spec text R-priv-1 and R-priv-2 ready (S2B-OWNER-REFINEMENT-V1-SPEC-TEXT.md). The aggregate-sentence allowance is withdrawn for 4.1. The cleared neutral sentence (Sharon's PASS at 1a21e28c) is the one that ships.
+
+### 17 Dec 08:22Z · Final design record: 82c79a8b
+Sharon PASS on the three cases at 82c79a8b (claude/design-final): the final neutral block sentence, plural, once after the withheld block heading, rows the phrase alone: ID «Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.» / EN «Figures are not shown here so that the result of a smaller part cannot be worked out from them.» This replaces 1a21e28c and bb0bcacf. Rule from here: the latest Sharon-passed sha governs; no further wording moves. #98 needs only README line 7 → 82c79a8b, merge of main, ci.
+
+### 17 Dec 09:09Z · Design rules v1 on main (#98)
+#98 merged, pinned at 48cda548 (Sharon confidentiality PASS, tree verified identical to her read; ci 19/19; fresh check clean) → main a177bcb1. The approved design language, blocks, adoption plan and final recommendations are now on main. Final three-case record: claude/design-final 867eb32f (PNGs stay on that branch). #100, #101 and #102 take a plain merge of main next.
+
+### 17 Dec 09:20Z · Owner: branch history; no release before S2b
+Owner: proceed on both. (1) Batch 1b must come from a fresh branch on main with only the reviewed, clean files: #100's first commit carried the unredacted text, so #103 (claude/governance-1b-clean, one commit on a177bcb1) replaces it, byte-identical files to #100's reviewed head; #100 closes unmerged. After #103 merges and Bob confirms nothing depends on claude/bob-41-master-plan, the owner deletes it. Sharon assesses whether the earlier exposure requires any change to the recovery arrangements (by message only). Lesson: a redaction rebuilds the PR as one fresh commit, never as a commit on top of the sensitive version. (2) No production release before S2b; the eight-row cut is fixed in S2b.
+
+### 17 Dec 09:24Z · Owner: redaction merge check (standing)
+Standing check for every redaction PR: before merging, verify that the ONLY commit the PR adds to main is the reviewed, clean one (compare main..head: one commit, its files byte-identical to the reviewed blobs, no intermediate version). Applies to #103 and the rebuilt #101 now, and to all future redactions. The owner deletes claude/bob-41-master-plan only after Bob confirms #103 merged and nothing depends on the branch. Sharon's exposure assessment stays open separately (deleting the branch does not remove old PR references or copies). Eight-row cut stays in S2b; no further release decision unless the production schedule changes.
+
+### 17 Dec 09:26Z · Owner: eco mode overnight
+Owner: economical pace; the team works through the night; aim to close a couple more units tonight (S2a, then L2, then the guard unit if time allows). Eco mode: messages only at a candidate, a blocker, a PASS/FINAL or a decision; no status chatter; batched relays; Bob check-ins every two hours; logs only on merges and decisions. Safeguards unchanged.
+
+### 17 Dec 10:30Z · #103 merged; #100 closed; logging moves to a new branch (Bob)
+#103 passed the standing redaction check (compare main..head: one commit 2447beca, both files blob-identical to the reviewed head 40ff6dbc; Sharon confidentiality PASS; ci 19/19; fresh check clean) and merged pinned → main d2b1a2bc. #100 closed unmerged. Merged before S2a because S2a needs a new freeze anyway and an update merge on #103 would have broken the one-commit rule. Records from here are written on a fresh branch from main; the three remaining topic headings are made neutral. S2a candidate f34ade21 withdrawn: ci selftest 3 failures (D168-B1-6, W217-SKALA-01, A2B-B2K); journeys passed; Second Eye fixes and refreezes.
