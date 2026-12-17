@@ -550,7 +550,7 @@ database was not read for this report). `main` is 54 migrations ahead.
 | `docs/recovery/RECOVERY-BOARD.md` | Rewritten to 6 Oct |
 | `docs/recovery/GOLDEN-SCHOOL-CONTRACT.md` | Status section; the bypass; gaps; mapping corrections |
 | `docs/recovery/PINTAR-4.0-SCOPE-INVENTORY.md`, `EVIDENCE-MODEL.md` | Annotations; pointer to the board |
-| `docs/recovery/CLOSURE-PLAN-150.md`, `EVIDENCE-INDEX-150.md`, `OWNER-INSTRUCTIONS-150.md`, `BACKUP-DR-REVIEW-2026-10-05.md` | Stale lines corrected or annotated |
+| a document held in the restricted repository, `EVIDENCE-INDEX-150.md`, `OWNER-INSTRUCTIONS-150.md`, a document held in the restricted repository | Stale lines corrected or annotated |
 | `docs/recovery/PHASE-1-STATUS.md`, `CHECKLIST-PROGRESS-2026-10-02.md`, `docs/coordination/BOARD.md` | Historical notes |
 | `docs/coordination/briefs/RESUME-2026-10-06.md`, `docs/recovery/JOURNEY-LOG.md` | Current |
 | `docs/coordination/DECISIONS.md` | D-117 |

@@ -84,7 +84,7 @@ So Dr Gladys's Studio attempt (D-141(b)) is not visible on staging under her own
 - **Load test:** L1 failed on Micro (run 36964437916: p95 11.7 s, connection pool exhausted, CPU 98 %).
 - **Auth IP forwarding:** off (D-092(c)).
 
-## 7. Backup and disaster recovery (#150) [recorded, `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`, D-104 … D-111]
+## 7. Backup and disaster recovery (#150) [recorded, a document held in the restricted repository, D-104 … D-111]
 
 **Verdict: NOT PASS.**
 

@@ -52,12 +52,12 @@
   - **Policy is not yet decided.** Counsel is needed (PRQ-3).
   - R-2 now also covers knowledge-base and operational records (KB-C).
 - `docs/product/SCHOOL-DATA-EXPORT-4.0.md`: what a school can take out.
-- `docs/recovery/CLOSURE-PLAN-150.md` and `docs/recovery/EVIDENCE-INDEX-150.md`: backups.
+- a document held in the restricted repository and `docs/recovery/EVIDENCE-INDEX-150.md`: backups.
 
 ### Outstanding security and production-readiness conditions
 - `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` (PR-1 to PR-26): **what must be true before any production promotion.** PR-22 above all. The owner decides each promotion.
 - `docs/completion-4.1/checkpoint/PROMOTION-PRECONDITIONS.md` and `.claude/skills/pintar-release-governance/SKILL.md`: the gates.
-- `docs/recovery/W9.12-RESTORE-POSTURE.md` and `docs/completion-4.1/rehearsal/PRODUCTION-UPGRADE-REHEARSAL.md`: restore and upgrade readiness.
+- a document held in the restricted repository and `docs/completion-4.1/rehearsal/PRODUCTION-UPGRADE-REHEARSAL.md`: restore and upgrade readiness.
 
 ## 3 · Superseded or historical (read for history only)
 
@@ -68,7 +68,7 @@
 | `docs/handoff/codex-2026-10-09/04-SECURITY-AND-DATA.md` | Stale (8 Oct) |
 | `docs/audit/R1-ASSESSMENT-EVIDENCE-INTEGRITY-DESIGN.md` | Its «not implemented» status is superseded by SYSTEMIC-REPAIR-01 |
 | `docs/completion-4.0/acceptance/ACCOUNT-LIFECYCLE-INVENTORY.md` §6 | Superseded by the owner's rulings of 9 Nov (its own §5b) |
-| `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`, `OFFSITE-BACKUP-DESIGN.md` | Superseded in part (their banners point to CLOSURE-PLAN-150) |
+| a document held in the restricted repository, a document held in the restricted repository | Superseded in part (their banners point to a document held in the restricted repository) |
 | `docs/audit/FABLE-04-BOUNDARY-AUDIT.md`, `docs/audit/L3-FINDING-LEDGER.md` | Historical audits; their findings are repaired |
 | `docs/coordination/RELEASE-CHECKLIST.md` | Retired as the readiness measure (D-084) |
 
