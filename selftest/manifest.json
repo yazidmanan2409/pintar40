@@ -9838,6 +9838,11 @@
       "id": "S2A-B05",
       "runner": "static",
       "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi page: every plain form (<form action={…}>) draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red"
+    },
+    {
+      "id": "S2A-S01",
+      "runner": "static",
+      "proves": "AR-79 S2a (L-88a, L-90), selftest/s2a-struktur.test.ts reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A); four plants are each red"
     }
   ]
 }
