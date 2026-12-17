@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **D1 foundation spec review** @ 8f7d6661b: acceptable once D1-S1 (gallery cannot be dev-only and run in the production-started journeys; recommend a static page with no app route) is settled; S2 to S6 written in | 8f7d6661b | D1-SPEC-REVIEW-8f7d6661.md |
+| 2026-12-17 | **PR #98 (the design text) confidentiality: PASS with one confirmation** @ a4bd135d (identifier grep zero; no credential, email, restricted material; names in concept mocks to be confirmed invented) | a4bd135d | PR98-CONFIDENTIALITY-PASS-a4bd135d.md |
 | 2026-12-17 | **Open point 1 («— · 10 murid»): reading, with one live read still to do; class participants row live-confirmed (seed = live, MC-1 to MC-10)** | main (read) | OPEN-POINT-1-WITHHELD-OBJECTIVE-REASON.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: NOT YET PASS, findings F1 to F5** @ 269ebb9b7 (counts below minimum on leader pages: per-objective, per-class bars, subgroup counts; the Dekan pair differs by more than the participants figure; open point 1 hypothesis: mixed tests, not for the phrase) | 269ebb9b7 | TIGA-KASUS-NEVER-CHECK-269ebb9b.md |
 | 2026-12-17 | **PR #99 (governance 1a) confidentiality: PASS** @ 41b3bf820 (C99-1 met: the KB-A line struck through and superseded; diff 092b436f..41b3bf820 is one line; identifier grep zero) | 41b3bf820 | GOV-1A-PR99-CONFIDENTIALITY-PASS-41b3bf82.md |
