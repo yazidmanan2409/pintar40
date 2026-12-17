@@ -435,6 +435,24 @@ body {
 a { color: var(--pintar-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 *:focus-visible { outline: var(--border-focus) solid var(--focus-ring); outline-offset: 2px; }
+
+/* D1 · F2: the row that is a link (src/components/blok/BarisTautan.tsx). Tokens only: height --control-md, spacing --space-*, type --type-body,
+   colours --ink-1 / --surface-2. The whole row is the target; the text wraps (min-width 0) and the chevron keeps its place at the right edge;
+   the focus ring is drawn INSIDE the row, so no ancestor's overflow can cut it. */
+.pin-baris-tautan { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-md); padding: 0 var(--space-3); border-radius: var(--radius-1); font-size: var(--type-meta); line-height: var(--t-small-lh); color: var(--ink-1); }
+.pin-baris-tautan-isi { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.pin-baris-tautan-tautan:hover { background: var(--surface-2); }
+.pin-baris-tautan-tautan:focus-visible { outline-offset: calc(-1 * var(--border-focus)); }
+.pin-baris-tautan .pin-ikon { flex: none; }
+/* the working dot of TandaTautan is a zero-width flex item: its share of the gap is taken back, so the chevron is the last thing in the row and sits at its inner right edge */
+.pin-baris-tautan-tautan .pin-tanda-tautan { margin-left: calc(-1 * var(--space-3)); }
+
+/* D1 · F3: the section (src/components/blok/Bagian.tsx). Tokens only. The heading clears the sticky header when an anchor lands on it
+   (scroll-margin) and its focus is drawn by the global focus ring; the eyebrow is --ink-3 (5.4 : 1 on the surface). */
+.pin-bagian { display: grid; gap: var(--space-2); }
+.pin-bagian-eyebrow { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-eyebrow); font-weight: 600; letter-spacing: var(--t-eyebrow-ls); line-height: var(--t-eyebrow-lh); text-transform: uppercase; color: var(--ink-3); }
+.pin-bagian-huruf { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-5); min-height: var(--space-5); padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); }
+.pin-bagian-judul { margin: 0; font-size: var(--type-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); scroll-margin-top: var(--space-9); }
 /* E-B1-4: a native date field's last Tab stop is the browser's calendar button, inside the field, which no selector
    reaches (Chromium styles neither ::-webkit-calendar-picker-indicator:focus nor :focus-visible) and which leaves the
    field itself neither :focus nor :focus-visible. The field still holds focus within, so the field carries the ring. */

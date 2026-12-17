@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const PERINTAH = { plants: "npm run floor", redcase: "npm run floor", "selftest-db": "npm run selftest:db -- --tulis" };
+export const PERINTAH = { plants: "npm run floor", redcase: "npm run floor", "browser-checks": "npm run floor", "browser-plants": "npm run floor", "selftest-db": "npm run selftest:db -- --tulis" };
 
 /** the problems of one runner's count against its floor */
 export function periksaLain(nama, hitung, floorLain) {

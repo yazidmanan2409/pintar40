@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import Kosong from "@/components/Kosong";
 import TandaTautan from "@/components/TandaTautan";
+import BarisTautan from "@/components/blok/BarisTautan";
 import Ikon from "@/components/Ikon";
 import { t, format, allKeys, hariIniSekolah, type HleEvent } from "@/lib/hle";
 import { zonaSekolah, zonaSekolahBanyak } from "@/lib/zona-sekolah";
@@ -2506,23 +2507,17 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                     {baris.map((b) => (
                       <Fragment key={b}>
                       <li>
-                        <Link href={alamatBagian(b, sp.sekolah ? `sekolah=${encodeURIComponent(sp.sekolah)}` : undefined)}
-                          className="flex min-h-[var(--control-md)] items-center justify-between gap-3 rounded-[var(--radius-1)] px-3 text-sm hover:bg-surface-2" data-bagian-ke={b}>
+                        <BarisTautan href={alamatBagian(b, sp.sekolah ? `sekolah=${encodeURIComponent(sp.sekolah)}` : undefined)} dataAttr={{ "data-bagian-ke": b }}>
                           {judulBagian(b)}
-                          <Ikon nama="chevron-right" />
-                          <TandaTautan />
-                        </Link>
+                        </BarisTautan>
                       </li>
                       {/* B1-R3 (Daisy): the sign-in record, after «Jejak audit», for its readers only (a school's admin for that
                           school, the Admin PINTAR), so nobody is offered a link that ends in a refusal */}
                       {b === "audit" && (isSys === true || (satuSekolah ? adminInstitutionIds.includes(satuSekolah) : false)) ? (
                         <li>
-                          <Link href="/konfigurasi/catatan-masuk"
-                            className="flex min-h-[var(--control-md)] items-center justify-between gap-3 rounded-[var(--radius-1)] px-3 text-sm hover:bg-surface-2" data-catatan-masuk-ke="">
+                          <BarisTautan href="/konfigurasi/catatan-masuk" dataAttr={{ "data-catatan-masuk-ke": "" }}>
                             {s("akuntabilitas.judul")}
-                            <Ikon nama="chevron-right" />
-                            <TandaTautan />
-                          </Link>
+                          </BarisTautan>
                         </li>
                       ) : null}
                       </Fragment>

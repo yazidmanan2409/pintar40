@@ -87,7 +87,11 @@ export function tulisFloor(root: string): void {
   const plants = (JSON.parse(readFileSync(join(root, "selftest", "plants", "plants.json"), "utf8")) as { plants: unknown[] }).plants.length;
   const yaml = createRequire(join(root, "package.json"))("js-yaml") as { load: (t: string) => { jobs: Record<string, { strategy: { matrix: { include: Array<{ cases: string }> } } }> } };
   const redcase = yaml.load(readFileSync(join(root, ".github", "workflows", "ci.yml"), "utf8")).jobs["red-case"]!.strategy.matrix.include.reduce((n, g) => n + g.cases.split(/\s+/).filter(Boolean).length, 0);
-  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), other: { ...lama.other, plants, redcase }, removed: lama.removed };
+  // the browser layer (audit/blok.mjs), named separately (D1, S6): its checks and its plants, counted from the script itself
+  const blok = readFileSync(join(root, "audit", "blok.mjs"), "utf8");
+  const browserCek = new Set([...blok.matchAll(/catat\("(D1-B0\d)"/g)].map((m) => m[1])).size;
+  const browserTanam = [...(/const TANAM = \{([^}]*)\}/.exec(blok)?.[1] ?? "").matchAll(/"[A-Z0-9-]+[a-z-]+":\s*"D1-B0\d"/g)].length;
+  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), other: { ...lama.other, plants, redcase, "browser-checks": browserCek, "browser-plants": browserTanam }, removed: lama.removed };
   writeFileSync(join(root, FILE), `${JSON.stringify(baru, null, 2)}\n`);
   console.log("CI enforces: the manifest floors (db, static, app: at the end of every whole run), the plants count against plants.json and the red-case count against the ci.yml matrix (GU-T02, static). Only a local run enforces: the plants harness's own run, redcase-local, and the row count of the nine SQL suites of npm run selftest:db (CI has no such step; adding one is a workflow change, the owner's).");
   for (const k of [...Object.keys({ ...lama.floor, ...baru.floor }), ...Object.keys({ ...lama.other, ...baru.other }).map((x) => `other:${x}`)]) {
