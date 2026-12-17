@@ -28,7 +28,7 @@ import { appTests } from "./app.test";
 import { BUILD_DIR, ensureFreshBuild } from "./build-identity";
 import { contextFor, selectionNeedsBuild, type Context, type Facility, type SelfTest, type Verdict } from "./lib";
 import { catat, kini, sejak } from "./waktu";
-import { bacaFloor, periksaFloor, periksaTurun, type Floor, type Hitung } from "./floor";
+import { bacaAsal, bacaFloor, periksaFloor, type Hitung } from "./floor";
 
 type ManifestTest = { id: string; runner: "db" | "static" | "app"; proves: string; skip_justification?: string };
 type Manifest = { contract: string; version: number; phase: string; tests: ManifestTest[] };
@@ -1802,10 +1802,18 @@ async function main() {
     }
     for (const r of new Set(manifest.tests.map((t) => t.runner))) hitung[r] ??= { executed: 0, skipped: 0 };
     const sekarang = bacaFloor(repoRoot);
-    problems.push(...periksaFloor(hitung, sekarang));
+    problems.push(...periksaFloor(hitung, sekarang, !acceptJustifiedSkips));
     // a floor that FELL against main's needs one reasoned removal per lost test (read when main's copy can be had: a clone with the main branch)
-    const lalu = spawnSync("git", ["show", "origin/main:selftest/floor.json"], { cwd: repoRoot, encoding: "utf8" });
-    if (lalu.status === 0) { try { problems.push(...periksaTurun(JSON.parse(lalu.stdout) as Floor, sekarang)); } catch { /* an unreadable earlier copy is not a finding of this run */ } }
+    const git = (...a: string[]) => spawnSync("git", a, { cwd: repoRoot, encoding: "utf8" });
+    const ketat = process.env.CI === "true" || args.has("--strict");
+    // CI's checkout is shallow and has no origin/main: under strict mode ask the remote for main's tip (no workflow change needed); a local clone only reads the ref it has
+    let titik = "origin/main";
+    if (git("rev-parse", "--verify", "-q", "origin/main").status !== 0 && ketat && git("fetch", "-q", "--depth=1", "origin", "main").status === 0) titik = "FETCH_HEAD";
+    const refAda = git("rev-parse", "--verify", "-q", titik).status === 0;
+    const lalu = git("show", `${titik}:selftest/floor.json`);
+    const asal = bacaAsal({ status: lalu.status, stdout: lalu.stdout ?? "", refAda }, sekarang, ketat);
+    problems.push(...asal.salah);
+    if (asal.catatan) log(asal.catatan);
   }
   for (const p of problems) log(`CONTRACT    FAIL    ${p}`);
 

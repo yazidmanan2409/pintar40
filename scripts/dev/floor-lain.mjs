@@ -23,3 +23,8 @@ export function periksaLain(nama, hitung, floorLain) {
 }
 
 export function bacaFloorLain(root) { return JSON.parse(readFileSync(join(root, "selftest", "floor.json"), "utf8")).other ?? {}; }
+
+/** selftest:db: a suite row that is not ok is a failure of the run, whatever its count (a green that cannot go red is this unit's own subject) */
+export function periksaBaris(gagal, jumlah) {
+  return gagal > 0 ? [`selftest:db: ${gagal} of ${jumlah} row(s) is not ok`] : [];
+}

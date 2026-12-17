@@ -9823,6 +9823,11 @@
       "id": "GU-T02",
       "runner": "static",
       "proves": "AR-79 guard unit Part C (the three runners the manifest floor does not cover), selftest/guard-unit.test.ts reads selftest/floor.json (section other: the plants harness, the red-case runner, selftest:db) against selftest/plants/plants.json and the red-case matrix of .github/workflows/ci.yml, and reads the source of scripts/dev/plants.mjs, redcase-local.mjs and selftest-db.mjs: each calls periksaLain with its own name (a plant that removes the call is red); the pure check fails with the runner, the floor and the count when a runner finds fewer tests, more tests, none, or has no floor; a floor lowered without a removal on record is red"
+    },
+    {
+      "id": "GU-T03",
+      "runner": "static",
+      "proves": "AR-79 guard unit Part C (Sharon's conditions G1-G4), selftest/guard-unit.test.ts reads selftest/floor.ts, selftest/run.ts and scripts/dev/selftest-db.mjs and runs the pure checks: in strict mode (every CI run) a test lost by turning into a skip is a problem of the floor check itself; main's floor missing or unreadable is a problem under CI or --strict and a printed line otherwise; selftest:db counts the rows that are not ok and exits non-zero on one (a plant that removes the call is red); the output of selftest:db and of npm run floor say which floors CI enforces and which only a local run does"
     }
   ]
 }

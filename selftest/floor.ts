@@ -16,13 +16,15 @@ export type Hitung = Record<string, { executed: number; skipped: number }>;
 const PERINTAH = "npm run floor";
 
 /** the problems of a whole run's counts against the floor, each naming the runner, the floor and the count */
-export function periksaFloor(actual: Hitung, f: Floor): string[] {
+export function periksaFloor(actual: Hitung, f: Floor, ketat = false): string[] {
   const salah: string[] = [];
   for (const [runner, batas] of Object.entries(f.floor)) {
     if (!Number.isInteger(batas) || batas <= 0) { salah.push(`runner «${runner}»: the floor is ${batas}; a floor of zero (or less) is refused`); continue; }
     const a = actual[runner];
     if (!a) { salah.push(`runner «${runner}»: it reported no count at all (floor ${batas})`); continue; }
     if (a.executed + a.skipped === 0) { salah.push(`runner «${runner}»: it ran ZERO tests (floor ${batas}); an empty runner is a failure, not a green`); continue; }
+    // strict (every run that does not accept justified skips, so every CI run): a test lost by turning into a «skipped for a missing facility» is a problem of THIS check, not only of the skip count
+    if (ketat && a.skipped > 0) { salah.push(`runner «${runner}»: ${a.skipped} test(s) skipped for a missing facility; in strict mode (CI) a skip is a problem of the floor check itself, so a lost test cannot hide as a skip (floor ${batas}, executed ${a.executed})`); continue; }
     if (a.executed === 0 && a.skipped > 0) continue; // every test skipped for a missing facility: not run here, and the skips are reported as such
     if (a.skipped > 0) continue;                      // a partly skipped runner (a missing facility) is not a count to compare
     if (a.executed < batas) salah.push(`runner «${runner}»: it ran ${a.executed} test(s), below its floor of ${batas}: ${batas - a.executed} test(s) went missing; if that is deliberate, add a reasoned entry to the removed list of selftest/floor.json and run ${PERINTAH}`);
@@ -58,6 +60,18 @@ export function periksaTurun(sebelum: Floor | null, sekarang: Floor): string[] {
   return salah;
 }
 
+/** main's copy of the floor (`git show origin/main:selftest/floor.json`): the problems it leads to, and the line to print when it could not be had. Strict (CI, or --strict): a copy that is missing or unreadable is a PROBLEM; otherwise it is skipped with a printed line. */
+export function bacaAsal(lalu: { status: number | null; stdout: string; refAda?: boolean }, sekarang: Floor, ketat: boolean): { salah: string[]; catatan: string | null } {
+  // origin/main is there but holds no floor yet: this change INTRODUCES the floor, so there is nothing to fall from (the one case that is not a problem in strict mode)
+  if (lalu.status !== 0 && lalu.refAda === true) return { salah: [], catatan: "floor: origin/main has no selftest/floor.json yet (this change introduces it), so there is no earlier floor to fall from" };
+  if (lalu.status !== 0) {
+    const sebab = "no copy of main's floor (origin/main:selftest/floor.json could not be read), so «a fall needs a reasoned removal» was not checked";
+    return ketat ? { salah: [`${sebab}; in strict mode (CI or --strict) that is a problem, not a skip`], catatan: null } : { salah: [], catatan: `floor: ${sebab} (a local clone without origin/main: not checked here, checked in CI)` };
+  }
+  try { return { salah: periksaTurun(JSON.parse(lalu.stdout) as Floor, sekarang), catatan: null }; }
+  catch { return ketat ? { salah: ["main's floor is unreadable (not JSON); in strict mode (CI or --strict) that is a problem, not a skip"], catatan: null } : { salah: [], catatan: "floor: main's copy of the floor is unreadable, so «a fall needs a reasoned removal» was not checked" }; }
+}
+
 // ------------------------------------------------------------------------------------------------ the two small commands
 const FILE = "selftest/floor.json";
 export function bacaFloor(root: string): Floor { return JSON.parse(readFileSync(join(root, FILE), "utf8")) as Floor; }
@@ -75,6 +89,7 @@ export function tulisFloor(root: string): void {
   const redcase = yaml.load(readFileSync(join(root, ".github", "workflows", "ci.yml"), "utf8")).jobs["red-case"]!.strategy.matrix.include.reduce((n, g) => n + g.cases.split(/\s+/).filter(Boolean).length, 0);
   const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), other: { ...lama.other, plants, redcase }, removed: lama.removed };
   writeFileSync(join(root, FILE), `${JSON.stringify(baru, null, 2)}\n`);
+  console.log("CI enforces: the manifest floors (db, static, app: at the end of every whole run), the plants count against plants.json and the red-case count against the ci.yml matrix (GU-T02, static). Only a local run enforces: the plants harness's own run, redcase-local, and the row count of the nine SQL suites of npm run selftest:db (CI has no such step; adding one is a workflow change, the owner's).");
   for (const k of [...Object.keys({ ...lama.floor, ...baru.floor }), ...Object.keys({ ...lama.other, ...baru.other }).map((x) => `other:${x}`)]) {
     const o = k.startsWith("other:");
     const a = o ? lama.other?.[k.slice(6)] : lama.floor[k], b = o ? baru.other?.[k.slice(6)] : baru.floor[k];

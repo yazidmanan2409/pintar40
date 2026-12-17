@@ -7,7 +7,7 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { periksaLain, bacaFloorLain } from "./floor-lain.mjs";
+import { periksaLain, periksaBaris, bacaFloorLain } from "./floor-lain.mjs";
 
 const repo = resolve(new URL("../..", import.meta.url).pathname);
 const url = process.env.SUPABASE_DB_URL;
@@ -22,8 +22,8 @@ for (const f of readdirSync(join(repo, "selftest/db")).filter((n) => /^fable0.*\
 const table = psql(["-c", SUITES]);
 process.stdout.write(table.stdout ?? "");
 if (table.status !== 0) process.exit(1);
-const n = psql(["-Atq", "-c", `select count(*) from (${SUITES}) s`]);
-const jumlah = Number((n.stdout ?? "").trim());
+const n = psql(["-Atq", "-F", "|", "-c", `select count(*) filter (where not ok), count(*) from (${SUITES}) s(a, b, ok, d)`]);
+const [gagal, jumlah] = (n.stdout ?? "").trim().split("|").map(Number);
 if (process.argv.includes("--tulis")) {
   const path = join(repo, "selftest/floor.json");
   const f = JSON.parse(readFileSync(path, "utf8"));
@@ -32,6 +32,6 @@ if (process.argv.includes("--tulis")) {
   process.stdout.write(`selftest-db floor: ${jumlah}\n`);
   process.exit(0);
 }
-const salah = periksaLain("selftest-db", jumlah, bacaFloorLain(repo));
+const salah = [...periksaBaris(gagal, jumlah), ...periksaLain("selftest-db", jumlah, bacaFloorLain(repo))];
 if (salah.length) { for (const m of salah) process.stderr.write(`selftest:db: FAILED — ${m}\n`); process.exit(1); }
-process.stdout.write(`selftest:db: ${jumlah} row(s), the floor\n`);
+process.stdout.write(`selftest:db: ${jumlah} row(s), none failing, the floor met. A local check: CI enforces the manifest floors and GU-T02 (plants, red-case counts), but CI has no selftest:db step, so this row count is held only by a local run (a named residual for the owner: a workflow step).\n`);

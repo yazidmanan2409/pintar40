@@ -32,7 +32,7 @@ import { pathToFileURL } from "node:url";
 import { Checks, type SelfTest } from "./lib";
 import { periksaBerkas, periksaIkatan } from "./ikatan";
 import { bacaSrc, periksaPesan } from "./l1-log.test";
-import { bacaFloor, periksaFloor, periksaTurun, type Floor } from "./floor";
+import { bacaAsal, bacaFloor, periksaFloor, periksaTurun, type Floor } from "./floor";
 
 type Temuan = { aturan: string; kelas: string; path: string; sidik: string };
 type Modul = {
@@ -195,6 +195,48 @@ export const guardUnitTests: SelfTest[] = [
       const turun: Floor = { ...f, other: { ...lainnya, plants: lainnya.plants! - 3 } };
       tolak("the floor of the plants lowered without a removal on record", periksaTurun(f, turun), /«plants».*fell from \d+ to \d+ without a removal on record/);
       return c.verdict("reads selftest/floor.json (section other: the plants harness 195, the red-case runner 36 cases, selftest:db 187 rows) against selftest/plants/plants.json and the red-case matrix of .github/workflows/ci.yml, and reads the source of scripts/dev/plants.mjs, redcase-local.mjs and selftest-db.mjs: each calls periksaLain with its own name from floor-lain.mjs (a plant that removes the call is red) and npm run selftest:db goes through the script; the pure check fails with the runner, the floor and the count when a runner finds fewer tests, more tests, none, or has no floor, each plant asserted by its message; a floor lowered without a removal on record is red");
+    },
+  },
+  {
+    id: "GU-T03",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const f = JSON.parse(readFileSync(join(repoRoot, "selftest/floor.json"), "utf8")) as Floor;
+      const penuh = Object.fromEntries(Object.entries(f.floor).map(([k, v]) => [k, { executed: v, skipped: 0 }]));
+      const tolak = (kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
+      // G1: a test lost by turning into a skip for a missing facility
+      const hilang = { ...penuh, db: { executed: f.floor.db! - 1, skipped: 1 } };
+      tolak("one db test lost as a skip, in strict mode", periksaFloor(hilang, f, true), /«db».*1 test\(s\) skipped.*strict/);
+      c.expect(periksaFloor(hilang, f, false).length === 0, "the control: a partly skipped runner outside strict mode (a local run that accepts justified skips) is not compared");
+      c.expect(periksaFloor(penuh, f, true).length === 0, "the control: a full run is accepted in strict mode");
+      const run = readFileSync(join(repoRoot, "selftest/run.ts"), "utf8");
+      c.expect(/periksaFloor\(hitung, sekarang, !acceptJustifiedSkips\)/.test(run), "run.ts does not run the floor check strict whenever justified skips are not accepted (CI never passes that flag)");
+      // G2: the copy of main's floor
+      const turunSah = { floor: { ...f.floor, static: f.floor.static! - 2 }, other: f.other, removed: f.removed } as Floor;
+      const ada = { status: 0, stdout: JSON.stringify(f) };
+      c.expect(bacaAsal(ada, f, true).salah.length === 0 && bacaAsal(ada, f, false).salah.length === 0, "the control: main's floor equal to this one is no problem");
+      tolak("the floor fell and main's copy is there", bacaAsal(ada, turunSah, true).salah, /«static».*fell from/);
+      const tanpa = { status: 128, stdout: "" };
+      tolak("CI mode with no origin/main at all", bacaAsal(tanpa, f, true).salah, /no copy of main's floor.*strict/);
+      const pertama = bacaAsal({ status: 128, stdout: "", refAda: true }, f, true);
+      c.expect(pertama.salah.length === 0 && /introduces/.test(pertama.catatan ?? ""), `the control: origin/main exists and holds no floor yet (this change introduces it) must not be a problem even in strict mode (got: ${JSON.stringify(pertama)})`);
+      const lokal = bacaAsal(tanpa, f, false);
+      c.expect(lokal.salah.length === 0 && /not checked|skipped/.test(lokal.catatan ?? "") && /origin\/main/.test(lokal.catatan ?? ""), `a local clone without main is skipped WITH a printed line saying so (got: ${JSON.stringify(lokal)})`);
+      tolak("CI mode with an unreadable copy", bacaAsal({ status: 0, stdout: "not json" }, f, true).salah, /unreadable.*strict/);
+      c.expect(/process\.env\.CI/.test(run) && /bacaAsal\(/.test(run), "run.ts does not read main's floor through bacaAsal with a strict mode from CI or --strict");
+      // G4: selftest:db goes red on a row that is not ok
+      const lain = (await import(pathToFileURL(join(repoRoot, "scripts/dev/floor-lain.mjs")).href)) as { periksaBaris: (gagal: number, jumlah: number) => string[] };
+      tolak("one suite row that is not ok", lain.periksaBaris(1, 187), /1 of 187 row\(s\) is not ok/);
+      c.expect(lain.periksaBaris(0, 187).length === 0, "the control: no row failing is accepted");
+      const sdb = readFileSync(join(repoRoot, "scripts/dev/selftest-db.mjs"), "utf8");
+      c.expect(/periksaBaris\(/.test(sdb) && /filter \(where not ok\)/.test(sdb), "selftest-db.mjs does not count the rows that are not ok and hand them to periksaBaris");
+      c.expect(!/periksaBaris\(/.test(sdb.replace(/periksaBaris\(/g, "dilewati(")), "plant not caught: the call removed from selftest-db.mjs");
+      // G3: what CI enforces and what only a local run does, said in the output of both
+      c.expect(/CI enforces/.test(sdb) && /local/.test(sdb), "selftest-db.mjs does not say in its output that CI does not run selftest:db");
+      const fl = readFileSync(join(repoRoot, "selftest/floor.ts"), "utf8");
+      c.expect(/CI enforces:/.test(fl) && /only a local run/i.test(fl), "npm run floor does not print which floors CI enforces and which only a local run does");
+      return c.verdict("reads selftest/floor.ts and selftest/run.ts and runs the pure checks: in strict mode (a run that does not accept justified skips: every CI run) a test lost by turning into a skip for a missing facility is a problem of the floor check itself, outside strict mode it is not compared; main's floor missing or unreadable is a problem under CI or --strict and a printed line naming origin/main otherwise; reads scripts/dev/selftest-db.mjs: the rows that are not ok are counted and a failing one exits non-zero (a plant that removes the call is red); the output of selftest:db and of npm run floor say which floors CI enforces and which only a local run does");
     },
   },
   {
