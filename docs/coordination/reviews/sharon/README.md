@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **D1 (PR #116) build read r1: NOT FINAL** @ 84c329053 (one blocker D1-K1: the chevron is not at the row's right edge, found by Z-UX, cause confirmed from source, no measured check; rest of the read clean; CI and journeys on this head moot) | 84c329053 | `D1-READ-r1-84c32905.md` |
 | 2026-12-17 | **PR #115 (moves internal documents, rebuilt; replaces #112): confidentiality PASS** @ fad54dddc (one commit on main eff773d5a; docs tree identical to the reviewed head of #112) | fad54dddc | `PR115-MOVE-INTERNAL-DOCUMENTS-REBUILT-CONFIDENTIALITY-fad54ddd.md` |
 | 2026-12-17 | **Guard unit (PR #109) FINAL** @ abe97059f (ci 50114831337 `success` 18:15:38Z, 19/19, selftest 1880 passed 0 failed; journeys 50116217730 `success` 18:14:21Z; base = main d73f7fc76; guidance paths read; no migration so no S8; one named residual for the owner) | abe97059f | `GUARD-UNIT-FINAL-abe97059.md` |
 | 2026-12-17 | **PR #114 (status statements replaced by a pointer, second set): confidentiality NOT YET PASS** @ 8cb860689 (one commit on main d73f7fc76, 18 files; neutral text throughout; CI-1 lines by message; generator data file ruled in) | 8cb860689 | `PR114-STATUS-POINTER-SECOND-SET-CONFIDENTIALITY-8cb86068.md` |
