@@ -61,9 +61,10 @@ export class EngineError extends Error {
   }
 }
 
-/** L2: the error the engine throws for a database error. Its message is CLOSED (see pesanTertutup): the database's text can carry what a person typed. Code and detail are the database's. */
+/** L2: the error the engine throws for a database error. Its message is CLOSED (see pesanTertutup): the database's text can carry what a person typed. The code is the database's; the detail is kept only when it is a closed token or a number (a constraint's «Key (col)=(value)» can carry what a person typed or another row's id) and is otherwise null. */
 function galatDb(fn: string, db: NonNullable<Awaited<ReturnType<EngineClient["rpc"]>>["error"]>): EngineError {
-  return new EngineError(pesanTertutup(fn, db.message), db.code ?? null, db.details ?? null);
+  const rincian = db.details != null && /^(?:[A-Z][A-Z0-9_]{1,63}|[0-9]{1,9})$/.test(db.details) ? db.details : null;
+  return new EngineError(pesanTertutup(fn, db.message), db.code ?? null, rincian);
 }
 
 async function call(db: EngineClient, fn: string, args?: Record<string, unknown>): Promise<unknown> {
