@@ -5,8 +5,8 @@
 > **Resume only on the owner's instruction.** Until then, Daisy does no development, no new assessments or discretionary reviews, no merges and no scope changes. Staging and production are untouched.
 
 ## Channels (30 Nov 11:47Z, the owner via Bob)
-- **Second Eye directly:** session_01LhA2NxHQmzZtsAheG5XsiM.
-- **Copy Bob** (session_01PeHKpDJTipotM7xy8d7Rcc) only on a freeze PASS or FAIL, a disagreement we can't settle, or something for the owner.
+- **Second Eye directly:** [session id removed].
+- **Copy Bob** ([session id removed]) only on a freeze PASS or FAIL, a disagreement we can't settle, or something for the owner.
 - **Every message states the head it assumes.**
 
 ## Checkpoint

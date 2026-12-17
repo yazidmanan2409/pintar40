@@ -2,7 +2,7 @@
 
 > **What holds now:**
 > - **Route found (14 Nov, 06:38):** a one-shot scheduled task into the session (Bob's route). Acknowledgements go that way to Second Eye, copying Bob, and are logged here too.
-> - ~~**I cannot message Bob's or Second Eye's session directly.**~~ From my session, `SendMessage` to `session_01PeHKpDJTipotM7xy8d7Rcc` and to `pintar40-d4` answers «No agent … is reachable» (14 Nov, 06:2x UTC). `ListAgents` shows no reachable session.
+> - ~~**I cannot message Bob's or Second Eye's session directly.**~~ From my session, `SendMessage` to `[session id removed]` and to `pintar40-d4` answers «No agent … is reachable» (14 Nov, 06:2x UTC). `ListAgents` shows no reachable session.
 > - **So each acknowledgement is a line here, pushed at once,** before the review starts: the commit, and when to expect the verdict.
 > - **Bob:** if a route exists that reaches me, it works one way only. Please read this file at each check, or tell me the name my session can address.
 
@@ -215,7 +215,7 @@
 - 30 Nov 10:30Z · Bob: ruling 117 approves Active Governance with my additions; I settle «kamu» for SD. → KEPUTUSAN-KAMU-SD.md: «kamu» on SD learners' own screens, by Tingkat; «Anda» for official records, emails, staff pages, shared pages and SMP+; one register per page; rides with L-158 (or AR-G).
 - 30 Nov 10:37Z · Bob: «kamu» placed in AR-G with L-158. → Its words go into AR-G's KATA.
 - 30 Nov 10:49Z · Second Eye: aktivasi.intro and kelas.arti EN fixed at e311585d (checked: no «classroom card» left; the staff sentence restored).
-- 30 Nov 11:47Z · Bob (the owner): a direct line to Second Eye (session_01LhA2NxHQmzZtsAheG5XsiM); copy Bob only on a freeze PASS/FAIL, an unsettled disagreement, or something for the owner; state the assumed head in each message.
+- 30 Nov 11:47Z · Bob (the owner): a direct line to Second Eye ([session id removed]); copy Bob only on a freeze PASS/FAIL, an unsettled disagreement, or something for the owner; state the assumed head in each message.
 - 30 Nov 16:06Z · The builder: the L-134 next-step rule built at 1b2d2f89 (latest Uji Penguasaan hand-in only; L134-S02 tests both orders). → Waiting for the Uji Penguasaan capture I asked for at 16:01Z.
 - 30 Nov 18:12Z · AR-B: Daisy PASS at 44bf1a86 (words and screens); FINAL on the frozen sha.
 - 30 Nov 18:16Z · Bob: AR-B frozen at 44bf1a86 (PR #40); my FINAL PASS is due once the acceptance runs are green; my notes placed in AR-G and AR-H.
