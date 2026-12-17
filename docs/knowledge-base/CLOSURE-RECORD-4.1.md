@@ -1,0 +1,80 @@
+# The 4.1 closure record (handover at formal closure)
+
+**Standing: PREPARED, NOT COMPLETE.** This is the page a newcomer reads to establish the starting state after PINTAR 4.1 without reconstructing it from branch histories or messages. **Its blanks are filled at formal closure** by the person named in each row, and nothing in it is a fact until its row is filled and confirmed. What is already known is entered, with its source and the date it was read. Where a source is a record on a branch, the branch and the date are named, because the copy on main may be older (see §6). Nothing here authorises a production change or any release.
+
+**Prepared 16 Dec 2026 by Pete from the repository and the plan of record. TO VERIFY: Bob** for every row marked «confirm».
+
+## 1 · The accepted commit and its evidence (filled at closure)
+
+| Item | Value | Source to link | Filled by |
+|---|---|---|---|
+| The closing unit (the last unit of 4.1) | _to fill_ (the F/G/H order ends with S4) | AUDIT-79-AR79-PLAN | Bob |
+| The accepted commit on main (full sha) and its merge pull request | _to fill_ | GitHub; the plan of record's merge entry | Bob |
+| Main ci on that commit: run id, conclusion, time read | _to fill_ (quote only the API's `conclusion`, with the time read) | the run | Bob |
+| Journeys on that commit: run id, `RELEASE_SHA` confirmed | _to fill_ | the run's log | Bob / Z-UX |
+| Security verdict (FINAL) pinned to «unit-rN @ sha» | _to fill_ | Sharon's review record (`docs/coordination/reviews/sharon/`) | Sharon |
+| Words and screens verdict pinned to the same | _to fill_ | Daisy's record | Daisy |
+| Independent walk | _to fill_ | the walk record | Z-UX |
+| The full-suite evidence on the closing tree (the preflight's last line, or the complete PR CI, per ACTIVE-GOVERNANCE §4 as amended 16 Dec) | _to fill_ | the preflight run directory | Second Eye |
+| Staging S8 verdict (read-only AFTER matched BEFORE) | _to fill_ | Sharon's S8 record | Sharon |
+
+**Entry conditions:** every row above is pinned to a unit revision and a sha, as [B · Governance §2b](B-governance.md) requires.
+
+## 2 · The last verified states (filled at closure; known values as of 16 Dec)
+
+| | Known value | Read | To fill at closure |
+|---|---|---|---|
+| **main** | `666a6336` (CI-T2, #91) | 16 Dec, from GitHub | the closing sha (§1) |
+| **staging** | migration 337, latest `20270202100000`, synthetic data only | plan of record, 14 Dec (P1 AFTER) | the migration count and latest at closure, with Sharon's AFTER record |
+| **production** | migration 111, **untouched**; no real results held | last stated in the readiness register and the plan of record (TO VERIFY: Bob, read-only, at closure) | the state at closure; production is the owner's to read |
+| **Branch protection and required check** | main requires the verdict from a pull_request-event run | plan of record, 15 Dec | confirm |
+| **Open pull requests** | see §3 | GitHub | the list at closure |
+
+## 3 · What remains open, and who owns each item (filled at closure; known items as of 16 Dec)
+
+**Class:** **D** = needs a decision (the owner's unless stated); **F** = carried forward with a named follow-up; **B** = blocks a safe handover (must be closed or decided first).
+
+| Item | Class | Owner | Source |
+|---|---|---|---|
+| **Live records not yet on main**: the plan of record, governance, register and ledger on main are older than the working branch; PR #56 (the 7 Dec consolidation) is open | **B** | Bob / owner (decide: merge, or name the branch the live record) | [GAPS](GAPS.md); README §4 |
+| **Production gate PR-22** and the readiness register's open items | D | owner | PRODUCTION-READINESS-REGISTER |
+| **R-2, retention and deletion** (with backups and a restore that resurrects deleted data), and legal items PR-1 and PR-19 | D | owner with counsel | register; ACTIVE-GOVERNANCE §7 |
+| **The four operating procedures** (access, maintenance, alerting, incident response) | D | owner | [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md) |
+| **Recovery rehearsal items** (restore of files, settings and secrets; point-in-time recovery) | D / F | owner, Sharon | the register rows PR-7 to PR-9 |
+| ~~**The restricted repository (KB-A)** is approved and not created~~ Created 17 Dec by the owner; first records transferred and verified | D | owner, Sharon | ACTIVE-GOVERNANCE §7 |
+| **Setup from zero re-run green by a fresh reader** on the closing commit | F | Pete with a fresh reader; Bob observes | [COLD-TAKEOVER](COLD-TAKEOVER.md) |
+| **CI-W54322**, the port fault: root cause open | F | Second Eye | F · Development §3 |
+| **PR #57**, the one-line CLAUDE.md clarification | D | owner | GitHub; plan of record |
+| **Revision 3.4 of the roadmap** (a proposal) and the roadmap direction documents | D | owner | I · Roadmap |
+| **Narrower head-of-department read**, and **least privilege for learner evidence** beyond P1 | D | owner, with Sharon's inventory review | plan of record, 14 Dec |
+| **The Paper contract** (approved in principle; no implementation authorised) | D | owner | plan of record, 14 Dec |
+| **Randomisation hardening** (exact reproducibility of the administered form) parked; no migration in 4.1 | F | owner / rationalisation | plan of record, 13 Dec |
+| **Decisions 9 to 11 of the F/G/H plan** (deferred) | D | owner | plan of record, 14 Dec |
+| **Rationalisation**: shared component foundation, engineering resilience, verification efficiency, test isolation | F | Bob | I · Roadmap §2a |
+| **IP protection** (parked until 4.1 closes) | D | owner | ACTIVE-GOVERNANCE §7 |
+| **AI reverse-engineering reassessment (PR-26)** before every major release | F | Sharon | ACTIVE-GOVERNANCE §5 |
+| **Items still marked «TO VERIFY»** in the knowledge base | F | the owner named in each | [GAPS](GAPS.md) |
+
+_The list above is what the records show on 16 Dec. At closure, Bob and each owner add what the final units leave open and strike what is closed (strike through, never delete)._
+
+## 4 · The first authorised work after 4.1
+
+**Decided (owner, 16 Dec): after formal 4.1 closure, rationalisation is the first development priority, beginning with the shared-component foundation.** This reaffirms the direction of 7 Dec (06:30Z) and supersedes ruling 54's order where the two conflict. The owner also asked that Audit 79 Part II work is preserved and sequenced, not dropped. **The order is in ACTIVE-GOVERNANCE §7, «Sequence after 4.1» (live copy on `claude/bob-41-master-plan` until the records refresh reaches main):** 4.1-closure assurance; Audit 79 Part II, preserved (approved in principle; its scope is set by the owner after Part I closes; it adds assurance, not development); rationalisation, the first development priority; substantive 4.5. **Part II work already done inside F/G/H:** none; Part II has not started (ruling 99; plan of record header). Verified by Bob, 16 Dec. **Decided (owner, 16 Dec):** Part II and rationalisation may run in parallel where their dependencies permit; an audit examination that could materially affect a rationalisation decision is completed first (ACTIVE-GOVERNANCE §7).
+
+Earlier records, kept for the history: ~~ACTIVE-GOVERNANCE §6 and §7 and ruling 54: Part II first, then rationalisation, then substantive 4.5 work.~~ The release doctrine recorded for the roadmap: 4.1, then engineering rationalisation, then 4.5, 4.8, 5.0, Beta 1, Beta 2, Release Candidate, Public Release.
+
+**Still to fill at closure:** the date and authority to build. **Approval of a direction is not authority to build or release it** ([B · Governance §1a](B-governance.md)).
+
+## 5 · Who confirms the closing baseline
+
+| Part | Confirmed by | Date and record |
+|---|---|---|
+| The commit, the runs and the open-item list | Bob | _to fill_ |
+| Security and staging state | Sharon | _to fill_ |
+| Words, screens and the design records | Daisy | _to fill_ |
+| Setup from zero and the technical statements | Second Eye | _to fill_ |
+| The decisions in §4 and every class **D** item | the owner | _to fill_ |
+
+## 6 · Where the live records are
+
+**Check this before trusting any page that says «on main».** On 16 Dec the plan of record, ACTIVE-GOVERNANCE, the readiness register, the ledger and the AR79 plan on main were older than the copies on `claude/bob-41-master-plan`; PR #56 was open. A reader should compare a record's last entry date with the latest date in HANDOVER, and read the live copy from the branch named in [README §4](README.md) until the working records reach main. Restricted records (security finding detail, production protection items, commercial and partner detail) are **not** in this repository and are named by class only; they are held in the restricted location (KB-A) once it exists.

@@ -1,6 +1,6 @@
 # What PINTAR is, in plain language
 
-**Read this first.** It needs no knowledge of the repository or the architecture. It was written from the product philosophy, the owner's governance, the journey scripts and the design records, and it points to them. Where a claim could not be checked against a record it is marked «TO VERIFY: <owner>». Where this page and a named record differ, the record governs.
+**Read this first.** It needs no knowledge of the repository or the architecture. It was written from the product philosophy, the owner's governance, the journey scripts and the design records, and it points to them. Where a claim could not be checked against a record it is marked «TO VERIFY: <owner>». Where this page and a named record differ, the record governs. **If two records disagree** on anything else, use the six-point rule at the top of the [README](README.md); the live records are on `claude/bob-41-master-plan`, and main's copies may be older.
 
 ## 1 · The short answer
 

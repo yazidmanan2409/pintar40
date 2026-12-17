@@ -17,19 +17,33 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 
 **Within the authority the owner has delegated, engineering leadership may:**
 - decide architecture, sequencing, placement between batches and what runs in parallel (Bob's role);
-- assign work, and let any team member open pull requests for assigned 4.1 work (owner's standing instruction, 8 Dec);
+- assign work, and let any team member open pull requests for assigned 4.1 work (owner's standing instruction, 8 Dec; ACTIVE-GOVERNANCE §2);
 - **merge routine batches to main and the staging promotion they trigger**, only when every condition in ACTIVE-GOVERNANCE §2 holds: the independent reviews passed on the exact frozen commit, CI and the journeys green from the API, a merge commit at that commit, an updated branch accounted for with no rewrite, migrations' before and after evidence taken, and the owner informed the same day. This delegation is a trial and lapses if real data ever reaches staging;
-- merge routine documentation-only knowledge-base consolidations once confidentiality review passes and CI is green.
+- merge routine documentation-only knowledge-base pull requests, **only with Sharon's confidentiality PASS and green CI** (owner, 1 Dec; ACTIVE-GOVERNANCE §7). This covers recording approved decisions, handovers and engineering evidence. It does **not** cover new decisions, policy changes, approval boundaries, code, workflows, `CLAUDE.md` or `.claude`;
+- **standing CI rule (owner, 16 Dec):** no re-run except one, for a runner fault before any test body has run. A timeout while tests are running gets no re-run.
 
 **Always the owner's, delegation or not:**
-- anything that changes production: a deployment, migration, configuration or data change, and every promotion;
+- anything that changes production: a deployment, migration, configuration or data change, and every **production** promotion (the staging promotion that a delegated merge triggers is delegated);
 - spending, paid services and provider activation;
 - adding to, removing from or reordering a release (4.1, 4.5, 5.0), and any new workstream;
 - any change to `.github/workflows`, `CLAUDE.md` or `.claude` (never delegated), and the request files `.github/*-request.txt`;
 - material security or integrity changes, destructive data operations, unresolved disagreements, Critical findings, and changes to authorisation boundaries;
 - approval of a roadmap revision. **Approving a direction is not authority to build or release it:** build and release each need their own sequencing and, for production, the owner's separate authorisation.
 
+**Where each authority is written (verified 16 Dec by Pete against the live records; TO VERIFY: Bob):**
+
+| Authority | Written in |
+|---|---|
+| Who decides what (security, words, engineering, architecture, the owner's reserved list) | ACTIVE-GOVERNANCE §1 and §2 |
+| Merge and staging delegation, with its conditions and when it lapses | ACTIVE-GOVERNANCE §2 (ruling 117) |
+| The engineering lead's full command of 4.1; team members open pull requests; only the lead merges routine ones; escalate only production, spending, material scope | **ACTIVE-GOVERNANCE §2, «How the team works»** (the owner's standing instruction of 8 Dec, recorded there on 16 Dec; live copy on `claude/bob-41-master-plan` until the records refresh reaches main) |
+| Entry conditions and the revision discipline | the plan of record, 15 Dec 01:30Z and 04:30Z; §2b below |
+| No AI or model identification in commits | ACTIVE-GOVERNANCE §3 (owner ruling, 7 Dec) |
+| The «Never» list (production, merges, protections, tests, data, credentials, supply chain) | CLAUDE.md |
+
 **Who reviews what:** security, privacy and integrity classification belong to Sharon (a FAIL blocks a merge); words, screens and accessibility to Daisy; engineering design and test design to the builder (Second Eye); architecture and sequencing to Bob. Where records conflict: [README](README.md) §4 and [INVENTORY](INVENTORY.md) §4 name the authority for each subject; a later ruling prevails over an earlier one; a delayed message never reverses a newer agreed decision; when two instructions conflict, ask. **When to escalate:** the table in ACTIVE-GOVERNANCE §1 gives, for each decision, the only conditions that justify bringing it to the owner.
+
+**Where reviewers disagree.** A Sharon FAIL blocks a merge until it is resolved, or until the owner accepts the residual risk in writing (§1). Where a word touches confidentiality or integrity, Sharon's rule wins. A disagreement between Daisy and the builder over screen behaviour is settled by Bob. Case decisions are noted in the batch record; their reasoning lapses at batch close, but the product stays (ACTIVE-GOVERNANCE §1). TO VERIFY: Bob (his check of 16 Dec supplied these points; he marks §1a VERIFIED once they are in).
 
 **A formal handover** is: the outgoing role reconciles its knowledge into the permanent records (RECONCILIATION), the incoming one reads its pack and passes the three-point continuity check (sources; its exact task and commit; its limits and prohibited actions) against the records, and only then is the old session retired (`docs/coordination/handover/`). Session identifiers never enter the repository.
 
@@ -60,6 +74,8 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 | **Before opening a pull request** | The **head commit carries no «[skip ci]»**. A pull request into main needs a pull_request-event run to produce the required verdict; a head commit with that tag suppresses it, a dispatched run does not substitute, and the merge is refused. | Bob reads the head commit's message before subscribing |
 | **Before any verdict** | A **freshness check** against the last ACTIVE REVISIONS block, and the verdict **pinned to «unit-rN @ sha»**. | Bob does not count an unpinned verdict |
 | **At every check-in** | **No mutual waiting:** no two parties idle while each waits for the other. **A measure counts as delivered only when the builder confirms the result.** **Thirty minutes without movement triggers a look, not an interruption:** Bob checks the session state and branch activity first, leaves a specialist doing legitimate work alone, and steps in only on a real mutual wait or a lost handoff. | Bob |
+
+**Push rule (owner, 16 Dec):** see ACTIVE-GOVERNANCE §4, «Verification before push and before merge»; the rule takes effect for a unit once Second Eye and Sharon have confirmed coverage equivalence.
 
 **The revision discipline (owner, 15 Dec 01:30Z; five rules, no more):**
 1. **One revision per unit**, named `<unit>-r<N>`, kept in the plan of record's ACTIVE REVISIONS block. It lists the records that make up the specification, each pinned to a branch and sha. Only Bob raises N, by appending a new block.

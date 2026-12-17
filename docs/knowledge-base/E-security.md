@@ -88,7 +88,7 @@ The documents describe the intent. **The database and CI are the truth.** To kno
 - **Sharon's review index:** `docs/coordination/reviews/sharon/README.md` on main is the public copy (step 1b, PR #46, 1 Dec; refreshed at each consolidation). Work since the last consolidation is on branch `claude/gracious-lamport-0m1qjr`, marked as such. The index holds one row per verdict (PASS, FAIL, MET or FINAL), with its commit, and the open conditions with their owners. **A FAIL blocks a merge** until it is resolved or the owner accepts the risk in writing.
 - **Restricted records:**
   - Security-finding detail, exploitable configuration facts and owner-restricted assessments are kept **off this public repository**.
-  - They go to a private repository, `pintar-restricted`, maintained by Sharon, with the owner as sole administrator. **It is approved in principle (KB-A) and not yet created.**
+  - They go to a private repository, `pintar-restricted`, maintained by Sharon, with the owner as sole administrator. **It is approved (KB-A) and was created by the owner on 17 Dec.**
   - A public row with restricted detail ends with «Detail: restricted, `<ID>`, maintained by Sharon». The ID is the public one (for example L-78 or PRQ-4). An engineer with access opens `INDEX.md` there; anyone else sees only that the record exists, its owner and its status.
   - **Neither repository holds credentials, passwords, keys or tokens.**
 - **The public-history sweep** (KB-E, 1 Dec) found no live credential in any branch's history. **PR refs, forks, comments, Actions logs and artifacts, binary files, home addresses and generic high-entropy strings were not examined, so they are not verified clean.**
@@ -108,7 +108,7 @@ Written by Pete from the plan of record; each line is Sharon's record summarised
 
 | Gap | Owner | State |
 |---|---|---|
-| A durable restricted store | The owner creates it; Sharon maintains it | Approved in principle (KB-A) |
+| A durable restricted store | The owner created it (17 Dec); Sharon maintains it | In place (KB-A) |
 | A learner-safeguarding (minors) policy | Sharon leads, with Daisy and Dr Gladys's educational input | Approved for preparation (KB-B), after AR-C |
 | A retention and deletion policy (R-2) | The owner, with counsel | Open (PRQ-3) |
 | A standalone threat model | Sharon, if the owner wants it | Not started; today it exists only as sections of ADR-0020, FABLE-04 and the 28 Sep auth review |
