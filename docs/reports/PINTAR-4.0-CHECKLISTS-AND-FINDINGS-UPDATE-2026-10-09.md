@@ -380,7 +380,7 @@
 
 ## 10. #150 backup and disaster recovery
 
-**Source:** `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`. **Verdict: NOT PASS for PRODUCTION READY. Unchanged since 6 Oct.**
+**Source:** a document held in the restricted repository. **Verdict: NOT PASS for PRODUCTION READY. Unchanged since 6 Oct.**
 
 | # | Item | Now |
 |---|---|---|

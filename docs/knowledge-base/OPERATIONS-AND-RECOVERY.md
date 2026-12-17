@@ -24,7 +24,7 @@
 **The state of each safeguard is kept in one place, the readiness register** (`docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md`), and is not restated here, so that this page cannot drift from it. Read its rows for monitoring (the production watch), the off-site backup, the restore drill, the recovery-key check, the restore of the database and of stored files and settings, point-in-time recovery, and retention and deletion (R-2). Each row says whether it is built, switched on, demonstrated or open.
 
 - **Scheduled jobs and what they do:** [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md).
-- **Procedures:** `docs/recovery/RUNBOOK-NATIVE-RESTORE.md` (the primary restore path); `scripts/recovery/` (the secondary path and the drills); `docs/recovery/OFFSITE-BACKUP-DESIGN.md` and `docs/recovery/W9.12-RESTORE-POSTURE.md` (design and the posture after a restore); `docs/recovery/EVIDENCE-INDEX-150.md` (what the recovery work has and has not proved).
+- **Procedures:** `docs/recovery/RUNBOOK-NATIVE-RESTORE.md` (the primary restore path); `scripts/recovery/` (the secondary path and the drills); a document held in the restricted repository and a document held in the restricted repository (design and the posture after a restore); `docs/recovery/EVIDENCE-INDEX-150.md` (what the recovery work has and has not proved).
 - **Who executes each step of the native restore** (from `docs/recovery/RUNBOOK-NATIVE-RESTORE.md`, which governs; **production is reconstructed only on the owner's word**):
 
   | Step | Executed by |
@@ -39,7 +39,7 @@
   | 8 Verify from outside and through the application | the coordinator; staff sign-in and Storage checks by the owner in production |
   | 9 Reopen, and record | the owner |
 
-  Which of these have been rehearsed, and which await approval, is read from the readiness register (it is not restated here). **Latest demonstrated evidence** is named in the register's evidence column, not repeated here: the database restore is row PR-7 (`docs/recovery/JOURNEY-LOG.md` G2 and `docs/recovery/W9.12-RESTORE-POSTURE.md`); stored files, Auth and email settings and secrets are row PR-8; the monthly drill is row PR-6; who executes each step without depending on one person is row PR-18. A step is **demonstrated** only where the register says so; otherwise it is documented and awaits rehearsal. TO VERIFY: Sharon (confidentiality of this pointer). Rows of this table that depend on an unadopted procedure are **awaiting approval or rehearsal**.
+  Which of these have been rehearsed, and which await approval, is read from the readiness register (it is not restated here). **Latest demonstrated evidence** is named in the register's evidence column, not repeated here: the database restore is row PR-7 (`docs/recovery/JOURNEY-LOG.md` G2 and a document held in the restricted repository); stored files, Auth and email settings and secrets are row PR-8; the monthly drill is row PR-6; who executes each step without depending on one person is row PR-18. A step is **demonstrated** only where the register says so; otherwise it is documented and awaits rehearsal. TO VERIFY: Sharon (confidentiality of this pointer). Rows of this table that depend on an unadopted procedure are **awaiting approval or rehearsal**.
 - **A documented procedure is not a proven one.** Before relying on any of them, read the register's state for it and the evidence it cites.
 - **Detail that would help an attacker** (what is and is not watched, and the recovery verdict) is held in the restricted knowledge base (KB-A) once it exists, not on this page.
 

@@ -246,7 +246,7 @@ records the Advisor findings accepted by design, including SECURITY DEFINER func
   was 37775379355 on dab5c12, 18/18, per the handoff facts.
 - **Recovery caveat:** a dump restored into a new Supabase project re-grants `anon` and `authenticated` default
   privileges. Every internal SECURITY DEFINER function then becomes callable unless revoked again
-  (`docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`, "Why the privileges open").
+  (a document held in the restricted repository, "Why the privileges open").
 
 ---
 
@@ -474,7 +474,7 @@ removed from `public_surface_registry` (`20261008100000_lesson_content_is_not_pu
 
 ### 10.2 Backup and DR (#150)
 - **Verdict: NOT PASS for PRODUCTION READY, accepted (D-104, D-105).** Source:
-  `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md` §"Verdict". Restated in `docs/recovery/EVIDENCE-INDEX-150.md` §1.
+  a document held in the restricted repository §"Verdict". Restated in `docs/recovery/EVIDENCE-INDEX-150.md` §1.
 - **Items in the review:**
 
   | Item | Status |
