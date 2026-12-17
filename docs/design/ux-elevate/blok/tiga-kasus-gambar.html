@@ -154,14 +154,13 @@ F["c-kelas"] = [c2(), c2()];
 
 
 // ---------- D: the same two classes for two kinds of reader (Sharon, decision 2) ----------
-const pa = (kelas) => `
+const pa = (kelas, n, tot) => `
 <div class="label teal">Ringkasan kelas · ${kelas} · TA 2026/2027 · pembaca: Dekan</div>
 <h2>Belum dapat disimpulkan. Belum cukup bukti untuk menyimpulkan apa pun tentang ${kelas}.</h2>
-<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
- <p>Enam bagian, satu keadaan, tanpa angka.</p></div>
-${note("Menurut addendum Sharon (2a928987e), angka dan baris kemajuan atau «belum ada murid» hanya di kelas milik guru itu dan di tingkat seluruh sekolah; maka Dekan melihat kelas ini dengan frasa saja, sama persis untuk 8J (belum ada yang mengerjakan) dan 8K (satu murid). Hari ini keduanya berbeda di banyak kalimat. Bila Sharon mengizinkan angka partisipan kelas bagi Dekan, gambar ini berubah menjadi dua gambar yang hanya berbeda oleh angka itu.")}`;
-F["d-aud-8J"] = [pa("8J"), pa("8J")];
-F["d-aud-8K"] = [pa("8K"), pa("8K")];
+<div><b style="font-size:15px">${n} dari ${tot} murid mengerjakan Uji Penguasaan.</b>${n === 0 ? `<p style="font-size:14px;color:var(--ink-2);margin-top:4px"><b>Belum dapat disimpulkan.</b> Belum ada murid yang mengerjakannya. <span class="dalam">EN: No student has taken it yet.</span></p>` : ""}</div>
+${note("Dua pembaca, satu kelas: Dekan (audiens angka partisipan kelas) melihat angka partisipan dan kalimatnya, tanpa baris «Sekarang N murid; perlu 5» dan tanpa titik. Dekan kelas 8J dan 8K berbeda hanya oleh angka partisipan dan kalimatnya, sesuai Never line Sharon (item 7, F4). Pembaca bukan audiens: lihat gambar di bawah.")}`;
+F["d-aud-8J"] = [pa("8J", 0, 1), pa("8J", 0, 1)];
+F["d-aud-8K"] = [pa("8K", 1, 1), pa("8K", 1, 1)];
 const na = () => `
 <div class="label teal">Ringkasan kelas · pembaca: kepala departemen di luar kelas ini</div>
 <h2>Belum ada angka yang bisa ditampilkan untuk Anda di sini.</h2>
