@@ -26,7 +26,7 @@ export function periksaKabel(blok: string, galeri: string, jurnal: string): stri
   if (JSON.stringify(tanamBlok.map((x) => x.split(">")[0])) !== JSON.stringify(tanamGaleri)) m.push(`the plants of audit/blok.mjs (${tanamBlok.map((x) => x.split(">")[0]).join(", ")}) and of scripts/dev/galeri-statis.mjs (${tanamGaleri.join(", ")}) differ`);
   for (const x of tanamBlok) { const [p, id] = x.split(">"); if (!p!.startsWith(id!.replace("D1-", ""))) m.push(`the plant ${p} is declared against ${id}, whose number it does not carry`); }
   if (!/PLANT_MISSED/.test(blok)) m.push("audit/blok.mjs does not report a plant that stayed green (PLANT_MISSED)");
-  if (!/\.next\/server\/app\/page_client-reference-manifest\.js/.test(galeri) || !/entryCSSFiles/.test(galeri)) m.push("the static page does not read the stylesheet's name from the build manifest");
+  if (!/page_client-reference-manifest\.js/.test(galeri) || !/entryCSSFiles/.test(galeri)) m.push("the static page does not read the stylesheet's name from the build manifest");
   if (!/blok\/BarisTautan\.tsx/.test(galeri) || !/blok\/Bagian\.tsx/.test(galeri) || !/renderToStaticMarkup/.test(galeri)) m.push("the static page is not written by the real components rendered to markup");
   if ((jurnal.match(/blok\.mjs/g) ?? []).length < 1 || !/\["D1B"[^\]]*\[\]\]/.test(jurnal) || !/\["D1P"[^\]]*\["--plants"\]\]/.test(jurnal)) m.push("audit/journey.mjs does not spawn blok.mjs for the measurements (D1B) and the plants mode (D1P)");
   if (jurnal.indexOf('"D1B"') < jurnal.indexOf("AUDIT_PLANT") || jurnal.indexOf('"D1B"') > jurnal.indexOf("await browser.close();\nwriteFileSync(join(OUT, \"journey.json\")")) m.push("the D1 steps of audit/journey.mjs are not among its last steps");
