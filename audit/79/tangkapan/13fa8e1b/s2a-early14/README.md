@@ -1,0 +1,4 @@
+# S2a early walk 14 — structure panel focus re-walk, ar79/s2a-konfigurasi @ 13fa8e1b (head same at start and end; no pin, not a verdict); ID; 1280 and 390; smp.admin
+- Refusals (empty Bagian name, Tingkat with the year empty, empty rename, deactivate with no reason): line (alert), field marked and described by it, no browser bubble, AND focus now on the refused field in all four (the two add forms included: name, and the year for a Tingkat). GREEN.
+- Success: «Tambah Kelas» «9Z» -> ONE line «✓9Z ditambahkan.»; focus is on that form's name field (emptied); typed from the keyboard alone «9Y» + Enter -> the line becomes «✓9Y ditambahkan.» (ONE line, the second replaces the first); an empty add then clears the success line and says its own refusal line. GREEN at both widths.
+Files: struktur-id-1280.jsonl, struktur-id-390.jsonl.
