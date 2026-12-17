@@ -3,7 +3,7 @@
 # PRE-FLIGHT: the full local run before CI, with the machine kept apart from the code (ruling 83, P-2, P-4, P-5).
 # `npm run preflight` runs it: one command that mirrors ci.yml's jobs locally, in ci's order (Bob, 7 Dec).
 #
-#   scripts/dev/preflight.sh [--langkah=STEP,...] [--keluar=DIR]
+#   scripts/dev/preflight.sh [--langkah=STEP,...] [--statik] [--keluar=DIR]
 #                            [--tanpa-reset] [--ukur] [-- <arguments for selftest/run.ts, e.g. --only=F07-*>]
 #
 # --ukur prints only the size check (L-2) and runs nothing.
@@ -59,10 +59,13 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
 ALL="lint,typecheck,build-identity,build,scan,baseline,forward-only,migrations,upgrade,suite,plants,redcase"
 DB_STEPS=" migrations upgrade suite plants redcase "
-STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; SUITE_ARGS=()
+# The steps that need no database: ALL minus DB_STEPS, read from the same two lists so the mode cannot drift from them (guard unit, Part B).
+statik_langkah() { local st out=""; for st in ${ALL//,/ }; do [[ "$DB_STEPS" == *" $st "* ]] || out="${out:+$out,}$st"; done; printf '%s' "$out"; }
+STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; STATIK=0; SUITE_ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --langkah=*) STEPS="${1#*=}" ;;
+    --statik) STATIK=1 ;;
     --keluar=*) OUT="${1#*=}" ;;
     --tanpa-reset) RESET=0 ;;
     --ukur) UKUR=1 ;;
@@ -72,6 +75,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+[ "$STATIK" = 1 ] && STEPS="$(statik_langkah)"
 DENYUT="${PREFLIGHT_DENYUT:-120}"
 RESET_GRACE="${PREFLIGHT_RESET_GRACE:-900}"   # H-1: the longest a step's own db reset may hold the database down (its timeout)
 SHA="$(git rev-parse HEAD)"
@@ -117,6 +121,8 @@ finish() {
   local verdict code
   verdict="$(putusan "$FAILED" "$(( VOID | NOTRUN ))")"
   case "$verdict" in RED) code=1 ;; VOID) code=3 ;; *) code=0 ;; esac
+  # --statik: a passing static run is NOT the full answer: its exit code is 10 (not 0, 1 or 3) and its last line says what did not run (guard unit, Part B)
+  [ "$STATIK" = 1 ] && [ "$verdict" = GREEN ] && code=10
   { echo "finished $(date -u +%FT%TZ)"; echo "RUN $verdict"; } >> "$SUM"
   if [ "$verdict" = RED ] && [ "$RESET" = 0 ]; then
     echo "RED on an UNRESET world (--tanpa-reset): its FAIL rows are NOT attributed to the code until a run with the forced reset reproduces them." >> "$SUM"
@@ -132,8 +138,13 @@ finish() {
     RED) line="FAIL (${FAILS# })" ;;
     *) if [ "$VOID" = 1 ]; then line="VOID ($(grep -m1 -E '^INFRA ' "$SUM" | sed -E 's/^INFRA +//' | cut -c1-160))"; else line="VOID"; fi ;;
   esac
-  [ "$NOTRUN" = 1 ] && line="$line (not run: $(nr_text))"
-  [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
+  if [ "$STATIK" = 1 ]; then
+    [ "$verdict" = GREEN ] && line="STATIC PASS (not run: $(for st in $DB_STEPS; do printf '%s ' "$st"; done | sed 's/ $//; s/ /, /g'): they need a database, so this is not the full answer)"
+    [ "$NOTRUN" = 1 ] && [ "$verdict" != GREEN ] && line="$line (not run: $(nr_text))"
+  else
+    [ "$NOTRUN" = 1 ] && line="$line (not run: $(nr_text))"
+    [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
+  fi
   echo "preflight: $line" >> "$SUM"
   echo "evidence: $OUT"
   echo "preflight: $line"

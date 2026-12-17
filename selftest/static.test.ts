@@ -206,6 +206,7 @@ import { rilis40Tests } from "./rilis40.test";
 import { ciwasteTests } from "./ciwaste.test";
 import { ciProofTests } from "./ciproof.test";
 import { secguardTests } from "./secguard.test";
+import { guardUnitTests } from "./guard-unit.test";
 import { cr91Tests } from "./cr91.test";
 import { ux2Tests } from "./ux2.test";
 import { tanggalTests } from "./tanggal.test";
@@ -240,6 +241,7 @@ import { k1PasangTests } from "./k1-pasang.test";
 import { k1RenderTests } from "./k1-render.test";
 import { k1MuridTests } from "./k1-murid.test";
 import { s1KataTests } from "./s1-kata.test";
+import { l2PesanTests } from "./l2-pesan.test";
 import { s1LokalTests } from "./s1-lokal.test";
 import { s1TerimaTests } from "./s1-terima.test";
 import { s1HakTests } from "./s1-hak.test";
@@ -2476,6 +2478,7 @@ export const staticTests: SelfTest[] = [
   ...ciwasteTests,
   ...ciProofTests,
   ...secguardTests,
+  ...guardUnitTests,
   ...apiTests,
   ...cr91Tests,
   ...ux2Tests,
@@ -2531,6 +2534,7 @@ export const staticTests: SelfTest[] = [
   ...s2aLokalTests,
   ...s1AksiTests,
   ...s1NologTests,
+  ...l2PesanTests,
   ...l1LogTests,
   ...s1RenderTests,
   ...s1ManifestTests,

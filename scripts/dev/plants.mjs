@@ -35,6 +35,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { tolakanUrl } from "./titik-lokal.mjs";
+import { periksaLain, bacaFloorLain } from "./floor-lain.mjs";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -134,6 +135,11 @@ if (verb === "list") {
 if (verb !== "run") die("usage: plants.mjs list|run [--gate=NAME] [name ...] [--db-url=URL]");
 if (!dbUrl) die("no database url (--db-url, $PINTAR_PLANT_DB_URL, $DB_URL or $SUPABASE_DB_URL)");
 if (selected.length === 0) die(`no plants selected${gate ? ` for gate ${gate}` : ""}`);
+// guard unit, Part C: a whole run (no gate, no names) must find exactly the plants of the floor; a lost plant is not a green
+if (!gate && names.length === 0) {
+  const salah = periksaLain("plants", selected.length, bacaFloorLain(repoRoot));
+  if (salah.length) { for (const m of salah) problem(m); process.exit(1); }
+}
 
 // ------------------------------------------------------------------ define
 // Every suite file, because each assumes the helpers the ones before it

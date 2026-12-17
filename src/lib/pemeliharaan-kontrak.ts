@@ -123,11 +123,27 @@ export function bacaStatusSaya(data: unknown): StatusSaya {
   return { pemeliharaan: jendela, pengumuman, terhenti, sekarang: waktu(d.sekarang) };
 }
 
+/**
+ * L2: THE DATABASE'S MESSAGES THE APP READS ON PURPOSE (the one list). An error's text can carry what a person typed, so the engine
+ * (src/lib/assessment-engine/index.ts, call()) throws «<function> failed» for every message but these: the two PostgREST refusals of a
+ * window (PT503) as they are, and any message that contains PASSED_IN_FORCE, as exactly that token. No other file reads a token out of prose.
+ */
+export const PESAN_DIHENTIKAN = "PINTAR_DIHENTIKAN";
+export const PESAN_PEMELIHARAAN = "PINTAR_PEMELIHARAAN";
+export const PESAN_LULUS = "PASSED_IN_FORCE";
+/** the message an EngineError may carry: a contract token as it is, a pass in force as its token, anything else only the name of the function */
+export function pesanTertutup(fn: string, pesan: string | null | undefined): string {
+  const p = typeof pesan === "string" ? pesan : "";
+  if (p === PESAN_DIHENTIKAN || p === PESAN_PEMELIHARAAN) return p;
+  if (new RegExp(`\\b${PESAN_LULUS}\\b`).test(p)) return PESAN_LULUS;
+  return `${fn} failed`;
+}
+
 /** PostgREST's refusal during a window (PT503), as the kind of window; anything else is not maintenance. */
 export function galatPemeliharaan(e: { code?: string | null; message?: string | null } | null | undefined): JenisPemeliharaan | null {
   if (e?.code !== "PT503") return null;
-  if (e.message === "PINTAR_DIHENTIKAN") return "EMERGENCY";
-  if (e.message === "PINTAR_PEMELIHARAAN") return "PLANNED";
+  if (e.message === PESAN_DIHENTIKAN) return "EMERGENCY";
+  if (e.message === PESAN_PEMELIHARAAN) return "PLANNED";
   return null;
 }
 
