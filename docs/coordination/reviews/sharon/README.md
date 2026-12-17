@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **Guard unit (PR #109) FINAL** @ abe97059f (ci 50114831337 `success` 18:15:38Z, 19/19, selftest 1880 passed 0 failed; journeys 50116217730 `success` 18:14:21Z; base = main d73f7fc76; guidance paths read; no migration so no S8; one named residual for the owner) | abe97059f | `GUARD-UNIT-FINAL-abe97059.md` |
 | 2026-12-17 | **PR #114 (status statements replaced by a pointer, second set): confidentiality NOT YET PASS** @ 8cb860689 (one commit on main d73f7fc76, 18 files; neutral text throughout; CI-1 lines by message; generator data file ruled in) | 8cb860689 | `PR114-STATUS-POINTER-SECOND-SET-CONFIDENTIALITY-8cb86068.md` |
 | 2026-12-17 | **PR #113 (status statements replaced by a pointer): confidentiality NOT YET PASS** @ 5e232c0bc (one commit on main 05773d262, 7 files; neutral pointer text throughout; one small change CI-1, lines by message; second PR for further files) | 5e232c0bc | `PR113-STATUS-POINTER-CONFIDENTIALITY-5e232c0b.md` |
 | 2026-12-17 | **L2 (PR #107) FINAL** @ d328ac2f5 (ci 50068379773 `success` 14:40:19Z, 19/19, selftest 1873 passed 0 failed; journeys 50069320431 `success` 14:33:17Z; base = main 05773d262; merge changed nothing of L2; empty diffs on guarded paths; no migration so no S8) | d328ac2f5 | `L2-FINAL-d328ac2f.md` |
