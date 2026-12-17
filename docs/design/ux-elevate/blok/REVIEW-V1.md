@@ -32,6 +32,14 @@ Nothing of substance. One preference: the English «Cannot be concluded yet.» (
 - **Daisy:** the two asks in §2, and her reply on §3.
 - **Owner, via Bob:** the four items in `blok/ADOPTION-PLAN.md` §4.
 
+## 4a · Daisy's answers (17 Dec, lane-daisy 44da85ea, `BLOK-DAISY.md` §G v1.1, `alat/blok-harapan.json` 14 keys)
+
+1. **Admin rows: yes, on block-style keys.** Five new keys, staff register, English agreement-free: `menunggu.admin.aktivasi`, `.pendataan`, `.tanpa_kelas`, `.studio`, `.perpindahan` («Transfer requests waiting for your decision: {n}»). They retire the `config.menunggu.*` fragments; S2a already makes the heading «Menunggu Anda». **Closes §2 item 1.**
+2. **The leader's count line: one agreement-free key**, `menunggu.pimpinan.keputusan`; `pimpinan.menunggu.satu` and `.banyak` retire when the block is built. **Closes §2 item 2.**
+3. **«Not enough evidence to say yet.» is taken** as the English of «Belum dapat disimpulkan.» (my §3 preference).
+4. Sharon's block 3 item 2 amendment replaces one condition in Daisy's Words column word for word (`ketiadaan.jumlah.murid`, «Students so far: {have}; needed: {needed}.»); block 4 item 9 overturns nothing.
+5. **The learner's «Anda» in «Kelas 5»** (my check): K1 covers the learner's home and tour; «Anda» means the audit school fails the SD rule (no SD word in the school or Tingkat name, or the placement is not read as grades 1 to 6). By design unless the name holds an SD word; Z-UX is checking the world's school name.
+
 ## 5 · Next
 
 When Daisy has answered §2 and §3, I paste her §A to §E under each block's «Says, Words, Reads aloud as» section (the pages keep her 7 Dec text, and the new text goes beside it with its date), add the keys she confirms, and the grammar is v1 for Sharon's last read. Nothing is built in 4.1.
