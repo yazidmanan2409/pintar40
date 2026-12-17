@@ -5003,3 +5003,10 @@ Owner asked when Pete's design recommendations are incorporated. Placement uncha
 
 ### 17 Dec 06:00Z · #56 remainder: batch plan approved (Bob)
 Pete's plan for the 87 files left on #56: files taken from their live sources. Order: 4 (design text) and 1a (governance) first in parallel; then 1b (plan of record, appended entries reviewed), 2 (handover packs labelled historical), 6 (Daisy: JSON lists only, checker script stays on her lane), 3 (roadmap direction: Sharon trims to KB-A first), 7 (Sharon's records: she chooses, Bob reads), 5 (design konsep: html and md only, PNGs stay on the branch). ARD-BUILD.md dropped (main newer). #56 closes unmerged with one comment once all are on main.
+
+### 17 Dec 06:08Z · Owner decision: the new design is part of 4.1
+Owner: «Before finalising the design grammar, get Pete to go through the design grammar / language again and submit his final recommendations. Then you decide the best way forward. Apply the new design and this will be part of 4.1. You decide the timing.»
+- This supersedes, for the design, the 7 Dec placement «after 4.1, no product change in 4.1» (ACTIVE-GOVERNANCE §7).
+- Step 1 (now): Pete's final review on main f66752ac plus the S1/S2a forms, synthetic world, docs only: final language and tokens, ranked recommendations (in 4.1 or later), an adoption plan (shared foundation first; each guarantee tested once; pages mapped to S2b/S3a/S3b/S4 so each page is changed and walked once), owner-only decisions.
+- Grammar finalisation (Daisy, Sharon's «Never», Second Eye's «Built from») and #56 batch 4 wait for his final.
+- Step 2: Bob sizes the design units and sets timing and order. Unit count grows when sized. The acceptance rules are unchanged.
