@@ -13,7 +13,7 @@
 
 | Mark | Means | Words | Reads aloud as |
 |---|---|---|---|
-| **Learner's result tally (revised 17 Dec, owner)** | The count of questions answered correctly, read as ONE aggregate | «5 dari 6 soal dijawab tepat.» as one sentence, with at most a SINGLE progress bar beneath it (a threshold-free bar, 5 of 6). **No row of boxes**: a row of six boxes could read as question-by-question marking. | The sentence is the accessible name; the bar is `role=img` with the same name |
+| **Learner's result tally (revised 17 Dec, owner)** | The count of questions answered correctly, read as ONE aggregate | «5 dari 6 soal dijawab tepat.» as one sentence, with at most a SINGLE progress bar beneath it (a threshold-free bar, 5 of 6). **No row of boxes**: a row of six boxes could read as question-by-question marking. | The sentence is the accessible name; the bar is decoration only: hidden from assistive technology (shared guarantee 11), never the only carrier of the count, with no percent beside it (Daisy, lane-daisy @ 2d5e2ee8, key `hasil.tepat_dari`) |
 | **Square with a number** | One question (Studio), with its own state | The state is a word as well as a mark («ada catatan Anda») | Each square is a control named «Soal 3, ada catatan Anda»; ≥44 px |
 | **Dot** | One learner (a teacher's view) | «26 dari 28 sudah mengumpulkan» | The row's sentence is the name; the dots are decorative; never named |
 
