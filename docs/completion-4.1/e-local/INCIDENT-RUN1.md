@@ -141,7 +141,7 @@ It does **not** give the token counts or `finish`. Those are in `runs/ledger.jso
   - whether a client disconnect is billed, for either provider;
   - OpenAI's long-request behaviour.
 
-  A research session (`session_01FXjU1kQmRdGcQ1XZrzGxSK`, on the `pintar40` environment, which reaches both
+  A research session (`[session id removed]`, on the `pintar40` environment, which reaches both
   providers' documentation) is collecting these facts. Documentation only; no call. It is also collecting:
   - each provider's streaming event format, with final usage and the stop reason;
   - the batch options;

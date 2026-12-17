@@ -1,6 +1,16 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION. Updated 16 Dec 2026 (morning) to main `666a6336`.** Lines not yet checked by the person who owns the fact are marked «TO VERIFY: <owner>»; what is missing is in [GAPS.md](GAPS.md). When the gaps close, Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
+**Status: IN COMPLETION. Updated 17 Dec 2026 to main `62911280`.** Lines not yet checked by the person who owns the fact are marked «TO VERIFY: <owner>»; what is missing is in [GAPS.md](GAPS.md). When the gaps close, Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
+
+## If two records disagree
+
+The rule, in the order a newcomer needs it (each line is written in the cited record):
+1. **Code, migrations and CI are read from `main`.** A document about code never overrides the code (ARCHITECTURE-OVERVIEW §6; E · Security §4).
+2. **The record this index names for a subject wins;** the other is historical. A file being on main does not make it approved: read its own header (§4 below).
+3. **A later dated ruling or plan entry prevails over an earlier one.** The plan of record's latest entry and its latest ACTIVE REVISIONS block decide; **a message notifies, the plan of record decides, and a delayed message never reverses a newer agreed decision** (ACTIVE-GOVERNANCE §4; B · Governance §2b).
+4. **An omission from ACTIVE-GOVERNANCE never supersedes an approved decision:** rulings, specifications and the readiness register stay in force where they are recorded.
+5. **Where a word touches confidentiality or integrity, the security reviewer's rule wins,** and the wording fits inside it; a disagreement about how a screen behaves is settled by the engineering lead (ACTIVE-GOVERNANCE §1).
+6. **When two instructions still conflict, ask,** and do not act on the one you prefer (ACTIVE-GOVERNANCE §4). The conflicting records are escalated to the owner only if they touch the owner's reserved list ([B · Governance §1a](B-governance.md)).
 
 ## What this is
 
@@ -27,6 +37,7 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 | **Operate or recover PINTAR** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) (and the four unadopted proposals in [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)); [G · Release](G-release.md); [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) |
 | **Lead the work, and know what you may decide** | [B · Governance](B-governance.md); `docs/completion-4.1/ACTIVE-GOVERNANCE.md` (§1 who decides; §2 the owner's gates); [I · Roadmap](I-roadmap.md); how a handover works: `docs/coordination/handover/` |
 | **Find what is missing** | [GAPS](GAPS.md) |
+| **Take over cold; close 4.1** | [COLD-TAKEOVER](COLD-TAKEOVER.md) (acceptance exercise), [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) (handover record, prepared not complete), [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md) (the reader's whole brief), [standing recovery authorisation: public principle](STANDING-RECOVERY-AUTHORISATION.md) |
 
 ## 2 · Domains
 
@@ -50,7 +61,9 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 - [DECISIONS-AND-REASONS.md](DECISIONS-AND-REASONS.md): decisions with their reasons and rejected alternatives.
 - [DATA-MODEL.md](DATA-MODEL.md): tables and foreign keys, generated from the migrations.
 - [PROPOSALS-OPERATIONS.md](PROPOSALS-OPERATIONS.md): four operating procedures as PROPOSALS for the owner (not adopted).
-- [GAPS.md](GAPS.md): what is documented, what needs verification, what could not be established.
+- [GAPS.md](GAPS.md): what is independently verifiable, what needs an owner or specialist decision, what is carried forward with a named follow-up.
+- [COLD-TAKEOVER.md](COLD-TAKEOVER.md): the acceptance exercise (proposal; not yet run).
+- [CLOSURE-RECORD-4.1.md](CLOSURE-RECORD-4.1.md): the 4.1 handover record (prepared; owners fill the blanks).
 - [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md): orientation to main as it stands.
 - [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md): when evidence is enough, and the three outcomes.
 - [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md): scheduled jobs (including which are switched off) and external services.
@@ -73,7 +86,7 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 
 **Main is the authoritative location for maintained knowledge** and holds **the latest authoritative record**. Working records (the plan of record, the ledger, governance edits) are written during the day on the working branch, and reach main daily or at a milestone through a docs-only pull request (owner, 1 Dec). **Anything on a working branch and not yet on main is work in progress**, not the authoritative record. Governance, the plans, the Audit 79 plan of record, ledger and common causes, the production-readiness register and the roadmap documents are under `docs/completion-4.1/`, `docs/post-4.1/` and `docs/roadmap/`. Change them only through a docs-only pull request to main.
 
-`claude/bob-41-master-plan` is **historical**: its commit history is the original decision record (who changed what, when). It is kept, not deleted. Its code is stale; never read code from it.
+`claude/bob-41-master-plan` holds the **live working copies of the governance and plan records** (the plan of record, ACTIVE-GOVERNANCE, the readiness register, the ledger and the AR79 plan), and its commit history is the original decision record (who changed what, when). It is kept, not deleted. **Its code is stale; never read code from it.** *Correction, 16 Dec (Pete):* an earlier version of this page called the branch historical. At main `666a6336` the copies of those records on main were older than the branch's (the plan of record: last entry 2 Dec on main, 16 Dec on the branch), and the consolidation that would bring them to main (PR #56) was still open. **Until the live records reach main, read them from the branch** and compare the last dated entry with the date in HANDOVER. TO VERIFY: Bob (the decision to merge, or to name the branch officially).
 
 Still on branches, to be brought to main in step 1b once each owner confirms what is authoritative and public:
 
