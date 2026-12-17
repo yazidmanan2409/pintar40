@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], s2bf: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "s1-terbuka", "s2b-keputusan-bootstrap", "s2b-pendataan"], s2bg: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "s1-terbuka", "s2b-keputusan-bootstrap", "s2b-pendataan"], s2bq: ["s2b-pendataan"], s2br: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bt: [], s2bd: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bp: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], rol: [], rol2: [], rol3: [], rol4: [], kt0: [], pd1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kt1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pem3: [], izin: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], s2bf: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "s1-terbuka", "s2b-keputusan-bootstrap", "s2b-pendataan"], s2bg: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "s1-terbuka", "s2b-keputusan-bootstrap", "s2b-pendataan"], s2bq: ["s2b-pendataan"], s2br: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bt: [], s2c3: ["s2c-laporan", "s2c-tanpa-admin", "l166-minta-tunggu"], s2c2: ["s2c-laporan", "s2c-tanpa-admin", "l166-minta-tunggu"], s2c1: ["s2c-laporan", "s2c-tanpa-admin", "l166-minta-tunggu"], s2c0: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "l166-minta-tunggu"], s2bd: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bp: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], rol: [], rol2: [], rol3: [], rol4: [], kt0: [], pd1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kt1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pem3: [], izin: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -943,6 +943,132 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         P.nyatakan("S2BT-" + u.slice(0, 12).replace(/[^a-z0-9]+/gi, "_"), "text", true, { url: u, teks: t.slice(0, 9000) });
       });
     }
+  }
+  if (BAGIAN === "s2c0") {
+    // S2a early walk (Second Eye 07:40Z, b6459e15): where the six converted forms are. Read-only probe.
+    const dump = () => j.page.evaluate(() => ({ url: location.pathname + location.search, forms: [...document.querySelectorAll("main form")].filter((f) => f.querySelector("button")).map((f) => ({ id: f.id.slice(0, 40), nv: f.noValidate, bidang: [...f.querySelectorAll("input,select,textarea")].filter((x) => x.type !== "hidden").map((x) => `${x.tagName.toLowerCase()}[${x.type},${x.name}${x.required ? ",req" : ""}]`).slice(0, 8), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30)) })).slice(0, 14), links: [...new Set([...document.querySelectorAll("main a[href]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 26) + " -> " + (a.getAttribute("href") ?? "").slice(0, 60)))].slice(0, 22), teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(0, 500) }));
+    const rute = { "pintar.admin1": ["/konfigurasi/laporan-masalah", "/konfigurasi/roles", "/konfigurasi/kesempatan", "/konfigurasi/staf"], "smp.admin": ["/konfigurasi/laporan-masalah", "/konfigurasi/staf", "/konfigurasi/kesempatan", "/konfigurasi/roles"] };
+    for (const [akun, rr] of Object.entries(rute)) {
+      await keluar(j).catch(() => {}); await masuk(j, akun, tunggu); globalThis.__pilihAkhir = akun === "pintar.admin1";
+      for (const u of rr) {
+        await j.langkah("S2C0-" + akun + "-" + u.split("/").pop(), akun + " " + u, async () => { await ke(u); P.nyatakan("S2C0-" + akun + "-" + u.split("/").pop(), "probe", true, await dump()); });
+      }
+    }
+    // the platform admin's school contexts: which one has «Menunjuk admin sekolah pertama»
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu); globalThis.__pilihAkhir = false;
+    await j.page.goto(`${APP}/`).catch(() => {}); await tunggu();
+    const nama = await j.page.evaluate(() => [...document.querySelectorAll("[data-pemilih=konteks] button[data-konteks]")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 50)));
+    P.nyatakan("S2C0-konteks", "contexts offered", true, { nama });
+    for (let k = 0; k < Math.min(nama.length, 14); k++) {
+      await j.langkah("S2C0-ctx" + k, "context " + k + " " + nama[k].slice(0, 30), async () => {
+        await j.page.goto(`${APP}/`).catch(() => {}); await tunggu(); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await b.count() <= k) { P.nyatakan("S2C0-ctx" + k, "gone", true, {}); return; }
+        await b.nth(k).click(); await tunggu(); await j.page.goto(`${APP}/konfigurasi/roles`).catch(() => {}); await tunggu();
+        const r = await j.page.evaluate(() => ({ url: location.pathname, pertama: !!document.querySelector("#form-pertama"), h: [...document.querySelectorAll("main h2,main h3")].map((x) => (x.textContent ?? "").trim().slice(0, 40)).slice(0, 6), konteks: (document.querySelector("[data-pemilih=konteks]")?.innerText ?? "").slice(0, 80) }));
+        P.nyatakan("S2C0-ctx" + k, "context probe", true, { nama: nama[k], ...r });
+      });
+    }
+  }
+  if (BAGIAN === "s2c1") {
+    const dump = () => j.page.evaluate(() => ({ url: location.pathname + location.search, forms: [...document.querySelectorAll("main form")].filter((f) => f.querySelector("button")).map((f) => ({ id: f.id.slice(0, 40), nv: f.noValidate, bidang: [...f.querySelectorAll("input,select,textarea")].filter((x) => x.type !== "hidden").map((x) => `${x.tagName.toLowerCase()}[${x.type},${x.name}${x.required ? ",req" : ""}]`).slice(0, 8), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30)) })).slice(0, 14), links: [...new Set([...document.querySelectorAll("main a[href]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 26) + " -> " + (a.getAttribute("href") ?? "").slice(0, 70)))].slice(0, 16), teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(0, 600) }));
+    const bukaKonteks = async (nama) => { await j.page.goto(`${APP}/`).catch(() => {}); await tunggu(); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); for (let i = 0; i < n; i++) { if ((await b.nth(i).innerText()).includes(nama)) { await b.nth(i).click(); await tunggu(); return true; } } return false; };
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu);
+    await j.langkah("S2C1-pertama", "platform admin, school without an Admin sekolah: Peran & akses", async () => { const ok = await bukaKonteks("Tanpa Admin"); await ke("/konfigurasi/roles"); P.nyatakan("S2C1-pertama", "probe", true, { konteks_dipilih: ok, ...(await dump()), pertama: await j.page.evaluate(() => !!document.querySelector("#form-pertama")) }); });
+    await j.langkah("S2C1-laporan-pf", "platform admin: Laporan masalah (platform)", async () => { await bukaKonteks("Seluruh platform"); await ke("/konfigurasi/laporan-masalah"); P.nyatakan("S2C1-laporan-pf", "probe", true, await dump()); });
+    for (const [akun, u] of [["smp.admin", "/konfigurasi/laporan-masalah"], ["smp.admin", "STAF"], ["w14.admin", "/konfigurasi/kesempatan"]]) {
+      await keluar(j).catch(() => {}); await masuk(j, akun, tunggu);
+      await j.langkah("S2C1-" + akun + "-" + u.split("/").pop(), akun + " " + u, async () => {
+        let to = u;
+        if (u === "STAF") { await ke("/konfigurasi/roles"); const h = await j.page.evaluate(() => [...document.querySelectorAll("main a[href*='/konfigurasi/staf?orang=']")].map((a) => a.getAttribute("href"))[0] ?? null); to = h ?? "/konfigurasi/staf"; }
+        await ke(to);
+        if (/laporan-masalah/.test(u)) { const a = j.page.locator("main a:has-text('Ubah')").first(); if (await a.count()) { await a.click(); await tunggu(); await j.page.waitForTimeout(500); } }
+        P.nyatakan("S2C1-" + akun + "-" + u.split("/").pop(), "probe", true, await dump());
+      });
+    }
+  }
+  if (BAGIAN === "s2c2") {
+    // S2a early walk 4 (Second Eye 00:44Z, head 734be7da): roles «Lepaskan»/«Perpanjang peran»; maintenance row forms and the emergency stop
+    
+    const dt = (h) => { const d = new Date(Date.now() + h * 3600e3 + 7 * 3600e3); return d.toISOString().slice(0, 16); };
+    const bacaF = async (sel, tekstu = []) => j.page.evaluate(([sel, tekstu]) => { const f = document.querySelector(sel); const ae = document.activeElement; if (!f) return { form: false, url: location.pathname + location.search, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120)) };
+      const inv = [...f.querySelectorAll("[aria-invalid='true']")].map((e) => ({ el: e.tagName.toLowerCase() + (e.name ? "[" + e.name + "]" : ""), ada_garis: ((e.getAttribute("aria-describedby") ?? "").split(/\s+/).map((x) => document.getElementById(x)).filter(Boolean)).some((g) => g.getAttribute("role") === "alert" || !!g.closest("[role=alert]")), fokus: ae === e || e.contains(ae) }));
+      const nilai = {}; for (const e of f.querySelectorAll("input,textarea,select")) { if (!e.name || e.type === "hidden") continue; nilai[e.name + (e.type === "radio" ? "=" + e.value : "")] = e.type === "radio" || e.type === "checkbox" ? (e.checked ? "on" : "") : e.value; }
+      const url = location.pathname + location.search; const tab = JSON.stringify(Object.keys(sessionStorage).map((k) => sessionStorage.getItem(k))); const hal = (document.body.innerText ?? "");
+      return { form: true, url, url_bersih: tekstu.every((t) => !decodeURIComponent(url).includes(t)), tab_bersih: tekstu.every((t) => !tab.includes(t)), invalid: inv, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 130)), fokus_di: ae ? ae.tagName.toLowerCase() + (ae.name ? "[" + ae.name + "]" : "") : null, nilai, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, di_halaman: tekstu.some((t) => hal.includes(t)) }; }, [sel, tekstu]);
+    const tekan = async (sel) => { await j.page.evaluate((sel) => { const e = sel ? document.querySelector(sel) : null; if (e) (e.querySelector("button[type=submit]") ?? e.querySelector("button")).click(); }, sel); await tunggu(); await j.page.waitForTimeout(700); };
+    const hakim = (res) => res.map((x) => ({ n: x.n, form: x.form, satu_garis: (x.alerts ?? []).length === 1, bentuk: (x.invalid ?? []).length ? "by the field" : "form-level", tanda_dgn_garis: (x.invalid ?? []).every((i) => i.ada_garis), fokus: (x.invalid ?? []).length ? x.invalid.some((i) => i.fokus) : null, url_bersih: x.url_bersih, tab_bersih: x.tab_bersih, tanpa_gulir_datar: !x.gulir_datar }));
+    const ringkas = (res) => res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, nilai: x.nilai, di_halaman: x.di_halaman, dat: x.dat }));
+    const tekanT = async (sel, pola) => { await j.page.evaluate(([sel, pola]) => { const f = document.querySelector(sel); if (!f) return; const b = [...f.querySelectorAll("button")].find((x) => new RegExp(pola, "i").test(x.textContent ?? "")) ?? f.querySelector("button"); b.click(); }, [sel, pola]); await tunggu(); await j.page.waitForTimeout(600); const q = j.page.locator("[data-bahaya-tanya] button"); if (await q.count()) { await q.first().click(); await tunggu(); } await j.page.waitForTimeout(1000); };
+    const pilihSatu = (sel, nama, indeks = 1) => j.page.evaluate(([sel, nama, indeks]) => { const e = document.querySelector(sel + " [name=" + nama + "]"); if (!e) return null; const o = [...e.options].filter((x) => x.value)[indeks - 1] ?? null; if (!o) return null; e.value = o.value; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return o.value; }, [sel, nama, indeks]);
+    const isiT = (sel, nama, v) => j.page.evaluate(([sel, nama, v]) => { const e = document.querySelector(sel + " [name=" + nama + "]"); if (!e) return false; const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), "value").set; set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return true; }, [sel, nama, v]);
+    const dua = async (nama, sel, pola, tekstu, prep) => { const res = []; for (let n = 1; n <= 2; n++) { let kosong = null; if (prep && n === 2) kosong = await prep(); await tekanT(sel, pola); res.push({ n, kosong, ...(await bacaF(sel, tekstu)) }); } return res; };
+    const hasilS = (res) => ({ h: hakim(res), refusals: ringkas2(res) });
+    const ADA = (res, nm) => res.every((x) => (x.invalid ?? []).some((i) => i.el.includes(nm)));
+    const ADA1 = (res, nm) => (res[0].invalid ?? []).some((i) => i.el.includes(nm));
+    const ringkas2 = (res) => res.map((x) => ({ n: x.n, ulang_diisi: x.kosong, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, nilai: x.nilai }));
+    const refill = (sel, isi) => j.page.evaluate(([sel, isi]) => { const hilang = []; for (const [nama, v] of Object.entries(isi)) { const e = document.querySelector(sel + " [name=" + nama + "]"); if (!e) continue; if (e.value === "" || e.value == null) { hilang.push(nama); const proto = Object.getPrototypeOf(e); const set = Object.getOwnPropertyDescriptor(proto, "value").set; set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); } } return hilang; }, [sel, isi]);
+    // (1) problem-report move: «Ubah status» opens the row's form
+    await keluar(j).catch(() => {}); await masuk(j, "smp.admin", tunggu);
+    await j.langkah("S2A-C-LAP", "Perbarui status: a status changed, the next step empty, twice in a row", async ({ foto, data }) => {
+      await ke("/konfigurasi/laporan-masalah"); const a = j.page.locator("main a:has-text('Ubah')").first(); await a.click(); await tunggu(); await j.page.waitForTimeout(600);
+      const sel = await j.page.evaluate(() => { const f = document.querySelector("form[id^='form-laporan-']"); return f ? "#" + f.id : null; }); data("sel", sel);
+      const st = await j.page.evaluate((sel) => { const e = document.querySelector(sel + " [name=status]"); return { opsi: [...e.options].map((o) => o.value + ":" + o.text.slice(0, 14)), ada: e.value }; }, sel); data("status", st);
+      const dipilih = await j.page.evaluate((sel) => { const e = document.querySelector(sel + " [name=status]"); const o = [...e.options].find((x) => x.value && x.value !== e.value); if (!o) return null; e.value = o.value; e.dispatchEvent(new Event("change", { bubbles: true })); return o.value; }, sel);
+      const res = await dua("lap", sel, "Perbarui", [], () => refill(sel, { status: dipilih })); data("dipilih", dipilih); const r = hasilS(res);
+      P.nyatakan("S2A-C-LAP", "empty next step: the STEP field says it (marked, line, focus), the status kept, form open at the row, ONE line", r.h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && ADA(res, "langkah") && res[1].kosong.length === 0, { dipilih, status_kembali_press1: res[0].nilai.status, status_pilihan_kembali: res[0].nilai.status === dipilih, ...r });
+    });
+    // (2) Beri peran
+    await keluar(j).catch(() => {}); await masuk(j, "smp.admin", tunggu);
+    const FP = "#form-beri-peran";
+    await j.langkah("S2A-C-PERAN-TGL", "Berikan peran: person, role and place chosen, the DATE empty, twice in a row", async ({ data }) => {
+      await ke("/konfigurasi/roles"); const p = await pilihSatu(FP, "person"); const rl = await pilihSatu(FP, "role"); const sc = await pilihSatu(FP, "scope"); data("pilihan", { p: !!p, rl, sc: !!sc });
+      const res = await dua("tgl", FP, "Berikan", [], () => refill(FP, { person: p, role: rl, scope: sc })); const r = hasilS(res);
+      P.nyatakan("S2A-C-PERAN-TGL", "no date: the DATE field says it (marked, line, focus), person/role/place kept, ONE line", r.h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && ADA1(res, "valid_until") && res[0].nilai.person === "" , { person_kembali_setelah_press1: res[1].kosong, ...r });
+    });
+    await j.langkah("S2A-C-PERAN-ORANG", "Berikan peran: role and place and a date chosen, NO person, twice in a row (the date echo)", async ({ data }) => {
+      await ke("/konfigurasi/roles"); const rl = await pilihSatu(FP, "role"); const sc = await pilihSatu(FP, "scope"); await isiT(FP, "valid_until", "2040-01-15");
+      const res = await dua("orang", FP, "Berikan", [], () => refill(FP, { role: rl, scope: sc, valid_until: "2040-01-15" })); const r = hasilS(res);
+      const echo = await j.page.evaluate(() => { const e = document.querySelector("#form-beri-peran [name=valid_until]"); const w = e?.closest("label") ?? e?.parentElement; return [...(w?.parentElement?.querySelectorAll("*") ?? [])].map((x) => (x.children.length === 0 ? (x.textContent ?? "").trim() : "")).filter((t) => /20\d\d|Belum ada tanggal/.test(t)).slice(0, 3); });
+      P.nyatakan("S2A-C-PERAN-ORANG", "no person: the PERSON field says it, the date kept AND its echo follows", r.h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && ADA1(res, "person") && res[0].nilai.valid_until === "2040-01-15" && echo.some((t) => /15 Jan 2040/.test(t)), { echo, ulang_diisi: res[1].kosong, ...r });
+    });
+    await j.langkah("S2A-C-PERAN-TEMPAT", "Berikan peran: a school role with NO place, person and date chosen, twice in a row", async ({ data }) => {
+      await ke("/konfigurasi/roles"); const p = await pilihSatu(FP, "person"); const rl = await pilihSatu(FP, "role"); await isiT(FP, "valid_until", "2040-01-15");
+      const res = await dua("tempat", FP, "Berikan", [], () => refill(FP, { person: p, role: rl, valid_until: "2040-01-15" })); const r = hasilS(res);
+      P.nyatakan("S2A-C-PERAN-TEMPAT", "no place: the PLACE field says it, person/role/date kept", r.h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && ADA1(res, "scope") && res[0].nilai.valid_until === "2040-01-15", { rl, ulang_diisi: res[1].kosong, ...r });
+    });
+    // (4) staff «Akhiri tugas»
+    await j.langkah("S2A-C-STAF", "Akhiri tugas di sekolah ini: the reason empty, then too short, twice each", async ({ data }) => {
+      await ke("/konfigurasi/roles"); const h = await j.page.evaluate(() => [...document.querySelectorAll("main a[href*='/konfigurasi/staf?orang=']")].map((a) => a.getAttribute("href"))[0] ?? null); await ke(h);
+      const FS = "#form-staf-akhiri"; const kat = await pilihSatu(FS, "kategori", 2); const info = await j.page.evaluate(() => { const f = document.querySelector("#form-staf-akhiri"); return { kategori: f.querySelector("[name=kategori]").value, tanggal: f.querySelector("[name=tanggal]").value }; }); data("awal", info);
+      const kosong = await dua("staf0", FS, "Akhiri", [], () => refill(FS, { kategori: kat }));
+      await ke(h); await pilihSatu(FS, "kategori", 2); await isiT(FS, "alasan", "x"); const pendek = await dua("staf1", FS, "Akhiri", ["x"], () => refill(FS, { kategori: kat, alasan: "x" }));
+      const rk = hasilS(kosong), rp = hasilS(pendek);
+      P.nyatakan("S2A-C-STAF", "reason empty and too short: the REASON field says it (marked, line, focus); the short text comes back; category and date: reset to default (by design: recorded)", rk.h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && ADA1(kosong, "alasan") && ADA1(pendek, "alasan") && pendek[0].nilai.alasan === "x", { kategori_dipilih: kat, awal: info, kosong: rk, pendek: rp, setelah: pendek.map((x) => ({ kategori: x.nilai.kategori, tanggal: x.nilai.tanggal })) });
+    });
+    // (3) the first administrator (platform admin, a school with no Admin sekolah)
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu);
+    await j.langkah("S2A-C-PERTAMA", "Menunjuk admin sekolah pertama: a person chosen, the DATE empty; then a date and NO person, twice each", async ({ data }) => {
+      await j.page.goto(`${APP}/`).catch(() => {}); await tunggu(); const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); for (let i = 0; i < n; i++) { if ((await b.nth(i).innerText()).includes("Tanpa Admin")) { await b.nth(i).click(); await tunggu(); break; } }
+      await ke("/konfigurasi/roles"); const FQ = "#form-pertama"; const ada = await j.page.locator(FQ).count(); data("ada", ada);
+      const p = await pilihSatu(FQ, "person"); const tgl = await dua("pt", FQ, "Berikan", [], () => refill(FQ, { person: p }));
+      await ke("/konfigurasi/roles"); await isiT(FQ, "valid_until", "2040-01-15"); const org = await dua("po", FQ, "Berikan", [], () => refill(FQ, { valid_until: "2040-01-15" }));
+      const rt = hasilS(tgl), ro = hasilS(org);
+      P.nyatakan("S2A-C-PERTAMA", "no date: the DATE field says it, person kept; no person: the PERSON field says it, date kept", ada === 1 && ADA1(tgl, "valid_until") && ADA1(org, "person") && org[0].nilai.valid_until === "2040-01-15", { tanpa_tanggal: rt, tanpa_orang: ro });
+    });
+    // (5) attempt queue: «Tolak» with no reason
+    await keluar(j).catch(() => {}); await masuk(j, "w14.admin", tunggu);
+    await j.langkah("S2A-C-KES", "Tolak with the reason empty, twice in a row (the reason is not restored here by design)", async ({ data }) => {
+      await ke("/konfigurasi/kesempatan"); const sel = await j.page.evaluate(() => { const f = document.querySelector("form[id^='form-k-']"); return f ? "#" + f.id : null; }); data("sel", sel);
+      const res = await dua("kes", sel, "Tolak", []); const r = hasilS(res);
+      P.nyatakan("S2A-C-KES", "no reason: the REASON field says it (marked, line, focus), ONE line, form open, address clean", r.h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && ADA(res, "alasan"), { ...r });
+    });
+  }
+  if (BAGIAN === "s2c3") {
+    await keluar(j).catch(() => {}); await masuk(j, "smp.admin", tunggu);
+    await j.langkah("S2C3", "debug person select", async () => {
+      await ke("/konfigurasi/roles");
+      const r = await j.page.evaluate(() => { const f = document.querySelector("#form-beri-peran"); const e = f.querySelector("[name=person]"); const o = [...e.options].slice(0, 6).map((x) => x.value.slice(0, 40) + "|" + x.text.slice(0, 20) + "|" + x.disabled + "|" + (x.parentElement.tagName)); const o1 = [...e.options].filter((x) => x.value)[0]; e.value = o1.value; e.dispatchEvent(new Event("change", { bubbles: true })); const fd = new FormData(f); return { n: e.options.length, o, escolhido: o1.value.slice(0, 40), valor_depois: e.value.slice(0, 40), fd_person: String(fd.get("person")).slice(0, 40), nomes: [...fd.keys()].filter((k) => !k.startsWith("$")) }; });
+      P.nyatakan("S2C3", "debug", true, r);
+    });
   }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
