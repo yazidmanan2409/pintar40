@@ -868,7 +868,7 @@
 8. **Evidence:** S23j PASS on 37775382999.
 
 ### 40. Backup and disaster recovery tooling (#150)
-1. **Requirement:** J8.7; D-066, D-103..D-111, D-113; `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`; `docs/recovery/CLOSURE-PLAN-150.md`; `docs/recovery/EVIDENCE-INDEX-150.md`.
+1. **Requirement:** J8.7; D-066, D-103..D-111, D-113; a document held in the restricted repository; a document held in the restricted repository; `docs/recovery/EVIDENCE-INDEX-150.md`.
 2. **Implementation:**
    - Scripts: `scripts/recovery/*.mjs` (backup, escrow, restore-bundle, rehearsal, repoint, functional, drill), `scripts/release/{durable-secrets,restore-point}.mjs`;
    - Workflows: `backup-offsite.yml`, `escrow-durable-secrets.yml`, `restore-drill.yml`, `restore-rehearsal.yml`, `recovery-rehearsal.yml`, `production-watch.yml`, `deploy-supabase-production.yml`, `deploy-vercel-production.yml`;
@@ -882,7 +882,7 @@
    - B4/B5/B8/B9 await the owner's rulings; WP-D (recovery authority, B6) is not started; B7 (the watch) is off.
    - RPO is 24 h, provisional; no PITR (D-103).
 7. **Status:** BLOCKED (on owner and provider actions).
-8. **Evidence:** BACKUP-DR-REVIEW Part I «Verdict: NOT PASS»; EVIDENCE-INDEX-150; the DR-* tests run in CI 37775379355.
+8. **Evidence:** a document held in the restricted repository, Part I «Verdict: NOT PASS»; EVIDENCE-INDEX-150; the DR-* tests run in CI 37775379355.
 
 ### 41. Copy table and i18n (`src/lib/hle.ts`)
 1. **Requirement:** X.4; J6.14 (STU-20); D-011, D-014, D-068 (Terminology v1), D-134; INV-35 (doctrine).

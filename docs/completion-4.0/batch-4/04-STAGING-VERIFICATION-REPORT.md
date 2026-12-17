@@ -132,7 +132,7 @@ Staging, read-only. The same query was run before the merge and after the last w
 | **W3.6** | The Konfigurasi page split and index await Daisy (no composition). RV-16 and RV-18 are done. |
 | **UX-09** | «nomor induk» naming: Daisy's identity copy |
 | **W1.2, D1, D3** | Await Daisy (since Batch 3) |
-| **W9.12** (Batch 9) | Recovery readiness after a logical restore: six failures, plus Storage and the auth.users triggers (`03-RECOVERY-GATE.md`) |
+| **W9.12** (Batch 9) | Recovery readiness after a logical restore: six failures, plus Storage and the auth.users triggers (a document held in the restricted repository) |
 
 ## 6. Freeze restored · STOP
 

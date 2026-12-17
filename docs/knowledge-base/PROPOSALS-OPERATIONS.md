@@ -29,7 +29,7 @@ Drafted 14 Dec 2026 by Pete from the repository and the plan of record. TO VERIF
 
 ## Recovery: who executes each step
 
-The restore runbook (`docs/recovery/RUNBOOK-NATIVE-RESTORE.md`) names who executes each step; those roles are reproduced in [OPERATIONS-AND-RECOVERY §3](OPERATIONS-AND-RECOVERY.md). The state of rehearsal and the latest demonstrated evidence are the readiness register's rows and the recovery evidence index (`docs/recovery/EVIDENCE-INDEX-150.md`, `docs/recovery/W9.12-RESTORE-POSTURE.md`, `docs/recovery/JOURNEY-LOG.md`); they are pointed to, not restated, so this page cannot drift from them. Nothing here authorises a restore: **production is reconstructed only on the owner's word.**
+The restore runbook (`docs/recovery/RUNBOOK-NATIVE-RESTORE.md`) names who executes each step; those roles are reproduced in [OPERATIONS-AND-RECOVERY §3](OPERATIONS-AND-RECOVERY.md). The state of rehearsal and the latest demonstrated evidence are the readiness register's rows and the recovery evidence index (`docs/recovery/EVIDENCE-INDEX-150.md`, a document held in the restricted repository, `docs/recovery/JOURNEY-LOG.md`); they are pointed to, not restated, so this page cannot drift from them. Nothing here authorises a restore: **production is reconstructed only on the owner's word.**
 
 ## Policy decisions for the owner: one short list, with a recommendation for each
 
