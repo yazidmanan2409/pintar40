@@ -4979,3 +4979,6 @@ Daisy S2b words ready (386b0f0f; 14 keys). Sharon S2b step 0 ready (d505ea04): f
 
 ### 17 Dec 02:55Z · Z-UX S2b preparation; rulings (Bob)
 Z-UX S2b preparation draft d96988d8 (13 pages, 4 handlers, 17 forms, personas, fixtures, R-3 as a diff of two walks). Rulings: the plan line «account language and school language differ» is overtaken by the owner Option 1 (no stored language); the walk proves instead that ID↔EN changes words, never names or entered data; the transfer-screen language walk belongs to S2a; /pengembangan/[simpul] goes to S3a with HoD and Dekan personas, S2b asserts the link; one local read-only probe of the 13 pages allowed now, S2a walks first. Two S2a REDs from Z-UX open with Second Eye.
+
+### 17 Dec 03:00Z · Pete: guard spec, records refresh; handover go (Bob)
+Guard-unit spec draft baa45dfb on claude/guard-unit-spec (five parts A–E; only Part C changes a workflow, which goes to the owner separately). Sharon reviews it. Records refresh 8c9ab9b3. Handover PR: go, single commit from then-current main, with J-lessons for 16–17 Dec; Sharon confidentiality PASS, then CI, then pinned merge; #56 closes after, if superseded. All four preparation tracks are now delivered or in review.
