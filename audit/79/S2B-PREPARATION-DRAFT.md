@@ -119,3 +119,14 @@ Plan: on the SAME world digest, capture before the S2b build (main) and after (S
 3. `/pengembangan/[simpul]` to S3a with HoD and Dekan personas (§1)?
 4. May the stack run for the §6.2 probe now (it costs one build of the main head plus one probe run), or only after S2a's walks?
 5. Sharon's Tier C field lists for A3, A6, KartuKeputusan: when?
+
+## 8. Fixtures written (17 Dec), each proved to load once on the local stack (no walk yet)
+
+| Fixture | What it makes | Proved | Walk it serves |
+|---|---|---|---|
+| `fiksasi/s2b-keputusan-selesai.sql` (after ard-integritas, ard-keputusan) | the head of school decides the integrity referral through `advance_management_decision` (UNDER_REVIEW then DECIDED, NO_FURTHER_ACTION), key `s2b.keputusan_selesai` | loads, state DECIDED read back | decided card has no controls; F3 (c) a press on a decided decision |
+| `fiksasi/s2b-pendataan.sql` (base world, W16) | a DRAFT preparation job of seven rows at Flamboyan by `w16a.admin` (`import_open`, `import_validate`): a pair by name, a number twice, a bad date, a missing name; keys `s2b.pekerjaan`, `s2b.sekolah` | loads; `/pendataan` lists it «7 · Baru disusun»; its page shows «Periksa daftar ini» | P2-P6, F4 (pairs, names appear after the check press) |
+| none needed: school-code form (F1) | Kenari (`w16b.admin`, code KNR, no numbers issued) offers «Simpan kode» in the base world; any three-letter code held by another school (CDK, FLB, MLT) is the refusal | probed (form present) | F1: 200-character code, 2-character code, a held code |
+
+Open: F3 (b) a decision of ANOTHER department or school. SMP Cendekia has ONE department and a single teacher/class (8A), so no second decision of another department can be made without building structure; another SCHOOL's decision needs an integrity signal in that school (Bootstrap has none). Options for Bob/Sharon: (i) accept (a) nonexistent id and (c) decided as the two refusals to compare, plus (b') a decision id of ANOTHER school pasted by hand into the form's hidden field, needing a second school with a decision: a fixture of the same shape at Bootstrap (a sitting, a reconnect, a referral) which I can write; (ii) only (a) and (c). Recommend (i).
+Still to write: `s2b-putaran` (feedback rounds not linked from any page; direct URL to probe), `s2b-hitung` (R-3 states a-e), an /aktivasi desk with people waiting (the w15-kartu school's admin is `w15.admin`).
