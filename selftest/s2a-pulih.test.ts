@@ -79,6 +79,20 @@ export function formBiasa(t: string): Array<{ aksi: string; ketik: boolean; waji
   return hasil;
 }
 
+/** the choice names (a person, a place, a status) are eligible because they are CHOICES; a typed input or text field of one of those names in a mounting file is a problem (Sharon's condition 2) */
+export const NAMA_PILIHAN = ["person", "scope", "status"];
+export function ketikBernamaPilihan(t: string): string[] {
+  const hasil: string[] = [];
+  for (const n of NAMA_PILIHAN) {
+    if (new RegExp(`<TeksAksi\\b[^>]*\\bnama="${n}"`).test(t)) hasil.push(`${n} as a TeksAksi`);
+    for (const m of t.matchAll(/<input\b[^>]*>/g)) {
+      if (new RegExp(`\\bname="${n}"`).test(m[0]) && !/type="(?:hidden|radio|checkbox)"/.test(m[0])) hasil.push(`${n} as a typed input`);
+    }
+    if (new RegExp(`<textarea\\b[^>]*\\bname="${n}"`).test(t)) hasil.push(`${n} as a textarea`);
+  }
+  return hasil;
+}
+
 /** the problems of the classification, as text */
 export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly string[], tidak: readonly string[], deny: RegExp): string[] {
   const salah: string[] = [];
@@ -335,6 +349,13 @@ export const s2aPulihTests: SelfTest[] = [
         for (const nm of ["tidak_digolongkan", "pin", "password", "berkas"]) if (per(nm).value !== "") salah.push(`${nm} was restored`);
         if (per("konfirmasi").checked) salah.push("the confirmation was restored");
         if (n !== 1) salah.push(`the restore reports ${n} fields, expected 1`);
+        // a choice from a list comes back only if it is still one of the options the page drew
+        const luar = { name: "person", type: "select-one", value: "", options: [{ value: "a" }] };
+        m.pulihkanIsian([luar], { pemilik: "orang-1", nilai: { person: "zzz" } }, "orang-1");
+        if (luar.value !== "") salah.push("a select was restored to a value that is not one of its options");
+        const dalam = { name: "person", type: "select-one", value: "", options: [{ value: "a" }, { value: "zzz" }] };
+        m.pulihkanIsian([dalam], { pemilik: "orang-1", nilai: { person: "zzz" } }, "orang-1");
+        if (dalam.value !== "zzz") salah.push("a select was not restored to one of its options");
         return salah;
       };
       const nyata = periksa(isian);
@@ -344,6 +365,7 @@ export const s2aPulihTests: SelfTest[] = [
         ["the default flipped to eligible", [[": boleh(b.name));", ": true);"]]],
         ["a PIN and a confirmation declared eligible with the never-restore net taken out of the save", [["&& !TIDAK_DIPULIHKAN.test(b.name)\n  && (", "&& ("], [" && !TIDAK_DIPULIHKAN.test(nama)", ""], ['"acak", "alasan"', '"acak", "pin", "konfirmasi", "alasan"']]],
         ["every hidden field kept again", [["ID_PENCOCOK.includes(b.name) && BENTUK_ID.test(b.value)", "true"]]],
+        ["a select restored to any value", [["    if (b.options && !Array.from(b.options).some((o) => o.value === v)) continue;\n", ""]]],
         ["a declared hidden name kept whatever its value", [[" && BENTUK_ID.test(b.value)", ""]]],
 
       ];
@@ -380,9 +402,14 @@ export const s2aPulihTests: SelfTest[] = [
       c.expect(beda({ ...nyata, "src/app/baru/page.tsx": [1, ["alasan"]] }).length > 0, "plant not caught: a new mount in a file not listed");
       c.expect(beda({ ...nyata, [acuan]: [nyata[acuan]![0] + 1, nyata[acuan]![1]] }).length > 0, "plant not caught: a second mount in a listed file");
       c.expect(beda({ ...nyata, [acuan]: [nyata[acuan]![0], [...nyata[acuan]![1], "catatan_baru"]] }).length > 0, "plant not caught: a new eligible name drawn by a mounting file");
+      // Sharon's condition 2: a typed field named person, scope or status in a mounting file turns this red
+      const salahKetik: string[] = [];
+      for (const f of Object.keys(nyata)) { const x = ketikBernamaPilihan(readFileSync(join(repoRoot, f), "utf8")); if (x.length) salahKetik.push(`${f}: ${x.join(", ")}`); }
+      c.expect(salahKetik.length === 0, `a typed field carries the name of a choice: ${salahKetik.join("; ")}`);
+      c.expect(ketikBernamaPilihan('<TeksAksi nama="status" label="x" />').length > 0 && ketikBernamaPilihan('<input name="scope" className="x" />').length > 0 && ketikBernamaPilihan('<input type="hidden" name="person" value="1" />').length === 0, "plant not caught: a typed field named after a choice");
       const tanpa = { ...nyata }; delete tanpa[acuan];
       c.expect(beda(tanpa).length > 0, "plant not caught: a listed mount that is gone");
-      return c.verdict("reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed; four plants are each red");
+      return c.verdict("reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed, and a typed field named person, scope or status in a mounting file is red; five plants are each red");
     },
   },
   {

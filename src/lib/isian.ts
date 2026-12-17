@@ -17,7 +17,7 @@
  * Pure over a minimal form shape, so the tests drive it with no browser.
  */
 
-export type Bidang = { name: string; type: string; value: string; checked?: boolean };
+export type Bidang = { name: string; type: string; value: string; checked?: boolean; options?: ArrayLike<{ value: string }> };
 export type Isian = { pemilik: string; nilai: Record<string, string> };
 
 export const KUNCI_ISIAN = "pintar:isian:";
@@ -105,6 +105,8 @@ export function pulihkanIsian(bidang: Bidang[], isian: Isian | null, pemilik: st
   for (const b of bidang) {
     if (!disimpan(b) || b.type === "hidden" || !(b.name in isian.nilai)) continue;
     const v = isian.nilai[b.name];
+    // a choice from a list comes back only if it is still one of the options the page drew (Sharon's condition for the eligible selects)
+    if (b.options && !Array.from(b.options).some((o) => o.value === v)) continue;
     if (b.type === "checkbox") b.checked = v === "on";
     else if (b.type === "radio") b.checked = b.value === v;
     else b.value = v;

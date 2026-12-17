@@ -87,6 +87,10 @@ export const generateMetadata = judulHalaman("/konfigurasi");
  * control when its behaviour exists.
  */
 
+/** the emergency stop's confirmation phrase is one fixed Indonesian token in both languages: under another language it is marked lang="id" so a screen reader says it as Indonesian (Daisy's ruling) */
+const FRASA_HENTI = "HENTIKAN SEKARANG";
+const tandaiFrasa = (teks: string, locale: string) => (locale === "id" || !teks.includes(FRASA_HENTI)
+  ? teks : teks.split(FRASA_HENTI).flatMap((bagian, i) => (i === 0 ? [bagian] : [<span key={i} lang="id">{FRASA_HENTI}</span>, bagian])));
 const short = (id: string | null | undefined) => (id ? id.slice(0, 8) : "—");
 // L4 (CR-85, investigation §E item 15): a name this reader cannot resolve shows the dash, never a fragment of an id
 const TANPA_NAMA = "\u2014";
@@ -1800,7 +1804,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                   </fieldset>
                   )}
                   <TeksAksi nama="alasan" label={sl("config.pemeliharaan.alasan")} kelasLabel={label} kelas={field} required maxLength={300} autoComplete="off" />
-                  <label className={label}>{sl("config.pemeliharaan.darurat.ketik")}
+                  <label className={label}>{tandaiFrasa(sl("config.pemeliharaan.darurat.ketik"), locale)}
                     <input name="konfirmasi" className={field} required autoComplete="off" pattern={KONFIRMASI_HENTIKAN} />
                   </label>
                   <div><TombolKirim className={bahaya} sibuk={s("tombol.memproses")}>{sl("config.pemeliharaan.darurat.tombol")}</TombolKirim></div>

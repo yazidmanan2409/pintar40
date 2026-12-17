@@ -1,7 +1,7 @@
 /**
- * AR-79 · S2a · THE WORDS (Daisy's ARS2A-KATA.md and alat/ars2a-harapan.json, 16 Dec 2026, 21 keys; lane-daisy-k1-prep, last S2a change 35089a86).
+ * AR-79 · S2a · THE WORDS (Daisy's ARS2A-KATA.md and alat/ars2a-harapan.json, 16-17 Dec 2026, 23 keys; lane-daisy-k1-prep, last S2a change fd7a2ea2).
  *
- *   S2A-W01  the 21 texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: «Menunggu Anda» for the waiting heading and the English counts written
+ *   S2A-W01  the 23 texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: «Menunggu Anda» for the waiting heading and the English counts written
  *            after their noun (never «1 results», never «{n} student(s)»); a plant changes one character of three texts and is red.
  */
 import { Checks, type SelfTest } from "./lib";
@@ -9,6 +9,9 @@ import { t, type HleEvent } from "../src/lib/hle";
 
 /** Daisy's expected text, as sent (ars2a-harapan.json): key → [id, en] */
 export const HARAPAN_2A: Record<string, [string, string]> = {
+  // Daisy's 17 Dec ruling (fd7a2ea2, 23 keys): the phrase is ONE fixed token in both languages; only the English sentence around it changes, the Indonesian is byte-identical
+  "config.pemeliharaan.darurat.ketik": ["Ketik HENTIKAN SEKARANG untuk mengonfirmasi", "Type HENTIKAN SEKARANG exactly as shown to confirm. The phrase is the same in Indonesian and English."],
+  "galat.maintenance_confirmation": ["Untuk menghentikan PINTAR seketika, pilih cakupan, tulis alasannya dan ketik HENTIKAN SEKARANG persis seperti itu.", "To stop PINTAR at once, choose the scope, write the reason and type HENTIKAN SEKARANG exactly as shown (the phrase is the same in both languages)."],
   "config.menunggu.judul": ["Menunggu Anda", "Waiting for you"],
   "staf.ubah.antrean_arti": ["Di {tempat} tidak akan ada lagi yang memutuskan. {n} keputusan yang menunggu tetap menunggu dan tidak dialihkan; tetapkan pemegang baru agar ada yang memutuskannya.", "At {tempat} no one will be left to decide. Waiting decisions: {n}. They keep waiting and are not passed on; name a new holder so someone decides them."],
   "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. Results at this school recalculated: {a}; certificates under review: {c}."],
@@ -51,13 +54,13 @@ export const s2aKataTests: SelfTest[] = [
       const c = new Checks();
       const beda = bedaDariHarapan2A(baca);
       c.expect(beda.length === 0, `texts that are not Daisy's: ${beda.join(", ")}`);
-      c.expect(Object.keys(HARAPAN_2A).length === 21, "the table is not Daisy's 21 keys");
+      c.expect(Object.keys(HARAPAN_2A).length === 23, "the table is not Daisy's 23 keys");
       for (const k of ["config.menunggu.judul", "koleksi.menampilkan", "kenaikan.murid.intro"]) {
         const tanam = (kk: string, l: "id" | "en") => baca(kk, l).replace(/e/, "E");
         c.expect(bedaDariHarapan2A((kk, l) => (kk === k ? tanam(kk, l) : baca(kk, l))).length > 0, `plant not caught: one character of ${k} changed`);
       }
       c.expect(!/\{n\} (?:students|attempts|results)\b|student\(s\)|class\(es\)|assessment\(s\)/.test(Object.values(HARAPAN_2A).map((v) => v[1]).join("\n")), "an English text still counts a noun by a bracketed plural");
-      return c.verdict("reads the copy table src/lib/hle.ts (the 21 texts, Indonesian and English, of Daisy's ARS2A words: «Menunggu Anda» and the English counts written after their noun, in the waiting list, the collection lines, the promotion screens, the maintenance stop and the key-correction notice) and finds each exactly the expected text; no English text counts a noun by a bracketed plural; three plants (one character of three texts changed) are each red");
+      return c.verdict("reads the copy table src/lib/hle.ts (the 23 texts, Indonesian and English, of Daisy's ARS2A words: «Menunggu Anda» and the English counts written after their noun, in the waiting list, the collection lines, the promotion screens, the maintenance stop and the key-correction notice) and finds each exactly the expected text; no English text counts a noun by a bracketed plural; three plants (one character of three texts changed) are each red");
     },
   },
 ];
