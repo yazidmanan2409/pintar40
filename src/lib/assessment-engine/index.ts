@@ -23,6 +23,7 @@
  * `@/lib/supabase/service`. That also leaves FABLE-01's F01-S03 rule — the
  * service-role client appears only under `src/app/api/` — exactly as written.
  */
+import { pesanTertutup } from "../pemeliharaan-kontrak";
 import {
   AI_PROVENANCE_FIELDS, ANSWER_KEY_FIELDS, LEARNER_ITEM_KEYS,
   type AssignmentEntry, type AssistanceLevel, type AssistanceState, type Delta,
@@ -60,9 +61,14 @@ export class EngineError extends Error {
   }
 }
 
+/** L2: the error the engine throws for a database error. Its message is CLOSED (see pesanTertutup): the database's text can carry what a person typed. Code and detail are the database's. */
+function galatDb(fn: string, db: NonNullable<Awaited<ReturnType<EngineClient["rpc"]>>["error"]>): EngineError {
+  return new EngineError(pesanTertutup(fn, db.message), db.code ?? null, db.details ?? null);
+}
+
 async function call(db: EngineClient, fn: string, args?: Record<string, unknown>): Promise<unknown> {
   const { data, error } = await db.rpc(fn, args ?? {});
-  if (error) throw new EngineError(error.message, error.code ?? null, error.details ?? null);
+  if (error) throw galatDb(fn, error);
   return data;
 }
 

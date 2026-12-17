@@ -201,7 +201,8 @@ aturanTests.push({
     c.expect(bolehGagal.size >= 3, `only ${bolehGagal.size} functions read as able to answer ok other than true: the reading is broken`);
     // engine's single helper throws on every database error, which makes a try's catch the refusal path
     const mesin = readFileSync(join(root, "src", "lib", "assessment-engine", "index.ts"), "utf8");
-    c.expect(/if \(error\) throw new EngineError/.test(mesin), "the engine's database helper no longer throws on an error: its callers' try is no guard");
+    // RESTATED, L2: the helper throws through galatDb(fn, error) (which builds the EngineError with the closed message); old: `if (error) throw new EngineError`. The meaning is unchanged: it throws on every database error.
+    c.expect(/if \(error\) throw galatDb\(fn, error\)/.test(mesin) && /new EngineError\(pesanTertutup\(fn, db\.message\)/.test(mesin), "the engine's database helper no longer throws on an error: its callers' try is no guard");
 
     let nPanggil = 0, nSukses = 0, nAksi = 0;
     for (const f of semuaSumber(join(root, "src"))) {

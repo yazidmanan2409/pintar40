@@ -9793,6 +9793,21 @@
       "id": "L1-A02",
       "runner": "static",
       "proves": "AR-79 L1 (the owner's usefulness rule; Sharon 20:23Z), selftest/l1-log.test.ts executes the shared log helpers on each class of failure with a canary in the database's message, a details string that is not a code token, the hint and an address in the Auth message: the line keeps the label, reference, function, code, constraint name, the detail only as a closed code token, and for Auth the status, code and class name in their closed shapes; and executes the real activation route in its three modes with stubbed clients: lines carry the mode and those fields, never the canary or the address, and no response carries them"
+    },
+    {
+      "id": "L2-M01",
+      "runner": "static",
+      "proves": "AR-79 L2 (Sharon's spec 9ccc560d), selftest/l2-pesan.test.ts executes the engine's call() on a stub client: a database error carrying a canary in its message, details and hint comes out as «my_learning_assignments failed» with its code and detail intact; PINTAR_DIHENTIKAN and PINTAR_PEMELIHARAAN under PT503 arrive and route as EMERGENCY and PLANNED, a message containing PASSED_IN_FORCE arrives as exactly that; and reads the source of every file under src: no file but pemeliharaan-kontrak.ts reads a contract token out of a message; two plants are red"
+    },
+    {
+      "id": "L2-M02",
+      "runner": "static",
+      "proves": "AR-79 L2, selftest/l2-pesan.test.ts executes mulaiAsesmen of src/app/belajar/actions.ts with only the framework and the client stubbed: a canary as penugasan makes no call to the database, throws nothing, logs nothing that carries it and goes back to its page; a valid-shaped id still starts a session once; and reads the source: the shape is checked before engine.startSession"
+    },
+    {
+      "id": "L2-M03",
+      "runner": "static",
+      "proves": "AR-79 L2, selftest/l2-pesan.test.ts reads the source of every file under src: the allow-list of L1-N01 is empty, the engine's database helper does not throw the database's message (a plant that puts the throw back is red), and every page under src/app/belajar/[tugas]/ that hands the address segment to an engine function calls tugasSaya before it (a plant moves the guard after the call and is red)"
     }
   ]
 }

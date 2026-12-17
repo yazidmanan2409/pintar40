@@ -253,7 +253,8 @@ export const arcL166KataTests: SelfTest[] = [
       c.expect(!/if \(state\.post_status === "FINALIZED" && !sekaliLagi && !ulang\) redirect\(/.test(peng), "/penguasaan still redirects a finished sitting before asking whether it is a pass in force");
       const aksi = baca("src/app/belajar/actions.ts");
       const mulai = aksi.slice(aksi.indexOf("export async function mulaiAsesmen("), aksi.indexOf("export async function mulaiAsesmen(") + 4000);
-      c.expect(/PASSED_IN_FORCE[\s\S]{0,160}redirect\(kembali\)/.test(mulai), "the start action does not send a PASSED_IN_FORCE refusal back to the page (a stale «Mulai» would show an error)");
+      // RESTATED, L2: the token is read through the one constant PESAN_LULUS of pemeliharaan-kontrak.ts (whose value is PASSED_IN_FORCE), against the closed message; old: a regex on the message text
+      c.expect(/PESAN_LULUS[\s\S]{0,160}redirect\(kembali\)/.test(mulai) && /export const PESAN_LULUS = "PASSED_IN_FORCE"/.test(baca("src/lib/pemeliharaan-kontrak.ts")), "the start action does not send a PASSED_IN_FORCE refusal back to the page (a stale «Mulai» would show an error)");
       return c.verdict("Daisy's after-pass words word for word; /penguasaan draws SudahLulus on the database's PASSED_IN_FORCE with focus on its heading, the lessons first and the result second, and no start of any kind (plant caught); a stale «Mulai» lands on the same state");
     },
   },
