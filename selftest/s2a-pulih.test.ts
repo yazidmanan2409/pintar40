@@ -17,7 +17,7 @@ import { Checks, type SelfTest } from "./lib";
 
 type Bidang = { name: string; type: string; value: string; checked?: boolean };
 type Mod = {
-  PULIH: string[]; TIDAK_PULIH: string[]; TIDAK_DIPULIHKAN: RegExp;
+  ID_PENCOCOK: string[]; PULIH: string[]; TIDAK_PULIH: string[]; TIDAK_DIPULIHKAN: RegExp;
   isianDari: (b: Bidang[], p: string) => { pemilik: string; nilai: Record<string, string> };
   pulihkanIsian: (b: Bidang[], i: unknown, p: string) => number;
 };
@@ -46,6 +46,26 @@ export function namaBidang(root: string): Set<string> {
   };
   jalan(join(root, "src", "app")); jalan(join(root, "src", "components"));
   return hasil;
+}
+
+/** the matching ids that no form draws as a hidden input: a stale entry widens what a restore may keep */
+export function idPencocokBasi(daftar: readonly string[], root: string): string[] {
+  const tersembunyi = new Set<string>();
+  const jalan = (d: string) => {
+    for (const n of readdirSync(d)) {
+      const p = join(d, n);
+      if (statSync(p).isDirectory()) jalan(p);
+      else if (n.endsWith(".tsx")) {
+        for (const t of readFileSync(p, "utf8").matchAll(/<input\b[^>]*>/g)) {
+          if (!/type="hidden"/.test(t[0])) continue;
+          const nm = /\bname="([A-Za-z_][A-Za-z0-9_]*)"/.exec(t[0])?.[1];
+          if (nm) tersembunyi.add(nm);
+        }
+      }
+    }
+  };
+  jalan(join(root, "src", "app")); jalan(join(root, "src", "components"));
+  return daftar.filter((n) => !tersembunyi.has(n));
 }
 
 /** the problems of the classification, as text */
@@ -261,11 +281,13 @@ export const s2aPulihTests: SelfTest[] = [
       c.expect(periksaKlasifikasi(nama, [...m.PULIH, m.TIDAK_PULIH[0]!], m.TIDAK_PULIH, m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a name listed in both");
       c.expect(periksaKlasifikasi(nama, [...m.PULIH, "pin"], m.TIDAK_PULIH.filter((n) => n !== "pin"), m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a PIN declared eligible");
       c.expect(periksaKlasifikasi(nama, [...m.PULIH, "konfirmasi"], m.TIDAK_PULIH.filter((n) => n !== "konfirmasi"), m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a confirmation declared eligible");
+      c.expect(idPencocokBasi(m.ID_PENCOCOK, repoRoot).length === 0, `ID_PENCOCOK names no hidden input draws: ${idPencocokBasi(m.ID_PENCOCOK, repoRoot).join(", ")}`);
+      c.expect(idPencocokBasi([...m.ID_PENCOCOK, "sudah_tidak_ada"], repoRoot).length === 1, "plant not caught: a stale matching id");
       c.expect(periksaKlasifikasi(nama, m.PULIH, [...m.TIDAK_PULIH, "sudah_tidak_ada"], m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a stale entry");
       for (const wajib of ["pin", "password", "konfirmasi", "konfirmasi_admin", "yakin", "pid", "kode", "username", "email", "kartu", "token", "rahasia", "secret"]) {
         c.expect(m.TIDAK_DIPULIHKAN.test(wajib) && !m.PULIH.includes(wajib), `${wajib} must be never-restore and not eligible`);
       }
-      return c.verdict("reads every literal field name drawn in src/app and src/components (input, select, textarea and the form components; an icon's or form's name is not a field) and the two lists of src/lib/isian.ts: each name is declared eligible (PULIH) or not eligible (TIDAK_PULIH), none in both, none eligible that matches the never-restore pattern (PIN, password, confirmation, identifier, one-time code), none listed that no form draws; five plants (a new unclassified field, a name in both lists, a PIN and a confirmation declared eligible, a stale entry) are each red");
+      return c.verdict("reads every literal field name drawn in src/app and src/components (input, select, textarea and the form components; an icon's or form's name is not a field) and the two lists of src/lib/isian.ts: each name is declared eligible (PULIH) or not eligible (TIDAK_PULIH), none in both, none eligible that matches the never-restore pattern (PIN, password, confirmation, identifier, one-time code), none listed that no form draws; five plants (a new unclassified field, a name in both lists, a PIN and a confirmation declared eligible, a stale entry) are each red, and every matching id of ID_PENCOCOK is drawn by some hidden input (a stale matching id is red)");
     },
   },
   {
