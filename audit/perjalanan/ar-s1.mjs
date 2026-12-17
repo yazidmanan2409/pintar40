@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], rol: [], rol2: [], rol3: [], rol4: [], kt0: [], pd1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kt1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pem3: [], izin: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], s2bp: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], rol: [], rol2: [], rol3: [], rol4: [], kt0: [], pd1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kt1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pem3: [], izin: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -803,6 +803,26 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       data("refusals", res); const h = hakim(res);
       P.nyatakan("S2A-PD-KB-ALASAN", "no reason: the REASON field says it in this row only; the kind kept; the other row has no mark", h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus) && res.every((x) => (x.invalid ?? []).some((i) => i.el.includes("alasan")) && x.nilai.jenis !== "" && x.baris.filter((b) => b.k !== 1).every((b) => b.invalid === 0)), { h, refusals: ringkas(res).map((x, q) => ({ ...x, baris: res[q].baris })) });
     });
+  }
+  if (BAGIAN === "s2bp") {
+    // S2b read-only probe: for each persona, entry pages and the pages they link to inside S2b's routes; forms, buttons, links, texts. No press.
+    const MASUK = ["/pendataan", "/aktivasi", "/pimpinan", "/dekan/ringkasan"];
+    const POLA = /^\/(pendataan|aktivasi|pimpinan|dekan)(\/|$|\?)/;
+    const orang = (process.env.AUDIT_S2B_AKUN ?? "smp.admin,smp.kepala,smp.wakasek,w18.dekan,w14.admin,smp.guru8a").split(",");
+    for (const akun of orang) {
+      if (!D[akun]) { P.nyatakan("S2BP-" + akun, "persona exists", true, { tidak_ada: true }); continue; }
+      await keluar(j).catch(() => {}); await masuk(j, akun, tunggu);
+      const lihat = new Set(); const antri = [...MASUK];
+      while (antri.length && lihat.size < 14) {
+        const u = antri.shift(); if (lihat.has(u)) continue; lihat.add(u);
+        await j.langkah("S2BP-" + akun + "-" + u.replace(/[^a-z0-9]+/gi, "_").slice(0, 60), akun + " " + u, async () => {
+          await ke(u);
+          const r = await j.page.evaluate(() => ({ url: location.pathname + location.search, h1: document.querySelector("h1")?.textContent ?? null, forms: [...document.querySelectorAll("main form")].map((f) => ({ id: f.id.slice(0, 40), nv: f.noValidate, bidang: [...f.querySelectorAll("input,select,textarea")].map((x) => `${x.tagName.toLowerCase()}[${x.type},${x.name}${x.required ? ",req" : ""}${x.type === "hidden" ? ",v=" + (x.value ?? "").slice(0, 14) : ""}]`).slice(0, 14), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30)) })).slice(0, 25), nTombol: document.querySelectorAll("main button").length, links: [...new Set([...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href") ?? ""))].filter((h) => h.startsWith("/")).slice(0, 40), teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(0, 700) }));
+          for (const h of r.links) { const p = h.split("#")[0]; if (POLA.test(p) && !lihat.has(p) && !antri.includes(p) && antri.length < 30) antri.push(p); }
+          P.nyatakan("S2BP-" + akun + "-" + u.replace(/[^a-z0-9]+/gi, "_").slice(0, 60), "probe", true, r);
+        });
+      }
+    }
   }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
