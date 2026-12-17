@@ -55,18 +55,12 @@ Of the 130 scope lines:
    - the first deployment's size (Q3);
    - the legal and data-protection gate (Q4);
    - PINTAR standard content (Q7).
-4. **#150, with your steps:**
-   - the staging pooler value and O2;
-   - then O3 to O8;
-   - custodian B;
-   - the production rulings (§8).
+4. **#150, with your steps:** Status is held in the restricted repository.
 5. **The release conditions (§10):**
    - the upgrade rehearsed from 111;
    - L1 at the chosen tier;
-   - break-glass;
    - the production email settings;
    - support named;
-   - key escrow;
    - the release itself;
    - then 3–5 educators, then the pilot of 20–30.
 
@@ -272,65 +266,7 @@ Daisy never reinterprets product behaviour. A design question that needs a produ
 
 ## 8. #150: disaster recovery and backup readiness
 
-**Verdict: NOT PASS, accepted (D-104(a), D-105(a)).** On 6 Oct the Second Eye's checkpoint was **GREEN to proceed from
-engineering proof into owner-controlled infrastructure setup** (D-111): not #150 PASS, not PRODUCTION READY.
-
-**What #150 gates:**
-- **Production Ready:** #150 is a hard gate for it; it does not gate staging human acceptance (D-104(d)).
-- **What PASS needs (D-106):** B3, B4, B5, B8 and B9 implemented and proven.
-- **The production watch (B7):** switched on at the release gate.
-- **Second administrators (B6):** in place before real-school production use.
-- **Production backups and escrow:** none before R1 and R2 are held by two separate custodians who have each proven possession (D-109(c), D-111(b)).
-
-| Item | What | Status | Evidence | Next, and who |
-|---|---|---|---|---|
-| Pre-O3 (1) | The staging session-pooler proof, with the owner's dashboard value | **WAITING: OWNER** | `staging-backup-path.yml` 37414154468 stopped at step 1; input accepted since `df7c170` | Owner: staging → Connect → Session pooler host, port, user (no password); coordinator reruns |
-| Pre-O3 (2) | O2: C1 created; the run says `ISOLATED` | **WAITING: OWNER** | WP-A `e6cb045`, CI 37401454517 | Owner O2; coordinator runs `recovery-facts` |
-| G1 Part 1 / B2 | Production's backups seen | DONE | 7 physical backups, latest 05 Oct 19:24 UTC, PITR off | — |
-| G2 / B1 | Hosted native restore of staging | DONE | 24/24, 157 tables identical, 8 min 03 s, copy deleted | — |
-| G5 | The deploy never silently replaces the two durable secrets | BUILT, PROVEN ON STAND-INS | `b4bd543`; DR-S01–S03 | Fingerprints recorded at the next production deploy |
-| G6 | No production migration without a COMPLETED backup ≤ 26 h | BUILT, PROVEN ON STAND-INS | `870fdac`; rewired to C1 `e6cb045` | Owner O2; until then every production apply is refused |
-| G7 | Readiness check names restore drift | DONE | DR-D01; rehearsal 37389380945 | — |
-| G8 | RPO recorded: 24 h, provisional, no PITR | DONE | D-103 | Revisit per D-103(c) |
-| G10 / B7 | Outside watch on production | BUILT; switched off | `7ffbacc`, `babafd5`; run 37391618155 | Owner switches on at O10 (the release gate) |
-| B3 / WP-A | C1, the backups-read token, isolated | BUILT, PROVEN ON STAND-INS | `e6cb045` | Owner O2 |
-| B4 + B9 / WP-B | Off-platform database backup and Storage files; `pintar_backup` | BUILT, PROVEN ON STAND-INS; migration 162 on staging only | CI 37409454539, 37412506567; `staging.yml` 37414019844 | Pooler proof, then O3–O6, then the first staging run and drill |
-| B5 | Durable-secret escrow, dual-recipient (D-107 D8: no offline plaintext copy) | BUILT, PROVEN ON STAND-INS | DR-S01–S03, DR-S10 | O3, O4, R2, both proofs, then O7 |
-| B8 / WP-C | Reconstruction in a new environment (runbook, rehearsal workflow, functional checks F1–F4) | BUILT, PROVEN ON STAND-INS | WP-C.1 `f49280e` CI 37421222152; WP-C.2 `9631bf6` CI 37425505226; D-113 | O8 rehearsal |
-| B6 / WP-D | Second administrators; custodian B | NOT STARTED | no `RECOVERY-AUTHORITY.md` | Owner O9 |
-| O3 | AWS account, stack, writer/reader keys, environments | NOT STARTED (prepared) | OWNER-INSTRUCTIONS | Owner, after both pre-O3 items |
-| O4 | Key ceremony: R1 (custodian A), R3; later R2 | NOT STARTED | `custody.json` proofs null | Owner; custodian B |
-| O5 | Supabase Storage S3 keys | NOT STARTED | — | Owner |
-| O6 | `pintar_backup` passwords | NOT STARTED | — | Owner, then the coordinator's `credential set` |
-| O7 | First escrow | NOT STARTED | needs fingerprints and both proofs | Owner approves |
-| O8 | Staging copy for the rehearsal, C10, teardown | NOT STARTED (prepared) | OWNER-INSTRUCTIONS O8 | Owner, after the first staging bundle |
-| O9 | Name custodian B; second administrators | NOT STARTED | `custody.json` R2 custodian null | Owner |
-| O10 | Switch the watch on | NOT STARTED | — | Owner, at Production Ready |
-| O11 | Privacy-notice line on backup retention (≤ 12 months) | UNVERIFIED | — | Owner or legal, before real-school use |
-| O12 | Quarterly possession check | NOT STARTED | — | Custodians A and B |
-| Provider question | Ask Supabase about restricting `supautils` | WAITING: OWNER (non-blocking) | D-108(e), D-109(f) | Owner's support ticket |
-| Production rulings | Migration 162, its extension baseline and C2 on production | NOT STARTED (separate ruling) | `extension-baseline.json` production null | Owner, at §7 step 7 of the index |
-
-**The order to #150 PASS** (`EVIDENCE-INDEX-150.md` §7; each step reported before the next):
-1. Both pre-O3 items green.
-2. O3.
-3. O4 (R1, R3).
-4. O5.
-5. O6 (staging).
-6. The first staging backup green, a planted failure red, a staging drill green.
-7. Custodian B named, R2 made, both possession proofs.
-8. The production rulings (162, the baseline, C2), the fingerprints recorded, and O7: escrow plus a production backup to R1 and R2.
-9. The O8 rehearsal.
-10. The final #150 report against D-106.
-
-After PASS: O10 at the release gate. B6 before real-school use.
-
-**Open on #150 (for the owner):**
-- **The freeze:** do #150 owner actions proceed during the D-117 freeze? Recommended:
-  - owner actions outside PINTAR go ahead (the AWS account, naming custodian B, the pooler value);
-  - anything that writes to staging or `main` waits until Dr Gladys signs off (`credential set`, committed keys or proofs).
-- **When migration 162 reaches production** is not reconciled: the closure plan says "at the release"; the index says "by separate ruling at step 7".
-- **The PASS criteria** are labelled "proposed … for confirmation" (CLOSURE-PLAN :559); no ruling confirms them yet.
+Status is held in the restricted repository.
 
 ## 9. The release checklist, v2.7 (engineering detail)
 
@@ -360,7 +296,7 @@ The 84 P0 rows are engineering detail, not the readiness measure (D-084). The fu
 | **Media, out of scope for the first testing phases (D-050)** | STU-11 (P0), ADM-10 (P0), X-07 (P0) | PARTIAL: the text half PASS; the media half is not tested |
 | **Capacity: the owner's compute decision and the forwarding key (D-089)** | CAP-01 (P0) N-T · CAP-02 (P0) FAIL (Micro misses D-031 at 1,000) · CAP-07 (P0) PARTIAL · CAP-08 (P0) PARTIAL · CAP-09 (P1) PARTIAL | — |
 | **Capacity, onboarding stages** | CAP-03, CAP-04, CAP-05, CAP-06 N-T · CAP-10 N-I (paging, BOB-13) | later cohorts |
-| **Release day** | REL-02 FAIL (until every P0 passes) · REL-08 PARTIAL (production settings and send) · REL-09 NOT VERIFIED (key escrow, #150 B5) · REL-13 PARTIAL (support named; the in-app report not walked in a browser) · REL-12 N/A | owner, release |
+| **Release day** | REL-02 FAIL (until every P0 passes) · REL-08 PARTIAL (production settings and send) · REL-09: Status is held in the restricted repository. · REL-13 PARTIAL (support named; the in-app report not walked in a browser) · REL-12 N/A | owner, release |
 | **The UI lane (after D-117's review and Daisy's gate)** | ADM-18 PARTIAL (printed-sheet layout; revocation screen) · ADM-08 and U-RECOVER PARTIAL (correcting a wrong email) · EDU-11 N-I (deadline extension) · DEA-04 PARTIAL (briefings) · U-EMPTY PARTIAL ('(0/5)' cards) | Daisy |
 | **A ruling first** | EDU-10 PARTIAL: where an Uji Cepat score appears is not decided | owner |
 | **Not yet walked in a browser** | SYS-07 N-T (the audit reader) · STU-08 N-T (pause and resume) · EDU-13 N-T · ADM-17 N-T (report templates) · SYS-02 PARTIAL · SYS-05 PARTIAL (a PINTAR chapter end to end, M6 against D-029) | coordinator, after the freeze |
@@ -372,7 +308,7 @@ The 84 P0 rows are engineering detail, not the readiness measure (D-084). The fu
 **v2.7 changes (6 Oct):**
 - **Status pinned** to the walkthrough specimen (`12b480b`, application code = `3a7501b`, CI 37430770665) and to today's full Golden School walk.
 - **Evidence refreshed** on X-09, DEA-05, ADM-18 and REL-08.
-- **REL-09** read against D-107 D8: escrow, not an offline plaintext copy.
+- **REL-09:** Status is held in the restricted repository.
 - **REL-12** notes Phase 6.
 - **No status changed.**
 
@@ -393,7 +329,7 @@ database was not read for this report). `main` is 54 migrations ahead.
 | P8 | The existing-staff transition rehearsed; the sole production admin's break-glass tested (D-054(e)) | NOT DONE | — |
 | P9 | Password sign-in released only with working recovery (D-058(b)) | READY ON STAGING | Gates 4 and 5 walked (GS-21) |
 | P10 | Every email meets the standard (D-079(f)) | PARTIAL | PINTAR's own emails land on staging; production send and SPF/DKIM/DMARC not read (REL-08) |
-| P11 | The production keys have verified recovery copies (D-066, as D-107 D8 restates it: dual-recipient escrow) | NOT DONE | #150 B5, O7 (REL-09) |
+| P11 | Recovery of the production keys | Status is held in the restricted repository. | #150 B5, O7 (REL-09) |
 | P12 | #150 PASS | NOT PASS | §8 |
 | P13 | Release-day rows: REL-02 (every P0 PASS, zero operator steps), REL-08, REL-09, REL-13 (support named, same-day answer) | OPEN | §9 |
 | P14 | Legal and data-protection gate before real external student data | OPEN | D-117(m); the privacy-notice line (O11); content licensing (D-112(c)) |
@@ -465,7 +401,7 @@ database was not read for this report). `main` is 54 migrations ahead.
 | A3 | Walk Daisy's J1–J7; the table-stripe test on three real school displays | Daisy's gate |
 | A4 | The staging session-pooler host, port and user; O2 (C1) | #150's pre-O3 items |
 | A5 | O3 to O8 for #150, one at a time, each reported first | #150 |
-| A6 | Name custodian B; R2 and both possession proofs | Any production backup or escrow |
+| A6 | Status is held in the restricted repository. | Any production backup |
 | A7 | A second SYSTEM_ADMIN; second administrators for Supabase, Vercel, GitHub, DNS, mail and AWS (SYS-08, O9) | Real-school use |
 | A8 | IP forwarding and the forwarding key; Auth limits (BOB-12's staging acceptance) | CAP-01 |
 | A9 | Production SMTP password and Gate 8 production Auth settings; a production send to the M6 inboxes | REL-08 |
@@ -498,7 +434,7 @@ database was not read for this report). `main` is 54 migrations ahead.
 | Staging database and sign-in (migrations, the sign-in boundary, email sender, identity settings) | GREEN | `staging.yml` 37437241796 (re-run after Supabase's Management API outage, HTTP 500 "FGA Authentication Error", which failed 37432544176's Auth steps; nothing changed then) |
 | Production watch | Built; **off** until the release (O10) | 37391618155 green when dispatched; scheduled runs skip while `PINTAR_PRODUCTION_WATCH` is off |
 | Actions spend (D-090, D-091) | **RED** | The check reported, against a 600 budget: 3 Oct 680; 4 Oct 736; 5 Oct 4,194 (re-run 37440187720). **The measure overstates:** it counts jobs that never got a runner. On 5 Oct, 77 such jobs made up about 1,680 of its 3,730 CI minutes. The rebuilt monitor (D-119, run 37447493370) reads 5 Oct as compute 1,992 · queue 2,524 · estimated billable 2,322 minutes, mostly 16 CI runs at about 120 minutes each (35 jobs). Root cause and fix: closure register CR-64, CR-65 |
-| Backups off-platform | Built; **off** (`PINTAR_OFFSITE_BACKUP`) until #150's owner steps | `backup-offsite.yml` never run |
+| Backups off-platform | Status is held in the restricted repository. | |
 | Restore drill | Built; next scheduled 2 Nov; needs O3 | `restore-drill.yml` never run |
 | Key-possession check | Built; quarterly | never run |
 
@@ -510,12 +446,12 @@ database was not read for this report). `main` is 54 migrations ahead.
 3. **The findings list (checklist §14)** still showed B4, B5, B6, M5, M7 and Capacity as open on 24 Sep wording. It is now current, with the evidence.
 4. **ADM-19** was PASS on the evidence of the class move (M9); the transfer it checks has never been walked. **PASS → PARTIAL** (P2).
 5. **STU-01** still said students sign in by email link (retired by M2), **STU-19** still had the 60-minute idle rule (replaced by T1 and Gate 6), and **REL-01 and REL-03** cited 8dd506a and 143 migrations. All brought to current evidence.
-6. **REL-09** asked for an offline copy of the production keys; D-107 D8 replaced that with dual-recipient escrow. Annotated; the check's wording is kept.
+6. **REL-09:** Status is held in the restricted repository.
 7. **The checklist's verdict** credited the forwarding key to D-089; it is D-092(c). **CAP-01** said "no load harness or staging project yet". Both corrected.
 8. **#150's documents:**
    - the closure plan still had `readiness.txt` (dropped by D-108(d)), staging recipients "R1, R2, R3" (R1 and R3 until R2 exists), and no WP-C progress;
    - the evidence index's scope and CI table stopped before WP-C;
-   - the owner's order left out custodian B and the production rulings;
+   - the owner's order left out an item and the production rulings;
    - the 5 Oct review carried superseded statements with no note.
 
    All corrected or annotated.
@@ -695,7 +631,7 @@ TESTED cites `selftest/manifest.json` entries (595, CI 37430770665) or the named
 | J8.4 | The frozen certificate design | NOT BUILT | DAISY-36 open | The number format conflicts with D-080(2) (Q1) |
 | J8.5 | Template and revocation; numbers never collide | BUILT | ADM18-K01, ADM18-K02; GS-18 00001–00003 | Revocation has no screen; printed layout open |
 | J8.6 | Anonymous verification; private not-found | JP | GS-19 V1, V2 | Two of three tokens read from the record |
-| J8.7 | Production keys with dual-recipient escrow | BUILT | G5 DR-S01–S03; escrow DR-S10 | REL-09; R1/R2 custody (O3, O4, O7) |
+| J8.7 | Production keys, recovery copies | BUILT | G5 DR-S01–S03; DR-S10 | REL-09 |
 | J8.8 | Profile photo on the profile only | NOT BUILT | No screen; the issuer no longer reads the photo | — |
 | **J9** | **Educator as learner** | | | |
 | J9.1 | Professional-learning places; materials never cross | TESTED | BOB43-D01; audit C12b, C12i (37366709177) | Not a Golden School journey |
