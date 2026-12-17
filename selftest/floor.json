@@ -1,0 +1,13 @@
+{
+  "floor": {
+    "app": 138,
+    "db": 531,
+    "static": 1211
+  },
+  "other": {
+    "plants": 195,
+    "redcase": 36,
+    "selftest-db": 187
+  },
+  "removed": []
+}

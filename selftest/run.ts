@@ -28,6 +28,7 @@ import { appTests } from "./app.test";
 import { BUILD_DIR, ensureFreshBuild } from "./build-identity";
 import { contextFor, selectionNeedsBuild, type Context, type Facility, type SelfTest, type Verdict } from "./lib";
 import { catat, kini, sejak } from "./waktu";
+import { bacaAsal, bacaFloor, periksaFloor, type Hitung } from "./floor";
 
 type ManifestTest = { id: string; runner: "db" | "static" | "app"; proves: string; skip_justification?: string };
 type Manifest = { contract: string; version: number; phase: string; tests: ManifestTest[] };
@@ -1790,6 +1791,29 @@ async function main() {
     } else if (o.status === "PASS") passed++;
     else failed++;
     log(`${t.id.padEnd(11)} ${status.padEnd(7)} ${o.detail}${o.status === "SKIP" && t.skip_justification ? ` — justification: ${t.skip_justification}` : ""}`);
+  }
+  // THE FLOOR (guard unit, Part C): a runner that lost tests, or ran none, is a failure, not a green. A whole run only: a targeted run has no floor to meet.
+  if (!only) {
+    const hitung: Hitung = {};
+    for (const t of manifest.tests) {
+      const o = reported.get(t.id);
+      const h = (hitung[t.runner] ??= { executed: 0, skipped: 0 });
+      if (o?.status === "SKIP") h.skipped++; else if (o) h.executed++;
+    }
+    for (const r of new Set(manifest.tests.map((t) => t.runner))) hitung[r] ??= { executed: 0, skipped: 0 };
+    const sekarang = bacaFloor(repoRoot);
+    problems.push(...periksaFloor(hitung, sekarang, !acceptJustifiedSkips));
+    // a floor that FELL against main's needs one reasoned removal per lost test (read when main's copy can be had: a clone with the main branch)
+    const git = (...a: string[]) => spawnSync("git", a, { cwd: repoRoot, encoding: "utf8" });
+    const ketat = process.env.CI === "true" || args.has("--strict");
+    // CI's checkout is shallow and has no origin/main: under strict mode ask the remote for main's tip (no workflow change needed); a local clone only reads the ref it has
+    let titik = "origin/main";
+    if (git("rev-parse", "--verify", "-q", "origin/main").status !== 0 && ketat && git("fetch", "-q", "--depth=1", "origin", "main").status === 0) titik = "FETCH_HEAD";
+    const refAda = git("rev-parse", "--verify", "-q", titik).status === 0;
+    const lalu = git("show", `${titik}:selftest/floor.json`);
+    const asal = bacaAsal({ status: lalu.status, stdout: lalu.stdout ?? "", refAda }, sekarang, ketat);
+    problems.push(...asal.salah);
+    if (asal.catatan) log(asal.catatan);
   }
   for (const p of problems) log(`CONTRACT    FAIL    ${p}`);
 

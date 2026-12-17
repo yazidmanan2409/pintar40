@@ -206,6 +206,7 @@ import { rilis40Tests } from "./rilis40.test";
 import { ciwasteTests } from "./ciwaste.test";
 import { ciProofTests } from "./ciproof.test";
 import { secguardTests } from "./secguard.test";
+import { guardUnitTests } from "./guard-unit.test";
 import { cr91Tests } from "./cr91.test";
 import { ux2Tests } from "./ux2.test";
 import { tanggalTests } from "./tanggal.test";
@@ -2474,6 +2475,7 @@ export const staticTests: SelfTest[] = [
   ...ciwasteTests,
   ...ciProofTests,
   ...secguardTests,
+  ...guardUnitTests,
   ...apiTests,
   ...cr91Tests,
   ...ux2Tests,

@@ -15,6 +15,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { PANGGILAN, PESAN_DB } from "./s1-nolog.test";
+import { periksaIkatan } from "./ikatan";
 
 /**
  * the files allowed to THROW a message, with their owner (Sharon 20:22Z): EMPTY since L2 (the engine's thrown message is closed); it can only stay empty,
@@ -169,7 +170,7 @@ export const l1LogTests: SelfTest[] = [
       c.expect(JSON.stringify(PENGECUALIAN) === "{}", "the allow-list is not empty: a file may not throw a database message (L2 closed the engine's)");
       const berkas = bacaSrc(repoRoot);
       c.expect(Object.keys(berkas).length > 300, `the read found only ${Object.keys(berkas).length} files under src: it is not the whole app`);
-      const nyata = periksaPesan(berkas);
+      const nyata = [...periksaPesan(berkas), ...periksaIkatan(berkas)]; // guard unit, Part E: the bare-object rule by binding (selftest/ikatan.ts), whatever the name
       c.expect(nyata.length === 0, nyata.join("; "));
       if (nyata.length > 0) return c.verdict("");
       for (const f of BERKAS_UBAH) {
