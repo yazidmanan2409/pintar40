@@ -203,7 +203,7 @@ The files were selected because they are under `docs/reports/`, or under `docs/c
 | `docs/reports/PINTAR-4.0-PROJECT-REALITY-AUDIT-2026-10-01.md` | 2026-10-01 | 2026-10-01 | 0 | Project reality audit |
 | `docs/reports/PINTAR-4.0-CONVERGENCE-REVIEW-2026-10-01.md` | 2026-10-01 | 2026-10-01 | 0 | Convergence review |
 | `docs/reports/PINTAR-4.0-EFFICIENCY-AUDIT-2026-10-02.md` | 2026-10-02 | 2026-10-02 | 0 | Whole-system efficiency audit (D-090, D-091) |
-| `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md` | — | 2026-10-06 | — | #150 backup/DR review. **Verdict NOT PASS** (B1–B7 with the owner) [from facts] |
+| a document held in the restricted repository | — | 2026-10-06 | — | #150 backup/DR review. **Verdict NOT PASS** (B1–B7 with the owner) [from facts] |
 | `docs/coordination/reviews/D-101-RECOVERY-AUTHORITY-CONFORMANCE.md` | 2026-10-05 | 2026-10-05 | 0 | D-101 conformance review |
 | `docs/reports/ARCHITECTURE-HORIZON-REVIEW-2026-09-29.md` | 2026-09-29 | 2026-09-29 | 2 | Architecture horizon review |
 | `docs/reports/POST-LOGIN-60S-UX-REVIEW-2026-09-29.md` | 2026-09-29 | 2026-09-29 | 1 | Post-login UX review (source of D-061) |

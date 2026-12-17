@@ -179,5 +179,5 @@ The stress test is an **architecture-level** verdict made before any code existe
 - Identity: `docs/coordination/auth/IDENTITY-4.0.md` (C1–C18, Gates 0–8).
 - Journeys: `docs/recovery/PINTAR-4.0-HUMAN-JOURNEY-AND-REALITY-SCENARIO-CATALOGUE-2026-10-01.md`, `docs/recovery/GOLDEN-SCHOOL-CONTRACT.md`, `docs/recovery/JOURNEY-LOG.md`.
 - Closure: `docs/reports/PINTAR-4.0-CLOSURE-REGISTER-2026-10-06.md` (CR-01…CR-94), L1–L4 reports, `docs/reports/PINTAR-4.0-MORNING-HANDOFF-2026-10-08.md`.
-- Backup and DR: `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md` (NOT PASS, D-104), `docs/recovery/CLOSURE-PLAN-150.md`, `docs/recovery/EVIDENCE-INDEX-150.md`, `docs/recovery/RUNBOOK-NATIVE-RESTORE.md`.
+- Backup and DR: a document held in the restricted repository (NOT PASS, D-104), a document held in the restricted repository, `docs/recovery/EVIDENCE-INDEX-150.md`, `docs/recovery/RUNBOOK-NATIVE-RESTORE.md`.
 - History and traceability: `08-HISTORY-AND-TRACEABILITY.md` (this folder).

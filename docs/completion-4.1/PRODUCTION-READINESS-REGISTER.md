@@ -35,14 +35,14 @@ UNKNOWN (needs the owner or a read).
 | PR-1 | **Legal and consent** (UU PDP, PSE registration, controller and processor, parental consent, content rights, the AI policy) | Questions drafted for counsel | W9.11: "BLOCKED: external dependency" | **GAP** | Engage counsel on the W9.11 list; scope it to the first intended use (an adult pilot needs less than children's data) | Owner + counsel | Counsel's written answers, mapped to product changes |
 | PR-2 | **Retention and deletion (R-2)**, including the backup retention line (O11) and a restore resurrecting deleted data (M-2) | Designs and Sharon's D-R2 recommendation | Planning audit; W9.11 | **GAP** (an owner decision) | Decide R-2 per evidence type, with counsel | Owner; Sharon drafts | R-2 ruled; the product matches it |
 | PR-3 | **Transfer consent (OD-9)** | A transfer flow; consent is sent as `{}` | **Verified:** `konfigurasi/actions.ts:83,132` | **GAP** (a policy decision) | Rule on OD-9; then a small form change | Owner; Sharon | OD-9 ruled; the consent is recorded |
-> **Owner, 1 Dec: the backup and recovery safeguards (PR-4, PR-5, PR-6 and PR-27) are built and SWITCHED OFF.** They stay visible here as production-readiness conditions until each is switched on and its switch-on test passes. **Documenting that a job exists is never confirmation that it operates.**
+> **Status of the backup and recovery safeguards (PR-4, PR-5, PR-6 and PR-27) is held in the restricted repository.** **Documenting that a job exists is never confirmation that it operates.**
 
-| PR-4 | **The production watch** (hourly, read-only) | `production-watch.yml`, gated on `vars.PINTAR_PRODUCTION_WATCH == 'on'` | **Verified (GitHub run history):** runs 184–186 on 17–18 Nov all *skipped* | **EXISTS-OFF** | Switch it on (one repository variable), then make it fail once on purpose and see the alert | Owner (the variable) | One deliberate failure raises the alert |
-| PR-5 | **Off-site encrypted backup** (daily, 03:00 WIB, fails closed) | `backup-offsite.yml`, gated on `vars.PINTAR_OFFSITE_BACKUP == 'on'` and a bucket | **Verified:** runs 41–43 (15–18 Nov) all *skipped* | **EXISTS-OFF** | Switch it on once the bucket and recipients are confirmed. Its retention must agree with R-2 | Owner | One scheduled backup lands, encrypted, and its size is reported |
-| PR-6 | **The monthly restore drill** | `restore-drill.yml`, gated on `vars.PINTAR_RECOVERY_DRILL == 'on'` | **Verified:** its only scheduled run (2 Nov) was *skipped* | **EXISTS-OFF** | Switch it on after PR-5 | Owner | One drill restores the newest backup and passes the posture checks |
-| PR-7 | **Restore of the database** | A native restore rehearsed (8 min 03 s on staging); a logical restore plus the posture step gives 24/24 PASS | `JOURNEY-LOG.md` G2; W9.12 (run 42174482669) | **PARTIAL** | Repeat once on the release candidate's data shape, timed | Sharon + owner | A timed restore on the candidate |
-| PR-8 | **Restore of stored files; Auth and SMTP settings; secrets outside the database** | Metadata only; reconstruction procedures | W9.12 "still outside what it proves"; W9.9 "implemented, not verified" | **GAP** | Rehearse W9.9 (configuration reconstruction) once; one file-restore check | Second Eye + owner (billable) | Files and settings recovered in a rehearsal |
-| PR-9 | **Point-in-time recovery** | Not enabled; daily physical backups (owner screenshots, 5 Oct) | `JOURNEY-LOG.md` G1 | **UNKNOWN today** (was off) | Owner decides whether the recovery point (about 24 h) is acceptable for the first use | Owner | A recovery point stated and accepted |
+| PR-4 | **The production watch** (hourly, read-only) | Status is held in the restricted repository. | — | — | — | Owner (the variable) | — |
+| PR-5 | **Off-site encrypted backup** (daily, 03:00 WIB, fails closed) | Status is held in the restricted repository. | — | — | — | Owner | — |
+| PR-6 | **The monthly restore drill** | Status is held in the restricted repository. | — | — | — | Owner | — |
+| PR-7 | **Restore of the database** | Status is held in the restricted repository. | — | — | — | Sharon + owner | A timed restore on the candidate |
+| PR-8 | **Restore of stored files; Auth and SMTP settings; secrets outside the database** | Status is held in the restricted repository. | — | — | — | Second Eye + owner (billable) | Files and settings recovered in a rehearsal |
+| PR-9 | **Point-in-time recovery** | Status is held in the restricted repository. | — | — | — | Owner | A recovery point stated and accepted |
 | PR-10 | **Capacity** | Both databases on the Micro tier; load test L1 failed on Micro (p95 11.7 s, pool exhausted); the 50-learner browser run passed | `A-CURRENT-STATE` §83–84; October efficiency audit | **Met for the 10-adult envelope** (evidence above); a GAP for a school cohort | None for the pilot. Before any larger cohort: L1 on the candidate tier, upgrade only if it fails | Owner (tier cost) + Second Eye | The load test passes on the chosen tier for the stated envelope |
 | PR-11 | **The leader page's unbounded fan-out** | — | **Confirmed (Sharon):** 7 concurrent RPCs per class, unbounded | **GAP** | A concurrency limit, if the envelope includes a leader page | Sharon → Second Eye | Measured within the envelope |
 | PR-12 | **Error capture** (application errors reaching someone) | An error page with a reference code; «Laporkan masalah» | Review P (cited); no error service in the repository | **GAP** | The smallest option: route the existing problem report and server errors to a monitored mailbox, before any paid service | Owner | One induced error reaches a named person |
@@ -59,35 +59,28 @@ UNKNOWN (needs the owner or a read).
 | PR-24 | **Every AI request refusal is recorded with its reason** (audit 79 L-126; Sharon) | Allowance and ceiling refusals leave `ai_permintaan.hasil` empty; only the learner-data refusal is recorded | Daisy, J6 (`6a50d36f`) | **SIGNIFICANT. A blocker for C3w-2's AI activation** (AI is active nowhere today) | AR-79: a closed reason code in the same transaction; a CHECK against an empty terminal `hasil`; a test for each refusal path | Sharon verifies | Not met |
 | PR-25 | **Main is green on the exact commit a production promotion takes** (Sharon, CI-1 FINAL, 24 Nov) | Main's ci on `93b93134` (CI-1's merge) is red on the pre-existing R1-K01 test-clock defect (17:00–24:00Z), with selftest skipped, so main has no green full run there | ci 45500905491 (failure, read by Bob and Sharon from the API); the same tree's PR ci 45439475500 was success | **A blocker for any production promotion taking main while its ci is red** | CI-2's clock fix (`6aceed28`; also ported into H-1, PR #32) lands, and main's ci goes green on the exact commit | Bob reads the conclusion; Sharon verifies | **Met at main `f1e35bb9`** (H-1's merge, ruling 102): ci 45510549989 completed, **success**, all 18 jobs including selftest, and the R1 red-case group ran inside the 17:00–24:00Z window (23:33–23:41Z), read from the API at 00:08Z on 25 Nov. **Standing rule:** any later commit a production promotion takes must itself be green Also green at main `0c155a5c` (CI-2's merge): ci 45520797680 success, 18/18, read from the API at 01:18Z on 25 Nov |
 | PR-26 | **Reassess protection against AI-assisted reverse engineering before every major release** (owner, 26 Nov; standing) | The IP-protection assessment of 26 Nov (Sharon and Bob) is delivered to the owner and held off the public repository. The initiative is **PARKED until 4.1 is formally closed**: no implementation, architectural change, dependency, test environment or scope change | Sharon (assessment); Bob (costs) | A standing release gate (IP-R) for each major release from 4.5. It is not a 4.1 blocker | The owner decides D1 (visibility), D3 (spend) and the private record location after 4.1 closes | Owner; Sharon assesses; Second Eye verifies remediation | **Standing. Parked for 4.1** |
-| PR-27 | **The quarterly recovery-key possession check** | `key-possession-check.yml`, gated on `vars.PINTAR_POSSESSION_CHECK == 'on'` | **Verified (GitHub API, 1 Dec):** no scheduled run recorded | **EXISTS-OFF** | Switched on with PR-5 and PR-6 at production readiness; the switch-on test of PRQ-1 applies | Owner; Sharon verifies | **Not met** (owner, 1 Dec: kept visible as a production-readiness condition) |
+| PR-27 | **The quarterly recovery-key possession check** | Status is held in the restricted repository. | — | — | — | Owner; Sharon verifies | — |
 | PR-28 | **Randomisation order across a PostgreSQL major upgrade or restore** | Option and paper order rest on PostgreSQL's `hashtextextended`, which PostgreSQL does not guarantee across major versions or platforms; RAND-GOLD pins the golden vector (seed 424242424242, order B,D,A,C,E), independently reproduced by Sharon | `selftest/rand-db.test.ts` RAND-GOLD; Sharon F1-PROOFS-REVIEW-5c1f2a7b | **Met on the current version (PostgreSQL 17.6)**; a gate before any major upgrade or cross-architecture restore | Before a PostgreSQL major upgrade or a restore on another architecture: run RAND-GOLD against the target; any difference is a STOP | Owner (upgrade); Second Eye; Sharon | RAND-GOLD green on the target before cutover |
 
 ## What this shows, in plain terms
 
-1. **Three safeguards are built and switched off:** the production watch, the off-site backup and the restore drill
-   (PR-4 to PR-6). They cost almost nothing to switch on, each needs one owner action, and each has a test. **This is the
-   cheapest readiness gain available.**
+1. **Status of the backup, recovery and monitoring safeguards is held in the restricted repository.**
 2. **Most of the real gaps are not engineering:** legal advice, retention, the transfer consent decision, support
    people and a second administrator (PR-1 to PR-3, PR-15, PR-16, PR-19).
 3. **Capacity is the one engineering gap with a known failure** (PR-10). The proportionate answer is to state the first
    use's size and test it, not to upgrade in advance.
-4. **No new backup or monitoring architecture is proposed.**
 
 ## For the owner (when convenient; none blocks 4.1)
 
-- **PRQ-1 · PR-4 to PR-6:** switch the watch on now? It is read-only, and Sharon can induce the test failure. The backup
-  and the drill wait for the bucket and recipients to be confirmed. **Bob recommends the watch now,** and the backup and
-  drill once PR-5's settings are confirmed.
+- **PRQ-1 · PR-4 to PR-6:** Status is held in the restricted repository.
 - **PRQ-2 · The first use's envelope: DECIDED** (10 adults, ruling 57). Was: for example "one adult pilot group" or "one class of 40". It sizes PR-10, PR-9 and
   PR-15.
 - **PRQ-3 · PR-1 and PR-2:** start the counsel engagement scoped to the first use.
 
 ## Sharon's review (18 Nov, `READINESS-REGISTER-899d3aef.md`)
 
-- **PR-4 to PR-6:** "off" covers only the schedule. **Each job also runs on `workflow_dispatch` against production,** so
-  anyone with dispatch rights can run it today. Record who holds those rights (the owner confirms). The switch-on test
-  must also prove that **a missing secret fails closed.**
-- **PR-7:** the restore is the owner's to authorise and someone else's to execute, not Sharon's.
+- **PR-4 to PR-6:** Status is held in the restricted repository.
+- **PR-7:** Status is held in the restricted repository.
 - **PR-11: CONFIRMED.** `buktiPerKelasDari` (`pimpinan.ts:454–469`) makes 7 concurrent RPCs per class, unbounded: about
   210 for 30 classes, against the Micro pool. **The smallest fix is a concurrency limit.**
 - **PR-10:** the envelope must state whether a leader page is in scope.
@@ -100,7 +93,7 @@ UNKNOWN (needs the owner or a read).
 |---|---|---|
 | PR-1 | **Counsel approved for the AI questions only** (ruling 85, both providers, fees first). The brief, `e-local/v4/COUNSEL-BRIEF-RULING85.md`, is FIT TO SEND (Sharon, `60691d59`), not yet sent. **The wider W9.11 list** (PSE registration, controller and processor roles, consent and content rights for the first use) **is not in that brief** | **GAP**, narrowed. *Bob recommends:* add the W9.11 first-use questions to the same engagement, as one fee estimate |
 | PR-3 | Ruling 73 (C′) decided how a pending transfer from a since-suspended administrator completes (re-confirmation, at 4.5). **OD-9 (consent itself) is still undecided** | **GAP** (unchanged). Needed before any real transfer; not needed for the 10-adult pilot, which is one school |
-| PR-4 to PR-6 | **Still off.** Read on 24 Nov: the watch's runs up to #203 (23 Nov) and the backup's up to #48 (23 Nov) are all *skipped*. **Sharon's 18 Nov points stand:** record who can dispatch each job against production, and prove that a missing secret fails closed | **EXISTS-OFF**. PRQ-1 is still open for the owner |
+| PR-4 to PR-6 | Status is held in the restricted repository. | — |
 | PR-13 | Unchanged | PARTIAL |
 | PR-17 | **The candidate changed.** Main is now `61a6ff9e` at 308, and D2-R follows. The after-promotion checks are proven on staging: `v6-pre-request.sql` and `c3w-r3-bahan.sql` both OK; the pre-request ran after the promotion (+148 calls); `periksa` is byte-identical to main's build (`batches/z/z-promotion/V6-HOSTED-OVERRIDE.md`) | **PARTIAL**. Re-run the production rehearsal on the 4.1 candidate **after D2-R** (the final 4.1 shape), with the V6 hosted check added to its list |
 | PR-18 | **Ruling 83** adds a readiness gate (`scripts/dev/siap.sh`) and run classes (PASS / FAIL / INFRA / VOID). GitHub CI is the authoritative full run (L-3) | **By design**, executors now named for verification runs. The runbook naming each executor is still to write |
@@ -116,11 +109,9 @@ UNKNOWN (needs the owner or a read).
 
 ### Sharon's second pass on draft 2 (24 Nov, `READINESS-REGISTER-D2-7aae24e0.md`): accurate, with four additions
 
-1. **PR-4 to PR-6, dispatch rights: now recorded (Bob, read-only, 24 Nov).**
-   - GitHub lists **one collaborator: the owner's account, with the admin role.** No other person has write access.
-   - **The team's sessions also act through the GitHub App installation, and that can dispatch workflows.** It dispatched the ruling 84 diagnostic runs. So a session could start `backup-offsite`, `restore-drill` or `production-watch` against production today.
+1. **PR-4 to PR-6, dispatch rights:** Status is held in the restricted repository.
    - Standing rule: no session dispatches a production-facing workflow without the owner's separate authorisation, as for every production action.
-   - **For the owner:** confirm this list before production holds data, and decide whether those three workflows should also require a GitHub environment approval (a protected `production` environment with the owner as required reviewer). That is the smallest technical guard.
+   - **For the owner:** confirm the dispatch rights before production holds data, and decide whether production-facing workflows should also require a GitHub environment approval (a protected `production` environment with the owner as required reviewer). That is the smallest technical guard.
 2. **New row, PR-21: Z's production carry-overs (ruling 88).**
    - Until Z reaches production, no `MCQ_MULTI` package is published or imported there.
    - **Before the promotion:** `d1-multi-answer.sql` and `step0-Z.sql` run read-only on production, both expecting 0.
@@ -162,8 +153,7 @@ UNKNOWN (needs the owner or a read).
 |---|---|---|
 | **Supabase production is in Singapore (`ap-southeast-1`)** | The owner, read from the dashboard | PR-19 and counsel part 2: confirmed |
 | **Email is sent through Namecheap's mail host for `pintarselalu.com`** | The owner. **Verified in the repository (Bob):** `configure-supabase-smtp.yml` (production) and `staging.yml` set Supabase Auth's SMTP to `pintarselalu.com:465` (SMTPS), sender `noreply@pintarselalu.com`; credentials come from secrets and are not read here | PR-14: the sender exists. **The hosting server for `pintarselalu.com` is in Singapore** (owner-confirmed, 24 Nov). **Separately, any additional email processing or relay locations Namecheap may use remain unverified.** Counsel part 2 states both, and Q4 asks what must be established about such locations. **A second sender exists:** the app's own emails (activation, recovery: `_email/kirim.ts`) use `PINTAR_SMTP_HOST`, which is set in the application's environment, separately from Supabase Auth. **Owner-confirmed (24 Nov): production's `PINTAR_SMTP_HOST` is `pintarselalu.com`.** Both Supabase Auth's email and the app's own emails use the same Namecheap mail host. *Correction:* Bob's earlier draft named "Resend". That was wrong: the word came from unrelated uses of "resend" in the repository |
-| **The off-site backup: Google Cloud Storage preferred over AWS, in Jakarta (`asia-southeast2`), proposed** | The owner | PR-5 and PR-6: **the implementation is deferred pending separate authorisation.** `backup-offsite.yml` today targets S3-style storage, so moving to GCS is a workflow change (GCS's S3-compatible interface or its own client). That is to be designed and reviewed with Sharon when authorised |
-| **The Google Cloud project `pintar-staging-backup` exists, with no buckets; Cloud Storage is not activated** | The owner | Nothing exists yet to secure or point at. Nothing is created now |
+| **A destination for the independent copy is being decided** | The owner | PR-5 and PR-6: Status is held in the restricted repository. |
 
 ### Email capacity (owner, 24 Nov 2026): for future capacity planning
 
