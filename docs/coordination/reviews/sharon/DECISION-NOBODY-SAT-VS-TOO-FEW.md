@@ -19,3 +19,12 @@ Given 07:05Z, 17 Dec 2026 (clock read). Read from the code on main f66752ac and 
 - Any new leader surface (D2's decision card, a new class cell) draws the distinction only by this line.
 
 ## To confirm live (read-only, one line): the live catalogue's class.participants row (audiences and minimum sample); if it differs from the MC-1 seed, the class row of the table changes and I say so.
+
+## Addendum (17 Dec, after Bob's reading and Daisy's e7ac510c)
+
+**Class level for leaders: operational rule adopted.** Item 2 of ruling 1edea684 bars a number below the class minimum on a leader's page, and the «too few» line carries numbers. So on a leader's class cell or class report the state is the owner's phrase **alone**, with no number and no progress line, whatever the cause. The distinction with its numbers appears only (a) at whole-school level where the participants figure on the same page shows N to this reader (the amendment), and (b) in the educator's own class report, which keeps its fuller line (item 2 exempts it). The per-class tags /pimpinan draws today carry no number and stay as they are; any NEW distinction at class level for leaders needs the live class participants row (still to be read) and an explicit ruling that reconciles it with item 2.
+
+**Daisy's keys against the disclosure rule (reading of e7ac510c, keys only):**
+- Leader class cells and reports: `laporan.kisi.belum`, `laporan.kisi.kunci`, `.tanpa_target`, `.kunci_sebagian`, `laporan.komposisi.tertahan`, `laporan.belum_dapat_disimpulkan`, `pimpinan.kesiapan.catatan`: phrase only, no number: MEET the rule.
+- `laporan.bab.belum` («… Sekarang {n} murid; perlu {m}.»), the «too few» and «nobody» lines of her item 8, and `laporan.metrik.belum_ada_bukti`: carry a count or the nobody/some distinction: allowed ONLY on the educator's own class report and the whole-school level under the condition. They must never render on a leader's class cell or class report. Required test (red first, in the build that draws them): a leader reader of a class below the minimum renders the phrase alone, byte-identical for no evidence and for one learner below the minimum.
+- `mengajar.bukti.intro` and `tur.pg.6.isi` (educator side): fine; they only quote the phrase.
