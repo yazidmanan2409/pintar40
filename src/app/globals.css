@@ -440,10 +440,12 @@ a:hover { text-decoration: underline; }
    colours --ink-1 / --surface-2. The whole row is the target; the text wraps (min-width 0) and the chevron keeps its place at the right edge;
    the focus ring is drawn INSIDE the row, so no ancestor's overflow can cut it. */
 .pin-baris-tautan { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-md); padding: 0 var(--space-3); border-radius: var(--radius-1); font-size: var(--type-meta); line-height: var(--t-small-lh); color: var(--ink-1); }
-.pin-baris-tautan-isi { min-width: 0; overflow-wrap: anywhere; }
+.pin-baris-tautan-isi { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .pin-baris-tautan-tautan:hover { background: var(--surface-2); }
 .pin-baris-tautan-tautan:focus-visible { outline-offset: calc(-1 * var(--border-focus)); }
 .pin-baris-tautan .pin-ikon { flex: none; }
+/* the working dot of TandaTautan is a zero-width flex item: its share of the gap is taken back, so the chevron is the last thing in the row and sits at its inner right edge */
+.pin-baris-tautan-tautan .pin-tanda-tautan { margin-left: calc(-1 * var(--space-3)); }
 
 /* D1 · F3: the section (src/components/blok/Bagian.tsx). Tokens only. The heading clears the sticky header when an anchor lands on it
    (scroll-margin) and its focus is drawn by the global focus ring; the eyebrow is --ink-3 (5.4 : 1 on the surface). */

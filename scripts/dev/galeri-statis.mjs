@@ -37,6 +37,7 @@ export const TANAM = {
   "B03-cincin": ".galeri-daftar { overflow: hidden; } .pin-baris-tautan-tautan:focus-visible { outline-offset: 6px; }",
   "B04-jangkar": ".pin-bagian-judul { scroll-margin-top: 0; }",
   "B05-chevron": ".pin-baris-tautan .pin-ikon { display: none; }",
+  "B07-tengah": ".pin-baris-tautan-isi { flex: none; }",
 };
 
 const { default: BarisTautan } = await import(join(repo, "src/components/blok/BarisTautan.tsx"));
