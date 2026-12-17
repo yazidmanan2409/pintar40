@@ -435,6 +435,15 @@ body {
 a { color: var(--pintar-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 *:focus-visible { outline: var(--border-focus) solid var(--focus-ring); outline-offset: 2px; }
+
+/* D1 · F2: the row that is a link (src/components/blok/BarisTautan.tsx). Tokens only: height --control-md, spacing --space-*, type --type-body,
+   colours --ink-1 / --surface-2. The whole row is the target; the text wraps (min-width 0) and the chevron keeps its place at the right edge;
+   the focus ring is drawn INSIDE the row, so no ancestor's overflow can cut it. */
+.pin-baris-tautan { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-md); padding: 0 var(--space-3); border-radius: var(--radius-1); font-size: var(--type-meta); line-height: var(--t-small-lh); color: var(--ink-1); }
+.pin-baris-tautan-isi { min-width: 0; overflow-wrap: anywhere; }
+.pin-baris-tautan-tautan:hover { background: var(--surface-2); }
+.pin-baris-tautan-tautan:focus-visible { outline-offset: calc(-1 * var(--border-focus)); }
+.pin-baris-tautan .pin-ikon { flex: none; }
 /* E-B1-4: a native date field's last Tab stop is the browser's calendar button, inside the field, which no selector
    reaches (Chromium styles neither ::-webkit-calendar-picker-indicator:focus nor :focus-visible) and which leaves the
    field itself neither :focus nor :focus-visible. The field still holds focus within, so the field carries the ring. */

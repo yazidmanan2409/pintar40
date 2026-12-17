@@ -9853,6 +9853,41 @@
       "id": "S2A-B06",
       "runner": "static",
       "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi actions and page: every checkbox whose action compares its value with a literal (str(fd, name) === value) submits exactly that value (the announcement flag of the maintenance schedule posted «on» while its action read «1», so no notice was made); a plant (the value left to the default) is red"
+    },
+    {
+      "id": "D1-U01",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the source of the row-link primitive (src/components/blok/BarisTautan.tsx) with comments stripped: it has no markup text and no literal aria-label, title, alt or placeholder, so every word on screen is a child the page passes from its keys; two plants (a literal sentence in the markup, a literal aria-label) are each red, the failure naming the primitive and the guarantee"
+    },
+    {
+      "id": "D1-U02",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the source of src/app/globals.css and computes, from the token values (followed through var()), the font size of the row-link rule (at least 12 px) and the contrast of its text colour on the row at rest, on the page ground and on hover (at least 4.5 : 1); plants: an 11 px label, a text colour that measures below 4.5 on its fill, a hover fill the text cannot be read on, each red with the measured value in its message"
+    },
+    {
+      "id": "D1-T01",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the source of src/app/globals.css, the rules of .pin-baris-tautan: every colour, size and spacing is a var() token (no #hex, rgb(), px, rem or em); plants: a raw colour and a raw size are each red, naming the rule and the declaration"
+    },
+    {
+      "id": "D1-U03",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the row-link primitive's source and CSS: no fetch, XMLHttpRequest, sendBeacon, WebSocket, dynamic import, new Image().src, external src or href, storage write, analytics import, and no remote url() in its rules; ten plants, one for each, are each red naming what was found"
+    },
+    {
+      "id": "D1-U04",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts renders the real row-link (its source compiled and run in a child process) to rendered markup and checks that the text comes before the chevron; a plant (the chevron placed before the text in a doctored copy of the primitive, compiled and run) is red, naming the positions"
+    },
+    {
+      "id": "D1-U05",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts renders the real row-link (its source compiled and run in a child process) to rendered markup: every chevron is aria-hidden, the working dot is aria-hidden, the row is exactly one link and its whole name is its one text; a plant (the icon's aria-hidden removed in a doctored copy, run) is red, naming the guarantee"
+    },
+    {
+      "id": "D1-S03",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts renders the real row-link (src/components/blok/BarisTautan.tsx) with seven bad destinations (//host, a full URL, javascript:, a backslash spelling, a tab before //, data:, empty): none becomes a link, each is plain text; a good root-relative path with an encoded query is a link; a row with no route is not; a plant (the destination contract taken out of a doctored copy, run) lets four of them through and is red; reads every caller of the row-link with the TypeScript compiler API: a path is a literal or a call, and a template literal interpolates only through encodeURIComponent (a plant that interpolates free text is red, a control that encodes it is green)"
     }
   ]
 }

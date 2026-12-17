@@ -252,6 +252,7 @@ import { s2aAlamatTests } from "./s2a-alamat.test";
 import { s2aKataTests } from "./s2a-kata.test";
 import { s2aStrukturTests } from "./s2a-struktur.test";
 import { s2aLokalTests } from "./s2a-lokal.test";
+import { d1PrimitifTests } from "./d1-primitif.test";
 import { s1AksiTests } from "./s1-aksi.test";
 import { s1NologTests } from "./s1-nolog.test";
 import { l1LogTests } from "./l1-log.test";
@@ -2519,6 +2520,7 @@ export const staticTests: SelfTest[] = [
   ...s1IsianTests,
   ...s2aPulihTests,
   ...s2aAksiTests,
+  ...d1PrimitifTests,
   ...s2aAlamatTests,
   ...s2aKataTests,
   ...s2aStrukturTests,
