@@ -2955,7 +2955,9 @@ export const appTests: SelfTest[] = [
       for (const [rec, aksi] of [["w", "ubahPemeliharaanAction"], ["n", "tarikPengumumanAction"]] as const) {
         c.expect(new RegExp(`ubah !== ${rec}\\.id \\? \\(\\s*<div>\\s*<Link href=\\{tautanUbah\\(${rec}\\.id, [^)]*\\)\\} className=\\{button\\} data-buka-ubah="">\\s*\\{kata\\}<span className="pin-sr"> · \\{nama\\}</span>`).test(pm),
           `${aksi}: the row's action is not a link opening it in place, named with its record`);
-        c.expect(new RegExp(`<form action=\\{${aksi}\\}[^>]*aria-label=\\{\`\\$\\{kata\\} · \\$\\{nama\\}\`\\}`).test(pm) && (pm.match(new RegExp(`<form action=\\{${aksi}\\}`, "g")) ?? []).length === 1,
+        // RESTATED, S2a: the opened form is a FormAksi (aksi=, ariaLabel=); narrowed to FormAksi only (RV-2), a plant puts the plain form back and is red
+        const dinamai = new RegExp(`<FormAksi aksi=\\{${aksi}\\}[^>]*ariaLabel=\\{\`\\$\\{kata\\} · \\$\\{nama\\}\`\\}`);
+        c.expect(dinamai.test(pm) && !dinamai.test(pm.replace(`<FormAksi aksi={${aksi}}`, `<form action={${aksi}}`)) && (pm.match(new RegExp(`<FormAksi aksi=\\{${aksi}\\}`, "g")) ?? []).length === 1,
           `${aksi}: the opened form is not named like its action, or is drawn more than once`);
         c.expect(new RegExp(`ubah === ${rec}\\.id \\? "bg-surface-2"`).test(pm), `${aksi}: the opened row does not take surface-2`);
       }

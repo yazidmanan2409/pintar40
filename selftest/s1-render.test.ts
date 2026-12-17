@@ -1,7 +1,7 @@
 /**
  * AR-79 · S1 · THE STUDIO FIELDS, RENDERED (Sharon 06:02Z: «from a rendered check, not from reading»).
  *
- *   S1-F03  the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) are rendered to markup in a
+ *   S1-F03  the real FormAksi and its four field components (TeksAksi, PilihAksi, RadioAksi, CentangAksi) are rendered to markup in a
  *           child process, once with no refusal and once with a refusal about one field: every field carries the `name` the action reads, the id
  *           `<awalan>-<name>` its line is keyed to, and its own label; with no refusal there is no line and no field is marked; with a refusal about
  *           «alasan» that field alone is aria-invalid and described by its line (`<awalan>-alasan-galat`), the line is an alert with the code's
@@ -19,17 +19,17 @@ import { Checks, type SelfTest } from "./lib";
 const SKRIP = `
 const { createElement: h } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
-const m = await import("file://" + process.cwd() + "/src/components/studio/FormStudio.tsx");
-const M = m.TeksStudio ? m : m.default;
+const m = await import("file://" + process.cwd() + "/src/components/bentuk/FormAksi.tsx");
+const M = m.TeksAksi ? m : m.default;
 const F = typeof M.default === "function" ? M.default : M.default.default;
-const { TeksStudio, PilihStudio, RadioStudio, CentangStudio } = M;
+const { TeksAksi, PilihAksi, RadioAksi, CentangAksi } = M;
 const hasil = JSON.parse(process.env.HASIL);
 const pohon = h(F, { aksi: async () => undefined, awalan: "f", hasil, id: "f" },
-  h(TeksStudio, { nama: "alasan", label: "Alasan", textarea: true }),
-  h(TeksStudio, { nama: "judul", label: "Judul", awal: "Judul awal" }),
-  h(PilihStudio, { nama: "release", label: "Rilis", pilihan: [{ nilai: "x", teks: "X" }] }),
-  h(RadioStudio, { nama: "sebab", legenda: "Sebab", pilihan: [{ nilai: "A", teks: "a" }, { nilai: "B", teks: "b" }], awal: "A" }),
-  h(CentangStudio, { nama: "jeda", label: "Jeda" }));
+  h(TeksAksi, { nama: "alasan", label: "Alasan", textarea: true }),
+  h(TeksAksi, { nama: "judul", label: "Judul", awal: "Judul awal" }),
+  h(PilihAksi, { nama: "release", label: "Rilis", pilihan: [{ nilai: "x", teks: "X" }] }),
+  h(RadioAksi, { nama: "sebab", legenda: "Sebab", pilihan: [{ nilai: "A", teks: "a" }, { nilai: "B", teks: "b" }], awal: "A" }),
+  h(CentangAksi, { nama: "jeda", label: "Jeda" }));
 process.stdout.write(renderToStaticMarkup(pohon));
 `;
 
@@ -98,7 +98,7 @@ export const s1RenderTests: SelfTest[] = [
           : html.replace(dari, '<input value="KANARI"');
         c.expect(periksaMarkup(doktor, salah).length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("renders the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
+      return c.verdict("renders the real FormAksi and its four field components (TeksAksi, PilihAksi, RadioAksi, CentangAksi) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
     },
   },
   {

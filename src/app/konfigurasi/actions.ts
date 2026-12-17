@@ -28,19 +28,46 @@ import { isSystemAdmin } from "@/lib/auth";
  * beside the reference the reader is shown.
  */
 
-function back(section: string, h: HasilAksi, fd?: FormData): never {
+function back(section: string, h: HasilAksi, fd?: FormData, bidang?: string, buka?: Record<string, string | null>): never {
   // E-K4: the sending form's origin and its list's page come back with the result (queryHasil)
   // B1: the answer is said on the section's own page (alamatBagian), at its form or row
-  redirect(adalahBagian(section) ? alamatBagian(section, queryHasil(section, h, fd), section) : `/konfigurasi?${queryHasil(section, h, fd).toString()}#${section}`);
+  // S2a: and the NAME of the field the refusal is about, from the form's closed list (never a typed value); a refusal of a form opened in place
+  // keeps it open: the row's id (a row the caller may see) under the key the page opens it by
+  const q = queryHasil(section, h, fd, bidang);
+  if (!h.ok) for (const [k, v] of Object.entries(buka ?? {})) if (v) q.set(k, v);
+  redirect(adalahBagian(section) ? alamatBagian(section, q, section) : `/konfigurasi?${q.toString()}#${section}`);
 }
 
-/** A2b (Daisy's batch 2 review, BL-1 and its sweep): a refused form comes back with every value the person entered,
- *  under its form's own names, so the page draws it again as it was (a class kept, never silently a whole school).
- *  Only a refusal carries them; a done act returns to the empty form. The page reads each back as a field's default
- *  value; none reaches the result line. */
-function kembaliDenganIsian(h: HasilAksi, fd: FormData, isian: Array<[string, string]>, jangkar: string): never {
-  const q = queryHasil("pemeliharaan", h, fd);
-  if (!h.ok) for (const [k, v] of isian) if (v !== "") q.append(k, v.slice(0, 500));
+/** the field a refusal is about, by its code, from a form's own closed map; a failure nobody named (it has a reference) names none */
+function bidangDari(h: HasilAksi, peta: Readonly<Record<string, string>>): string | undefined {
+  return h.ok || h.ref ? undefined : peta[h.kode];
+}
+const BIDANG_PERPANJANG_PERAN: Readonly<Record<string, string>> = { ROLE_RENEW_UNTIL_INVALID: "valid_until", ROLE_RENEW_REASON_REQUIRED: "alasan" };
+/** the first of the grant form's own fields (person, role, valid_until) that is wanting; the places of the form's closed list, never a typed value */
+function bidangBeri(person: string | null, peranSah: boolean): string { return !person ? "person" : !peranSah ? "role" : "valid_until"; }
+/** the first-admin form's: the person, or the date (the school is hidden and no field of the form) */
+function bidangPertama(person: string | null, sekolah: string | null): string | undefined { return !person ? "person" : !sekolah ? undefined : "valid_until"; }
+/** the platform-wide transfer form's first wanting field (its closed list: the enrolment, the destination school, the destination school year) */
+function bidangMinta(dari: string | null, ke: string | null): string { return !dari ? "from_enrollment" : !ke ? "to_institution" : "to_period"; }
+const BIDANG_CABUT_PERAN: Readonly<Record<string, string>> = { ROLE_REASON_REQUIRED: "alasan" };
+
+/** A2b (Daisy's batch 2 review, BL-1 and its sweep), S2a: a refused maintenance form comes back to ITS OWN PLACE with what the next step of the page needs to be
+ *  drawn again: the schools and classes chosen (ids) and the dates (a strict date-time), each only in its closed shape, NEVER a typed reason or message (Sharon
+ *  20:58Z: no free text in any address; what was typed comes back from this tab's own storage, by the form's eligible fields, SimpanIsian). The code names the
+ *  field it is about, from the form's closed list, or none. Only a refusal carries them; a done act returns to the empty form. */
+const BENTUK_PILIHAN: Record<string, (v: string) => boolean> = {
+  pm_cek: (v) => v === "1", pm_platform: (v) => v === "1", pm_umumkan: (v) => v === "1", pu_platform: (v) => v === "1",
+  pm_sekolah: (v) => uuidOrNull(v) !== null, pm_kelas: (v) => uuidOrNull(v) !== null, pu_sekolah: (v) => uuidOrNull(v) !== null, panjang: (v) => uuidOrNull(v) !== null,
+  pm_mulai: bentukWaktu, pm_selesai: bentukWaktu, pp_selesai: bentukWaktu, pu_terbit: bentukWaktu, pu_sampai: bentukWaktu,
+};
+function bentukWaktu(v: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)) return false;
+  const t = new Date(`${v}:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 16) === v;
+}
+function kembaliDenganPilihan(h: HasilAksi, fd: FormData, pilihan: Array<[string, string]>, jangkar: string, bidang?: string): never {
+  const q = queryHasil("pemeliharaan", h, fd, bidang);
+  if (!h.ok) for (const [k, v] of pilihan) if (v !== "" && BENTUK_PILIHAN[k]?.(v)) q.append(k, v);
   redirect(alamatBagian("pemeliharaan", q, jangkar));
 }
 
@@ -67,8 +94,9 @@ export async function transferRequestAction(fd: FormData): Promise<void> {
   const toPeriod = uuidOrNull(str(fd, "to_period"));
   const toProgramme = uuidOrNull(str(fd, "to_programme"));
   const reason = str(fd, "reason");
+  // S2a: the platform-wide form names the first of its own fields that is wanting (the form's closed list), said before the database is asked: never a typed value
   if (!fromEnrollment || !toInstitution || !toPeriod) {
-    back("transfers", { ok: false, kode: "TRANSFER_INPUT_INCOMPLETE" }, fd);
+    back("transfers", { ok: false, kode: "TRANSFER_INPUT_INCOMPLETE" }, fd, bidangMinta(fromEnrollment, toInstitution));
   }
   const supabase = await supabaseServer();
   {
@@ -168,10 +196,11 @@ export async function grantRoleAction(fd: FormData): Promise<void> {
   const role = str(fd, "role");
   const scope = uuidOrNull(str(fd, "scope"));
   const until = str(fd, "valid_until");
+  // S2a: a refusal says the first of the form's own fields it is about (the form's closed list: person, role, scope, valid_until), never a typed value
   if (!person || !GRANTABLE.has(role) || !/^\d{4}-\d{2}-\d{2}$/.test(until)) {
-    back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd);
+    back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd, bidangBeri(person, GRANTABLE.has(role)));
   }
-  if (role !== "SYSTEM_ADMIN" && !scope) back("roles", { ok: false, kode: "ROLE_SCOPE_REQUIRED" }, fd);
+  if (role !== "SYSTEM_ADMIN" && !scope) back("roles", { ok: false, kode: "ROLE_SCOPE_REQUIRED" }, fd, "scope");
   // L3 (§2.11, C7): a school's role in that school's context; Admin platform's own, in «Seluruh platform»
   const sekolahPeran = role === "SYSTEM_ADMIN" ? null : await sekolahDari("simpul", scope);
   await wajibDalamKonteks(role === "SYSTEM_ADMIN" ? { platform: true } : { sekolah: sekolahPeran }, "roles");
@@ -211,7 +240,7 @@ export async function tunjukAdminPertamaAction(fd: FormData): Promise<void> {
   const person = uuidOrNull(str(fd, "person"));
   const sekolah = uuidOrNull(str(fd, "sekolah"));
   const until = str(fd, "valid_until");
-  if (!person || !sekolah || !/^\d{4}-\d{2}-\d{2}$/.test(until)) back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd);
+  if (!person || !sekolah || !/^\d{4}-\d{2}-\d{2}$/.test(until)) back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd, bidangPertama(person, sekolah));
   await wajibDalamKonteks({ sekolah }, "roles");
   const supabase = await supabaseServer();
   // Z9-K01 (Sharon): the request-cached isSystemAdmin(), the same rpc read as «data === true» (a failed call refuses);
@@ -260,17 +289,18 @@ export async function perpanjangPeranAction(fd: FormData): Promise<void> {
   const id = uuidOrNull(str(fd, "assignment"));
   const until = str(fd, "valid_until");
   const alasan = str(fd, "alasan");
+  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_PERPANJANG_PERAN), { perpanjang: id });
   if (!id) back("roles", { ok: false, kode: "ACTION_NOT_FOUND" }, fd);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) back("roles", { ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" }, fd);
-  if (alasan.length < 10 || alasan.length > 300) back("roles", { ok: false, kode: "ROLE_RENEW_REASON_REQUIRED" }, fd);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) pulang({ ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" });
+  if (alasan.length < 10 || alasan.length > 300) pulang({ ok: false, kode: "ROLE_RENEW_REASON_REQUIRED" });
   const supabase = await supabaseServer();
   const { data: hibah } = await supabase.from("role_assignments").select("role, institution_id").eq("id", id).limit(1);
   const h = (hibah?.[0] ?? null) as { role?: string; institution_id?: string | null } | null;
   if (h) await wajibDalamKonteks(h.role === "SYSTEM_ADMIN" ? { platform: true } : { sekolah: h.institution_id ?? null }, "roles");
   const sampai = batasHari(until, "akhir", await zonaSekolah(supabase, h?.institution_id ?? null));
-  if (!sampai) back("roles", { ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" }, fd);
+  if (!sampai) pulang({ ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" });
   const { error } = await supabase.rpc("perpanjang_peran", { p_assignment: id, p_valid_until: sampai, p_alasan: alasan });
-  back("roles", error ? await ditolakPeran(supabase, "perpanjang_peran", error, id) : { ok: true, kode: "ROLE_RENEWED" }, fd);
+  pulang(error ? await ditolakPeran(supabase, "perpanjang_peran", error, id) : { ok: true, kode: "ROLE_RENEWED" });
 }
 
 export async function revokeRoleAction(fd: FormData): Promise<void> {
@@ -278,7 +308,8 @@ export async function revokeRoleAction(fd: FormData): Promise<void> {
   // D-097(a): a revocation states why; the database asks again (revoke_role)
   const alasan = str(fd, "alasan");
   if (!id) back("roles", { ok: false, kode: "ACTION_NOT_FOUND" }, fd);
-  if (!alasan || alasan.length > 300) back("roles", { ok: false, kode: "ROLE_REASON_REQUIRED" }, fd);
+  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_CABUT_PERAN), { ubah: id });
+  if (!alasan || alasan.length > 300) pulang({ ok: false, kode: "ROLE_REASON_REQUIRED" });
   const supabase = await supabaseServer();
   {
     const { data: hibah } = await supabase.from("role_assignments").select("role, institution_id").eq("id", id).limit(1);
@@ -287,7 +318,7 @@ export async function revokeRoleAction(fd: FormData): Promise<void> {
   }
   const { error } = await supabase.rpc("revoke_role", { p_assignment: id, p_reason: alasan });
   // B0: the last-holder refusal in its own sentence, and recorded
-  back("roles", error ? await ditolakPeran(supabase, "revoke_role", error, id) : { ok: true, kode: "ROLE_REVOKED" }, fd);
+  pulang(error ? await ditolakPeran(supabase, "revoke_role", error, id) : { ok: true, kode: "ROLE_REVOKED" });
 }
 
 /**
@@ -351,14 +382,15 @@ export async function akhiriPendaftaranAction(fd: FormData): Promise<void> {
   const alasan = str(fd, "alasan");
   const keterangan = str(fd, "keterangan");
   const tanggal = /^\d{4}-\d{2}-\d{2}$/.test(str(fd, "tanggal")) ? str(fd, "tanggal") : null;
-  const kembali = (h: HasilAksi): never => {
-    const q = queryHasil("akhiri", h);
+  const kembali = (h: HasilAksi, bidang?: string): never => {
+    const q = queryHasil("akhiri", h, undefined, bidang);
     if (dari) q.set("dari", dari);
     if (sekolah) q.set("sekolah", sekolah);
     if (!h.ok && penempatan) q.set("akhiri", penempatan);
     redirect(alamatBagian("pindah", q, "pindah"));
   };
-  if (!penempatan || !alasan) kembali({ ok: false, kode: "ENROL_REASON_INVALID" });
+  if (!penempatan) kembali({ ok: false, kode: "ENROL_REASON_INVALID" });
+  if (!alasan) kembali({ ok: false, kode: "ENROL_REASON_INVALID" }, "alasan");
   const supabase = await supabaseServer();
   const { data: m } = await supabase.from("memberships").select("enrollment_id").eq("id", penempatan!).maybeSingle();
   const pendaftaran = (m as { enrollment_id?: string } | null)?.enrollment_id ?? null;
@@ -384,13 +416,14 @@ export async function daftarkanKembaliAction(fd: FormData): Promise<void> {
   const alasan = str(fd, "alasan");
   const kelas = uuidOrNull(str(fd, "kelas"));
   const pendaftaran = uuidOrNull(str(fd, "pendaftaran"));
-  const kembali = (h: HasilAksi): never => {
-    const q = queryHasil("kembali", h);
+  const kembali = (h: HasilAksi, bidang?: string): never => {
+    const q = queryHasil("kembali", h, fd, bidang);
     if (sekolah) q.set("sekolah", sekolah);
     redirect(alamatBagian("pindah", q, "kembali"));
   };
-  if (!orang || !sekolah || (jenis !== "CORRECTION" && jenis !== "RETURN")) kembali({ ok: false, kode: "ENROL_KIND_INVALID" });
-  if (!alasan) kembali({ ok: false, kode: "ENROL_REASON_REQUIRED" });
+  if (!orang || !sekolah) kembali({ ok: false, kode: "ENROL_KIND_INVALID" });
+  if (jenis !== "CORRECTION" && jenis !== "RETURN") kembali({ ok: false, kode: "ENROL_KIND_INVALID" }, "jenis");
+  if (!alasan) kembali({ ok: false, kode: "ENROL_REASON_REQUIRED" }, "alasan");
   await wajibDalamKonteks({ sekolah }, "pindah");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("daftarkan_kembali", {
@@ -435,14 +468,17 @@ export async function tetapkanBatasAction(fd: FormData): Promise<void> {
   const pelajaran = uuidOrNull(str(fd, "pelajaran"));
   const persen = bacaPersen(str(fd, "persen"));
   const alasan = str(fd, "alasan");
-  const kembali = (h: HasilAksi): never => {
-    const q = queryHasil("ketuntasan", h);
+  const kembali = (h: HasilAksi, bidang?: string): never => {
+    const q = queryHasil("ketuntasan", h, undefined, bidang);
     if (sekolah) q.set("sekolah", sekolah);
+    // S2a: a refusal of the row's form opened in place keeps it open (the course's id, a row the caller may see)
+    if (!h.ok && pelajaran) q.set("ubah", pelajaran);
     redirect(alamatBagian("ketuntasan", q, "ketuntasan"));
   };
-  if (!sekolah || !pelajaran || persen === null || !alasan || alasan.length > 300) {
-    kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" });
-  }
+  // the refusals are about the field they name (a pass mark that is no whole number from 1 to 100; no reason, or one too long); the ids are the form's own
+  if (!sekolah || !pelajaran) kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" });
+  if (persen === null) kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" }, "persen");
+  if (!alasan || alasan.length > 300) kembali({ ok: false, kode: "PASS_MARK_INPUT_INCOMPLETE" }, "alasan");
   await wajibDalamKonteks({ sekolah }, "ketuntasan");
   const supabase = await supabaseServer();
   const { data, error } = await supabase.rpc("set_school_pass_mark", {
@@ -616,21 +652,20 @@ function cakupan(fd: FormData): { platform: boolean; sekolah: string[] } {
 
 const kembaliPemeliharaan = (h: HasilAksi, fd?: FormData): never => back("pemeliharaan", h, fd);
 const semua = (fd: FormData, k: string) => fd.getAll(k).map((v) => String(v).trim()).filter((v) => v !== "");
-const kembaliJadwal = (h: HasilAksi, fd: FormData): never => kembaliDenganIsian(h, fd, [
+const kembaliJadwal = (h: HasilAksi, fd: FormData, bidang?: string): never => kembaliDenganPilihan(h, fd, [
   ["pm_cek", "1"], ["pm_platform", str(fd, "platform") === "1" ? "1" : ""],
   ...semua(fd, "sekolah").filter((v) => uuidOrNull(v)).map((v): [string, string] => ["pm_sekolah", v]),
   ...semua(fd, "kelas").filter((v) => uuidOrNull(v)).map((v): [string, string] => ["pm_kelas", v]),
-  ["pm_mulai", str(fd, "mulai")], ["pm_selesai", str(fd, "selesai")], ["pm_pesan", str(fd, "pesan")],
-  ["pm_alasan_kode", str(fd, "alasan_kode")], ["pm_alasan", str(fd, "alasan")], ["pm_umumkan", str(fd, "umumkan") === "1" ? "1" : ""],
-], "pin-pm-jadwal");
-const kembaliPanjang = (h: HasilAksi, fd: FormData): never => kembaliDenganIsian(h, fd, [
-  ["panjang", uuidOrNull(str(fd, "jendela")) ?? ""], ["pp_selesai", str(fd, "selesai")], ["pp_alasan", str(fd, "alasan")],
-], `jendela-${uuidOrNull(str(fd, "jendela")) ?? "pin-pm-daftar"}`);
-const kembaliUmumkan = (h: HasilAksi, fd: FormData): never => kembaliDenganIsian(h, fd, [
+  ["pm_mulai", str(fd, "mulai")], ["pm_selesai", str(fd, "selesai")], ["pm_umumkan", str(fd, "umumkan") === "1" ? "1" : ""],
+], "pin-pm-jadwal", bidang);
+const kembaliPanjang = (h: HasilAksi, fd: FormData, bidang?: string): never => kembaliDenganPilihan(h, fd, [
+  ["panjang", uuidOrNull(str(fd, "jendela")) ?? ""], ["pp_selesai", str(fd, "selesai")],
+], `jendela-${uuidOrNull(str(fd, "jendela")) ?? "pin-pm-daftar"}`, bidang);
+const kembaliUmumkan = (h: HasilAksi, fd: FormData, bidang?: string): never => kembaliDenganPilihan(h, fd, [
   ["pu_platform", str(fd, "platform") === "1" ? "1" : ""],
   ...semua(fd, "sekolah").filter((v) => uuidOrNull(v)).map((v): [string, string] => ["pu_sekolah", v]),
-  ["pu_pesan", str(fd, "pesan")], ["pu_terbit", str(fd, "terbit")], ["pu_sampai", str(fd, "sampai")],
-], "pin-pm-umum");
+  ["pu_terbit", str(fd, "terbit")], ["pu_sampai", str(fd, "sampai")],
+], "pin-pm-umum", bidang);
 
 /** The zone a window's or notice's typed times are read in: its one school's; WIB for the platform or several. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -660,7 +695,7 @@ export async function jadwalkanPemeliharaanAction(fd: FormData): Promise<void> {
   const kode = kodeAlasan(str(fd, "alasan_kode"));
   const teksAlasan = str(fd, "alasan");
   if (!kode || (kode === "LAINNYA" && (teksAlasan.length === 0 || [...teksAlasan].length > ALASAN_LAINNYA_MAKS))) {
-    kembaliJadwal({ ok: false, kode: "MAINTENANCE_REASON_INVALID" }, fd);
+    kembaliJadwal({ ok: false, kode: "MAINTENANCE_REASON_INVALID" }, fd, "alasan_kode");
   }
   // A2b D1 (Daisy, A2B-PILIH-KELAS-KATA): the chosen classes of one school; the database refuses any other shape (K10)
   const kelas = Array.from(new Set(fd.getAll("kelas").map((v) => uuidOrNull(String(v))).filter((v): v is string => Boolean(v))));
@@ -715,7 +750,7 @@ export async function perpanjangPemeliharaanAction(fd: FormData): Promise<void> 
   const tempat = await tempatJendela(supabase, jendela, fd);
   await cakupanDalamKonteks(tempat);
   const selesaiBaru = waktuSekolah(str(fd, "selesai"), tempat.zona ?? null);
-  if (!str(fd, "alasan")) kembaliPanjang({ ok: false, kode: "MAINTENANCE_EXTEND_REASON" }, fd);
+  if (!str(fd, "alasan")) kembaliPanjang({ ok: false, kode: "MAINTENANCE_EXTEND_REASON" }, fd, "alasan");
   const akhirKini = tempat.selesai ?? null;
   if (!selesaiBaru || (akhirKini !== null && Date.parse(selesaiBaru) <= Date.parse(akhirKini))) {
     kembaliPanjang({ ok: false, kode: "MAINTENANCE_EXTEND_NOT_LATER" }, fd);
@@ -727,22 +762,24 @@ export async function perpanjangPemeliharaanAction(fd: FormData): Promise<void> 
 }
 
 export async function ubahPemeliharaanAction(fd: FormData): Promise<void> {
+  // S2a: a refusal of a form opened in place keeps it open (the row's id under the key the page opens it by)
+  const kembali = (h: HasilAksi, f?: FormData): never => back("pemeliharaan", h, f, undefined, { ubah: uuidOrNull(str(fd, "jendela")) });
   const jendela = uuidOrNull(str(fd, "jendela"));
   const aksi = str(fd, "aksi");
-  if (!jendela || (aksi !== "MULAI" && aksi !== "AKHIRI") || !str(fd, "alasan")) {
-    kembaliPemeliharaan({ ok: false, kode: "MAINTENANCE_INPUT_INVALID" }, fd);
-  }
+  if (!jendela || (aksi !== "MULAI" && aksi !== "AKHIRI")) kembali({ ok: false, kode: "MAINTENANCE_INPUT_INVALID" }, fd);
+  // a missing reason is about the reason field alone, in the generic sentence (the schedule's «Lengkapi cakupan, waktu…» is not this act's)
+  if (!str(fd, "alasan")) back("pemeliharaan", { ok: false, kode: "ACTION_INPUT_INVALID" }, fd, "alasan", { ubah: jendela });
   const supabase = await supabaseServer();
   await cakupanDalamKonteks(await tempatJendela(supabase, jendela, fd));
   const { error } = await supabase.rpc("change_maintenance", { p_window: jendela, p_action: aksi, p_reason: str(fd, "alasan") });
-  if (error) kembaliPemeliharaan(ditolak("change_maintenance", error), fd);
+  if (error) kembali(ditolak("change_maintenance", error), fd);
   revalidatePath("/konfigurasi");
   // A2a (Daisy A4): an emergency stop's lift says how many held assessments can be reopened, read after the lift
   if (aksi === "AKHIRI" && str(fd, "darurat") === "1") {
     const { data: n } = await supabase.rpc("penghentian_ditahan_jendela", { p_window: jendela });
-    kembaliPemeliharaan({ ok: true, kode: "MAINTENANCE_STOP_ENDED", n: typeof n === "number" ? n : 0 }, fd);
+    kembali({ ok: true, kode: "MAINTENANCE_STOP_ENDED", n: typeof n === "number" ? n : 0 }, fd);
   }
-  kembaliPemeliharaan({ ok: true, kode: aksi === "MULAI" ? "MAINTENANCE_STARTED" : "MAINTENANCE_ENDED" }, fd);
+  kembali({ ok: true, kode: aksi === "MULAI" ? "MAINTENANCE_STARTED" : "MAINTENANCE_ENDED" }, fd);
 }
 
 /** «Hentikan sekarang» (D-094(h), D-100(c)): Admin platform only, a reason and the typed phrase. */
@@ -784,12 +821,15 @@ export async function terbitkanPengumumanAction(fd: FormData): Promise<void> {
 }
 
 export async function tarikPengumumanAction(fd: FormData): Promise<void> {
+  // S2a: a refusal of a form opened in place keeps it open (the row's id under the key the page opens it by)
+  const kembali = (h: HasilAksi, f?: FormData): never => back("pemeliharaan", h, f, undefined, { ubah: uuidOrNull(str(fd, "pengumuman")) });
   const pengumuman = uuidOrNull(str(fd, "pengumuman"));
-  if (!pengumuman || !str(fd, "alasan")) kembaliPemeliharaan({ ok: false, kode: "NOTICE_INPUT_INVALID" }, fd);
+  if (!pengumuman) kembali({ ok: false, kode: "NOTICE_INPUT_INVALID" }, fd);
+  if (!str(fd, "alasan")) back("pemeliharaan", { ok: false, kode: "ACTION_INPUT_INVALID" }, fd, "alasan", { ubah: pengumuman });
   const supabase = await supabaseServer();
   await cakupanDalamKonteks(await tempatPengumuman(supabase, pengumuman, fd));
   const { error } = await supabase.rpc("withdraw_notice", { p_notice: pengumuman, p_reason: str(fd, "alasan") });
-  if (error) kembaliPemeliharaan(ditolak("withdraw_notice", error), fd);
+  if (error) kembali(ditolak("withdraw_notice", error), fd);
   revalidatePath("/konfigurasi");
-  kembaliPemeliharaan({ ok: true, kode: "NOTICE_WITHDRAWN" }, fd);
+  kembali({ ok: true, kode: "NOTICE_WITHDRAWN" }, fd);
 }

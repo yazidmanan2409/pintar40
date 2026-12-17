@@ -249,7 +249,7 @@ export const d168Tests: SelfTest[] = [
       const ke = (x: string, arah: string, n: number) => tombol(x, arah).includes(`href="/x?hal=${n}"`);
       c.expect(mati(p1, "sebelum") && ke(p1, "sesudah", 2), "page 1 hides «Sebelumnya» (or links it) or does not link onward");
       c.expect(ke(p2, "sebelum", 1) && ke(p2, "sesudah", 3) && /Menampilkan 21–40 laporan/.test(teks(p2)), `page 2: ${teks(p2)}`);
-      c.expect(/Showing 41–45 laporan/.test(teks(p3en)) && /Page 3\b/.test(teks(p3en)) && mati(p3en, "sesudah") && /Previous/.test(p3en), `the last page in English: ${teks(p3en)}`);
+      c.expect(/Showing 41–45 in the list of laporan/.test(teks(p3en)) /* RESTATED, S2a: Daisy's ARS2A English for the collection line */ && /Page 3\b/.test(teks(p3en)) && mati(p3en, "sesudah") && /Previous/.test(p3en), `the last page in English: ${teks(p3en)}`);
       // RESTATED FOR E3 #12 (Daisy): a single page keeps the one grammar — «Halaman 1», both moves disabled
       c.expect(/Menampilkan 1–20 laporan/.test(teks(satu)) && mati(satu, "sebelum") && mati(satu, "sesudah"), `a one-page list: ${teks(satu)}`);
       c.expect(/Menampilkan 1–1 dari 1 laporan/.test(teks(satuTotal)) && /Halaman 1 dari 1/.test(teks(satuTotal)) && mati(satuTotal, "sebelum") && mati(satuTotal, "sesudah"), `a one-page list with its total: ${teks(satuTotal)}`);
@@ -568,19 +568,27 @@ export const d168Tests: SelfTest[] = [
       c.expect(/OK/.test(diBaris.html) && !/OK/.test(barisLain.html) && !/OK/.test(daftarAda.html) && /OK/.test(daftarTiada.html),
         "HasilDi does not answer a row in its row, and a row not on the page at the list");
       const konf = baca("src/app/konfigurasi/page.tsx");
-      c.expect(/const result = \(section: string, asal\?: string\) =>\s*sp\.bagian === section && sp\.hasil && \(asal \? asalKini === asal : asalKini === null\)/.test(konf), "Konfigurasi's result line does not follow the form's origin");
+      c.expect(/const result = \(section: string, asal\?: string\) =>\s*sp\.bagian === section && sp\.hasil && !\(sp\.hasil === "gagal" && sp\.bidang\) && \(asal \? asalKini === asal : asalKini === null\)/.test(konf), "Konfigurasi's result line does not follow the form's origin"); // RESTATED, S2a: a refusal that names a field is said by that field alone
       const ASAL: Array<[string, string, string]> = [["revokeRoleAction", "roles", "cabut"], ["tunjukAdminPertamaAction", "roles", "pertama"],
         ["transferAuthorizeAction", "transfers", "baris"], ["transferExecuteAction", "transfers", "baris"], ["transferRejectAction", "transfers", "baris"],
         ["transferTerimaAction", "transfers", "terima"], ["jadwalkanPemeliharaanAction", "pemeliharaan", "jadwal"], ["ubahPemeliharaanAction", "pemeliharaan", "jendela"],
         ["terbitkanPengumumanAction", "pemeliharaan", "umumkan"], ["tarikPengumumanAction", "pemeliharaan", "tarik"], ["hentikanSekarangAction", "pemeliharaan", "henti"]];
       for (const [aksi, bagian, asal] of ASAL) {
-        const form = new RegExp(`<form\\b[^>]*action=\\{${aksi}\\}[^>]*><input type="hidden" name="asal" value="${asal}" />`);
+        // RESTATED, S2a: a maintenance form is a FormAksi (aksi=), with its SimpanIsian before the origin; the origin is still the form's first hidden field
+        // RV-2 (narrowed at the freeze): each form is exactly what it is: the three forms with only hidden fields stay plain forms, every other one is a FormAksi
+        const BIASA = ["transferAuthorizeAction", "transferExecuteAction", "transferTerimaAction"];
+        const bentuk = (aks: string, adalah: boolean) => new RegExp(adalah
+          ? `<form\\b[^>]*action=\\{${aks}\\}[^>]*>\\s*<input type="hidden" name="asal" value="${asal}" />`
+          : `<FormAksi\\b[^>]*aksi=\\{${aks}\\}[^>]*>\\s*<SimpanIsian[^>]*/>\\s*<input type="hidden" name="asal" value="${asal}" />`);
+        const form = bentuk(aksi, BIASA.includes(aksi));
+        if (!BIASA.includes(aksi)) c.expect(!form.test(konf.replace(`<FormAksi aksi={${aksi}}`, `<div aksi={${aksi}}`)), `plant not caught: ${aksi} is neither a form nor a FormAksi`);
         c.expect(form.test(konf) && konf.includes(`{result("${bagian}", "${asal}")}`), `Konfigurasi: ${aksi} is not answered at its form («${asal}»)`);
       }
       c.expect(/action=\{grantRoleAction\}[^>]*><input type="hidden" name="asal" value="angkat" \/>/.test(konf) && konf.includes('{result("roles", "angkat")}'), "the appointment's confirmation is not answered at itself");
-      c.expect(/sp\.baris === l\.id \? hasilLapor\(\) : null/.test(konf) && /name="hal_lapor"/.test(konf), "a problem report's move is not answered in its row");
+      // RESTATED, S2a: a move refused for one field is said by that field (FormAksi), so the row's own line yields to it, as every converted form's does
+      c.expect(/sp\.baris === l\.id && !\(sp\.hasil === "gagal" && sp\.bidang\) \? hasilLapor\(\) : null/.test(konf) && /name="hal_lapor"/.test(konf), "a problem report's move is not answered in its row");
       const aksiKonf = baca("src/app/konfigurasi/actions.ts");
-      c.expect(!/back\("(roles|transfers)", (?:(?!, fd\);).)*\);/.test(aksiKonf) && /kembaliPemeliharaan = \(h: HasilAksi, fd\?: FormData\)/.test(aksiKonf), "a Konfigurasi action returns without its form");
+      c.expect(!/back\("(roles|transfers)", (?:(?!, fd(?:, bidangDari\(h, [A-Z_]+\)(?:, \{ [a-z]+: id \})?|, "[a-z_]+"|, bidang(?:Beri|Pertama|Minta)\([a-zA-Z.(), ]*\))?\);).)*\);/.test(aksiKonf) /* RESTATED, S2a: a role refusal may also name its field (bidangDari, a literal of the form's closed list, or the grant forms' bidangBeri/bidangPertama and the platform transfer form's bidangMinta) and keep its form open ({ ubah: id }) */ && /kembaliPemeliharaan = \(h: HasilAksi, fd\?: FormData\)/.test(aksiKonf), "a Konfigurasi action returns without its form");
       for (const [f, bagian, baris] of [["src/app/studio/definisi/page.tsx", "definisi-baris", "d.id"], ["src/app/studio/bank/page.tsx", "kesehatan", "i.id"],
         ["src/app/studio/integritas/page.tsx", "integritas", "g.id"], ["src/app/studio/paket/[course]/page.tsx", "koreksi", "a.id as string"]]) {
         const src = baca(f);
@@ -788,9 +796,13 @@ export const d168Tests: SelfTest[] = [
         const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         c.expect(new RegExp(`data-buka-ubah="">\\s*\\{${esc(kunci)}\\}<span className="pin-sr"> · \\{${esc(nama)}\\}</span>`).test(b),
           `${id}: the row's action is not named with its record`);
-        c.expect(new RegExp(`<form action=\\{${aksi}\\}[^>]*aria-label=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}`).test(b), `${id}: the opened form is not named like its action`);
+        // RESTATED, S2a: a converted form is a FormAksi (aksi=, ariaLabel=)
+        // RV-2 (narrowed at the freeze): FormAksi only; a plant puts the plain form back and is red
+        const dinamai = new RegExp(`<FormAksi aksi=\\{${aksi}\\}[^>]*ariaLabel=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}`);
+        c.expect(dinamai.test(b), `${id}: the opened form is not named like its action`);
+        c.expect(!dinamai.test(b.replace(`<FormAksi aksi={${aksi}}`, `<form action={${aksi}}`)), `${id}: plant not caught: the form is a plain form`);
         c.expect(/ubah === [a-z]\.(id|course_id) \? "bg-surface-2"/.test(b) && /\{s\("config\.angkat\.batal"\)\}<\/Link>/.test(b), `${id}: the opened row does not take surface-2 or has no «Batal»`);
-        c.expect((b.match(new RegExp(`<form action=\\{${aksi}\\}`, "g")) ?? []).length === 1 && /ubah !== [a-z]\.(id|course_id)/.test(b), `${id}: a row's form is drawn while it is closed`);
+        c.expect((b.match(new RegExp(`<FormAksi aksi=\\{${aksi}\\}`, "g")) ?? []).length === 1 && /ubah !== [a-z]\.(id|course_id)/.test(b), `${id}: a row's form is drawn while it is closed`);
       }
       // Persiapan sekolah (J3.2): each step's state is a badge, «Sudah» ok with its icon, «Belum» neutral
       c.expect(/<strong className="pin-pill pin-ok pin-pill-ikon"><Ikon nama="check" \/>\{sl\("config\.persiapan\.sudah"\)\}<\/strong>/.test(src)

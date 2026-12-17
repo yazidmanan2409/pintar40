@@ -3,7 +3,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
-import { kalimatHasil, kunciKode, type QueryHasil } from "@/lib/galat-kontrak";
+import { kalimatHasil, type QueryHasil } from "@/lib/galat-kontrak";
 import { peranSaya } from "@/lib/tur-negara";
 import { KEMAMPUAN_STUDIO, tabStudio, type TabStudio } from "@/lib/studio-tab";
 import { konteksHalaman } from "@/lib/konteks-server";
@@ -130,20 +130,5 @@ export const when = (iso: string | null, locale: Locale, zona?: string | null) =
 export const zonaStudio = cache(async () =>
   zonaSekolahBanyak(await supabaseServer(), (await studioInstitutions()).map((i) => i.id)));
 
-/**
- * S1: THE LINE BY A FIELD, FROM THE ADDRESS. A refusal's address carries the code and, where the code names one field, that field's NAME
- * (never a typed value). This reads them back trusting nothing: the result must be a refusal of THIS section (and this row), the name
- * must be on the form's own closed list, the code a code; anything else is no line by a field (the section's one line says it).
- * The sentence is the code's, from the copy table: `kunci` maps a code to its key (the family the form's codes belong to).
- */
-export function hasilBidang(
-  q: { hasil?: string; bagian?: string; kode?: string; bidang?: string; baris?: string },
-  bagian: string, daftar: readonly string[], s: Kata,
-  opsi: { baris?: string; kunci?: (kode: string) => HleEvent; kode?: string } = {},
-): { bidang: string; kalimat: string } | null {
-  if (q.hasil !== "gagal" || q.bagian !== bagian || !q.bidang || !daftar.includes(q.bidang)) return null;
-  if (opsi.baris !== undefined && q.baris !== opsi.baris) return null;
-  const kode = opsi.kode ?? q.kode;
-  if (!kode || !/^[A-Z][A-Z0-9_]{2,60}$/.test(kode)) return null;
-  return { bidang: q.bidang, kalimat: s((opsi.kunci ?? kunciKode)(kode)) };
-}
+// S2a: the reader of a refusal by its field is shared (Konfigurasi reads the same address); it lives with queryHasil, which writes it
+export { hasilBidang } from "@/lib/galat-kontrak";

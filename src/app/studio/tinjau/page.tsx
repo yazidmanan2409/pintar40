@@ -12,7 +12,7 @@ import BarisHasil from "@/components/BarisHasil";
 import TombolKirim from "@/components/TombolKirim";
 import SimpanIsian from "@/components/SimpanIsian";
 import { tutupLaporanKunciAksi } from "../laporan-kunci-aksi";
-import FormStudio, { RadioStudio } from "@/components/studio/FormStudio";
+import FormAksi, { RadioAksi } from "@/components/bentuk/FormAksi";
 import { isi } from "@/lib/isi";
 import { kunciKode } from "@/lib/galat-kontrak";
 
@@ -177,12 +177,12 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
 /** E7: the owner's decider closes a question's open reports without changing the key: a required closed reason, the one button. */
 function FormTutup({ item, s, ditolak, bidangTutup, pemilik }: { item: string; s: (k: HleEvent) => string; ditolak: boolean; bidangTutup: boolean; pemilik: string }) {
   return (
-    <FormStudio aksi={tutupLaporanKunciAksi} awalan={`tutup-${item}`} hasil={bidangTutup ? { bidang: "sebab", kalimat: s(kunciKode("ACTION_INPUT_INVALID")) } : null} id={`tutup-${item}`} className="pin-form" data={{ tutup: item }}>
+    <FormAksi aksi={tutupLaporanKunciAksi} awalan={`tutup-${item}`} hasil={bidangTutup ? { bidang: "sebab", kalimat: s(kunciKode("ACTION_INPUT_INVALID")) } : null} id={`tutup-${item}`} className="pin-form" data={{ tutup: item }}>
       <SimpanIsian form={`tutup-${item}`} ditolak={ditolak} pemilik={pemilik} />
       <input type="hidden" name="item" value={item} />
-      <RadioStudio nama="sebab" legenda={s("studio.tinjau.laporan.tutup.sebab")} kelasPilihan="pin-check" required
+      <RadioAksi nama="sebab" legenda={s("studio.tinjau.laporan.tutup.sebab")} kelasPilihan="pin-check" required
         pilihan={TUTUP.map((k) => ({ nilai: k, teks: s(KUNCI_TUTUP_SEBAB[k]) }))} />
       <TombolKirim sibuk={s("tombol.memproses")}>{s("studio.tinjau.laporan.tutup")}</TombolKirim>
-    </FormStudio>
+    </FormAksi>
   );
 }

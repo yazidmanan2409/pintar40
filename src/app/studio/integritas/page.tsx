@@ -11,7 +11,7 @@ import { recordIntegrityReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
-import FormStudio, { PilihStudio, TeksStudio } from "@/components/studio/FormStudio";
+import FormAksi, { PilihAksi, TeksAksi } from "@/components/bentuk/FormAksi";
 import Penomoran, { halamanDiminta, tautanHalaman } from "@/components/koleksi/Penomoran";
 import { tampilPintarId } from "@/lib/aktivasi-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -155,14 +155,14 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
                   {group.map((g) => (
                     <li key={g.id} className="pin-integritas-catatan">
                       <p className="pin-ket">{enumLabel("integritas", g.category, locale)} · {when(g.observed_at, locale, zonaDari(g.institution_id))}</p>
-                      <FormStudio aksi={recordIntegrityReviewAction} awalan={`integritas-sinyal-${g.id}`} hasil={hasilBidang(sp, "integritas", ["keputusan"], s, { baris: g.id })} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
+                      <FormAksi aksi={recordIntegrityReviewAction} awalan={`integritas-sinyal-${g.id}`} hasil={hasilBidang(sp, "integritas", ["keputusan"], s, { baris: g.id })} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
                         <input type="hidden" name="sinyal" value={g.id} />
-                        <PilihStudio nama="keputusan" label={s("studio.integritas.tindak")} kelasLabel={label} kelas={field} awal="NO_CONCERN"
+                        <PilihAksi nama="keputusan" label={s("studio.integritas.tindak")} kelasLabel={label} kelas={field} awal="NO_CONCERN"
                           pilihan={["NO_CONCERN", "DISCUSSED_WITH_LEARNER", ...(g.may_refer ? ["REFERRED_TO_INSTITUTION"] : [])].map((d) => ({ nilai: d, teks: s(`studio.integritas.${d}` as never) }))} />
-                        <TeksStudio nama="catatan" maxLength={500} label={<>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field}
+                        <TeksAksi nama="catatan" maxLength={500} label={<>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field}
                           hint={{ id: `integritas-sinyal-${g.id}-catatan-arti`, teks: s("studio.integritas.catatan.arti") }} />
                         <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.integritas.catat")}</TombolKirim>
-                      </FormStudio>
+                      </FormAksi>
                       <HasilDi q={sp} bagian="integritas" baris={g.id} kalimat={banner} />
                       <SimpanIsian form={`integritas-sinyal-${g.id}`} ditolak={ditolak("integritas")} pemilik={pemilik} />
                     </li>

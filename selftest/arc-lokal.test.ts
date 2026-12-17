@@ -34,7 +34,6 @@ type Temuan = { berkas: string; baris: number; jenis: "t-tanpa-locale" | "bawaan
 export const MASIH_ADA: Record<string, { jumlah: number; pemilik: string }> = {
   "src/components/pelajaran/Halaman.tsx": { jumlah: 1, pemilik: "the lesson page (pelajaran.visual.pecahan)" },
   "src/app/evaluasi/page.tsx": { jumlah: 1, pemilik: "S4 (the whole page is Indonesian)" },
-  "src/app/konfigurasi/page.tsx": { jumlah: 2, pemilik: "S2a (the reader s, 182 uses, and the transfers language L-135, L-136, L-140)" },
 };
 
 /** the problems of a set of findings against a known list; empty when they agree exactly, file by file and count by count */

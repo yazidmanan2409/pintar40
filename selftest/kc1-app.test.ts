@@ -26,7 +26,7 @@ export const kc1AppTests: SelfTest[] = [
         "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": ["Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key."],
         "audit.aksi.LEARNING_RELEASE_LEFT": ["Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki", "Class stayed on the same test after an answer-key correction"],
         "config.koreksi_kunci.pemberitahuan.tanpa_hasil": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.", "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating."],
-        "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review."],
+        "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. Results at this school recalculated: {a}; certificates under review: {c}."],  // RESTATED, S2a: Daisy's ARS2A English (a count after its noun, never «1 results»)
       };
       for (const [k, [id, en]] of Object.entries(harap)) {
         c.expect(src.includes(`"${k}": { default: ${JSON.stringify(id)}, en: ${JSON.stringify(en)} }`), `${k} is not Daisy's text in hle.ts`);

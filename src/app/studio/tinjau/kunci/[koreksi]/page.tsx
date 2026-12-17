@@ -3,7 +3,7 @@ import Ikon from "@/components/Ikon";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import BarisHasil from "@/components/BarisHasil";
 import TombolKirim from "@/components/TombolKirim";
-import FormStudio, { TeksStudio } from "@/components/studio/FormStudio";
+import FormAksi, { TeksAksi } from "@/components/bentuk/FormAksi";
 import SimpanIsian from "@/components/SimpanIsian";
 import { currentViewer } from "@/lib/auth";
 import KonfirmasiDialog from "@/components/studio/KonfirmasiDialog";
@@ -123,13 +123,13 @@ export default async function KoreksiKunci({ params, searchParams }: {
                 ya={<TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.memproses")}>{s("studio.kunci.konfirmasi.ya")}</TombolKirim>}
                 batal={s("studio.soal.batal")} />
             </form>
-            <FormStudio aksi={tolakKoreksiAksi} awalan="kunci-tolak" hasil={hasilTolak} id="kunci-tolak" className="pin-formulir" data={{ "kunci-tolak": "" }}>
+            <FormAksi aksi={tolakKoreksiAksi} awalan="kunci-tolak" hasil={hasilTolak} id="kunci-tolak" className="pin-formulir" data={{ "kunci-tolak": "" }}>
               <input type="hidden" name="koreksi" value={d.koreksi} />
               <input type="hidden" name="course" value={d.course ?? ""} />
-              <TeksStudio nama="alasan" textarea rows={3} minLength={10} maxLength={300} required kelasLabel="pin-bidang" kelas="pin-input pin-alasan-isian"
+              <TeksAksi nama="alasan" textarea rows={3} minLength={10} maxLength={300} required kelasLabel="pin-bidang" kelas="pin-input pin-alasan-isian"
                 label={s("studio.kunci.tolak.alasan")} hint={{ id: "kunci-tolak-arti", teks: s("studio.kunci.tolak.arti") }} />
               <TombolKirim className="pin-btn pin-btn-awal" sibuk={s("tombol.memproses")}>{s("studio.kunci.tolak")}</TombolKirim>
-            </FormStudio>
+            </FormAksi>
             {/* CR-84 (3): a refused decline keeps its reason */}
             <SimpanIsian form="kunci-tolak" ditolak={sp.hasil === "gagal"} pemilik={pemilik} />
           </>

@@ -6,7 +6,7 @@ import { redirect, RedirectType } from "next/navigation";
 import { alamatBagian } from "@/lib/bagian-konfigurasi";
 import { supabaseServer } from "@/lib/supabase/server";
 import { rujukan, catatGalat } from "@/lib/galat-kontrak";
-import { halamanLaporan, kodeGalatLaporan, rujukanLaporan } from "@/lib/lapor-masalah-kontrak";
+import { BIDANG_PINDAH, halamanLaporan, kodeGalatLaporan, rujukanLaporan } from "@/lib/lapor-masalah-kontrak";
 
 /**
  * BOB-15 + DAISY-12 (D-037 step 2): «Laporkan masalah». Each action is one database call as the signed-in person;
@@ -53,10 +53,12 @@ export async function pindahkanLaporanAksi(fd: FormData): Promise<void> {
   // E-K4: the answer comes back to the report's own row, on the list's page it was moved from
   const hal = str(fd, "hal_lapor");
   const baris = /^[0-9a-f-]{36}$/i.test(laporan) ? laporan : null;
-  const balik = (q: Record<string, string>): never => {
+  const balik = (q: Record<string, string>, bidang?: string): never => {
     const u = new URLSearchParams({ bagian: "laporan-masalah", ...q });
     if (baris) u.set("baris", baris);
     if (/^[1-9]\d{0,4}$/.test(hal)) u.set("hal_lapor", hal);
+    // S2a: a refusal keeps the report's form open where it was, and says which field it is about (the form's closed list: never a typed value)
+    if (baris && q.lapor !== "MOVED" && bidang) { u.set("ubah", baris); u.set("hasil", "gagal"); u.set("bidang", bidang); }
     // B1: on the problem reports' own page, at the report's row
     redirect(alamatBagian("laporan-masalah", u, baris ? `laporan-${baris}` : "laporan-masalah"));
   };
@@ -66,7 +68,7 @@ export async function pindahkanLaporanAksi(fd: FormData): Promise<void> {
   if (error) {
     const kode = kodeGalatLaporan(error);
     if (kode === "REPORT_FAILED") catatGalat("lapor", null, "move_support_report", error);
-    balik({ lapor: kode });
+    balik({ lapor: kode }, BIDANG_PINDAH[kode]);
   }
   revalidatePath("/konfigurasi");
   balik({ lapor: "MOVED" });
