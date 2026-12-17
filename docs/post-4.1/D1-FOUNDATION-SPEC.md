@@ -66,6 +66,13 @@ Every D1 test is added to the manifest and counted by the test-loss guard (the g
 3. Does the Konfigurasi list's row-link change touch anything S2a leaves half-done?
 4. Is any of D1-U01..U05 already covered by a test he has (so we do not test a guarantee twice)?
 
+**Second Eye's answers (17 Dec; he has read D1, not built or run it) and what each changes in this spec:**
+
+1. **Static page: feasible.** The existing render test (S1-F03) already renders the real form-action component and fields to markup in a child process. Before building, check how the audit package serves its own pages beside the journeys' app. The built CSS file names carry a content hash, so the script reads the build manifest for the name and never hard-codes it.
+2. **`blok.mjs` in the final pass: yes, with no workflow change,** provided it lives in the audit package and the last step of `journey.mjs` imports or spawns it. He has read only its screenshots, not the script, so its browser and viewport needs are **unconfirmed**; the D1 build confirms them first.
+3. **Konfigurasi menu change leaves nothing half-done.** S2a does not touch the Konfigurasi components (the menu navigation and the section-return component: zero lines). Only tests that read the menu markup need restating in D1.
+4. **None of D1-U01..U05 is already covered.** Nearest are the S1-F03 render technique and the S1-L01/A2A locale scanners (neither says «no literal sentence in a primitive»). The chevron and aria checks of H1 (c4, c6) live on the unmerged H1 layout branch: **check them against U05 before building.** The guard unit adds a test floor: **D1 runs `npm run floor` when it adds U01..U05**, and D1 is built after the guard unit merges.
+
 ## 7a · Acceptance criteria every design unit carries (owner, 17 Dec 2026, Design Rules Version 1 approved)
 
 The owner approved Design Rules Version 1 and set five implementation conditions. They are acceptance criteria for D1 and for every later design unit (D2, S2b, S3a, S3b, S4, and any unit that draws a block):
