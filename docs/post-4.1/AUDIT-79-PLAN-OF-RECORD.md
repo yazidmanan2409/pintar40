@@ -4997,3 +4997,6 @@ Z-UX fixtures complete (774153fb, Bootstrap decision for F3 (b')); feedback roun
 
 ### 17 Dec 05:35Z · Handover PR #97 merged (Bob)
 Sharon confidentiality PASS @ 77fd0a6f (record 8b8424e8); ci 19/19 success; fresh check head 77fd0a6f, main 62911280, clean, all 18 files under docs/knowledge-base. Pinned merge. #56 stays open (87 files only there). Sharon S2a rolling review through dae507fc, nothing open.
+
+### 17 Dec 05:58Z · Design grammar: preparation resumed in parallel (owner asked; Bob)
+Owner asked when Pete's design recommendations are incorporated. Placement unchanged (ACTIVE-GOVERNANCE §7): the build is the first priority of rationalisation, straight after formal 4.1 closure; no product change in 4.1. Preparation now, docs only: Pete's first #56 batch brings docs/design/ux-elevate and BLOK-DAISY to main labelled PROPOSAL; Pete and Daisy bring the five-block grammar to v1 with an adoption plan (block → shared component → single test); Sharon writes the «Never» lines; Second Eye fills «Built from» after the S2a freeze; owner-decision items collected for the owner. S2a, L2 and S2b work keeps priority.
