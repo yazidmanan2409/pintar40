@@ -12,3 +12,7 @@ Given 05:25Z, 17 Dec 2026 (clock read; head 77fd0a6f, base 62911280, main 629112
 
 ## Not covered
 Words and accuracy are Pete's and Bob's («TO VERIFY» lines are theirs); the CI (49964585134, 19/19) is Bob's to read at the merge. A change to any file after 77fd0a6f lapses this verdict for that file.
+
+## Post-merge check (given 05:39Z): main f66752ac584e7799f242758a6f3c251a9401e2ff (PR #97 merged, pinned at 77fd0a6f)
+- Identifier grep over the whole tree of main: **zero**, both the strict shape (a prefix, 01 and twelve or more characters) and the wider shape (a prefix and a tail of twenty or more characters with a digit).
+- docs/knowledge-base on main is identical to 77fd0a6f (an empty diff): what I passed is what is on main.
