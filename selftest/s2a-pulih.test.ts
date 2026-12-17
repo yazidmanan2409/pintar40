@@ -264,7 +264,8 @@ export const s2aPulihTests: SelfTest[] = [
         const salah: string[] = [];
         const m = muat(src);
         const simpan = m.isianDari([...medan(), { name: "nama_murid", type: "hidden", value: "Sari Dewi" }, { name: "surel", type: "hidden", value: "sari@contoh.test" },
-          { name: "sekolah", type: "hidden", value: "sari@contoh.test" }, { name: "alasan", type: "hidden", value: "tulisan orang" }], "orang-1");
+          { name: "sekolah", type: "hidden", value: "sari@contoh.test" }, { name: "alasan", type: "hidden", value: "tulisan orang" },
+          { name: "data_orang", type: "hidden", value: "{\"nama\":\"Sari Dewi\",\"surel\":\"sari@contoh.test\"}" }, { name: "soal", type: "hidden", value: "{\"nama\":\"Sari Dewi\"}" }], "orang-1");
         const kunci = Object.keys(simpan.nilai).sort().join(",");
         if (kunci !== "alasan,item") salah.push(`the save keeps «${kunci}», expected only the eligible field and the declared matching id (a hidden field with a name, an address or a typed text is never kept)`);
         // an entry that carries everything: the restore may put back the eligible field only
