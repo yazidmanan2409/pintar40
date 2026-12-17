@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **D1 (PR #116, design blocks, row-link fix): content FINAL, confidentiality PASS** @ 2bde2ad36 (CI 50151083974 success 21:14:06Z 19/19, 1893 passed; journeys 50152286501 success 21:15:35Z, D1B 28 checks 0 red, D1P 6 of 6 red; no blocker, two NOTEs, one LATER) | FINAL | 2bde2ad36 | `D1-FINAL-2bde2ad3.md` |
 | 2026-12-17 | **PR #118 (status statements replaced by a pointer, second set, rebuilt; replaces #114): confidentiality PASS** @ 12e7f9143 (one commit on main e70fca824, 22 files; eleven lines differ from #114's last head, all main's own rewording; generator reproduced by me, empty difference) | 12e7f9143 | `PR118-STATUS-POINTER-SECOND-SET-REBUILT-CONFIDENTIALITY-12e7f914.md` |
 | 2026-12-17 | **PR #117 (status statements replaced by a pointer, rebuilt; replaces #113): confidentiality PASS** @ b8c3ead55 (one commit on main 92b569711; only the three asked lines and main's own rewording differ from #113's reviewed head) | b8c3ead55 | `PR117-STATUS-POINTER-REBUILT-CONFIDENTIALITY-b8c3ead5.md` |
 | 2026-12-17 | **D1 (PR #116) build read r1: NOT FINAL** @ 84c329053 (one blocker D1-K1: the chevron is not at the row's right edge, found by Z-UX, cause confirmed from source, no measured check; rest of the read clean; CI and journeys on this head moot) | 84c329053 | `D1-READ-r1-84c32905.md` |
