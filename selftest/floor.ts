@@ -6,10 +6,11 @@
  * it is LOWERED only with a reasoned entry in `removed` (the runner, the id, the reason, the unit and the date), which `periksaTurun` reads against the previous committed floor.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 
 export type Pencabutan = { runner: string; id: string; reason: string; unit: string; date: string };
-export type Floor = { floor: Record<string, number>; removed: Pencabutan[] };
+export type Floor = { floor: Record<string, number>; other?: Record<string, number>; removed: Pencabutan[] };
 export type Hitung = Record<string, { executed: number; skipped: number }>;
 
 const PERINTAH = "npm run floor";
@@ -46,6 +47,14 @@ export function periksaTurun(sebelum: Floor | null, sekarang: Floor): string[] {
       if (dicatat < batas - baru) salah.push(`runner «${runner}»: the floor fell from ${batas} to ${baru} without a removal on record (${dicatat} new removal(s) for ${batas - baru} test(s))`);
     }
   }
+  for (const [runner, batas] of Object.entries(sebelum.other ?? {})) {
+    const baru = sekarang.other?.[runner];
+    if (baru === undefined) { salah.push(`runner «${runner}» is gone from the floor (section other)`); continue; }
+    if (baru < batas) {
+      const dicatat = sekarang.removed.filter((p) => p.runner === runner && !sebelum.removed.some((q) => q.id === p.id && q.runner === p.runner)).length;
+      if (dicatat < batas - baru) salah.push(`runner «${runner}»: the floor fell from ${batas} to ${baru} without a removal on record (${dicatat} new removal(s) for ${batas - baru} test(s))`);
+    }
+  }
   return salah;
 }
 
@@ -60,10 +69,15 @@ export function tulisFloor(root: string): void {
   for (const t of manifest.tests) hitung[t.runner] = (hitung[t.runner] ?? 0) + 1;
   let lama: Floor = { floor: {}, removed: [] };
   try { lama = bacaFloor(root); } catch { /* the first one */ }
-  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), removed: lama.removed };
+  // the three runners the manifest does not list: the plants of plants.json and the cases of the red-case job (selftest-db is written by `npm run selftest:db -- --tulis`, which needs a database)
+  const plants = (JSON.parse(readFileSync(join(root, "selftest", "plants", "plants.json"), "utf8")) as { plants: unknown[] }).plants.length;
+  const yaml = createRequire(join(root, "package.json"))("js-yaml") as { load: (t: string) => { jobs: Record<string, { strategy: { matrix: { include: Array<{ cases: string }> } } }> } };
+  const redcase = yaml.load(readFileSync(join(root, ".github", "workflows", "ci.yml"), "utf8")).jobs["red-case"]!.strategy.matrix.include.reduce((n, g) => n + g.cases.split(/\s+/).filter(Boolean).length, 0);
+  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), other: { ...lama.other, plants, redcase }, removed: lama.removed };
   writeFileSync(join(root, FILE), `${JSON.stringify(baru, null, 2)}\n`);
-  for (const k of Object.keys({ ...lama.floor, ...baru.floor })) {
-    const a = lama.floor[k], b = baru.floor[k];
+  for (const k of [...Object.keys({ ...lama.floor, ...baru.floor }), ...Object.keys({ ...lama.other, ...baru.other }).map((x) => `other:${x}`)]) {
+    const o = k.startsWith("other:");
+    const a = o ? lama.other?.[k.slice(6)] : lama.floor[k], b = o ? baru.other?.[k.slice(6)] : baru.floor[k];
     console.log(`${k.padEnd(8)} ${a === undefined ? "(new)" : a} → ${b ?? "(gone)"}${a !== undefined && b !== undefined && b < a ? "   ← LOWERED: add a removed entry with its reason" : ""}`);
   }
 }

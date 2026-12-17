@@ -9818,6 +9818,11 @@
       "id": "GU-L01",
       "runner": "static",
       "proves": "AR-79 guard unit Part E, selftest/guard-unit.test.ts parses every file under src with the TypeScript compiler API and refuses a log call that passes an error bound by a catch clause, a destructured error (renamed or not), a promise catch callback parameter or the reason of a settled result, whole or as text (template literal, String, + empty string, JSON.stringify, toString, an array, a spread, an object literal), whatever its name, the message naming the file, line and call; fifteen plants are each red and seven controls (a code, a closed token, a name after instanceof, a rethrow, catatGalat and catatGalatAuth, a binding never logged, a plain string) stay green; the tree has none and L1-N01 runs the rule"
+    },
+    {
+      "id": "GU-T02",
+      "runner": "static",
+      "proves": "AR-79 guard unit Part C (the three runners the manifest floor does not cover), selftest/guard-unit.test.ts reads selftest/floor.json (section other: the plants harness, the red-case runner, selftest:db) against selftest/plants/plants.json and the red-case matrix of .github/workflows/ci.yml, and reads the source of scripts/dev/plants.mjs, redcase-local.mjs and selftest-db.mjs: each calls periksaLain with its own name (a plant that removes the call is red); the pure check fails with the runner, the floor and the count when a runner finds fewer tests, more tests, none, or has no floor; a floor lowered without a removal on record is red"
     }
   ]
 }

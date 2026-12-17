@@ -157,6 +157,47 @@ export function periksaParitas(preflight: string, ci: string, tabel: Tabel): str
 
 export const guardUnitTests: SelfTest[] = [
   {
+    id: "GU-T02",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const lain = (await import(pathToFileURL(join(repoRoot, "scripts/dev/floor-lain.mjs")).href)) as { periksaLain: (nama: string, hitung: number, f: Record<string, number>) => string[] };
+      const f = JSON.parse(readFileSync(join(repoRoot, "selftest/floor.json"), "utf8")) as Floor;
+      const lainnya = f.other ?? {};
+      for (const k of ["plants", "redcase", "selftest-db"]) c.expect(Number.isInteger(lainnya[k]) && lainnya[k]! > 0, `selftest/floor.json has no floor for «${k}» in its «other» section`);
+      const plants = (JSON.parse(readFileSync(join(repoRoot, "selftest/plants/plants.json"), "utf8")) as { plants: unknown[] }).plants.length;
+      c.expect(lainnya.plants === plants, `the floor of the plants harness is ${lainnya.plants}, plants.json declares ${plants}: run npm run floor and commit selftest/floor.json`);
+      const req = (await import("node:module")).createRequire(join(repoRoot, "package.json"));
+      const yaml = req("js-yaml") as { load: (t: string) => { jobs: Record<string, { strategy: { matrix: { include: Array<{ cases: string }> } } }> } };
+      const kasus = yaml.load(readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8")).jobs["red-case"]!.strategy.matrix.include.reduce((n, g) => n + g.cases.split(/\s+/).filter(Boolean).length, 0);
+      c.expect(lainnya.redcase === kasus, `the floor of the red-case runner is ${lainnya.redcase}, the red-case job of ci.yml names ${kasus} cases: run npm run floor and commit selftest/floor.json`);
+      // each runner calls the check with its own name and refuses to go on when it answers a problem
+      const baca = (rel: string) => readFileSync(join(repoRoot, rel), "utf8");
+      const kait: Array<[string, string, string]> = [["scripts/dev/plants.mjs", "plants", "plants"], ["scripts/dev/redcase-local.mjs", "redcase", "red-case"], ["scripts/dev/selftest-db.mjs", "selftest-db", "selftest:db"]];
+      for (const [rel, nama, kata] of kait) {
+        let t = "";
+        try { t = baca(rel); } catch { c.expect(false, `${rel} does not exist (the ${kata} runner)`); continue; }
+        const dipanggil = (x: string) => /from "\.\/floor-lain\.mjs"/.test(x) && new RegExp(`periksaLain\\("${nama}",`).test(x);
+        c.expect(dipanggil(t), `${rel}: the ${kata} runner does not call periksaLain("${nama}", …) from ./floor-lain.mjs`);
+        c.expect(!dipanggil(t.replace(/periksaLain\(/g, "dilewati(")), `plant not caught: the call removed from ${rel}`);
+      }
+      const pk = JSON.parse(baca("package.json")) as { scripts: Record<string, string> };
+      c.expect(/scripts\/dev\/selftest-db\.mjs/.test(pk.scripts["selftest:db"] ?? ""), "npm run selftest:db does not go through scripts/dev/selftest-db.mjs");
+      const tolak = (kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
+      for (const k of ["plants", "redcase", "selftest-db"]) {
+        const b = lainnya[k]!;
+        c.expect(lain.periksaLain(k, b, lainnya).length === 0, `the control: exactly the floor of «${k}» is refused`);
+        tolak(`«${k}» with one test fewer`, lain.periksaLain(k, b - 1, lainnya), new RegExp(`«${k}».*found ${b - 1} test\\(s\\), below its floor of ${b}`));
+        tolak(`«${k}» with one test more`, lain.periksaLain(k, b + 1, lainnya), new RegExp(`«${k}».*above its floor of ${b}.*stale`));
+        tolak(`«${k}» that found none`, lain.periksaLain(k, 0, lainnya), /ZERO tests/);
+        tolak(`«${k}» with no floor`, lain.periksaLain(k, b, { ...lainnya, [k]: 0 }), /no floor/);
+      }
+      const turun: Floor = { ...f, other: { ...lainnya, plants: lainnya.plants! - 3 } };
+      tolak("the floor of the plants lowered without a removal on record", periksaTurun(f, turun), /«plants».*fell from \d+ to \d+ without a removal on record/);
+      return c.verdict("reads selftest/floor.json (section other: the plants harness 195, the red-case runner 36 cases, selftest:db 187 rows) against selftest/plants/plants.json and the red-case matrix of .github/workflows/ci.yml, and reads the source of scripts/dev/plants.mjs, redcase-local.mjs and selftest-db.mjs: each calls periksaLain with its own name from floor-lain.mjs (a plant that removes the call is red) and npm run selftest:db goes through the script; the pure check fails with the runner, the floor and the count when a runner finds fewer tests, more tests, none, or has no floor, each plant asserted by its message; a floor lowered without a removal on record is red");
+    },
+  },
+  {
     id: "GU-L01",
     requires: [],
     run: async ({ repoRoot }) => {
@@ -225,9 +266,9 @@ export const guardUnitTests: SelfTest[] = [
       tolak("a runner that crashed before listing anything", periksaFloor({ db: penuh.db!, static: penuh.static! }, f), /«app».*no count at all/);
       tolak("a floor of zero", periksaFloor(penuh, { ...f, floor: { ...f.floor, app: 0 } }), /«app».*floor of zero/);
       tolak("a stale floor", periksaFloor({ ...penuh, db: { executed: f.floor.db! + 2, skipped: 0 } }, f), /«db».*above its floor.*npm run floor/);
-      const turun: Floor = { floor: { ...f.floor, static: f.floor.static! - 2 }, removed: f.removed };
+      const turun: Floor = { floor: { ...f.floor, static: f.floor.static! - 2 }, other: f.other, removed: f.removed };
       tolak("the floor lowered without a removal on record", periksaTurun(f, turun), /«static».*fell from \d+ to \d+ without a removal on record/);
-      const dengan = (n: number, alasan: string): Floor => ({ floor: turun.floor, removed: [...f.removed, ...Array.from({ length: n }, (_, i) => ({ runner: "static", id: `GU-X${i}`, reason: alasan, unit: "guard unit", date: "2026-12-17" }))] });
+      const dengan = (n: number, alasan: string): Floor => ({ floor: turun.floor, other: f.other, removed: [...f.removed, ...Array.from({ length: n }, (_, i) => ({ runner: "static", id: `GU-X${i}`, reason: alasan, unit: "guard unit", date: "2026-12-17" }))] });
       c.expect(periksaTurun(f, dengan(2, "folded into another test")).length === 0, "the control: two reasoned removals for a floor lowered by two are refused");
       tolak("a removal with no reason", periksaTurun(f, dengan(2, "")), /has no reason/);
       return c.verdict("reads selftest/floor.json against the manifest (the floor of each runner equals its count of entries) and selftest/run.ts (the floor check is called at the end of a whole run); the pure check fails with the runner, the floor and the count when a runner runs fewer tests, zero tests, reports no count, has a floor of zero or a stale floor, and a floor that fell against the previous one needs one reasoned removal per lost test; six plants and one control, each asserted by its message");
