@@ -1295,7 +1295,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         await foto("d2k-" + pers + "-" + jalur.replace(/[^a-z]/g, ""));
         data("biasa", biasa); data("cetak", cetak); data("paksa", paksa);
         const rk = biasa.baris.filter((b) => b.chevron).map((b) => b.chevron.kanan_dari_baris); const sebaran = rk.length ? Math.max(...rk) - Math.min(...rk) : 0;
-        P.nyatakan("D2K-" + pers + "-" + jalur, "card captured (" + biasa.baris.length + " rows, chevron spread " + sebaran + " px)", sebaran <= 1 && !biasa.h_scroll && biasa.annotasi === 0 && biasa.baris.filter((b) => b.chevron).every((b) => b.kotak.h >= 44), { baris: biasa.baris.length, sebaran, bagian: biasa.bagian });
+        P.nyatakan("D2K-" + pers + "-" + jalur, "card captured (" + biasa.baris.length + " rows, chevron spread " + sebaran + " px)", sebaran <= 1 && !biasa.h_scroll && biasa.annotasi === 0 && biasa.baris.filter((b) => b.chevron).every((b) => b.kotak.h >= 44) && (jalur !== "/pimpinan" || biasa.garis_pimpinan.length === 0) && new Set(biasa.baris.map((b) => b.jenis)).size === biasa.baris.length, { baris: biasa.baris.length, sebaran, bagian: biasa.bagian, garis_pimpinan: biasa.garis_pimpinan });
       });
     }
   }
