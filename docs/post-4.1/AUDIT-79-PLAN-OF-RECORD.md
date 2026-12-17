@@ -4985,3 +4985,6 @@ Guard-unit spec draft baa45dfb on claude/guard-unit-spec (five parts A–E; only
 
 ### 17 Dec 03:47Z · Dean summary access: intended (Sharon)
 Z-UX walk 9b7d1d6f: the school administrator reads their own school's aggregate report on /dekan/ringkasan; nothing crosses schools. Sharon fd58edf8: intended by the metric catalogue in force (MC-1 lists the administrator among the audiences); no finding. One line goes into the S2b spec. Removing the administrator from that audience would be an owner decision (catalogue version and migration), not a defect fix. Guard-unit spec final 45fbb045.
+
+### 17 Dec 03:50Z · Owner decision: administrator keeps the dean report
+Owner: keep admin access. The school administrator continues to read their own school's aggregate report on /dekan/ringkasan, per metric catalogue MC-1. No change, no migration. Closed.
