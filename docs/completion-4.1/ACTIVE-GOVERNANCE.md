@@ -29,6 +29,7 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
   - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
   - if main moved since the freeze: update the branch with no rewrite, account for the diff by sha256 and tree equality against the verified head, and require ci and journeys green on the new head;
   - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
+  - a milestone is «closed» only when the knowledge base is current for it (see §4, owner 7 Dec);
   - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
   - the owner is informed the same day; production stays the owner's;
   - the delegation lapses if real data ever reaches staging.
@@ -42,6 +43,24 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
   Every independent review, verification step, piece of preservation evidence and branch protection stays mandatory.
 - **Unresolved** security or integrity disagreements, and any Critical finding.
 
+- **CI resources (owner, 2 Dec 2026, two directives).** November's GitHub Actions were USD 216.39 metered and **USD 0.00 billed**; the Actions budget is USD 10.
+  - **The 600-minute threshold is an advisory efficiency alert, never a hard restriction.** No necessary verification is skipped, reduced or deferred to stay within it.
+  - **Report actual expenditure apart from estimated consumption.** Distinguish necessary consumption from avoidable waste. Monitoring continues as an engineering efficiency metric.
+  - **Efficiency stays mandatory:** test locally before CI, and eliminate redundant tests, unnecessary runs, and repeats caused by preventable infrastructure failures. The objective is responsible use of resources, not merely zero expenditure.
+  - **No paid runners or other chargeable services without the owner's approval.** Every security, verification, acceptance, merge and deployment gate is unchanged.
+
+- **How the team works (owner, 2 Dec 2026):** «Never sacrifice quality for speed, but equally, never introduce unnecessary complexity in the pursuit of quality.» Autonomy comes with responsibility: challenge one another constructively, find and resolve mistakes without unnecessarily involving the owner, and keep earning trust through the work. **Think independently. Work collaboratively. Act responsibly.**
+
+- **Standing instruction (owner, 8 Dec 2026, 07:05Z; in force until he revokes it):**
+  - Team assignments and the owner's standing authorisations remain valid.
+  - Team members may open pull requests for the 4.1 work that the engineering lead (Bob) assigns. Only the engineering lead merges routine PRs, under the existing acceptance requirements and the delegated-merge conditions above.
+  - Keep everyone engaged. Never use the owner as a relay between team members.
+  - Escalate only production, spending, material scope, and matters that genuinely need the owner.
+  - Protected files, safeguards and acceptance requirements are unchanged.
+  - Continue if the owner is unavailable, within the delegation: production, spending and scope still wait for him.
+  - The same instruction's pause on audits, handover and documentation exercises was lifted by the owner's later instructions: knowledge-base work resumed for Pete on 14 Dec 09:07Z, and the handover-readiness workstream began on 16 Dec.
+  - Source: plan of record, 8 Dec 07:05Z.
+
 ## 3 · Safety and evidence: non-negotiable
 `CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
 - no production, history rewrite, force-push or credential handling;
@@ -54,7 +73,23 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 
 Additionally:
 - **Security findings** stay off the public repository.
+- **No AI or model identification in commit messages (owner ruling, 7 Dec), prospective only.** CLAUDE.md's «No model or AI identifiers in the repository» covers commit messages as well as files.
+  - From 7 Dec, PINTAR commits carry no `Co-Authored-By: Claude …` or `Claude-Session:` trailer, and no model or session identification. PR descriptions follow the same rule.
+  - Existing commits stay untouched; history is never rewritten.
+  - Git's own author and committer records are the provenance.
+  - Legitimate technical references to AI providers remain allowed where necessary, for example an approved provider comparison or an integration specification.
+  - The CLAUDE.md wording is clarified through the protected process (a PR, Sharon's review, the owner's merge).
 - **Staging** is read only within an authorised step, and a verifier who didn't query it says so.
+  - Bob takes the staging reads: step 0, BEFORE and AFTER.
+  - Sharon never queries staging. Her staging verdict rests on Bob's recorded read plus her own API reads of the runs (rule confirmed 7 Dec).
+- **Acceptance belongs to the exact version released** (owner, 7 Dec).
+  - A walk, review or run on any other sha is not acceptance, however small the delta.
+  - Walks print STALE when the head moved. Ruled 7 Dec 09:16Z: they exit 4 on VOID or STALE, and they refuse ACCEPTED without AUDIT_BRANCH.
+- **The independent walk stays independent** (owner, 7 Dec). Z-UX's job «is not to help Second Eye get a green result».
+- **Message latency is the larger operational weakness** (owner, 7 Dec): a sleeping session reads a message 20–40 min late, sometimes after the message's own correction. It is to be addressed on its own.
+- **Verification mechanics** (OBSERVATION, Bob 7 Dec):
+  - Journeys are dispatched on the batch branch with `inputs[ref]` set to the full 40-character sha. Quote the field in zsh.
+  - Function grants are read with has_function_privilege per role, and PUBLIC with `aclexplode(...) where grantee = 0`. A text match on `=X/` also matches named roles.
 - **Infrastructure failures** are diagnosed apart from defects.
 - **No run is repeated under unchanged conditions,** except the one infrastructure re-run allowed when a job died before any test body ran (83, 86).
 
@@ -65,11 +100,35 @@ Additionally:
   - Review the code while it is built, not first at the freeze.
   - Acceptance runs only on a settled candidate.
   - A frozen candidate reopens only for a genuine blocker (93, 115).
+  - **Verification before push and before merge** (APPROVED, owner, 16 Dec; replaces the 7 Dec rule «a builder pushes a candidate only after a full local `npm run preflight` passes»). Effective 16 Dec, once Second Eye and Sharon have confirmed that coverage is equivalent (condition 4).
+    1. **Before push:** the builder runs the required local static checks on the exact candidate and records the result: lint, typecheck, build identity, build, sensitive scan, baseline parity, forward-only migrations, and the static selftest gate. The last line is quoted with the head. *(Precision, Sharon, 16 Dec: the list should have one authority, a named static mode in `scripts/dev/preflight.sh` with a selftest that turns red when a step is in the script or the equivalence table but not both. Until that small follow-up unit merges, after S1, the list above and the unit's equivalence table govern.)*
+    2. **During development:** targeted functional tests, red-first evidence, regression tests and impact analysis stay mandatory wherever they apply.
+    3. **Before merge:** the complete PR CI must pass on the exact frozen candidate, with every job succeeding. It is the full-suite evidence, so the whole suite need not be run again locally. No required test, job, coverage or verification requirement may be removed, weakened or bypassed. The counted run is a complete pull_request run (all 19 jobs, the verdict job included) on the exact sha, read from the API with its conclusion and time; one attempt, unless a runner fault before any test body (then both attempts are quoted).
+    4. **Equivalence:** Second Eye and Sharon confirm that CI covers everything the local preflight covers. Any check or environment-specific guarantee that CI does not cover is still demonstrated separately. The equivalence table names every plant and red case and where CI runs it, and lists as «local only» what CI cannot prove by construction (for example the clean or shallow clone check, local port and Docker state, the resume marker), saying for each how it is shown instead or why CI does not need it.
+    - **Order of checks (owner, 16 Dec; working practice, not a new gate):** before the full CI and journeys are launched on a candidate, Daisy runs her inexpensive preliminary wording comparison on it, so that cheap mistakes are not found by expensive cycles. Her final independent verdict remains on the frozen candidate.
+    - **Fewer verification cycles (owner, 16 Dec, lessons from S1; working practice, not a new gate):**
+      - Evidence documents are finished before freeze, or kept in the review record when they need not ship with the code. A docs-only push after freeze still restarts verification.
+      - Bob confirms the remote head from the API immediately before dispatching journeys and before assigning final reviews.
+      - Before freeze, the builder, with Daisy and Z-UX, checks the cheap, likely failures on the affected screens: singular and plural wording at real counts (0, 1, many) in both languages; the real route a person takes (for example account switching from the sign-in page); and consecutive refusals on each affected form.
+      - Before a unit starts, Second Eye and Sharon agree which local checks remain required and what complete CI covers, so no long local run is started and then abandoned.
+    5. **A full local run** is still the right tool when a failure needs investigating, when environment-specific behaviour needs verifying, or when a specific acceptance requirement asks for it.
+    6. Independent review, journeys, screen verification, and the merge, main and staging acceptance requirements are unchanged.
+    7. The rules on infrastructure failures, failed tests and re-runs are unchanged.
+    - **Why:** the local preflight mirrors `ci.yml`, so running both duplicated the same checks. Local runs were voided by container reclaim (7 Dec, twice; K1, 16 Dec). The aim is to remove redundant verification, not necessary verification.
+    - **Earlier deviations, recorded as such (not authorised):** from 7 Dec 21:40Z, Bob moved the db half of the local preflight to a CI run without the owner's approval. H1-r1 (829668c9), K1-r5 (460b0f89) and M1-r1 (4c65424c) were pushed without a full local preflight PASS on that exact sha. Each was accepted on its complete PR CI (19/19) by a case-specific ruling of Sharon and Bob. They are not reopened, because their complete verification and acceptance evidence exists (plan of record, 16 Dec 06:58Z and 07:10Z).
 - **Proportionate process.** No new document, review cycle or gate unless it demonstrably helps. The repository is the record. When two instructions conflict, ask; a delayed message never reverses a newer agreed decision (5, 8, 9, 115).
 - **Sub-agents** (owner, 1 Dec): every team member may use them, within their own responsibilities, when doing so genuinely improves quality or efficiency, never just to delegate. The delegating member stays accountable for the result. Sub-agents are bound by the same governance and security limits, and no paid or external service is authorised. In practice, a sub-agent investigates and reports; only its delegating member pushes to a shared branch or messages another team member, so there are no crossings.
 - **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
 
 - **The knowledge base closes every version (owner, 1 Dec):** after every PINTAR version or major accepted milestone, and before the next development phase, the knowledge base is updated to the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and current environment state. Existing authoritative records are updated rather than duplicated. This is part of normal version closure, not an additional process.
+- **The knowledge base is kept current, permanently (owner, 7 Dec).** «PINTAR must never depend on the memory of any individual, agent or provider.» The responsibility continues across every future PINTAR version. It is completed in parallel with development and never delays Audit 79.
+  - **At every completed milestone** (a batch closed on staging, a version closed), the affected knowledge domains (A–J) and HANDOVER are updated, and the working records reach main by a docs-only PR. This is a **closure condition**: the milestone is not «closed» until it is done.
+  - **Significant decisions are recorded with their rationale when they are made,** not reconstructed later. The plan of record logs each one with its time, who decided and why; governance changes go to this file.
+  - **Approved decisions, proposals and historical records stay distinct.** Every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING, and every document's header states its standing (KB README §4).
+  - **Session retirement** requires knowledge reconciliation first (handover/RECONCILIATION.md).
+  - **Bob owns the currency;** each domain owner keeps their page accurate (KB README §2).
+  - **Two distinctions (owner, 7 Dec):** completing the public knowledge base **does not authorise publishing restricted material** (Sharon reviews confidentiality before each consolidation). Updating the roadmap record **does not approve Revision 3.4**, which stays a proposal until the owner explicitly approves it.
+  - **When Bob declares the knowledge base complete, the owner assesses it independently** for continuity, completeness and accuracy.
 
 ## 5 · Product commitments in force
 **Accounts and confidentiality**
@@ -87,6 +146,7 @@ Additionally:
 - One authoritative verdict for every consumer (78 K-01).
 - The latest completed result is primary, and a retake in progress is secondary (81).
 - Retakes are allowed until passing, with no universal limit; attempt limits, where set, count across versions; a reset needs authorisation (46, 74).
+- **Certifying retakes (owner, 2 Dec 2026, L-166):** learners may retake a certifying assessment **within their permitted attempt limit without teacher approval, until they pass.** Once a learner has passed, **voluntary retakes of that certifying assessment are not permitted.** Learning materials and non-certifying practice remain available under normal access rules. The governed procedures for invalidated results, reassessment and legitimate exceptions are unaffected. **Enforced at the database and the application alike, not by hiding a button.**
 - Certifying results never show answer keys, per-question correctness or percentages to learners. Feedback is qualitative first, and no mastery is inferred from inadequate evidence (74, 74a, 74b, 91).
 - A certificate means mastery under test conditions (55). No attempt number or «Predikat» on it (59).
 - Truthfully state the original result, the recalculated result and the current validity. No CONFIRMED or BERLAKU unless the result in force passes. Public verification never implies validity under review (96, 97, 78 K-05).
@@ -102,7 +162,7 @@ Additionally:
 - **People are told what changed their situation** (an ending, a recalculation, an approved retake). Confidentiality limits how much is said, never whether they learn that something happened.
 - **Accessibility counts as working:** 320 px, keyboard, screen reader, ID and EN, reduced motion.
 - **Language:** ID first, and EN complete. Paper follows the certificate's issued language, and the chrome follows the viewer.
-- **Guidance principle (owner, 1 Dec; Pete's research assessment §9, `docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` on `claude/hopeful-turing-43hvpr` 7fa711a5):** «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.» It bears on Quiet Intelligence and 5.0 planning. The Indonesian wording is Daisy's, from the draft in §9, when convenient.
+- **Guidance principle (owner, 1 Dec; Pete's research assessment §9, `docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` on `claude/hopeful-turing-43hvpr` 7fa711a5):** «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.» It bears on Quiet Intelligence and 5.0 planning. **In Indonesian (Daisy, 2 Dec, `PRINSIP-BIMBINGAN-ID.md` on `ux-1/daisy-experience` 80f570d8):** «PINTAR memandu orang memakainya dengan jelas, langkah demi langkah bila itu membantu. Untuk keputusan pendidikan, PINTAR boleh memberi rekomendasi berbasis bukti, masing-masing disertai alasannya, bukti yang menjadi pijakannya, dan batasnya. Keputusan tetap di tangan pendidik, yang boleh mengesampingkan rekomendasi mana pun.» «Pendidik» and «rekomendasi» are governance words. On screen they stay «guru», and a recommendation is introduced as «Saran dari …».
 
 **AI**
 - No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
@@ -116,7 +176,7 @@ Additionally:
 
 ## 6 · Scope and roadmap
 - **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, Revision 3.3 of 16 Nov, **as amended by the approved owner decisions since 16 Nov:**
-  - the **rationalisation milestone** (ruling 54; deferred, opening after Audit 79 Part II and before substantive 4.5 work);
+  - the **rationalisation milestone** (ruling 54; before substantive 4.5 work, in the order set in §7, «Sequence after 4.1»);
   - **one continuous development sequence 4.1 → 4.5 → 5.0**, with the comprehensive walkthrough after 5.0 (ruling 71);
   - **4.5 absorbs the complete approved scope of 4.2**, and 4.2 is retired as a delivery milestone (ruling 72);
   - **the strategic audits:** Audit 79 (ruling 79; Part I's eight-batch sequence, rulings 99 and 111; Part II approved in principle, ruling 117) and the post-4.5 audit the owner names in his First Experience vision;
@@ -133,11 +193,48 @@ Additionally:
   - **first-use guidance for heads of department, deans and administrators** is approved for future design assessment only: no mandatory tours, and no interruption to current development.
 
 ## 7 · Open items
+- **PINTAR design language (owner, 2 Dec):**
+  - **Direct line between Pete and Daisy:** approved. Daisy keeps the final say on words and Pete on layout and visuals. Anything that changes which data a screen shows, or how it compares learners or results, goes to Sharon, and to Bob for placement.
+  - **When the design is refined:** after 4.1 is done, as one refinement batch. Until then, product screens keep the current look, and AR-D to AR-H build in it.
+  - **Next week:** Pete reviews the complete PINTAR site and writes his recommendations, as a document only, with no product change. He has not yet been brought back from his pause. Access to staging uses audit-world test accounts only, never real-person data or production, and any credential is entered by Yazid himself.
+  - **Points on Pete's mock-ups for that review:**
+    - the line from Pemetaan Awal to Uji Penguasaan, since they are different instruments;
+    - evaluative sentences about a learner;
+    - the class dot plot, against «tidak dibandingkan … bukan peringkat»;
+    - access to the question text and learners' chosen answers on the per-question view;
+    - restoring Bantuan, Laporkan masalah, ID/EN and Keluar.
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
 - **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
-- **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
+- **Session renewal (owner, 7 Dec):** at each completed batch, sessions are renewed from handover packs (docs/coordination/handover/). **Knowledge reconciliation (RECONCILIATION.md) is a mandatory prerequisite for every session retirement, Bob's included**, followed by the new session's three-point continuity check.
+- **Sequence after 4.1 (reconciled 16 Dec, owner's instruction of 16 Dec 06:55Z; this line governs where older wording differs).** One order, nothing dropped:
+  1. **4.1-closure assurance:** S1 to S4 under the F/G/H plan, the closure record and the authorised read-only production baseline. Formal 4.1 closure is the owner's.
+  2. **Audit 79 Part II, preserved:** approved in principle (117); its scope is set by the owner after Part I closes. It is an audit, so it adds assurance, not development. Part II work already done inside F/G/H is named in the closure record and not repeated.
+  3. **Rationalisation (54), the first development priority after formal 4.1 closure:** it begins with the shared component foundation and design grammar (owner, 7 Dec), then the focused examination of engineering resilience and verification efficiency (owner, 14 Dec) and test isolation (owner, 11 Dec). Each structural change is a reviewed unit.
+  4. **Substantive 4.5 development,** after rationalisation's foundation and the owner's approval.
+  - Older wording («follows Audit 79 Part II», «immediately after 4.1») is read through this line: Part II is assurance and rationalisation is the first development.
+  - **Parallel where independent (owner, 16 Dec):** all approved audit obligations are preserved. Part II and rationalisation may run in parallel where their dependencies permit. Where an audit examination could materially affect a rationalisation decision, that examination is completed first. No blanket sequential execution where work is genuinely independent, and no change ahead of the assurance findings relevant to it. Bob brings the owner the proposed Part II scope and its dependencies at the appropriate time.
+  - **Rationalisation candidate (owner, 16 Dec):** repeated verification caused by documentation-only changes to a candidate is examined during rationalisation. The current acceptance rules are unchanged until then.
+- **Rationalisation milestone (54):** see the sequence above; it comes before substantive 4.5 development.
+  - **First priority within it (owner, 7 Dec):** «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and a shared component architecture come first, immediately after 4.1 and before any 4.5 build, as a priority rather than a backlog item.
+  - The aim is that fundamental behaviours are guaranteed once by shared components, each tested once: anchor landing, focus visibility, tap targets and wrapping, and block presentation. The evidence is plan of record dea50629.
+  - Each guarantee is verified once, at its proper level (unit, component or browser), and named with that level in the inventory. The shared foundation is rationalisation's **first deliverable**, not something introduced gradually during 4.5. **From 4.5 onward, every new screen inherits these guarantees by default** (owner, 7 Dec).
+  - Until 4.1 closes, only non-code preparation is allowed: the grammar (Pete and Daisy), the «Never» lines (Sharon), and a «Built from» component inventory (Second Eye, between batches). There is no product change in 4.1.
+- **Operational policies (owner, 16 Dec; decisions on the eight recommendations in the knowledge base's operations proposals).** Adopted as policy; each becomes operational only when its procedure is written, reviewed and, where stated, demonstrated:
+  1. **APPROVED:** a named human stand-in, within the stated containment, inspection and credential restrictions. The name is recorded privately, not in this repository.
+  2. **APPROVED WITH CLARIFICATION:** emergency containment begins with the narrowest effective scope. Authority to stop an incident does not authorise access to confidential answer evidence; that access needs separate authorisation.
+  3. **APPROVED:** at least 24 hours' notice of planned maintenance, protecting scheduled certifying sittings, with an emergency exception.
+  4. **APPROVED WITH CLARIFICATION:** two named watchers and a business-hours human response commitment. Automated monitoring and alerting continue outside business hours, with an emergency escalation route for serious incidents. Staffed 24/7 coverage is not promised.
+  5. **APPROVED:** no additional paid monitoring service before the pilot; reassessed on actual evidence.
+  6. **APPROVED:** incident severity reflects the nature of harm as well as the number of people affected. The stated immediate escalation and legal-review requirements are preserved.
+  7. **APPROVED IN PRINCIPLE:** a standing emergency recovery authorisation is prepared for the owner's review, defining triggers, permitted actions, custody, revocation, review and accountability. Recovery stays restricted to a separate environment. No production overwrite, traffic redirection or promotion without the owner's explicit authorisation.
+  8. **APPROVED:** a timed restore rehearsal before real data enters production, verifying restored application functionality, educational evidence and access boundaries, and recording the demonstrated recovery time and recoverable data point.
+  - The operational and knowledge-base workstreams stay independent of current development.
+- **Owner decisions, 17 Dec (restart):**
+  - **Logging unit L1 before S2a:** the shared logging helper applied to the remaining sites in src that log a database or Auth message (about twenty; the account activation route first), with one app-wide static test whose allow-list starts empty. Paired with carry item 19 where it touches the same failure paths. Order is now L1 → S2a → S2b → S3a → S3b → S4.
+  - **Guard unit after S2a (test-only):** a check that fails when a preflight step has no CI counterpart or the reverse, and a static-only preflight mode as the single authority for §4 condition 1.
+  - **KB-A:** the restricted repository on the free plan under the owner's ownership, write access only for the engineering account, detection rather than prevention (the owner's local copy as the reference), and the owner's manual encrypted backup. No paid plan now; reconsidered when the pilot starts.
 - **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records **and to the knowledge base and operational records** (owner, 1 Dec, KB-C: covered without pre-empting the policy or legal decisions). An outstanding policy and production-readiness requirement; counsel per PRQ-3.
 - **Knowledge base and continuity (owner, 1 Dec).** Keep it comprehensive in substance and simple in structure; reuse authoritative records; no new governance layer. AR-C stays the priority.
   - **KB-A · Restricted knowledge:** a separate private GitHub repository is approved in principle. Sharon proposes:
@@ -153,6 +250,12 @@ Additionally:
     - authorised successors can obtain the restricted knowledge without depending on any AI session;
     - sensitive records are kept out of AI-session contexts that don't need them;
     - historical public-exposure concerns go to the owner separately.
+  - **KB-A decisions (owner, 16 Dec):**
+    - The private restricted repository is created under the owner's ownership, with the proposed confidentiality restrictions.
+    - Before access is finalised, Sharon establishes the minimum permissions actually required. Elevated access for the shared engineering account is not granted by default.
+    - Technically enforced branch protection is preferred over review by practice. The options, their costs and any simpler secure alternative go to the owner before any expenditure.
+    - An owner-controlled local clone, an encrypted offsite backup and private human succession arrangements are supported in principle. The specific backup workflow change comes to the owner for approval before implementation.
+    - No credentials, keys, tokens or personal data in either repository.
   - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
   - **Merging daily knowledge-base consolidations (owner, 1 Dec):**
     - **Bob may merge routine documentation-only knowledge-base consolidations** once Sharon passes the confidentiality review and CI is green.
