@@ -128,6 +128,14 @@
   "hasil.tepat_dari": [
    "{n} dari {m} soal dijawab tepat.",
    "Questions answered correctly: {n} of {m}."
+  ],
+  "hasil.tepat_dari.catatan": [
+   "Kesempatan ke-{n}. Ini jumlah keseluruhan, bukan hasil tiap soal.",
+   "Attempt {n}. This is the overall number, not the result of each question."
+  ],
+  "laporan.murid_seluruh_sekolah": [
+   "Murid (jumlah seluruh sekolah)",
+   "Students (whole school total)"
   ]
  },
  "sd": {
@@ -146,6 +154,10 @@
   "hasil.tepat_dari": [
    "{n} dari {m} soal kamu jawab dengan tepat.",
    "Questions answered correctly: {n} of {m}."
+  ],
+  "hasil.tepat_dari.catatan": [
+   "Kesempatan ke-{n}. Ini jumlah semuanya, bukan hasil tiap soal.",
+   "Attempt {n}. This is the overall number, not the result of each question."
   ]
  }
 }
