@@ -5035,3 +5035,10 @@ Owner confirms one phrase on every surface for insufficient evidence, classes in
 
 ### 17 Dec 07:09Z · One phrase carried through (Daisy e7ac510c)
 Daisy's keys for the one phrase: shared new key laporan.belum_dapat_disimpulkan; grid and report keys change in D2; pimpinan.kesiapan.catatan in S2b; teacher-side mengajar.bukti.intro and tour tur.pg.6.isi placed in S3a (Bob). «Nobody has sat» and «too few» wordings ready, pending Sharon's condition.
+
+### 17 Dec 07:20Z · Owner on the three live cases and K1
+- v1 held until Sharon checks the corrected cases.
+- The replacement count line appears only where that leader is already authorised to see the count for the same group and period.
+- The figure shown with no stated reason is resolved before the withheld-results example is approved. The design explains why a figure is missing wherever that reason can be shown.
+- Learner result: the amber box goes; each pass condition carries an explicit text status (met / still needs work), never ticks or colour alone.
+- K1's address rule stays for 4.1. If primary-school learners routinely get «Anda», a later correction uses a reliable school-level field if one exists; a programme name alone is not a basis.
