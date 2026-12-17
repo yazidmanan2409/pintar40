@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #102 (batch 6: Daisy's word records and lists, 9 files): confidentiality PASS** @ 402b0ec3a (886 added lines scanned; four JSON lists parse; nothing restricted or personal; advisory: a «Historical» label for lines later rulings changed) | 402b0ec3a | PR102-BATCH-6-CONFIDENTIALITY-402b0ec3.md |
 | 2026-12-17 | **PR #101 (batch 2: eight handover packs): confidentiality PASS once one Low redaction (C101-1) is applied** @ aacdfe5fc (all 257 added lines read; scans clean; one parenthesis in the reviewer's pack names objects whose grants a staging correction removed) | aacdfe5fc | PR101-BATCH-2-CONFIDENTIALITY-aacdfe5f.md |
 | 2026-12-17 | **PR #100 (batch 1b: plan of record + ACTIVE-GOVERNANCE §7): confidentiality NOT YET PASS** @ 9b985fee0: scans clean, ACTIVE-GOVERNANCE passes; two required redactions in the plan of record (C100-1 custody, backup posture and recovery-authorisation terms; C100-2 an access level in my KB-A advice entry) | 9b985fee0 | PR100-BATCH-1B-CONFIDENTIALITY-9b985fee.md |
 | 2026-12-17 | **Final wording: the three cases PASS** @ 82c79a8b1 (Daisy's final sentence, once after the block heading); **PR #98 confidentiality PASS** @ eb68115ac (W98-2 still open: the README names 4e52f3e55) | 82c79a8b1 | OWNER-REFINEMENT-FINAL-WORDING-PASS-82c79a8b.md |
