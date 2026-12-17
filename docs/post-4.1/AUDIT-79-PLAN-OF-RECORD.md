@@ -5080,3 +5080,6 @@ Sharon PASS on the three cases at 82c79a8b (claude/design-final): the final neut
 
 ### 17 Dec 09:09Z · Design rules v1 on main (#98)
 #98 merged, pinned at 48cda548 (Sharon confidentiality PASS, tree verified identical to her read; ci 19/19; fresh check clean) → main a177bcb1. The approved design language, blocks, adoption plan and final recommendations are now on main. Final three-case record: claude/design-final 867eb32f (PNGs stay on that branch). #100, #101 and #102 take a plain merge of main next.
+
+### 17 Dec 09:20Z · Owner: branch history; no release before S2b
+Owner: proceed on both. (1) Batch 1b must come from a fresh branch on main with only the reviewed, clean files: #100's first commit carried the unredacted text, so #103 (claude/governance-1b-clean, one commit on a177bcb1) replaces it, byte-identical files to #100's reviewed head; #100 closes unmerged. After #103 merges and Bob confirms nothing depends on claude/bob-41-master-plan, the owner deletes it. Sharon assesses whether the earlier exposure requires any change to the recovery arrangements (by message only). Lesson: a redaction rebuilds the PR as one fresh commit, never as a commit on top of the sensitive version. (2) No production release before S2b; the eight-row cut is fixed in S2b.
