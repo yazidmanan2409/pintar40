@@ -118,8 +118,11 @@ export const PEMASANGAN: Record<string, [number, string[]]> = {
       "langkah",
       "pelajaran",
       "persen",
+      "person",
       "pesan",
       "reason",
+      "scope",
+      "status",
       "umumkan",
       "valid_until"
     ]

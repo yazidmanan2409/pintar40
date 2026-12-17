@@ -40,7 +40,7 @@ export default async function DaftarAntrean({ tempat, sekolah, locale, hasil, ko
   const urut = [...baris].sort((a, b) => b.diminta_pada.localeCompare(a.diminta_pada));
   const kode = kodePengerjaanDari(kodeMentah);
   // S2a: a refusal for want of a reason is said by the reason field alone (the one code of this form that names a field); the others, at the row
-  const sebutBidang = kode === "SITTING_REASON_REQUIRED";
+  const sebutBidang = kode === "ATTEMPT_REASON_REQUIRED";
   // the reason is NOT kept in the tab: the decision is the integrity reviewer's (CAN_REVIEW_INTEGRITY), and its reason may speak of an integrity matter (Sharon, pass 5)
   const persen = (x: number) => format.percent(x, locale);
 

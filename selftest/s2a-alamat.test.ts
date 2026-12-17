@@ -239,6 +239,14 @@ export const s2aAlamatTests: SelfTest[] = [
         const q = new URL(u ?? "/", "http://x").searchParams;
         c.expect(q.get("kode") === kode && q.get("orang") === U(6) && q.get("jenis") === "akhiri" && q.get("hasil") === "gagal" && q.get("bidang") === bidang, `akhiriTugasAksi ${kode}: the address does not name the field «${bidang}»: ${u?.slice(0, 160)}`);
       }
+      // the decision on a request for another attempt: the code the queue names the reason field by is the one the action carries for «Tolak» with no reason (the walk found it was another one)
+      {
+        const u = await tekanSatu(repoRoot, "src/app/konfigurasi/kesempatan/actions.ts", "putuskanKesempatanAksi", { permintaan: U(6), tempat: "konfigurasi", putusan: "tolak", alasan: "" }, { code: "PR170", details: "ATTEMPT_REASON_REQUIRED" });
+        const q = new URL(u ?? "/", "http://x").searchParams;
+        const antrean = readFileSync(join(repoRoot, "src/components/kesempatan/DaftarAntrean.tsx"), "utf8");
+        const dinamai = /const sebutBidang = kode === "([A-Z_]+)"/.exec(antrean)?.[1];
+        c.expect(!!dinamai && q.get("k_kode") === dinamai && q.get("untuk") === U(6), `putuskanKesempatanAksi: the queue names the reason field by ${dinamai}, the action answers ${q.get("k_kode")}: ${u?.slice(0, 160)}`);
+      }
       return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason, a problem report moved without its next step, the end of a staff member's duty without a reason, a date or a category) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
     },
   },

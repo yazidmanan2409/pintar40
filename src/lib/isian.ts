@@ -39,6 +39,8 @@ export const PULIH: readonly string[] = [
   "alasan_kode", "pesan", "umumkan", "reason", "valid_until", "persen", "keterangan", "jenis",
   // S2a: the next step written when a problem report is moved (the reporter-facing sentence; a refusal keeps it)
   "langkah",
+  // S2a (Z-UX's walk): the choices of the grant and report-move forms come back with the typed fields: a person or a place the viewer was offered (an id), and a status (a closed code); a second press would otherwise have to name them again
+  "person", "scope", "status",
 ];
 /** the second net: a pattern of names that are never kept, whatever the form declares */
 export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|^kode$|kode_(masuk|verifikasi|pemulihan|sekali)|otp|kartu|token|rahasia|secret|identitas|^email$|^username$/i;
@@ -54,10 +56,10 @@ export const TIDAK_PULIH: readonly string[] = [
   "identitas", "institusi", "item", "jeda_ada", "jendela", "kartu", "kategori", "ke", "kelas", "kelas_banyak", "kembali", 
   "kind", "kn_kelas", "kn_semua", "kn_tahun", "kode", "konfirmasi", "konfirmasi_admin", "koreksi", "kursus", "lakukan", "lanjut",
   "laporan", "lesson", "luring_ada", "menggantikan", "menit", "mulai", "murid", "nama", "nilai", "opsi", "orang", "ordinal", "panjang", "pasangan",
-  "password", "pekerjaan", "pendaftaran", "penempatan", "pengumuman", "penugasan", "permintaan", "person", "persona_id", "pid",
+  "password", "pekerjaan", "pendaftaran", "penempatan", "pengumuman", "penugasan", "permintaan", "persona_id", "pid",
   "pin", "platform", "pm_cek", "pm_kelas", "pm_mulai", "pm_platform", "pm_sekolah", "pm_selesai", "pp_selesai", "putusan", "ref", "revisi",
-  "ringkasan", "role", "sampai", "scope", "sekolah", "selesai", "sertifikat", "sesi", "sesudah", "sidik", "simpul", "sinyal", "soal", "staf",
-  "standard_report", "status", "tahap", "tahun", "tahun_ajaran", "tambah_peran", "tambah_sampai", "tambah_tempat", "tanggal", "tangkapan", "tempat",
+  "ringkasan", "role", "sampai", "sekolah", "selesai", "sertifikat", "sesi", "sesudah", "sidik", "simpul", "sinyal", "soal", "staf",
+  "standard_report", "tahap", "tahun", "tahun_ajaran", "tambah_peran", "tambah_sampai", "tambah_tempat", "tanggal", "tangkapan", "tempat",
   "terbit", "terbitan", "terjadi", "terus", "tinjau", "tinjauan", "title_key", "to", "to_institution", "to_period", "to_place", "to_programme",
   "transfer", "tugas", "ulang", "untuk", "username", "yakin", "zona",
 ];
