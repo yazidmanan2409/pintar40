@@ -46,7 +46,7 @@ Each is recorded in the register.
 
 | # | Decision or action | Recommendation | Consequence |
 |---|---|---|---|
-| **F-14** | **#150 owner actions:** O2 (create the scoped token C1, about 15 min); staging pooler values; O3 (AWS account, S3 Singapore with Object Lock); O5 (Storage keys); O6 (C2); O7 and O8 (operational resilience steps) | Start O2 and the pooler values this week. **B3 is the first gate:** every production migration is refused until it exists | Every week of delay moves the release by a week |
+| **F-14** | **#150 owner actions:** O2 (create the scoped token C1, about 15 min); staging pooler values; O3, O5, O6, O7 and O8 (operational resilience steps) | Start O2 and the pooler values this week. **B3 is the first gate:** every production migration is refused until it exists | Every week of delay moves the release by a week |
 | **F-15** | **Capacity:** first real deployment size (Q3), then compute tier (Q2), then Auth IP forwarding and its key (A8) | **The first deployment is the educator pilot** (≤ 50 at once, matching D-089(d)); L1 at 1,000 then gates the first school cohort | Choosing a school cohort first means a tier upgrade and an L1 pass before the release |
 | **F-16** | **Legal gate:** counsel for UU PDP, PSE registration, controller/processor, retention, **parental consent**; content rights (Q5); AI-tooling policy (Q6); commercial answers (Q19); privacy line on retention (O11) | Engage counsel now; this is likely the longest lead item | No real student data until it closes (D-117(m)) |
 | **F-17** | **Support and mail:** name tier 1 and tier 2 support with a same-day answer (CR-71); mail capacity for the pilot; whether staging and production share the `noreply@` mailbox (CR-73) | Name them with F-6; separate the mailboxes before the pilot | REL-13 and R.6 stay open |
@@ -60,7 +60,6 @@ Each is recorded in the register.
 - **Dr Gladys:** written terminology (F-13); the final walkthrough after Gate 6.
 - **Counsel and regulators:** F-16.
 - **Supabase:** the scoped token's isolation (public alpha); billable restores; the compute tier; the `supautils` ticket.
-- **AWS:** account and Object Lock bucket.
 - **Namecheap:** DNS and the mailbox.
 - **GitHub:** the Ubuntu 26 image.
 - **People:** the second admins, the participants in internal acceptance, and 3–5 real educators.

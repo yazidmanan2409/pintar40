@@ -44,7 +44,7 @@ flowchart TD
   B3 & B4 & B5 & B6 & B7 --> B8
 
   O1[Y: C1 token B3 + pooler]:::owner
-  O2[Y+X: AWS, keys, C2 · B4/B9]:::ext
+  O2[Y+X: owner steps · B4/B9]:::ext
   O3[Y: second admins · B5/B6]:::owner
   O4[Y: compute tier + forwarding · Q2/Q3]:::owner
   O5[Y+X: legal gate, counsel]:::ext
@@ -161,7 +161,7 @@ Built once, they are applied everywhere. **Doing screens first would mean doing 
 
 | Track | Runs alongside | Constraint |
 |---|---|---|
-| Owner track (W9.1–W9.7, W9.11, W9.16, F-*) | Everything; **start now** | Long lead: AWS, counsel, named people |
+| Owner track (W9.1–W9.7, W9.11, W9.16, F-*) | Everything; **start now** | Long lead: counsel, named people |
 | Daisy's new designs (D1) | Batches 0–2 | Needed by batches 3–5 |
 | Dr Gladys's written words (W4.2) | Batches 0–6 | Needed by batch 7 |
 | Batches 3, 4 and 5 | After batch 2 | They share files (`hle.ts`, `experience.css`, the shells). Sequential is safer; partial overlap is possible with care. Each still verifies on its own |
@@ -169,7 +169,7 @@ Built once, they are applied everywhere. **Doing screens first would mean doing 
 
 ## 4. The critical path
 
-1. **The owner track is the true critical path:** C1 → upgrade rehearsal → 162 on production → operational resilience steps → #150 PASS, plus legal and capacity. Its lead times (AWS account, counsel, people) are weeks, and engineering cannot shorten them.
+1. **The owner track is the true critical path:** C1 → upgrade rehearsal → 162 on production → operational resilience steps → #150 PASS, plus legal and capacity. Its lead times (counsel, people) are weeks, and engineering cannot shorten them.
 2. **The engineering critical path is batch 0 → 1 → 2 → 3 → 8.**
    - Studio carries the most open work.
    - The Studio proof (W6.5) is the mandate's named end-to-end evidence.

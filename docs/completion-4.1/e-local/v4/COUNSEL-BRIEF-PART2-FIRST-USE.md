@@ -21,7 +21,6 @@
   | Supabase | The database (accounts, learning activity, results, audit records), stored files, and its own daily backups | Singapore (`ap-southeast-1`), confirmed by the owner from the dashboard (24 Nov) |
   | Vercel | Hosts the application; personal data passes through it in requests and is not stored by PINTAR there | Singapore (`sin1`, from `vercel.json`) |
   | Namecheap (the `pintarselalu.com` mail host) | Sends every PINTAR email (Supabase Auth's sign-in emails, and the app's own activation and recovery emails) over SMTPS (`pintarselalu.com:465`, from `noreply@pintarselalu.com`), configured in Supabase Auth by `configure-supabase-smtp.yml` | **Hosting server: Singapore**, confirmed by the owner (24 Nov). *Any further email processing or relay locations Namecheap may use are unverified* |
-  | Google Cloud Storage, **if an operational resilience step is authorised** | Encrypted copies | Jakarta (`asia-southeast2`), proposed. Status is held in the restricted repository. |
 
 - **Who runs it:** PINTAR's owner operates the platform. The school appoints its own administrator, who enrols learners.
 - **Any larger use,** including any use with children, needs a new owner decision, and is not part of this request except where question 8 asks.

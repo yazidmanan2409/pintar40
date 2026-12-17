@@ -111,7 +111,7 @@
 - [ ] Q17: scope of class feedback rounds and the evaluation hub. Q3: the size of the first real deployment.
 
 **People and accounts:**
-- [ ] CR-69 / SYS-08: name a second production SYSTEM_ADMIN, and second administrators for Supabase, Vercel, GitHub, DNS, mail and AWS (A7).
+- [ ] CR-69 / SYS-08: name a second production SYSTEM_ADMIN, and second administrators for Supabase, Vercel, GitHub, DNS and mail (A7).
 - [ ] CR-71 / REL-13: name the tier 1 and tier 2 support people; commit to the same-day answer.
 
 **Design inputs:**
@@ -146,7 +146,7 @@
 - [ ] **E3 (E):** #150 operational resilience (REL-09, CR-12, CR-66): Status is held in the restricted repository.
 - [ ] **E4 (E, Y):** Rehearse the existing-staff transition (CR-24) and the break-glass for the sole production admin (C-11, A12). Retire the magic link (CR-25).
 - [ ] **E5 (E):** Level 3 green on the actual release candidate: CI, journeys and a Golden School walk. REL-02 means every P0 PASS with zero operator steps (CR-72).
-- [ ] **E6 (Y):** Switch on the production watch (O10). Add the privacy-notice retention line (O11).
+- [ ] **E6 (Y):** Status is held in the restricted repository. Add the privacy-notice retention line (O11).
 - [ ] **E7 (Y):** Approve the release (D-004). E releases through the rehearsed path, then runs the facts and read-only production checks.
 - [ ] **E8 (Y, G):** Human acceptance on production for each journey J1–J10.
 

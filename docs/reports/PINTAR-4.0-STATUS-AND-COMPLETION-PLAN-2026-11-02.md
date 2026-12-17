@@ -201,7 +201,7 @@ None of these is engineering. Each blocks the items named.
 | W7.1 | **CR-91: the class-card trust boundary** (held since L3) | Security sign-off |
 | W7.2 | **Answer keys in the repository:** the source workbooks under `docs/onboarding/` carry live questions and keys. May they stay? Who has read access? | Security sign-off; W1.10 |
 | W7.3 | **A cross-school directory** for transfers (authorization) | W2.11 |
-| W7.4 | **A second production SYSTEM_ADMIN** (SYS-08, CR-69), plus second administrators for Supabase, Vercel, GitHub, DNS, mail and AWS | Release |
+| W7.4 | **A second production SYSTEM_ADMIN** (SYS-08, CR-69), plus second administrators for Supabase, Vercel, GitHub, DNS and mail | Release |
 | W7.5 | **Support tiers named**, with the same-day answer (REL-13, CR-71) | Release |
 | W7.6 | **Wordmark font licence** (Helvetica Neue 65 Medium) and **physical print proofs** (A4 at 100 %, phone QR scans, the 0.75 mm gold line) (CR-56) | W3.15, the shell logo (OP-3) |
 | W7.7 | **CR-31** second attempt (held); **CR-48 / Q11** cross-school admin sign-in facts; **Q17** scope of class feedback rounds and the evaluation hub | Small rows |
@@ -226,7 +226,7 @@ None of these is engineering. Each blocks the items named.
 | W9.1 | **B3:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
 | W9.2 | **B4/B5:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
 | W9.3 | **B6:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
-| W9.4 | **B7:** G10 (the production watch) is off. Switch it on at release (O10) | Y |
+| W9.4 | **B7:** Status is held in the restricted repository. | Y |
 | W9.5 | **B8:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
 | W9.6 | **B9:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
 | W9.7 | Operational resilience step (O8). Status is held in the restricted repository. | Status is held in the restricted repository. |
@@ -252,7 +252,7 @@ None of these is engineering. Each blocks the items named.
 | W11.4 | Rehearse the existing-staff transition (CR-24), and the break-glass for the sole production admin (C-11). Retire the magic link (CR-25) | NOT DONE |
 | W11.5 | Operational resilience step (REL-09, CR-12): part of #150. Status is held in the restricted repository. | Status is held in the restricted repository. |
 | W11.6 | Level 3 green on the **actual release candidate**, every P0 PASS with **zero operator steps** (REL-02, CR-72) | FAIL today (77/84; the rest is media by ruling, capacity and release rows) |
-| W11.7 | Switch on the production watch; read-only checks after deploy | OPEN |
+| W11.7 | Read-only checks after deploy. Status is held in the restricted repository. | OPEN |
 | W11.8 | **The owner approves the release (D-004)**; release through the rehearsed path | Y |
 
 ### W12 · Acceptance and first real use (G, Y)

@@ -157,7 +157,7 @@ Batches are ordered by dependency and risk (`D-DEPENDENCY-MAP`), not by module. 
 | **Dr Gladys** | Written terminology (F-13, `batch-0/08`) | Batch 7 | 2–4 weeks from the written request (assumption) |
 | **Owner: brand** | Font licence + print proofs (F-11) | Batch 6 | 1–2 weeks (assumption) |
 | **Owner + Supabase** | C1 token (O2), pooler values; rehearsal project (F-18) | Batch 9 rehearsal | Days for the token; the rehearsal project is billable |
-| **Owner + AWS** | Account, S3 Singapore with Object Lock (O3), keys (O5) | Batch 9 operational resilience step | 1–2 weeks |
+| **Owner** | Operational resilience steps. Status is held in the restricted repository. | Batch 9 operational resilience step | 1–2 weeks |
 | **People** | Second admins (F-6); support tiers (F-17); acceptance participants | Batch 9; batch 10 | Owner's network; unknown |
 | **Counsel** | Legal gate (F-16) | **Before real student data**; Gate 4 | **4–8+ weeks; the longest and least certain** |
 
@@ -169,7 +169,7 @@ Engineering:  [B1][ B2 ][  B3  ][  B4+B5   ][B6][B7][ B8 ][B9e][  B10  ][ B11 ]
 Daisy:         commission ──► designs due before B3 (end of wk 2–3)
 Dr Gladys:     written request ─────────────► answers due before B7 (wk 8)
 Font/print:    licence + proofs ────────► due before B6 (wk 7)
-Owner #150:    O2 token ─► AWS/keys/custody ─────► rehearsal project ─► B9 (wk 10)
+Owner #150:    O2 token ─► owner steps ────────► rehearsal project ─► B9 (wk 10)
 Counsel:       engage ─────────────────────────────────────────► closed by Gate 4 (wk 10)
 ```
 
