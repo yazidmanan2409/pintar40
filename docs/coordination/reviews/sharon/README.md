@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #98 confidentiality: PASS** @ 03f665bc5 (diff 691d0e494..03f665bc5 only; scans clean; the README's two privacy rulings match F3 and F4) with two wording corrections W98-1 (the neutral line must be Daisy's reworded one) and W98-2 (name the sha that carries the PASS); **D1 spec 7a read: acceptable with three precisions** | 03f665bc5 | PR98-CONFIDENTIALITY-PASS-03f665bc.md |
 | 2026-12-17 | **After the owner's approval: catalogue-vs-rules arrangement (precedence rule + tests in S2b, no migration), severities (counts Low; the eight-row cut Medium), two new review checks (P: explanations never compromise privacy; A: design annotations out of production)** | main (read) | OWNER-APPROVAL-FOLLOWUPS-17DEC.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS** @ bb0bcacff (note text only since 6b1888cc1); the neutral reason line on the named row allowed under conditions | bb0bcacff | TIGA-KASUS-NEVER-PASS-bb0bcacf.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS** @ 6b1888cc1 (d-pembaca: the Dekan's 8J and 8K identical, the phrase alone; the rest unchanged since ef92f0a86) | 6b1888cc1 | TIGA-KASUS-NEVER-PASS-6b1888cc.md |
