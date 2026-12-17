@@ -88,7 +88,7 @@ Staging's own accounts take their passwords from repository secrets. Secret valu
 
 **Recommendation:** (b) in Batch 1, as a two-line change. Changing the staging request file triggers a staging workflow, so it waits for the freeze to lift.
 
-The organisational addresses at `pintarselalu.com` are role or operational addresses, not personal data: `info@`, `noreply@`, `security@`, the Golden School identities, and `admin_gt@`. Being public, they are now known login names on staging. Their passwords are not in the repository.
+The organisational addresses at `pintarselalu.com` are role or operational addresses, not personal data: `info@`, `noreply@`, the reserved security mailbox, the Golden School identities, and the platform security mailbox. Being public, they are now known login names on staging. Their passwords are not in the repository.
 
 ### 4.2 Answer keys · `kunci-jawaban` · input to the F-4 plan (deliverable 5 §F-4)
 
