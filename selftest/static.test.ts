@@ -241,12 +241,19 @@ import { k1PasangTests } from "./k1-pasang.test";
 import { k1RenderTests } from "./k1-render.test";
 import { k1MuridTests } from "./k1-murid.test";
 import { s1KataTests } from "./s1-kata.test";
+import { l2PesanTests } from "./l2-pesan.test";
 import { s1LokalTests } from "./s1-lokal.test";
 import { s1TerimaTests } from "./s1-terima.test";
 import { s1HakTests } from "./s1-hak.test";
 import { s1BentukTests } from "./s1-bentuk.test";
 import { s1TerbitTests } from "./s1-terbit.test";
 import { s1IsianTests } from "./s1-isian.test";
+import { s2aPulihTests } from "./s2a-pulih.test";
+import { s2aAksiTests } from "./s2a-aksi.test";
+import { s2aAlamatTests } from "./s2a-alamat.test";
+import { s2aKataTests } from "./s2a-kata.test";
+import { s2aStrukturTests } from "./s2a-struktur.test";
+import { s2aLokalTests } from "./s2a-lokal.test";
 import { s1AksiTests } from "./s1-aksi.test";
 import { s1NologTests } from "./s1-nolog.test";
 import { l1LogTests } from "./l1-log.test";
@@ -2513,8 +2520,15 @@ export const staticTests: SelfTest[] = [
   ...s1BentukTests,
   ...s1TerbitTests,
   ...s1IsianTests,
+  ...s2aPulihTests,
+  ...s2aAksiTests,
+  ...s2aAlamatTests,
+  ...s2aKataTests,
+  ...s2aStrukturTests,
+  ...s2aLokalTests,
   ...s1AksiTests,
   ...s1NologTests,
+  ...l2PesanTests,
   ...l1LogTests,
   ...s1RenderTests,
   ...s1ManifestTests,

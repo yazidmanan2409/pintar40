@@ -216,7 +216,7 @@ export const bob15Tests: SelfTest[] = [
         "a screenshot is read without asking whether its report may be read");
       const konf = baca("src", "app", "konfigurasi", "page.tsx");
       c.expect(/<section id="laporan-masalah"/.test(konf) && /laporanTriase\(platformIni \? null : sekolahIni, halLapor\)/.test(konf)
-        && /action=\{pindahkanLaporanAksi\}/.test(konf), "Konfigurasi has no triage list for the school's and the platform's admins");
+        && /aksi=\{pindahkanLaporanAksi\}/.test(konf), "Konfigurasi has no triage list for the school's and the platform's admins");
       return c.verdict("the source: sending is one database call (submit_support_report) with the page, reference, the request's device and the " +
         "screenshot path, landing on «Laporan saya»; moving is one (move_support_report); the form asks three questions and whether a class " +
         "is stopped, attaches the page, sends once and tells a student to tell their teacher; the reports are read under row security; the " +

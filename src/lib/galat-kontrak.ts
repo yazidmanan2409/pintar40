@@ -518,6 +518,24 @@ export function catatGalatAuth(label: string, ref: string | null, fn: string, er
   console.error(`[${ref ? `${label} ${ref}` : label}] ${fn} failed`, status !== "" ? `status ${status}` : "", kode ? `auth ${kode}` : "", nama ? `name ${nama}` : "");
 }
 
+/**
+ * S1 (lifted into the shared layer by S2a): THE LINE BY A FIELD, FROM THE ADDRESS. A refusal's address carries the code and, where the code names one field, that field's NAME
+ * (never a typed value). This reads them back trusting nothing: the result must be a refusal of THIS section (and this row), the name
+ * must be on the form's own closed list, the code a code; anything else is no line by a field (the section's one line says it).
+ * The sentence is the code's, from the copy table: `kunci` maps a code to its key (the family the form's codes belong to).
+ */
+export function hasilBidang(
+  q: { hasil?: string; bagian?: string; kode?: string; bidang?: string; baris?: string },
+  bagian: string, daftar: readonly string[], s: (event: HleEvent) => string,
+  opsi: { baris?: string; kunci?: (kode: string) => HleEvent; kode?: string } = {},
+): { bidang: string; kalimat: string } | null {
+  if (q.hasil !== "gagal" || q.bagian !== bagian || !q.bidang || !daftar.includes(q.bidang)) return null;
+  if (opsi.baris !== undefined && q.baris !== opsi.baris) return null;
+  const kode = opsi.kode ?? q.kode;
+  if (!kode || !/^[A-Z][A-Z0-9_]{2,60}$/.test(kode)) return null;
+  return { bidang: q.bidang, kalimat: s((opsi.kunci ?? kunciKode)(kode)) };
+}
+
 export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?: string): URLSearchParams {
   const q = new URLSearchParams({ bagian, hasil: h.ok ? "ok" : "gagal" });
   const asal = asalHasil(fd?.get("asal"));

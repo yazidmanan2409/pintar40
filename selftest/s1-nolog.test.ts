@@ -2,7 +2,7 @@
  * AR-79 · S1 · NOTHING TYPED IS LOGGED OR THROWN (Sharon 06:43Z, condition 3).
  *
  *   S1-N01  a static read over the converted action files (src/app/studio/actions.ts, soal-actions.ts, laporan-kunci-aksi.ts), the shared address
- *           builder (src/lib/galat-kontrak.ts) and the keeping of typed text (src/lib/isian.ts, SimpanIsian, FormStudio): no console call, no
+ *           builder (src/lib/galat-kontrak.ts) and the keeping of typed text (src/lib/isian.ts, SimpanIsian, FormAksi): no console call, no
  *           logger call and no thrown message is built from form data, a typed field's name or the address the person is sent to. A
  *           console.log of a field put back turns it red.
  */
@@ -12,7 +12,7 @@ import { Checks, type SelfTest } from "./lib";
 
 export const BERKAS = [
   "src/app/studio/actions.ts", "src/app/studio/soal-actions.ts", "src/app/studio/laporan-kunci-aksi.ts", "src/lib/galat-kontrak.ts",
-  "src/lib/isian.ts", "src/components/SimpanIsian.tsx", "src/components/studio/FormStudio.tsx", "src/components/studio/CatatanPeninjau.tsx", "src/components/studio/LangkahTerbit.tsx",
+  "src/lib/isian.ts", "src/components/SimpanIsian.tsx", "src/components/bentuk/FormAksi.tsx", "src/components/studio/CatatanPeninjau.tsx", "src/components/studio/LangkahTerbit.tsx",
 ];
 /** what a log or a throw may not be built from */
 const TERLARANG = /\b(fd|str\(|num\(|alamat|redirect|url|Location|tulis|alasan|catatan|isi|judul|sebab|keputusan|nilai|body)\b|fd\.get|formData/i;

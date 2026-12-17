@@ -11106,12 +11106,12 @@ export const experienceTests: SelfTest[] = [
       const periksa = (src: string) => {
         const salah: string[] = [];
         let n = 0;
-        // RESTATED FOR S1: a Studio form is drawn as <FormStudio aksi={…}> (its <form> is the one wrapper in FormStudio.tsx, which draws
+        // RESTATED FOR S1: a Studio form is drawn as <FormAksi aksi={…}> (its <form> is the one wrapper in FormAksi.tsx, which draws
         // whatever its page puts inside it): the button is checked in each such block, and the wrapper's own <form> is not a form of its own
-        for (const m of src.matchAll(/<(form|FormStudio)\b([^>]*)>/g)) {
-          const bungkus = m[1] === "FormStudio";
+        for (const m of src.matchAll(/<(form|FormAksi)\b([^>]*)>/g)) {
+          const bungkus = m[1] === "FormAksi";
           if (!new RegExp(bungkus ? "\\baksi=\\{" : "\\baction=\\{").test(m[2])) continue;
-          const akhir = src.indexOf(bungkus ? "</FormStudio>" : "</form>", m.index!);
+          const akhir = src.indexOf(bungkus ? "</FormAksi>" : "</form>", m.index!);
           const isi = src.slice(m.index! + m[0].length, akhir < 0 ? undefined : akhir);
           if (!bungkus && /\{children\}/.test(isi) && /\baction=\{(?:b\.kirim|aksi)\}/.test(m[2])) continue;
           n++;
@@ -11147,8 +11147,8 @@ export const experienceTests: SelfTest[] = [
       const ditanam = periksa(`<form action={simpan}><input name="x" /><button className="pin-btn">Simpan</button></form>`);
       const tanpaTipe = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button>Lagi</button></form>`);
       const baik = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button type="button">Batal</button></form>`);
-      const studioTanpa = periksa(`<FormStudio aksi={simpan} awalan="x" locale={locale}><TeksStudio nama="a" label="A" /></FormStudio>`);
-      const studioBaik = periksa(`<FormStudio aksi={simpan} awalan="x" locale={locale}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim></FormStudio>`);
+      const studioTanpa = periksa(`<FormAksi aksi={simpan} awalan="x" locale={locale}><TeksAksi nama="a" label="A" /></FormAksi>`);
+      const studioBaik = periksa(`<FormAksi aksi={simpan} awalan="x" locale={locale}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim></FormAksi>`);
       c.expect(ditanam.salah.length === 1 && tanpaTipe.salah.length === 1 && baik.salah.length === 0 && studioTanpa.salah.length === 1 && studioBaik.salah.length === 0,
         "the control: a planted plain button, or a second untyped button, or a Studio form without its button, is not caught, or a cancel button is");
 
@@ -12552,7 +12552,7 @@ export const experienceTests: SelfTest[] = [
        */
       for (const f of [["src", "app", "studio", "kanonik", "page.tsx"]]) {
         const src = baca(...f);
-        c.expect(/<PilihStudio nama="institution" label=\{s\("studio\.sekolah"\)\}/.test(src) && !/config\.section\.roles/.test(src),
+        c.expect(/<PilihAksi nama="institution" label=\{s\("studio\.sekolah"\)\}/.test(src) && !/config\.section\.roles/.test(src),
           `${f.slice(2).join("/")}: the school picker is not labelled «Sekolah»`);
       }
       c.expect(!/name="institution"/.test(baca("src", "app", "studio", "definisi", "page.tsx")),
@@ -12610,8 +12610,8 @@ export const experienceTests: SelfTest[] = [
        *    and each form names the class it moves.
        */
       c.expect(/<h2 className="pin-studio-h3">\{s\("studio\.paket\.pindah\.judul"\)\}<\/h2>/.test(paket)
-        // RESTATED FOR S1: the picker is a PilihStudio field whose label is the same word
-        && /<PilihStudio nama="release" label=\{s\("studio\.paket\.pindah\.tujuan"\)\}/.test(paket)
+        // RESTATED FOR S1: the picker is a PilihAksi field whose label is the same word
+        && /<PilihAksi nama="release" label=\{s\("studio\.paket\.pindah\.tujuan"\)\}/.test(paket)
         && /\{s\("studio\.paket\.pindah\.tombol"\)\}<\/TombolKirim>/.test(paket)
         && /\{namaKelas\.get\(a\.node_id as string\) \?\? "—"\}/.test(paket) && !/studio\.paket\.tugaskan/.test(paket),
         "the move form is not headed, labelled and buttoned as a move, or does not name the class it moves");

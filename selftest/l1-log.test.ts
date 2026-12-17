@@ -18,10 +18,10 @@ import { PANGGILAN, PESAN_DB } from "./s1-nolog.test";
 import { periksaIkatan } from "./ikatan";
 
 /**
- * the files allowed to THROW a message, with their owner (Sharon 20:22Z): exactly one entry, the engine's database-error wrapper, owned by the
- * separate unit «L2: thrown messages»; it can only shrink, and it never lets a LOG of a message through
+ * the files allowed to THROW a message, with their owner (Sharon 20:22Z): EMPTY since L2 (the engine's thrown message is closed); it can only stay empty,
+ * and it never lets a LOG of a message through
  */
-export const PENGECUALIAN: Record<string, string> = { "src/lib/assessment-engine/index.ts": "L2: thrown messages" };
+export const PENGECUALIAN: Record<string, string> = {};
 
 export function bacaSrc(root: string): Record<string, string> {
   const hasil: Record<string, string> = {};
@@ -166,7 +166,8 @@ export const l1LogTests: SelfTest[] = [
     requires: [],
     run: async ({ repoRoot }) => {
       const c = new Checks();
-      c.expect(JSON.stringify(PENGECUALIAN) === JSON.stringify({ "src/lib/assessment-engine/index.ts": "L2: thrown messages" }), "the allow-list is not exactly the one entry Sharon allowed (the engine's thrown message, owner «L2: thrown messages»); it can only shrink");
+      // RESTATED, L2: the allow-list is EMPTY (the engine no longer throws a message); old: exactly the engine's one entry. It can only stay empty.
+      c.expect(JSON.stringify(PENGECUALIAN) === "{}", "the allow-list is not empty: a file may not throw a database message (L2 closed the engine's)");
       const berkas = bacaSrc(repoRoot);
       c.expect(Object.keys(berkas).length > 300, `the read found only ${Object.keys(berkas).length} files under src: it is not the whole app`);
       const nyata = [...periksaPesan(berkas), ...periksaIkatan(berkas)]; // guard unit, Part E: the bare-object rule by binding (selftest/ikatan.ts), whatever the name
@@ -190,8 +191,7 @@ export const l1LogTests: SelfTest[] = [
       c.expect(periksaPesan({ "src/baru.ts": `export const f = (e: any) => { throw new Error(e.message); };` }).length > 0, "plant not caught: a thrown message in a file that is not listed");
       c.expect(periksaPesan({ "src/baru.ts": `export const f = (e: any) => { throw new Error(e.message); };` }, { "src/baru.ts": "L2" }).length === 0, "the control: a listed file may throw a message");
       c.expect(periksaPesan({ "src/baru.ts": `export const f = (e: any) => console.error("x", e.message);` }, { "src/baru.ts": "L2" }).length > 0, "plant not caught: a LOG of a message in the listed file");
-      const mesin = "src/lib/assessment-engine/index.ts";
-      c.expect(berkas[mesin]!.includes("new EngineError(error.message"), "the listed entry no longer throws a message: remove it from the allow-list (it can only shrink)");
+      // RESTATED, L2: the check that the engine line still throws a message is removed with the allow-list entry; L2-M03 puts the line back as a plant and expects red
       return c.verdict("reads the source of every .ts and .tsx file under src (more than three hundred, comments stripped) and finds no console or logger call that logs a database or Auth message, details, hint, stack or a bare error object; the allow-list holds exactly one entry (the engine's thrown message, owned by the separate unit L2) and never lets a log of a message through; plants: the message put back at the first failure log of each of the ten converted files, a bare error object, the details, and a log in a file that never had one are each red; controls: a log of a code only passes, and a listed file would be let through");
     },
   },

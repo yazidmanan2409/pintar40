@@ -9712,7 +9712,7 @@
     {
       "id": "S1-F01",
       "runner": "static",
-      "proves": "AR-79 S1 (M1's pattern; Sharon 05:11Z, 05:17Z; Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of every FormStudio block of the Studio pages, the Studio action files and the shared query in src/lib/galat-kontrak.ts: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the field names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red"
+      "proves": "AR-79 S1 (M1's pattern; Sharon 05:11Z, 05:17Z; Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of every FormAksi block of the Studio pages, the Studio action files and the shared query in src/lib/galat-kontrak.ts: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the field names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red"
     },
     {
       "id": "S1-F02",
@@ -9747,7 +9747,7 @@
     {
       "id": "S1-N01",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormStudio, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
+      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormAksi, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
     },
     {
       "id": "CIT2-D01",
@@ -9767,7 +9767,7 @@
     {
       "id": "S1-F03",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormStudio and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
+      "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormAksi and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
     },
     {
       "id": "S1-F05",
@@ -9828,6 +9828,86 @@
       "id": "GU-T03",
       "runner": "static",
       "proves": "AR-79 guard unit Part C (Sharon's conditions G1-G4), selftest/guard-unit.test.ts reads selftest/floor.ts, selftest/run.ts and scripts/dev/selftest-db.mjs and runs the pure checks: in strict mode (every CI run) a test lost by turning into a skip is a problem of the floor check itself; main's floor missing or unreadable is a problem under CI or --strict and a printed line otherwise; selftest:db counts the rows that are not ok and exits non-zero on one (a plant that removes the call is red); the output of selftest:db and of npm run floor say which floors CI enforces and which only a local run does"
+    },
+    {
+      "id": "L2-M01",
+      "runner": "static",
+      "proves": "AR-79 L2 (Sharon's spec 9ccc560d), selftest/l2-pesan.test.ts executes the engine's call() (through myAssignments) on a stub client: a database error carrying a canary in its message, details and hint comes out as «my_learning_assignments failed» with its code intact and its «Key (col)=(value)» detail dropped to null, while a closed token and a number arrive; a plant that returns the details raw is red; PINTAR_DIHENTIKAN and PINTAR_PEMELIHARAAN under PT503 arrive and route as EMERGENCY and PLANNED, a message containing PASSED_IN_FORCE arrives as exactly that; reads the source of every file under src: no file but pemeliharaan-kontrak.ts reads a contract token out of a message; two plants (a regex in a new file, a comparison in a new file) are red"
+    },
+    {
+      "id": "L2-M02",
+      "runner": "static",
+      "proves": "AR-79 L2, selftest/l2-pesan.test.ts executes mulaiAsesmen of src/app/belajar/actions.ts with only the framework and the client stubbed: a canary as penugasan makes no call to the database, throws nothing, logs nothing that carries it and goes back to its page; a valid-shaped id still starts a session once; reads the source: the shape is checked before engine.startSession; a plant (the shape check removed, in a doctored copy that is executed) lets the canary reach the database and is red"
+    },
+    {
+      "id": "L2-M03",
+      "runner": "static",
+      "proves": "AR-79 L2, selftest/l2-pesan.test.ts reads the source of every file under src: the allow-list of L1-N01 is empty, the engine's database helper does not throw the database's message (a plant that puts the throw back is red), and every page under src/app/belajar/[tugas]/ that hands the address segment to an engine function calls tugasSaya before it (a plant moves the guard after the call and is red)"
+    },
+    {
+      "id": "L2-M04",
+      "runner": "static",
+      "proves": "AR-79 L2 (L2-F2), selftest/l2-pesan.test.ts executes a real learner action (assistance in src/app/belajar/actions.ts) against a stub client whose error carries a canary in its details: the refusal that crosses to the browser holds the code and no canary, a closed token as detail still crosses; a plant (the engine returns the details raw, in a doctored copy that is executed) is red"
+    },
+    {
+      "id": "S2A-B01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Sharon 20:47Z, the owner's S2a rule 3), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src/app and src/components for every literal field name (input, select, textarea and the form components) and the two lists in src/lib/isian.ts: each name is declared eligible or not eligible, none in both, none eligible that matches the never-restore pattern (PIN, password, confirmation, identifier, one-time code), none listed that no form draws; five plants are each red"
+    },
+    {
+      "id": "S2A-B02",
+      "runner": "static",
+      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts executes src/lib/isian.ts (compiled in memory) on a form with an eligible field, a hidden identity field, an unclassified field, a PIN, a confirmation, a password and a file: the save keeps the eligible field and the hidden identity only, and the restore puts back the eligible field only; three plants are each red"
+    },
+    {
+      "id": "S2A-A01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Bob 20:29Z; Z-UX's 20:23Z finding), selftest/s2a-aksi.test.ts executes the real Studio actions (src/app/studio/actions.ts) with only the framework and the client stubbed: pressing Pindahkan with no target chosen (from the package page and from Pustaka) and the library grant with no school chosen are refused where the form is, by the field the form names, never at /studio, and the same press twice gives the same address; a post without the page's own hidden ids still goes to /studio; no typed value is in any address"
+    },
+    {
+      "id": "S2A-K01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Sharon 20:49Z (ii) and 23:24Z; the owner's S2a rule 3), selftest/s2a-alamat.test.ts executes every plain server action of src/app/konfigurasi (actions.ts, kenaikan-aksi.ts, staf/actions.ts, kesempatan/actions.ts) with only the framework and the client stubbed and a canary in every text field and in the database's message, details and hint: no redirect address carries the canary and every query key is on a closed list with its shape (a row's uuid, a closed code, a bounded number, a real calendar date or date-time); an unknown key, a free-text key, an unreal date and a name where an id belongs are each red"
+    },
+    {
+      "id": "S2A-K02",
+      "runner": "static",
+      "proves": "AR-79 S2a, selftest/s2a-alamat.test.ts executes the real Konfigurasi actions (the source of src/app/konfigurasi/actions.ts) on the forms whose refusal is about one field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address"
+    },
+    {
+      "id": "S2A-B03",
+      "runner": "static",
+      "proves": "AR-79 S2a (Sharon's rolling review RV-3), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed, and a typed field named person, scope or status in a mounting file is red; five plants are each red"
+    },
+    {
+      "id": "S2A-W01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Daisy's ARS2A words), selftest/s2a-kata.test.ts reads the copy table src/lib/hle.ts (the 23 texts, Indonesian and English, the emergency stop phrase being one fixed token in both languages: \u00abMenunggu Anda\u00bb and the English counts written after their noun, in the waiting list, the collection lines, the promotion screens, the maintenance stop and the key-correction notice) and finds each exactly the expected text; no English text counts a noun by a bracketed plural; three plants are each red"
+    },
+    {
+      "id": "S2A-B04",
+      "runner": "static",
+      "proves": "AR-79 S2a (Z-UX's walk of the pass mark), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src: no element other than the form itself carries the id that its SimpanIsian is given as the form key (document.getElementById would return the first element, which is not a form, and nothing would be kept or restored); a plant (a list row with a form's key as its id) is red and KonfirmasiBahaya's id, which is only the base of its question's id, is the control"
+    },
+    {
+      "id": "S2A-B05",
+      "runner": "static",
+      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi page: every plain form (<form action={…}>) with a required field is noValidate (PINTAR's own line answers, not the browser's bubble) and draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red"
+    },
+    {
+      "id": "S2A-S01",
+      "runner": "static",
+      "proves": "AR-79 S2a (L-88a, L-90), selftest/s2a-struktur.test.ts reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A), and the add forms put the focus on the name field after a success and on the refused field after a refusal; five plants are each red"
+    },
+    {
+      "id": "S2A-L01",
+      "runner": "static",
+      "proves": "AR-79 S2a (the English sweep), selftest/s2a-lokal.test.ts reads the source of every .ts and .tsx file of those folders with the type-checker scanner of W1-L01 over src/app/konfigurasi and the components Konfigurasi draws and finds no lookup without a locale and no call that leaves a defaulted locale out; src/app/konfigurasi/page.tsx is off the known list and has no module-level Indonesian-only reader s; two plants (the module reader put back, a lookup without a locale) are each found"
+    },
+    {
+      "id": "S2A-B06",
+      "runner": "static",
+      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi actions and page: every checkbox whose action compares its value with a literal (str(fd, name) === value) submits exactly that value (the announcement flag of the maintenance schedule posted «on» while its action read «1», so no notice was made); a plant (the value left to the default) is red"
     }
   ]
 }

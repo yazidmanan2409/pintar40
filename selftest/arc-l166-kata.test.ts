@@ -100,7 +100,7 @@ export function salahTolakLulus(m: ModKontrak, src: SumberTolak): string[] {
   // «Setujui» / «Tolak»: the decision's refusal goes to the queue as k_kode, which the queue reads back
   if (!/const kode = kodePengerjaanDariGalat\(error\)/.test(aksiPutus) || !/k_kode: kode, untuk: id/.test(aksiPutus)) out.push("putuskanKesempatanAksi does not carry the refusal's code to the queue (k_kode)");
   if (!/kodePengerjaanDari\(kodeMentah\)/.test(antrean)) out.push("the queue does not read the code back");
-  if (!/\{kode && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue does not say the refusal on the request's own row");
+  if (!/\{kode && !sebutBidang && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) /* RESTATED, S2a: unless the reason field says it (the one code that names a field) */ out.push("the queue does not say the refusal on the request's own row");
   if (!/\{kode && !urut\.some\(\(r\) => r\.id === untuk\) \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue says nothing for a lapsed request that is no longer listed (the case after a pass)");
   for (const [apa, h] of [["/konfigurasi/kesempatan", src.halamanKonfigurasi], ["/pimpinan", src.halamanPimpinan]] as const) {
     if (!/kode=\{sp\.k_kode\}\s+untuk=\{sp\.untuk\}/.test(kode(h))) out.push(`${apa} does not hand the queue the refusal's code and its request`);
@@ -253,7 +253,8 @@ export const arcL166KataTests: SelfTest[] = [
       c.expect(!/if \(state\.post_status === "FINALIZED" && !sekaliLagi && !ulang\) redirect\(/.test(peng), "/penguasaan still redirects a finished sitting before asking whether it is a pass in force");
       const aksi = baca("src/app/belajar/actions.ts");
       const mulai = aksi.slice(aksi.indexOf("export async function mulaiAsesmen("), aksi.indexOf("export async function mulaiAsesmen(") + 4000);
-      c.expect(/PASSED_IN_FORCE[\s\S]{0,160}redirect\(kembali\)/.test(mulai), "the start action does not send a PASSED_IN_FORCE refusal back to the page (a stale «Mulai» would show an error)");
+      // RESTATED, L2: the token is read through the one constant PESAN_LULUS of pemeliharaan-kontrak.ts (whose value is PASSED_IN_FORCE), against the closed message; old: a regex on the message text
+      c.expect(/PESAN_LULUS[\s\S]{0,160}redirect\(kembali\)/.test(mulai) && /export const PESAN_LULUS = "PASSED_IN_FORCE"/.test(baca("src/lib/pemeliharaan-kontrak.ts")), "the start action does not send a PASSED_IN_FORCE refusal back to the page (a stale «Mulai» would show an error)");
       return c.verdict("Daisy's after-pass words word for word; /penguasaan draws SudahLulus on the database's PASSED_IN_FORCE with focus on its heading, the lessons first and the result second, and no start of any kind (plant caught); a stale «Mulai» lands on the same state");
     },
   },
