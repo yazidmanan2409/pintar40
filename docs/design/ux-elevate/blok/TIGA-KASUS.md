@@ -57,3 +57,13 @@ F1 closed. Sharon allows the «class» and «moved» aggregate sentences on the 
 ## Refinements of 17 Dec, 07:58Z (owner, via Bob)
 
 Small groups stay private: the Dekan's class view and the leader's per-class cells are identical for zero sittings and below-threshold; the school-wide total and the sample sizes of results already shown stay; participant counts for withheld groups are suppressed. The named row carries no reason line: every withheld row reads the phrase alone, and the withheld block carries one neutral sentence directly after its heading (Daisy, lane-daisy @ f7c9a378: «Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.»), replacing the two aggregate sentences. The learner result keeps «5 dari 6 soal dijawab tepat.», the row of six boxes is removed and a single progress bar replaces it.
+
+## Words checked by Daisy, ID and EN (lane-daisy @ 9d92c057, BLOK-DAISY §I.4)
+
+| Where | ID | EN |
+|---|---|---|
+| Withheld block, after its heading (`laporan.belum_dapat_disimpulkan.blok`) | Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya. | Figures are not shown here so that the result of a smaller part cannot be worked out from them. |
+| Learner result, count (`hasil.tepat_dari`) | 5 dari 6 soal dijawab tepat. | Questions answered correctly: {n} of {m}. |
+| Learner result, attempt line (`hasil.tepat_dari.catatan`) | Kesempatan ke-{n}. Ini jumlah keseluruhan, bukan hasil tiap soal. (SD: Kesempatan ke-{n}. Ini jumlah semuanya, bukan hasil tiap soal.) | Attempt {n}. This is the overall number, not the result of each question. |
+| School total line (`laporan.kisi.dasar`) | 14 dari 14 murid. | Students: {n} of {m} |
+| School total label (`laporan.murid_seluruh_sekolah`) | Murid (jumlah seluruh sekolah) | Students (whole school total) |
