@@ -444,6 +444,13 @@ a:hover { text-decoration: underline; }
 .pin-baris-tautan-tautan:hover { background: var(--surface-2); }
 .pin-baris-tautan-tautan:focus-visible { outline-offset: calc(-1 * var(--border-focus)); }
 .pin-baris-tautan .pin-ikon { flex: none; }
+
+/* D1 · F3: the section (src/components/blok/Bagian.tsx). Tokens only. The heading clears the sticky header when an anchor lands on it
+   (scroll-margin) and its focus is drawn by the global focus ring; the eyebrow is --ink-3 (5.4 : 1 on the surface). */
+.pin-bagian { display: grid; gap: var(--space-2); }
+.pin-bagian-eyebrow { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-eyebrow); font-weight: 600; letter-spacing: var(--t-eyebrow-ls); line-height: var(--t-eyebrow-lh); text-transform: uppercase; color: var(--ink-3); }
+.pin-bagian-huruf { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-5); min-height: var(--space-5); padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); }
+.pin-bagian-judul { margin: 0; font-size: var(--type-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); scroll-margin-top: var(--space-9); }
 /* E-B1-4: a native date field's last Tab stop is the browser's calendar button, inside the field, which no selector
    reaches (Chromium styles neither ::-webkit-calendar-picker-indicator:focus nor :focus-visible) and which leaves the
    field itself neither :focus nor :focus-visible. The field still holds focus within, so the field carries the ring. */

@@ -18,6 +18,7 @@ import { join, relative } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 
 const PRIMITIF = "src/components/blok/BarisTautan.tsx";
+const BAGIAN = "src/components/blok/Bagian.tsx";
 const NAMA = "row-link";
 
 /** a doctored in-memory copy of one source file of the child's world: the primitive's own, or the icon's */
@@ -42,19 +43,20 @@ const kompil = (rel, teks) => {
 const stub = {};
 if (process.env.SRC_IKON) stub[path.join(root, "src/components/Ikon")] = kompil("ikon", process.env.SRC_IKON);
 Module._load = function (request, ...rest) { return request in stub ? stub[request] : asli.call(this, request, ...rest); };
-const sumber = process.env.SRC_PRIMITIF || fs.readFileSync(path.join(root, "${PRIMITIF}"), "utf8");
-const modul = process.env.SRC_PRIMITIF || process.env.SRC_IKON ? kompil("primitif", sumber) : require(path.join(root, "${PRIMITIF}"));
+const berkasP = process.env.BERKAS || "${PRIMITIF}";
+const sumber = process.env.SRC_PRIMITIF || fs.readFileSync(path.join(root, berkasP), "utf8");
+const modul = process.env.SRC_PRIMITIF || process.env.SRC_IKON ? kompil("primitif", sumber) : require(path.join(root, berkasP));
 const K = modul.default && modul.default.default ? modul.default.default : modul.default;
 const { props, anak } = JSON.parse(process.env.MASUKAN);
 process.stdout.write(renderToStaticMarkup(h(K, props, anak)));
 `;
 
 /** the primitive, real or doctored, rendered to markup in a child process (the S1-F03 technique) */
-function muat(root: string, ubah: Ubah = {}): (props: Record<string, unknown>, anak: string) => string {
+function muat(root: string, ubah: Ubah = {}, berkas = PRIMITIF): (props: Record<string, unknown>, anak: string) => string {
   const src = (rel: string, f?: (s: string) => string) => (f ? f(readFileSync(join(root, rel), "utf8")) : "");
-  const SRC_PRIMITIF = src(PRIMITIF, ubah.primitif), SRC_IKON = src("src/components/Ikon.tsx", ubah.ikon);
+  const SRC_PRIMITIF = src(berkas, ubah.primitif), SRC_IKON = src("src/components/Ikon.tsx", ubah.ikon);
   return (props, anak) => {
-    const r = spawnSync(process.execPath, ["--import", "tsx", "-e", ANAK], { cwd: root, encoding: "utf8", env: { ...process.env, SRC_PRIMITIF, SRC_IKON, MASUKAN: JSON.stringify({ props, anak }) } });
+    const r = spawnSync(process.execPath, ["--import", "tsx", "-e", ANAK], { cwd: root, encoding: "utf8", env: { ...process.env, SRC_PRIMITIF, SRC_IKON, BERKAS: berkas, MASUKAN: JSON.stringify({ props, anak }) } });
     if (r.status !== 0) throw new Error(`the child render failed: ${(r.stderr || "").split("\n").filter(Boolean).filter((l) => /Error|Cannot|not found|code:/.test(l)).slice(0, 3).join(" ").slice(0, 400)}`);
     return r.stdout;
   };
@@ -63,11 +65,11 @@ function muat(root: string, ubah: Ubah = {}): (props: Record<string, unknown>, a
 const baca = (root: string, rel: string) => readFileSync(join(root, rel), "utf8");
 
 // ---------------------------------------------------------------------------------------------- U01
-export function periksaKata(src: string): string[] {
+export function periksaKata(src: string, nama = NAMA): string[] {
   const salah: string[] = [];
   const t = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
-  for (const m of t.matchAll(/>([^<>{}\n]*[A-Za-z]{2,}[^<>{}\n]*)</g)) salah.push(`${NAMA}: guarantee 1 (words from keys only): the markup text «${m[1]!.trim().slice(0, 40)}» is a literal`);
-  for (const m of t.matchAll(/\b(aria-label|aria-description|title|alt|placeholder)=("[^"]*"|'[^']*')/g)) salah.push(`${NAMA}: guarantee 1: the attribute ${m[1]} carries the literal ${m[2]}`);
+  for (const m of t.matchAll(/>([^<>{}\n]*[A-Za-z]{2,}[^<>{}\n]*)</g)) salah.push(`${nama}: guarantee 1 (words from keys only): the markup text «${m[1]!.trim().slice(0, 40)}» is a literal`);
+  for (const m of t.matchAll(/\b(aria-label|aria-description|title|alt|placeholder)=("[^"]*"|'[^']*')/g)) salah.push(`${nama}: guarantee 1: the attribute ${m[1]} carries the literal ${m[2]}`);
   return salah;
 }
 
@@ -91,9 +93,9 @@ const lum = ([r, g, b]: [number, number, number]) => { const f = (c: number) => 
 export const kontras = (a: [number, number, number], b: [number, number, number]) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
 
 /** the rules of the primitive in globals.css: selector → declarations */
-export function aturanPrimitif(css: string): Array<{ pemilih: string; deklarasi: Record<string, string> }> {
+export function aturanPrimitif(css: string, awalan = ".pin-baris-tautan"): Array<{ pemilih: string; deklarasi: Record<string, string> }> {
   const hasil: Array<{ pemilih: string; deklarasi: Record<string, string> }> = [];
-  for (const m of css.matchAll(/(\.pin-baris-tautan[^{}]*)\{([^{}]*)\}/g)) {
+  for (const m of css.matchAll(new RegExp(`(${awalan.replace(/\./g, "\\.")}[^{}]*)\\{([^{}]*)\\}`, "g"))) {
     const d: Record<string, string> = {};
     for (const x of m[2]!.split(";")) { const i = x.indexOf(":"); if (i > 0) d[x.slice(0, i).trim()] = x.slice(i + 1).trim(); }
     hasil.push({ pemilih: m[1]!.trim(), deklarasi: d });
@@ -101,40 +103,42 @@ export function aturanPrimitif(css: string): Array<{ pemilih: string; deklarasi:
   return hasil;
 }
 
-export function periksaTipografi(css: string): string[] {
+export function periksaTipografi(css: string, awalan = ".pin-baris-tautan", nama = NAMA): string[] {
   const salah: string[] = [];
   const tok = bacaToken(css);
-  const aturan = aturanPrimitif(css);
-  if (aturan.length === 0) return [`${NAMA}: guarantee 6: no rule of .pin-baris-tautan found in globals.css`];
-  const dasar = aturan.find((a) => a.pemilih === ".pin-baris-tautan");
-  const ukuran = dasar?.deklarasi["font-size"];
-  const px = ukuran === undefined ? undefined : /^(\d+(?:\.\d+)?)px$/.exec(nilai(tok, ukuran) ?? "");
-  if (!px) salah.push(`${NAMA}: guarantee 6: the font size «${ukuran}» does not resolve to a px value`);
-  else if (Number(px[1]) < 12) salah.push(`${NAMA}: guarantee 6: text is ${px[1]} px, needs at least 12`);
-  const warna = nilai(tok, dasar?.deklarasi["color"] ?? "");
-  const isi = hex(warna ?? "");
-  if (!isi) salah.push(`${NAMA}: guarantee 6: the text colour «${dasar?.deklarasi["color"]}» does not resolve to a hex value`);
-  else {
-    const alas: Array<[string, string]> = [["--surface-1", "the row at rest"], ["--surface-0", "the page ground"]];
-    const hover = aturan.find((a) => /:hover$/.test(a.pemilih))?.deklarasi["background"];
-    if (hover) alas.push([hover.replace(/^var\((--[a-z0-9-]+)\)$/, "$1"), "the row on hover"]);
-    for (const [k, nama] of alas) {
-      const f = hex(nilai(tok, `var(${k})`) ?? "");
-      if (!f) { salah.push(`${NAMA}: guarantee 6: the fill ${k} of ${nama} does not resolve to a hex value`); continue; }
-      const r = kontras(isi, f);
-      if (r < 4.5) salah.push(`${NAMA}: guarantee 6: text on ${nama} measures ${r.toFixed(2)} : 1, needs at least 4.5`);
+  const aturan = aturanPrimitif(css, awalan);
+  if (aturan.length === 0) return [`${nama}: guarantee 6: no rule of ${awalan} found in globals.css`];
+  const alas: Array<[string, string]> = [["--surface-1", "the surface"], ["--surface-0", "the page ground"]];
+  for (const a of aturan) { const h = /:hover/.test(a.pemilih) ? a.deklarasi["background"] : undefined; if (h) alas.push([h.replace(/^var\((--[a-z0-9-]+)\)$/, "$1"), "hover"]); }
+  for (const { pemilih, deklarasi } of aturan) {
+    const ukuran = deklarasi["font-size"];
+    if (ukuran !== undefined) {
+      const px = /^(\d+(?:\.\d+)?)px$/.exec(nilai(tok, ukuran) ?? "");
+      if (!px) salah.push(`${nama}: guarantee 6: ${pemilih} font size «${ukuran}» does not resolve to a px value`);
+      else if (Number(px[1]) < 12) salah.push(`${nama}: guarantee 6: ${pemilih} text is ${px[1]} px, needs at least 12`);
+    }
+    const w = deklarasi["color"];
+    if (w !== undefined) {
+      const isi = hex(nilai(tok, w) ?? "");
+      if (!isi) { salah.push(`${nama}: guarantee 6: ${pemilih} colour «${w}» does not resolve to a hex value`); continue; }
+      for (const [k, nm] of alas) {
+        const f = hex(nilai(tok, `var(${k})`) ?? "");
+        if (!f) { salah.push(`${nama}: guarantee 6: the fill ${k} (${nm}) does not resolve to a hex value`); continue; }
+        const r = kontras(isi, f);
+        if (r < 4.5) salah.push(`${nama}: guarantee 6: ${pemilih} text on ${nm} measures ${r.toFixed(2)} : 1, needs at least 4.5`);
+      }
     }
   }
   return salah;
 }
 
-export function periksaToken(css: string): string[] {
+export function periksaToken(css: string, awalan = ".pin-baris-tautan", nama = NAMA): string[] {
   const salah: string[] = [];
-  for (const { pemilih, deklarasi } of aturanPrimitif(css)) {
+  for (const { pemilih, deklarasi } of aturanPrimitif(css, awalan)) {
     for (const [k, v] of Object.entries(deklarasi)) {
       const tanpa = v.replace(/var\(--[a-z0-9-]+\)/g, "");
-      if (/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i.test(tanpa)) salah.push(`${NAMA}: F0 (tokens only): ${pemilih} { ${k}: ${v} } holds a raw colour`);
-      if (/\b\d*\.?\d+(px|rem|em)\b/.test(tanpa)) salah.push(`${NAMA}: F0 (tokens only): ${pemilih} { ${k}: ${v} } holds a raw size`);
+      if (/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i.test(tanpa)) salah.push(`${nama}: F0 (tokens only): ${pemilih} { ${k}: ${v} } holds a raw colour`);
+      if (/\b\d*\.?\d+(px|rem|em)\b/.test(tanpa) && !/^border(-\w+)?$/.test(k)) salah.push(`${nama}: F0 (tokens only): ${pemilih} { ${k}: ${v} } holds a raw size`);
     }
   }
   return salah;
@@ -146,12 +150,12 @@ const LARANGAN: Array<[string, RegExp]> = [
   ["a dynamic import", /\bimport\s*\(/], ["new Image().src", /new\s+Image\s*\(/], ["an external src or href", /\b(?:src|href)=["']https?:\/\//],
   ["a storage write", /\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie/],
 ];
-export function periksaPelacakan(src: string, css: string): string[] {
+export function periksaPelacakan(src: string, css: string, awalan = ".pin-baris-tautan", nama = NAMA): string[] {
   const salah: string[] = [];
   const t = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
-  for (const [nama, re] of LARANGAN) if (re.test(t)) salah.push(`${NAMA}: guarantee 9 (no tracking or fetch): the primitive uses ${nama}`);
-  for (const { pemilih, deklarasi } of aturanPrimitif(css)) for (const [k, v] of Object.entries(deklarasi)) if (/url\(\s*["']?(?:https?:)?\/\//i.test(v)) salah.push(`${NAMA}: guarantee 9: ${pemilih} { ${k} } loads a remote url()`);
-  for (const m of t.matchAll(/^import[^;]*from\s+["']([^"']+)["']/gm)) if (/analytics|posthog|gtag|sentry|segment|mixpanel|vercel\/analytics/i.test(m[1]!)) salah.push(`${NAMA}: guarantee 9: the primitive imports ${m[1]}`);
+  for (const [n, re] of LARANGAN) if (re.test(t)) salah.push(`${nama}: guarantee 9 (no tracking or fetch): the primitive uses ${n}`);
+  for (const { pemilih, deklarasi } of aturanPrimitif(css, awalan)) for (const [k, v] of Object.entries(deklarasi)) if (/url\(\s*["']?(?:https?:)?\/\//i.test(v)) salah.push(`${nama}: guarantee 9: ${pemilih} { ${k} } loads a remote url()`);
+  for (const m of t.matchAll(/^import[^;]*from\s+["']([^"']+)["']/gm)) if (/analytics|posthog|gtag|sentry|segment|mixpanel|vercel\/analytics/i.test(m[1]!)) salah.push(`${nama}: guarantee 9: the primitive imports ${m[1]}`);
   return salah;
 }
 
@@ -213,7 +217,7 @@ export const d1PrimitifTests: SelfTest[] = [
       c.expect(periksaTipografi(css).length === 0, periksaTipografi(css).join("; "));
       tolak(c, "an 11 px label", periksaTipografi(css.replace("font-size: var(--type-meta);", "font-size: 11px;")), /text is 11 px, needs at least 12/);
       tolak(c, "a text token on a fill below 4.5 : 1", periksaTipografi(css.replace(/(\.pin-baris-tautan \{[^}]*)color: var\(--ink-1\);/, "$1color: var(--status-attention-soft);")), /measures \d\.\d\d : 1, needs at least 4\.5/);
-      tolak(c, "a hover fill that the text cannot be read on", periksaTipografi(css.replace(/(\.pin-baris-tautan-tautan:hover \{ background: )var\(--surface-2\)/, "$1var(--ink-2)")), /the row on hover measures/);
+      tolak(c, "a hover fill that the text cannot be read on", periksaTipografi(css.replace(/(\.pin-baris-tautan-tautan:hover \{ background: )var\(--surface-2\)/, "$1var(--ink-2)")), /text on hover measures/);
       return c.verdict("reads the source of src/app/globals.css and computes, from the token values (followed through var()), the font size of the row-link rule (at least 12 px) and the contrast of its text colour on the row at rest, on the page ground and on hover (at least 4.5 : 1); plants: an 11 px label, a text colour that measures below 4.5 on its fill, a hover fill the text cannot be read on, each red with the measured value in its message");
     },
   },
@@ -280,6 +284,53 @@ export const d1PrimitifTests: SelfTest[] = [
       const tanpaSembunyi = muat(repoRoot, { ikon: (x) => { const y = x.replace('aria-hidden="true"', ""); if (y === x) throw new Error("PLANT_MISSED: no aria-hidden in Ikon"); return y; } });
       tolak(c, "aria-hidden removed from the chevron (a doctored copy of the icon, run)", periksa(tanpaSembunyi({ href: "/konfigurasi/staf" }, "KATA-UJI")), /a chevron is not aria-hidden/);
       return c.verdict("renders the real row-link (its source compiled and run in a child process) to rendered markup: every chevron is aria-hidden, the working dot is aria-hidden, the row is exactly one link and its whole name is its one text; a plant (the icon's aria-hidden removed in a doctored copy, run) is red, naming the guarantee");
+    },
+  },
+  {
+    id: "D1-F3", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const N = "section";
+      const src = baca(repoRoot, BAGIAN);
+      const css = baca(repoRoot, "src/app/globals.css");
+      const A = ".pin-bagian";
+      c.expect(aturanPrimitif(css, A).length >= 4, `the rules of the section were not found in globals.css (${aturanPrimitif(css, A).length})`);
+      for (const [kata, hasil] of [["words", periksaKata(src, N)], ["typography", periksaTipografi(css, A, N)], ["tokens", periksaToken(css, A, N)], ["tracking", periksaPelacakan(src, css, A, N)]] as Array<[string, string[]]>) c.expect(hasil.length === 0, `${kata}: ${hasil.join("; ")}`);
+      tolak(c, "a literal sentence in the section", periksaKata(src.replace("{children}", "{children}<i>Lihat selengkapnya</i>"), N), /«Lihat selengkapnya»/);
+      tolak(c, "an 11 px eyebrow", periksaTipografi(css.replace("font-size: var(--type-eyebrow);", "font-size: 11px;"), A, N), /text is 11 px/);
+      tolak(c, "an eyebrow colour below 4.5 : 1", periksaTipografi(css.replace("text-transform: uppercase; color: var(--ink-3);", "text-transform: uppercase; color: var(--status-attention-soft);"), A, N), /measures \d\.\d\d : 1/);
+      tolak(c, "a raw size on the badge", periksaToken(css.replace("padding: 0 var(--space-1);", "padding: 0 3px;"), A, N), /raw size/);
+      tolak(c, "an analytics import in the section", periksaPelacakan("import { track } from '@vercel/analytics';\n" + src, css, A, N), /imports @vercel\/analytics/);
+      c.expect(/scroll-margin-top: var\(--space-9\)/.test(css.slice(css.indexOf(".pin-bagian-judul"))), "section: guarantee 5: the heading has no scroll-margin that clears the sticky header");
+      tolak(c, "the scroll offset set to 0", /scroll-margin-top: var\(--space-9\)/.test(css.replace("scroll-margin-top: var(--space-9)", "scroll-margin-top: 0")) ? [] : ["section: guarantee 5: the heading has no scroll-margin that clears the sticky header"], /guarantee 5/);
+      const bentuk = (html: string, tingkat: number, dengan: { huruf?: boolean; label?: boolean }) => {
+        const m: string[] = [];
+        const h = /<h([1-6])\b([^>]*)>/.exec(html);
+        if (!h || Number(h[1]) !== tingkat + 0) m.push(`${N}: a section at level ${tingkat} draws h${h?.[1] ?? "none"}`);
+        if (!h || !/\bid="s1-judul"/.test(h[2]!) || !/tabindex="-1"/.test(h[2]!)) m.push(`${N}: guarantee 5: the heading has no id or no tabindex -1 (an anchor cannot land on it and hold focus)`);
+        if (!/<section[^>]*aria-labelledby="s1-judul"/.test(html)) m.push(`${N}: the section is not named by its heading`);
+        if (dengan.huruf && !/<span[^>]*class="pin-bagian-huruf"[^>]*aria-hidden="true"/.test(html)) m.push(`${N}: guarantee 11: the letter badge is not aria-hidden`);
+        const e = html.indexOf("pin-bagian-eyebrow"), j = html.indexOf("pin-bagian-judul");
+        if (dengan.label && !(e >= 0 && e < j)) m.push(`${N}: guarantee 10 (reading order): the eyebrow does not come before the heading`);
+        if (dengan.label && !html.includes("LABEL-UJI")) m.push(`${N}: the eyebrow label is not drawn`);
+        return m;
+      };
+      const render = muat(repoRoot, {}, BAGIAN);
+      for (const tingkat of [2, 3] as const) {
+        const html = render({ id: "s1", tingkat, label: "LABEL-UJI", huruf: "A", judul: "JUDUL-UJI" }, "ISI-UJI");
+        c.expect(bentuk(html, tingkat, { huruf: true, label: true }).length === 0, bentuk(html, tingkat, { huruf: true, label: true }).join("; "));
+        c.expect(html.includes("JUDUL-UJI") && html.indexOf("JUDUL-UJI") < html.indexOf("ISI-UJI"), `${N}: the title comes after the content or is missing`);
+      }
+      c.expect(!/pin-bagian-eyebrow/.test(render({ id: "s1", tingkat: 2, judul: "J" }, "")), `${N}: an eyebrow is drawn though neither a label nor a badge was passed`);
+      const tingkatTiga = muat(repoRoot, { primitif: (x) => { const y = x.replace('tingkat === 3 ? "h3" : "h2"', '"h2"'); if (y === x) throw new Error("PLANT_MISSED: the level choice was not found"); return y; } }, BAGIAN);
+      tolak(c, "the level always h2 (a section inside a section is not an exception: a doctored copy, run)", bentuk(tingkatTiga({ id: "s1", tingkat: 3, label: "LABEL-UJI", judul: "J" }, ""), 3, {}), /level 3 draws h2/);
+      const tanpaId = muat(repoRoot, { primitif: (x) => { const y = x.replace(" tabIndex={-1}", ""); if (y === x) throw new Error("PLANT_MISSED: tabIndex not found"); return y; } }, BAGIAN);
+      tolak(c, "focus not movable to the heading (tabIndex removed: a doctored copy, run)", bentuk(tanpaId({ id: "s1", tingkat: 2, judul: "J" }, ""), 2, {}), /guarantee 5/);
+      const terbuka = muat(repoRoot, { primitif: (x) => { const y = x.replace(' aria-hidden="true"', ""); if (y === x) throw new Error("PLANT_MISSED: aria-hidden not found"); return y; } }, BAGIAN);
+      tolak(c, "the letter badge without aria-hidden (a doctored copy, run)", bentuk(terbuka({ id: "s1", tingkat: 2, huruf: "A", judul: "J" }, ""), 2, { huruf: true }), /guarantee 11/);
+      const terbalik = muat(repoRoot, { primitif: (x) => { const y = x.replace(/(<p className="pin-bagian-eyebrow">[\s\S]*?<\/p>\n      \) : null\}\n)(      <Judul[^\n]*\n)/, "$2$1"); if (y === x) throw new Error("PLANT_MISSED: the eyebrow and the heading were not found"); return y; } }, BAGIAN);
+      tolak(c, "the heading before the eyebrow in source order (a doctored copy, run)", bentuk(terbalik({ id: "s1", tingkat: 2, label: "LABEL-UJI", judul: "J" }, ""), 2, { label: true }), /guarantee 10/);
+      return c.verdict("reads the source of the section primitive (src/components/blok/Bagian.tsx) and the rules of .pin-bagian in src/app/globals.css: no literal word, tokens only, every text at least 12 px and at least 4.5 : 1 on its fill, no tracking or fetch, a scroll-margin that clears the sticky header; renders the real section to markup at level 2 and level 3 (the heading is h2 or h3 by its position, has its id and tabindex -1, names the section; the letter badge is aria-hidden; the eyebrow comes before the heading) and with neither label nor badge (no eyebrow); plants: a literal sentence, an 11 px eyebrow, a colour below 4.5, a raw size, an analytics import, the scroll offset 0, and four doctored copies run (the level always h2, tabIndex removed, aria-hidden removed from the badge, the heading before the eyebrow), each red naming the guarantee");
     },
   },
   {

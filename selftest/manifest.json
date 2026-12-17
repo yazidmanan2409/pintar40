@@ -9888,6 +9888,11 @@
       "id": "D1-S03",
       "runner": "static",
       "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts renders the real row-link (src/components/blok/BarisTautan.tsx) with seven bad destinations (//host, a full URL, javascript:, a backslash spelling, a tab before //, data:, empty): none becomes a link, each is plain text; a good root-relative path with an encoded query is a link; a row with no route is not; a plant (the destination contract taken out of a doctored copy, run) lets four of them through and is red; reads every caller of the row-link with the TypeScript compiler API: a path is a literal or a call, and a template literal interpolates only through encodeURIComponent (a plant that interpolates free text is red, a control that encodes it is green)"
+    },
+    {
+      "id": "D1-F3",
+      "runner": "static",
+      "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the source of the section primitive (src/components/blok/Bagian.tsx) and the rules of .pin-bagian in src/app/globals.css: no literal word, tokens only, every text at least 12 px and at least 4.5 : 1 on its fill, no tracking or fetch, a scroll-margin that clears the sticky header; renders the real section to markup at level 2 and level 3 (the heading is h2 or h3 by its position, has its id and tabindex -1, names the section; the letter badge is aria-hidden; the eyebrow comes before the heading) and with neither label nor badge (no eyebrow); plants: a literal sentence, an 11 px eyebrow, a colour below 4.5, a raw size, an analytics import, the scroll offset 0, and four doctored copies run (the level always h2, tabIndex removed, aria-hidden removed from the badge, the heading before the eyebrow), each red naming the guarantee"
     }
   ]
 }
