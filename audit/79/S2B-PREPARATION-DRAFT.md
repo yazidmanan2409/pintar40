@@ -1,0 +1,107 @@
+# S2b preparation: fixture, walk plan, route list — Z-UX, 17 Dec (documents and a fixture note only; no src change; no stack was run for this)
+
+Source: `ar79` main as built at 5abeb3fe's parent (S2a build tree read in `/home/user/ard2`), the plan of record (entries 16 Dec 05:07Z, 05:20Z, 17 Dec), and my S4 route list (`S4-ROUTE-LIST-DRAFT.md`). Everything marked READ was read in source; everything marked PROBE must be walked once on the frozen sha before it counts. Nothing here is a verdict.
+
+## 0. Two things to settle before the plan is final
+
+1. **«Account language and school language differ, so the test proves which one wins» (plan of record, S2a/S2b entry) is overtaken by the owner's Option 1 (16 Dec 05:20Z): no stored language of either kind exists** (Second Eye's step-0 map: language is the `pintar-lang` cookie per request, default `id`). So there is no «which one wins»: the reader's selected language is the only one. What the walk can and must prove instead (Option 1 test, already in my S2a plan §E): same account, same school, switch ID ↔ EN: the interface words change; names, school names, class names and user-entered text do not. To make «data stays as entered» visible on the transfer screens I use the world's two schools that already differ in the language of their data (see §4). **Ask for Bob:** confirm this reading, or tell me the owner wants something I have not seen.
+2. **S2b's own transfer screens?** The transfer forms (`transferMintaAction`, `transferTerimaAction`, authorize/execute/reject) live on `/konfigurasi` (S2a). Second Eye lists the two transfer request forms inside S2a. I treat the language-differs walk as S2a's with S2b reusing the same fixture for the Pimpinan/Dekan screens, which show learners of a transferred class. Tell me if Bob wants it the other way.
+
+## 1. The routes S2b owns, from the S4 list (13 pages, 4 handlers), and what falls between S2b and S4
+
+| Route | Kind | Who reaches it (READ) | Calls / is called by |
+|---|---|---|---|
+| `/pendataan` | page | the administrator who prepares a school's data (an institution's holder of the data-preparation right) | links to `/pendataan/[pekerjaan]` and `/aktivasi` |
+| `/pendataan/[pekerjaan]` | page | same; one job (a data preparation job) | forms: pairs «Sama»/«Berbeda» (`putuskanPasanganAksi`), name correction (`benarkanNamaAksi`), confirm (`konfirmasiAksi`), pilot check (`periksaPercontohanAksi`); `/pendataan` also: code form (`simpanKodeAksi`), open (`bukaPendataanAksi`) |
+| `/pimpinan` | page | HEAD_OF_DEPARTMENT and DEAN over an assigned node (`management_scope_over_node`) | decision cards (`KartuKeputusan`, `putuskanAksi`) |
+| `/pimpinan/[simpul]` | page | same | |
+| `/pimpinan/[simpul]/murid`, `/murid/[orang]` | pages | same | |
+| `/pimpinan/[simpul]/soal` | page | same | key-report form (`laporKunciAksi`: sebab radio + catatan) |
+| `/pimpinan/[simpul]/umpan-balik`, `/[siklus]`, `/kelas/[kelas]` | pages | same | open/close a round (`bukaPutaranAksi`, `tutupPutaranAksi`) |
+| `/dekan/ringkasan` | page | DEAN | read-only (no form) |
+| `/aktivasi` | page | administrators | `FormAktivasi`, `LembarKartu` → `/api/akun/aktivasi`; `KartuUlang` → `/api/akun/kartu-kelas`; `KartuJadiEmail` → `/api/akun/kartu-ke-email` |
+| `/aktivasi/orang` | page | administrators | `koreksiNamaAksi`, `koreksiUsernameAksi`, `FormKoreksiEmail` → `/api/akun/email` |
+| 4 handlers: `/api/akun/aktivasi`, `/email`, `/kartu-ke-email`, `/kartu-kelas` | handlers | called by the S2b pages above | S2b walks them through their callers |
+
+**What can fall between S2b and S4 (listed so nothing does):**
+- `/api/akun/kartu` (S4): called by `/akun` and the M1 activation wizard, NOT by `/aktivasi`. S2b asserts that `KartuUlang` calls `/api/akun/kartu-kelas`, not `/api/akun/kartu`.
+- `/aktivasi` is also linked from `/konfigurasi` (waiting count, S2a asserts the link only) and from the staff navigation (shell, S4 sweep walks the link on every role; S2b walks the page).
+- `/edukator/ringkasan` and `/pengembangan/[simpul]` (S3a) are opened from Pimpinan and Konfigurasi: S2b asserts the entry link only; S3a walks the page. The S4 draft says «S2b persona pass may add readers: decide» for `/pengembangan/[simpul]`: my recommendation is **S3a walks it with the HoD and Dekan personas added** (their ruled audiences), S2b asserts the link.
+- `/pemeliharaan` (S4): a Pimpinan or Aktivasi reader meets it during maintenance; S4 walks it, S2b does not.
+- The shell account menu and the context chooser (the working-context guard of `pimpinan/layout.tsx`): S4's sweep; S2b walks only that the guard offers the right context for its own pages.
+- `KartuKeputusan` also renders on a read-only variant (no `aksi`): if any other route renders it, S2b walks the component once and the other route's unit asserts it. PROBE: grep the callers at the frozen sha.
+
+## 2. Form inventory (READ), and the S2a standing checks each one gets
+
+Each form gets the standing set from my S2a plan §A (stays where the form is, ONE announced line, typed values back only for ELIGIBLE fields, no browser bubble, no horizontal scroll, three refusals in a row, ID and EN, 1280 / 390 / 320), and the ineligible-field rules of §A2 where a confirmation or a sensitive field exists.
+
+| # | Form | Page / persona | Fields (READ) | Refusal reachable from the screen? |
+|---|---|---|---|---|
+| P1 | School code (`simpanKodeAksi`) | `/pendataan` · administrator | `kode` (text) | yes: empty / wrong shape |
+| P2 | Open the preparation (`bukaPendataanAksi`) | `/pendataan` | none typed (a press) | refusal only by state (PROBE) |
+| P3 | Pair decision «Sama» / «Berbeda» (`putuskanPasanganAksi`) | `/pendataan/[pekerjaan]` | hidden only | by state only (PROBE) |
+| P4 | Name correction (`benarkanNamaAksi`) | same | hidden `ordinal` + a typed name (PROBE) | to be read |
+| P5 | Confirm (`konfirmasiAksi`) | same | confirm control | by state (PROBE); a confirmation field: NEVER restored |
+| P6 | Pilot check (`periksaPercontohanAksi`) | same | none typed | by state |
+| L1 | Decision move (`putuskanAksi`) | `/pimpinan` · HoD, DEAN | hidden `keputusan`, `ke` (UNDER_REVIEW or DECIDED), `hasil` (3 outcomes, only with DECIDED), typed `catatan` | yes: malformed → `?galat=1&keputusan=<id>` (the card shows the line) |
+| L2 | Key report (`laporKunciAksi`) | `/pimpinan/[simpul]/soal` · HoD, DEAN | `sebab` (radio, first checked), `catatan` (textarea) | yes: reason too long / empty catatan if required (PROBE); the answer comes as `?lapor=<code>#soal-<item>` |
+| L3 | Open a round (`bukaPutaranAksi`) | `/pimpinan/[simpul]/umpan-balik` | PROBE | PROBE |
+| L4 | Close a round (`tutupPutaranAksi`) | same | a press, a returned cause (`SebabTutup`) | by state |
+| A1 | Activation (`FormAktivasi`, `LembarKartu`) | `/aktivasi` · administrator | per person (PROBE) | PROBE; the card text is a sensitive output: nothing of it in tab storage, address or logs |
+| A2 | Card again (`KartuUlang`) | `/aktivasi` | a press | by state |
+| A3 | Card to e-mail (`KartuJadiEmail`) | `/aktivasi` | an e-mail address (PROBE) | yes: empty / bad shape |
+| A4 | Name correction (`koreksiNamaAksi`) | `/aktivasi/orang` | `nilai` (≤200, required), `alasan` (≤500, required) | yes |
+| A5 | Username correction (`koreksiUsernameAksi`) | same | `nilai` (≤20, `autoComplete=off`), `alasan` | yes |
+| A6 | E-mail correction (`FormKoreksiEmail`) | same | PROBE | yes |
+
+**Ineligible-field rows (owner's precision; one explicit row each, with a plant that would restore it):**
+- P5 confirmation and any «yakin»-type control: stays cleared after a refusal; nothing in tab storage, address or page.
+- A3 and A6 (e-mail): sensitive recovery-adjacent inputs (Tier C): treat as the §A2 sensitive class (kept nowhere) **unless Sharon's field list says eligible**: her Tier C list decides, I follow it. Open item: I have not seen her list for aktivasi/orang, FormKoreksiEmail, KartuJadiEmail and KartuKeputusan (plan entry: «each comes to Sharon as a field-and-code list before conversion»).
+- A1: the issued card (credential-like): never in the address, never in storage, never logged.
+
+## 3. Per authorised role: what the form SHOWS against what it SUBMITS (owner/Bob: «compare»)
+
+Method, per role and per form: (1) read the controls the card/page offers (button words, which exist) and the hidden fields each would submit (`ke`, `hasil`, ids); (2) assert the set offered equals the state machine's next steps (`langkahBerikut` mirrors `advance_management_decision`); (3) press each and assert the resulting state and the recorded row equal the words shown; (4) from the other role, assert what must NOT be offered is absent (decided card: no controls; the reader's own open integrity referral: no move for the reader, `menungguOrangLain`).
+
+Personas in the audit world (READ in `audit/dunia/*.sql`):
+
+| Role | World persona | S2b use |
+|---|---|---|
+| DEAN (head of school) | `smp.kepala` (SMP Cendekia), `sd.kepala`, `w18.dekan` (Bootstrap) | `/pimpinan`, `/dekan/ringkasan`, decision cards |
+| HEAD_OF_DEPARTMENT | `smp.wakasek`, `sd.wakasek`, `w14.kaprodi`, `w18.kaprodi` | `/pimpinan/[simpul]/…`, key report, rounds; refer an integrity signal to management |
+| Institution administrator | `smp.admin`, `w14.admin` | `/pendataan`, `/aktivasi`, `/aktivasi/orang` |
+| Not authorised (must see the refusal page, not the card) | `smp.guru8a` (educator), a learner | `/pimpinan` and `/pendataan`: the generic refusal page, no leak of the figures |
+| Platform administrator | `pintar.admin1` | `/aktivasi` (waiting count link): PROBE whether the page offers anything outside a school context |
+
+## 4. Fixtures: what exists, what is missing
+
+| Need | Exists (READ) | Missing / to write |
+|---|---|---|
+| One undecided management decision for the head of school (INTEGRITY_REFERRAL, awaiting) | `fiksasi/ard-integritas.sql` then `fiksasi/ard-keputusan.sql` | an UNDER_REVIEW and a DECIDED card for the «decided card has no controls» row: `s2b-keputusan.sql` (via `advance_management_decision` as `smp.kepala`) |
+| Data-preparation job with a pair, a name to correct, a confirmable state | PROBE `w15-*.sql`, `ard-*.sql` | `s2b-pendataan.sql`, only after the probe says what is absent |
+| Feedback round open / closable | PROBE `w9-*.sql`, `ard-menunggu.sql` | `s2b-putaran.sql` if absent |
+| Activation: people waiting, a class with cards | `fiksasi/w15-kartu.sql`, `w15-paket.sql`, `w15-staf.sql` | an e-mail-less person for A6 (PROBE) |
+| Transfers with data in different languages | `08-w16.sql` + `fiksasi/pindah-e5.sql`: Flamboyan (WIB) → Kenari (WITA): REQUESTED, AUTHORIZED+usable, AUTHORIZED+closed. The Bootstrap school name is English («PINTAR Bootstrap (OFFICIAL evidence …)») against Indonesian-named SMP/SD schools | none for the Option 1 walk; if Bob wants an English-named class and school in the SAME fixture as an Indonesian reader, `s2b-bahasa.sql` renames nothing in the product, only inserts one class and one person with English names through the product's own calls |
+| Counts 0 / 1 / many for the leadership screens (Pimpinan lists, Dekan summary) | PROBE per list on the base world | `s2b-hitung.sql` only for the counts the world lacks (same discipline as S2a §D) |
+
+All fixtures: product calls as their actors, synthetic, `dunia.jaga()` guard, no write past a guard, each applied per transaction by `muat.sh --fiksasi`. None written yet: the probe comes first (see §6).
+
+## 5. R-3's before-and-after test (no figure, threshold or withheld reason moves)
+
+Plan: on the SAME world digest, capture before the S2b build (main) and after (S2b frozen sha): for every Pimpinan/Dekan page and role, the **figures, thresholds and withheld-reason lines as text, in ID**, and compare them equal; the walker already records page text in JSON (`teks`), so the comparison is a diff of normalised text from two walks, not a screenshot judgement. Any difference is listed, not fixed: S2b's code may move words and structure, never a number or a reason. Withheld-reason lines are those the page draws instead of a figure when a threshold is not met (e.g. fewer than the minimum cohort): the fixture must include a node under the threshold and one over it (`s2b-hitung.sql`).
+
+## 6. Order of work (what I do now, what waits)
+
+1. **Now (no stack):** this document; Daisy's words inventory and Sharon's Tier C lists land beside it.
+2. **One probe walk on the base world** (one stack session, read-only presses only): for each role in §3, dump the forms of the 13 pages (like my `rol`/`kt0` probes: id, noValidate, fields, buttons, links) and the counts. This turns every PROBE above into READ and tells me which `s2b-*.sql` fixtures are really missing. I do it when Bob says the stack may run for this, or between S2a walks.
+3. Write only the missing fixtures; one per concern; run each once to prove it loads.
+4. Walker: a part per page group (`pend`, `pimp`, `akt`), reusing the S2a helpers (`bacaF`, `hakim`, restore and ineligible checks).
+5. On S2b's frozen sha: the plan's evidence as S1/S2a (ID/EN, 1280/390/320, refusals three in a row, ineligible rows with plants), plus §5 before-and-after.
+
+## 7. Questions
+
+1. Is my reading of §0.1 right (Option 1 supersedes «which language wins»)? 
+2. Transfers: S2a's or S2b's walk (§0.2)?
+3. `/pengembangan/[simpul]` to S3a with HoD and Dekan personas (§1)?
+4. May the stack run for the §6.2 probe now (it costs one build of the main head plus one probe run), or only after S2a's walks?
+5. Sharon's Tier C field lists for A3, A6, KartuKeputusan: when?
