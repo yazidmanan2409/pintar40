@@ -1,0 +1,49 @@
+{
+ "sumber": "D2 words first (Daisy, 17 Dec 2026, from main 18cdd644; spec D2-DECISION-CARD-SPEC at 6bfca4524). Six menunggu rows plus kesempatan.menunggu with the count inside the key; EN agreement-free at 0, 1 and many. menunggu.admin.perpindahan is NOT here: it is built only if the row is ruled in. Retired: config.menunggu.aktivasi/.pendataan/.tanpa_kelas/.studio/.judul, pimpinan.menunggu.satu/.banyak.",
+ "kunci": {
+  "menunggu.admin.aktivasi": [
+   "{n} orang menunggu akun di Aktivasi",
+   "People waiting for an account in Aktivasi: {n}"
+  ],
+  "menunggu.admin.pendataan": [
+   "{n} pendataan menunggu persetujuan Anda di Pendataan",
+   "Imports waiting for your go-ahead in Pendataan: {n}"
+  ],
+  "menunggu.admin.tanpa_kelas": [
+   "{n} murid belum punya kelas: masukkan di Pindah kelas",
+   "Students without a class, to place under Pindah kelas: {n}"
+  ],
+  "menunggu.admin.studio": [
+   "{n} paket menunggu tindakan atau tinjauan Anda di Studio",
+   "Packages waiting for your action or review in Studio: {n}"
+  ],
+  "menunggu.pimpinan.keputusan": [
+   "{n} keputusan pimpinan menunggu Anda",
+   "Management decisions waiting for you: {n}"
+  ],
+  "menunggu.guru.lepas": [
+   "{n} pengerjaan ditahan, menunggu keputusan Anda",
+   "Held sittings waiting for your decision: {n}"
+  ],
+  "menunggu.guru.lanjut": [
+   "{n} murid meminta izin melanjutkan",
+   "Students asking to continue: {n}"
+  ],
+  "menunggu.pimpinan.ulang": [
+   "{n} permintaan kesempatan tambahan menunggu persetujuan Anda",
+   "Requests for an extra attempt waiting for your approval: {n}"
+  ],
+  "menunggu.koreksi": [
+   "{n} perbaikan kunci menunggu konfirmasi Anda",
+   "Key corrections waiting for your confirmation: {n}"
+  ],
+  "menunggu.integritas": [
+   "{n} catatan integritas menunggu tinjauan Anda",
+   "Integrity notes waiting for your review: {n}"
+  ],
+  "kesempatan.menunggu": [
+   "{n} permintaan kesempatan tambahan menunggu persetujuan",
+   "Requests for an extra attempt waiting for approval: {n}"
+  ]
+ }
+}
