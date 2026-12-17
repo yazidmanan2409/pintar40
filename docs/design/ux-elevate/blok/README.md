@@ -1,6 +1,21 @@
 # PINTAR information blocks
 
-> **Standing (7 Dec 2026):** PROPOSAL for after 4.1: the block pages and their guarantees are the rationalisation foundation's first deliverable. APPROVED: the priority (owner, 7 Dec 06:30Z); the page structure and owners (Bob, 7 Dec 03:25Z); every guarantee names one verification level (owner direction, 7 Dec, in Pete's handover pack); colour roles: `--status-attention` means only «di bawah target», `--status-info` only for a reviewer's «Catatan», no new colour (APPROVED: Bob, 7 Dec 03:25Z, corrected 03:33Z). The guarantees themselves are a proposal; Sharon's confirmation of guarantee 9 is a review, not an approval. `blok-gambar.png` is rendered from `blok-gambar.html`; invented data only.
+> **Standing (17 Dec 2026): APPROVED as Design Rules Version 1 (owner, 17 Dec 2026), applied within 4.1, with the implementation conditions listed in `README.md`.** Earlier standing (7 Dec 2026): PROPOSAL for after 4.1: the block pages and their guarantees are the rationalisation foundation's first deliverable. APPROVED: the priority (owner, 7 Dec 06:30Z); the page structure and owners (Bob, 7 Dec 03:25Z); every guarantee names one verification level (owner direction, 7 Dec, in Pete's handover pack); colour roles: `--status-attention` means only «di bawah target», `--status-info` only for a reviewer's «Catatan», no new colour (APPROVED: Bob, 7 Dec 03:25Z, corrected 03:33Z). The guarantees themselves are a proposal; Sharon's confirmation of guarantee 9 is a review, not an approval. `blok-gambar.png` is rendered from `blok-gambar.html`; invented data only.
+
+## Design Rules Version 1 (owner, 17 Dec 2026)
+
+The owner approved Design Rules Version 1 (the five blocks, the vocabulary page and the twelve shared guarantees as they stand in this folder and in `../04-FINAL-RECOMMENDATIONS.md`), applied within 4.1; the units and their timing are set by the coordinator. The three live cases that were shown to the owner (actual results, no sittings, withheld results; today's product beside the grammar at 1280 and 390) are recorded on the branch `claude/design-final` at `4e52f3e55`, file `docs/design/ux-elevate/blok/TIGA-KASUS.md` and its images; they are not part of this change.
+
+**Privacy rulings accepted by the owner:** on a leader's class view, the Dekan's included, no class count is shown in 4.1; a subgroup figure (Kenaikan, Soal wajib, Capaian) is the phrase alone and only the school's own total keeps its count. The «nobody has sat» line appears only at whole-school level and in the educator's own class report.
+
+**Implementation conditions (acceptance criteria every design unit carries):**
+1. eliminate unnecessary repetition;
+2. keep design-review annotations (the «CATATAN» notes, the «BARU» marks) out of production;
+3. preserve existing authorised functionality and navigation;
+4. withheld-result explanations must never compromise learner privacy;
+5. verify desktop, mobile, accessibility and both languages.
+
+**Build notes from the three cases (for S2b):** the leader page's objectives list is not cut at eight rows, or ends with one closed line «dan N tujuan lain» counting objectives (a test at nine rows); a withheld row prints no learner count; the sentence for a reader outside a class is one response for another school's class, an out-of-scope class and a nonexistent class id.
 
 One page per block. Pete drafts «Looks like» and «Guarantees»; Daisy writes «Says», «Words» and «Reads aloud as»; Sharon's rules go under «Never»; Second Eye writes «Built from». Block names are for the team, never shown on a screen.
 

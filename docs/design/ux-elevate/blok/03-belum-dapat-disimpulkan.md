@@ -1,9 +1,9 @@
 # Belum dapat disimpulkan
 
-> **Standing (7 Dec 2026):** PROPOSAL for after 4.1 (rationalisation foundation). APPROVED here: the leader's-grid row follows option A (owner, 7 Dec 04:00Z, AR-D2; words ARD2-KATA v2, Sharon-accepted; row from BLOK-DAISY `2bafd817`). Everything else is a proposal; see `README.md`.
+> **Standing (17 Dec 2026): APPROVED as Design Rules Version 1 (owner, 17 Dec 2026), applied within 4.1, with the implementation conditions listed in `README.md`.** Earlier standing (7 Dec 2026): PROPOSAL for after 4.1 (rationalisation foundation). APPROVED here: the leader's-grid row follows option A (owner, 7 Dec 04:00Z, AR-D2; words ARD2-KATA v2, Sharon-accepted; row from BLOK-DAISY `2bafd817`). Everything else is a proposal; see `README.md`.
 
 
-> **Update, 17 Dec 2026 (pointer, after the owner's decisions of that day):** the one phrase on every surface is «Belum dapat disimpulkan.» / «Not enough evidence to say yet.»; «Belum dapat dibaca» is retired (struck through where it still appears below). A figure reads the phrase then «Sekarang N murid; perlu M.»; a class reads the phrase then today's sentence. Sharon's Never lines gain item 7 (record e731eab2, «nobody has sat» is told apart from «too few» only where the reader is already authorised for the same group and period) and her addendum 2a928987e (on a leader page a class cell is the phrase alone; numbers, the progress line and the «nobody» line only on the educator's own class and at whole-school level). Daisy's final keys: record lane-daisy @ 4f2eef68. Worked examples: `TIGA-KASUS.md` on the branch `claude/design-final` (not part of this PR).
+> **Update, 17 Dec 2026 (pointer, after the owner's decisions of that day):** the one phrase on every surface is «Belum dapat disimpulkan.» / «Not enough evidence to say yet.»; «Belum dapat dibaca» is retired (struck through where it still appears below). A figure reads the phrase then «Sekarang N murid; perlu M.»; a class (the educator's own class) reads the phrase then today's sentence. Sharon's Never lines gain item 7 (record e731eab2, «nobody has sat» is told apart from «too few» only where the reader is already authorised for the same group and period) and her addendum 2a928987e (on a leader page a class cell is the phrase alone; numbers, the progress line and the «nobody» line only on the educator's own class and at whole-school level). Daisy's final keys: record lane-daisy @ 4f2eef68. Worked examples: `TIGA-KASUS.md` on the branch `claude/design-final` (not part of this PR).
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
@@ -58,3 +58,7 @@ Never:
 
 ## Built from
 *(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*
+
+## Named row with no figure (Daisy, lane-daisy @ dbcba6cd, BLOK-DAISY §I; owner-approved v1, 17 Dec 2026)
+
+A row that is withheld for a reason other than too few learners carries ONE neutral reason line under the phrase: key `laporan.belum_dapat_disimpulkan.alasan`, «Angka ini tidak ditampilkan agar hasil perorangan tidak dapat dibaca darinya.» / «This figure is not shown so that no individual's result can be worked out from it.» It holds no class, moved, learner or number; it is plain text (not a tooltip, alert or link); it is not used for a row held for too few learners (that row is the phrase alone on a leader page, with no count) and not for «Lebih dari satu tes». Read aloud: «{objective}. Belum dapat disimpulkan. Angka ini tidak ditampilkan agar hasil perorangan tidak dapat dibaca darinya.» The «pindah kelas» sentence is never copied to a new surface.

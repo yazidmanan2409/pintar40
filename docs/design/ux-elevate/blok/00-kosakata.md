@@ -1,6 +1,6 @@
 # Kosakata · the register
 
-> **Standing (7 Dec 2026):** PROPOSAL for after 4.1 (rationalisation foundation). What is APPROVED is listed in `README.md`; everything else on this page is a proposal.
+> **Standing (17 Dec 2026): APPROVED as Design Rules Version 1 (owner, 17 Dec 2026), applied within 4.1, with the implementation conditions listed in `README.md`.** Earlier standing (7 Dec 2026): PROPOSAL for after 4.1 (rationalisation foundation). What is APPROVED is listed in `README.md`; everything else on this page is a proposal.
 
 *(Daisy, BLOK-DAISY.md c1cc2d4b, copied verbatim)*
 

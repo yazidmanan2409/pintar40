@@ -51,3 +51,7 @@ Block-specific guarantees stay on each block page (for example «No route, no li
 5. **Second Eye (not the owner):** whether «Sertifikat terbit» may appear on the leader page; whether «Saran dari Uji Penguasaan» shows on a passed result; what a page draws when its read fails. These waited for AR-D and AR-D2; both are built and closed, so they can be answered now or with «Built from» after S2a.
 6. **Daisy, AR-G:** a child-level explanation of «soal penting»; the headline sentences of concepts 04 and 06 have no product key yet.
 7. **Bob:** the 9.2 MB of concept images: kept on the branch or shipped (a repository-weight question; the html boards work without them).
+
+## Acceptance criteria every design unit carries (owner, 17 Dec 2026)
+
+Design Rules Version 1 is approved. Each design unit (D1, D2, S2b, S3a, S3b, S4 and any unit that draws a block) is accepted only when all five hold, each with its evidence listed in the unit's freeze review: (1) unnecessary repetition eliminated; (2) design-review annotations («CATATAN», «BARU») absent from production, by a scan with a plant; (3) existing authorised functionality and navigation preserved, with the journeys unchanged; (4) withheld-result explanations never compromise learner privacy (no class count on a leader's class view; subgroup figures are the phrase alone; the named-row reason line is Daisy's neutral line; byte-identical renders for a reader who is not an audience); (5) verified at desktop and mobile, for accessibility and in both languages. The D1 spec carries the same list as its section 7a.
