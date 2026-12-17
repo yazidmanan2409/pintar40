@@ -190,6 +190,106 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - **The 320 note (§0a):** the learner bar is checked at 320, not only /konfigurasi.
 - **Assertion:** 320, 390 and 1280 captures plus the screen-reader pass, per changed surface.
 
+## 2a · Execution sequence for AR-E to AR-H (Bob, 7 Dec 18:50Z; decided under the owner's delegation)
+
+**APPROVED: Bob, delegated by the owner** («You are the chief architect, so you decide the number of batches»).
+- The scope is the §2 findings, unchanged. Only the execution units change: 23 small batches in place of four large ones.
+- Each unit has one objective.
+
+**APPROVED (owner, 19:10Z):** the revised plan is approved. The 24 batches are not a fixed limit: any batch is split further if its impact map shows excessive complexity, because reliable execution comes before a small batch count. A batch that meets every engineering and staging acceptance requirement is CLOSED; the paused KB work does not prevent closure.
+
+**Rules for every unit:**
+1. **Impact map first:** at most 10 lines in the batch record, before any code. It lists the files, functions, callers in `.github/workflows` and `scripts/`, the journeys and the tests it touches. A unit whose map shows a second objective is split before the build.
+2. **Words before code** (Daisy), for any unit with visible text.
+3. **At most one migration per unit;** red first; plants.
+4. **A full local `npm run preflight` before the push,** with its last line quoted with the head (ACTIVE-GOVERNANCE §4).
+5. **One frozen batch in flight.** The next unit may be built in parallel, only on disjoint files, and is frozen only after the previous one merges. Main then moves only between batches, never under one.
+6. **Verification in proportion** (revised 19:00Z with Z-UX's input on walk cost):
+   - **Walked:** units that change what a person reads or does on a screen: E2 (the validation mark's approval screen), E3, E4a–c, E5, E6, E7, F1–F2c, H1–H4. Each walked unit is a step, with its own id and plant, in ONE walk script per AR. The batch's walk runs only its own steps; the rest stay as regression.
+   - **Tests plus captures** (Daisy reads the PNGs and the words_* records): E1 and G1–G6.
+   - **Fixtures:** one shared «roles and surfaces» world (ar-e-kisi: an admin, a last admin, a transfer pair, a wrong-key case), built once before E4a and reused by F and H. A step that changes data (E6, E7) runs last, on a fresh load.
+   - **Acceptance is unchanged:** each walked batch gets ID and EN at 1280, 390 and 320 for its OWN steps, on its frozen sha. A rehearsal (one language, one width) is never a verdict.
+   - **Capacity:** one walk at a time; about 4 walked batches a day.
+   - Sharon's and Daisy's verdicts and ci and journeys stay as in §4.
+7. **A finding inside a unit that is not a blocker goes to a later unit or to the owner.** It never widens the unit.
+
+**Sequence:**
+
+| # | Unit | Objective | Findings |
+|---|---|---|---|
+| 1 | AR-D3 | (in flight, as approved) | O1, institution.net_gain, kenaikan_awal_akhir |
+| 2 | E1 | the untrue sentence, words only | ARE-K01 |
+| 3 | E2 | the validation mark: Sharon's B8 binding with the HIGH test, alone | L-124, L-143 |
+| 4 | E3 | the shared «may do / why not» read and the true-cause refusal codes, with ONE first consumer | C-12 and the authority |
+| 5 | E4a | Studio's buttons onto E3's read, with its reverse sweep | of the 9 buttons and the related L-items |
+| 6 | E4b | Mengajar's buttons, the same | " |
+| 7 | E4c | Konfigurasi's and Pimpinan's buttons, the same | " |
+| 8 | E5 | the transfer closed-source helper (a boolean only to the receiver) | L-38 |
+| 9 | E6 | the last-admin dynamic plant (the guard exists) | L-152 |
+| 10 | E7 | raising a wrong key to the admin | C-8, L-71 |
+| 11 | F1 | the shared form-error line (announced, keeps the input), with one form | L-125 |
+| 12 | F2a | Studio's forms onto F1 | of L-77 … L-150 |
+| 13 | F2b | Konfigurasi's and Pendataan's forms onto F1 | " |
+| 14 | F2c | the remaining forms onto F1 | " |
+| 15 | G1 | the isi() helper and its static ban | P-151-1 |
+| 16 | G2 | the lookup check and the hard-coded konfigurasi text | L-135, L-136, L-140 |
+| 17 | G3a | one name per concept: roles and people (Daisy's list, decided ONCE in one words record before G1; each rename lands in the batch that already changes that page, so a page changes once) | L-17 … L-25 and the AR-G list |
+| 17b | G3b | one name per concept: the test, verdict and certificate words | " |
+| 17c | G3c | one name per concept: the rest, on pages no other batch touches | " |
+| 18 | G4 | the verdict words | bersertifikasi |
+| 19 | G5 | the «kamu» SD variant and its guard | L-158 |
+| 20 | G6 | AR-A's carried O-1..O-3 (with the Sertifikat-tab candidate (B) and O-3's naming); R-3's empty sections; L-31; the register «gurumu» | — |
+| 21 | H1 | the shared layout components, fixed once | the AR-H list |
+| 22 | H2 | colour never the only signal, app-wide | L-01 |
+| 23 | H3 | the learner and teacher chrome, with the 320 checks | L-53, K-1..K-4 |
+| 24 | H4 | the carried layout items: the 8-row cap with no count (O2), the card-edge note at 1280, the 321–389 anchor band, and AR-D's three (the tour notice clipping at 320/1280, the greeting heading's focus ring, the held-row duplicate wording). The held-row line and the 8-row note are words, so they go to Daisy first | — |
+
+**Sharon's bindings carried by unit** (her 18:46Z check; AR79-PLAN-PREREVIEW-627fdaee.md):
+- **E2:** B8, WHOLE: the mark stores the check run id and the revision hash; the DB refusal and the re-check on approve and publish ship together; all five red-first cases; HIGH if any path skips the re-check.
+- **E3:** A1. The true-cause codes NEVER tell a closed account from a wrong password on any sign-in or recovery path; a change that does reopens L-78. Each button's server check stays the authority; there is no UI-only «may do».
+- **E5:** A2, WHOLE: ONE helper used by both the transfer row's read and transfer_execute; a boolean only to the receiving school, never why.
+- **E6:** L-152's plant removes the lock and expects the true refusal. It stays in E6.
+- **G1:** isi() WITH its static ban (P-151-1). **G5:** the «kamu» variant WITH its guard.
+- **B9 (L-76):** AR-B's, closed. The line is on main (`lupa.pin.reset_sekolah`). E3 adds a regression check that it shows on every PIN-recovery refusal.
+
+**Ordering reasons:**
+- **E2 (HIGH security) comes first** after the words.
+- **E3 is the shared root cause behind E4;** F1 behind F2; G1 and G2 behind G3 to G6; H1 behind H2 to H4.
+- **The 9 buttons are split by surface,** so each walk covers one area.
+
+**Not in this sequence:** the AR-D3 sweep's six beyond-O1 findings, the cross-chapter rule, and versions versus ids. Those are the owner's decisions; nothing is built from them without his word.
+
+
+### 2b · One root cause per batch (owner, 7 Dec 21:55Z; applied progressively)
+
+The 24 units are not a target. Each batch carries **one root cause, one rectification, one closure**, sized to what the team has shown it can close without rework (AR-A to AR-D3), not to what it could do in theory. The approved scope is unchanged; only the cut changes.
+
+**The rule, applied at each unit's impact map (no separate planning pass):**
+1. The impact map names the root cause in one line. If it names two, the unit splits before any code; each part gets its own id (E2a, E2b …).
+2. One rectification: at most one migration, one shared function or one set of keys for one surface.
+3. Verification is not duplicated: a batch's walk runs its own steps and the plant for its own fault; earlier steps run only as the existing regression set, not re-walked by hand. Tests that already cover a guard are cited, not rewritten.
+4. Sharon's «kept whole» bindings stay whole: a security rule is never split across batches. Where a binding and this rule meet, the binding sets the minimum size.
+
+**Re-cut of the next units (the rest are cut at their own impact map):**
+
+| Unit | One root cause | Was |
+|---|---|---|
+| AR-D3 | figures pooling two tests in one chapter (in flight, not re-cut) | AR-D3 |
+| E1 | one untrue sentence at the used-up, not-passed end | E1 (already one cause) |
+| E2a | the database does not enforce the content check at mark, approve and publish (Sharon's five cases, kept whole) | E2 |
+| E2b | an author can clear or downgrade their own quality finding | E2 |
+| E3a | no shared «may do / why not» read; one first user | E3 |
+| E3b | the PIN-recovery line on every PIN-recovery refusal (a check) | E3 |
+| E4a | Studio «Pindahkan» (button #4) | E4a |
+| E4b1 | assign_release (buttons #1, #2: one RPC) | E4b |
+| E4b2 | quick-test pass mark (#3) | E4b |
+| E4b3 | Uji Cepat with no chapter, and the error read as «empty» (#8) | E4b |
+| E4b4 | «Siap» and the f4 card (#9) | E4b |
+| E4c | certificate review with no result-in-force rule (#7; L-67) | E4c |
+| E5 | transfer: one helper, the receiver learns only whether (#5, #6, L-38; kept whole) | E4c + E5 |
+
+E2a/E2b (Sharon 21:59Z): E2a's first red test decides. As the course's own author, clear or downgrade an ERROR finding through the data API, then call approve and publish directly. If either is accepted, the hole is inside her binding and is fixed in E2a (`enforce_finding_write`: an author cannot acknowledge or downgrade an ERROR). If both refuse because the check regenerates its findings, the column grants become E2b (hardening, after E2a). Default until the test runs: E2a. The direct UPDATE of `courses.status` is E2a. F, G and H units are cut the same way when their maps are written.
+
 ## 3 · Not built in AR-79, named for the closure report
 
 | Finding | Why | Where it goes |
