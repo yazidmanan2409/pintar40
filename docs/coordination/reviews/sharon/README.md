@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **KB handover PR #97 PASS** (confidentiality) @ 77fd0a6f: 18 docs files, no identifier, no restricted detail (only the class and the role), restricted repository named only | KB-HANDOVER-PASS-77fd0a6f.md |
 | 2026-12-17 | **/dekan/ringkasan: the administrator's view is INTENDED** (metric catalogue MC-1 names INSTITUTION_ADMIN as an audience of every institution metric, under minimum samples; the reader is placed by the node they stand at); no finding; one line for S2b's spec | S2B-DEKAN-ADMIN-VIEW-62911280.md |
 | 2026-12-17 | **Guard unit spec review** (baa45dfb): FIT TO BUILD; answers: static pass exit code 10, journeys floor not now, Part E Option 2 with extra plants (template literal, String(e), JSON.stringify, any catch parameter name, allSettled reason), Part D tail rule and two added kinds, Part C helper for the floor | GUARD-UNIT-SPEC-REVIEW-baa45dfb.md |
 | 2026-12-17 | **S2b step-0 preparation** (Pendataan, Pimpinan, Dekan, /aktivasi; read-only): inventory with per-form eligibility, six findings (a typed code and an unchecked id in addresses, silent decision forms, hidden-field storage, name-level eligibility), the ONE-failure constraint of putuskanAksi, and the shape of R-3's before-and-after test | S2B-STEP0-PREP-62911280.md |
