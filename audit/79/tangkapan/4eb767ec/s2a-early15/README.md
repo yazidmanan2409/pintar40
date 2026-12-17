@@ -1,0 +1,4 @@
+# S2a early walk 15 — ar79/s2a-konfigurasi @ 4eb767ec (head the same at start and end; no pin, not a verdict); ID; 1280
+- «Minta pindah» (Flamboyan's Admin sekolah, /konfigurasi/transfers): search «KNR», choose the school, an enrolment, the reason empty, pressed twice: PINTAR's own line «Belum berhasil. Tuliskan alasan perpindahannya.» is shown at the section (both presses), the address carries only the closed code (kode=TRANSFER_REASON_REQUIRED), nothing typed in it; the school choice is NOT restored (class P, as ruled); no browser bubble. GREEN.
+- Structure panel on this head: the four refusals put focus on the refused field with the line and the mark; the add forms keep focus on their name field after a success and «9Y» typed at once gives «✓9Y ditambahkan.». GREEN (as 13fa8e1b).
+Files: minta-pindah-id-1280.jsonl, struktur-id-1280.jsonl.
