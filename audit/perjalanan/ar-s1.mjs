@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], s2bq: ["s2b-pendataan"], s2br: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bd: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bp: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], rol: [], rol2: [], rol3: [], rol4: [], kt0: [], pd1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kt1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pem3: [], izin: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], s2bf: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "s1-terbuka", "s2b-keputusan-bootstrap", "s2b-pendataan"], s2bg: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "s1-terbuka", "s2b-keputusan-bootstrap", "s2b-pendataan"], s2bq: ["s2b-pendataan"], s2br: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bd: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], s2bp: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard-keputusan", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah", "w15-kartu"], rol: [], rol2: [], rol3: [], rol4: [], kt0: [], pd1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kt1: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pem3: [], izin: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -867,6 +867,72 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         });
       }
     }
+  }
+  if (BAGIAN === "s2bf") {
+    // S2b baseline on main: Sharon's F1, F2/F3, F4, F6 as walked behaviour (what the page does TODAY). No verdict: the build under walk is the one in /home/user/ard2.
+    const crypto = await import("node:crypto");
+    const sidik = (t) => crypto.createHash("sha256").update(t).digest("hex").slice(0, 12);
+    const norm = (t) => t.replace(/\d{1,2}[.:]\d{2}( WIB| WITA| WIT)?/g, "<t>").replace(/\s+/g, " ").trim();
+    // F1: the school code form (Kenari's admin)
+    await keluar(j).catch(() => {}); await masuk(j, "w16b.admin", tunggu);
+    for (const [nama, kode] of [["F1-200", "X".repeat(200)], ["F1-2", "AB"], ["F1-held", "CDK"], ["F1-canary", "<b>q"]]) {
+      await j.langkah("S2BF-" + nama, "school code: " + nama, async ({ data }) => {
+        await ke("/pendataan");
+        const f = j.page.locator("form:has(input[name=kode])").first(); await f.locator("input[name=kode]").fill(kode);
+        await j.page.evaluate(() => { const x = document.querySelector("form input[name=kode]")?.closest("form"); (x?.querySelector("button[type=submit]") ?? x?.querySelector("button"))?.click(); });
+        await tunggu(); await j.page.waitForTimeout(900);
+        const r = await j.page.evaluate(() => ({ url: location.pathname + location.search, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140)), kode_nilai: document.querySelector("input[name=kode]")?.value ?? null }));
+        P.nyatakan("S2BF-" + nama, "baseline", true, { ...r, kode_diketik_panjang: kode.length, kode_di_alamat: decodeURIComponent(r.url).includes(kode) });
+      });
+    }
+    // F2/F3: decisions pressed by hand-edited ids (reader smp.kepala, the SMP card)
+    await keluar(j).catch(() => {}); await masuk(j, "smp.kepala", tunggu);
+    const bs = String(baca("select m.id from public.management_decisions m join public.institutions i on i.id = m.institution_id where i.name like 'PINTAR Boot%' limit 1")).trim();
+    const sm = String(baca("select m.id from public.management_decisions m join public.institutions i on i.id = m.institution_id where i.name = 'SMP Sintetis Cendekia' limit 1")).trim();
+    const tekanKartu = async (pg, idTangan) => {
+      return pg.evaluate((idTangan) => { const f = [...document.querySelectorAll("main form")].find((x) => x.querySelector("select[name=hasil]")); if (!f) return false; const h = f.querySelector("input[name=keputusan]"); if (idTangan !== null) h.value = idTangan; f.querySelector("select[name=hasil]").value = "NO_FURTHER_ACTION"; const t = f.querySelector("textarea[name=catatan]"); if (t) t.value = "Sintetis catatan uji S2b"; (f.querySelector("button[type=submit]") ?? f.querySelector("button")).click(); return true; }, idTangan);
+    };
+    const bacaH = async (pg) => { const t = await pg.evaluate(() => (document.querySelector("main")?.innerText ?? "")); const u = await pg.evaluate(() => location.pathname + location.search); const a = await pg.evaluate(() => [...document.querySelectorAll("[role=alert]")].map((x) => (x.textContent ?? "").replace(/\s+/g, " ").trim())); return { url: u, alerts: a, teks_sidik: sidik(norm(t)), catatan_di_halaman: t.includes("Sintetis catatan uji S2b") }; };
+    const hasilF3 = {};
+    for (const [nama, idTangan] of [["a-tidak-ada", crypto.randomUUID()], ["b-sekolah-lain", bs], ["d-canary", "CANARY-<i>x"]]) {
+      await j.langkah("S2BF-F3-" + nama, "decision pressed with " + nama, async () => {
+        await ke("/pimpinan"); const ada = await tekanKartu(j.page, idTangan); await tunggu(); await j.page.waitForTimeout(900);
+        const r = await bacaH(j.page); hasilF3[nama] = r;
+        P.nyatakan("S2BF-F3-" + nama, "baseline", true, { kartu_ada: ada, ...r, id_di_alamat: decodeURIComponent(r.url).includes(idTangan) });
+      });
+    }
+    await j.langkah("S2BF-F3-c-sudah-diputus", "decision pressed from a STALE tab after it was decided validly", async () => {
+      await ke("/pimpinan"); const p2 = await j.page.context().newPage(); await p2.goto(`${APP}/pimpinan`, { waitUntil: "domcontentloaded" }); await p2.waitForLoadState("networkidle").catch(() => {});
+      await tekanKartu(j.page, null); await tunggu(); await j.page.waitForTimeout(900);
+      const sah = await bacaH(j.page);
+      const ada = await tekanKartu(p2, null); await p2.waitForLoadState("networkidle").catch(() => {}); await p2.waitForTimeout(900);
+      const r = await bacaH(p2); hasilF3["c-sudah-diputus"] = r; await p2.close();
+      const bandingkan = Object.fromEntries(Object.entries(hasilF3).map(([k, v]) => [k, { url: v.url.replace(/keputusan=[^&]*/, "keputusan=<id>"), alerts: v.alerts, teks_sidik: v.teks_sidik }]));
+      const sama = (x, y) => JSON.stringify(bandingkan[x]) === JSON.stringify(bandingkan[y]);
+      P.nyatakan("S2BF-F3-c-sudah-diputus", "baseline: three refusals compared (a nonexistent, b another school, c decided)", true, { keputusan_sah_dulu: sah, kartu_basi_ada: ada, ...r, bandingkan, a_sama_b: sama("a-tidak-ada", "b-sekolah-lain"), a_sama_c: sama("a-tidak-ada", "c-sudah-diputus"), id_sekolah_lain: bs.slice(0, 8), id_smp: sm.slice(0, 8) });
+    });
+  }
+  if (BAGIAN === "s2bg") {
+    // S2b baseline on main: F4 (pairs and names decided twice) on the preparation job at Flamboyan (w16a.admin)
+    await keluar(j).catch(() => {}); await masuk(j, "w16a.admin", tunggu);
+    const job = String(baca("select v from dunia.fakta where k = 's2b.pekerjaan'")).trim();
+    const forms = (pg) => pg.evaluate(() => ({ url: location.pathname + location.search, h1: document.querySelector("h1")?.textContent ?? null, alerts: [...document.querySelectorAll("[role=alert]")].map((x) => (x.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140)), forms: [...document.querySelectorAll("main form")].map((f, i) => ({ i, bidang: [...f.querySelectorAll("input[type=hidden]")].filter((x) => !x.name.startsWith("$")).map((x) => x.name + "=" + (x.value ?? "").slice(0, 12)), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 24)) })), tombol: [...document.querySelectorAll("main button")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 28)).slice(0, 14), teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(0, 900) }));
+    await j.langkah("S2BG-periksa", "the job page, then «Periksa daftar ini»", async () => {
+      await ke("/pendataan/" + job); const sebelum = await forms(j.page);
+      const bt = j.page.locator("main button:has-text('Periksa daftar ini')"); if (await bt.count()) { await bt.first().click(); await tunggu(); await j.page.waitForTimeout(2500); }
+      const sesudah = await forms(j.page);
+      P.nyatakan("S2BG-periksa", "after the check", true, { sebelum: { forms: sebelum.forms, tombol: sebelum.tombol }, sesudah });
+    });
+    await j.langkah("S2BG-pasangan", "a pair decided twice (the second from a stale tab)", async () => {
+      await ke("/pendataan/" + job);
+      const p2 = await j.page.context().newPage(); await p2.goto(`${APP}/pendataan/${job}`, { waitUntil: "domcontentloaded" }); await p2.waitForLoadState("networkidle").catch(() => {});
+      const adaPasangan = (pg) => pg.evaluate(() => [...document.querySelectorAll("main form")].filter((f) => f.querySelector("input[name=keputusan]")).length);
+      const n1 = await adaPasangan(j.page); const n2 = await adaPasangan(p2);
+      const tekanSama = (pg) => pg.evaluate(() => { const f = [...document.querySelectorAll("main form")].find((x) => x.querySelector("input[name=keputusan][value=SAMA]")); if (!f) return false; f.querySelector("button").click(); return true; });
+      const a = await tekanSama(j.page); await tunggu(); await j.page.waitForTimeout(1500); const r1 = await forms(j.page);
+      const b = await tekanSama(p2); await p2.waitForLoadState("networkidle").catch(() => {}); await p2.waitForTimeout(1500); const r2 = await forms(p2); await p2.close();
+      P.nyatakan("S2BG-pasangan", "baseline", true, { pasangan_tab1: n1, pasangan_tab2: n2, tekan1: a, tekan2: b, setelah_pertama: { url: r1.url, alerts: r1.alerts, forms: r1.forms.length }, setelah_kedua_basi: { url: r2.url, alerts: r2.alerts, forms: r2.forms.length, teks: r2.teks.slice(0, 400) } });
+    });
   }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
