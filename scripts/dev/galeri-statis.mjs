@@ -38,6 +38,8 @@ export const TANAM = {
   "B04-jangkar": ".pin-bagian-judul { scroll-margin-top: 0; }",
   "B05-chevron": ".pin-baris-tautan .pin-ikon { display: none; }",
   "B07-tengah": ".pin-baris-tautan-isi { flex: none; }",
+  // D2: the administrator's card is printable (as the block it replaced was); the plant hides it in print again
+  "B08-cetak": "@media print { [data-menunggu] [data-menunggu-anda].pin-noprint { display: none !important; } }",
 };
 
 const { default: BarisTautan } = await import(join(repo, "src/components/blok/BarisTautan.tsx"));
@@ -58,7 +60,7 @@ const isi = h("main", { style: { padding: "16px" } },
     daftar("dua", [["/mengajar", "Daftar kedua, baris pertama"], ["/mengajar/kelas", "Daftar kedua, baris terakhir"]]),
   ),
   // D2: the decision card (MenungguAnda), its rows are the row-link too, so every browser check measures them (one row with a route, one without)
-  h("div", { "data-galeri": "kartu" }, h(KartuMenunggu, { baris: [{ jenis: "lanjut", n: 2, tertua: null, lingkup: null }, { jenis: "ulang", n: 1, tertua: null, lingkup: null }, { jenis: "keputusan", n: 12, tertua: null, lingkup: null }], locale: "id", persona: "staff", tautan: { lanjut: "/mengajar#berjalan", keputusan: "/pimpinan#pin-antre" } })),
+  h("div", { "data-galeri": "kartu", "data-menunggu": "" }, h(KartuMenunggu, { baris: [{ jenis: "lanjut", n: 2, tertua: null, lingkup: null }, { jenis: "ulang", n: 1, tertua: null, lingkup: null }, { jenis: "keputusan", n: 12, tertua: null, lingkup: null }], locale: "id", persona: "staff", tautan: { lanjut: "/mengajar#berjalan", keputusan: "/pimpinan#pin-antre" } })),
   h("div", { style: { height: "900px" }, "aria-hidden": "true" }),
   h(Seksi, { id: "b", tingkat: 2, label: "Bagian", judul: "Bagian dengan label saja" },
     h(Seksi, { id: "b1", tingkat: 3, huruf: "B", label: "Sub", judul: "Sub-bagian pada tingkat tiga dengan lencana huruf" }, h("p", null, "Isi sub-bagian."))),

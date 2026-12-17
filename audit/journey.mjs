@@ -5304,7 +5304,7 @@ if (["journey", "both"].includes(process.env.AUDIT_PLANT)) {
 // D1 (the design foundation), THE LAST STEPS: the browser layer of the design guarantees (audit/blok.mjs), on a static page it writes and serves on its own
 // port (4399): no world, no sign-in, no product route. One step for the measurements at 320 / 390 / 768 / 1280 and one for the plants mode (each browser
 // guarantee has a deliberate defect that must turn its own check red), run once here, in the final pass. No workflow change: this script spawns it.
-for (const [id, title, extra] of [["D1B", "D1 browser layer: wrapping, 44 px targets, whole focus ring, anchors below the sticky header, forced colours and print", []], ["D1P", "D1 browser layer, plants mode: each of the six defects turns its own check red", ["--plants"]]]) {
+for (const [id, title, extra] of [["D1B", "D1 browser layer: wrapping, 44 px targets, whole focus ring, anchors below the sticky header, forced colours and print", []], ["D1P", "D1 browser layer, plants mode: each of the seven defects turns its own check red", ["--plants"]]]) {
   await step(id, title, async (rec) => {
     const r = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), "blok.mjs"), `--app=${process.env.APP_DIR}`, `--out=${join(OUT, "blok", id)}`, ...extra], { encoding: "utf8", env: { ...process.env, OUT_DIR: OUT } });
     const ket = (r.stdout ?? "").split("\n").filter(Boolean);

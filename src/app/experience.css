@@ -561,6 +561,8 @@
    one A4 leaves the printer. */
 @media print {
   .pin-noprint { display: none !important; }
+  /* D2: the administrator's decision card on /konfigurasi prints, as the block it replaced did; every other page's card stays off the paper */
+  [data-menunggu] [data-menunggu-anda].pin-noprint { display: block !important; }
   .pin-col { padding: 0; max-width: none; }
 
   /* A page that holds the sheet prints the sheet and nothing else: whatever else it carries (the on-screen card,

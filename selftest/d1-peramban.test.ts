@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Checks, compiledBundle, type SelfTest } from "./lib";
 
-const IDS = ["D1-B01", "D1-B02", "D1-B03", "D1-B04", "D1-B05", "D1-B07"];
+const IDS = ["D1-B01", "D1-B02", "D1-B03", "D1-B04", "D1-B05", "D1-B07", "D1-B08"];
 
 export function periksaKabel(blok: string, galeri: string, jurnal: string): string[] {
   const m: string[] = [];
@@ -54,7 +54,7 @@ export const d1PerambanTests: SelfTest[] = [
       const merah = (kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
       merah("a check removed from blok.mjs", periksaKabel(blok.replace('catat("D1-B03"', 'catat("D1-X03"'), galeri, jurnal), /does not record the check D1-B03/);
       merah("a plant removed from the static page", periksaKabel(blok, galeri.replace('"B05-chevron": ".pin-baris-tautan .pin-ikon { display: none; }",', ""), jurnal), /differ/);
-      merah("the plants mode not spawned by the journeys", periksaKabel(blok, galeri, jurnal.replace('["D1P", "D1 browser layer, plants mode: each of the six defects turns its own check red", ["--plants"]]', '["D1P", "x", []]')), /does not spawn blok\.mjs/);
+      merah("the plants mode not spawned by the journeys", periksaKabel(blok, galeri, jurnal.replace('["D1P", "D1 browser layer, plants mode: each of the seven defects turns its own check red", ["--plants"]]', '["D1P", "x", []]')), /does not spawn blok\.mjs/);
       merah("the stylesheet hard-coded", periksaKabel(blok, galeri.replaceAll("entryCSSFiles", "entryCSS"), jurnal), /stylesheet's name/);
       merah("the page not written by the real components", periksaKabel(blok, galeri.replaceAll("renderToStaticMarkup", "renderX"), jurnal), /real components/);
       // the floor of the browser layer, named separately (S6): its checks and its plants, from the script itself, through the guard unit's own check
@@ -65,10 +65,10 @@ export const d1PerambanTests: SelfTest[] = [
       const lantai = f.other ?? {};
       c.expect(lain.periksaLain("browser-checks", cek, lantai).length === 0, `browser layer floor (checks): ${lain.periksaLain("browser-checks", cek, lantai).join("; ")}`);
       c.expect(lain.periksaLain("browser-plants", tanam, lantai).length === 0, `browser layer floor (plants): ${lain.periksaLain("browser-plants", tanam, lantai).join("; ")}`);
-      merah("a browser check lost (five found, floor six)", lain.periksaLain("browser-checks", cek - 1, lantai), /below its floor of 6/);
-      merah("a browser plant lost", lain.periksaLain("browser-plants", tanam - 1, lantai), /below its floor of 6/);
+      merah("a browser check lost (six found, floor seven)", lain.periksaLain("browser-checks", cek - 1, lantai), /below its floor of 7/);
+      merah("a browser plant lost", lain.periksaLain("browser-plants", tanam - 1, lantai), /below its floor of 7/);
       merah("no browser floor entry", lain.periksaLain("browser-checks", cek, { ...lantai, "browser-checks": 0 }), /no floor/);
-      return c.verdict("reads the source of audit/blok.mjs, scripts/dev/galeri-statis.mjs and audit/journey.mjs and the file selftest/floor.json: the browser layer's own floor entries (its six checks and its six plants, named separately from the other runners) equal what audit/blok.mjs declares, through the guard unit's pure check, and a check or a plant lost, or a missing entry, is red; blok.mjs records the six checks (D1-B01 wrapping, B02 44 px, B03 whole focus ring, B04 anchors, B05 forced colours and print, B07 the chevron at the row's right edge) and reports a plant that stayed green; it declares six plants, the static page the same six, each named after the check it must turn red; the page is written by the real components rendered to markup and links the stylesheet read from the build manifest (never hard-coded); journey.mjs spawns blok.mjs twice among its last steps (D1B the measurements, D1P the plants mode, no workflow change); five plants (a check, a plant, the plants step, the manifest read, the real components) are each red");
+      return c.verdict("reads the source of audit/blok.mjs, scripts/dev/galeri-statis.mjs and audit/journey.mjs and the file selftest/floor.json: the browser layer's own floor entries (its seven checks and its seven plants, named separately from the other runners) equal what audit/blok.mjs declares, through the guard unit's pure check, and a check or a plant lost, or a missing entry, is red; blok.mjs records the six checks (D1-B01 wrapping, B02 44 px, B03 whole focus ring, B04 anchors, B05 forced colours and print, B07 the chevron at the row's right edge) and reports a plant that stayed green; it declares six plants, the static page the same six, each named after the check it must turn red; the page is written by the real components rendered to markup and links the stylesheet read from the build manifest (never hard-coded); journey.mjs spawns blok.mjs twice among its last steps (D1B the measurements, D1P the plants mode, no workflow change); five plants (a check, a plant, the plants step, the manifest read, the real components) are each red");
     },
   },
   {

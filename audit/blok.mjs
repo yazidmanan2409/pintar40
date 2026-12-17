@@ -8,6 +8,7 @@
  *   D1-B03  the focus ring is whole: for each interactive element, tabbed to, the ring box is not cut by any ancestor's overflow
  *   D1-B04  an in-page anchor lands the heading below the sticky header, and the heading holds focus
  *   D1-B05  forced colours and print: the chevron of each row stays drawn, and no row's text is clipped
+ *   D1-B08  (D2) the administrator's decision card is drawn in print, as the block it replaced was
  *   D1-B07  the chevron sits at the row's right edge: its distance to the row's inner right edge is the same on every row (the ragged chevrons, R5)
  * Every failure names «primitive: guarantee, measured value» (for example «row-link: D1-B02, 32 px tall, needs 44»).
  *
@@ -34,7 +35,7 @@ const APP = resolve(arg("app") ?? process.env.APP_DIR ?? join(aqui, ".."));
 const OUT = resolve(arg("out") ?? join(process.env.OUT_DIR ?? "audit-out", "blok"));
 const PORT = Number(process.env.BLOK_PORT ?? 4399);
 const LEBAR = [320, 390, 768, 1280];
-const TANAM = { "B01-lebar": "D1-B01", "B02-tinggi": "D1-B02", "B03-cincin": "D1-B03", "B04-jangkar": "D1-B04", "B05-chevron": "D1-B05", "B07-tengah": "D1-B07" };
+const TANAM = { "B01-lebar": "D1-B01", "B02-tinggi": "D1-B02", "B03-cincin": "D1-B03", "B04-jangkar": "D1-B04", "B05-chevron": "D1-B05", "B07-tengah": "D1-B07", "B08-cetak": "D1-B08" };
 
 const muat = (nama) => { for (const dari of [join(aqui, "package.json"), join(APP, "package.json")]) { try { return createRequire(dari)(nama); } catch { /* the next place */ } } throw new Error(`${nama} is not installed for audit/blok.mjs`); };
 
@@ -74,7 +75,7 @@ const UKUR = {
     return { tampil: true, terpotong: false, offset: ofs, tebal };
   },
   jangkar: (id) => { const h = document.getElementById(id); const k = document.querySelector(".galeri-kepala"); if (!h || !k) return null; return { atas: Math.round(h.getBoundingClientRect().top * 10) / 10, kepala: Math.round(k.getBoundingClientRect().bottom * 10) / 10, fokus: document.activeElement === h }; },
-  chevron: () => [...document.querySelectorAll("a.pin-baris-tautan svg")].filter((s) => !(matchMedia("print").matches && s.closest(".pin-noprint"))).map((s) => { const r = s.getBoundingClientRect(); const cs = getComputedStyle(s); return { l: r.width, t: r.height, tampil: cs.display !== "none" && cs.visibility !== "hidden", stroke: cs.stroke }; }),
+  chevron: () => [...document.querySelectorAll("a.pin-baris-tautan svg")].filter((s) => !(matchMedia("print").matches && s.closest(".pin-noprint") && getComputedStyle(s.closest(".pin-noprint")).display === "none")).map((s) => { const r = s.getBoundingClientRect(); const cs = getComputedStyle(s); return { l: r.width, t: r.height, tampil: cs.display !== "none" && cs.visibility !== "hidden", stroke: cs.stroke }; }),
   tepi: () => [...document.querySelectorAll("a.pin-baris-tautan")].map((a) => { const r = a.getBoundingClientRect(); const v = a.querySelector("svg")?.getBoundingClientRect(); const cs = getComputedStyle(a); return v ? { nama: a.getAttribute("data-baris") || a.textContent.trim().slice(0, 24), jarak: Math.round((r.right - parseFloat(cs.paddingRight) - v.right) * 10) / 10 } : null; }).filter(Boolean),
   terpotong: () => [...document.querySelectorAll(".pin-baris-tautan-isi")].filter((e) => e.scrollWidth > e.clientWidth + 1).length,
 };
@@ -137,6 +138,11 @@ async function ukurSemua(browser, alamat) {
       const tidak = ch.filter((x) => !x.tampil || x.l < 8 || x.t < 8 || x.stroke === "none");
       const pot = await p2.evaluate(UKUR.terpotong);
       catat("D1-B05", w, ch.length === 0 ? `D1-B05 (${nama}), no chevron is drawn` : tidak.length ? `D1-B05 (${nama}), ${tidak.length} of ${ch.length} chevrons are not drawn (display, size or stroke lost)` : pot ? `D1-B05 (${nama}), ${pot} row text(s) are clipped` : null, `${nama}: ${ch.length} chevrons`);
+      if (nama === "print") {
+        // D1-B08 (added by D2): the administrator's decision card (inside [data-menunggu], as /konfigurasi draws it) is still on the printed page, as the block it replaced was
+        const kartu = await p2.evaluate(() => [...document.querySelectorAll("[data-menunggu] [data-menunggu-anda]")].map((e) => getComputedStyle(e).display));
+        catat("D1-B08", w, kartu.length === 0 ? "D1-B08, the administrator's card is not on the page at all" : kartu.some((d) => d === "none") ? "D1-B08, the administrator's card is not drawn in print (display none)" : null, `print: ${kartu.length} card(s) drawn`);
+      }
       await c2.close();
     }
   }
