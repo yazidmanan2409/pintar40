@@ -4982,3 +4982,6 @@ Z-UX S2b preparation draft d96988d8 (13 pages, 4 handlers, 17 forms, personas, f
 
 ### 17 Dec 03:00Z · Pete: guard spec, records refresh; handover go (Bob)
 Guard-unit spec draft baa45dfb on claude/guard-unit-spec (five parts A–E; only Part C changes a workflow, which goes to the owner separately). Sharon reviews it. Records refresh 8c9ab9b3. Handover PR: go, single commit from then-current main, with J-lessons for 16–17 Dec; Sharon confidentiality PASS, then CI, then pinned merge; #56 closes after, if superseded. All four preparation tracks are now delivered or in review.
+
+### 17 Dec 03:47Z · Dean summary access: intended (Sharon)
+Z-UX walk 9b7d1d6f: the school administrator reads their own school's aggregate report on /dekan/ringkasan; nothing crosses schools. Sharon fd58edf8: intended by the metric catalogue in force (MC-1 lists the administrator among the audiences); no finding. One line goes into the S2b spec. Removing the administrator from that audience would be an owner decision (catalogue version and migration), not a defect fix. Guard-unit spec final 45fbb045.
