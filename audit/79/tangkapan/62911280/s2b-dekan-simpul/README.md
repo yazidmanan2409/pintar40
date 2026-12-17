@@ -1,4 +1,4 @@
-**Status, 17 Dec: the administrator's view of their own school's report is BY DESIGN, owner confirmed 17 Dec (metric catalogue MC-1); closed, no change. This record states only what was shown to whom.**
+**Status, 17 Dec: the administrator's view of their own school's report is BY DESIGN (the metric catalogue's audiences for the institution metrics); owner confirmed 17 Dec; closed, no change. This record states only what was shown to whom.**
 
 # What /dekan/ringkasan?simpul=<school> showed to whom — main 62911280, local synthetic world, ID, 1280, read-only (no press)
 Method: five readers each opened the page for every one of the 13 schools of the world (65 openings). Recorded: the title, the opening words, the length, the count of «Bagian» headings, whether the report's figures and its «Angka dihitung» line are present, and a digest of the text.
