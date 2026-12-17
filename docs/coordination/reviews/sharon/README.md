@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **Amendment to ruling 1edea684 item 2** (accepted by Bob): the school total beside a withheld school-level figure, only where the participants figure on the same page already shows it to this reader; block 3's Never line 2 updated in v1 | RULING-1EDEA684-ITEM2-AMENDMENT.md; BLOCKS-NEVER-LINES-V1.md |
 | 2026-12-17 | **«Never» lines v1** for the five design blocks (BLOCKS-NEVER-LINES-V1.md): blocks 1, 2, 5 as written; block 3 gains the school-total case (to confirm against ruling 1edea684); block 4 gains the R-3 line | BLOCKS-NEVER-LINES-V1.md |
 | 2026-12-17 | **KB handover PR #97 PASS** (confidentiality) @ 77fd0a6f: 18 docs files, no identifier, no restricted detail (only the class and the role), restricted repository named only | KB-HANDOVER-PASS-77fd0a6f.md |
 | 2026-12-17 | **/dekan/ringkasan: the administrator's view is INTENDED** (metric catalogue MC-1 names INSTITUTION_ADMIN as an audience of every institution metric, under minimum samples; the reader is placed by the node they stand at); no finding; one line for S2b's spec | S2B-DEKAN-ADMIN-VIEW-62911280.md |
