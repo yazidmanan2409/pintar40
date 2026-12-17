@@ -23,3 +23,11 @@ The unit does not make the guards un-editable (said in the spec); my review of a
 
 ## Re-read of r2 (a26bcdc61f5f13dfb8af4d47e41b747e7a82b651), given 03:14Z
 All my conditions are folded in. Two small corrections asked: (1) Part B still quotes the OLD last line «preflight: PASS (static mode: db steps not run: …)» in the same paragraph that says the last line begins «preflight: STATIC PASS (»; keep only the second, or the spec contradicts itself; (2) Part D says the rule matches the closed prefix list «and the platform's own short codes for them»: name those short codes in the constant (the forms in use), one list, one test per kind; a phrase that leaves the list open is not a closed list. With those two the spec is FIT TO BUILD as r3; no new sha review needed unless the text changes beyond them.
+
+## Part D re-read at 08ed8cab347cb570821a10caefcb77ff1576963f, given 06:57Z
+ACCEPTED, with the constant written here (the spec says I write it):
+- Prefixes (closed): session, cse, trig, env, ccpool, agent. «routine» is covered by trig (no separate prefix seen). One test per prefix actually in the constant.
+- Expression: a prefix from that list, NOT preceded by a letter, digit or underscore (a lookbehind: so a longer name that merely ends in the prefix, such as a user-agent name, cannot match), then an underscore, then a tail that begins with a digit followed by at least nineteen more letters or digits (so at least twenty characters, no underscore). In regex form: (?<![A-Za-z0-9_])(?:session|cse|trig|env|ccpool|agent)_[0-9][A-Za-z0-9]{19,}  (the unit writes it; the rule is case-sensitive).
+- «Or the closed form Sharon writes»: none needed today; the line stays in the spec as the way to add a form that does not begin with a digit.
+- Controls to add to GU-I01 for the anchor: a name that ends in the prefix (a word, an underscore, the prefix, an underscore and a long digit-led tail) must be refused only where the prefix stands alone; and a tail that starts with a letter, however long, is clean.
+- The rule does not scan history; the tree is clean (my grep, main f66752ac, zero).
