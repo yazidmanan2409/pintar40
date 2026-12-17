@@ -8,10 +8,10 @@
 |---|---|---|---|
 | M1 | 9 | 23 | sign-in, arriving, recovery, activation wizard, locked/device screens, sign-out, QR recovery door |
 | S1 | 11 | 1 | Studio |
-| S2a | 8 | 4 | Konfigurasi and what it calls |
+| S2a | 8 | 3 | Konfigurasi and what it calls |
 | S2b | 13 | 4 | Pendataan, Pimpinan, Dekan, and the class-card desk /aktivasi |
 | S3a | 14 | 0 | Mengajar, with professional-learning and class-intelligence pages |
-| S3b | 14 | 2 | learner pages, the certificate issue and the public check |
+| S3b | 14 | 3 | learner pages, the certificate issue and the public check, and `/api/sertifikat/ganti` (Sharon's ruling 20:49Z, record 3595c05f: S3b, after her field review) |
 | S4 | 5 | 7 | what no journey unit owns |
 
 ## S4 after the revision, and why each stays
@@ -124,7 +124,7 @@ Callers were found by grepping `src/` and `scripts/` for each handler's path and
 | S2a | `/api/akun/hapus-data` | handler | Called by AkunPlatform on /konfigurasi/keamanan (delete my data). |  |
 | S2a | `/api/email/uji` | handler | Called by FormEmailUji on /konfigurasi/email-uji. |  |
 | S2a | `/api/keamanan/pemulihan` | handler | Called by PemulihanPin on /konfigurasi/keamanan. |  |
-| S2a | `/api/sertifikat/ganti` | handler | Called only by FormTerbitUlang on /konfigurasi/sertifikat: the admin re-issues a certificate. | touches the certificate journey (S3b reads the replacement) |
+| S3b | `/api/sertifikat/ganti` | handler | Called by FormTerbitUlang and FormCabut on /konfigurasi/sertifikat (S2a's page): the admin re-issues or revokes a certificate. **Moved to S3b on 17 Dec by Sharon's ruling (record 3595c05f), after her field review**: S2a asserts only that its page calls it; S3b walks it. | S2a's page calls it; the handler is S3b's |
 | S2a | `/konfigurasi` | page | The unit's own screens. |  |
 | S2a | `/konfigurasi/[bagian]` | page | The unit's own screens. |  |
 | S2a | `/konfigurasi/catatan-masuk` | page | The unit's own screens. |  |

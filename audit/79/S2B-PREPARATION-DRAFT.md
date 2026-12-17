@@ -31,6 +31,8 @@ Source: `ar79` main as built at 5abeb3fe's parent (S2a build tree read in `/home
 - The shell account menu and the context chooser (the working-context guard of `pimpinan/layout.tsx`): S4's sweep; S2b walks only that the guard offers the right context for its own pages.
 - `KartuKeputusan` also renders on a read-only variant (no `aksi`): if any other route renders it, S2b walks the component once and the other route's unit asserts it. PROBE: grep the callers at the frozen sha.
 
+**Handlers: two meanings of the word, reconciled with Sharon's S2b preparation (d505ea04).** My «4 handlers» are the four ROUTE handlers under `src/app/api/akun/` (`aktivasi`, `email`, `kartu-ke-email`, `kartu-kelas`). Sharon's «handlers» are the SERVER ACTIONS: `simpanKodeAksi`, `putuskanAksi`, `laporKunciAksi` and the aktivasi ones. No contradiction, two lists: S2b owns BOTH (the 4 route handlers, and the server actions of its pages: `simpanKodeAksi`, `bukaPendataanAksi`, `putuskanPasanganAksi`, `benarkanNamaAksi`, `konfirmasiAksi`, `periksaPercontohanAksi`, `putuskanAksi`, `laporKunciAksi`, `tutupPutaranAksi`, `bukaPutaranAksi`, `koreksiNamaAksi`, `koreksiUsernameAksi`). The S4 draft counts only route handlers. **Corrected on Bob's point:** `/api/sertifikat/ganti` is S3b's (Sharon's ruling 20:49Z), not S2a's: S4 list updated (S2a 3 handlers, S3b 3).
+
 ## 2. Form inventory (READ), and the S2a standing checks each one gets
 
 Each form gets the standing set from my S2a plan §A (stays where the form is, ONE announced line, typed values back only for ELIGIBLE fields, no browser bubble, no horizontal scroll, three refusals in a row, ID and EN, 1280 / 390 / 320), and the ineligible-field rules of §A2 where a confirmation or a sensitive field exists.
@@ -59,6 +61,16 @@ Each form gets the standing set from my S2a plan §A (stays where the form is, O
 - A3 and A6 (e-mail): sensitive recovery-adjacent inputs (Tier C): treat as the §A2 sensitive class (kept nowhere) **unless Sharon's field list says eligible**: her Tier C list decides, I follow it. Open item: I have not seen her list for aktivasi/orang, FormKoreksiEmail, KartuJadiEmail and KartuKeputusan (plan entry: «each comes to Sharon as a field-and-code list before conversion»).
 - A1: the issued card (credential-like): never in the address, never in storage, never logged.
 
+### 2b. Sharon's findings F1-F4 and F6 as walk targets (her record d505ea04; each a hypothesis until walked)
+
+| Finding | Walk (plant or canary included) | Pass condition |
+|---|---|---|
+| **F1** school code and form id in the address (`simpanKodeAksi`, `kenapa=`) | on `/pendataan` press P1 with a 200-character code, then a 2-character one, then a code held by another school (needs the second school's code: PROBE fixture) | the address carries NO typed value (not even a failed one) and no form id; the line stands at the `kode` field; `kode` restored (the only eligible field) |
+| **F2/F3** one failure for every refusal on decisions (`putuskanAksi`) | three refusals on the same card position: (a) a decision that does not exist (hand-made uuid), (b) a decision of another department (second HoD persona or the other school's decision id), (c) an already DECIDED decision; plus a canary string as `keputusan` | **the address and the page of (a), (b), (c) are BYTE-IDENTICAL** (I save the URL and the rendered line text of each and compare bytes); a non-uuid canary is not in the address; only a missing or invalid `hasil` may name a field |
+| **F4** two handlers that ignore their result (`putuskanPasanganAksi`, `benarkanNamaAksi`) | decide the same pair twice; correct the same name twice (or after the intake is confirmed) | a refusal is SAID at the pair or the name with a closed line, not silence; PROBE shows today's behaviour first |
+| **F6** `catatan` not eligible in `KartuKeputusan` and `laporKunciAksi` | refuse each form with a typed `catatan` (canary text), then reload and re-open | `catatan` is empty after the refusal, nothing of it in tab storage, address or page; `hasil` and `sebab` (closed) are restored; a plant that makes `catatan` eligible is red |
+| F5 (hidden field storage) | with a hidden field holding JSON or long text mounted | not in the stored entry (belongs to S2a's isian.ts or S2b's first commit) |
+
 ## 3. Per authorised role: what the form SHOWS against what it SUBMITS (owner/Bob: «compare»)
 
 Method, per role and per form: (1) read the controls the card/page offers (button words, which exist) and the hidden fields each would submit (`ke`, `hasil`, ids); (2) assert the set offered equals the state machine's next steps (`langkahBerikut` mirrors `advance_management_decision`); (3) press each and assert the resulting state and the recorded row equal the words shown; (4) from the other role, assert what must NOT be offered is absent (decided card: no controls; the reader's own open integrity referral: no move for the reader, `menungguOrangLain`).
@@ -86,7 +98,9 @@ Personas in the audit world (READ in `audit/dunia/*.sql`):
 
 All fixtures: product calls as their actors, synthetic, `dunia.jaga()` guard, no write past a guard, each applied per transaction by `muat.sh --fiksasi`. None written yet: the probe comes first (see §6).
 
-## 5. R-3's before-and-after test (no figure, threshold or withheld reason moves)
+## 5. R-3's before-and-after test (no figure, threshold or withheld reason moves) — aligned with Sharon's shape
+
+Sharon's five-step shape (her record, section R-3) governs: fixtures (a) every section empty, (b) one populated above threshold, (c) one below the small-group threshold (withheld), (d) one withheld per reason the screen can give, (e) `/dekan/ringkasan` for the same states; three sets equal before and after (figures with label key, thresholds with their sentence, withheld-reason keys); the ONLY allowed difference is the method paragraph of an EMPTY section; confidentiality: the withheld state must not reveal a count below the threshold in a title, tooltip, aria-label or data attribute (I read attributes too). My part is the fixtures (a)-(e) in `s2b-hitung.sql` and the two renders at 1280 and 390 before and after; hers is the test. My earlier text-diff plan stays as the walk's own form of it:
 
 Plan: on the SAME world digest, capture before the S2b build (main) and after (S2b frozen sha): for every Pimpinan/Dekan page and role, the **figures, thresholds and withheld-reason lines as text, in ID**, and compare them equal; the walker already records page text in JSON (`teks`), so the comparison is a diff of normalised text from two walks, not a screenshot judgement. Any difference is listed, not fixed: S2b's code may move words and structure, never a number or a reason. Withheld-reason lines are those the page draws instead of a figure when a threshold is not met (e.g. fewer than the minimum cohort): the fixture must include a node under the threshold and one over it (`s2b-hitung.sql`).
 
