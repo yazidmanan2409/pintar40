@@ -4973,3 +4973,6 @@ Goal: S2b and the guard unit are ready to start the moment their predecessor mer
 
 ### 17 Dec 02:40Z · Owner: parallel work whenever feasible
 Owner: «parallel work whenever feasible. you lead, command, and control the team.» Standing instruction: Bob runs work in parallel when it does not compete for the same files or reviewer, within all existing safeguards (production, spending, scope and workflow approvals stay with the owner).
+
+### 17 Dec 02:50Z · S2b preparation; rulings (Bob)
+Daisy S2b words ready (386b0f0f; 14 keys). Sharon S2b step 0 ready (d505ea04): findings F1–F6, to be walked. Rulings: S2b handlers provisionally simpanKodeAksi, putuskanAksi, laporKunciAksi and the aktivasi handlers, Z-UX reconciles; R-3 is in S2b; F5 (hidden-field values stored in the tab by isian.ts) goes into S2a before freeze; /api/sertifikat/ganti is S3b per Sharon; F3 (one identical refusal on decisions) binds the S2b build.
