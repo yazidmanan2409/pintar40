@@ -1,0 +1,68 @@
+/* Standing (7 Dec 2026): PROPOSAL for after 4.1. Shared styles of the concept boards; product tokens only. Not product CSS. */
+/* PINTAR design language · concept tokens (recommendation only; not product code) */
+@font-face { font-family: "PJS"; src: url("../../../katalog-fitur/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+:root {
+  /* the product's own tokens (globals.css, tokens v3); concept boards add nothing to the palette */
+  --teal: #245F55;          /* --pintar-primary */
+  --teal-2: #487A6F;        /* --pita-berkembang */
+  --teal-3: #86B3A9;        /* --pita-penguatan (ordinal ramp, always named) */
+  --tint: #E3EFEC;          /* --pintar-primary-soft */
+  --tint-2: #F3F1EC;        /* --surface-2 */
+  --merek: #075056;         /* the wordmark only */
+  --ink: #1F2A33; --ink-2: #4E5A64; --ink-3: #5F6A73;
+  --rule: #DCDEDF;          /* --line on white */
+  --garis-kuat: #A9AEB2;    /* --line-strong: outlines that must reach 3:1 */
+  --paper: #FBFAF7; --card: #FFFFFF;
+  --warm: #8A5F00;          /* --status-attention: in the information blocks it means only «di bawah target» (Bob) */
+  --warm-tint: #F7EED8;     /* its tint */
+  --info: #3D5A80; --info-tint: #E7EDF5;   /* --status-info / -soft: a reviewer's note, with «Catatan» (Bob, 7 Dec, corrected) */
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: "PJS", system-ui, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+h1, h2, h3, p { margin: 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.label.teal { color: var(--teal); }
+.kalimat { font-weight: 800; letter-spacing: -.025em; line-height: 1.08; }
+.kalimat em { font-style: normal; color: var(--warm); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.btn.sekunder { background: transparent; color: var(--teal); border: 1.5px solid var(--rule); }
+.btn.kecil { height: 44px; font-size: 14px; padding: 0 14px; border-radius: 10px; }
+.tautan { color: var(--teal); font-weight: 700; text-decoration: underline; text-decoration-color: var(--teal-3); text-underline-offset: 3px; }
+.kartu { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
+/* the basis line: every claim carries what it rests on */
+.dasar { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+.dasar::before { content: ""; flex: none; width: 14px; height: 1.5px; background: var(--ink-3); transform: translateY(-4px); }
+.dasar b { color: var(--ink); font-weight: 700; }
+/* one dot = one learner; one square = one question */
+.titik { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+.titik.kosong { background: #fff; box-shadow: inset 0 0 0 1.6px var(--ink-3); }
+.titik.penguatan, .titik.hangat { background: var(--teal-3); box-shadow: inset 0 0 0 2px var(--teal-2); }
+.titik.berkembang, .titik.muda { background: repeating-linear-gradient(135deg, var(--teal-2) 0 2px, #fff 2px 3.5px); box-shadow: inset 0 0 0 1.5px var(--teal-2); }
+.kotak-soal { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--teal); }
+.kotak-soal.kosong { background: transparent; box-shadow: inset 0 0 0 1.6px var(--ink-3); }
+/* evidence not yet enough: one designed state */
+.belum { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1.5px dashed var(--teal-2); background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(141,189,185,.16) 7px 8px); }
+.belum .ukur { display: flex; gap: 5px; flex: none; }
+.belum p { font-size: 13px; color: var(--ink-2); } .belum p b { color: var(--ink); }
+/* board scaffolding (for the concept sheets only) */
+.papan { padding: 56px 64px 64px; }
+.papan > header { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 22px; border-bottom: 2px solid var(--teal); margin-bottom: 40px; }
+.papan > header h1 { font-size: 34px; letter-spacing: -.02em; font-weight: 800; line-height: 1.1; }
+.papan > header p { max-width: 62ch; color: var(--ink-2); font-size: 15px; }
+.catatan { font-size: 13.5px; color: var(--ink-2); max-width: 46ch; } .catatan b { color: var(--teal); }
+.nomor { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 12px; font-weight: 800; margin-right: 8px; }
+/* phone frame */
+.ponsel { width: 390px; flex: none; background: var(--paper); border: 1px solid var(--rule); border-radius: 36px; overflow: hidden; box-shadow: 0 1px 0 #fff inset, 0 24px 48px -28px rgba(7,80,86,.35); position: relative; }
+.ponsel .atas { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; }
+.merek { font-weight: 800; letter-spacing: .22em; color: var(--merek); font-size: 14px; }
+.ponsel .menu { display: flex; gap: 14px; align-items: center; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.ponsel .isi { padding: 8px 20px 26px; }
+.ponsel .bawah { display: flex; justify-content: space-around; border-top: 1px solid var(--rule); padding: 10px 8px 14px; font-size: 12px; font-weight: 700; color: var(--ink-3); background: #fff; }
+.ponsel .bawah span { display: grid; justify-items: center; gap: 4px; } .ponsel .bawah i { width: 20px; height: 20px; border-radius: 6px; background: var(--rule); display: block; } .ponsel .bawah .aktif { color: var(--teal); } .ponsel .bawah .aktif i { background: var(--teal); }
+.baris { display: flex; gap: 36px; align-items: flex-start; flex-wrap: nowrap; }
+.kolom-ponsel { display: grid; gap: 14px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.usulan { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #EEEDE8; color: var(--ink-2); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; vertical-align: 2px; }
+.tabel-link { font-size: 13px; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
