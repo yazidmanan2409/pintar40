@@ -9,6 +9,11 @@
  *   GU-S01  (Part B) `scripts/dev/preflight.sh --statik` runs exactly the steps that need no database (all steps minus DB_STEPS, read from the same list), starts no stack, and answers with a last line
  *           that cannot be mistaken for the full answer: it begins `preflight: STATIC PASS (` and names what did not run; the bare `preflight: PASS` never appears; the exit code is exactly 10. Run against the
  *           real script in a fixture clone; plants: the step list hard-coded (a database step added to DB_STEPS is then missed), the last line without its «not run» clause, the exit code 0, 1 and 3.
+ *
+ *   GU-P01  (Part A) scripts/dev/parity.json names, for every preflight step (the ALL= list of scripts/dev/preflight.sh), the ci.yml job and step it mirrors, and, for every ci.yml job, the preflight step that mirrors
+ *           it or an explicit «CI only» row; each «CI only» or «local only» row has a reason and how it is shown. The test fails when a step or a job has no row, a row names a step or a job that does not exist, a mirrored CI
+ *           step is not found in its job (a rename), or a reason or «shown» is empty. The failure names the step or job. Plants: a step added to preflight.sh, a job added to ci.yml, a CI step renamed, a reason emptied,
+ *           a «shown» emptied, a row for a removed step. The guard proves the two files name each other consistently; not that two steps do the same work.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -84,7 +89,91 @@ function periksaStatik(j: Jalan, semua: string, dbSteps: string): string[] {
   return salah;
 }
 
+// ---------------------------------------------------------------------------------------------------------------- Part A
+type Baris = { job?: string; ci_step?: string; reason?: string; shown?: string };
+type Tabel = { steps: Record<string, Baris>; ci_only: Record<string, Baris>; local_only: Record<string, Baris> };
+
+/** the top-level jobs of ci.yml, each with its text */
+export function pekerjaan(ci: string): Record<string, string> {
+  const hasil: Record<string, string> = {};
+  const baris = ci.split("\n");
+  let dalam = false, nama = "", isi: string[] = [];
+  const tutup = () => { if (nama) hasil[nama] = isi.join("\n"); };
+  for (const l of baris) {
+    if (/^jobs:\s*$/.test(l)) { dalam = true; continue; }
+    if (!dalam) continue;
+    const m = /^  ([A-Za-z0-9_-]+):\s*$/.exec(l);
+    if (m) { tutup(); nama = m[1]!; isi = []; continue; }
+    if (/^\S/.test(l) && l.trim() !== "") { tutup(); nama = ""; dalam = false; continue; }
+    isi.push(l);
+  }
+  tutup();
+  return hasil;
+}
+
+/** the problems of the parity table against the two files, each naming its step or job */
+export function periksaParitas(preflight: string, ci: string, tabel: Tabel): string[] {
+  const salah: string[] = [];
+  const langkah = (/^ALL="([^"]+)"/m.exec(preflight)?.[1] ?? "").split(",").filter(Boolean);
+  const kerja = pekerjaan(ci);
+  if (langkah.length < 5) salah.push(`preflight.sh: the ALL= list could not be read (${langkah.length} steps)`);
+  if (Object.keys(kerja).length < 5) salah.push(`ci.yml: the jobs could not be read (${Object.keys(kerja).length})`);
+  const alasan = (nama: string, b: Baris | undefined, jenis: string) => {
+    if (!b || !String(b.reason ?? "").trim()) salah.push(`${jenis} row «${nama}» has no reason`);
+    if (!b || !String(b.shown ?? "").trim()) salah.push(`${jenis} row «${nama}» says nothing of how it is shown`);
+  };
+  for (const st of langkah) {
+    const b = tabel.steps[st];
+    if (!b && !tabel.local_only[st]) { salah.push(`preflight step «${st}» has no row in parity.json`); continue; }
+    if (!b) { alasan(st, tabel.local_only[st], "local only"); continue; }
+    if (!b.job || !(b.job in kerja)) { salah.push(`preflight step «${st}» mirrors job «${b.job}», which is not a job of ci.yml`); continue; }
+    if (!b.ci_step || !kerja[b.job]!.includes(b.ci_step)) salah.push(`preflight step «${st}»: the CI step «${b.ci_step}» is not found in job «${b.job}» (a rename leaves a stale pairing)`);
+  }
+  for (const nama of [...Object.keys(tabel.steps), ...Object.keys(tabel.local_only).filter((k) => k in tabel.steps === false && langkah.includes(k) === false && false)]) {
+    if (!langkah.includes(nama)) salah.push(`parity.json has a row for the step «${nama}», which preflight.sh does not have`);
+  }
+  const dicermin = new Set(Object.values(tabel.steps).map((b) => b.job));
+  for (const j of Object.keys(kerja)) {
+    if (dicermin.has(j)) continue;
+    if (!tabel.ci_only[j]) salah.push(`ci.yml job «${j}» has no row in parity.json (neither mirrored by a step nor a «CI only» row)`);
+    else alasan(j, tabel.ci_only[j], "CI only");
+  }
+  for (const j of Object.keys(tabel.ci_only)) if (!(j in kerja)) salah.push(`parity.json has a «CI only» row for the job «${j}», which ci.yml does not have`);
+  for (const k of Object.keys(tabel.local_only)) alasan(k, tabel.local_only[k], "local only");
+  return salah;
+}
+
 export const guardUnitTests: SelfTest[] = [
+  {
+    id: "GU-P01",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const preflight = readFileSync(join(repoRoot, "scripts/dev/preflight.sh"), "utf8");
+      const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
+      let tabel: Tabel;
+      try { tabel = JSON.parse(readFileSync(join(repoRoot, "scripts/dev/parity.json"), "utf8")) as Tabel; } catch { c.expect(false, "scripts/dev/parity.json does not exist or is not JSON"); return c.verdict(""); }
+      const nyata = periksaParitas(preflight, ci, tabel);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      const klon = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
+      const merah = (kata: string, p: string, k: string, t: Tabel, kunci: string) => {
+        const hasil = periksaParitas(p, k, t);
+        c.expect(hasil.some((x) => x.includes(kunci)), `plant not caught: ${kata} (expected a message naming «${kunci}», got ${hasil.slice(0, 2).join(" | ") || "none"})`);
+      };
+      merah("a step added to preflight.sh with no row", preflight.replace(/^ALL="/m, 'ALL="langkah-baru,'), ci, tabel, "langkah-baru");
+      merah("a job added to ci.yml with no row", preflight, ci.replace(/^  verdict:/m, "  pekerjaan-baru:\n    runs-on: ubuntu-latest\n    steps:\n      - run: true\n\n  verdict:"), tabel, "pekerjaan-baru");
+      const stepCi = tabel.steps.lint!.ci_step!;
+      merah("a CI step renamed", preflight, ci.split(stepCi).join("npm run vet"), tabel, "lint");
+      const t1 = klon(tabel); const k1 = Object.keys(t1.ci_only)[0]!; t1.ci_only[k1]!.reason = "";
+      merah("a reason emptied", preflight, ci, t1, k1);
+      const t2 = klon(tabel); const k2 = Object.keys(t2.ci_only)[0]!; t2.ci_only[k2]!.shown = " ";
+      merah("a «shown» emptied", preflight, ci, t2, k2);
+      const t3 = klon(tabel); t3.steps["langkah-lama"] = { job: "check", ci_step: "npm run lint" };
+      merah("a row for a removed step", preflight, ci, t3, "langkah-lama");
+      return c.verdict("reads scripts/dev/parity.json, the ALL= list of scripts/dev/preflight.sh and the jobs of .github/workflows/ci.yml: every preflight step has a row naming the ci.yml job and step it mirrors (the step is found in that job), every ci.yml job is mirrored or has a «CI only» row, every «CI only» and «local only» row has a reason and how it is shown; six plants (a step with no row, a job with no row, a CI step renamed, a reason emptied, a «shown» emptied, a row for a removed step) are each red, the message naming the step or job");
+    },
+  },
   {
     id: "GU-S01",
     requires: [],

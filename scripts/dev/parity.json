@@ -1,0 +1,26 @@
+{
+  "_catatan": "THE PARITY TABLE (guard unit, Part A). Each preflight step of scripts/dev/preflight.sh names the .github/workflows/ci.yml job and step it mirrors; each ci.yml job is mirrored by a step or is a CI-only row; each CI-only or local-only row says why and how it is shown. selftest GU-P01 fails when the two files and this table stop naming each other consistently. It does NOT prove that two steps do the same work: that stays the coverage table and Sharon's reading. The static mode (preflight.sh --statik) runs exactly the steps that need no database: lint, typecheck, build-identity, build, scan, baseline, forward-only.",
+  "steps": {
+    "lint": { "job": "check", "ci_step": "npm run lint" },
+    "typecheck": { "job": "check", "ci_step": "npm run typecheck" },
+    "build-identity": { "job": "check", "ci_step": "selftest:build-identity" },
+    "build": { "job": "check", "ci_step": "Production build (placeholder public env; nothing secret)" },
+    "scan": { "job": "guard-scan", "ci_step": "sensitive-scan over the whole tree" },
+    "baseline": { "job": "baseline-parity", "ci_step": "Every frozen baseline document matches BASELINE-MANIFEST.json" },
+    "forward-only": { "job": "migrations-upgrade-path", "ci_step": "Forward-only" },
+    "migrations": { "job": "migrations-clean", "ci_step": "Apply every migration to a clean database, then the synthetic seed" },
+    "upgrade": { "job": "migrations-upgrade-path", "ci_step": "Apply HEAD's pending migrations on top of the running previous schema" },
+    "suite": { "job": "selftest", "ci_step": "Build against the local stack and run the whole manifest" },
+    "plants": { "job": "red-case", "ci_step": "Inject the deliberate defect" },
+    "redcase": { "job": "red-case", "ci_step": "Inject the deliberate defect" }
+  },
+  "ci_only": {
+    "reuse": { "reason": "the runners-free shortcut: a run whose code is already proven by an earlier green run on the same tree skips the expensive jobs; there is nothing to repeat locally", "shown": "the job's own result in the run's job list («proof · runners free, code not already proven»)" },
+    "verdict": { "reason": "the run's single answer: green only when every other job ran and succeeded; a local run's answer is the preflight's last line", "shown": "the required check «verdict · green only when every job ran and succeeded» read from the API's conclusion" }
+  },
+  "local_only": {
+    "clone-depth": { "reason": "a shallow clone cannot evaluate baseline assertions 4 and 5 or the forward-only and upgrade rows (CI checks out the full history)", "shown": "the row says NOT RUN with its reason, the run is VOID and the exit code is 3" },
+    "stack-and-ports": { "reason": "the local stack, its ports and Docker state are the machine's (CI reserves its own ports in a step)", "shown": "siap.sh's last line (READY or INFRA) and the heartbeat rows in HEARTBEAT.txt" },
+    "resume-marker": { "reason": "the database-reset marker that tells the heartbeat a step's own reset is running", "shown": "the RESET lines in HEARTBEAT.txt" }
+  }
+}

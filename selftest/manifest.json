@@ -9803,6 +9803,11 @@
       "id": "GU-S01",
       "runner": "static",
       "proves": "AR-79 guard unit Part B, selftest/guard-unit.test.ts runs the real scripts/dev/preflight.sh --statik in a fixture clone (stand-ins for the static steps' commands): exactly all steps minus DB_STEPS ran, no database step has a row, the last line begins «preflight: STATIC PASS (» and names what did not run, the bare «preflight: PASS» never appears and the exit code is exactly 10; five plants (the list hard-coded while a database step is added, the last line without its not-run clause, the exit codes 0, 1 and 3) are each red"
+    },
+    {
+      "id": "GU-P01",
+      "runner": "static",
+      "proves": "AR-79 guard unit Part A, selftest/guard-unit.test.ts reads scripts/dev/parity.json, the ALL= list of scripts/dev/preflight.sh and the jobs of .github/workflows/ci.yml: every preflight step has a row naming the ci.yml job and step it mirrors (the step is found in that job), every ci.yml job is mirrored or has a «CI only» row, every «CI only» and «local only» row has a reason and how it is shown; six plants (a step with no row, a job with no row, a CI step renamed, a reason emptied, a «shown» emptied, a row for a removed step) are each red, the message naming the step or job"
     }
   ]
 }
