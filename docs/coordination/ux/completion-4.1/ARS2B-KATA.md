@@ -31,3 +31,7 @@ Right as they are: `pimpinan.soal.dikerjakan` and `.diputuskan` (they already ha
 
 ## 4 · Before freeze
 The S2a check applies: every count in §2 walked at 0 where it can show, at 1 and at many (one waiting person, one row without a class, one flagged name, a class with one student selected), ID and EN; Z-UX records the texts and I judge them. My `periksa-kata` pre-check runs on the candidate before CI.
+
+## 5 · Ruled by Sharon (17 Dec, 02:52Z)
+- **`aktivasi.galat.dipakai`, `aktivasi.staf.gagal.EMAIL_TERPAKAI`, `orang.email.gagal.EMAIL_TERPAKAI`:** one neutral sentence for all three, ID «Alamat ini tidak bisa dipakai. Pakai alamat lain.» / EN «This address can't be used. Use another address.» It differs from the outage lines («…Coba lagi sebentar lagi.») and from the shape line («Periksa alamat emailnya.»), as ruled. The harapan is 17 keys with them.
+- Kept as they are: `orang.gagal.IDENTITY_NOT_FOUND`, `aktivasi.kartu_ulang.tidak_dapat_dipakai`. Approved as worded: `pendataan.kode.gagal`, `aktivasi.galat.ditolak`.
