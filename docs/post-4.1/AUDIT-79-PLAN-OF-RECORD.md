@@ -4970,3 +4970,6 @@ Only Second Eye changes src (S2a). The others work on their own branches, record
 - Z-UX: S2a walks first; then S2b fixture (account and school language differ), walk plan per role, and the S2b route list against S4.
 - Pete: guard-unit spec draft (parity guard, static mode, test-loss guard, «pengenal-platform» rule, bare-object note from L1), the handover PR, and a focused refresh of the records to main.
 Goal: S2b and the guard unit are ready to start the moment their predecessor merges.
+
+### 17 Dec 02:40Z · Owner: parallel work whenever feasible
+Owner: «parallel work whenever feasible. you lead, command, and control the team.» Standing instruction: Bob runs work in parallel when it does not compete for the same files or reviewer, within all existing safeguards (production, spending, scope and workflow approvals stay with the owner).
