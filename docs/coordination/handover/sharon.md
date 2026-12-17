@@ -8,7 +8,7 @@
 
 **Current tasks:**
 - AR-D2: review the migration and cell rule before merge. Your record: `docs/coordination/reviews/sharon/CLASS-GRID-VERSION-RESPONSE.md`; privacy rules for the new metadata; precedence learners → class/moved → definitions.
-- Then the service-account correction (revoke service_role on my_cycle_state, session_outcome and daftar_pengerjaan; owner-approved conditionally; your HARDENING-SERVICE-ROLE-SWEEP.md).
+- Then the service-account correction (the service-account correction; its record is on the reviewer's branch).
 - The final leader footer before it ships (LEADER-FOOTER-RULINGS.md).
 
 **Standing rulings to keep:**
