@@ -66,3 +66,10 @@ Walk with the built app, world loaded, as pintar.admin1, w14.admin and w16a.admi
 1. Pete or Second Eye: what exactly do the design-review annotations look like in the concept files (class, attribute or text)? I scan for `CATATAN`, `BARU`, `data-design-review|data-review|data-annot` by default.
 2. Second Eye: will the gallery page include a sticky header block (needed for A4) and a no-route row (needed for B5)? If not, A4 and the plain-text check cannot be walked.
 3. Which port does the static page use, and does the journeys' final pass start it before `blok.mjs`?
+
+## 7 · Answers received (Pete, 17 Dec; spec corrected at claude/d1-spec a31ea2426)
+
+- `blok.mjs` does not exist; D1 writes it in the audit package (Pete's spec line corrected).
+- Gallery list in section 1 is what the spec requires; a sticky header block and a no-route row are both in it, so A4 and the plain-text check can be walked. The row-link's three malformed forms are plants, not gallery rows, so B5 stays plant-read.
+- Port: the audit package's own, number chosen by the D1 builder; the journeys' final pass starts it before `blok.mjs`.
+- **Annotation markers are CSS classes:** `catatan` (45, each with a child `nomor`) inside `catatan-kolom`, plus `catatan-peninjau` and `catatan-baris`; and `class="tag"` with the text «Baru». My production scan (B6, and the S2b/D2 standing check) now flags any class starting «catatan» and any `.tag` reading «Baru», besides the earlier data-attribute and word defaults (walker ar-s1 part s2i updated).
