@@ -1,6 +1,6 @@
 # S2b walk plan, DRAFT (Z-UX, 18 Dec morning)
 
-Companion to `S2B-PREPARATION-DRAFT.md` (routes, form inventory, fixtures, F3 method, standing checks) and the baseline on main 62911280 (`tangkapan/62911280/s2b-probe`, `s2b-baseline`, `s2b-dekan-simpul`). This plan adds what the Design Rules Version 1 and the owner's privacy rulings (17 Dec) now require of the leader report pages. I walk the unit's final, ID and EN, 1280 / 390 / 320, and state the remote head at start and end.
+**Baseline (Bob, 17 Dec): «main at S2b's base», the main S2b is frozen on (05773d26 today, S2a merged; it moves with L2, the guard and D1). I fix its sha at the freeze and recapture the before side on it; the captures at 62911280 are only the early probe.** Companion to `S2B-PREPARATION-DRAFT.md` (routes, form inventory, fixtures, F3 method, standing checks) and the baseline on main 62911280 (`tangkapan/62911280/s2b-probe`, `s2b-baseline`, `s2b-dekan-simpul`). This plan adds what the Design Rules Version 1 and the owner's privacy rulings (17 Dec) now require of the leader report pages. I walk the unit's final, ID and EN, 1280 / 390 / 320, and state the remote head at start and end.
 
 ## A · The five new content rules, each a red-then-green comparison against the baseline
 
