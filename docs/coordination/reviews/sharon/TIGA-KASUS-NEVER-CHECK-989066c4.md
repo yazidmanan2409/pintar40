@@ -16,3 +16,6 @@ Given 07:27Z 17 Dec 2026. Replaces 269ebb9b7 as the sha under review (earlier re
 - The «5 + 1 = 6 withheld versus 5 rows without a figure and one row at 10» note: my reading (OPEN-POINT-1 record): the row at exactly 10 has reason class or moved; Z-UX's live read decides.
 
 Verdict: not yet PASS. On the next sha I re-read c-pimpinan, b-pimpinan and d-pembaca for F2 to F4 and give the PASS for that sha. Pinned to 989066c40; lapses on any head move.
+
+## Addendum, 07:28Z 17 Dec: learner result at 679761944 (head of claude/design-final; diff from 989066c40: TIGA-KASUS.md, the drawing source and the two a-hasil images only)
+a-hasil 1280 read in full. Summary line «Satu dari dua syarat belum terpenuhi.» (a count of conditions, not of questions); each condition title then «Terpenuhi.» or «Belum terpenuhi.»; the unmet one adds a yes-or-no line («Masih ada soal penting yang belum Anda jawab dengan tepat.»), no count, no question named; the tally «5 dari 6 soal dijawab tepat» stays a tally; «Belum lulus» is from a certifying sitting; limit line says the box shows no question. **Nothing against the Never lines for the learner result: it passes at 679761944** (for that image pair only). Leader and Dekan images are unchanged by this commit: F2 to F4 stand; overall verdict for the three cases remains NOT YET PASS until they are corrected and re-read.
