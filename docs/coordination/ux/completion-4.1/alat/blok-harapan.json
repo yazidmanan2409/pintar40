@@ -1,5 +1,5 @@
 {
- "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built).",
+ "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built). 17 Dec (v1.2): the owner's one phrase «Belum dapat disimpulkan» / «Not enough evidence to say yet» across the blocks.",
  "kunci": {
   "menunggu.guru.lepas": [
    "{n} pengerjaan ditahan, menunggu keputusan Anda",
@@ -34,8 +34,8 @@
    "Students: {n} of {m}"
   ],
   "laporan.bab.belum": [
-   "Belum cukup data: {n} murid; perlu {m}.",
-   "Not enough data yet. Students so far: {n}; needed: {m}."
+   "Belum dapat disimpulkan. Sekarang {n} murid; perlu {m}.",
+   "Not enough evidence to say yet. Students so far: {n}; needed: {m}."
   ],
   "menunggu.admin.aktivasi": [
    "{n} orang menunggu akun di Aktivasi",
@@ -56,6 +56,42 @@
   "menunggu.admin.perpindahan": [
    "{n} permintaan perpindahan menunggu keputusan Anda",
    "Transfer requests waiting for your decision: {n}"
+  ],
+  "laporan.belum_dapat_disimpulkan": [
+   "Belum dapat disimpulkan.",
+   "Not enough evidence to say yet."
+  ],
+  "laporan.kisi.belum": [
+   "Belum dapat disimpulkan",
+   "Not enough evidence to say yet"
+  ],
+  "laporan.komposisi.tertahan": [
+   "Belum dapat disimpulkan tentang {kelas}.",
+   "Not enough evidence to say yet about {kelas}."
+  ],
+  "laporan.kisi.kunci": [
+   "Garis tegak di setiap sel: target kelas itu. Angka berwarna jingga menunjukkan penguasaan di bawah target. Tanda — berarti belum dapat disimpulkan.",
+   "The upright line in each cell: that class's target. An amber figure shows mastery below target. A dash means not enough evidence to say yet."
+  ],
+  "laporan.kisi.tanpa_target": [
+   "Belum ada target kelas yang dapat dibaca di sini, jadi tabel ini tidak menandai angka di bawah target. Tanda — berarti belum dapat disimpulkan.",
+   "No class target can be read here, so this table marks no figure as below target. A — means not enough evidence to say yet."
+  ],
+  "laporan.kisi.kunci_sebagian": [
+   "Garis tegak di sel: target kelas itu, hanya di kelas yang targetnya dapat dibaca; di kelas lain tidak ada angka yang ditandai di bawah target. Angka berwarna jingga menunjukkan penguasaan di bawah target. Tanda — berarti belum dapat disimpulkan.",
+   "The upright line in a cell: that class's target, only in classes whose target can be read; elsewhere no figure is marked as below target. An amber figure shows mastery below target. A dash means not enough evidence to say yet."
+  ],
+  "pimpinan.kesiapan.catatan": [
+   "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun, dan angkanya muncul sendiri ketika buktinya memenuhi syarat.",
+   "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet, and the figure appears on its own once the evidence qualifies."
+  ],
+  "mengajar.bukti.intro": [
+   "PINTAR hanya menyimpulkan bila bukti resminya cukup. «Belum dapat disimpulkan» bukan berarti buruk — artinya belum.",
+   "PINTAR only concludes when the official evidence is enough. «Not enough evidence to say yet» does not mean bad — it means not yet."
+  ],
+  "tur.pg.6.isi": [
+   "PINTAR baru menyimpulkan bila buktinya cukup. «Belum dapat disimpulkan» adalah keadaan biasa — artinya belum, bukan buruk.",
+   "PINTAR only draws a conclusion when there is enough evidence. «Not enough evidence to say yet» is a normal state — it means not yet, not bad."
   ]
  }
 }
