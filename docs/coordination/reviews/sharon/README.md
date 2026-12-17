@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #100 (batch 1b: plan of record + ACTIVE-GOVERNANCE §7): confidentiality NOT YET PASS** @ 9b985fee0: scans clean, ACTIVE-GOVERNANCE passes; two required redactions in the plan of record (C100-1 custody, backup posture and recovery-authorisation terms; C100-2 an access level in my KB-A advice entry) | 9b985fee0 | PR100-BATCH-1B-CONFIDENTIALITY-9b985fee.md |
 | 2026-12-17 | **Final wording: the three cases PASS** @ 82c79a8b1 (Daisy's final sentence, once after the block heading); **PR #98 confidentiality PASS** @ eb68115ac (W98-2 still open: the README names 4e52f3e55) | 82c79a8b1 | OWNER-REFINEMENT-FINAL-WORDING-PASS-82c79a8b.md |
 | 2026-12-17 | **The owner's three refinements drawn: the three cases PASS** @ 1a21e28c8 (the ONE neutral sentence checked and may ship; the learner tally is a single bar); **#98 confidentiality PASS** @ 186b636b1 (W98-2 still open); **D1 spec** @ 1fbf2398f read | 1a21e28c8 | OWNER-REFINEMENT-REDRAW-CHECK-1a21e28c.md |
 | 2026-12-17 | **The owner's refinement of v1: S2b spec text (small groups private; ONE neutral reason, no per-row reason, no «pindah»/«kelas» sentence, no objective counts that single one out; the school summary's existing sentences too) and the six conditions I check in the exact wording** | n/a | S2B-OWNER-REFINEMENT-V1-SPEC-TEXT.md |
