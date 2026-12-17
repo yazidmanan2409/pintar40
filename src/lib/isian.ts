@@ -31,7 +31,7 @@ export const KUNCI_ISIAN = "pintar:isian:";
  * red for any name that is in neither list.
  */
 export const PULIH: readonly string[] = [
-  // the typed or chosen values of Studio's forms. A hidden field is kept only so that a restore can see the form is the same one (it is matched, never restored) and needs no entry here
+  // the typed or chosen values of Studio's forms. A hidden field is not an eligible field: it is kept only so that a restore can see the form is the same one, and only if it is a declared matching id (ID_PENCOCOK below)
   "acak", "alasan", "bacaan", "bank", "baru", "catatan", "course", "distribusi", "institution", "isi", "jeda", "judul", "jumlah", "kegunaan",
   "keputusan", "keselamatan", "komposisi_MUDAH", "komposisi_SEDANG", "komposisi_SULIT", "kunci", "luring", "mode", "pelajaran", "percobaan",
   "pertanyaan", "ragu", "release", "sebab", "sumber", "tenggang_menit", "tingkat", "tujuan",
@@ -61,7 +61,20 @@ export const TIDAK_PULIH: readonly string[] = [
 ];
 export const boleh = (nama: string): boolean => PULIH.includes(nama) && !TIDAK_DIPULIHKAN.test(nama);
 
-const disimpan = (b: Bidang) => b.name !== "" && b.type !== "file" && b.type !== "submit" && b.type !== "button" && b.type !== "password" && !TIDAK_DIPULIHKAN.test(b.name) && (b.type === "hidden" || boleh(b.name));
+/**
+ * S2a (Sharon's F5, Bob 02:55Z): A HIDDEN FIELD'S VALUE IS NEVER KEPT IN THE TAB UNLESS ITS NAME IS A DECLARED MATCHING ID. A hidden field is kept only so that a restore can see the
+ * form is the same one (the same item, the same row); a hidden field that carries a person's name, an address, a typed reason or a date is not an identity and is never stored.
+ * Declared by name (the hidden fields of the forms that mount SimpanIsian that name a row, a section or a closed flag), and even then only a value of an id's shape (letters,
+ * digits and - _ : . only: no space, no @) is kept.
+ */
+export const ID_PENCOCOK: readonly string[] = [
+  "asal", "assignment", "bagian", "baris", "batch", "course", "dari", "darurat", "definisi", "finding", "hal", "hal_jendela", "hal_lapor", "hal_pengumuman", "hal_peran", "hal_pindah",
+  "item", "jeda_ada", "jendela", "kelas", "kind", "koreksi", "kunci", "langkah", "laporan", "lesson", "luring_ada", "menggantikan", "opsi", "orang", "panjang", "pelajaran",
+  "pendaftaran", "penempatan", "pengumuman", "person", "platform", "pm_cek", "revisi", "role", "scope", "sekolah", "sinyal", "soal", "transfer",
+];
+const BENTUK_ID = /^[A-Za-z0-9_:.-]{1,80}$/;
+const disimpan = (b: Bidang) => b.name !== "" && b.type !== "file" && b.type !== "submit" && b.type !== "button" && b.type !== "password" && !TIDAK_DIPULIHKAN.test(b.name)
+  && (b.type === "hidden" ? ID_PENCOCOK.includes(b.name) && BENTUK_ID.test(b.value) : boleh(b.name));
 
 /** What a form holds now: every named field but files and buttons; a checkbox as "on" or "". */
 export function isianDari(bidang: Iterable<Bidang>, pemilik: string): Isian {

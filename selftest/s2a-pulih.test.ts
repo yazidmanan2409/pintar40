@@ -263,9 +263,10 @@ export const s2aPulihTests: SelfTest[] = [
       const periksa = (src: string): string[] => {
         const salah: string[] = [];
         const m = muat(src);
-        const simpan = m.isianDari(medan(), "orang-1");
+        const simpan = m.isianDari([...medan(), { name: "nama_murid", type: "hidden", value: "Sari Dewi" }, { name: "surel", type: "hidden", value: "sari@contoh.test" },
+          { name: "sekolah", type: "hidden", value: "sari@contoh.test" }, { name: "alasan", type: "hidden", value: "tulisan orang" }], "orang-1");
         const kunci = Object.keys(simpan.nilai).sort().join(",");
-        if (kunci !== "alasan,item") salah.push(`the save keeps «${kunci}», expected only the eligible field and the hidden identity`);
+        if (kunci !== "alasan,item") salah.push(`the save keeps «${kunci}», expected only the eligible field and the declared matching id (a hidden field with a name, an address or a typed text is never kept)`);
         // an entry that carries everything: the restore may put back the eligible field only
         const penuh = { pemilik: "orang-1", nilai: { alasan: "dulu", item: "i-1", tidak_digolongkan: "dulu", pin: "999999", konfirmasi: "on", password: "p", berkas: "f" } };
         const bentuk = medan().map((b) => ({ ...b, value: b.type === "checkbox" || b.type === "hidden" ? b.value : "", checked: false }));
@@ -281,9 +282,11 @@ export const s2aPulihTests: SelfTest[] = [
       c.expect(nyata.length === 0, nyata.join("; "));
       if (nyata.length > 0) return c.verdict("");
       const tanam: Array<[string, Array<[string, string]>]> = [
-        ["the default flipped to eligible", [["(b.type === \"hidden\" || boleh(b.name))", "true"]]],
-        ["a PIN and a confirmation declared eligible with the never-restore net taken out of the save", [["!TIDAK_DIPULIHKAN.test(b.name) && ", ""], [" && !TIDAK_DIPULIHKAN.test(nama)", ""], ['"acak", "alasan"', '"acak", "pin", "konfirmasi", "alasan"']]],
-        ["the eligibility test taken out of the save", [["(b.type === \"hidden\" || boleh(b.name))", "(b.type === \"hidden\" || true)"]]],
+        ["the default flipped to eligible", [[": boleh(b.name));", ": true);"]]],
+        ["a PIN and a confirmation declared eligible with the never-restore net taken out of the save", [["&& !TIDAK_DIPULIHKAN.test(b.name)\n  && (", "&& ("], [" && !TIDAK_DIPULIHKAN.test(nama)", ""], ['"acak", "alasan"', '"acak", "pin", "konfirmasi", "alasan"']]],
+        ["every hidden field kept again", [["ID_PENCOCOK.includes(b.name) && BENTUK_ID.test(b.value)", "true"]]],
+        ["a declared hidden name kept whatever its value", [[" && BENTUK_ID.test(b.value)", ""]]],
+
       ];
       for (const [kata, pasangan] of tanam) {
         let rusak = isian;
@@ -293,7 +296,7 @@ export const s2aPulihTests: SelfTest[] = [
         }
         c.expect(periksa(rusak).length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("executes src/lib/isian.ts (compiled in memory) on one form carrying an eligible field, a hidden identity field, a field nobody classified, a PIN, a confirmation box, a password and a file: the save keeps the eligible field and the hidden identity and nothing else, and the restore from an entry that carries everything puts back the eligible field only; three plants (the default flipped to eligible, a PIN and a confirmation declared eligible with the never-restore net taken out, the eligibility test taken out) are each red");
+      return c.verdict("executes src/lib/isian.ts (compiled in memory) on one form carrying an eligible field, a hidden identity field, a field nobody classified, a PIN, a confirmation box, a password and a file: the save keeps the eligible field and the hidden identity and nothing else, and the restore from an entry that carries everything puts back the eligible field only; five plants (the default flipped to eligible, a PIN and a confirmation declared eligible with the never-restore net taken out, every hidden field kept again, a declared hidden name kept whatever its value) are each red; a hidden field carrying a name, an address or a typed text is never kept, a declared matching id of an id's shape is");
     },
   },
   {
