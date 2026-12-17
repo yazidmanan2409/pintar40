@@ -153,7 +153,7 @@ Gate 3 stays held; the coordinator does not merge it.
 13. **Publication waits on 31 false misconception warnings (owner ruling, 2 Oct: a Golden School workflow defect; GS-09).** **Finding.** The SD 5 Bab 1 chapter links every one of its 93 wrong options to one of 18 misconception codes, but the links sit in `SD5-Matematika-Bab1-miskonsepsi.csv`. The workbook's «Kode miskonsepsi» column is empty, by the content brief (`docs/coordination/briefs/LANA.md`: "Leave Kode miskonsepsi empty"). So `run_mcq_quality` sees no coded distractor and warns on all 31 questions. Applied, the mapping leaves 0 questions without a coded distractor. The same holds for all 20 chapters (277 codes; every workbook column empty). **Why content alone cannot fix it.** A filled column refuses the whole upload: `lesson_package_check` raises OPTION_MISCONCEPTION_UNKNOWN unless the code is already in `misconception_taxonomy`, and nothing in PINTAR writes that table (no screen, no RPC, no package path). Inserting the 18 rows by hand would work once, but the table's primary key is the bare code. A second school importing Bab 1 would then link to the first school's definitions, the cross-tenant ownership that D-063(c) rules out. **The smallest correct fix is D-063's own design** (`docs/coordination/design/D-063-MISCONCEPTION-LINKAGE.md`, M1–M5), which is not ticketed or built: (i) **a schema change**: primary key (institution_id, code), a composite foreign key from the option to its own school's definition, the school matched in the three readers, UPDATE revoked; (ii) **an upload-contract change**: a «Miskonsepsi» sheet and `misconceptions[]` in the package, checked and registered for the importing school only, with new problem codes and copy; (iii) **content regeneration**: the generators already hold the codes, so they write the sheet and the column; the 20 workbooks and packages are regenerated, and Bab 1 is re-uploaded (as a revision on gs-001, since it is published). The validation (`run_mcq_quality`) stays as it is: nothing legitimate is suppressed. **WAITING FOR OWNER:** the ruling asked for a report before implementing if a schema or contract change is needed. Recommendation: ticket D-063 M1–M5 as one change, with the content regeneration after it. Until then each published chapter costs its reviewer one «Sudah saya tinjau» per question. **Owner's direction (2 Oct), to examine before any schema work:** many Indonesian schools may use the same canonical textbook chapters. Before building, reconcile "school-scoped catalogue" against the exact D-063 ruling and the current content-ownership model. D-063 may have meant to separate school-made material from PINTAR's central content, not to copy identical national or core misconception definitions into every school thousands of times. Not solved today; nothing is built until that is settled.
 14. **A refused sign-in email still reads as sent (owner finding, 2 Oct; investigate later, report before implementing).** While staging's Auth email limit was 2 an hour, a sign-in email was refused (GS-08 fourth walk, run 36993019418: the 429 at 10:02:11, and Yazid's two retries refused too), yet /masuk showed the normal «Periksa email Anda» with the option to send again. At school scale many people could keep retrying an operation PINTAR already knows was refused. **To determine:** whether PINTAR tells apart an accepted send, the 60 s per-user cooldown, a project or provider limit and other failures; why a refused send still ends in «Periksa email Anda»; whether resend is timed by the client or by the authoritative answer; the request amplification when many retry during throttling; the calm screen for each state; and the production capacity model, not one built around the provisional 30 an hour (D-092, D-053). **Constraints:** no Supabase or rate-limit terms shown to users; anti-abuse controls are not weakened to make retries succeed. **Already on record:** this is W6 / D2 (item 3; `masuk/actions.ts`, PHASE-1-STATUS CF16), and D-088(c) ruled it "not fixed separately; the magic-link path is replaced by Gate 3; its frozen anti-enumeration behaviour stays until then". So the investigation also reads the held Gate 3 path (D-057(a): one PINTAR-controlled email path with its own send limits) and checks that a distinct throttle state cannot reveal whether an address has an account. Changing today's screen reopens D-088(c): the owner's decision. <br>**Owner brief, 3 Oct (#147, widened; investigate only, queued behind D-093's remediation).** Candidate UX: the person types their registered email; PINTAR identifies the existing account; where available it offers two delivery choices, «Email» and «WhatsApp •••• 1234»; a one-time code is sent through the chosen channel; entering it creates the same PINTAR identity, session, roles and RLS context whatever the channel. Email and WhatsApp are delivery channels, never separate accounts or authorization systems. **To investigate, not build:** the whole staff sign-in architecture (login UI, email lookup, Supabase Auth identity, person and account linkage, session, roles, RLS, magic link and OTP, limits, resend, audit, D-088(c) and Gate 3, held on `claude/quirky-meitner-a04smj` and `ux-1/daisy-experience`); this item's defect; whether email identifier → Email or WhatsApp → code → the same identity is possible on the current Supabase architecture without weakening tenant isolation, RLS, identity integrity, session authority, auditability or role boundaries (email OTP; phone OTP over WhatsApp; identity linking; Twilio and Twilio Verify requirements; the Send SMS hook; verification and session creation; limits and cooldowns; no unintended user creation). **Privacy:** the email stays the identifier; no phone typed at sign-in; only a masked destination shown; resolving email to phone without an enumeration leak; how a number is registered, verified, changed and revoked (an edited profile field never becomes trusted by itself); whether WhatsApp would create a second Supabase user (not acceptable without a deliberate, safe linking design). **States to distinguish:** accepted for delivery, too soon, provider or project refusal, knowable delivery failure, invalid or expired code, success; never «Kode telah dikirim» unless the authoritative path accepted the send; no provider jargon; whether one calm channel-independent state machine serves both. **Recommend A (4.0 / Gate 3), B (prepare in 4.0, build in 4.1) or C (defer)** on implementation risk and architectural fit, with provider requirements and running cost. No Twilio, WhatsApp Business, number or production purchase or configuration; no Auth configuration change; no implementation. Note for the investigation: this sandbox's proxy refuses supabase.com and twilio.com, so current external documentation must come another way.
 15. **Maintenance: running sittings at T=0 and the emergency stop (D-094(f), (h); return for ruling before implementation).** D-093 and D-094 record the requirement and the rulings; nothing is built. To return: the drain behaviour for running sittings, from the existing timing and evidence rules, starting from "finish naturally" (fixed grace with automatic submission and pause-and-resume are weighed, not favoured); the conflict warning that steers planned maintenance away from scheduled assessments (D-094(g)); and a separate, heavily confirmed and audited Platform Admin «Hentikan sekarang» for incidents (D-094(h)). Every maintenance transition is audited under D-093, which also asks for an inventory of today's administrative switches against its minimum fields.
-16. **Disaster recovery and backup review (owner requirement, 2 Oct; before production acceptance; not started).** Document exactly what PINTAR can recover after accidental deletion, database corruption, a failed migration, loss of the Supabase project, deletion of Storage objects, and loss of the application or its configuration. **Confirm, do not assume,** the production project's actual backup plan and retention; reading production settings waits for the owner's permission. Decide whether daily backups give an acceptable RPO and RTO for PINTAR, or whether point-in-time recovery should be on once real school data is present. Identify separately every durable asset outside PostgreSQL and how it is recovered, Supabase Storage objects above all, since database backups do not hold them. No custom database backup system where Supabase already provides the capability. Production readiness includes a restore test, onto a scratch or branch project and never over production, proven on the restored data (row counts, sealed evidence and a certificate still verify, Storage objects present). A backup never restored is not evidence of recoverability. Done together with P2-D (the production upgrade and restore rehearsal), so there is one restore exercise, not two.
+16. **Operational resilience review (owner requirement, 2 Oct).** Status is held in the restricted repository.
 17. **A recovery confirmed by the light check does not resend held answers (found 3 Oct in a real browser, run 37095049799; WAITING FOR OWNER).** When PINTAR is unreachable while the browser still believes it is online (a captive or failing network), a save that never arrives is held and «Sedang luring…» shows. When the recovery check succeeds the notice clears and the checks stop, as option A rules. But the held answer is not sent until «Kumpulkan» replays it (R1 holds: nothing is lost). Until then the server, not holding it, may offer help on a question the learner answered, and «Keadaan hari ini» counts are behind. When the browser itself signals the return (`online`), the outbox is replayed at once (seen: «Tersimpan» 0.8 s after reconnecting). The R1 design replays on mount and on `online` (`docs/audit/R1-ASSESSMENT-EVIDENCE-INTEGRITY-DESIGN.md:59`); option A came later and rules only «clear the notice and stop probing». The notice's own words promise «dikirim saat tersambung lagi». This predates the assistance change: the old 5 s check also set the page online without replaying. **Smallest proposal:** a recovery confirmed by the check replays the outbox, as `online` does (one line in the player: the check's recovery calls the same replay), with a browser walk of the unreachable case. **Optional with it:** cancel a question's pending first help check once its answer is acknowledged (it can no longer be due; today one check is still made if the learner stays 25 s). **Ruled 3 Oct (D-096): approved.** Built as one ticket (`b97c3b8`: one recovery path, `pulihkan`; no help check for a question answered on the page, `dijawabDiHalaman`; EFF-K01 red on the old player, green on the new; CI 37095898595 green, 33/33); walked again in the browser: run 37097216208, green, 10 PASS (row above).
 18. **D-093 operational-switch inventory: done 3 Oct, investigation only; four owner decisions (O1–O4) WAITING FOR OWNER.** Full note: `docs/coordination/design/D-093-OPERATIONAL-SWITCH-INVENTORY.md`. This was a static read of `main` `b8f2590`; no product, migration, staging data or production was touched.
     - **The audit architecture is sufficient.** `audit_log` is append-only and its `summary` can carry every D-093 field. No `audit_log` schema change is needed. The actor's role is recorded nowhere today (G1).
@@ -180,7 +180,7 @@ Gate 3 stays held; the coordinator does not merge it.
 22. **Gate 3 landed, 4 Oct (D-098).** Activation and password sign-in (BOB-26, DAISY-20), a single Uji Cepat no longer certifies (BOB-50, DAISY-39), the learner's certificate list opens each certificate (DAISY-40), «Kirim email uji» (BOB-51). Migrations renumbered to `20261112100000` and `20261113100000`. Local: 485 pass (7 app-route rows need a running server); plants bob26 8/8, bob50 4/4, bob24 14/14, wp8 19/19, r1 8/8, bob01 24/24. CI 37179821129 on `26185e6`: green, 35/35. Golden School walk: next.
 23. **A refused email is never called sent, 4 Oct (D-098(c), J1.9).** Before a code request is answered, PINTAR asks two things that do not depend on whether the address has an account: can it send now (its hourly limit, or the mail server refused in the last ten minutes) and was a code asked for this address too often (counted for every address). Either way the person is told no code was sent and how long to wait; otherwise the screen says PINTAR *is sending*, not that it has sent. The platform admin can look up what happened to an email on «Kirim email uji». Migration `20261114100000`. EMAILJUJUR-K01/L01 red on the old code, D01 red on the old schema, all green after; CI 37181536329 on `c108b6f`: green, 35/35. The old email-link fallback (Supabase's own mailer) is retired with Gate 4 (C14). Staging's four email settings: present (names only; environment facts run 37180843026). **Golden School walk: temporarily blocked by test-harness authentication** (the walk scripts sign staff in the pre-Gate-3 way; adapting them needs access the permission boundary refuses). Not a Gate 3 product failure.
 24. **A forgotten password is recovered by email, 4 Oct (Gate 4, BOB-27 + DAISY-21).** «Lupa password?» on the sign-in page opens `/masuk/lupa`: an email address or a username, then a code carried by PINTAR's own email, then a new password. Checking the code signs nobody in; it gives the browser a single-use, ten-minute recovery grant (httpOnly cookie, SHA-256 stored). The new password is written only through BOB-26's permit door (purpose RECOVERY), ends every session of the person, signs this browser in, and the owner is told by email after the answer. Every name is answered alike, after D-098(c)'s waits. The Supabase email-link fallback is off (C14). Migration `20261115100000`. BOB27-K01/S01 red on the old code, D01 red on the old schema, all green after; BOB27-A01 (the journey in a real browser) runs in CI only. CI 37182666266 on `b1e4d11`: green, 35/35.
-25. **Recovery by PINTAR ID + PIN, and a lost class card re-issued, 4 Oct (Gate 5, BOB-28 + DAISY-22, D-088(e)).** «Lupa password?» gains a PINTAR ID + PIN way in: the ladder is the typed ID's (3 wrong: 1 hour, then 4 hours, then suspended), so nobody's ID answers as a real one; the caller's address is counted too; a match gives Gate 4's grant and the new password goes through Gate 4's door. The owner and admin_gt@pintarselalu.com are emailed at each threshold and on a recovery (a person's ID only; never a secret); a security notice counts only under the GLOBAL send limit. An email recovery during a suspension restores PIN recovery, the old PIN stays dead and a new PIN is set on Akun saya; the platform admin's reset (Konfigurasi › Keamanan akun, with the security record) needs a reason, is audited and forces another new PIN. `/id/<ID>`, the card's QR page, is the same page for every ID and reads nothing. The school admin re-issues a lost or damaged class card on Aktivasi: a new number and PIN on the same account, the old card dead and its sessions ended, reason, actor and both numbers audited. Choices where the spec was silent: email recovery restores only a suspension (a lock expires by itself); no email for an ID nobody holds. Migration `20261116100000`. BOB28-K01/S01/D01 red on `b562cbf` and a 152-migration DB, green after; F17-L01 restated (a notice still goes when the address's hour is used up). CI 37185453776 failed BOB28-A02 only (the test asked for a recovery code by address within the minute of its activation code; D-098(c)'s pace rightly held it); fixed to ask by username. CI 37186314414 on `c0b2320`: green, 35/35. GS-21 (re-issue, email and PIN recovery) can now be walked.
+25. **Recovery by PINTAR ID + PIN, and a lost class card re-issued, 4 Oct (Gate 5, BOB-28 + DAISY-22, D-088(e)).** «Lupa password?» gains a PINTAR ID + PIN way in: the ladder is the typed ID's (3 wrong: 1 hour, then 4 hours, then suspended), so nobody's ID answers as a real one; the caller's address is counted too; a match gives Gate 4's grant and the new password goes through Gate 4's door. The owner and the platform security mailbox are emailed at each threshold and on a recovery (a person's ID only; never a secret); a security notice counts only under the GLOBAL send limit. An email recovery during a suspension restores PIN recovery, the old PIN stays dead and a new PIN is set on Akun saya; the platform admin's reset (Konfigurasi › Keamanan akun, with the security record) needs a reason, is audited and forces another new PIN. `/id/<ID>`, the card's QR page, is the same page for every ID and reads nothing. The school admin re-issues a lost or damaged class card on Aktivasi: a new number and PIN on the same account, the old card dead and its sessions ended, reason, actor and both numbers audited. Choices where the spec was silent: email recovery restores only a suspension (a lock expires by itself); no email for an ID nobody holds. Migration `20261116100000`. BOB28-K01/S01/D01 red on `b562cbf` and a 152-migration DB, green after; F17-L01 restated (a notice still goes when the address's hour is used up). CI 37185453776 failed BOB28-A02 only (the test asked for a recovery code by address within the minute of its activation code; D-098(c)'s pace rightly held it); fixed to ask by username. CI 37186314414 on `c0b2320`: green, 35/35. GS-21 (re-issue, email and PIN recovery) can now be walked.
 26. **A shared computer locks and resumes with the PIN, 4 Oct (Gate 6, BOB-29; IDENTITY-4.0 C4, C11, §7; D-085 T1; D-099).** Every staff session on a computer not declared personal, and every class-card session, locks after 5 minutes without activity; the same person's PIN resumes it (a card with its card PIN, checked as at sign-in); 3 wrong PINs end that session only; 60 minutes locked end it. The database enforces it: PostgREST's pre-request (`pintar_permintaan.periksa`) refuses a locked session's every request with 423 and an ended one's with 401, a refreshed token too; only the lock screen's two questions pass. The proxy sends a locked page to «PINTAR terkunci» and refuses any other request with 423. «Komputer siapa ini?» is asked once per browser of a staff person after set-up, «Komputer bersama» the default; «Komputer pribadi saya» keeps D-009's 7 days; class cards and personas are never asked. The inactivity clock is on every page (one clock across tabs, a warning at 4 minutes, a playing video counts, the server is locked before the screen moves). Akun saya gains «Komputer ini» and «Keluar dari semua perangkat». Nothing needs a phone (D-099, recorded today: SD/SMP students have no phone at school; the shared computer is the normal case). Choices where the spec was silent: class cards take the same 5 + 60 minutes; a staff account with no PIN yet (still activating) can only sign out from the lock screen; a staff browser's cookies live 60 minutes until it is declared personal. Migration `20261117100000`. BOB29-K01/S01 red on `e9ccfd6`, D01 red on the 153-migration DB, all green after; restated BOB05-K01/R01 (lifetime by mode), DAISY-18-DENGAR-01, the UX1 baselines (MOVED 153 → 154) and the route and surface inventories. CI 37240206642 on `5c4386f`: green, 35/35 (551 tests, BOB29-A01–A03 against the real stack). **Golden School:** GS-20 can now be walked; the walk scripts will meet «Komputer siapa ini?» on a staff browser's first page when they are next adapted (the walk stays blocked by test-harness authentication). Daisy's PINTAR Design System foundation study is in progress: prepare only, no propagation until approved.
 27. **An educator learns as a participant, never as a «Murid», 5 Oct (BOB-43 to BOB-47, DAISY-32 to DAISY-34; D-069, D-070; D-100(d) item 1).**
     - **Place.** A Bagian is made for the school's teaching or for educators' professional learning, once, in «Struktur sekolah». Its Tingkat and Kelas inherit the purpose; it never changes and nothing moves across it.
@@ -456,173 +456,28 @@ Gate 3 stays held; the coordinator does not merge it.
     - **Evidence kept:** the run's artifact `audit-production-posture` (14 days) holds `c12-sebelum.json` and `c12-sesudah.json` (the snapshot before and after) and every screen; the catalogue readings' md5 is the same before and after (`067a8c26f3b9…`).
     - **ENGINEERING COMPLETE is declared, 5 Oct (D-070(f): BOB-43 to BOB-47 landed, item 27; C-12 passed, this item).** Next, by the owner's order: #150, the backup and disaster-recovery review (mandatory before production, D-098(d)); UI/UX polish only on the owner's approval after it.
 
-36. **#150, the backup and disaster-recovery review, 5 Oct (owner's order after C-12; D-098(d)): examined, rehearsed on staging, reported. Production not read or touched; no product change.** The review: a document held in the restricted repository.
-    - **The examination.** The hosted architecture and every asset in it, what is and is not backed up, frequency and retention, RPO and RTO as configured, the recovery sequence, single points of failure, from the repository's record and Supabase's documentation.
-    - **The rehearsal** (`restore-rehearsal.yml`, read-only on staging, the backup discarded with the runner; runs 37377017030, 37377920733, 37378809242, 37379973507): Supabase's documented logical backup works (157 tables, 224–288 s, about 25 MB), but:
-      - Supabase's documented restore **fails outright** (a reserved role parameter; its single transaction restores nothing);
-      - tolerated, it restores **150 of 157 tables byte-identically** (all of PINTAR's data);
-      - it **drops PINTAR's three `auth.users` triggers** (the password-write guard among them), restored by a corrected step from the source's catalog (proven);
-      - it **opens every privilege**: all 137 `public` tables and views to `anon` and `authenticated`, all 490 functions to `anon` (280 internal), through the new project's default privileges; row security, policies and `launch-readiness.sql` (0 FAIL) do not see it;
-      - one function's definition loses its 11 column-0 comment lines (CLI rewriting; behaviour unchanged).
-    - **Also found.** Production has no off-platform copy (deleting a project deletes its backups); Storage (staging: 28 objects, 206 MB) is in no backup; the two durable secrets have no verified copy and the deploy workflow would re-mint them silently on a rebuilt Vercel project; no restore point before a production migration; no machine can read the backup list (staging token: HTTP 403); one person holds every account.
-    - **Proposed, not implemented:** G1–G10; G1, G2, G3 with G4, G5, G6 and G7 must close before production. Waiting on the owner. UI/UX polish not started.
-37. **#150 closing work, 6 Oct (owner's order: G1–G10, C-12's evidence standard): G5, G6, G7 and G10 built and proven; G8 recorded (D-103); G3/G4 designed; G1 partly established; G2 waits on the owner's dashboard.** CI 37387791073 on `0cc7db4`: 35/35, 579/579 (the run before it, 37386101891, was red on one contract test, F06-S04: four new `proves` texts named no artefact; restated). **Final CI on the complete candidate: 37390261594 on `683edd9`, 35/35, 579/579; the fixed watch re-verified on `main`, run 37391618155: green, the 403 reported as a note, no issue opened.** Evidence and verdict: a document held in the restricted repository Part I.
-    - **G5** (`b4bd543`): the production deploy decides each durable secret before writing anything: KEEP a verified value (its recorded fingerprint; the certificate key must open an issued seal), MINT only into a production with no card, no sealed certificate, no school and nobody beyond the first administrator, REFUSE everything else. DR-S01..S03.
-    - **G6** (`870fdac`): no production apply without a COMPLETED backup no older than 26 hours, recorded with the WAL archiver and the facts before the apply (artifact, 90 days). DR-S04, DR-S05. Until the production token may read backups, every production apply is refused.
-    - **G7** (`870fdac`): `launch-readiness.sql` 17 → 24 rows, the seven G7 rows pinned by name and checked on hosted staging first. DR-D01 plants the 5 Oct restore's drift and sees each one FAIL by name. **Two defects found:** the rehearsal counted `'| FAIL'` (no line has it) and read 0 whatever happened; two rows had pinned the anonymous surface at its first size and FAILed since `20261019100000` (restated).
-    - **G10** (`7ffbacc`): `production-watch.yml`, GET only, one self-closing issue, off until the owner sets `PINTAR_PRODUCTION_WATCH`. DR-S06.
-    - **The watch's first run found a defect in itself** (run 37389383812): the sign-in page answered 200, Auth was healthy and TLS had 77 days left, then the step died at the backup check, because `bash -e` ended it on `restore-point.mjs`'s exit before the expected 403 could be reported; no issue was opened. DR-S06 now executes the step under `bash -e` against a local stand-in: red (exit 1 after TLS, as in the run), green after `set +e` (`babafd5`).
-    - **Recovery verification rerun** (rehearsal 37389380945, `main` `6de0b9c`): staging's readiness **24 PASS, 0 FAIL**. The copy restored by Supabase's documented procedure: **7 FAIL**, each one restore drift named (anon's 490 functions and 138 relations, `authenticated`'s 280 extra functions and 223 table-right differences, 0 of 3 `auth.users` triggers, no `assets` bucket, `audit_log`'s 9 write grants); 6 FAIL after the corrected trigger step. No PINTAR data lost (150/157 tables identical; the rest Supabase's version tables and the bucket row lost to the rehearsal stack's older Storage). H4–H6 reproduced. No new defect.
-    - **Verdict: NOT PASS.** A (PINTAR's own controls) is built and proven; B (provider and owner actions) is not done: G2, G1 (and so G6's applies), G3/G4 with G5's escrow; G9 and G10 are open decisions.
-    - **Waiting on the owner:** G2's two dashboard actions; the production token's backup permission (G1, G6); G3/G4's decisions (a document held in the restricted repository); G9's people; G10's switch.
-    - **6 Oct rulings (D-104, D-105):** NOT PASS and the A/B distinction accepted; #150 gates PRODUCTION READY, not staging human acceptance. The review is corrected: G3/G4 are design only, and their implementation is not a condition of the current scope (a later owner ruling may set the intended-scale requirement). G1 Part 2 is on hold, with no credential change; G6 stays fail-closed. G1 Part 1 and G2 are approved as owner actions, with the recovery time measured as T0–T3. Instructions: a document held in the restricted repository.
-38. **#150 G1 Part 1 and G2, 6 Oct (D-105; owner actions, read-only verification).**
-    - **G1 Part 1 (owner screenshots):** production lists 7 scheduled physical backups (the latest 05 Oct 19:24:09 UTC, "Last backup 5 hours ago", none visibly failed, no status column); PITR not enabled; Storage objects not included. G1 Part 2 on hold.
-    - **G2:** "Restore to a New Project" from `pintar-staging` (backup 05 Oct 23:34:27 UTC) to `pintar-g2-rehearsal-DELETE-ME` (`rzphxkmbsunmedxmxwsz`).
-      - Timings: T0 00:48:02, T1 ≤00:51:39, T2 00:51:48, T3 00:56:05; **8 min 03 s** restore-to-verified, on the current staging dataset.
-      - Same as staging: all 157 tables byte-identical; schema, rights, owners, row security, policies, `auth.users` triggers, pre-request, audit protections, roles and settings identical; readiness **24/24 PASS**; nothing repaired.
-      - Not reproduced: API keys, and Auth settings (leaked-password protection off).
-      - Not verified: Storage files (metadata identical).
-      - The copy came up on Postgres 17.11.0.002 (staging 17.6.1.166).
-      - The copy was deleted by the owner; the deletion was confirmed at 01:05:56.
-    - **Second Eye:** "PINTAR's native Supabase database recovery path is proven at current staging scale… This does not establish production-scale RTO. Auth/platform configuration and actual Storage objects require separate reconstruction/recovery procedures."
-    - Evidence: a document held in the restricted repository.
-39. **#150 closure under D-106 and D-107, WP-A (B3), 6 Oct: the backups-read token's code built and proven; waiting for the owner's O2.**
-    - **Decided first (D-107):** revision 2 approved; D1–D8 decided (D8: no sealed plaintext copy); A7 recorded
-      (`pintar_backup`'s confidentiality risk, guarded in a document held in the restricted repository § A7).
-    - **Supabase's side (docs):** scoped tokens have a Database → Backups: Read permission, separate from API Keys,
-      Auth Config, Project Settings, Edge Function Secrets, Projects and Organizations.
-    - **Built (`e6cb045`):**
-      - G6, the watch and the facts job read the backups with C1 (`PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN`) only; the
-        deploy token left all three;
-      - the watch fails on a refused C1;
-      - `restore-point.mjs isolation` proves, with GET only, that C1 is refused seven probes. It fails closed.
-    - **Tests:** DR-S05 and DR-S06 restated, DR-S07 new: red on `d7f47f1`, green on `e6cb045`.
-    - **CI 37401454517 on `e6cb045`:** 35/35 jobs, 580/580 tests.
-    - **Next:** the owner's O2 (`docs/recovery/OWNER-INSTRUCTIONS-150.md`), then a `recovery-facts` run as the evidence.
-40. **#150 WP-B, 6 Oct: stopped for a ruling. Supabase's extension manager lets any database login create and drop allow-listed extensions.**
-    - **Approved (owner):** WP-B's code, migration 162 and its tests, against local and test stand-ins only, while O2 is
-      pending.
-    - **Measured on the local Supabase stack** (this container, and CI's), the same Postgres 17.6 image family as
-      hosted:
-      - the read-only profile (`pg_read_all_data` + BYPASSRLS, nothing else) makes all five dumps **byte-identical** to
-        `postgres`'s, so no further privilege is needed for a complete dump;
-      - it can execute none of PINTAR's 490 functions;
-      - staging's catalog, read-only, shows the same write paths.
-    - **Finding:** `supautils` performs CREATE and DROP of its allow-listed extensions as `supabase_admin` for **any**
-      login, even a bare one. So `pintar_backup` could create extensions (one test run really created `hstore` in
-      `public`; removed) and could drop `pgcrypto` or `uuid-ossp` with CASCADE (rolled back).
-    - **Tried and failed:** a `postgres`-owned event trigger does not stop it.
-    - **Record:** a document held in the restricted repository § A7.
-    - Nothing hosted was changed; migration 162 was applied to the local stack only and is **not** on `main` (a push to
-      `main` that touches `supabase/migrations/` applies it to staging, through `staging.yml`).
-41. **#150 WP-B, 6 Oct: the independent backup, its logical restore and the escrow, built and proven against local stand-ins (D-107, D-108).**
-    - **Ruled first (D-108):** A + B. The `supautils` extension residual is recorded in canonical wording, with
-      compensating controls 1-9; the readiness deviation approved; a provider question for Supabase; C rejected.
-    - **Built** on the branch `claude/awesome-rubin-bqxp6p` at `9133ffc`, **not on `main`** (its migration 162 would
-      reach staging through `staging.yml`):
-      - `pintar_backup`;
-      - `scripts/recovery/` (backup, restore, escrow, drill, credential, S3);
-      - the AWS template;
-      - six workflows (all `main` only, all schedules off);
-      - the deploy no longer mints.
-    - **Found and fixed on the way:**
-      - the CLI's schema filter deletes comment lines inside function bodies (the 5 Oct finding): the bundle keeps them,
-        so a restored definition is byte-identical;
-      - `acl.sql` must restore column rights after table rights.
-    - **Tests:** DR-S08, S09, S10, S11, S14, S15, D02 new, and DR-S02 restated. All were red on `80b7f10` and are
-      green now. The logical path restores into an empty Supabase stack with 0 differences, every Storage file's hash,
-      the extension baseline and readiness, in 3 s on CI.
-    - **CI 37409454539 on `9133ffc`:** 35/35 jobs, 587/587 tests.
-    - **Nothing hosted:** no AWS, no real credential, no key, no escrow, no hosted apply.
-    - **Next, the owner's:** authorise migration 162 for staging (the landing), then O3-O7
-      (`OWNER-INSTRUCTIONS-150.md`, prepared). O2 (C1) is still open.
+36. **Operational resilience work, 5 Oct.** Status is held in the restricted repository.
 
-42. **#150 WP-B accepted and D-109 built in, 6 Oct; migration 162 authorised for hosted STAGING only.**
-    - **D-109 in the code:** production bundles, the escrow and a mint go to R1 and R2, never R1 alone, and are refused
-      before anything is read until two separate custodians have each proven possession (`docs/recovery/custody.json`,
-      both still unproven); the success record carries the bundle's share of the 5 GiB single upload, warned of from
-      80 % (its own backup-size issue) and refused above it.
-    - **Staging's backup path, checked read only before any backup credential exists:** `staging-backup-path.yml`
-      (`scripts/recovery/path-check.mjs`): the session pooler only where Supabase's own configuration and staging's
-      apply agree, `verify-full`, the backup's snapshot shared through the pooler, and `pintar_backup`'s profile
-      against the proven local one (`docs/recovery/pintar-backup-profile.expected`).
-    - **Tests:** DR-S09, S10, S11, S14 restated and DR-S16 new, red on `d1e5664` and green now (local 54/54).
-      **CI 37412506567 on `cc2307e`: 35/35.**
-    - **Staging before the apply (read only, Supabase connector):** 161 migrations, no `pintar_backup`, the extensions
-      equal to the baseline, no test-harness schema, PostgreSQL 17.6.
-    - **Landed on `main` with this record;** `staging.yml` is dispatched next to apply migration 162 to staging; then
-      the read-only verification. Production untouched.
+37. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
 
-43. **#150 migration 162 on hosted staging, 6 Oct (D-109(a)): applied and verified read only; the path check stopped
-    at the pooler, as ruled.**
-    - **Applied:** `staging.yml` run 37414019844 on `main` `29337de`: migrations before 161, after 162 (last
-      `20261125100000`), equal to the repository. The migration's own assertions (ADR-0014) ran on staging and passed,
-      or the apply would have failed. Production untouched; nothing else was dispatched.
-    - **The catalog, read only (Supabase connector):** `pintar_backup`'s profile on staging, printed by
-      `scripts/recovery/backup-profile.sql`, **equals the proven local profile on all 16 lines**
-      (`docs/recovery/pintar-backup-profile.expected`): LOGIN, BYPASSRLS, INHERIT, nothing else; the five defaults;
-      member of `pg_read_all_data` alone, without admin; nobody can become it; owns nothing; named in no grant;
-      creates nowhere; writes nothing; advances no sequence; executes no SECURITY DEFINER and no PINTAR function;
-      reads every backup table. Extensions equal staging's baseline; no test-harness schema. No password exists for
-      it (C2 is O6), so nobody can sign in as it.
-    - **The path check (`staging-backup-path.yml` run 37414154468): stopped at step 1.** Supabase refused staging's
-      access token the pooler configuration (`/v1/projects/{ref}/config/database/pooler`: HTTP 403). The endpoint is
-      therefore **not resolved and not guessed** (D-109(a)); `verify-full`, the shared snapshot and the profile
-      through the pooler did not run. **Waiting for the owner's dashboard value** (staging project → Connect → Session
-      pooler: host, port, user).
+38. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
 
-44. **#150 Second-Eye checkpoint, 6 Oct (D-111): GREEN to proceed from engineering proof into owner-controlled
-    infrastructure setup; not PASS, not PRODUCTION READY.**
-    - Reviewed: `docs/recovery/EVIDENCE-INDEX-150.md` (every ruling D-103 to D-110 traced to code, tests and hosted
-      evidence; the consistency check fixed four stale statements: the owner-action table, the 5 Oct design note, the
-      closure plan's status of migration 162, and J8.7).
-    - **Ruled:** no interim R1-only production escrow (D-109(c) stands). Before O3: the staging pooler proof with the
-      dashboard's value, and C1 `ISOLATED` (O2). Every first use of real infrastructure is a stop point.
-    - **CI on the way:** 37415061854 on `c13589f` was 34/35: DR-D02's empty stack could not bind port 55322 (inside
-      Linux's ephemeral range, held on the runner). The test now takes free ports below that range; reproduced red
-      and green locally with the port held. **Rerun 37416489180 on `df7c170`: 35/35**; landed on `main` (D-111(h)).
+39. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
 
-45. **#150 WP-C.1, 6 Oct: the reconstruction runbook and its tooling, built and proven against stand-ins (D-107(a)
-    order; D-111(g)).**
-    - **The runbook** `docs/recovery/RUNBOOK-NATIVE-RESTORE.md`: nine steps (restore to a new project; new credentials;
-      repoint; Auth and email re-applied and read back; files put back; durable secrets kept or recovered; redeploy;
-      verify; reopen), each with who, the tool, its check and when to stop; B8's sentence mapped clause by clause; the
-      rehearsal (O8) on a copy of staging, never production.
-    - **One guarded record** of the projects the workflows point at (`docs/recovery/projects.json`): 29 workflows name
-      production's reference, 23 staging's, 2 carry production's public key; `scripts/recovery/repoint.mjs` keeps them
-      equal (`check`), moves an environment in one reviewed rewrite with its decision (`apply`), and verifies the live
-      project before anything is written (`verify`).
-    - **The Auth read-back** (`scripts/recovery/auth-state.mjs`): the declared sign-in and email settings, read back
-      field by field anywhere; written only to a rehearsal copy (staging and production keep their own workflows).
-    - **Files after a native restore:** `restore-bundle.mjs --files-only` puts back each file whose row the restored
-      database holds, by hash, and names rows the bundle has no file for.
-    - **Tests:** DR-S12 and DR-S13 new, DR-D02 restated: red on `178e915`, green on `f49280e` (CI 37421222152, 35/35 jobs,
-      590 tests passed). **Not built yet (WP-C.2):** the
-      rehearsal's one-off preview deployment and its functional checks (3 items PENDING in the runbook, counted by
-      DR-S13).
-46. **#150 WP-C.2, 6 Oct: the rehearsal's workflow and the functional checks, built and proven against stand-ins and the
-    running app (D-107(a) order; D-111(g); D-113).**
-    - **D-113 (owner):** the card check re-issues a learner's card, so it runs on a rehearsal copy only; after a real
-      production recovery the card path is proven by `CARD_PEPPER`'s recorded fingerprint (step 6) with the rehearsal's
-      check, and the first real card sign-in after reopening is recorded; no test identity is ever made in production.
-    - **The functional checks** `scripts/recovery/functional.mjs`, through the application's own routes as a browser would:
-      F1 a staff sign-in; F2 a card re-issued as damaged and signed in (rehearsal only); F3 a certificate BERLAKU by its
-      token (the app recomputes the seal with its own key); F4 a file signed by the app and served with the bundle's
-      SHA-256. `certificate` runs F3 alone, with no sign-in and no write, for production's step 8.
-    - **The rehearsal** `.github/workflows/recovery-rehearsal.yml` (dispatch only, `main`, `staging-recovery-drill`):
-      `preflight` (read only: the copy and C10 guarded, staging's Vercel project read for preview protection and for
-      the card and certificate values reaching a preview, the secrets present by name), `reconstruct` (facts equal and
-      readiness 24/24, the copy's keys, Auth applied and read back, files put back from the staging bundle, a one-off
-      preview of staging's Vercel project aimed at the copy, F1–F4 through it), `teardown` (the preview removed and
-      confirmed). Its guards are `scripts/recovery/rehearsal.mjs`. No Vercel setting changes; where one would be needed
-      (a protected preview, a value not reaching previews) the run stops for the owner.
-    - **Tests:** DR-S17 and DR-D03 new; DR-S11 (C5 and C8 also in the rehearsal, in their own environment) and DR-S13
-      (nothing left PENDING; the rehearsal's workflow tied to its steps) restated: red on `f707464`, green on `9631bf6`
-      (CI 37425505226, 35/35, 592 tests passed). The
-      runbook's three PENDING items are cleared; owner instructions O8 written (prepared, not yet to be done).
-    - **Not done:** the hosted rehearsal (O8), after WP-B's first staging bundle. Every part of it is a first use of real
-      infrastructure (EVIDENCE-INDEX §6).
+40. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
+41. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
+42. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
+43. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
+44. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
+45. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
+46. **Operational resilience work, 6 Oct.** Status is held in the restricted repository.
+
 47. **4.0 release checklist, 6 Oct: the open rows re-checked, and three certificate and hint fixes landed (v2.6).**
     - Every row not PASS re-read against `main` (code, manifest, this log, the audit and the staging walk); P0 PASS 76 → 77
       (X-09), NO-GO stands on media (out of scope, D-050), capacity (the owner's compute decision, D-089), the release-day rows
