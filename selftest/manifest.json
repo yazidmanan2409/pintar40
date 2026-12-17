@@ -9823,6 +9823,11 @@
       "id": "S2A-B03",
       "runner": "static",
       "proves": "AR-79 S2a (Sharon's rolling review RV-3), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed; four plants are each red"
+    },
+    {
+      "id": "S2A-W01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Daisy's ARS2A words), selftest/s2a-kata.test.ts reads the copy table src/lib/hle.ts (the 21 texts, Indonesian and English: \u00abMenunggu Anda\u00bb and the English counts written after their noun, in the waiting list, the collection lines, the promotion screens, the maintenance stop and the key-correction notice) and finds each exactly the expected text; no English text counts a noun by a bracketed plural; three plants are each red"
     }
   ]
 }

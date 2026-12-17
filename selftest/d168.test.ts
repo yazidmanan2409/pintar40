@@ -249,7 +249,7 @@ export const d168Tests: SelfTest[] = [
       const ke = (x: string, arah: string, n: number) => tombol(x, arah).includes(`href="/x?hal=${n}"`);
       c.expect(mati(p1, "sebelum") && ke(p1, "sesudah", 2), "page 1 hides «Sebelumnya» (or links it) or does not link onward");
       c.expect(ke(p2, "sebelum", 1) && ke(p2, "sesudah", 3) && /Menampilkan 21–40 laporan/.test(teks(p2)), `page 2: ${teks(p2)}`);
-      c.expect(/Showing 41–45 laporan/.test(teks(p3en)) && /Page 3\b/.test(teks(p3en)) && mati(p3en, "sesudah") && /Previous/.test(p3en), `the last page in English: ${teks(p3en)}`);
+      c.expect(/Showing 41–45 in the list of laporan/.test(teks(p3en)) /* RESTATED, S2a: Daisy's ARS2A English for the collection line */ && /Page 3\b/.test(teks(p3en)) && mati(p3en, "sesudah") && /Previous/.test(p3en), `the last page in English: ${teks(p3en)}`);
       // RESTATED FOR E3 #12 (Daisy): a single page keeps the one grammar — «Halaman 1», both moves disabled
       c.expect(/Menampilkan 1–20 laporan/.test(teks(satu)) && mati(satu, "sebelum") && mati(satu, "sesudah"), `a one-page list: ${teks(satu)}`);
       c.expect(/Menampilkan 1–1 dari 1 laporan/.test(teks(satuTotal)) && /Halaman 1 dari 1/.test(teks(satuTotal)) && mati(satuTotal, "sebelum") && mati(satuTotal, "sesudah"), `a one-page list with its total: ${teks(satuTotal)}`);
