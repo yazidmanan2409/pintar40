@@ -10,7 +10,7 @@
  *            (WIB for the platform or several schools: zonaPemeliharaan), checked as a real calendar moment here (Sharon 23:58Z (1)).
  */
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 
@@ -52,13 +52,33 @@ export const KUNCI_ALAMAT: Record<string, (v: string) => boolean> = {
   jenis: (v) => v === "ubah" || v === "akhiri", k_kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), k_hasil: (v) => v === "setuju" || v === "tolak",
 };
 
+
+/** the closed sets behind three keys (Sharon's RV-5): the sections Konfigurasi's actions answer to, the origins its forms name, and a row's uuid; read from the source, so a lowercase word is not enough */
+export function kunciTertutup(root: string): Record<string, (v: string) => boolean> {
+  const bagian = new Set<string>();
+  const asal = new Set<string>();
+  const baca = (f: string) => readFileSync(join(root, f), "utf8");
+  for (const m of baca("src/lib/bagian-konfigurasi.ts").matchAll(/"([a-z][a-z0-9-]*)"/g)) bagian.add(m[1]!);
+  const jalan = (d: string, fn: (f: string, t: string) => void) => {
+    for (const n of readdirSync(join(root, d))) {
+      const p = `${d}/${n}`;
+      if (statSync(join(root, p)).isDirectory()) jalan(p, fn); else if (/\.tsx?$/.test(n)) fn(p, baca(p));
+    }
+  };
+  jalan("src/app/konfigurasi", (_f, t) => {
+    for (const m of t.matchAll(/\b(?:back|queryHasil)\("([a-z][a-z0-9-]*)"/g)) bagian.add(m[1]!);
+    for (const m of t.matchAll(/name="asal" value="([a-z][a-z0-9-]*)"/g)) asal.add(m[1]!);
+  });
+  return { ...KUNCI_ALAMAT, bagian: (v) => bagian.has(v), asal: (v) => asal.has(v), baris: (v) => UUID.test(v) };
+}
+
 /** the problems of a set of addresses, as text */
-export function periksaAlamat(h: Array<{ aksi: string; kasus: string; alamat: string }>): string[] {
+export function periksaAlamat(h: Array<{ aksi: string; kasus: string; alamat: string }>, kunci: Record<string, (v: string) => boolean> = KUNCI_ALAMAT): string[] {
   const salah: string[] = [];
   for (const x of h) {
     if (x.alamat.includes(CANARY) || decodeURIComponent(x.alamat).includes(CANARY)) salah.push(`${x.aksi} (${x.kasus}): the canary is in the address ${x.alamat.slice(0, 100)}`);
     for (const [k, v] of new URL(x.alamat, "http://x").searchParams) {
-      const ok = KUNCI_ALAMAT[k];
+      const ok = kunci[k];
       if (!ok) salah.push(`${x.aksi}: the address carries the key «${k}», which is not on the list`);
       else if (!ok(v)) salah.push(`${x.aksi}: «${k}» holds a value outside its shape (${v.slice(0, 30)})`);
     }
@@ -214,12 +234,18 @@ export const s2aAlamatTests: SelfTest[] = [
       for (const wajib of ["jadwalkanPemeliharaanAction", "perpanjangPemeliharaanAction", "terbitkanPengumumanAction", "ubahPemeliharaanAction", "hentikanSekarangAction", "tarikPengumumanAction", "tetapkanBatasAction", "grantRoleAction"]) {
         c.expect([...aksiDilihat].some((a) => a.endsWith(`:${wajib}`)), `the run never reached ${wajib}`);
       }
-      const nyata = periksaAlamat(h);
+      const kunci = kunciTertutup(repoRoot);
+      const nyata = periksaAlamat(h, kunci);
       c.expect(nyata.length === 0, nyata.slice(0, 8).join("; "));
       if (nyata.length > 0) return c.verdict("");
       const sampel = h[0]!;
       const sisip = (a: string, kv: string) => (a.includes("#") ? a.replace("#", `&${kv}#`) : `${a}&${kv}`);
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, `x=${CANARY}`) }]).length > 0, "plant not caught: a canary under an unknown key");
+      // Sharon's RV-5: a lowercase typed word under one of the three keys that were once any lowercase word
+      for (const k of ["bagian", "asal", "baris"]) {
+        const bersih = sampel.alamat.replace(new RegExp(`([?&])${k}=[^&#]*&?`), "$1");
+        c.expect(periksaAlamat([{ ...sampel, alamat: sisip(bersih, `${k}=kanariketik`) }], kunci).length > 0, `plant not caught: a lowercase typed word under «${k}»`);
+      }
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "pm_pesan=halo") }]).length > 0, "plant not caught: the old free-text key pm_pesan");
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "sampai=2027-02-31") }]).length > 0, "plant not caught: a date that is not a real date");
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, `kn_d=${Buffer.from(JSON.stringify([[U(1), "Sari Dewi"]])).toString("base64url")}`) }]).length > 0, "plant not caught: a name inside the promotion decisions");
