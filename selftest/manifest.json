@@ -9898,6 +9898,16 @@
       "id": "D1-T02",
       "runner": "static",
       "proves": "AR-79 D1 F0 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the file docs/post-4.1/d1/TOKENS.md and compares it with what scripts/dev/token-tabel.mjs prints from the :root block of the source src/app/globals.css (every existing token with its value and, for a colour, its measured contrast on both grounds): they are equal; plants: a colour value changed, a spacing value changed and a token added in globals.css each move the generated table, so the file would differ and the test would be red"
+    },
+    {
+      "id": "D1-A01",
+      "runner": "static",
+      "proves": "AR-79 D1 (owner's condition 2, spec §7a), selftest/d1-catatan.test.ts reads the source of every file under src (more than three hundred): no review class name (catatan, nomor, catatan-kolom, catatan-peninjau, catatan-baris, as whole class tokens), no rendered badge string (CATATAN or BARU as an element's whole text), no tag «Baru», no review attribute and no import from docs/design; eleven plants (one for each marker, the tag in markup and in built JavaScript) are each red and six controls stay green (the dictionary key names hasil.delta.BARU_PEMETAAN and BARU_PENGUASAAN, ordinary copy «Baru 1 dari 1 murid» and «Catatan peninjau», the product's own pin-catatan class, the route catatan-masuk, a variable named catatan)"
+    },
+    {
+      "id": "D1-A02",
+      "runner": "static",
+      "proves": "AR-79 D1 (owner's condition 2, spec §7a), selftest/d1-catatan.test.ts reads the built output (.next/static and .next/server/app, the compiled bundle of the working tree): the same markers, none found, and the dictionary key name BARU_PEMETAAN IS in the built JavaScript and does not fire the scan (the control is a real one); the same eleven plants are red and six controls green"
     }
   ]
 }
