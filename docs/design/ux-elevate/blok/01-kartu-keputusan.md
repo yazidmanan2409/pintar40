@@ -4,6 +4,8 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
+*Seen 17 Dec (final review, `04-FINAL-RECOMMENDATIONS.md`):* «Tidak ada yang menunggu keputusan Anda.» is drawn as the plain empty line, only after a read that succeeded: as specified. The admin's rows are still `config.menunggu.*` under «Yang menunggu» (R8).
+
 ## Says, Words, Reads aloud as
 *(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 
@@ -31,6 +33,7 @@
 - **Place.** Desktop 1280: right column, top, «Menunggu Anda» above the teal card, 12px apart; the teal card is drawn only when there is a suggestion or a next step. Phone 390: directly under the headline, full width, same order.
 - **Empty.** «Menunggu Anda» after a successful empty read: one plain line at body size, no card, no border.
 - **Every role, the admin included** (Bob): the admin's «Aktivasi akun · n menunggu» and «Perpindahan · n permintaan» are «Menunggu Anda» rows above the next-step card.
+  - *Open, found 17 Dec when reading the code:* on main the admin's waiting rows are not this block's keys. They are `config.menunggu.*` fragments (count first, e.g. «orang menunggu akun di Aktivasi», «pendataan menunggu persetujuan Anda di Pendataan», «murid belum punya kelas…», «paket menunggu tindakan atau tinjauan Anda di Studio») under the label «Yang menunggu»; «Perpindahan · n permintaan» has no such key. **Settled by Daisy (17 Dec, v1.1): new block-style keys** (`menunggu.admin.aktivasi`, `.pendataan`, `.tanpa_kelas`, `.studio`, `.perpindahan`), retiring the `config.menunggu.*` fragments; the leader's count line becomes the one key `menunggu.pimpinan.keputusan`.
 - **Drawn on:** concepts 02, 03, 04, 05, 06, 07.
 
 ## Guarantees
@@ -44,7 +47,7 @@
 - **One card name per meaning.** `[unit]` The card's label comes from one of three values («Menunggu Anda», «Layak dikerjakan lebih dulu», «Langkah berikutnya»). A page cannot pass in its own label.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim; her v1 record cb47a94c says these lines stand as written, read 17 Dec)*
 
 Daisy's nevers confirmed: a waiting decision before any suggestion; «PINTAR mengusulkan, manusia memutuskan» never under «Menunggu Anda» rows; the empty line only after a successful empty read.
 Never:

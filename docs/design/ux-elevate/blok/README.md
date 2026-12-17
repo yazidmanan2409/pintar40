@@ -8,6 +8,8 @@ First five (they appear on almost every board): 01 Kartu keputusan · 02 Kotak d
 
 *OBSERVATION (7 December):* a line copied verbatim from a reviewer carries its source commit, because a later ruling can supersede it. Sharon's first «Never» lines (949b0d20) predated option A, and copying them as they stood copied text she had already replaced (8d7e472a). Before a block page is settled, each copied line is re-pulled from its source.
 
+**Final recommendations (17 Dec):** [`../04-FINAL-RECOMMENDATIONS.md`](../04-FINAL-RECOMMENDATIONS.md) (language, ranked recommendations, adoption plan with sizes, owner decisions; captures in `../final/`). **Adoption plan (v1 draft, 17 Dec):** [ADOPTION-PLAN.md](ADOPTION-PLAN.md): block → shared component → order → the one test per guarantee, and the short list of what is still open.
+
 Drawings: the concept boards in `../konsep/` show each block at 1280 and 390; each page lists where.
 
 ## Guarantees: design once, build once, verify once
@@ -34,6 +36,8 @@ Every block guarantees:
 10. **Reading order is the order a person reads the block.** `[component]` The sentence comes first. A figure is read with its unit, then its label («73 persen. Tes A, versi 2, selesai 3 Agu – 12 Nov 2026»). A line that belongs to a row is the next thing read after that row; it is never a tooltip and never announced as an alert. Only a real failure is announced as an alert. *(Daisy)*
 11. **Decorative marks are hidden from assistive technology** `[component]` and never repeat the sentence: the chevron, dots, bars and threshold marks. A group of dots or a bar has one name, the summary sentence, not one announcement per dot. *(Daisy)*
 
+12. **Counts read right at 0, 1 and many in English** `[unit]` *(Daisy, 17 Dec; PROPOSAL)*. The number follows its label («Students: 3», «Handed in: 26 of 28»), so no sentence has a singular branch; Indonesian has no plural and keeps its form. The test fills each count key at 0, 1 and many (real counts, not one example).
+
 Each block page lists only what its block adds.
 
-**Images (17 Dec):** the rendered PNG sheets and `blok-gambar.png` are not on main (9 MB of images, no product use). They are kept on branch `claude/hopeful-turing-43hvpr` at `d7a9366e`; the HTML files here draw the same boards and do not need them. Names of the form `PINTAR-0n-….png` below, and `blok-gambar.png` on the block pages, refer to those kept images.
+**Images (17 Dec):** the rendered PNG sheets and `blok-gambar.png` are not on main (9 MB of images, no product use). They are kept on branch `claude/hopeful-turing-43hvpr` at `d7a9366e`; the HTML files here draw the same boards and do not need them. Names of the form `PINTAR-0n-….png` below, and `blok-gambar.png` on the block pages, refer to those kept images. The 17 Dec captures of the running product (`final/`) are on branch `claude/design-final` at `c9c2fcc2`.

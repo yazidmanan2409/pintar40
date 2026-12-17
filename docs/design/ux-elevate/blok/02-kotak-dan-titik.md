@@ -4,6 +4,8 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
+*Seen 17 Dec:* the teacher's class page draws participation as text inside a status row («0/3 mengumpulkan»), not as this block; adoption is S3a (R1). The block's dots were not seen on a live screen (the seeded world has too little evidence).
+
 ## Says, Words, Reads aloud as
 *(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 
@@ -15,7 +17,7 @@
 | **Square with a number** | One question (Studio), with its own state | The state is a word as well as a mark («ada catatan Anda») | Each square is a control named «Soal 3, ada catatan Anda»; ≥44 px |
 | **Dot** | One learner (a teacher's view) | «26 dari 28 sudah mengumpulkan» | The row's sentence is the name; the dots are decorative; never named |
 
-- **Rule:** *a number inside a square = one question; no number = a tally.* One dot is always one learner; above the threshold (12) a thin bar with its threshold mark replaces dots. Never dots on a leader's page.
+- **Rule:** *a number inside a square = one question; no number = a tally.* One dot is always one learner; above the threshold (12) **on a phone** a thin bar with its threshold mark replaces dots; at 1280 the dots stay (Daisy, 17 Dec). Never dots on a leader's page.
 - **Colour:** fill is reserved for «answered correctly» (the learner's result) and for «has submitted» (the dot). It carries no judgement of a person.
 - **Never:** see Sharon's section below (position and band only, class minimum, never named, never on a leader's page).
 
@@ -38,7 +40,7 @@
 - **320.** `[browser]` The squares wrap and the strip never scrolls sideways.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim; her v1 record cb47a94c says these lines stand as written, read 17 Dec)*
 
 Daisy's nevers confirmed: dots never on a leader's page; fill from the left; a dot never named.
 Never:

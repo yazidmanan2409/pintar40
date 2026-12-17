@@ -15,4 +15,4 @@ Each image is rendered from the HTML file of the same number, with `pintar.css`.
 | 06 Studio | `06-studio.html` | `PINTAR-06-studio.png` |
 | 07 320 px and English | `07-varian.html` | `PINTAR-07-varian.png` |
 
-**Images (17 Dec):** the rendered PNG sheets and `blok-gambar.png` are not on main (9 MB of images, no product use). They are kept on branch `claude/hopeful-turing-43hvpr` at `d7a9366e`; the HTML files here draw the same boards and do not need them. Names of the form `PINTAR-0n-….png` below, and `blok-gambar.png` on the block pages, refer to those kept images.
+**Images (17 Dec):** the rendered PNG sheets and `blok-gambar.png` are not on main (9 MB of images, no product use). They are kept on branch `claude/hopeful-turing-43hvpr` at `d7a9366e`; the HTML files here draw the same boards and do not need them. Names of the form `PINTAR-0n-….png` below, and `blok-gambar.png` on the block pages, refer to those kept images. The 17 Dec captures of the running product (`final/`) are on branch `claude/design-final` at `c9c2fcc2`.

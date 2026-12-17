@@ -4,6 +4,8 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
+*Seen 17 Dec:* not seen on a live screen: the seeded world holds no result page with a figure. Judged from the code and the boards only.
+
 ## Says, Words, Reads aloud as
 *(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 
@@ -37,7 +39,7 @@
 - **320.** `[browser]` The rows wrap, and each row is at least 44 px if it is ever made interactive.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim; her v1 record cb47a94c says these lines stand as written, read 17 Dec)*
 
 Daisy's nevers confirmed: «Target tercapai» retired; no mention of which question; the unmet explanation open by default.
 Corrected: «no mention of how many questions» is too broad beside block 2's «5 dari 6 soal dijawab tepat». The rule is: **a certifying sitting discloses counts only, never which question; and the must-be-right gate is a yes/no (never how many required questions were missed).** Please say it that way.

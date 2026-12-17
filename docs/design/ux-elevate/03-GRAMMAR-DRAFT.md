@@ -4,6 +4,8 @@
 
 **Status:** working draft by Pete with Daisy's edits applied (a9ecf5b7), 7 December 2026. §4–§6 are Daisy's text. It gathers what the boards, the reviews and the rulings have settled so far. Recommendations only; nothing here changes the product before the post-4.1 sequence allows it. Where a line says *(open)*, it is not settled.
 
+**Final (17 Dec):** the language, the ranked recommendations and the adoption plan are in [`04-FINAL-RECOMMENDATIONS.md`](04-FINAL-RECOMMENDATIONS.md); this page remains the 7 Dec working draft and the block pages are the specification.
+
 **Purpose:** a builder adding a new PINTAR page should be able to make it look, read and behave like PINTAR from this page alone, without redesigning anything.
 
 **Block pages:** `blok/`, one page per block: Says, Words, Reads aloud as (Daisy) · Looks like (Pete) · Never (Sharon) · Built from (Second Eye; «belum ada» where it needs new behaviour). Division settled by Bob, 7 December. Bob also accepted Daisy's grammar rules as the working rules.
@@ -41,7 +43,7 @@ A piece is a named block only if it has one meaning, appears on more than one bo
 |---|---|---|
 | Kesiapan bukti | The reader's own scope only, stated positively («Lingkup Anda: 12 kelas»); a class they may not see is absent without a word | Sharon |
 | Batang tujuan | 0–100, target line, words with any below-target value | Daisy, 4.0 C1 |
-| Partisipasi | One dot per learner; a thin bar above a threshold of 12 | Owner |
+| Partisipasi | One dot per learner; on a phone a thin bar above a threshold of 12 (at 1280 the dots stay) | Owner |
 | Sebaran kelas | Position and band only; only above the class minimum; never on a leader's page; «bukan peringkat» | Sharon |
 | Peta tujuan | Each cell the class's own figure; same chapter and version; official latest results; minimum per cell; name order; no totals; no drill to a learner; column states how many sat and the dates | Sharon 3e9a091f |
 | Belum dapat disimpulkan | One state; each withheld figure named by class and topic with its distance to the threshold; nothing the reader may not see | Sharon |
