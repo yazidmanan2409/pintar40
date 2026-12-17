@@ -1,0 +1,7 @@
+# PR #98 (the design text): confidentiality PASS @ 691d0e494 (the one confirmation received)
+
+Given 07:42Z 17 Dec 2026. Head 691d0e494c615b18ec0207d65d463f23dcc0255b, base main f66752ac (no base move). Supersedes the PASS-with-one-confirmation at a4bd135d (it lapsed with the head move). Read: only the diff a4bd135d..691d0e494: two files (block 03: 9 lines, block 04: 3 lines), pointers and strike-throughs.
+- Identifier scan, credentials, emails, URLs, model/AI identifiers, restricted material: none in the added lines.
+- The confirmation: Pete states the nine names in the concept mocks are invented by the design lane (the mocks' header says invented data only), one also a synthetic audit-world persona, and he knows of no real person with these names (not checked against an external source). Accepted: synthetic by construction; nothing more can be verified here.
+- Block 03 pointer: the owner's phrase, item 7 (e731eab2) and addendum 2a928987e named; «Belum dapat dibaca» struck through (not deleted) and replaced. Not blocking, a nit: the pointer's «a class reads the phrase then today's sentence» is the educator's own class report; the addendum clause in the same pointer says a leader's class cell is the phrase alone, so the two read together are right; adding «(the educator's own class)» would remove the doubt.
+Not a merge approval: Bob merges after a fresh check. Lapses on any head or base move.

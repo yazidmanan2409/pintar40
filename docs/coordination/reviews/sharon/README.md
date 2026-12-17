@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **D1 spec re-read** @ 87c82a5ff: S1 to S6 all written in; acceptable to hand to Second Eye | 87c82a5ff | D1-SPEC-REVIEW-87c82a5f.md |
+| 2026-12-17 | **PR #98 (the design text) confidentiality: PASS** @ 691d0e494 (diff a4bd135d..691d0e494 only: pointers and strike-throughs in blocks 03 and 04; names confirmed invented) | 691d0e494 | PR98-CONFIDENTIALITY-PASS-691d0e49.md |
 | 2026-12-17 | **The three live cases @ 8b3e5189d: verdict of 9c6abc286 carries (PASS except F3); open point 1 answered live: the 10-murid row is «moved»; S2b: the leader list is cut at eight rows (slice(0, 8) in NilaiLaporan), withheld rows print learner counts** | 8b3e5189d | TIGA-KASUS-NEVER-CHECK-8b3e5189.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS except one ruling that is not mine (F3: subgroup counts at school level)** @ 9c6abc286 (F2, F4 closed; class participants figure for a Dekan stays out unless item 2 is amended a second time) | 9c6abc286 | TIGA-KASUS-NEVER-CHECK-9c6abc28.md |
 | 2026-12-17 | **The three live cases, second look: NOT YET PASS** @ 989066c40 (F1 closed; F2 counts per class, F3 subgroup counts, F4 Dekan pair open; reasons «class» and «moved» may be named in aggregate under four conditions) | 989066c40 | TIGA-KASUS-NEVER-CHECK-989066c4.md |
