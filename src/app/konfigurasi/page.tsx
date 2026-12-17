@@ -4,6 +4,8 @@ import Link from "next/link";
 import Kosong from "@/components/Kosong";
 import TandaTautan from "@/components/TandaTautan";
 import BarisTautan from "@/components/blok/BarisTautan";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import type { BarisMenunggu } from "@/lib/menunggu";
 import Ikon from "@/components/Ikon";
 import { t, format, allKeys, hariIniSekolah, type HleEvent } from "@/lib/hle";
 import { zonaSekolah, zonaSekolahBanyak } from "@/lib/zona-sekolah";
@@ -687,12 +689,17 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
         .then(({ data, error }) => (error ? [] : ((data ?? []) as Pemberitahuan[]).filter((n) => !n.selesai || n.tinjauan_sertifikat.length === 0)))
     : [];
   const zonaPemberitahuan = pemberitahuan.length > 0 ? await zonaSekolah(supabase, satuSekolah) : null;
+  // D2: the administrator's five waiting kinds are rows of the one decision card (MenungguAnda), counted here as they always were; the key-correction notices below stay their own lines
+  const tabelAdmin = [
+    { jenis: "impor", n: nImpor, href: "/pendataan" },
+    { jenis: "akun", n: nAkun, href: "/aktivasi" },
+    { jenis: "kelas", n: nTanpaKelas, href: "/konfigurasi/pindah#tempatkan" },
+    { jenis: "studio", n: nStudio, href: "/studio" },
+    { jenis: "kesempatan", n: nKesempatan, href: "/konfigurasi/kesempatan" },
+  ] as const;
+  const barisAdmin: BarisMenunggu[] = tabelAdmin.filter((b) => b.n > 0).map((b) => ({ jenis: b.jenis, n: b.n, tertua: null, lingkup: null }));
+  const tautanAdmin = Object.fromEntries(tabelAdmin.map((b) => [b.jenis, b.href])) as Partial<Record<(typeof tabelAdmin)[number]["jenis"], string>>;
   const menunggu: Array<{ k: string; href: string; kunci: HleEvent; n: number; alasan?: HleEvent; teks?: string }> = [
-    { k: "impor", href: "/pendataan", kunci: "config.menunggu.pendataan" as HleEvent, n: nImpor, alasan: "config.menunggu.alasan.pendataan" as HleEvent },
-    { k: "akun", href: "/aktivasi", kunci: "config.menunggu.aktivasi" as HleEvent, n: nAkun },
-    { k: "kelas", href: "/konfigurasi/pindah#tempatkan", kunci: "config.menunggu.tanpa_kelas" as HleEvent, n: nTanpaKelas },
-    { k: "studio", href: "/studio", kunci: "config.menunggu.studio" as HleEvent, n: nStudio },
-    { k: "kesempatan", href: "/konfigurasi/kesempatan", kunci: "kesempatan.menunggu" as HleEvent, n: nKesempatan },
     ...pemberitahuan.map((n) => ({
       k: `koreksi_kunci-${n.pemberitahuan}`, href: n.tinjauan_menunggu > 0 ? "/konfigurasi/sertifikat#ditinjau" : "",
       kunci: "config.koreksi_kunci.pemberitahuan" as HleEvent, n: n.jumlah_sesi + n.jumlah_dilewati,
@@ -909,24 +916,31 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
       {bagianIni === null ? <div className="mt-4"><PeranSayaBerakhir locale={locale} /></div> : null}
 
 
+      {/* D2: «Menunggu Anda», the one decision card, with the administrator's five waiting kinds as its rows (each a count and a place, a link where a page serves it);
+          the reason under «pendataan» and the account reasons (D-195) stay under their rows, in their own words; nothing waits, nothing is drawn (kosong={false}) */}
+      {bagianIni === null && barisAdmin.length > 0 ? (
+        <div className="mt-6" data-menunggu="">
+          <MenungguAnda baris={barisAdmin} locale={locale} persona="staff" kosong={false} tautan={tautanAdmin}
+            bawah={{
+              impor: <p className="pin-meta">{s("config.menunggu.alasan.pendataan")}</p>,
+              akun: alasanAkun.length > 0 ? (
+                /* D-195: why each cannot sign in yet, and the one thing that resolves it */
+                <ul className="pin-meta" data-menunggu-alasan="">
+                  {alasanAkun.map((x) => (
+                    <li key={x.k} data-alasan={x.k}><span className="pin-num">{x.n}</span> {s(x.kunci)}</li>
+                  ))}
+                </ul>
+              ) : null,
+            }} />
+        </div>
+      ) : null}
+      {/* C1w (§C1·N2): a key correction's notice is its own sentence, linked to «Sedang ditinjau» while any waits (unchanged) */}
       {bagianIni === null && menunggu.length > 0 ? (
-        <section className={`mt-6 ${card}`} aria-labelledby="pin-menunggu" data-menunggu="">
-          <h2 id="pin-menunggu" className="font-medium">{s("config.menunggu.judul")}</h2>
-          <ul className="mt-2 grid gap-1 text-sm">
+        <section className={`mt-6 ${card}`} aria-label={s("menunggu.judul")} data-menunggu-pemberitahuan="">
+          <ul className="grid gap-1 text-sm">
             {menunggu.map((m) => (
               <li key={m.k} data-menunggu-jenis={m.k}>
-                {/* C1w (§C1·N2): a key correction's notice is its own sentence, linked to «Sedang ditinjau» while any waits */}
-                {m.teks ? (m.href ? <Link className="pin-tautan" href={m.href}>{m.teks}</Link> : <span>{m.teks}</span>) : (
-                <Link className="pin-tautan" href={m.href}><span className="pin-num">{m.n}</span> {s(m.kunci)}</Link>)}
-                {m.alasan ? <p className="pin-meta">{s(m.alasan)}</p> : null}
-                {/* D-195(2): why each cannot sign in yet, and the one thing that resolves it */}
-                {m.k === "akun" && alasanAkun.length > 0 ? (
-                  <ul className="pin-meta" data-menunggu-alasan="">
-                    {alasanAkun.map((x) => (
-                      <li key={x.k} data-alasan={x.k}><span className="pin-num">{x.n}</span> {s(x.kunci)}</li>
-                    ))}
-                  </ul>
-                ) : null}
+                {m.href ? <Link className="pin-tautan" href={m.href}>{m.teks}</Link> : <span>{m.teks}</span>}
               </li>
             ))}
           </ul>

@@ -198,10 +198,11 @@ export const b4Tests: SelfTest[] = [
         "Studio's waiting packages are not studio_home's own counts");
       c.expect(/\.filter\(\(m\) => m\.n > 0\)/.test(konf) && /\{bagianIni === null && menunggu\.length > 0 \? \(/.test(konf) && /<Link className="pin-tautan" href=\{m\.href\}>/.test(konf),
         "the landing shows an empty count, or a count that does not open where it is done");
-      for (const k of ["judul", "pendataan", "aktivasi", "studio"]) {
+      // RESTATED, D2: the landing's sentences are the card's: menunggu.judul and the four menunggu.admin.* keys (Daisy). Old: config.menunggu.judul, .pendataan, .aktivasi, .studio (retired).
+      for (const k of ["menunggu.judul", "menunggu.admin.pendataan", "menunggu.admin.aktivasi", "menunggu.admin.studio"]) {
         for (const locale of ["id", "en"] as const) {
-          const kata = t(`config.menunggu.${k}` as HleEvent, "staff", { locale });
-          c.expect(!!kata && !kata.startsWith("config."), `config.menunggu.${k} has no sentence in ${locale}`);
+          const kata = t(k as HleEvent, "staff", { locale });
+          c.expect(!!kata && !kata.startsWith("menunggu."), `${k} has no sentence in ${locale}`);
         }
       }
       return c.verdict("Konfigurasi's landing shows what waits (UX-33), each counted by the database under the reader's row security and only "
@@ -218,9 +219,11 @@ export const b4Tests: SelfTest[] = [
       const konf = kode(baca(ctx.repoRoot, "src/app/konfigurasi/page.tsx"));
       c.expect(/rpc\("persons_awaiting_account", \{\}, \{ count: "exact", head: true \}\)\.eq\("institution_id", satuSekolah\)\.eq\("boleh_kartu", true\)/.test(konf)
         && /n: Math\.max\(0, nAkun - nMurid\)/.test(konf), "the people waiting are not split by the database's own card rule (boleh_kartu), counted not listed");
-      c.expect(/m\.k === "akun" && alasanAkun\.length > 0 \?/.test(konf) && /data-alasan=\{x\.k\}/.test(konf) && /\{ k: "akun", href: "\/aktivasi"/.test(konf),
+      // RESTATED, D2: the administrator's rows are the one card's (MenungguAnda), the reasons its `bawah` lines. Old: m.k === "akun" && alasanAkun.length > 0, { k: "akun", href: "/aktivasi" },
+      // alasan: "config.menunggu.alasan.pendataan". New: the same three facts in the card's shape (the reasons under their rows, the count opens Aktivasi, the import has its reason).
+      c.expect(/akun: alasanAkun\.length > 0 \?/.test(konf) && /data-alasan=\{x\.k\}/.test(konf) && /\{ jenis: "akun", n: nAkun, href: "\/aktivasi" \}/.test(konf),
         "the reasons are not drawn under the account count, or the count no longer opens Aktivasi");
-      c.expect(/alasan: "config\.menunggu\.alasan\.pendataan"/.test(konf), "the import waiting is not given its reason");
+      c.expect(/impor: <p className="pin-meta">\{s\("config\.menunggu\.alasan\.pendataan"\)\}<\/p>/.test(konf), "the import waiting is not given its reason");
       // no competing dashboard: no new administration route
       const ada = (p: string) => { try { return statSync(join(ctx.repoRoot, p)).isDirectory(); } catch { return false; } };
       c.expect(!ada("src/app/administrasi") && !ada("src/app/konfigurasi/menunggu") && !ada("src/app/admin"), "a separate administration dashboard exists");

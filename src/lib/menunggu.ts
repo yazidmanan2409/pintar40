@@ -27,10 +27,22 @@ export type Jenis = (typeof JENIS)[number];
  * are the teacher's rows on /mengajar and are not drawn here, so they must not be in the headline either.
  */
 export const JENIS_PIMPINAN = ["ulang", "keputusan", "koreksi", "integritas"] as const satisfies readonly Jenis[];
-export type BarisMenunggu = { jenis: Jenis; n: number; tertua: string | null; lingkup: string | null };
+/**
+ * D2: the administrator's own waiting kinds on /konfigurasi, counted by the page itself (not by menunggu_saya), drawn by the same card. They keep the
+ * names they had on the page («impor», «akun», «kelas», «studio», «kesempatan»), so a hook or a test that named a row still finds it.
+ */
+export const JENIS_ADMIN = ["impor", "akun", "kelas", "studio", "kesempatan"] as const;
+export type JenisAdmin = (typeof JENIS_ADMIN)[number];
+export type BarisMenunggu = { jenis: Jenis | JenisAdmin; n: number; tertua: string | null; lingkup: string | null };
 
 /** The sentence of each kind (Daisy, ARD-KATA); `{n}` stands for the count. */
-export const KUNCI: Record<Jenis, HleEvent> = {
+export const KUNCI: Record<Jenis | JenisAdmin, HleEvent> = {
+  impor: "menunggu.admin.pendataan",
+  akun: "menunggu.admin.aktivasi",
+  kelas: "menunggu.admin.tanpa_kelas",
+  studio: "menunggu.admin.studio",
+  // an existing row with its existing words (A1): a count-first fragment, so the count is put before it
+  kesempatan: "kesempatan.menunggu",
   lepas: "menunggu.guru.lepas",
   lanjut: "menunggu.guru.lanjut",
   ulang: "menunggu.pimpinan.ulang",
@@ -73,12 +85,12 @@ export async function menungguSaya(): Promise<BarisMenunggu[] | null> {
 }
 
 /** The rows of the kinds a surface draws (all of them when it names none); a failed reading has none. */
-export function untuk(baris: BarisMenunggu[] | null, jenis?: readonly Jenis[]): BarisMenunggu[] {
+export function untuk(baris: BarisMenunggu[] | null, jenis?: readonly (Jenis | JenisAdmin)[]): BarisMenunggu[] {
   return (baris ?? []).filter((b) => !jenis || jenis.includes(b.jenis));
 }
 
 /** The sum of the counts, over the kinds a surface draws (every kind when it names none). */
-export function jumlah(baris: BarisMenunggu[] | null, jenis?: readonly Jenis[]): number {
+export function jumlah(baris: BarisMenunggu[] | null, jenis?: readonly (Jenis | JenisAdmin)[]): number {
   return untuk(baris, jenis).reduce((n, b) => n + b.n, 0);
 }
 
@@ -87,13 +99,16 @@ export function jumlah(baris: BarisMenunggu[] | null, jenis?: readonly Jenis[]):
  * reading says nothing at all, and a surface that has other waiting things of its own (the Studio's buckets) says its own
  * line only when this and those are both nothing.
  */
-export function garisKosong(baris: BarisMenunggu[] | null, jenis?: readonly Jenis[]): boolean {
+export function garisKosong(baris: BarisMenunggu[] | null, jenis?: readonly (Jenis | JenisAdmin)[]): boolean {
   return baris !== null && untuk(baris, jenis).length === 0;
 }
 
 /** One row's sentence: the kind's words with the count in them, singular in English («1 student»). */
 export function kalimat(b: Pick<BarisMenunggu, "jenis" | "n"> & Partial<BarisMenunggu>, s: (k: HleEvent) => string, locale: Locale): string {
-  return format.tunggal(isi(s(KUNCI[b.jenis]), { n: format.number(b.n, locale) }), locale);
+  const kata = s(KUNCI[b.jenis]);
+  const n = format.number(b.n, locale);
+  // the attempts row keeps its existing words, a fragment that follows its count; every other kind's key holds its own count
+  return format.tunggal(b.jenis === "kesempatan" ? `${n} ${kata}` : isi(kata, { n }), locale);
 }
 
 /**

@@ -8,6 +8,9 @@
  *   D2-U03  one card name per meaning: the card takes no label of its own (its heading is the one key menunggu.judul)
  *   D2-U04  a row is a count and a place: its sentence holds the count and no name, id or reason; every route is a fixed path or anchor
  *   D2-U05  the headline sums exactly the kinds the block draws (/pimpinan passes ONE list to its count and to the block)
+ *   D2-U06  counts at 1 and many, ID and EN, for the keys D2 adds or changes: the number once, the English agreement-free (the number after its label), no bracketed plural
+ *   D2-K01  the administrator's waiting kinds are rows of the one card on /konfigurasi (the old count-first block is gone), each a count and a place, the reasons under their rows
+ *   D2-K02  the retired fragments are gone from the dictionary and the page («Yang menunggu», config.menunggu.* sentences, pimpinan.menunggu.satu and .banyak)
  *   D2-U07  the block is one landmark region named by its heading (or by a label where the page's own line says it), and each row's name is its own sentence
  */
 import { readFileSync } from "node:fs";
@@ -79,14 +82,14 @@ export const d2KartuTests: SelfTest[] = [
         lihat(sf);
         return hasil;
       };
-      const BOLEH = new Set(["baris", "locale", "persona", "jenis", "kosong", "tautan", "judulSebagai", "tanpaJudul"]);
+      const BOLEH = new Set(["baris", "locale", "persona", "jenis", "kosong", "tautan", "bawah", "judulSebagai", "tanpaJudul"]);
       const lebih = (props: string[]) => props.filter((x) => !BOLEH.has(x)).map((x) => `card: D2-U03: the card takes a prop «${x}» of its own (a page may not pass its own label)`);
       const ada = nama(sumber);
       c.expect(ada.length >= 6, `the card's props could not be read (${ada.join(",")})`);
       c.expect(lebih(ada).length === 0, lebih(ada).join("; "));
       c.expect(/s\("menunggu\.judul"\)/.test(sumber) && !/judul\s*[?]?:\s*string/.test(sumber), "the card's label is not the one key menunggu.judul");
       tolak(c, "a page passing a custom label (a `judul` prop added)", lebih(nama(sumber.replace("tanpaJudul?: boolean;", "tanpaJudul?: boolean; judul?: string;"))), /takes a prop «judul»/);
-      return c.verdict("reads the source of the card with the TypeScript compiler API: its props are exactly baris, locale, persona, jenis, kosong, tautan, judulSebagai and tanpaJudul, none of them a label, and the label drawn is the one key menunggu.judul; a plant (a `judul` prop added so a page could pass its own label) is red");
+      return c.verdict("reads the source of the card with the TypeScript compiler API: its props are exactly baris, locale, persona, jenis, kosong, tautan, bawah (what a row says under its sentence), judulSebagai and tanpaJudul, none of them a label, and the label drawn is the one key menunggu.judul; a plant (a `judul` prop added so a page could pass its own label) is red");
     },
   },
   {
@@ -139,6 +142,77 @@ export const d2KartuTests: SelfTest[] = [
       const jp = /JENIS_PIMPINAN = \[([^\]]*)\]/.exec(lib)?.[1] ?? "";
       c.expect(!/lepas|lanjut/.test(jp), `the leader's kinds hold the teacher's («${jp}»)`);
       return c.verdict("reads the source of /pimpinan: the count above the block sums exactly the kinds the block draws (one list, JENIS_PIMPINAN, passed to both) and that list holds none of the teacher's kinds (held sittings, continue requests); plants: a headline summing every kind and a block drawing every kind are each red");
+    },
+  },
+  {
+    id: "D2-U06", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const render = muat(repoRoot, {}, KARTU);
+      const SAMA = { tertua: null, lingkup: null };
+      const kunci: Array<[string, string, string]> = [["impor", "menunggu.admin.pendataan", "Imports waiting for your go-ahead in Pendataan"], ["akun", "menunggu.admin.aktivasi", "People waiting for an account in Aktivasi"], ["kelas", "menunggu.admin.tanpa_kelas", "Students without a class, to place under Pindah kelas"], ["studio", "menunggu.admin.studio", "Packages waiting for your action or review in Studio"], ["keputusan", "menunggu.pimpinan.keputusan", "Management decisions waiting for you"]];
+      const periksa = (html: string, bahasa: string, n: number, jenis: string, label: string): string[] => {
+        const m: string[] = [];
+        const li = (html.match(new RegExp(`<li[^>]*data-menunggu-jenis="${jenis}"[^>]*>[\\s\\S]*?</li>`)) ?? [""])[0];
+        const teks = li.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+        if ((teks.match(new RegExp(`\\b${n}\\b`, "g")) ?? []).length !== 1) m.push(`card: D2-U06: «${teks}» (${bahasa}, ${n}) does not hold the number exactly once`);
+        if (/\([a-z]*s\)|\(es\)/.test(teks)) m.push(`card: D2-U06: «${teks}» (${bahasa}) holds a bracketed plural`);
+        if (bahasa === "en" && teks !== `${label}: ${n}`) m.push(`card: D2-U06: the English «${teks}» is not «${label}: ${n}» (agreement-free, the number after its label)`);
+        return m;
+      };
+      for (const bahasa of ["id", "en"]) for (const n of [1, 5, 25]) {
+        const baris = kunci.map(([j]) => ({ jenis: j, n, ...SAMA }));
+        const html = render({ baris, locale: bahasa, persona: "staff" }, "");
+        for (const [j, , label] of kunci) { const h = periksa(html, bahasa, n, j, label); c.expect(h.length === 0, h.join("; ")); }
+      }
+      tolak(c, "a bracketed plural in an English admin sentence", periksa(`<li data-menunggu-jenis="akun">People(s) waiting for an account in Aktivasi: 1</li>`, "en", 1, "akun", "People waiting for an account in Aktivasi"), /bracketed plural/);
+      tolak(c, "the count after the noun in one language only (an English sentence that puts the number first)", periksa(`<li data-menunggu-jenis="akun">1 people waiting for an account in Aktivasi</li>`, "en", 1, "akun", "People waiting for an account in Aktivasi"), /agreement-free/);
+      return c.verdict("renders the real card (its source compiled and run in a child process) to rendered markup in Indonesian and English with the keys D2 adds or changes (the four administrator kinds and the leader's decisions) at counts 1, 5 and 25: the number is in the sentence exactly once, the English reads «<label>: <n>» (agreement-free, the number after its label, no singular or plural branch), no bracketed plural; plants (a bracketed plural, a number put before the noun in English) are each red");
+    },
+  },
+  {
+    id: "D2-K01", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const sumber = baca(repoRoot, "src/app/konfigurasi/page.tsx");
+      const periksa = (src: string) => {
+        const m: string[] = [];
+        if (!/<MenungguAnda baris=\{barisAdmin\}[^>]*kosong=\{false\}[^>]*tautan=\{tautanAdmin\}/.test(src)) m.push("page: D2-K01: the administrator's waiting kinds are not drawn by the one card (MenungguAnda baris={barisAdmin} … kosong={false} … tautan={tautanAdmin})");
+        if (/config\.menunggu\.(?:judul|pendataan|aktivasi|tanpa_kelas|studio)/.test(src)) m.push("page: D2-K01: a retired config.menunggu fragment is still read by the page");
+        if (/s\(m\.kunci\)|<span className="pin-num">\{m\.n\}<\/span> \{s\(m\.kunci\)\}/.test(src)) m.push("page: D2-K01: the old count-first row is still drawn");
+        for (const k of ["impor", "akun", "kelas", "studio", "kesempatan"]) if (!new RegExp(`jenis: "${k}", n: \\w+, href: "`).test(src)) m.push(`page: D2-K01: the kind «${k}» is not a row of the card`);
+        if (!/config\.menunggu\.alasan\.pendataan/.test(src) || !/data-menunggu-alasan=""/.test(src) || !/data-alasan=\{x\.k\}/.test(src)) m.push("page: D2-K01: the reason under «pendataan» or the account reasons (D-195) are gone from under their rows");
+        for (const [k, h] of [["impor", "/pendataan"], ["akun", "/aktivasi"], ["kelas", "/konfigurasi/pindah#tempatkan"], ["studio", "/studio"], ["kesempatan", "/konfigurasi/kesempatan"]]) if (!src.includes(`jenis: "${k}", n: `) || !new RegExp(`jenis: "${k}", n: \\w+, href: "${h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(src)) m.push(`page: D2-K01: the destination of «${k}» is not ${h}, where it opened before`);
+        return m;
+      };
+      c.expect(periksa(sumber).length === 0, periksa(sumber).join("; "));
+      tolak(c, "the old block back (a retired fragment read)", periksa(sumber + '\nconst x = s("config.menunggu.aktivasi");'), /retired config\.menunggu fragment/);
+      tolak(c, "a kind dropped from the card", periksa(sumber.replace('{ jenis: "studio", n: nStudio, href: "/studio" },', "")), /«studio» is not a row of the card/);
+      tolak(c, "a destination changed", periksa(sumber.replace('jenis: "akun", n: nAkun, href: "/aktivasi"', 'jenis: "akun", n: nAkun, href: "/aktivasi/lain"')), /destination of «akun» is not/);
+      tolak(c, "the reasons dropped", periksa(sumber.replace('data-menunggu-alasan=""', "")), /reasons \(D-195\) are gone/);
+      const render = muat(repoRoot, {}, KARTU);
+      const html = render({ baris: [{ jenis: "impor", n: 2, tertua: null, lingkup: null }, { jenis: "akun", n: 3, tertua: null, lingkup: null }, { jenis: "kesempatan", n: 1, tertua: null, lingkup: null }], locale: "id", persona: "staff", kosong: false,
+        tautan: { impor: "/pendataan", akun: "/aktivasi", kesempatan: "/konfigurasi/kesempatan" } }, "");
+      c.expect(/data-menunggu-jenis="impor"[^>]*data-n="2"[\s\S]*2 pendataan menunggu persetujuan Anda di Pendataan/.test(html) && /3 orang menunggu akun di Aktivasi/.test(html) && /1 permintaan kesempatan tambahan menunggu persetujuan/.test(html), `the card does not draw the administrator's kinds in their words: ${html.slice(0, 300)}`);
+      c.expect(/href="\/konfigurasi\/kesempatan"/.test(html) && /href="\/pendataan"/.test(html), "the administrator's rows do not open where they did");
+      return c.verdict("reads the source of /konfigurasi: the administrator's five kinds (impor, akun, kelas, studio, kesempatan) are rows of the one card (MenungguAnda, kosong={false} so nothing waits draws nothing), keep their destinations, the pendataan reason and the account reasons (D-195) stay under their rows, and no retired fragment is read; renders the real card with three of the kinds: the sentences are the new keys' (and the attempts row's existing words), each a link to its page; plants (a retired fragment back, a kind dropped, a destination changed, the reasons dropped) are each red");
+    },
+  },
+  {
+    id: "D2-K02", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const hle = baca(repoRoot, "src/lib/hle.ts");
+      const RETIRED = ["config.menunggu.judul", "config.menunggu.pendataan", "config.menunggu.aktivasi", "config.menunggu.tanpa_kelas", "config.menunggu.studio", "pimpinan.menunggu.satu", "pimpinan.menunggu.banyak"];
+      const ada = (src: string) => RETIRED.filter((k) => src.includes(`"${k}"`)).map((k) => `dictionary: D2-K02: the retired key «${k}» is still in the dictionary`);
+      c.expect(ada(hle).length === 0, ada(hle).join("; "));
+      for (const k of ["config.menunggu.alasan.kartu", "config.menunggu.alasan.email", "config.menunggu.alasan.pendataan", "kesempatan.menunggu", "menunggu.kosong", "menunggu.judul"]) c.expect(hle.includes(`"${k}": {`), `the key «${k}» (kept, unchanged) is gone`);
+      for (const k of ["menunggu.admin.aktivasi", "menunggu.admin.pendataan", "menunggu.admin.tanpa_kelas", "menunggu.admin.studio"]) c.expect(new RegExp(`"${k.replace(/\./g, "\\.")}": \\{ default: "\\{n\\}[^"]*", en: "[^"]*: \\{n\\}" \\}`).test(hle), `the key «${k}» is not Daisy's shape (the number first in Indonesian, the number after its label in English)`);
+      c.expect(!/"menunggu\.admin\.perpindahan"/.test(hle), "the key menunggu.admin.perpindahan exists: «Perpindahan» is not in D2 (no row, no read)");
+      tolak(c, "a retired key back in the dictionary", ada(hle + '\n  "config.menunggu.judul": { default: "x", en: "y" },'), /retired key/);
+      const pim = baca(repoRoot, "src/app/pimpinan/page.tsx");
+      c.expect(/s\("menunggu\.pimpinan\.keputusan"\)/.test(pim) && !/pimpinan\.menunggu\.(?:satu|banyak)/.test(pim), "/pimpinan's count line is not the one key menunggu.pimpinan.keputusan");
+      return c.verdict("reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: its count line is the one key menunggu.pimpinan.keputusan; a plant (a retired key back) is red");
     },
   },
   {

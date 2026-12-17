@@ -189,7 +189,6 @@ export type HleEvent =
   // learner's screen would be the system telling a child to wait.
   | "pimpinan.eyebrow" | "pimpinan.judul" | "pimpinan.batas" | "pimpinan.urutan"
   | "pimpinan.memutuskan" | "pimpinan.ditolak" | "laporan.ditolak" | "config.persiapan.murid.tanpa_kelas" | "laporan.sekolah.perhatian_banyak" | "laporan.sekolah.ranah_tertahan_semua.murid.satu" | "laporan.sekolah.ranah_tertahan_semua.murid.banyak" | "laporan.sekolah.ranah_tertahan_semua.kelas.satu" | "laporan.sekolah.ranah_tertahan_semua.kelas.banyak" | "laporan.sekolah.ranah_tertahan.murid.satu" | "laporan.sekolah.ranah_tertahan.murid.banyak" | "laporan.sekolah.ranah_tertahan.kelas.satu" | "laporan.sekolah.ranah_tertahan.kelas.banyak" | "laporan.sekolah.angkatan_belum.pindah" | "laporan.sekolah.ranah_tertahan.pindah.satu" | "laporan.sekolah.ranah_tertahan.pindah.banyak" | "laporan.sekolah.ranah_tertahan_semua.pindah.satu" | "laporan.sekolah.ranah_tertahan_semua.pindah.banyak" | "laporan.sekolah.angkatan_belum.murid" | "laporan.sekolah.angkatan_belum.kelas" | "laporan.sekolah.angkatan_tak_tercatat" | "laporan.bab.dasar" | "laporan.bab.belum" | "laporan.bab.murid" | "metrik.bab.label" | "metrik.bab.arti"
-  | "pimpinan.menunggu.satu" | "pimpinan.menunggu.banyak"
   | "pimpinan.menunggu.judul" | "pimpinan.perlu_diketahui" | "pimpinan.perlu_diketahui.sub"
   | "pimpinan.lingkup.judul" | "pimpinan.lingkup.pilih" | "pimpinan.lingkup.kosong"
   | "pimpinan.lingkup.semua" | "pimpinan.buka.simpul"
@@ -1090,12 +1089,7 @@ export type HleEvent =
   | "auth.signed_out"
   | "auth.not_yet"
   | "config.title"
-  | "config.menunggu.judul"
-  | "config.menunggu.pendataan"
-  | "config.menunggu.aktivasi"
-  | "config.menunggu.tanpa_kelas"
   | "belajar.tanpa_kelas"
-  | "config.menunggu.studio"
   | "config.section.system"
   | "config.section.intelligence"
   | "laporan.templat.judul"
@@ -2555,6 +2549,7 @@ export type HleEvent =
   | "menunggu.judul" | "menunggu.kosong"
   | "menunggu.guru.lepas" | "menunggu.guru.lanjut"
   | "menunggu.pimpinan.keputusan" | "menunggu.pimpinan.ulang"
+  | "menunggu.admin.aktivasi" | "menunggu.admin.pendataan" | "menunggu.admin.tanpa_kelas" | "menunggu.admin.studio"
   | "menunggu.koreksi" | "menunggu.integritas"
   | "mengajar.berjalan.dibuka" | "mengajar.berjalan.ditutup" | "mengajar.berjalan.tanpa_tutup"
   | "mengajar.layak.kelas_baru"
@@ -4030,8 +4025,6 @@ const table: Table = {
 
   // A TRUTHFUL NOTHING. An empty queue is a real and good answer, not a failure
   // and not an empty container explaining that it is empty.
-  "pimpinan.menunggu.satu": { default: "Satu keputusan menunggu Anda.", en: "One decision is waiting for you." },
-  "pimpinan.menunggu.banyak": { default: "keputusan menunggu Anda.", en: "decisions are waiting for you." },
   "pimpinan.menunggu.judul": { default: "Keputusan", en: "Decisions" },
   "pimpinan.perlu_diketahui": { default: "Perlu diketahui", en: "Worth knowing" },
   // R10 from the approved design, said on the page: an item here has no buttons,
@@ -5343,15 +5336,10 @@ const table: Table = {
   "config.kelompok.staf": { default: "Staf dan akses", en: "Staff and access" },
   "config.kelompok.laporan": { default: "Laporan dan templat", en: "Reports and templates" },
   "config.kelompok.dukungan": { default: "Dukungan", en: "Support" },
-  "config.menunggu.judul": { default: "Menunggu Anda", en: "Waiting for you" },
-  "config.menunggu.pendataan": { default: "pendataan menunggu persetujuan Anda di Pendataan", en: "imports waiting for your go-ahead in Pendataan" },
-  "config.menunggu.aktivasi": { default: "orang menunggu akun di Aktivasi", en: "people waiting for an account in Aktivasi" },
-  "config.menunggu.tanpa_kelas": { default: "murid belum punya kelas: masukkan ke kelas di Pindah kelas", en: "students without a class: place them in a class under Pindah kelas" },
   "belajar.tanpa_kelas": { default: "Anda belum masuk kelas mana pun, jadi belum ada materi untuk Anda. Admin sekolah Anda dapat memasukkan Anda ke kelas.", en: "You are not in any class yet, so there is no material for you. Your school administrator can place you in a class." },
   "config.menunggu.alasan.kartu": { default: "murid: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus.", en: "students: make class cards in Aktivasi, for one class or several at once." },
   "config.menunggu.alasan.email": { default: "guru dan staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.", en: "teachers and staff: activate them with email in Aktivasi; class cards are for students only. The person then asks for their own activation code." },
   "config.menunggu.alasan.pendataan": { default: "Orang di dalamnya belum bisa dibuatkan akun sampai pendataannya disetujui.", en: "No account can be made for the people in it until the import is approved." },
-  "config.menunggu.studio": { default: "paket menunggu tindakan atau tinjauan Anda di Studio", en: "packages waiting for your action or review in Studio" },
   "config.section.system": { default: "Sistem & Konfigurasi", en: "System & Configuration" },
   "config.section.intelligence": { default: "Inteligensi & Laporan", en: "Intelligence & Reports" },
   "laporan.templat.judul": { default: "Templat laporan", en: "Report templates" },
@@ -8240,7 +8228,12 @@ const table: Table = {
   "menunggu.kosong": { default: "Tidak ada yang menunggu keputusan Anda.", en: "Nothing is waiting on your decision." },
   "menunggu.guru.lepas": { default: "{n} pengerjaan ditahan, menunggu keputusan Anda", en: "{n} held sittings waiting for your decision" },
   "menunggu.guru.lanjut": { default: "{n} murid meminta izin melanjutkan", en: "{n} students asking to continue" },
-  "menunggu.pimpinan.keputusan": { default: "{n} keputusan pimpinan menunggu Anda", en: "{n} management decisions waiting for you" },
+  "menunggu.pimpinan.keputusan": { default: "{n} keputusan pimpinan menunggu Anda", en: "Management decisions waiting for you: {n}" },
+  // D2 (Daisy, 17 Dec, BLOK-DAISY §G): the administrator's waiting rows as the card's own sentences; the number follows its label in English (agreement-free, no plural branch)
+  "menunggu.admin.aktivasi": { default: "{n} orang menunggu akun di Aktivasi", en: "People waiting for an account in Aktivasi: {n}" },
+  "menunggu.admin.pendataan": { default: "{n} pendataan menunggu persetujuan Anda di Pendataan", en: "Imports waiting for your go-ahead in Pendataan: {n}" },
+  "menunggu.admin.tanpa_kelas": { default: "{n} murid belum punya kelas: masukkan di Pindah kelas", en: "Students without a class, to place under Pindah kelas: {n}" },
+  "menunggu.admin.studio": { default: "{n} paket menunggu tindakan atau tinjauan Anda di Studio", en: "Packages waiting for your action or review in Studio: {n}" },
   "menunggu.pimpinan.ulang": { default: "{n} permintaan kesempatan tambahan menunggu persetujuan Anda", en: "{n} requests for an extra attempt waiting for your approval" },
   "menunggu.koreksi": { default: "{n} perbaikan kunci menunggu konfirmasi Anda", en: "{n} key corrections waiting for your confirmation" },
   "menunggu.integritas": { default: "{n} catatan integritas menunggu tinjauan Anda", en: "{n} integrity notes waiting for your review" },

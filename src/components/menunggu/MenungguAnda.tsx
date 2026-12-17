@@ -1,6 +1,7 @@
 import BarisTautan from "@/components/blok/BarisTautan";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
-import { kalimat, untuk, type BarisMenunggu, type Jenis } from "@/lib/menunggu";
+import type { ReactNode } from "react";
+import { kalimat, untuk, type BarisMenunggu, type Jenis, type JenisAdmin } from "@/lib/menunggu";
 
 /**
  * AR-D (C-4): «MENUNGGU ANDA», the one block, drawn the same on every surface that owns a decision.
@@ -20,14 +21,16 @@ import { kalimat, untuk, type BarisMenunggu, type Jenis } from "@/lib/menunggu";
  *    a row without one is text, with no link look.
  */
 export default function MenungguAnda({
-  baris, locale, persona = "educator", jenis, kosong = true, tautan, judulSebagai = "h2", tanpaJudul = false,
+  baris, locale, persona = "educator", jenis, kosong = true, tautan, bawah, judulSebagai = "h2", tanpaJudul = false,
 }: {
   baris: BarisMenunggu[] | null;
   locale: Locale;
   persona?: "educator" | "staff";
-  jenis?: readonly Jenis[];
+  jenis?: readonly (Jenis | JenisAdmin)[];
   kosong?: boolean;
-  tautan?: Partial<Record<Jenis, string>>;
+  tautan?: Partial<Record<Jenis | JenisAdmin, string>>;
+  /** D2: what a row says under its sentence, the page's own words unchanged (a reason line, the account reasons): never a name or an id */
+  bawah?: Partial<Record<Jenis | JenisAdmin, ReactNode>>;
   /** the heading element, one level under the surface's own section heading where it sits inside one */
   judulSebagai?: "h2" | "h3";
   /** the label is not drawn where the surface's own line above already says «menunggu Anda» (/pimpinan's count); the section keeps its name */
@@ -53,6 +56,7 @@ export default function MenungguAnda({
               {/* D2: the row is D1's row-link, the one primitive (whole row one link, 44 px, the chevron at the right edge and hidden from
                   assistive technology, a ring inside the row); a row with no route is plain text, with none of that (BarisTautan) */}
               <BarisTautan href={ke ?? null}>{kata}</BarisTautan>
+              {bawah?.[b.jenis] ?? null}
             </li>
           );
         })}
