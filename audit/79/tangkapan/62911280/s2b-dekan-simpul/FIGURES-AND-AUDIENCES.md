@@ -1,3 +1,5 @@
+**Confirmation only: the administrator reading their own school's aggregate report is by design, owner confirmed 17 Dec.**
+
 # The school report's figures and their audiences — read-only, local synthetic world (one select on the registry; nothing written)
 Template: institution_learning_intelligence (version 1) of SMP Sintetis Cendekia; catalogue MC-10. Figure key, scope, minimum sample, allowed_audiences:
 
