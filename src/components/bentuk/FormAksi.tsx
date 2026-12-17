@@ -179,8 +179,10 @@ export function RadioAksi({ nama, legenda, pilihan, kelasPilihan, kelas, require
 }
 
 /** a tick box with its words and its small help; a refused form gives back whether it was ticked ("on") or not (""), the first state is `awal` */
-export function CentangAksi({ nama, label, bantuan, kelasPilihan, awal }: {
-  nama: string; label: ReactNode; bantuan?: ReactNode; kelasPilihan?: string; awal?: boolean
+export function CentangAksi({ nama, label, bantuan, kelasPilihan, awal, nilaiKirim }: {
+  nama: string; label: ReactNode; bantuan?: ReactNode; kelasPilihan?: string; awal?: boolean;
+  /** the value the box submits when ticked, when its action reads one (the browser's default is «on») */
+  nilaiKirim?: string
 }) {
   const { b, awalan } = useB();
   const sifat = b.sifat(nama);
@@ -188,7 +190,7 @@ export function CentangAksi({ nama, label, bantuan, kelasPilihan, awal }: {
   return (
     <>
       <label className={kelasPilihan}>
-        <input key={`${nama}${b.nomor}`} type="checkbox" id={idBidang(awalan, nama)} name={nama} defaultChecked={nilai === "on"} {...sifat} />
+        <input key={`${nama}${b.nomor}`} type="checkbox" id={idBidang(awalan, nama)} name={nama} value={nilaiKirim} defaultChecked={nilai === "on"} {...sifat} />
         <span>{label}</span>
         {bantuan ? <small>{bantuan}</small> : null}
       </label>

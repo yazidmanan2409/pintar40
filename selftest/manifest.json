@@ -9848,6 +9848,11 @@
       "id": "S2A-L01",
       "runner": "static",
       "proves": "AR-79 S2a (the English sweep), selftest/s2a-lokal.test.ts reads the source of every .ts and .tsx file of those folders with the type-checker scanner of W1-L01 over src/app/konfigurasi and the components Konfigurasi draws and finds no lookup without a locale and no call that leaves a defaulted locale out; src/app/konfigurasi/page.tsx is off the known list and has no module-level Indonesian-only reader s; two plants (the module reader put back, a lookup without a locale) are each found"
+    },
+    {
+      "id": "S2A-B06",
+      "runner": "static",
+      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts reads the source of the Konfigurasi actions and page: every checkbox whose action compares its value with a literal (str(fd, name) === value) submits exactly that value (the announcement flag of the maintenance schedule posted «on» while its action read «1», so no notice was made); a plant (the value left to the default) is red"
     }
   ]
 }

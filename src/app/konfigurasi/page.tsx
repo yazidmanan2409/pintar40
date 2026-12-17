@@ -1505,7 +1505,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                       hint={{ id: "pin-pm-alasan-petunjuk", teks: sl("config.pemeliharaan.alasan.petunjuk") }}
                       pilihan={KODE_ALASAN.map((k) => ({ nilai: k, teks: sl(`pemeliharaan.alasan.${k}`) }))} />
                     <TeksAksi nama="alasan" label={sl("config.pemeliharaan.alasan.jelaskan")} kelasLabel={label} kelas={field} maxLength={120} />
-                    <CentangAksi nama="umumkan" label={sl("config.pemeliharaan.umumkan")} kelasPilihan="flex items-center gap-2 text-sm" awal={sp.pm_umumkan === "1"} />
+                    <CentangAksi nama="umumkan" nilaiKirim="1" label={sl("config.pemeliharaan.umumkan")} kelasPilihan="flex items-center gap-2 text-sm" awal={sp.pm_umumkan === "1"} />
                     <div><TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("config.pemeliharaan.jadwalkan")}</TombolKirim></div>
                   </FormAksi>
                 </div>
@@ -2274,10 +2274,11 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
               {/* Two groups, and the union is total: everyone the reader may see either holds something already or holds nothing yet. A school's first
                   administrator is always in the second group, which is why it had to exist. */}
               <PilihAksi nama="person" label={s("config.label.person")} kelasLabel={label} kelas={field} required
+                // W2.17: the picker is a page of at most UKURAN_ORANG, whoever the three reads below it add (the rest is found by the search above it)
                 pilihan={[
                   ...awaitingPersons.map((p) => ({ nilai: p.person_id, teks: p.display_name, grup: s("config.label.person_new") })),
                   ...(persons ?? []).filter((p) => p.id !== viewer.personId).map((p) => ({ nilai: p.id, teks: p.display_name, grup: s("config.label.person_known") })),
-                ]} />
+                ].slice(0, UKURAN_ORANG)} />
               {/* D-101 (2): a School Admin may appoint another, at the school itself; Admin platform stays the platform's */}
               <PilihAksi nama="role" label={s("config.label.role")} kelasLabel={label} kelas={field} required awal="EDUCATOR"
                 pilihan={(["EDUCATOR", "HEAD_OF_DEPARTMENT", "DEAN", ...(sekolahIni.length > 0 || (lama && isSys === true) ? ["INSTITUTION_ADMIN"] : []), ...(platformIni ? ["SYSTEM_ADMIN"] : [])]).map((r) => ({ nilai: r, teks: roleLabel(r) }))} />

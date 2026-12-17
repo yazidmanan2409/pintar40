@@ -93,6 +93,19 @@ export function ketikBernamaPilihan(t: string): string[] {
   return hasil;
 }
 
+/** the value a checkbox submits against the value its action reads (the schedule's announcement flag posted «on» while its action read «1»: the notice was never made) */
+export function nilaiCentang(aksi: string, halaman: string): string[] {
+  const salah: string[] = [];
+  for (const m of aksi.matchAll(/str\(fd, "(\w+)"\) === "([^"]+)"/g)) {
+    const [, nama, nilai] = m;
+    const c = new RegExp(`<CentangAksi\\b[^>]*\\bnama="${nama}"[^>]*`).exec(halaman);
+    if (c && !new RegExp(`nilaiKirim="${nilai}"`).test(c[0])) salah.push(`the checkbox «${nama}» does not submit «${nilai}», which its action compares with`);
+    const k = new RegExp(`<input\\b[^>]*type="checkbox"[^>]*\\bname="${nama}"[^>]*>`).exec(halaman);
+    if (k && !new RegExp(`value="${nilai}"`).test(k[0])) salah.push(`the checkbox «${nama}» does not submit «${nilai}», which its action compares with`);
+  }
+  return salah;
+}
+
 /** the problems of the classification, as text */
 export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly string[], tidak: readonly string[], deny: RegExp): string[] {
   const salah: string[] = [];
@@ -456,6 +469,20 @@ export const s2aPulihTests: SelfTest[] = [
       c.expect(formBiasa(sumber.replace('<form action={pindahKelasAction} noValidate className="flex flex-wrap items-center gap-2">', '<form action={pindahKelasAction} noValidate className="flex flex-wrap items-center gap-2"><input name="catatan" />')).filter((f) => f.ketik && !BERKETIK_P.includes(f.aksi)).length > 0, "plant not caught: a typed field added to a plain form");
       c.expect(formBiasa(sumber.replace('<form action={pindahKelasAction} noValidate ', '<form action={pindahKelasAction} ')).some((f) => f.aksi === "pindahKelasAction" && f.wajib && f.tanpaNoValidate), "plant not caught: a form with a required field and no noValidate");
       return c.verdict("reads the source of the Konfigurasi page: every plain form (<form action={…}>) with a required field is noValidate (PINTAR's own line answers, not the browser's bubble), and draws no typed field (a text input, a textarea or a date), except «Minta pindah» (named, ruled class P), so a form whose refusal would discard typed text has to be a FormAksi; a plant (a text input added to the class-move form) is red");
+    },
+  },
+  {
+    id: "S2A-B06",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const aksi = readFileSync(join(repoRoot, "src/app/konfigurasi/actions.ts"), "utf8");
+      const halaman = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");
+      const nyata = nilaiCentang(aksi, halaman);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      c.expect(/str\(fd, "umumkan"\) === "1"/.test(aksi) && /<CentangAksi\b[^>]*nama="umumkan"/.test(halaman), "the announcement flag is no longer read by value or drawn as a CentangAksi: this check has nothing to hold");
+      c.expect(nilaiCentang(aksi, halaman.replace('nilaiKirim="1"', "")).length > 0, "plant not caught: the announcement checkbox submits the default «on»");
+      return c.verdict("reads the source of the Konfigurasi actions and page: every checkbox whose action compares its value with a literal (str(fd, name) === value) submits exactly that value (the announcement flag of the maintenance schedule posted «on» while its action read «1», so no notice was made); a plant (the value left to the default) is red");
     },
   },
 ];
