@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"], intip3: ["s1-tinjau"], intip4: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], kunci: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], bila: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], pindah: ["s2a-pindah"], intip5: ["w9-pemeliharaan"], intip6: [], pem: [], semua: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau", "s1-pindah"], peta: ["dua-sekolah", "dua-sekolah-koreksi", "ard-integritas", "ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi", "s1-terbuka", "s1-laporan", "s1-tinjau"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -458,6 +458,93 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       await j.page.evaluate((fid) => document.getElementById(fid).querySelector("button[type=submit]").click(), fid2); await tunggu(); await j.page.waitForTimeout(800);
       const k = await keadaan2(); data("hasil_pindah", k); await foto("s2a-p3");
       P.nyatakan("S2A-P3", "valid move recorded", true, { keadaan: k });
+    });
+  }
+  if (BAGIAN === "intip5") {
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu);
+    await ke("/konfigurasi/pemeliharaan");
+    const r = await j.page.evaluate(() => ({ url: location.pathname + location.search, h1: document.querySelector("h1")?.textContent, forms: [...document.querySelectorAll("form")].map((f) => ({ id: f.id, noval: f.noValidate, bidang: [...f.querySelectorAll("input,select,textarea")].filter((x) => x.type !== "hidden").map((x) => `${x.tagName.toLowerCase()}[${x.type}${x.name ? "," + x.name : ""}${x.required ? ",req" : ""}]`).slice(0, 14), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 24)) })), teks: (document.querySelector("main")?.innerText ?? "").replace(/\\s+/g, " ").slice(0, 900) }));
+    P.nyatakan("INTIP5", "maintenance page as the platform admin", true, r);
+  }
+  if (BAGIAN === "intip6") {
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu);
+    await ke("/konfigurasi/pemeliharaan");
+    const dt = (h) => { const d = new Date(Date.now() + h * 3600e3 + 7 * 3600e3); return d.toISOString().slice(0, 16); };
+    const f1 = j.page.locator("form:has(button:has-text('Periksa waktu ini'))").first();
+    await f1.locator("[name=pm_sekolah]").first().check().catch(() => {}); await f1.locator("[name=pm_mulai]").fill(dt(3)); await f1.locator("[name=pm_selesai]").fill(dt(4));
+    await j.tekan(f1.locator("button").first(), 120); await tunggu();
+    const r = await j.page.evaluate(() => ({ url: location.pathname + location.search, forms: [...document.querySelectorAll("form")].map((f) => ({ id: f.id, noval: f.noValidate, bidang: [...f.querySelectorAll("input,select,textarea")].filter((x) => x.type !== "hidden").map((x) => `${x.tagName.toLowerCase()}[${x.type}${x.name ? "," + x.name : ""}${x.required ? ",req" : ""}${x.value && x.type !== "radio" && x.type !== "checkbox" ? ",v" : ""}]`).slice(0, 16), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 24)), legend: [...f.querySelectorAll("legend")].map((l) => (l.textContent ?? "").trim().slice(0, 30)), radios: [...f.querySelectorAll("input[type=radio]")].map((x) => x.name + "=" + x.value).slice(0, 10) })), teks: (document.querySelector("main")?.innerText ?? "").replace(/\\s+/g, " ").slice(0, 1400) }));
+    P.nyatakan("INTIP6", "after step one", true, r);
+  }
+  if (BAGIAN === "pem") {
+    // S2a early walk (Second Eye 23:50Z): /konfigurasi/pemeliharaan: «Jadwalkan» (step two) with no reason, «Perpanjang» with an empty reason, «Terbitkan pengumuman» with an empty message; each twice in a row
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu);
+    const dt = (h) => { const d = new Date(Date.now() + h * 3600e3 + 7 * 3600e3); return d.toISOString().slice(0, 16); };
+    const PESAN = "Sintetis: pemeliharaan uji audit S2a."; const JELAS = "Sintetis jelaskan singkat audit.";
+    const bacaF = async (sel, tekstu = []) => j.page.evaluate(([sel, tekstu]) => { const f = document.querySelector(sel); const ae = document.activeElement; if (!f) return { form: false, url: location.pathname + location.search, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120)) };
+      const inv = [...f.querySelectorAll("[aria-invalid='true']")].map((e) => ({ el: e.tagName.toLowerCase() + (e.name ? "[" + e.name + "]" : "") + (e.id ? "#" + e.id.slice(-10) : ""), ada_garis: ((e.getAttribute("aria-describedby") ?? "").split(/\s+/).map((x) => document.getElementById(x)).filter(Boolean)).some((g) => g.getAttribute("role") === "alert" || !!g.closest("[role=alert]")), fokus: ae === e || e.contains(ae) }));
+      const nilai = {}; for (const e of f.querySelectorAll("input,textarea,select")) { if (!e.name || e.type === "hidden") continue; nilai[e.name + (e.type === "radio" ? "=" + e.value : "")] = e.type === "radio" || e.type === "checkbox" ? (e.checked ? "on" : "") : e.value; }
+      const url = location.pathname + location.search;
+      return { form: true, url, url_bersih: tekstu.every((t) => !decodeURIComponent(url).includes(t) && !url.includes(encodeURIComponent(t))), invalid: inv, alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 130)), fokus_di: ae ? ae.tagName.toLowerCase() + (ae.name ? "[" + ae.name + "]" : "") + (ae.id ? "#" + ae.id.slice(-10) : "") : null, nilai, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, isian_tab: Object.keys(sessionStorage).filter((k) => k.startsWith("pintar:isian:")).length }; }, [sel, tekstu]);
+    const tekan = async (sel) => { await j.page.evaluate((sel) => document.querySelector(sel).querySelector("button[type=submit]").click(), sel); await tunggu(); await j.page.waitForTimeout(700); };
+    const keLangkahDua = async () => { await ke("/konfigurasi/pemeliharaan"); const f1 = j.page.locator("form:has(button:has-text('Periksa waktu ini'))").first(); await f1.locator("[name=pm_sekolah]").first().check().catch(() => {}); await f1.locator("[name=pm_mulai]").fill(dt(3)); await f1.locator("[name=pm_selesai]").fill(dt(4)); await f1.locator("button").first().click(); await tunggu(); };
+    const hakim2 = (res, polaGaris) => res.map((x) => ({ n: x.n, form: x.form, satu_garis: (x.alerts ?? []).length === 1, bentuk: (x.invalid ?? []).length ? "by the field" : "form-level", tanda_dgn_garis: (x.invalid ?? []).every((i) => i.ada_garis), fokus: (x.invalid ?? []).length ? x.invalid.some((i) => i.fokus) : null, url_bersih: x.url_bersih, tanpa_gulir_datar: !x.gulir_datar }));
+    await j.langkah("S2A-PM-J1", "Jadwalkan (step two): message and explanation typed, NO reason chosen, twice in a row", async ({ foto, data }) => {
+      await keLangkahDua();
+      await j.page.locator("#pm-jadwal [name=pesan]").fill(PESAN); await j.page.locator("#pm-jadwal [name=alasan]").fill(JELAS);
+      const res = [];
+      for (let n = 1; n <= 2; n++) { await tekan("#pm-jadwal"); const k = await bacaF("#pm-jadwal", [PESAN, JELAS]); res.push({ n, ...k }); if (n === 1) await foto("s2a-pm-j1"); }
+      data("refusals", res);
+      const h = hakim2(res);
+      const kembali = res.every((x) => x.form && x.nilai.pesan === PESAN && x.nilai.alasan === JELAS);
+      P.nyatakan("S2A-PM-J1", "no reason: the reason group is marked with its own line and takes focus; message and explanation kept; address clean; ONE line", h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && kembali, { h, kembali, refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, isian_tab: x.isian_tab })) });
+    });
+    await j.langkah("S2A-PM-J2", "Jadwalkan: reason «Lainnya» with no text, twice in a row", async ({ foto, data }) => {
+      await keLangkahDua();
+      await j.page.locator("#pm-jadwal [name=pesan]").fill(PESAN); await j.page.locator("#pm-jadwal [name=alasan_kode][value=LAINNYA]").check();
+      const res = [];
+      for (let n = 1; n <= 2; n++) { await tekan("#pm-jadwal"); const k = await bacaF("#pm-jadwal", [PESAN]); res.push({ n, ...k }); if (n === 1) await foto("s2a-pm-j2"); }
+      data("refusals", res); const h = hakim2(res);
+      P.nyatakan("S2A-PM-J2", "«Lainnya» without text: refused the same way (a field mark with its line, focus), message kept", h.every((x) => x.form && x.satu_garis && x.url_bersih) && res.every((x) => x.nilai.pesan === PESAN), { h, refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, radio: x.nilai["alasan_kode=LAINNYA"] })) });
+    });
+    await j.langkah("S2A-PM-A1", "Terbitkan pengumuman: empty message, twice in a row (one form-level line, nothing lost, address clean)", async ({ foto, data }) => {
+      await ke("/konfigurasi/pemeliharaan");
+      await j.page.locator("#pm-umumkan [name=sampai]").fill(dt(30));
+      const res = [];
+      for (let n = 1; n <= 2; n++) { await tekan("#pm-umumkan"); const k = await bacaF("#pm-umumkan", []); res.push({ n, ...k }); if (n === 1) await foto("s2a-pm-a1"); }
+      data("refusals", res); const h = hakim2(res);
+      P.nyatakan("S2A-PM-A1", "empty message: ONE line, address clean, the end time kept", h.every((x) => x.form && x.satu_garis && x.url_bersih) && res.every((x) => (x.nilai.sampai ?? "").length > 0), { h, refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, sampai: x.nilai.sampai })) });
+    });
+    await j.langkah("S2A-PM-A2", "Terbitkan pengumuman: message typed, no end time, twice in a row", async ({ foto, data }) => {
+      await ke("/konfigurasi/pemeliharaan");
+      await j.page.locator("#pm-umumkan [name=pesan]").fill(PESAN);
+      const res = [];
+      for (let n = 1; n <= 2; n++) { await tekan("#pm-umumkan"); const k = await bacaF("#pm-umumkan", [PESAN]); res.push({ n, ...k }); if (n === 1) await foto("s2a-pm-a2"); }
+      data("refusals", res); const h = hakim2(res);
+      P.nyatakan("S2A-PM-A2", "no end time: ONE line, message kept, address clean", h.every((x) => x.form && x.satu_garis && x.url_bersih) && res.every((x) => x.nilai.pesan === PESAN), { h, refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di })) });
+    });
+    await j.langkah("S2A-PM-V", "a valid Jadwalkan (data-changing, makes the planned window for Perpanjang)", async ({ foto, data }) => {
+      await keLangkahDua();
+      await j.page.locator("#pm-jadwal [name=pesan]").fill(PESAN); await j.page.locator("#pm-jadwal [name=alasan_kode][value=RUTIN]").check();
+      await tekan("#pm-jadwal"); const k = await bacaF("#pm-jadwal", []);
+      await ke("/konfigurasi/pemeliharaan"); const semua = await j.page.evaluate(() => ({ tombol: [...document.querySelectorAll("main button, main summary")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 40) + "|" + (b.closest("form")?.id ?? "-")).slice(0, 30), teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(560, 1500) })); data("semua", semua); const ada = semua.tombol.filter((t) => /Perpanjang/i.test(t));
+      data("setelah", { url: k.url, ada }); await foto("s2a-pm-v");
+      P.nyatakan("S2A-PM-V", "planned window created; Perpanjang forms found", ada.length >= 1, { url: k.url, ada });
+    });
+    await j.langkah("S2A-PM-P1", "Perpanjang: empty reason, twice in a row (the field marked, its line under it, focus there, the new end kept)", async ({ foto, data }) => {
+      await ke("/konfigurasi/pemeliharaan");
+      const ln = j.page.locator("a:has-text('Perpanjang')").first();
+      if (await ln.count()) { await ln.click(); await tunggu(); }
+      const langkahSatuPerpanjang = async () => { const f1 = j.page.locator("form:has([name=pp_selesai])").first(); if (await f1.count()) { await f1.locator("[name=pp_selesai]").fill(dt(6)); await f1.locator("button").first().click(); await tunggu(); } };
+      await langkahSatuPerpanjang();
+      const marka = () => j.page.evaluate(() => { const f = [...document.querySelectorAll("form")].find((x) => x.id !== "pm-umumkan" && x.id !== "pm-jadwal" && x.querySelector("[name=alasan]") && !x.querySelector("[name=konfirmasi]")); if (!f) return null; f.setAttribute("data-z", "pj"); return { nama: [...f.querySelectorAll("input,textarea,select")].filter((x) => x.type !== "hidden").map((x) => x.name + "[" + x.type + (x.required ? ",req" : "") + "]"), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim()) }; });
+      const info0 = await marka(); const info = info0 ? { ...info0, sel: "[data-z=pj]" } : null;
+      if (!info) { const dump = await j.page.evaluate(() => [...document.querySelectorAll("form")].map((f) => ({ id: f.id || "-", bidang: [...f.querySelectorAll("input,textarea,select")].filter((x) => x.type !== "hidden").map((x) => x.name + "[" + x.type + (x.required ? ",req" : "") + "]"), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 24)) }))); P.nyatakan("S2A-PM-P1", "a Perpanjang form found after opening its link", false, { url: j.page.url(), forms: dump }); return; }
+      const sel = info.sel; const akhir = dt(6);
+      const res = [];
+      for (let n = 1; n <= 2; n++) { await marka(); await tekan(sel); await marka(); const k = await bacaF(sel, []); res.push({ n, ...k }); if (n === 1) await foto("s2a-pm-p1"); }
+      data("refusals", res); data("info", info); const h = hakim2(res);
+      P.nyatakan("S2A-PM-P1", "empty reason: ONE line by the field, mark, focus, the new end kept", h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus && x.url_bersih) && res.every((x) => decodeURIComponent(x.url).includes("pp_selesai=" + akhir) || decodeURIComponent(x.url).includes("pp_selesai=" + akhir.slice(0, 16))), { info, h, refusals: res.map((x) => ({ n: x.n, url: x.url, alerts: x.alerts, invalid: x.invalid, fokus_di: x.fokus_di, nilai: x.nilai })) });
     });
   }
   if (BAGIAN === "peta") {
