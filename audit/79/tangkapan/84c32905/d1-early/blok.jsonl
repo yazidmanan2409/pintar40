@@ -1,0 +1,24 @@
+{"id":"D1-B01","primitive":"row-link","width":320,"verdict":"PASS","measured":"320/320"}
+{"id":"D1-B02","primitive":"row-link","width":320,"verdict":"PASS","measured":"11 boxes, smallest 44 px tall"}
+{"id":"D1-B03","primitive":"row-link","width":320,"verdict":"PASS","measured":"12 elements tabbed"}
+{"id":"D1-B04","primitive":"section","width":320,"verdict":"PASS","measured":"c: 64/56"}
+{"id":"D1-B05","primitive":"row-link","width":320,"verdict":"PASS","measured":"forced colours: 7 chevrons"}
+{"id":"D1-B05","primitive":"row-link","width":320,"verdict":"PASS","measured":"print: 7 chevrons"}
+{"id":"D1-B01","primitive":"row-link","width":390,"verdict":"PASS","measured":"390/390"}
+{"id":"D1-B02","primitive":"row-link","width":390,"verdict":"PASS","measured":"11 boxes, smallest 44 px tall"}
+{"id":"D1-B03","primitive":"row-link","width":390,"verdict":"PASS","measured":"12 elements tabbed"}
+{"id":"D1-B04","primitive":"section","width":390,"verdict":"PASS","measured":"c: 64/56"}
+{"id":"D1-B05","primitive":"row-link","width":390,"verdict":"PASS","measured":"forced colours: 7 chevrons"}
+{"id":"D1-B05","primitive":"row-link","width":390,"verdict":"PASS","measured":"print: 7 chevrons"}
+{"id":"D1-B01","primitive":"row-link","width":768,"verdict":"PASS","measured":"768/768"}
+{"id":"D1-B02","primitive":"row-link","width":768,"verdict":"PASS","measured":"11 boxes, smallest 44 px tall"}
+{"id":"D1-B03","primitive":"row-link","width":768,"verdict":"PASS","measured":"12 elements tabbed"}
+{"id":"D1-B04","primitive":"section","width":768,"verdict":"PASS","measured":"c: 64/56"}
+{"id":"D1-B05","primitive":"row-link","width":768,"verdict":"PASS","measured":"forced colours: 7 chevrons"}
+{"id":"D1-B05","primitive":"row-link","width":768,"verdict":"PASS","measured":"print: 7 chevrons"}
+{"id":"D1-B01","primitive":"row-link","width":1280,"verdict":"PASS","measured":"1280/1280"}
+{"id":"D1-B02","primitive":"row-link","width":1280,"verdict":"PASS","measured":"11 boxes, smallest 44 px tall"}
+{"id":"D1-B03","primitive":"row-link","width":1280,"verdict":"PASS","measured":"12 elements tabbed"}
+{"id":"D1-B04","primitive":"section","width":1280,"verdict":"PASS","measured":"c: 64/56"}
+{"id":"D1-B05","primitive":"row-link","width":1280,"verdict":"PASS","measured":"forced colours: 7 chevrons"}
+{"id":"D1-B05","primitive":"row-link","width":1280,"verdict":"PASS","measured":"print: 7 chevrons"}
