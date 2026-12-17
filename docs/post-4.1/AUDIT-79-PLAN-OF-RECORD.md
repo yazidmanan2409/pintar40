@@ -5059,3 +5059,6 @@ Owner: «Design Rules Version 1 — APPROVED.» Both conservative privacy ruling
 1. Small groups private: on leader class views (Dekan included) zero sittings and below-threshold look the same; keep the authorised school-wide total and the sample sizes on results already eligible for display; suppress participant counts for withheld groups.
 2. Moved-learner case: one neutral reason that explains why figures are withheld without pointing to an individual learner, class or named objective (no reason on the named row; no individual-event sentence; no count that singles out an objective). Daisy words it; Sharon checks the exact wording before it ships.
 3. Learner result: unambiguously aggregate; keep «5 dari 6»; remove the six-box row (reads as per-question marking); a single progress bar if a visual is needed.
+
+### 17 Dec 07:59Z · Severity: Low; fix stays in S2b
+Sharon rates the learner count printed beside a withheld objective on the leader page LOW (a participation count, never a score or identity; the reader already holds the school participants figure; inconsistency with the school summary). Fixed in S2b, in the single shared-component fix with the eight-row cut; no earlier unit. Production release remains the owner's.
