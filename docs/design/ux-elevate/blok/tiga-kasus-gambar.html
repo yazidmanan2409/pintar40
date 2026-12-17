@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- PROPOSAL for after 4.1. Drawings of the grammar (blocks 02-05) for the three live cases; figures are the synthetic figures the local stack showed on 17 Dec 2026. Rendered to ../final/kasus/*-grammar-*.png by a script that is not part of the product. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tiga kasus · gambar tata bahasa</title>
+<link rel="stylesheet" href="../konsep/pintar.css">
+<style>
+@font-face { font-family: "PJS"; src: url("../../../../public/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+body { background: var(--paper); padding: 20px; }
+.f { background: var(--paper); padding: 22px 20px 26px; display: grid; gap: 16px; align-content: start; }
+.f.w1280 { width: 713px; padding: 22px 24px 26px; } .f.w390 { width: 390px; }
+.f h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; }
+.w390 h2 { font-size: 21px; }
+.f .kalimat-utama { font-size: 19px; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; }
+.w390 .kalimat-utama { font-size: 17px; }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tally { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.grp { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }
+.grp > .label { margin-bottom: 8px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14px; align-items: baseline; }
+.row:first-of-type { border-top: 0; }
+.row b { font-size: 16px; color: var(--teal); white-space: nowrap; }
+.row b small { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.row .tidak { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.bar { position: relative; height: 6px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px var(--garis-kuat); margin-top: 6px; grid-column: 1 / -1; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--teal); }
+.belum.stack { display: block; }
+.belum.stack .ukur { display: flex; gap: 4px; margin: 8px 0 2px; flex-wrap: wrap; }
+.belum p { font-size: 13.5px; }
+.catatan-peninjau { border-left: 3px solid var(--info); background: var(--info-tint); color: var(--info); border-radius: 0 10px 10px 0; padding: 8px 12px; font-size: 12.5px; line-height: 1.4; }
+.catatan-peninjau b { letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+.dasar { margin-top: 2px; }
+.syarat { display: grid; gap: 10px; }
+.syarat > div { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--rule); }
+.syarat .tanda { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--teal); color: #fff; }
+.syarat .tanda.no { background: #fff; box-shadow: inset 0 0 0 2px var(--ink-2); }
+.syarat b { display: block; font-size: 15px; } .syarat small { font-size: 12.5px; color: var(--ink-2); }
+.t-card { background: var(--teal); color: #fff; border-radius: 14px; padding: 16px 18px; } .t-card .label { color: #BFE0DC; } .t-card h3 { font-size: 16px; font-weight: 800; margin: 4px 0; } .t-card p { font-size: 13px; color: #E3EFEC; }
+.kaki { display: grid; gap: 4px; border-top: 2px solid var(--teal); padding-top: 10px; font-size: 12.5px; color: var(--ink-2); } .kaki b { color: var(--ink); }
+.dalam { font-size: 12.5px; color: var(--ink-2); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; background: #EEEDE8; color: var(--ink-2); margin-left: 6px; vertical-align: 2px; }
+.kelas { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14px; } .kelas:first-of-type { border-top: 0; }
+.kelas b { font-size: 14px; } .kelas .s { font-size: 12.5px; color: var(--ink-2); text-align: right; }
+.w390 .kelas { grid-template-columns: 44px 1fr; } .w390 .kelas .s { grid-column: 2; text-align: left; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const dots = (n, of, cls = "") => `<div class="dots" role="img" aria-label="${n} dari ${of}">` + Array.from({ length: of }, (_, i) => `<i class="titik ${i < n ? cls : "kosong"}"></i>`).join("") + `</div>`;
+const note = (t) => `<div class="catatan-peninjau"><b>Catatan</b> · ${t}</div>`;
+const ID_DESC = "Belum dapat disimpulkan.";
+const F = {}; // name -> [html1280, html390]
+
+// ---------- A1: populated school, /pimpinan ----------
+const a1 = (w) => `
+<div class="label teal">Pimpinan · Yang didukung bukti</div>
+<div class="kalimat-utama">14 murid mengerjakan asesmen di sekolah ini.</div>
+<div>${dots(14, 14)}<div class="tally">14 dari 14 murid.</div></div>
+<div class="grp"><div class="label">Capaian kompetensi</div>
+ <div class="row"><span>Menyebutkan organ pertama pencernaan.</span><b>90%<small> · 10 murid</small></b><div class="bar"><i style="width:90%"></i></div></div>
+ <div class="row"><span>Menjelaskan fungsi lambung.</span><b>70%<small> · 10 murid</small></b><div class="bar"><i style="width:70%"></i></div></div>
+ <div class="row"><span>Menjelaskan tempat penyerapan sari makanan.</span><b>40%<small> · 10 murid</small></b><div class="bar"><i style="width:40%"></i></div></div>
+</div>
+<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+ <p>5 tujuan pembelajaran lain, satu keadaan untuk semuanya. Banyak murid: 1, 3, 10, 3, 1.</p></div>
+${note("Satu tujuan (Menjelaskan pengertian dan satuan gaya) tercatat 10 murid tetapi tanpa angka, sedangkan ringkasan sekolah menyebut «kurang dari 10 murid» untuk tujuan lain. Alasan angka itu tidak tampil belum dinyatakan oleh produk hari ini; gambar ini tidak mengarangnya. Untuk dicek bersama Sharon dan Z-UX.")}
+<div class="dasar"><span><b>Dasar:</b> 14 dari 14 murid · tujuan pembelajaran dengan paling sedikit 10 murid <span class="tag">Baru</span> · dihitung 17 Des 2026</span></div>
+<div class="kaki"><div><b>Batas bacaan*</b> Belum ada target kelas yang dapat dibaca di sini, jadi tidak ada angka yang ditandai di bawah target.</div></div>`;
+F["a-pimpinan"] = [a1(), a1()];
+
+// ---------- A2: learner result ----------
+const a2 = () => `
+<div class="label teal">Matematika · Persamaan linear satu variabel</div>
+<h2>Belum lulus.</h2>
+<div><div class="syarat">
+ <div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div>
+ <div><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting dijawab tepat</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat. Tanyakan kepada guru Anda langkah berikutnya.</small></span></div>
+</div></div>
+<div><div style="display:flex;gap:4px;align-items:center"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></div><div class="tally">5 dari 6 soal dijawab tepat · Kesempatan ke-1.</div></div>
+<div class="t-card"><div class="label">Saran dari Uji Penguasaan · kesempatan ke-1</div><h3>Baca lagi: Menyelesaikan Persamaan</h3><p>Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.</p></div>
+<p style="font-size:14px;color:var(--ink-2)">Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.</p>
+<div class="kaki"><div><b>Batas</b> Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Kotak di atas hanya hitungan; tidak menunjukkan soal yang mana.</div></div>`;
+F["a-hasil"] = [a2(), a2()];
+
+// ---------- B1: school with nobody having sat ----------
+const sedang = (lbl, need) => `<div class="row"><span>${lbl}</span><span class="tidak">0 dari ${need} murid</span></div>`;
+const b1 = () => `
+<div class="label teal">Pimpinan · Yang didukung bukti</div>
+<p class="dalam" style="font-size:14px">Tidak ada yang menunggu keputusan Anda.</p>
+<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+ <p>Empat angka, satu keadaan. Angka ini muncul sendiri setelah murid menyelesaikan asesmen pertamanya.</p>
+ <div class="grp" style="margin-top:10px;background:transparent;border-style:dashed">
+  ${sedang("Murid", 1)}${sedang("Kenaikan", 10)}${sedang("Soal wajib", 10)}${sedang("Capaian kompetensi", 10)}
+ </div></div>
+${note("Titik pembeda ke-2. Di sini dan hanya di sini kalimat itu boleh menjadi «Belum ada yang mengerjakan» (bukan «terlalu sedikit»), dan hanya bila pembaca sudah berwenang mengetahui pembedaan itu untuk kelompok dan periode yang sama. Sharon menulis syaratnya; sampai itu ditulis, gambar memakai kalimat netral di atas.")}
+<div class="grp"><div class="label">Per kelas</div>
+ <div class="kelas"><b>8A</b>${dots(0, 5)}<span class="s">0 dari 5 murid</span></div>
+ <div class="kelas"><b>8B</b>${dots(0, 5)}<span class="s">0 dari 5 murid</span></div>
+ <div class="kelas"><b>8C</b>${dots(0, 5)}<span class="s">0 dari 5 murid</span></div></div>
+<div class="dasar"><span><b>Dasar:</b> 0 murid di sekolah ini mengerjakan asesmen · dihitung 17 Des 2026 <span class="tag">Baru</span></span></div>`;
+F["b-pimpinan"] = [b1(), b1()];
+
+// ---------- B2: class with nobody having sat ----------
+const b2 = () => `
+<div class="label teal">Ringkasan kelas · 8A · TA 2026/2027</div>
+<h2>Belum dapat disimpulkan tentang 8A.</h2>
+<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+ <div class="ukur">${Array.from({ length: 5 }, () => '<i class="titik kosong"></i>').join("")}</div>
+ <p>0 dari 5 murid yang diperlukan. Angka kelas muncul setelah paling sedikit 5 murid mengerjakan Uji Penguasaan.</p></div>
+<div class="grp"><div class="label">Satu keadaan untuk enam bagian</div>
+ <div class="row"><span>Penguasaan per topik · Sebaran hasil · Kenaikan · Pemahaman keliru yang berulang · Pemahaman</span><span class="tidak">tidak tampil</span></div></div>
+${note("Titik pembeda ke-2. Guru kelas ini sudah berwenang mengetahui jumlah murid di kelasnya, jadi di sini kalimat «0 murid di kelas ini · belum ada yang mengerjakan» boleh tampil; syaratnya tetap ditulis Sharon.")}
+<div class="dasar"><span><b>Dasar:</b> 0 murid di kelas · 0 sudah mengerjakan Uji Penguasaan · dihitung 17 Des 2026, 14.12 WIB</span></div>`;
+F["b-kelas"] = [b2(), b2()];
+
+// ---------- C1: withheld results on the leader page ----------
+const kls = (n, k, extra) => `<div class="kelas"><b>${n}</b>${dots(k, 5)}<span class="s">${extra}</span></div>`;
+const c1 = () => `
+<div class="label teal">Pimpinan · Yang didukung bukti</div>
+<div class="grp"><div class="label">Kenaikan</div>
+ <p style="font-size:15px;font-weight:700">Tidak ditampilkan, dengan alasan.</p>
+ <p style="font-size:14px;color:var(--ink-2);margin-top:4px">Angka gabungan ini tidak ditampilkan agar hasil bagian yang dikerjakan sedikit murid tidak dapat dihitung darinya.</p>
+ <div class="dasar" style="margin-top:8px"><span><b>Dasar:</b> 14 murid punya Pemetaan Awal dan Uji Penguasaan; ada kelas yang baru punya kurang dari 5 murid seperti itu.</span></div></div>
+<div class="grp"><div class="label">Soal wajib</div>
+ <div class="belum stack" style="margin-top:4px"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+  <div class="ukur">${Array.from({ length: 10 }, (_, i) => `<i class="titik ${i < 1 ? "" : "kosong"}"></i>`).join("")}</div>
+  <p>1 dari 10 murid yang diperlukan. 27 hasil lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.</p></div></div>
+<div class="grp"><div class="label">Per kelas · diurutkan abjad, bukan peringkat</div>
+ ${kls("5B", 0, "Belum ada angka")}${kls("8J", 0, "Belum ada angka")}${kls("8K", 1, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}
+ ${kls("8P", 5, "Ada angka · 5 dari 5 murid")}${kls("8Q", 5, "Ada angka · 5 dari 5 murid")}${kls("8R", 1, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}${kls("9A", 3, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}
+</div>
+${note("Titik pembeda ke-2. Hari ini halaman ini sudah membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1, 3 murid). Di tata bahasa pembedaan itu hanya tampil bila pembaca berwenang mengetahuinya untuk kelompok dan periode yang sama; selebihnya semua baris memakai «Belum dapat disimpulkan». Syaratnya ditulis Sharon.")}
+<div class="kaki"><div><b>Dasar angka*</b> Dihitung per kelas, tidak dijumlahkan antarkelas. Dihitung 17 Des 2026.</div></div>`;
+F["c-pimpinan"] = [c1(), c1()];
+
+// ---------- C2: class below the small-group threshold, with a count ----------
+const c2 = () => `
+<div class="label teal">Ringkasan kelas · 8K · TA 2026/2027</div>
+<h2>Belum dapat disimpulkan tentang 8K.</h2>
+<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+ <div class="ukur">${Array.from({ length: 5 }, (_, i) => `<i class="titik ${i < 1 ? "" : "kosong"}"></i>`).join("")}</div>
+ <p>1 dari 5 murid yang diperlukan. Angka kelas muncul setelah paling sedikit 5 murid mengerjakan Uji Penguasaan.</p></div>
+<div class="grp"><div class="label">Satu keadaan untuk bagian yang sama</div>
+ <div class="row"><span>Penguasaan per topik · Sebaran hasil</span><span class="tidak">1 dari 5 murid</span></div>
+ <div class="row"><span>Kenaikan: 1 murid punya Pemetaan Awal dan Uji Penguasaan bab yang sama; ada bab yang baru punya kurang dari 5 murid seperti itu.</span><span class="tidak">tidak tampil</span></div></div>
+<div class="dasar"><span><b>Dasar:</b> 1 murid di kelas · 1 sudah mengerjakan Uji Penguasaan · 0 belum · dihitung 17 Des 2026, 14.11 WIB</span></div>
+${note("Di kelas ini hitungan 1 murid sudah tampil, karena guru kelas itu berwenang mengetahuinya.")}`;
+F["c-kelas"] = [c2(), c2()];
+
+const out = document.getElementById("out");
+for (const [k, [a, b]] of Object.entries(F)) {
+  out.insertAdjacentHTML("beforeend", `<section id="${k}-1280" class="f w1280">${a}</section>`);
+  out.insertAdjacentHTML("beforeend", `<section id="${k}-390" class="f w390">${b}</section>`);
+}
+</script>
+</body>
+</html>
