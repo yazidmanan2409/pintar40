@@ -18,6 +18,11 @@
  *   GU-T01  (Part C) selftest/floor.json holds a floor of tests per runner (db, static, app) that equals the manifest's count; selftest/run.ts compares each runner's EXECUTED count with it at the end of a whole
  *           run (the check is wired: a plant that removes the call is red); the pure check fails with the runner, the floor and the count when a runner runs fewer tests (a test removed from file and manifest together),
  *           runs zero tests, has a floor of zero, or has a stale floor; and a floor that FELL against the previous committed one needs one reasoned removal per lost test. The failure message is asserted, not only the exit.
+ *
+ *   GU-L01  (Part E) selftest/ikatan.ts, by binding (TypeScript compiler API): a log call that passes a bound error whole or as text is red whatever the name: a catch clause bound as `ex` and as `exception` logged whole,
+ *           an `error` destructured and renamed on the way, the error interpolated into a template literal, String(e), `e + ""`, JSON.stringify(e), e.toString(), inside an array, a spread, an object literal
+ *           (shorthand or not), a promise `.catch((x) => log(x))`, a `.catch(console.error)`, the `.reason` of a rejected allSettled result; the failure message names the file, the line and the call. Controls that stay
+ *           green: a log of `.code`; a closed token; `.name` after `instanceof Error`; a binding rethrown; a binding passed to catatGalat or catatGalatAuth; a binding never logged. The real tree has none, and L1-N01 runs the rule.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -25,6 +30,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Checks, type SelfTest } from "./lib";
+import { periksaBerkas, periksaIkatan } from "./ikatan";
+import { bacaSrc, periksaPesan } from "./l1-log.test";
 import { bacaFloor, periksaFloor, periksaTurun, type Floor } from "./floor";
 
 type Temuan = { aturan: string; kelas: string; path: string; sidik: string };
@@ -149,6 +156,52 @@ export function periksaParitas(preflight: string, ci: string, tabel: Tabel): str
 }
 
 export const guardUnitTests: SelfTest[] = [
+  {
+    id: "GU-L01",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const merah: Array<[string, string]> = [
+        ["a catch bound as ex, logged whole", "export function f() { try { g(); } catch (ex) { console.error('x', ex); } }"],
+        ["a catch bound as exception, logged whole", "export function f() { try { g(); } catch (exception) { logger.warn('x', exception); } }"],
+        ["a destructured error renamed on the way", "export async function f(d: any) { const { data, error: dbError } = await d.rpc('x'); if (dbError) console.error('x', dbError); }"],
+        ["the error in a template literal", "export function f() { try { g(); } catch (cause) { console.error(`failed: ${cause}`); } }"],
+        ["String(e)", "export function f() { try { g(); } catch (boom) { console.error(String(boom)); } }"],
+        ["e + empty string", "export function f() { try { g(); } catch (boom) { console.error(boom + ''); } }"],
+        ["JSON.stringify(e)", "export function f() { try { g(); } catch (boom) { console.error(JSON.stringify(boom)); } }"],
+        ["e.toString()", "export function f() { try { g(); } catch (boom) { console.error(boom.toString()); } }"],
+        ["inside an array", "export function f() { try { g(); } catch (boom) { console.error(['x', boom]); } }"],
+        ["a spread", "export function f() { try { g(); } catch (boom) { console.error(...[boom]); } }"],
+        ["the shorthand { error }", "export async function f(d: any) { const { error } = await d.rpc('x'); console.error('x', { error }); }"],
+        ["an object literal", "export function f() { try { g(); } catch (boom) { console.error('x', { detail: boom }); } }"],
+        ["a promise .catch((x) => log(x))", "export function f() { g().catch((x: unknown) => console.error('x', x)); }"],
+        ["a promise .catch(console.error)", "export function f() { g().catch(console.error); }"],
+        ["the .reason of a rejected allSettled result", "export async function f() { const r = await Promise.allSettled([g()]); for (const x of r) if (x.status === 'rejected') console.error('x', x.reason); }"],
+      ];
+      for (const [kata, kode] of merah) {
+        const hasil = periksaBerkas("src/baru.ts", kode);
+        c.expect(hasil.length > 0 && /src\/baru\.ts:\d+: .*(passes a bound error|logs the error whole)/.test(hasil[0]!), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
+      }
+      // the gap, shown: L1-N01's own pattern (names error, e, err only) misses most of these, which is why the rule by binding exists
+      const dilewatiL1 = merah.filter(([, kode]) => periksaPesan({ "src/baru.ts": kode }).length === 0).length;
+      c.expect(dilewatiL1 >= 10, `L1-N01's own pattern already finds ${merah.length - dilewatiL1} of the ${merah.length} plants: the gap this rule closes is not shown (it should miss at least ten)`);
+      const hijau: Array<[string, string]> = [
+        ["a log of .code", "export function f() { try { g(); } catch (ex) { console.error('x', (ex as { code?: string }).code); } }"],
+        ["a closed token", "export function f() { try { g(); } catch (ex) { console.error('failed', 'KODE_TERTUTUP'); } }"],
+        [".name after instanceof Error", "export function f() { try { g(); } catch (ex) { console.error('x', ex instanceof Error ? ex.name : 'x'); } }"],
+        ["a binding rethrown", "export function f() { try { g(); } catch (ex) { throw ex; } }"],
+        ["a binding passed to catatGalat", "export function f() { try { g(); } catch (ex) { catatGalat('x', null, 'fn', ex); catatGalatAuth('x', null, 'fn', ex); } }"],
+        ["a binding never logged", "export function f() { try { g(); } catch (ex) { return null; } }"],
+        ["a log of text that is not a binding", "export function f(ex: string) { console.error('x', ex); }"],
+      ];
+      for (const [kata, kode] of hijau) c.expect(periksaBerkas("src/baru.ts", kode).length === 0, `a control that must stay green was refused: ${kata}: ${periksaBerkas("src/baru.ts", kode).join(" | ")}`);
+      const nyata = periksaIkatan(bacaSrc(repoRoot));
+      c.expect(nyata.length === 0, `the tree logs a bound error whole or as text: ${nyata.slice(0, 3).join(" | ")}`);
+      const l1 = readFileSync(join(repoRoot, "selftest/l1-log.test.ts"), "utf8");
+      c.expect(/periksaIkatan\(/.test(l1) && /from "\.\/ikatan"/.test(l1), "L1-N01 does not run the binding rule");
+      return c.verdict("parses every file under src with the TypeScript compiler API and refuses a log call that passes an error bound by a catch clause, a destructured error (renamed or not), a promise catch callback parameter or the reason of a settled result, whole or as text (template literal, String, + empty string, JSON.stringify, toString, an array, a spread, an object literal), whatever its name, the message naming the file, line and call; fifteen plants are each red and seven controls (a code, a closed token, a name after instanceof, a rethrow, catatGalat and catatGalatAuth, a binding never logged, a plain string) stay green; the tree has none and L1-N01 runs the rule");
+    },
+  },
   {
     id: "GU-T01",
     requires: [],
