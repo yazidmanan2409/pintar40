@@ -5013,3 +5013,12 @@ Owner: «Before finalising the design grammar, get Pete to go through the design
 
 ### 17 Dec 06:12Z · Owner agrees the design timing plan
 Owner: «I agree with your plan. Proceed as planned.» Provisional design timing, to be confirmed by sizing after Pete's final review: S2a, L2 and the guard unit unchanged; a design foundation unit before S2b; S2b, S3a, S3b and S4 apply the design to their own pages as they convert them (each page changed and walked once); a closing design unit for pages already done (Studio, Konfigurasi) and any outside the S units. Daisy's v1 block columns (f749cd31) go to Pete as input.
+
+### 17 Dec 06:55Z · Design: Pete's final accepted; way forward set (Bob)
+Pete's final recommendations (claude/design-final 8b56651d, 04-FINAL-RECOMMENDATIONS.md) accepted as the direction. Bob's decision (timing A, refined): order S2a → L2 → guard unit → D1 → D2 → S2b → S3a → S3b → S4.
+- D1, the design foundation: F0 tokens list, F1 guarantee harness (existing browser runner preferred; a new DOM test dependency only after Sharon's review), F2 row-link primitive, F3 section primitive.
+- D2: F4 the decision card as one component, the admin's rows on block-style keys.
+- Blocks 02 to 05 (F5 to F8) are built inside the unit that first needs them; no separate design pass at the end; S4 sweeps what remains (Konfigurasi, Studio).
+- Placement: R1, R9, R11 in S3a; R2, R4, R6, R8 with D2/S2b; R3 (learner voice in SD) checked now by Daisy and Z-UX; R5 in D1, swept in S4; R10 later; R12 4.5.
+- Units: 18 (9 done). Pete's estimate for the foundation: 8 to 10 working days in the H1/K1 cadence.
+- Owner decisions (Pete §5) go to the owner with Daisy's and Sharon's recommendations, needed before D2 and S2b.
