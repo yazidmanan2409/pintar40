@@ -91,7 +91,7 @@ So Dr Gladys's Studio attempt (D-141(b)) is not visible on staging under her own
 - **Closed:** B1 (hosted restore) and B2 (production backups seen).
 - **Open:** B3 to B9.
 - **B3 matters most.** Without the machine-readable backup read (token C1), G6 refuses every production migration.
-- The off-platform backup (WP-B) is built but has never run on real infrastructure (no AWS account yet).
+- The off-platform backup: Status is held in the restricted repository.
 - Escrow custody: R1 has no possession proof; **R2's custodian is unnamed** (`docs/recovery/custody.json`).
 
 ## 8. Human acceptance

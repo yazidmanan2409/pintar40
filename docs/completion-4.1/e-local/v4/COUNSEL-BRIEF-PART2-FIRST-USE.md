@@ -5,7 +5,7 @@
   - Supabase: Singapore.
   - The `pintarselalu.com` mail hosting server: Singapore. **Both email routes use it:** Supabase Auth's SMTP, and the app's own activation and recovery emails (production `PINTAR_SMTP_HOST` = `pintarselalu.com`).
 - **Unverified, and stated as such:** any further relay or processing locations Namecheap may use.
-- **A proposal only:** the off-site backup.
+- **A proposal only:** an operational resilience step. Status is held in the restricted repository.
 - **It follows part 1** (`COUNSEL-BRIEF-RULING85.md`, the AI questions), which stays unchanged and fit to send.
 - **Fees:** the estimate requested in part 1 must be **re-confirmed for both parts together** before any work begins. No fees are incurred until the owner confirms in writing.
 
@@ -21,7 +21,6 @@
   | Supabase | The database (accounts, learning activity, results, audit records), stored files, and its own daily backups | Singapore (`ap-southeast-1`), confirmed by the owner from the dashboard (24 Nov) |
   | Vercel | Hosts the application; personal data passes through it in requests and is not stored by PINTAR there | Singapore (`sin1`, from `vercel.json`) |
   | Namecheap (the `pintarselalu.com` mail host) | Sends every PINTAR email (Supabase Auth's sign-in emails, and the app's own activation and recovery emails) over SMTPS (`pintarselalu.com:465`, from `noreply@pintarselalu.com`), configured in Supabase Auth by `configure-supabase-smtp.yml` | **Hosting server: Singapore**, confirmed by the owner (24 Nov). *Any further email processing or relay locations Namecheap may use are unverified* |
-  | Google Cloud Storage, **if the off-site backup is authorised and switched on** (the owner's preferred option) | Encrypted off-site backup copies | Jakarta (`asia-southeast2`), proposed; not yet created |
 
 - **Who runs it:** PINTAR's owner operates the platform. The school appoints its own administrator, who enrols learners.
 - **Any larger use,** including any use with children, needs a new owner decision, and is not part of this request except where question 8 asks.
@@ -30,7 +29,7 @@
 
 1. **Status under UU PDP (Law 27/2022).** For the pilot, is PINTAR the controller, a processor for the school, or a joint controller? What written agreement with the school is needed?
 2. **PSE registration.** Does operating PINTAR for this pilot require registration as a private electronic system operator (PSE Lingkup Privat)? If so, before the pilot or before wider use?
-3. **Retention and deletion (roadmap decision R-2).** For each kind of record we keep, is our proposed retention lawful and proportionate? The records are: account data, learning activity and answers, results, audit records, and backups. The proposal is attached on request. Off-site backups are encrypted to two recovery keys held by separate custodians. In particular: may a backup keep data after a person's deletion request, until the backup expires (privacy line O11)?
+3. **Retention and deletion (roadmap decision R-2).** For each kind of record we keep, is our proposed retention lawful and proportionate? The records are: account data, learning activity and answers, results, audit records, and backups. The proposal is attached on request. In particular: may a backup keep data after a person's deletion request, until the backup expires (privacy line O11)?
 4. **Data location (E-K6-1).** Is holding the pilot's personal data with providers outside Indonesia acceptable? What safeguards or notices does UU PDP require for that transfer? Where a provider's further processing locations are unknown (for example, an email provider's relays), what must PINTAR establish?
 5. **Content rights (Q5).** Educators upload or import their own teaching material and questions. What licence or terms should PINTAR obtain from the school and the educators to store, display and reuse that content within the school?
 6. **Notices and consent for adults.** What must the pilot's privacy notice say? Is consent the right basis for an adult learner's data, or another basis such as a contract with the school?
