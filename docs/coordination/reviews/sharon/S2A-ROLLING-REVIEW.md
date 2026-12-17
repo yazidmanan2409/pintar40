@@ -1,6 +1,6 @@
 # S2a · rolling review (read-only) · branch ar79/s2a-konfigurasi · base main 62911280
 
-**LAST SHA REVIEWED: 81835dd0c8ae9eb7797e587b1ee5ee9044535d88 (pass 3: F5, RV-5, restore passes read; the final converted page forms and s2a-aksi still to read; see Pass 3); updated 03:16Z, 17 Dec 2026 (clock read).**
+**LAST SHA REVIEWED: e934745588a02900c48867b6bd58000fd2693495 (pass 4; the final converted page forms and s2a-aksi still to read; see Passes 3 and 4); updated 04:04Z, 17 Dec 2026 (clock read).**
 A code reading is a hypothesis until walked: each item says what I read and what a test or walk must show. Not a verdict, not a freeze review.
 
 ## Pass 1 (14 commits, 1b26613d to 5abeb3fe, 42 files)
@@ -30,3 +30,7 @@ selftest/s2a-alamat.test.ts, s2a-pulih.test.ts, s2a-aksi.test.ts in full (the pl
 - **RV-5 closed (7ae145de7):** bagian, asal and baris are now the code's closed sets read at run time (bagian-konfigurasi.ts plus the section literals of every back and queryHasil call; every asal value the pages draw; baris a uuid only), with a lowercase-word plant per key, red.
 - **729c51196 and 81835dd0c:** every restore pass tells all fields (the fields below SimpanIsian mount after its effect); the restore fills only what is empty (a plant exists in B02 per Second Eye); B02 now also refuses hidden JSON or people's data. Read: sound.
 - Nothing open from me on 81835dd0c. Still to read at the freeze: the final converted forms in konfigurasi/page.tsx, s2a-aksi in full, the walks.
+
+## Pass 4 (given 04:04Z): 2fb118eec, a81b008c6, 04230d9a3, e93474558 (head e934745588a02900c48867b6bd58000fd2693495)
+- 04230d9a3 closes my freeze check (every ID_PENCOCOK name is drawn by a hidden input, stale-name plant red). a81b008c6 (a SimpanIsian form id belongs to the form alone, S2A-B04) is the right guard: two elements sharing the id would let the restore enter the wrong form. e93474558: the report-move refusal keeps the row's form open and names `status` or `langkah` from a closed two-entry list; the address adds the report's uuid, the result and the field's name, all on S2A-K01's closed shapes; `langkah` (the next step the administrator writes for the reporter) is typed text kept in the tab only. 2fb118eec is Daisy's words with her SAME check; not mine to read for meaning. No finding.
+- **«Minta pindah» (transfer request), his question:** accepted as P with a named limit in the PR. The form exists only while the typed school search term is in the address; a refusal returns without it, so the form is not drawn and nothing typed can come back. The search term in the address is the person's own GET query (a filter: not a refusal echo, out of the S2a rule) and must stay out of the REFUSAL redirect; do not carry it back to keep the form drawn. The refusal is said at the section's own line. The read-by-id (the form drawn from a chosen school's uuid) is a later unit; list it as the open item with its reason.
