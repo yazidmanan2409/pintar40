@@ -50,7 +50,7 @@ body { background: var(--paper); padding: 20px; }
 <div id="out"></div>
 <script>
 const dots = (n, of, cls = "") => `<div class="dots" role="img" aria-label="${n} dari ${of}">` + Array.from({ length: of }, (_, i) => `<i class="titik ${i < n ? cls : "kosong"}"></i>`).join("") + `</div>`;
-const bar = (n, min) => `<div class="bar" role="img" aria-label="${n} murid; minimum ${min}" style="margin-top:8px"><i style="width:${Math.min(100, n / (2 * min) * 100)}%"></i><u></u></div>`;
+const bar = (n, min) => `<div class="bar" aria-hidden="true" style="margin-top:8px"><i style="width:${Math.min(100, n / (2 * min) * 100)}%"></i><u></u></div>`;
 const note = (t) => `<div class="catatan-peninjau"><b>Catatan</b> · ${t}</div>`;
 const ID_DESC = "Belum dapat disimpulkan.";
 const F = {}; // name -> [html1280, html390]
