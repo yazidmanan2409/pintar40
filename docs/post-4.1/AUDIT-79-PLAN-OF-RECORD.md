@@ -5029,3 +5029,6 @@ Pete's final recommendations (claude/design-final 8b56651d, 04-FINAL-RECOMMENDAT
 3. Evidence-derived suggestions and «Lewati» stay in 4.5.
 4. Before grammar v1 is approved, Pete shows three live cases on synthetic data: actual results, no sittings, withheld results.
 To be added to ACTIVE-GOVERNANCE §7 after #99 merges (governance edits paused until then).
+
+### 17 Dec 07:06Z · Owner: one phrase everywhere
+Owner confirms one phrase on every surface for insufficient evidence, classes included: «Belum dapat disimpulkan» / «Not enough evidence to say yet», followed by the existing reason line. Daisy's class/figure split (8935aa93 §G.6) is superseded.
