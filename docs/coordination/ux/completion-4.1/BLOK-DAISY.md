@@ -1,4 +1,6 @@
-# PINTAR information blocks: Daisy's lines («Says», «Words», «Reads aloud as») for the first five (7 Dec 2026)
+# PINTAR information blocks: Daisy's lines («Says», «Words», «Reads aloud as») for the first five · v1 (17 Dec 2026)
+
+**v1:** the 7 Dec text below stands (the five block pages copy it from `c1cc2d4b`; block 03's grid row from `2bafd817`). §A to §F at the end are what changed or was checked since: every cited key re-read on `main` f66752ac, the rules learnt in K1, M1, S1 and S2a, and the words the blocks still need that no key holds yet. Words only; nothing here is built.
 
 **Status:** draft for Pete («Looks like»), Second Eye («Built from»), Sharon («Never», direct, copy Bob). Bob accepted the division (D4, 03:24Z). Where a block would need new behaviour it is marked **«usulan, belum ada»** and goes to Second Eye after AR-D. Nothing here is built in 4.1.
 **Rule for every line:** each string is tied to an existing key, or marked **new (AR-G)**. A block's name is for the team; a screen never shows it.
@@ -95,3 +97,30 @@
 | **Lebih dari satu tes** | a grid cell whose figure would mix tests: no figure shown (at or above the minimum only) | the dash (not enough data), a rating, or a figure |
 | **selesai** | the day a result became final (`finalized_at`), shown small on every grid figure | «dikerjakan» (untrue of a held or resumed sitting) |
 | **Saran dari Uji Penguasaan** | a learner's suggestion drawn from a Mastery Check (existing `rekomendasi.dari.penguasaan`; «Baca lagi:» is `hasil.baca_lagi`) | a duty; named by meaning, not a fourth card name |
+
+
+---
+
+# v1 additions (17 Dec 2026)
+
+## A · Rules for every block (new since 7 Dec)
+1. **Counts are agreement-free in EN** (S1 and S2a lesson): the number comes after its label («Students: 3», «Handed in: 26 of 28»), so the sentence is right at 0, 1 and many with no singular branch. ID has no plural and keeps its form. Every block is walked at 0, 1 and many before it is called built.
+2. **Register follows the reader, from the key, never from the component** (K1): the staff blocks (01, the leader's 03 and 04) speak «Anda»; the learner-side blocks (02 tally, the learner's 03 figure, 05 criteria) take the sentence the key gives the learner: an SD learner reads «kamu»/«-mu» through the stage table, everyone else «Anda». A component holds no «Anda» or «kamu» of its own. Official records (certificate pages) stay «Anda». The three card names are staff names and never appear on a learner's screen.
+3. **A success line is drawn with its own ✓** (`BarisHasil`), so no key carries one; a refusal is named by its field (F1) and says no cause the reader may not know; the same sentence is drawn whoever the person is.
+4. **A word with no key is «baru (AR-G)»** until it has one. Re-checked on `main` f66752ac: §C to §E list them.
+
+## B · Block 01, Kartu keputusan: keys and the one fault
+All eight cited keys exist: `menunggu.judul`, `menunggu.guru.lepas`, `.guru.lanjut`, `.pimpinan.keputusan`, `.pimpinan.ulang`, `.koreksi`, `.integritas`, `menunggu.kosong`, `mengajar.layak.eyebrow`, `studio.state.explain.ACTION_REQUIRED`. **Fault:** the six row keys read «1 held sittings», «1 students asking», «1 management decisions» in EN at a count of one. Agreement-free EN (ID unchanged, in `alat/blok-harapan.json`, 9 keys with block 03 and 04's): «Held sittings waiting for your decision: {n}», «Students asking to continue: {n}», «Management decisions waiting for you: {n}», «Requests for an extra attempt waiting for your approval: {n}», «Key corrections waiting for your confirmation: {n}», «Integrity notes waiting for your review: {n}». A row with a count of 0 is not drawn; the empty line is `menunggu.kosong`, only after a read that succeeded. Reads aloud as: unchanged (a row is one link, its name is its sentence, label first then the number).
+
+## C · Block 02, Kotak dan Partisipasi: the sentences exist only as words
+No key holds the tally or the dot sentence yet. **Baru (AR-G):** tally ID «{n} dari {m} soal dijawab tepat.» / EN «Questions answered correctly: {n} of {m}.» (the learner's own sentence: an SD row follows K1's rules); dot ID «{n} dari {m} sudah mengumpulkan.» / EN «Handed in: {n} of {m}.»; numbered square: `studio.soal.posisi` («Soal {i} dari {n}» / «Question {i} of {n}») plus the state word, ID «ada catatan Anda» / EN «has your note». At 1280 the dots stay; on a phone, above 12 a thin bar with its threshold mark replaces them, and the threshold is said in a sentence (page 02 already states 12; add «at 1280 the dots stay»).
+
+## D · Block 03, Belum dapat disimpulkan: the phrase has no key
+Re-read: `laporan.metrik.belum_cukup_data` («Belum cukup data untuk menampilkan angka ini.»), `laporan.komposisi.tertahan` and `kisi.tes.banyak` / `kisi.tes.banyak_alasan` exist. **«Belum dapat disimpulkan.» is not a key anywhere on main; it is new (AR-G):** ID «Belum dapat disimpulkan.» / EN «Cannot be concluded yet.» (not `siklus.putusan.TIDAK_TENTU` «Belum dapat ditentukan», which is a result state). The progress line: today `ketiadaan.jumlah.murid`, `laporan.bab.belum` and `laporan.kisi.dasar` read «1 students» at one; agreement-free EN in the harapan: «Students so far: {have}; needed: {needed}.», «Not enough data yet. Students so far: {n}; needed: {m}.», «Students: {n} of {m}». The block's own «{n} dari {perlu} murid yang diperlukan.» is baru: EN «Students needed: {perlu}. So far: {n}.»
+
+## E · Blocks 04 and 05
+- **04 Dasar dan batas:** the limits sentences exist (`mengajar.cepat.hasil.rincian.arti`, `mengajar.siapa.catatan`). The basis line is **baru (AR-G):** ID «Dasar: {alat} · {n} dari {m} murid mengumpulkan · dihitung {waktu}» / EN «Basis: {alat} · handed in: {n} of {m} · counted {waktu}».
+- **05 Syarat lulus:** `hasil.lulus`, `hasil.belum_lulus`, `hasil.target.*` and `hasil.target.belum_gerbang` exist; today's target words are «Mencapai target.» / «Belum mencapai target.», not «Target tercapai» (retired). **Baru (AR-G):** the state words ID «Terpenuhi.» / «Belum terpenuhi.», EN «Met.» / «Not met yet.»; the summaries ID «Satu dari dua syarat belum terpenuhi.» / «Dua syarat belum terpenuhi.» (Pete's), EN «One of the two conditions is not met yet.» / «Neither condition is met yet.»; the button «Apa artinya?» / «What does this mean?»; the child's gloss «Soal penting adalah soal yang harus dijawab tepat untuk lulus.» (Sharon to check, it touches the gate).
+
+## F · Vocabulary page (00) and the page text
+Add to the register: **Terpenuhi / Belum terpenuhi** (a condition's state; never «lulus» for one condition). Note under the table: the three card names are staff names; the learner-side words come from the learner's own keys. The pages' «Says, Words, Reads aloud as» sections stay as copied; Pete pastes §A to §E under each block's section. Checked against the sources: nothing in the 7 Dec text contradicts a ruling since (option A on the grid row is in; «versi lain» retired; «Giliran Anda» retired).

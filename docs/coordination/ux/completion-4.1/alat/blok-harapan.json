@@ -1,0 +1,41 @@
+{
+ "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build.",
+ "kunci": {
+  "menunggu.guru.lepas": [
+   "{n} pengerjaan ditahan, menunggu keputusan Anda",
+   "Held sittings waiting for your decision: {n}"
+  ],
+  "menunggu.guru.lanjut": [
+   "{n} murid meminta izin melanjutkan",
+   "Students asking to continue: {n}"
+  ],
+  "menunggu.pimpinan.keputusan": [
+   "{n} keputusan pimpinan menunggu Anda",
+   "Management decisions waiting for you: {n}"
+  ],
+  "menunggu.pimpinan.ulang": [
+   "{n} permintaan kesempatan tambahan menunggu persetujuan Anda",
+   "Requests for an extra attempt waiting for your approval: {n}"
+  ],
+  "menunggu.koreksi": [
+   "{n} perbaikan kunci menunggu konfirmasi Anda",
+   "Key corrections waiting for your confirmation: {n}"
+  ],
+  "menunggu.integritas": [
+   "{n} catatan integritas menunggu tinjauan Anda",
+   "Integrity notes waiting for your review: {n}"
+  ],
+  "ketiadaan.jumlah.murid": [
+   "Sekarang {have} murid; perlu {needed}.",
+   "Students so far: {have}; needed: {needed}."
+  ],
+  "laporan.kisi.dasar": [
+   "{n} dari {m} murid",
+   "Students: {n} of {m}"
+  ],
+  "laporan.bab.belum": [
+   "Belum cukup data: {n} murid; perlu {m}.",
+   "Not enough data yet. Students so far: {n}; needed: {m}."
+  ]
+ }
+}
