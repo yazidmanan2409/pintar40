@@ -1,0 +1,5 @@
+# The three live cases against the «Never» lines: PASS @ ef92f0a86
+
+Given 07:47Z 17 Dec 2026. Head of claude/design-final ef92f0a86420a08b58a534306fd4a5a52183fa52 (docs only). Checked by git: the diff from 21b78fefc (my PASS, TIGA-KASUS-NEVER-PASS-21b78fef.md) is one line of TIGA-KASUS.md; every image under final/ and the drawing source are identical to 21b78fefc (git diff --quiet). 4cb873a73 (the d-pembaca change) is reverted; the Dekan's class view is the phrase alone, identical for 8J and 8K. The F4 line in the text now says so and records the condition for a second amendment of item 2 (I write it if Bob or the owner amend). F3 is drawn as my option (a) and Bob's ruling: b-pimpinan keeps only the Murid count, c-pimpinan has no Soal wajib count or bar. I read b-pimpinan and c-pimpinan at 1280 and 390 at 21b78fefc (record above); the files are unchanged.
+
+Verdict: **PASS for the three cases at ef92f0a86**, with the carried build items (F5; the NilaiLaporan fixes in S2b; the block 03 item 7 two-render test). Not a merge or build approval. Lapses on any head move.
