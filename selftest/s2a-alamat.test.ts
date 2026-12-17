@@ -230,7 +230,13 @@ export const s2aAlamatTests: SelfTest[] = [
         const q = new URL(u ?? "/", "http://x").searchParams;
         c.expect(q.get("lapor") === kode && q.get("baris") === U(6) && q.get("hal_lapor") === "2" && q.get("bidang") === bidang && (bidang === null ? !q.has("ubah") : q.get("ubah") === U(6) && q.get("hasil") === "gagal"), `pindahkanLaporanAksi ${kode}: the address is not the row, the page, the field and the open form: ${u?.slice(0, 160)}`);
       }
-      return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason, a problem report moved without its next step) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
+      // «Akhiri tugas»: the three refusals that name one field of the form; any other is the section's line
+      for (const [kode, bidang] of [["STAFF_REASON_REQUIRED", "alasan"], ["STAFF_DATE_INVALID", "tanggal"], ["STAFF_CATEGORY_INVALID", "kategori"], ["STAFF_NOT_ACTIVE", null]] as const) {
+        const u = await tekanSatu(repoRoot, "src/app/konfigurasi/staf/actions.ts", "akhiriTugasAksi", { orang: U(6), sekolah: U(9), kategori: "RESIGNATION", tanggal: "2027-03-01", alasan: "" }, { code: "PR130", details: kode });
+        const q = new URL(u ?? "/", "http://x").searchParams;
+        c.expect(q.get("kode") === kode && q.get("orang") === U(6) && q.get("jenis") === "akhiri" && q.get("hasil") === "gagal" && q.get("bidang") === bidang, `akhiriTugasAksi ${kode}: the address does not name the field «${bidang}»: ${u?.slice(0, 160)}`);
+      }
+      return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason, a problem report moved without its next step, the end of a staff member's duty without a reason, a date or a category) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
     },
   },
   {

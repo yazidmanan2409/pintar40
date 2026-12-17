@@ -259,7 +259,7 @@ export const b5Tests: SelfTest[] = [
       const halaman = kode(baca(ctx.repoRoot, "src/app/konfigurasi/staf/page.tsx"));
       c.expect(/<form method="get" action="\/konfigurasi\/staf"/.test(halaman) && /p_terapkan: false/.test(halaman), "the review is not a GET render answered with apply false");
       c.expect(/<form action=\{ubahPeranAksi\}/.test(halaman) && /name="sidik" value=\{orang\.sidik\}/.test(halaman), "the confirmation does not post the fingerprint to ubahPeranAksi");
-      c.expect(/<form action=\{akhiriTugasAksi\}/.test(halaman) && /name="kategori"/.test(halaman) && /id="staf-akhiri-tanggal"[^>]*max=\{hariIni\}/.test(halaman),
+      c.expect(/<FormAksi aksi=\{akhiriTugasAksi\}/.test(halaman) && /nama="kategori"/.test(halaman) /* RESTATED, S2a: the form is a FormAksi and its choice a PilihAksi (aksi=, nama=) */ && /id="staf-akhiri-tanggal"[^>]*max=\{hariIni\}/.test(halaman),
         "«Akhiri tugas» has no category or no date bounded by today");
       return c.verdict("staf_tolak's 13 codes are the contract's, each raised and read back by its PR130 DETAIL; the categories are akhiri_tugas_staf's own list and order; every code, category and responsibility (including every capability the registry migration names) has words in both languages naming no machinery; both actions ask the working context before acting; the review is a GET render answered by ubah_peran with apply false, the confirmation posts the fingerprint, and «Akhiri tugas» asks a category and a date no later than today");
     },

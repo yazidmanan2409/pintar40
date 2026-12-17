@@ -90,6 +90,18 @@ export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly strin
  * mounts, is red until it is listed here, which is where Sharon's line is given. file → [number of mounts, the eligible names the file draws]
  */
 export const PEMASANGAN: Record<string, [number, string[]]> = {
+  "src/app/konfigurasi/staf/page.tsx": [
+    1,
+    [
+      "alasan"
+    ]
+  ],
+  "src/components/kesempatan/DaftarAntrean.tsx": [
+    1,
+    [
+      "alasan"
+    ]
+  ],
   "src/app/konfigurasi/page.tsx": [
     15,
     [
