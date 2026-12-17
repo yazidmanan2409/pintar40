@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **The owner's three refinements drawn: the three cases PASS** @ 1a21e28c8 (the ONE neutral sentence checked and may ship; the learner tally is a single bar); **#98 confidentiality PASS** @ 186b636b1 (W98-2 still open); **D1 spec** @ 1fbf2398f read | 1a21e28c8 | OWNER-REFINEMENT-REDRAW-CHECK-1a21e28c.md |
 | 2026-12-17 | **The owner's refinement of v1: S2b spec text (small groups private; ONE neutral reason, no per-row reason, no «pindah»/«kelas» sentence, no objective counts that single one out; the school summary's existing sentences too) and the six conditions I check in the exact wording** | n/a | S2B-OWNER-REFINEMENT-V1-SPEC-TEXT.md |
 | 2026-12-17 | **PR #98 confidentiality: PASS** @ 03f665bc5 (diff 691d0e494..03f665bc5 only; scans clean; the README's two privacy rulings match F3 and F4) with two wording corrections W98-1 (the neutral line must be Daisy's reworded one) and W98-2 (name the sha that carries the PASS); **D1 spec 7a read: acceptable with three precisions** | 03f665bc5 | PR98-CONFIDENTIALITY-PASS-03f665bc.md |
 | 2026-12-17 | **After the owner's approval: catalogue-vs-rules arrangement (precedence rule + tests in S2b, no migration), severities (counts Low; the eight-row cut Medium), two new review checks (P: explanations never compromise privacy; A: design annotations out of production)** | main (read) | OWNER-APPROVAL-FOLLOWUPS-17DEC.md |
