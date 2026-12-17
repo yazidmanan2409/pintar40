@@ -65,10 +65,6 @@
    "Belum dapat disimpulkan",
    "Not enough evidence to say yet"
   ],
-  "laporan.komposisi.tertahan": [
-   "Belum dapat disimpulkan tentang {kelas}.",
-   "Not enough evidence to say yet about {kelas}."
-  ],
   "laporan.kisi.kunci": [
    "Garis tegak di setiap sel: target kelas itu. Angka berwarna jingga menunjukkan penguasaan di bawah target. Tanda — berarti belum dapat disimpulkan.",
    "The upright line in each cell: that class's target. An amber figure shows mastery below target. A dash means not enough evidence to say yet."
