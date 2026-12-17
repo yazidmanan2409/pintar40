@@ -37,7 +37,7 @@ Owner decisions applied: (1) insufficient evidence reads **«Belum dapat disimpu
 
 - **Counts only where authorised.** A replacement count line («Sekarang N murid; perlu M.») is drawn only for a reader already authorised to see that count for the same group and period (Sharon's e731eab2); every other reader sees the phrase alone.
 - **Why a figure is missing.** The product already knows, per objective, one of four reasons (too few learners, one class too small, a learner who moved class and re-sat, more than one test); the school summary prints them in aggregate, the leader page prints none. The drawing of case (a) now carries the two aggregate sentences exactly as the school summary prints them. One mismatch is unexplained: the summary counts 5 + 1 withheld objectives, the leader list has 5 rows without a figure, and one row (10 murid, exactly the minimum) states no reason. A one-time read-only look at each objective's withheld reason is asked of Z-UX; until then the drawing assigns no reason to a row.
-- **Learner result.** Each pass condition carries a text status, «Terpenuhi.» or «Belum terpenuhi.», in bold; the tick and ring are decoration only.
+- **Learner result.** Each pass condition is its title, then a status in words («Terpenuhi.» or «Belum terpenuhi.», the same word whether met or not), and an unmet one adds one yes-or-no line; the summary line reads «Satu dari dua syarat belum terpenuhi.» Words from Daisy (lane-daisy @ d12693d9, BLOK-DAISY §H); the tick and ring are decoration only.
 
 ## Open points (not invented away in the drawings)
 
