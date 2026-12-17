@@ -1,0 +1,9 @@
+# Final wording: the three cases PASS @ 82c79a8b1; PR #98 confidentiality PASS @ eb68115ac (W98-2 open)
+
+Given 08:03Z 17 Dec 2026.
+
+## The three cases @ 82c79a8b1 (claude/design-final, docs only): PASS against the Never lines
+Diff from 1a21e28c8: block 03 (4 lines), TIGA-KASUS.md (one line), the drawing source (6 lines) and the a-pimpinan images only. a-pimpinan 1280 read in full; the 390 image is rendered from the same source lines (read in the diff). The withheld block now carries, once, directly after its heading and before the list, Daisy's final sentence (key laporan.belum_dapat_disimpulkan.blok, lane-daisy @ f7c9a378): «Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.» / «Figures are not shown here so that the result of a smaller part cannot be worked out from them.» This is the exact string I checked and approved (OWNER-REFINEMENT-REDRAW-CHECK-1a21e28c.md, addendum). Rows read «{tujuan}. Belum dapat disimpulkan.» alone; no reason on any row; no count of learners or objectives. Nothing else changed. **PASS at 82c79a8b1**; it replaces 1a21e28c8 as the sha for the owner. Not a merge or build approval; lapses on any head move.
+
+## PR #98 @ eb68115ac (base f66752ac unchanged): confidentiality PASS
+Diff 186b636b1..eb68115ac: block 03 and ADOPTION-PLAN, 3 insertions, 3 deletions. The sentence swap only: the section names lane-daisy @ f7c9a378 and the key ...blok (the row-level key ...alasan withdrawn); the exact sentence is Daisy's final. Identifier, email, URL, credential, AI-identifier scans: zero; no «pindah» or «perorangan». **W98-2 remains open:** the README line 7 still names the three-case record at 4e52f3e55; change it to 82c79a8b1 (the sha carrying my PASS) or the final head; I re-read that one line. Merge after that. Not a merge approval; lapses on any head or base move.
