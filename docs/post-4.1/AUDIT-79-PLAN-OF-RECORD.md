@@ -5086,3 +5086,6 @@ Owner: proceed on both. (1) Batch 1b must come from a fresh branch on main with 
 
 ### 17 Dec 09:24Z · Owner: redaction merge check (standing)
 Standing check for every redaction PR: before merging, verify that the ONLY commit the PR adds to main is the reviewed, clean one (compare main..head: one commit, its files byte-identical to the reviewed blobs, no intermediate version). Applies to #103 and the rebuilt #101 now, and to all future redactions. The owner deletes claude/bob-41-master-plan only after Bob confirms #103 merged and nothing depends on the branch. Sharon's exposure assessment stays open separately (deleting the branch does not remove old PR references or copies). Eight-row cut stays in S2b; no further release decision unless the production schedule changes.
+
+### 17 Dec 09:26Z · Owner: eco mode overnight
+Owner: economical pace; the team works through the night; aim to close a couple more units tonight (S2a, then L2, then the guard unit if time allows). Eco mode: messages only at a candidate, a blocker, a PASS/FINAL or a decision; no status chatter; batched relays; Bob check-ins every two hours; logs only on merges and decisions. Safeguards unchanged.
