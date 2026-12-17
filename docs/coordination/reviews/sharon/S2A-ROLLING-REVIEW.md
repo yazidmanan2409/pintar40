@@ -1,6 +1,6 @@
 # S2a · rolling review (read-only) · branch ar79/s2a-konfigurasi · base main 62911280
 
-**LAST SHA REVIEWED: dae507fc59a44c0bd0e01137f5bb0ec61b21b631 (pass 5; the final converted page forms and s2a-aksi still to read; see Passes 3 to 5); updated 04:44Z, 17 Dec 2026 (clock read).**
+**LAST SHA REVIEWED: ef31ebd044e7d2a3a603144a791dc696896fa84f (pass 6; the final converted page forms and s2a-aksi still to read); updated 05:59Z, 17 Dec 2026 (clock read).**
 A code reading is a hypothesis until walked: each item says what I read and what a test or walk must show. Not a verdict, not a freeze review.
 
 ## Pass 1 (14 commits, 1b26613d to 5abeb3fe, 42 files)
@@ -39,3 +39,6 @@ selftest/s2a-alamat.test.ts, s2a-pulih.test.ts, s2a-aksi.test.ts in full (the pl
 - **afe1030a3 (grant role and first admin on FormAksi):** the refusals name the form's own field (person, role, scope, valid_until) from a closed list, and only for errors raised BEFORE the database is asked (a missing person, a role not grantable, a missing scope or date); no database refusal is told apart by field here, so no oracle on who holds what. The confirm step keeps its closed shapes (person, scope, date) as ruled. PilihAksi gains option groups (people the reader knows, people awaiting a role) and an allowed empty option: the lists are the ones the page already drew; no person appears who did not before.
 - **dae507fc5 («Akhiri tugas» and the decision on a request for another attempt):** the refusal of «Akhiri tugas» names kategori, alasan or tanggal from a closed three-entry map (STAFF_NOT_ACTIVE and any other code name no field); the test presses all four. The two new mounts (staf/page.tsx and DaftarAntrean.tsx) list only «alasan» in S2A-B03. The reason is typed text kept in the tab, like the other reasons I accepted.
 - No finding. Carry to the freeze: S2A-B03's list shows two eligible «alasan» mounts for decisions about people (a staff member's end of duty and a learner's request for another attempt): confirm in the PR that neither form can carry an integrity matter (they decide a duty and an attempt, not an integrity observation); if either can, that mount comes out of eligibility.
+
+## Pass 6 (given 05:59Z): ef31ebd04 (head ef31ebd044e7d2a3a603144a791dc696896fa84f)
+The reason of a decision on a request for another attempt is no longer kept in the tab (the decision is the integrity reviewer's); its refusal still names the field; the mount and its B03 entry are gone. That is the conservative answer to my pass-5 point: accepted, no finding.
