@@ -668,7 +668,7 @@ export const penutupanTests: SelfTest[] = [
       }
       c.expect(n >= 9, `only ${n} Studio form(s) with a field found`);
       const komponen = readFileSync(join(ctx.repoRoot, "src", "components", "SimpanIsian.tsx"), "utf8");
-      c.expect(/window\.sessionStorage\.removeItem\(kunci\)/.test(komponen) && /if \(ditolak\) pulihkanIsian\(/.test(komponen)
+      c.expect(/window\.sessionStorage\.removeItem\(kunci\)/.test(komponen) && /if \(ditolak(?: && )?pulihkanIsian\(/.test(komponen) /* RESTATED, S2a: the restore also tells a date field it was filled */
         && !/localStorage|document\.cookie|fetch\(/.test(komponen), "what was sent is not kept for one press in the tab alone");
       return c.verdict(`each of the ${n} Studio forms a person types into or chooses in keeps what was sent for one press in the tab's `
         + "own session storage (never the address, a cookie or the server) and, when its page says that submission was refused, puts "

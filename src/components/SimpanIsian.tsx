@@ -21,7 +21,10 @@ export default function SimpanIsian({ form, ditolak, pemilik }: { form: string; 
     if (!(f instanceof HTMLFormElement)) return;
     const bidang = () => [...f.elements].filter((e): e is HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement =>
       e instanceof HTMLInputElement || e instanceof HTMLSelectElement || e instanceof HTMLTextAreaElement) as unknown as Bidang[];
-    if (ditolak) pulihkanIsian(bidang(), bacaIsian(lalu), pemilik);
+    if (ditolak && pulihkanIsian(bidang(), bacaIsian(lalu), pemilik) > 0) {
+      // S2a: a field that shows what it holds in another way (a date with its echo) is told it was filled; it is not a change by the reader
+      for (const e of bidang() as unknown as HTMLElement[]) e.dispatchEvent(new Event("pintar:pulih"));
+    }
     const simpan = () => {
       try { window.sessionStorage.setItem(kunci, JSON.stringify(isianDari(bidang(), pemilik))); } catch { /* not kept */ }
     };

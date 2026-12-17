@@ -36,7 +36,7 @@ export const PULIH: readonly string[] = [
   "keputusan", "keselamatan", "komposisi_MUDAH", "komposisi_SEDANG", "komposisi_SULIT", "kunci", "luring", "mode", "pelajaran", "percobaan",
   "pertanyaan", "ragu", "release", "sebab", "sumber", "tenggang_menit", "tingkat", "tujuan",
   // S2a: the maintenance forms (the message, the planned reason and its words, whether to announce); their selection (schools, classes, dates) stays in the address in its closed shapes
-  "alasan_kode", "pesan", "umumkan", "reason",
+  "alasan_kode", "pesan", "umumkan", "reason", "valid_until",
 ];
 /** the second net: a pattern of names that are never kept, whatever the form declares */
 export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|^kode$|kode_(masuk|verifikasi|pemulihan|sekali)|otp|kartu|token|rahasia|secret|identitas|^email$|^username$/i;
@@ -57,7 +57,7 @@ export const TIDAK_PULIH: readonly string[] = [
   "ringkasan", "role", "sampai", "scope", "sekolah", "selesai", "sertifikat", "sesi", "sesudah", "sidik", "simpul", "sinyal", "soal", "staf",
   "standard_report", "status", "tahap", "tahun", "tahun_ajaran", "tambah_peran", "tambah_sampai", "tambah_tempat", "tanggal", "tangkapan", "tempat",
   "terbit", "terbitan", "terjadi", "terus", "tinjau", "tinjauan", "title_key", "to", "to_institution", "to_period", "to_place", "to_programme",
-  "transfer", "tugas", "ulang", "untuk", "username", "valid_until", "yakin", "zona",
+  "transfer", "tugas", "ulang", "untuk", "username", "yakin", "zona",
 ];
 export const boleh = (nama: string): boolean => PULIH.includes(nama) && !TIDAK_DIPULIHKAN.test(nama);
 

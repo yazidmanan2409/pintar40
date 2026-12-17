@@ -65,6 +65,15 @@ export default function TanggalDenganGema({
   useEffect(() => {
     if (galat) kolom.current?.focus();
   }, [galat]);
+  // S2a: what a refused form was sent with is put back into the field by the tab's own storage (SimpanIsian), which says so with this event: the echo follows
+  // the field's value, and the refusal's mark stays (it is not a change by the reader)
+  useEffect(() => {
+    const k = kolom.current;
+    if (!k) return;
+    const ikuti = () => setNilai(k.value);
+    k.addEventListener("pintar:pulih", ikuti);
+    return () => k.removeEventListener("pintar:pulih", ikuti);
+  }, []);
   const ubah = (v: string) => {
     setNilai(v);
     if (galat) setDiubah(true);
