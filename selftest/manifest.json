@@ -9793,6 +9793,11 @@
       "id": "L1-A02",
       "runner": "static",
       "proves": "AR-79 L1 (the owner's usefulness rule; Sharon 20:23Z), selftest/l1-log.test.ts executes the shared log helpers on each class of failure with a canary in the database's message, a details string that is not a code token, the hint and an address in the Auth message: the line keeps the label, reference, function, code, constraint name, the detail only as a closed code token, and for Auth the status, code and class name in their closed shapes; and executes the real activation route in its three modes with stubbed clients: lines carry the mode and those fields, never the canary or the address, and no response carries them"
+    },
+    {
+      "id": "GU-I01",
+      "runner": "static",
+      "proves": "AR-79 guard unit Part D, selftest/guard-unit.test.ts runs scripts/guard/sensitive-scan.mjs on planted text: for each of the six prefixes (session, cse, trig, env, ccpool, agent) a platform identifier in plain text, a code block, a table cell, JSON, a comment and quotes or brackets is refused, a tail of twenty is refused and nineteen is not; a prefix at the end of a longer name, a tail that begins with a letter, a snake_case word tail, a short tail, a UUID, a bare hash and a digits-only run id stay clean; a line break at the underscore is not caught (a known limit); the tree scan finds none and the test file itself passes the rule"
     }
   ]
 }

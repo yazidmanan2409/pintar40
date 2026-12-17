@@ -33,6 +33,11 @@ function nikMasukAkal(v) {
 const TEKS_KONFIG = /(^|\/)(\.env[^/]*|[^/]*\.(env|ya?ml|toml|ini|cfg|conf|json|properties|sh|ps1|tf|tfvars))$/i;
 
 export const aturan = [
+  // Guard unit, Part D (Sharon's constant, accepted at the re-read): no platform session, trigger, environment, pool or agent identifier in the tree. A
+  // routine is covered by the trigger prefix. Case-sensitive: the prefix is not preceded by a letter, a digit or an underscore, then an underscore, then a tail that
+  // begins with a digit and has at least nineteen more letters or digits (twenty or more, no underscore). A form that does not begin with a digit is added here,
+  // read by Sharon; none is needed today. Class kredensial: refused, never allowed by path.
+  { id: "pengenal-platform", pola: /(?<![A-Za-z0-9_])(?<v>(?:session|cse|trig|env|ccpool|agent)_[0-9][A-Za-z0-9]{19,})/g },
   { id: "kunci-privat", pola: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY(?: BLOCK)?-----/g },
   { id: "token-github", pola: /\b(?<v>(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/g },
   { id: "kunci-aws", pola: /\b(?<v>(?:AKIA|ASIA)[A-Z0-9]{16})\b/g, saring: (v) => !/EXAMPLE$/.test(v) },
@@ -106,6 +111,7 @@ export const aturan = [
 ];
 
 export const kelas = {
+  "pengenal-platform": "kredensial",
   "kunci-privat": "kredensial",
   "token-github": "kredensial",
   "kunci-aws": "kredensial",
