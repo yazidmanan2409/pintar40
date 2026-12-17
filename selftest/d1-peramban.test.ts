@@ -54,7 +54,7 @@ export const d1PerambanTests: SelfTest[] = [
       const merah = (kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
       merah("a check removed from blok.mjs", periksaKabel(blok.replace('catat("D1-B03"', 'catat("D1-X03"'), galeri, jurnal), /does not record the check D1-B03/);
       merah("a plant removed from the static page", periksaKabel(blok, galeri.replace('"B05-chevron": ".pin-baris-tautan .pin-ikon { display: none; }",', ""), jurnal), /differ/);
-      merah("the plants mode not spawned by the journeys", periksaKabel(blok, galeri, jurnal.replace('["D1P", "D1 browser layer, plants mode: each of the five defects turns its own check red", ["--plants"]]', '["D1P", "x", []]')), /does not spawn blok\.mjs/);
+      merah("the plants mode not spawned by the journeys", periksaKabel(blok, galeri, jurnal.replace('["D1P", "D1 browser layer, plants mode: each of the six defects turns its own check red", ["--plants"]]', '["D1P", "x", []]')), /does not spawn blok\.mjs/);
       merah("the stylesheet hard-coded", periksaKabel(blok, galeri.replaceAll("entryCSSFiles", "entryCSS"), jurnal), /stylesheet's name/);
       merah("the page not written by the real components", periksaKabel(blok, galeri.replaceAll("renderToStaticMarkup", "renderX"), jurnal), /real components/);
       // the floor of the browser layer, named separately (S6): its checks and its plants, from the script itself, through the guard unit's own check
