@@ -46,9 +46,13 @@ async function kodeTolak(
   return kode;
 }
 
+/** S2a: the field of «Akhiri tugas» a refusal is about, by its code, from the form's closed list (never a typed value); every other code is about no one field */
+const BIDANG_AKHIRI: Readonly<Record<string, "kategori" | "alasan" | "tanggal">> = { STAFF_CATEGORY_INVALID: "kategori", STAFF_REASON_REQUIRED: "alasan", STAFF_DATE_INVALID: "tanggal" };
+
 function kembali(orang: string, jenis: "ubah" | "akhiri", hasil: "ok" | "gagal", kode?: KodeStaf | KodePeran, sisa?: Record<string, string>): never {
   const q = new URLSearchParams({ orang, jenis, hasil, ...(sisa ?? {}) });
   if (kode) q.set("kode", kode);
+  if (hasil === "gagal" && jenis === "akhiri" && kode && BIDANG_AKHIRI[kode]) q.set("bidang", BIDANG_AKHIRI[kode]!);
   redirect(`/konfigurasi/staf?${q.toString()}#${jenis}`);
 }
 

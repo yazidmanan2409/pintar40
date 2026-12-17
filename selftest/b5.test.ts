@@ -107,10 +107,10 @@ export const b5Tests: SelfTest[] = [
     run: async (ctx) => {
       const c = new Checks();
       const p = kode(baca(ctx.repoRoot, "src/app/studio/integritas/page.tsx"));
-      c.expect(/\{group\.map\(\(g\) => \([\s\S]*?<FormStudio aksi=\{recordIntegrityReviewAction\} awalan=\{`integritas-sinyal-\$\{g\.id\}`\}[^>]*id=\{`integritas-sinyal-\$\{g\.id\}`\}[\s\S]*?<input type="hidden" name="sinyal" value=\{g\.id\} \/>/.test(p),
+      c.expect(/\{group\.map\(\(g\) => \([\s\S]*?<FormAksi aksi=\{recordIntegrityReviewAction\} awalan=\{`integritas-sinyal-\$\{g\.id\}`\}[^>]*id=\{`integritas-sinyal-\$\{g\.id\}`\}[\s\S]*?<input type="hidden" name="sinyal" value=\{g\.id\} \/>/.test(p),
         "each waiting observation does not have its own form posting its own id");
       c.expect(!/value=\{group\[0\]\.id\}/.test(p), "a sitting's form still posts its newest observation only");
-      c.expect(/<TeksStudio nama="catatan"[^>]*label=\{<>\{s\("studio\.paket\.catatan"\)\}/.test(p), "the note is not a labelled field");
+      c.expect(/<TeksAksi nama="catatan"[^>]*label=\{<>\{s\("studio\.paket\.catatan"\)\}/.test(p), "the note is not a labelled field");
       c.expect(/persons!assessment_sessions_person_id_fkey\(display_name, pintar_id\)/.test(p) && /<p className="pin-judul-baris">\{n\?\.nama \|\| "(?:—|\\u2014)"\}<\/p>\s*\{n\?\.pintarId \? <p className="pin-meta pin-num">\{n\.pintarId\}<\/p> : null\}/.test(p),
         "a sitting is not named by its learner first with the PINTAR ID beneath");
       c.expect(/studio\.integritas\.keadaan\.menunggu/.test(p) && /studio\.integritas\.keadaan\.ditinjau/.test(p) && /className=\{keadaan === "menunggu" \? "pin-pill pin-attention" : "pin-pill pin-ok"\}/.test(p),
@@ -259,7 +259,7 @@ export const b5Tests: SelfTest[] = [
       const halaman = kode(baca(ctx.repoRoot, "src/app/konfigurasi/staf/page.tsx"));
       c.expect(/<form method="get" action="\/konfigurasi\/staf"/.test(halaman) && /p_terapkan: false/.test(halaman), "the review is not a GET render answered with apply false");
       c.expect(/<form action=\{ubahPeranAksi\}/.test(halaman) && /name="sidik" value=\{orang\.sidik\}/.test(halaman), "the confirmation does not post the fingerprint to ubahPeranAksi");
-      c.expect(/<form action=\{akhiriTugasAksi\}/.test(halaman) && /name="kategori"/.test(halaman) && /id="staf-akhiri-tanggal"[^>]*max=\{hariIni\}/.test(halaman),
+      c.expect(/<FormAksi aksi=\{akhiriTugasAksi\}/.test(halaman) && /nama="kategori"/.test(halaman) /* RESTATED, S2a: the form is a FormAksi and its choice a PilihAksi (aksi=, nama=) */ && /id="staf-akhiri-tanggal"[^>]*max=\{hariIni\}/.test(halaman),
         "«Akhiri tugas» has no category or no date bounded by today");
       return c.verdict("staf_tolak's 13 codes are the contract's, each raised and read back by its PR130 DETAIL; the categories are akhiri_tugas_staf's own list and order; every code, category and responsibility (including every capability the registry migration names) has words in both languages naming no machinery; both actions ask the working context before acting; the review is a GET render answered by ubah_peran with apply false, the confirmation posts the fingerprint, and «Akhiri tugas» asks a category and a date no later than today");
     },

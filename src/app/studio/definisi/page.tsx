@@ -9,7 +9,7 @@ import { saveDefinitionAction } from "../actions";
 import { kunciKode } from "@/lib/galat-kontrak";
 import { batasDalamKata, petunjukAturan, type BatasMode } from "@/lib/aturan-asesmen";
 import TombolKirim from "@/components/TombolKirim";
-import FormStudio, { CentangStudio, PilihStudio, RadioStudio, TeksStudio } from "@/components/studio/FormStudio";
+import FormAksi, { CentangAksi, PilihAksi, RadioAksi, TeksAksi } from "@/components/bentuk/FormAksi";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
 import TandaTautan from "@/components/TandaTautan";
@@ -114,31 +114,31 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
       </section>
 
       <section className={card} id="definisi">
-        <FormStudio aksi={saveDefinitionAction} awalan="definisi-baru" hasil={hasilBidang(sp, "definisi", ["course", "judul", "jumlah", "keselamatan", "mode", "bank", "acak"], s)} id="definisi-baru" className="pin-formulir">
+        <FormAksi aksi={saveDefinitionAction} awalan="definisi-baru" hasil={hasilBidang(sp, "definisi", ["course", "judul", "jumlah", "keselamatan", "mode", "bank", "acak"], s)} id="definisi-baru" className="pin-formulir">
           <p className="pin-ket">{s("studio.definisi.wajib")}</p>
           {/* CR-84 (4): only chapters still being drafted, each with its school; the school is the chapter's own */}
-          <PilihStudio nama="course" kelasLabel={label} kelas={field} label={s("studio.paket.judul")} required
+          <PilihAksi nama="course" kelasLabel={label} kelas={field} label={s("studio.paket.judul")} required
             pilihan={[{ nilai: "", teks: "—", mati: true }, ...draf.map((c) => ({ nilai: c.id as string, teks: `${c.title}${institutions.length > 1 ? ` · ${namaSekolah.get(c.institution_id) ?? ""}` : ""}` }))]} />
           {/* D-140(c): every field has its visible label; the shuffle and the two switches are said in words */}
-          <TeksStudio nama="judul" kelasLabel={label} kelas={field} label={s("studio.definisi.f.judul")} required />
+          <TeksAksi nama="judul" kelasLabel={label} kelas={field} label={s("studio.definisi.f.judul")} required />
           <div className="pin-formulir-baris">
-            <RadioStudio nama="mode" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda={s("studio.definisi.f.mode")} awal="POST_TEST"
+            <RadioAksi nama="mode" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda={s("studio.definisi.f.mode")} awal="POST_TEST"
               pilihan={modeSiklus.map((b) => ({ nilai: b.mode, teks: enumLabel("mode", b.mode, locale) }))} />
             {/* L4 (CR-85, D-127 Q5): the bank's own words (jenis.bank.*, as Bank Soal says them), the value underneath */}
-            <RadioStudio nama="bank" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda={s("studio.bank.saring.untuk")} awal="PRACTICE"
+            <RadioAksi nama="bank" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda={s("studio.bank.saring.untuk")} awal="PRACTICE"
               pilihan={["PRACTICE", "TEST", "EXAM"].map((b) => ({ nilai: b, teks: enumLabel("bank", b, locale) }))} />
           </div>
           {/* W1.3: each number with its hint and its limit in words (Text field: the help under the label) */}
           <div className="pin-formulir-baris">
-            <TeksStudio nama="jumlah" type="number" inputMode="numeric" min={1} required kelasLabel="pin-bidang-label" kelas="pin-input"
+            <TeksAksi nama="jumlah" type="number" inputMode="numeric" min={1} required kelasLabel="pin-bidang-label" kelas="pin-input"
               label={s("studio.definisi.f.jumlah")} hint={petunjuk.jumlah ? { id: "definisi-jumlah-petunjuk", teks: petunjuk.jumlah } : undefined} />
-            <TeksStudio nama="keselamatan" type="number" inputMode="numeric" min={0} kelasLabel="pin-bidang-label" kelas="pin-input"
+            <TeksAksi nama="keselamatan" type="number" inputMode="numeric" min={0} kelasLabel="pin-bidang-label" kelas="pin-input"
               label={s("studio.definisi.f.keselamatan")} hint={petunjuk.keselamatan ? { id: "definisi-keselamatan-petunjuk", teks: petunjuk.keselamatan } : undefined} opsional={opsional} />
-            <TeksStudio nama="ragu" type="number" inputMode="numeric" min={0} kelasLabel="pin-bidang-label" kelas="pin-input"
+            <TeksAksi nama="ragu" type="number" inputMode="numeric" min={0} kelasLabel="pin-bidang-label" kelas="pin-input"
               label={s("studio.definisi.f.ragu")} hint={petunjuk.ragu ? { id: "definisi-ragu-petunjuk", teks: petunjuk.ragu } : undefined} opsional={opsional} />
-            <TeksStudio nama="tenggang_menit" type="number" inputMode="decimal" min={0} step={0.5} kelasLabel="pin-bidang-label" kelas="pin-input"
+            <TeksAksi nama="tenggang_menit" type="number" inputMode="decimal" min={0} step={0.5} kelasLabel="pin-bidang-label" kelas="pin-input"
               label={s("studio.definisi.f.tenggang_menit")} hint={petunjuk.tenggang ? { id: "definisi-tenggang-petunjuk", teks: petunjuk.tenggang } : undefined} opsional={opsional} />
-            <TeksStudio nama="percobaan" type="number" inputMode="numeric" min={1} kelasLabel="pin-bidang-label" kelas="pin-input"
+            <TeksAksi nama="percobaan" type="number" inputMode="numeric" min={1} kelasLabel="pin-bidang-label" kelas="pin-input"
               label={s("studio.definisi.f.percobaan")} hint={petunjuk.percobaan ? { id: "definisi-percobaan-petunjuk", teks: petunjuk.percobaan } : undefined} opsional={opsional} />
           </div>
           {/* L4 (CR-85): how many questions of each difficulty, one number per band in the band's own word, never typed JSON */}
@@ -146,17 +146,17 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
             <legend>{s("studio.definisi.f.komposisi")}<span className="pin-opsional"> {opsional}</span></legend>
             <p id="definisi-komposisi-petunjuk" className="pin-hint">{petunjuk.komposisi}</p>
             <div className="pin-formulir-baris">
-              <TeksStudio nama="komposisi_MUDAH" type="number" inputMode="numeric" min={0} kelasLabel={label} kelas={field} label={s("mengajar.cepat.tingkat.MUDAH")} />
-              <TeksStudio nama="komposisi_SEDANG" type="number" inputMode="numeric" min={0} kelasLabel={label} kelas={field} label={s("mengajar.cepat.tingkat.SEDANG")} />
-              <TeksStudio nama="komposisi_SULIT" type="number" inputMode="numeric" min={0} kelasLabel={label} kelas={field} label={s("mengajar.cepat.tingkat.SULIT")} />
+              <TeksAksi nama="komposisi_MUDAH" type="number" inputMode="numeric" min={0} kelasLabel={label} kelas={field} label={s("mengajar.cepat.tingkat.MUDAH")} />
+              <TeksAksi nama="komposisi_SEDANG" type="number" inputMode="numeric" min={0} kelasLabel={label} kelas={field} label={s("mengajar.cepat.tingkat.SEDANG")} />
+              <TeksAksi nama="komposisi_SULIT" type="number" inputMode="numeric" min={0} kelasLabel={label} kelas={field} label={s("mengajar.cepat.tingkat.SULIT")} />
             </div>
           </fieldset>
-          <RadioStudio nama="acak" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda={s("studio.definisi.f.acak")} awal="ITEMS_AND_OPTIONS"
+          <RadioAksi nama="acak" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda={s("studio.definisi.f.acak")} awal="ITEMS_AND_OPTIONS"
             pilihan={ACAK.map((v) => ({ nilai: v, teks: s(`studio.definisi.acak.${v}`) }))} />
           <fieldset className="pin-fieldset">
             <legend>{s("studio.definisi.f.selama")}</legend>
-            <CentangStudio nama="jeda" kelasPilihan="pin-pilihan" label={s("studio.definisi.f.jeda")} bantuan={s("studio.definisi.petunjuk.jeda")} />
-            <CentangStudio nama="luring" kelasPilihan="pin-pilihan" label={s("studio.definisi.f.luring")} bantuan={s("studio.definisi.petunjuk.luring")} />
+            <CentangAksi nama="jeda" kelasPilihan="pin-pilihan" label={s("studio.definisi.f.jeda")} bantuan={s("studio.definisi.petunjuk.jeda")} />
+            <CentangAksi nama="luring" kelasPilihan="pin-pilihan" label={s("studio.definisi.f.luring")} bantuan={s("studio.definisi.petunjuk.luring")} />
             {/* S-01: this form carries the two settings, so an unticked box means «off»; a form without these marks (a
                 row's rename) leaves them as they are */}
             <input type="hidden" name="jeda_ada" value="1" />
@@ -164,7 +164,7 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
           </fieldset>
           <input type="hidden" name="definisi" value="" />
           <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.definisi.buat")}</TombolKirim>
-        </FormStudio>
+        </FormAksi>
         <SimpanIsian form="definisi-baru" ditolak={ditolak("definisi")} pemilik={pemilik} />
         <HasilDi q={sp} bagian="definisi" kalimat={bannerBaru} />
       </section>
@@ -190,14 +190,14 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
                   <Link href={`/studio/definisi?hal=${halaman}&ubah=${d.id}#definisi-${d.id}`} className="pin-tautan">{s("koleksi.ubah")}<TandaTautan /></Link>
                 ) : null}
                 {bab?.status === "INGESTED" && bukaUbah(d.id) ? (
-                  <FormStudio aksi={saveDefinitionAction} awalan={`definisi-${d.id}`} id={`definisi-${d.id}`} className="pin-baris-aksi"
+                  <FormAksi aksi={saveDefinitionAction} awalan={`definisi-${d.id}`} id={`definisi-${d.id}`} className="pin-baris-aksi"
                     hasil={hasilBidang(sp, "definisi-baris", ["jumlah"], s, { baris: d.id, kunci: (k) => (k === "DEFINITION_MIX_TOTAL" ? "galat.definition_mix_total_baris" : kunciKode(k)) })}>
                     <input type="hidden" name="definisi" value={d.id} />
                     <input type="hidden" name="hal" value={halaman} />
-                    <TeksStudio nama="judul" kelasLabel={label} kelas={field} label={s("studio.definisi.f.judul")} awal={d.title} />
-                    <TeksStudio nama="jumlah" type="number" inputMode="numeric" min={1} kelasLabel={label} kelas={field} label={s("studio.definisi.f.jumlah")} awal={String(d.item_count)} />
+                    <TeksAksi nama="judul" kelasLabel={label} kelas={field} label={s("studio.definisi.f.judul")} awal={d.title} />
+                    <TeksAksi nama="jumlah" type="number" inputMode="numeric" min={1} kelasLabel={label} kelas={field} label={s("studio.definisi.f.jumlah")} awal={String(d.item_count)} />
                     <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.definisi.simpan")}</TombolKirim>
-                  </FormStudio>
+                  </FormAksi>
                 ) : null}
                 {/* E-K4: an edit is answered in its own row */}<HasilDi q={sp} bagian="definisi-baris" baris={d.id} kalimat={banner} />
                 {bab?.status === "INGESTED" && bukaUbah(d.id) ? <SimpanIsian form={`definisi-${d.id}`} ditolak={ditolak("definisi")} pemilik={pemilik} /> : null}

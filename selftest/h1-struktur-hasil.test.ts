@@ -28,10 +28,11 @@ export const h1StrukturHasilTests: SelfTest[] = [
       const nyata = periksaStrukturHasil(tsx);
       c.expect(nyata.length === 0, nyata.join("; "));
       if (nyata.length > 0) return c.verdict("");
+      // RESTATED, S2a (L-90): the plants name the two <Pesan> lines by their new props (id=, no apa=: a success is the panel's one line); every assertion is unchanged
       const tanam: Array<[string, string, string]> = [
-        ["a polite wrapper on the first line", "<div>\n        <Pesan jejak={jejak} apa=\"dibuat\"", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} apa=\"dibuat\""],
-        ["a polite wrapper on the second line", "<div>\n        <Pesan jejak={jejak} apa={terakhir}", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} apa={terakhir}"],
-        ["an assertive wrapper on the second line", "<div>\n        <Pesan jejak={jejak} apa={terakhir}", "<div aria-live=\"assertive\">\n        <Pesan jejak={jejak} apa={terakhir}"],
+        ["a polite wrapper on the first line", "<div>\n        <Pesan jejak={jejak} id={idNama}", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} id={idNama}"],
+        ["a polite wrapper on the second line", "<div>\n        <Pesan jejak={jejak} id={simpul.node_id}", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} id={simpul.node_id}"],
+        ["an assertive wrapper on the second line", "<div>\n        <Pesan jejak={jejak} id={simpul.node_id}", "<div aria-live=\"assertive\">\n        <Pesan jejak={jejak} id={simpul.node_id}"],
       ];
       for (const [kata, dari, ke] of tanam) {
         if (!tsx.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);

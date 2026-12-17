@@ -100,7 +100,7 @@ export function salahTolakLulus(m: ModKontrak, src: SumberTolak): string[] {
   // «Setujui» / «Tolak»: the decision's refusal goes to the queue as k_kode, which the queue reads back
   if (!/const kode = kodePengerjaanDariGalat\(error\)/.test(aksiPutus) || !/k_kode: kode, untuk: id/.test(aksiPutus)) out.push("putuskanKesempatanAksi does not carry the refusal's code to the queue (k_kode)");
   if (!/kodePengerjaanDari\(kodeMentah\)/.test(antrean)) out.push("the queue does not read the code back");
-  if (!/\{kode && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue does not say the refusal on the request's own row");
+  if (!/\{kode && !sebutBidang && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) /* RESTATED, S2a: unless the reason field says it (the one code that names a field) */ out.push("the queue does not say the refusal on the request's own row");
   if (!/\{kode && !urut\.some\(\(r\) => r\.id === untuk\) \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue says nothing for a lapsed request that is no longer listed (the case after a pass)");
   for (const [apa, h] of [["/konfigurasi/kesempatan", src.halamanKonfigurasi], ["/pimpinan", src.halamanPimpinan]] as const) {
     if (!/kode=\{sp\.k_kode\}\s+untuk=\{sp\.untuk\}/.test(kode(h))) out.push(`${apa} does not hand the queue the refusal's code and its request`);

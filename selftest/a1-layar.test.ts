@@ -630,7 +630,7 @@ rollback;
         c.expect(dikirim === arg, `${f} is sent ${dikirim || "nothing"}; it takes ${arg}`);
       }
       const antre = baca(repoRoot, "src/components/kesempatan/DaftarAntrean.tsx");
-      c.expect(/\{r\.milik_sendiri \? \(\s*<p className="pin-sub" data-kesempatan-sendiri="">\{s\("kesempatan\.sendiri"\)\}<\/p>\s*\) : \(\s*<form action=\{putuskanKesempatanAksi\}/.test(antre),
+      c.expect(/\{r\.milik_sendiri \? \(\s*<p className="pin-sub" data-kesempatan-sendiri="">\{s\("kesempatan\.sendiri"\)\}<\/p>\s*\) : \(\s*<FormAksi aksi=\{putuskanKesempatanAksi\}/.test(antre) /* RESTATED, S2a: the decision's form is a FormAksi (aksi=) */,
         "the requester's own row carries the decision's form");
       return c.verdict(`${KATA.length} of Daisy's sentences are in the copy table word for word, each with its English; no A1 sentence says a sitting is suspended and no learner sentence `
         + "shows a reason, «ditolak» or «sesi»; the deadline's ending is never said as a hand-in; the eight new audit actions have labels; tindakanUntuk offers only the acts that "

@@ -29,7 +29,7 @@ export default function HasilDi({
 }) {
   const cocok = typeof bagian === "string" ? q.bagian === bagian : bagian.includes(q.bagian ?? "");
   if (!cocok || !q.hasil || !kalimat) return null;
-  // S1: a refusal that names a field of its form is drawn by that field (FormStudio), not a second time here
+  // S1: a refusal that names a field of its form is drawn by that field (FormAksi), not a second time here
   if (q.hasil === "gagal" && q.bidang) return null;
   if (baris !== undefined ? q.baris !== baris : !!q.baris && !!barisDiHalaman?.includes(q.baris)) return null;
   return <BarisHasil nada={q.hasil === "ok" ? "ok" : "gagal"}>{kalimat}</BarisHasil>;

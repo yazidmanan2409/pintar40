@@ -312,11 +312,13 @@ export async function moveReleaseAction(fd: FormData): Promise<void> {
   const release = uuidOrNull(str(fd, "release"));
   // E4a rebuild: a receiving school moves ITS OWN class from Pustaka (it cannot open the owner's package page), so the form says so
   const dariKanonik = str(fd, "dari") === "kanonik";
-  // a hand-made post without the page's own ids
-  if ((!course && !dariKanonik) || !assignment || !release) back("/studio", "koreksi", KURANG);
+  // a hand-made post without the page's own ids (the hidden ones); the TARGET is a choice the person makes on the form, so a missing one is refused
+  // where the form is, by its field, never at /studio (S2a, Z-UX's finding)
+  if ((!course && !dariKanonik) || !assignment) back("/studio", "koreksi", KURANG);
   // E-K4: the section the package page reads («koreksi»; `koreksi-<id>` matched nothing)
   fd.set("baris", assignment!);
   const pulang = (h: HasilAksi, bidang?: string): never => back(dariKanonik ? "/studio/kanonik" : `/studio/paket/${course}`, "koreksi", h, fd, bidang);
+  if (!release) pulang(KURANG, "release");
   // S1: no pre-check of the reason or the target (Bob 05:55Z, Sharon 05:16Z): the rpc and the table keep the rules; a refusal that names the
   // target by its own code is drawn by that field, any other is the form's one line
   const alasan = str(fd, "alasan");
@@ -343,7 +345,10 @@ export async function grantDistributionAction(fd: FormData): Promise<void> {
   const institution = uuidOrNull(str(fd, "institution"));
   // E-K4: each form is answered at itself (its CONTEXT_OTHER_PLACE return already named it, «izin-beri» / «izin-tarik»)
   const pulang = (h: HasilAksi, bidang?: string): never => back("/studio/kanonik", "izin-beri", h, undefined, bidang);
-  if (!release || !institution) back("/studio/kanonik", "izin-beri", KURANG);
+  // the package and the school are both choices made on the form (Pustaka's grant draws both as selects): the first one missing is said by its field,
+  // in place (Z-UX's walk: with neither chosen the form-level line was drawn, with no field marked)
+  if (!release) pulang(KURANG, "release");
+  if (!institution) pulang(KURANG, "institution");
   // L3 (§2.11, C7): giving the library is the library's act, in Pustaka PINTAR's context; the school is named here
   await wajibDalamKonteks({ sekolah: await sekolahDari("terbitan", release) }, "izin-beri");
   const supabase = await supabaseServer();

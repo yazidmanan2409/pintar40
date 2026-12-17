@@ -2,7 +2,7 @@
  * AR-79 · S1 · THE STUDIO FORMS SAY A REFUSAL BY ITS FIELD AND NOTHING TYPED GOES INTO A RESPONSE (M1's pattern; Sharon's 05:11Z, 05:16Z and
  * 05:17Z rulings; Bob 05:12Z and 05:55Z).
  *
- *   S1-F01  every Studio form `<FormStudio aksi={X} …>`: X is a plain server action (`(fd: FormData): Promise<void>`), no Studio action or
+ *   S1-F01  every Studio form `<FormAksi aksi={X} …>`: X is a plain server action (`(fd: FormData): Promise<void>`), no Studio action or
  *           component takes the foundation's value return (tolakBentuk, useBentuk), no `back(` / `redirect(` / `kembaliKoreksi(` /
  *           `alamatSoal(` call in a converted action carries a typed value (no `str(fd`, no `fd.get`), and the field NAMES a refusal may
  *           carry are a CLOSED list per form: the names the action can emit are exactly the expected ones, the page reads them back against
@@ -23,7 +23,8 @@ const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const f = 
 /** the field names each converted action may put in an address (the closed lists), and the page's section of each */
 export const NAMA_DITERIMA: Record<string, string[]> = {
   moveReleaseAction: ["release"],
-  grantDistributionAction: ["institution"],
+  // RESTATED, S2a (Z-UX's walk): Pustaka's grant draws both the package (release) and the school (institution) as choices, so a missing one is named by its field
+  grantDistributionAction: ["institution", "release"],
   withdrawDistributionAction: ["distribusi"],
   recordIntegrityReviewAction: ["keputusan"],
   recordQuestionHealthReviewAction: ["keputusan"],
@@ -37,10 +38,10 @@ type Blok = { aksi: string; berkas: string; tampak: string[]; tersembunyi: strin
 export function blokForm(sumber: Record<string, string>): Blok[] {
   const out: Blok[] = [];
   for (const [berkas, src] of Object.entries(sumber)) {
-    for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}[\s\S]*?<\/FormStudio>/g)) {
+    for (const m of src.matchAll(/<FormAksi\s+aksi=\{(\w+)\}[\s\S]*?<\/FormAksi>/g)) {
       const b = m[0];
       const tersembunyi = [...b.matchAll(/<input[^>]*type="hidden"[^>]*name="([^"]+)"/g), ...b.matchAll(/<input[^>]*name="([^"]+)"[^>]*type="hidden"/g)].map((x) => x[1]!);
-      const tampak = [...b.matchAll(/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
+      const tampak = [...b.matchAll(/<(?:TeksAksi|PilihAksi|RadioAksi|CentangAksi)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
       const daftarHalaman = [...b.matchAll(/hasilBidang\([^,]+,\s*"[^"]+",\s*\[([^\]]*)\]/g)].flatMap((x) => [...x[1]!.matchAll(/"([^"]+)"/g)].map((y) => y[1]!));
       out.push({ berkas, aksi: m[1]!, tampak, tersembunyi, daftarHalaman });
     }
@@ -76,7 +77,7 @@ export function periksaBentukStudio(sumber: Record<string, string>, actions: str
   for (const b of blok) perAksi.set(b.aksi, [...(perAksi.get(b.aksi) ?? []), b]);
   for (const [aksi, harap] of Object.entries(NAMA_DITERIMA)) {
     const bs = perAksi.get(aksi) ?? [];
-    if (bs.length === 0 && aksi !== "tutupLaporanKunciAksi") salah.push(`${aksi} has no FormStudio block`);
+    if (bs.length === 0 && aksi !== "tutupLaporanKunciAksi") salah.push(`${aksi} has no FormAksi block`);
     if (!new RegExp(`export async function ${aksi}\\(fd: FormData\\): Promise<void>`).test(actions)) salah.push(`${aksi} is not a plain server action (fd): Promise<void>`);
     const dipakai = namaAksi(actions, aksi);
     if (JSON.stringify(dipakai) !== JSON.stringify([...harap].sort())) salah.push(`${aksi} may put the names [${dipakai.join(", ")}] in an address; the closed list is [${harap.join(", ")}]`);
@@ -163,10 +164,10 @@ export const s1BentukTests: SelfTest[] = [
       const dari = '"izin-tarik", ["distribusi", "alasan"], s)';
       if (!sumber[kanonik]!.includes(dari)) throw new Error("PLANT_MISSED: page list");
       c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.split(dari).join('"izin-tarik", ["distribusi", "alasan", "release"], s)') }, actions).length > 0, "plant not caught: a name added to a page's list");
-      const tarik = '<FormStudio aksi={withdrawDistributionAction}';
+      const tarik = '<FormAksi aksi={withdrawDistributionAction}';
       if (!sumber[kanonik]!.includes(tarik)) throw new Error("PLANT_MISSED: hidden id");
-      c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.replace(tarik, tarik.replace(">", "")).replace('className="pin-baris-aksi">\n              <PilihStudio nama="distribusi"', 'className="pin-baris-aksi">\n              <input type="hidden" name="alasan" value="x" />\n              <PilihStudio nama="distribusi"') }, actions).length > 0, "plant not caught: a name that is a hidden id");
-      return c.verdict("reads every FormStudio block of the Studio pages, the Studio action files and the shared query: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red");
+      c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.replace(tarik, tarik.replace(">", "")).replace('className="pin-baris-aksi">\n              <PilihAksi nama="distribusi"', 'className="pin-baris-aksi">\n              <input type="hidden" name="alasan" value="x" />\n              <PilihAksi nama="distribusi"') }, actions).length > 0, "plant not caught: a name that is a hidden id");
+      return c.verdict("reads every FormAksi block of the Studio pages, the Studio action files and the shared query: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red");
     },
   },
   {

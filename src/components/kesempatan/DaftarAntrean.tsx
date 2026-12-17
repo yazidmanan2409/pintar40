@@ -5,6 +5,7 @@ import { tanggal } from "@/lib/tanggal";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import TombolKirim from "@/components/TombolKirim";
+import FormAksi, { TeksAksi } from "@/components/bentuk/FormAksi";
 import { antreanKesempatan } from "@/lib/pengerjaan";
 import { kodePengerjaanDari, kunciHasilAntrean, kunciKodePengerjaan, type TempatAntrean } from "@/lib/pengerjaan-kontrak";
 import { isi } from "@/lib/isi";
@@ -38,6 +39,9 @@ export default async function DaftarAntrean({ tempat, sekolah, locale, hasil, ko
   const [baris, zona] = await Promise.all([antreanKesempatan(sekolah), supabaseServer().then((c) => zonaSekolah(c, sekolah))]);
   const urut = [...baris].sort((a, b) => b.diminta_pada.localeCompare(a.diminta_pada));
   const kode = kodePengerjaanDari(kodeMentah);
+  // S2a: a refusal for want of a reason is said by the reason field alone (the one code of this form that names a field); the others, at the row
+  const sebutBidang = kode === "ATTEMPT_REASON_REQUIRED";
+  // the reason is NOT kept in the tab: the decision is the integrity reviewer's (CAN_REVIEW_INTEGRITY), and its reason may speak of an integrity matter (Sharon, pass 5)
   const persen = (x: number) => format.percent(x, locale);
 
   return (
@@ -70,18 +74,18 @@ export default async function DaftarAntrean({ tempat, sekolah, locale, hasil, ko
                 <span className="pin-meta">
                   {isi(s("kesempatan.baris.diminta"), { guru: r.nama_peminta, tanggal: tanggal(r.diminta_pada, "baca", locale, zona), alasan: r.alasan })}
                 </span>
-                {kode && untuk === r.id ? <BarisHasil nada="gagal">{s(kunciKodePengerjaan(kode))}</BarisHasil> : null}
+                {kode && !sebutBidang && untuk === r.id ? <BarisHasil nada="gagal">{s(kunciKodePengerjaan(kode))}</BarisHasil> : null}
                 {r.milik_sendiri ? (
                   <p className="pin-sub" data-kesempatan-sendiri="">{s("kesempatan.sendiri")}</p>
                 ) : (
-                  <form action={putuskanKesempatanAksi} className="pin-ulang" data-kesempatan-putus={r.id}>
+                  <FormAksi aksi={putuskanKesempatanAksi} awalan={`k-${r.id}`} id={`form-k-${r.id}`} className="pin-ulang" data={{ "kesempatan-putus": r.id }}
+                    hasil={sebutBidang && untuk === r.id ? { bidang: "alasan", kalimat: s(kunciKodePengerjaan(kode!)) } : null}>
                     <input type="hidden" name="permintaan" value={r.id} />
                     <input type="hidden" name="tempat" value={tempat} />
                   {r.kelas_id ? <input type="hidden" name="kelas" value={r.kelas_id} /> : null}
                     <div className="pin-isian">
-                      <label htmlFor={`k-alasan-${r.id}`}>{s("kesempatan.tolak.alasan")}<span className="pin-sr"> · {r.nama}</span></label>
-                      <textarea id={`k-alasan-${r.id}`} name="alasan" className="pin-input" rows={2} maxLength={300} aria-describedby={`k-alasan-arti-${r.id}`} />
-                      <p id={`k-alasan-arti-${r.id}`} className="pin-hint">{s("kesempatan.tolak.alasan.arti")}</p>
+                      <TeksAksi nama="alasan" label={<>{s("kesempatan.tolak.alasan")}<span className="pin-sr"> · {r.nama}</span></>} kelas="pin-input" textarea rows={2} maxLength={300}
+                        hint={{ id: `k-alasan-arti-${r.id}`, teks: s("kesempatan.tolak.alasan.arti") }} />
                     </div>
                     <div className="pin-actions">
                       <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.menyimpan")} name="putusan" value="setuju">
@@ -91,7 +95,7 @@ export default async function DaftarAntrean({ tempat, sekolah, locale, hasil, ko
                         {s("kesempatan.tolak")}<span className="pin-sr"> · {r.nama}</span>
                       </TombolKirim>
                     </div>
-                  </form>
+                  </FormAksi>
                 )}
               </li>
             );

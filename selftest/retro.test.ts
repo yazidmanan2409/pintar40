@@ -263,8 +263,8 @@ export const retroTests: SelfTest[] = [
       c.expect(tanda.length === 0, `an optional field marked by its own words, not the one key: ${tanda.join(", ")}`);
       c.expect(!/"studio\.definisi\.opsional"/.test(hle), "a second «(opsional)» key");
       const integritas = readFileSync(join(repoRoot, "src/app/studio/integritas/page.tsx"), "utf8");
-      // RESTATED FOR S1: the note is a TeksStudio field whose label still carries the one optional mark
-      c.expect(/<TeksStudio nama="catatan"[^\n]*label=\{<>\{s\("studio\.paket\.catatan"\)\} <span className="pin-opsional">\{s\("bentuk\.opsional"\)\}<\/span><\/>\}/.test(integritas) && k("studio.paket.catatan", "id") === "Catatan",
+      // RESTATED FOR S1: the note is a TeksAksi field whose label still carries the one optional mark
+      c.expect(/<TeksAksi nama="catatan"[^\n]*label=\{<>\{s\("studio\.paket\.catatan"\)\} <span className="pin-opsional">\{s\("bentuk\.opsional"\)\}<\/span><\/>\}/.test(integritas) && k("studio.paket.catatan", "id") === "Catatan",
         "the integrity note is not «Catatan» with the one optional mark");
       // A5 B10: a package's page is headed by its title, the one h1, with Studio's head stepping aside
       const paket = readFileSync(join(repoRoot, "src/app/studio/paket/[course]/page.tsx"), "utf8");

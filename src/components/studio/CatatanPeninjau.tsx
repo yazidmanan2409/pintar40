@@ -8,7 +8,7 @@ import { TeksBaris } from "@/components/teks/Teks";
 import type { HleEvent } from "@/lib/hle";
 import { URUTAN_BLOK, blokCatatan, catatanKiniDi, type Catatan } from "@/lib/catatan-kontrak";
 import { tulisCatatanAksi } from "@/app/studio/soal-actions";
-import FormStudio, { TeksStudio } from "@/components/studio/FormStudio";
+import FormAksi, { TeksAksi } from "@/components/bentuk/FormAksi";
 
 import { isi } from "@/lib/isi";
 /**
@@ -116,14 +116,14 @@ export default function CatatanPeninjau({ s, mode, item, label, catatan, day, fo
                 <Fragment key={bagian}>
             {form && form.tersimpan === b.label ? <BarisHasil nada="ok">{s("studio.catatan.tersimpan")}</BarisHasil> : null}
             {form && formIni ? (
-              <FormStudio aksi={tulisCatatanAksi} awalan={formId} hasil={form.bidang && form.galat ? { bidang: "isi", kalimat: form.galat } : null} id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
+              <FormAksi aksi={tulisCatatanAksi} awalan={formId} hasil={form.bidang && form.galat ? { bidang: "isi", kalimat: form.galat } : null} id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
                 <input type="hidden" name="course" value={form.course} />
                 <input type="hidden" name="pelajaran" value={String(form.pelajaran)} />
                 <input type="hidden" name="item" value={item} />
                 <input type="hidden" name="opsi" value={b.label} />
                 {diganti ? <input type="hidden" name="menggantikan" value={diganti.id} /> : null}
                 {form.galat && !form.bidang ? <BarisHasil nada="gagal">{form.galat}</BarisHasil> : null}
-                <TeksStudio nama="isi" textarea rows={4} maxLength={1000} kelasLabel="pin-label" kelas="pin-input pin-alasan-isian"
+                <TeksAksi nama="isi" textarea rows={4} maxLength={1000} kelasLabel="pin-label" kelas="pin-input pin-alasan-isian"
                   label={isi(s("studio.catatan.label"), { label: b.label })}
                   hint={{ id: `${formId}-petunjuk`, teks: <>{s("studio.catatan.petunjuk")}{diganti ? <> {s("studio.catatan.petunjuk_ganti")}</> : null}</> }} />
                 <div className="pin-aksi">
@@ -131,7 +131,7 @@ export default function CatatanPeninjau({ s, mode, item, label, catatan, day, fo
                   <Link className="pin-btn pin-quiet" href={form.alamat({}, `catatan-${item}-${b.label}`)}>{s("studio.catatan.batal")}</Link>
                 </div>
                 <SimpanIsian form={formId} ditolak={!!form.galat} pemilik={form.pemilik} />
-              </FormStudio>
+              </FormAksi>
             ) : form ? (
               <p className="pin-soal-tindakan">
                 <Link className="pin-studio-tautan" {...(diganti ? { "data-catatan-ganti": sasaran } : { "data-catatan-tulis": sasaran })}

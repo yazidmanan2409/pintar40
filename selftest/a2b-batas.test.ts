@@ -1880,8 +1880,9 @@ rollback;`);
       const halaman = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");
       const aksi = readFileSync(join(repoRoot, "src/app/konfigurasi/actions.ts"), "utf8");
       for (const k of KODE_ALASAN) c.expect(halaman.includes(`value="${k}"`) || /KODE_ALASAN\.map/.test(halaman), `the planned form must offer the reason ${k}`);
-      c.expect(/name="alasan_kode"/.test(halaman) && /type="radio"/.test(halaman) && /<fieldset/.test(halaman), "the planned form's reason must be a required radio group in a fieldset (alasan_kode)");
-      c.expect(/name="alasan"[^>]*maxLength=\{120\}/.test(halaman), "«Lainnya»'s text field must take at most 120 characters");
+      // RESTATED, S2a: the group is a RadioAksi (S1-F03 renders it as a fieldset radiogroup of radio inputs, required kept)
+      c.expect(/<RadioAksi nama="alasan_kode"[^>]*\brequired\b/.test(halaman), "the planned form's reason must be a required radio group in a fieldset (alasan_kode)");
+      c.expect(/(?:name|nama)="alasan"[^>]*maxLength=\{120\}/.test(halaman), "«Lainnya»'s text field must take at most 120 characters");
       const jadwal = /export async function jadwalkanPemeliharaanAction[\s\S]*?\n}\n/.exec(aksi)?.[0] ?? "";
       c.expect(/MAINTENANCE_REASON_INVALID/.test(jadwal) && jadwal.indexOf("MAINTENANCE_REASON_INVALID") < jadwal.indexOf('rpc("schedule_maintenance"'),
         "the scheduling action must refuse no reason, or «Lainnya» without text, before it calls the database");

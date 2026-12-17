@@ -156,19 +156,19 @@ export const studio3bTests: SelfTest[] = [
       // the page
       const hal = kode(baca(repoRoot, "src/app/studio/definisi/page.tsx"));
       for (const [nama, ket] of [["mode", "the assessment type"], ["bank", "what it is used for"], ["acak", "the order"]] as const) {
-        // RESTATED FOR S1: the radio group is a RadioStudio field (it draws the same radio inputs, the choices handed to it as a list)
-        c.expect(new RegExp(`<RadioStudio nama="${nama}"[^>]*kelasPilihan="pin-pilihan"`).test(hal) && !new RegExp(`<select[^>]*name="${nama}"`).test(hal),
+        // RESTATED FOR S1: the radio group is a RadioAksi field (it draws the same radio inputs, the choices handed to it as a list)
+        c.expect(new RegExp(`<RadioAksi nama="${nama}"[^>]*kelasPilihan="pin-pilihan"`).test(hal) && !new RegExp(`<select[^>]*name="${nama}"`).test(hal),
           `${ket} is not a group of radio rows (components/Radio: two to four options)`);
       }
-      // (the three radio groups are RadioStudio fields, each a fieldset with its question as the legend; the two switches stay label rows)
-      c.expect((hal.match(/<RadioStudio nama="[^"]+" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda=/g) ?? []).length === 3
-        && (hal.match(/<CentangStudio nama="[^"]+" kelasPilihan="pin-pilihan"/g) ?? []).length === 2
+      // (the three radio groups are RadioAksi fields, each a fieldset with its question as the legend; the two switches stay label rows)
+      c.expect((hal.match(/<RadioAksi nama="[^"]+" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda=/g) ?? []).length === 3
+        && (hal.match(/<CentangAksi nama="[^"]+" kelasPilihan="pin-pilihan"/g) ?? []).length === 2
         && (hal.match(/<fieldset className="pin-fieldset"/g) ?? []).length >= 2 && (hal.match(/<legend>/g) ?? []).length >= 2, "the choices are not 44 px rows in fieldsets with their question as the legend");
-      c.expect(/<CentangStudio nama="jeda"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.jeda"\)\}/.test(hal)
-        && /<CentangStudio nama="luring"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.luring"\)\}/.test(hal),
+      c.expect(/<CentangAksi nama="jeda"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.jeda"\)\}/.test(hal)
+        && /<CentangAksi nama="luring"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.luring"\)\}/.test(hal),
         "the two switches are not checkbox rows with their explanation under them");
       for (const [nama, kunci] of [["jumlah", "jumlah"], ["keselamatan", "keselamatan"], ["ragu", "ragu"], ["tenggang_menit", "tenggang"], ["percobaan", "percobaan"]]) {
-        c.expect(new RegExp(`<TeksStudio nama="${nama}"[\\s\\S]*?hint=\\{petunjuk\\.${kunci} \\?`).test(hal), `«${nama}» has no hint under its label`);
+        c.expect(new RegExp(`<TeksAksi nama="${nama}"[\\s\\S]*?hint=\\{petunjuk\\.${kunci} \\?`).test(hal), `«${nama}» has no hint under its label`);
       }
       c.expect((hal.match(/ opsional=\{opsional\}/g) ?? []).length === 4 && /s\("studio\.definisi\.wajib"\)/.test(hal),
         "the optional numbers are not marked «(opsional)», or the form does not say once that the rest are required");

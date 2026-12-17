@@ -13,10 +13,13 @@ import Kosong from "@/components/Kosong";
 import TombolKirim from "@/components/TombolKirim";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import TanggalDenganGema from "@/components/bentuk/TanggalDenganGema";
+import FormAksi, { PilihAksi, TeksAksi } from "@/components/bentuk/FormAksi";
+import SimpanIsian from "@/components/SimpanIsian";
 import { tanggal } from "@/lib/tanggal";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { kodePeranDari, kunciKodePeran } from "@/lib/peran-kontrak";
 import { URUTAN_KATEGORI, PERAN_SEKOLAH, kodeStafDari, kodeStafDariGalat, kunciTanggungJawab, tambahanPeran, type KodeStaf } from "@/lib/staf-kontrak";
+import { currentViewer } from "@/lib/auth";
 import { akhiriTugasAksi, ubahPeranAksi } from "./actions";
 import { isi } from "@/lib/isi";
 
@@ -29,7 +32,7 @@ type Tj = { tj: string; tempat: string };
 type Tinjau = { tetap: Tj[]; dapat: Tj[]; hilang: Tj[]; antrean: Array<{ tempat: string; menunggu: number }>; butuh_konfirmasi_admin: boolean };
 type Sp = {
   orang?: string; tinjau?: string; cabut?: string | string[]; tambah_peran?: string; tambah_tempat?: string; tambah_sampai?: string;
-  alasan?: string; jenis?: string; hasil?: string; kode?: string;
+  alasan?: string; jenis?: string; hasil?: string; kode?: string; bidang?: string;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -60,6 +63,8 @@ export default async function StafSekolah({ searchParams }: { searchParams: Prom
   if (!orangId) return tolak("staf.tidak_dapat_dibuka");
 
   const supabase = await supabaseServer();
+  // S2a: what is typed is kept for the signed-in person (the owner rule of src/lib/isian.ts), never for the person the page is about
+  const viewer = await currentViewer();
   // Sharon F1: this school's own clock (WIB, WITA or WIT) for every date on the page
   const zona = await zonaSekolah(supabase, sekolah);
   const { data: orangData, error } = await supabase.rpc("peran_orang", { p_person: orangId, p_institution: sekolah });
@@ -94,7 +99,10 @@ export default async function StafSekolah({ searchParams }: { searchParams: Prom
   // B0: the role guard's refusal on either act reads in its own sentence (peran.galat.*)
   const kodePeran = kodePeranDari(sp.kode);
   const kode = kodeStafDari(sp.kode);
-  const hasil = (jenis: "ubah" | "akhiri") => sp.jenis === jenis && (sp.hasil === "ok" || sp.hasil === "gagal")
+  // S2a: «Akhiri tugas» says a refusal about one field by that field alone (the form's closed list), the section's line says every other
+  const bidangAkhiri = sp.hasil === "gagal" && sp.jenis === "akhiri" && kode && (["kategori", "alasan", "tanggal"] as const).find((b) => b === sp.bidang) ? sp.bidang! : null;
+  const hasilAkhiri = bidangAkhiri ? { bidang: bidangAkhiri, kalimat: s(`staf.galat.${kode!.toLowerCase()}` as HleEvent) } : null;
+  const hasil = (jenis: "ubah" | "akhiri") => sp.jenis === jenis && (sp.hasil === "ok" || sp.hasil === "gagal") && !(jenis === "akhiri" && bidangAkhiri)
     ? <BarisHasil nada={sp.hasil === "ok" ? "ok" : "gagal"}>
         {sp.hasil === "ok" ? s(jenis === "ubah" ? "staf.ubah.ok" : "staf.akhiri.ok") : kodePeran ? s(kunciKodePeran(kodePeran)) : s(`staf.galat.${(kode ?? "STAFF_FAILED").toLowerCase()}` as HleEvent)}
       </BarisHasil>
@@ -235,30 +243,27 @@ export default async function StafSekolah({ searchParams }: { searchParams: Prom
             <h2 id="staf-akhiri">{s("staf.akhiri.judul")}</h2>
             <p className="pin-sub">{s("staf.akhiri.arti")}</p>
             {hasil("akhiri")}
-            <form action={akhiriTugasAksi} className="pin-staf-form" data-staf-akhiri="">
+            <FormAksi aksi={akhiriTugasAksi} awalan="staf-akhiri" id="form-staf-akhiri" className="pin-staf-form" data={{ "staf-akhiri": "" }}
+              hasil={hasilAkhiri && hasilAkhiri.bidang !== "tanggal" ? hasilAkhiri : null}>
+              <SimpanIsian form="form-staf-akhiri" ditolak={sp.hasil === "gagal" && sp.jenis === "akhiri"} pemilik={viewer?.personId ?? ""} />
               <input type="hidden" name="orang" value={orangId} />
               <input type="hidden" name="sekolah" value={sekolah} />
               <div className="pin-isian">
-                <label htmlFor="staf-akhiri-kategori">{s("staf.akhiri.kategori")}</label>
-                <select id="staf-akhiri-kategori" name="kategori" className="pin-input" required defaultValue="">
-                  <option value="" disabled>—</option>
-                  {/* Daisy (TINJAUAN-89374424 §1.3): the departures in their order, and «Dicatat keliru» set apart */}
-                  {URUTAN_KATEGORI.filter((k) => k !== "CORRECTION").map((k) => <option key={k} value={k}>{s(`staf.kategori.${k.toLowerCase()}` as HleEvent)}</option>)}
-                  <optgroup label={s("staf.kategori.koreksi_grup")}>
-                    <option value="CORRECTION">{s("staf.kategori.correction")}</option>
-                  </optgroup>
-                </select>
+                {/* Daisy (TINJAUAN-89374424 §1.3): the departures in their order, and «Dicatat keliru» set apart */}
+                <PilihAksi nama="kategori" label={s("staf.akhiri.kategori")} kelas="pin-input" required
+                  pilihan={[
+                    ...URUTAN_KATEGORI.filter((k) => k !== "CORRECTION").map((k) => ({ nilai: k, teks: s(`staf.kategori.${k.toLowerCase()}` as HleEvent) })),
+                    { nilai: "CORRECTION", teks: s("staf.kategori.correction"), grup: s("staf.kategori.koreksi_grup") },
+                  ]} />
               </div>
               <div className="pin-isian">
                 <label htmlFor="staf-akhiri-tanggal">{s("staf.akhiri.tanggal")}</label>
                 <TanggalDenganGema jenis="date" id="staf-akhiri-tanggal" name="tanggal" className="pin-input" required defaultValue={hariIni} max={hariIni} locale={locale}
-                  aria-describedby="staf-akhiri-tanggal-arti" />
+                  aria-describedby="staf-akhiri-tanggal-arti" galat={hasilAkhiri?.bidang === "tanggal" ? hasilAkhiri.kalimat : undefined} />
                 <p id="staf-akhiri-tanggal-arti" className="pin-hint">{s("staf.akhiri.tanggal_arti")}</p>
               </div>
               <div className="pin-isian">
-                <label htmlFor="staf-akhiri-alasan">{s("staf.akhiri.alasan")}</label>
-                <textarea id="staf-akhiri-alasan" name="alasan" className="pin-input" rows={3} minLength={10} maxLength={300} required aria-describedby="staf-akhiri-alasan-arti" />
-                <p id="staf-akhiri-alasan-arti" className="pin-hint">{s("staf.ubah.alasan_arti")}</p>
+                <TeksAksi nama="alasan" label={s("staf.akhiri.alasan")} kelas="pin-input" textarea rows={3} minLength={10} maxLength={300} required hint={{ id: "staf-akhiri-alasan-arti", teks: s("staf.ubah.alasan_arti") }} />
               </div>
               <div className="pin-actions">
                 {/* approved (TINJAUAN-89374424): the confirmation names the person, the school and every role that ends */}
@@ -268,7 +273,7 @@ export default async function StafSekolah({ searchParams }: { searchParams: Prom
                     daftar: daftarKata(orang.peran.map((p) => `${peranKata(p.role)} ${p.tempat}`), locale),
                   })}</p>} />
               </div>
-            </form>
+            </FormAksi>
           </section>
         ) : null}
         <KakiPintar />
