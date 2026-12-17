@@ -1383,22 +1383,19 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                         </Link>
                       ) : null}
                       {langkahBerikut(l.status).length > 0 && ubah === l.id ? (
-                        <form action={pindahkanLaporanAksi} className="flex flex-wrap items-end gap-2" aria-label={`${sl("lapor.triase.ubah")} · ${l.terjadi.slice(0, 80)}`}>
+                        <FormAksi aksi={pindahkanLaporanAksi} awalan={`laporan-${l.id}`} id={`form-laporan-${l.id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${sl("lapor.triase.ubah")} · ${l.terjadi.slice(0, 80)}`}
+                          hasil={hasilBidang(sp, "laporan-masalah", ["status", "langkah"], sl, { baris: l.id, kode: sp.lapor, kunci: (k) => kunciKodeLaporan(k as KodeLaporan) })}>
+                          <SimpanIsian form={`form-laporan-${l.id}`} ditolak={sp.hasil === "gagal" && sp.bagian === "laporan-masalah" && sp.baris === l.id} pemilik={pemilik} />
                           <input type="hidden" name="laporan" value={l.id} />
                           <input type="hidden" name="hal_lapor" value={String(halLapor)} />
-                          <label className={label}>{sl("lapor.triase.ubah")}
-                            <select name="status" className={field} required defaultValue={langkahBerikut(l.status)[0]}>
-                              {langkahBerikut(l.status).map((x) => <option key={x} value={x}>{sl(kunciStatusLaporan(x))}</option>)}
-                            </select>
-                          </label>
-                          <label className={label}>{sl("lapor.triase.langkah")}
-                            <input name="langkah" className={field} required maxLength={500} autoComplete="off" autoFocus />
-                          </label>
+                          <PilihAksi nama="status" label={sl("lapor.triase.ubah")} kelasLabel={label} kelas={field} required awal={langkahBerikut(l.status)[0]}
+                            pilihan={langkahBerikut(l.status).map((x) => ({ nilai: x, teks: sl(kunciStatusLaporan(x)) }))} />
+                          <TeksAksi nama="langkah" label={sl("lapor.triase.langkah")} kelasLabel={label} kelas={field} required maxLength={500} autoComplete="off" autoFocus />
                           <TombolKirim className={primer} sibuk={s("tombol.memproses")}>{sl("lapor.triase.simpan")}</TombolKirim>
                           <Link href={tautanUbah(null, `laporan-${l.id}`)} className={tautanTempat}>{s("config.angkat.batal")}</Link>
-                        </form>
+                        </FormAksi>
                       ) : null}
-                      {sp.bagian === "laporan-masalah" && sp.lapor && sp.baris === l.id ? hasilLapor() : null}
+                      {sp.bagian === "laporan-masalah" && sp.lapor && sp.baris === l.id && !(sp.hasil === "gagal" && sp.bidang) ? hasilLapor() : null}
                     </article>
                   </li>
                 ))}

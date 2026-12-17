@@ -157,13 +157,13 @@ export async function kumpulkan(root: string): Promise<Array<{ aksi: string; kas
   return hasil;
 }
 /** one action pressed with the given form, its address (a redirect) or null */
-export async function tekanSatu(root: string, file: string, nama: string, isi: Record<string, string>): Promise<string | null> {
+export async function tekanSatu(root: string, file: string, nama: string, isi: Record<string, string>, galatDb: { code: string; details: string } | null = null): Promise<string | null> {
   const req = createRequire(join(root, "package.json"));
   const Module = req("node:module") as { _load: (r: string, ...a: unknown[]) => unknown };
   const asli = Module._load;
   const bersih = () => { for (const k of Object.keys(req.cache)) if (k.startsWith(join(root, "src"))) delete req.cache[k]; };
   bersih();
-  const klien = () => new Proxy(rantai(), { get: (t, p) => (p === "then" ? undefined : p === "rpc" ? async (fn: string) => ({ data: fn.endsWith("_tempat") ? { platform: false, sekolah: [U(9)], selesai: "2027-03-01T08:00", zona: "Asia/Jakarta" } : { ok: true }, error: null }) : t[p as string]) });
+  const klien = () => new Proxy(rantai(), { get: (t, p) => (p === "then" ? undefined : p === "rpc" ? async (fn: string) => ({ data: fn.endsWith("_tempat") ? { platform: false, sekolah: [U(9)], selesai: "2027-03-01T08:00", zona: "Asia/Jakarta" } : { ok: true }, error: galatDb }) : t[p as string]) });
   const stub: Record<string, unknown> = {
     "next/navigation": { redirect: (u: string) => { throw new Alihkan(u); }, RedirectType: { replace: "replace" } },
     "next/cache": { revalidatePath: () => undefined },
@@ -220,7 +220,13 @@ export const s2aAlamatTests: SelfTest[] = [
         const q = new URL(u ?? "/", "http://x").searchParams;
         c.expect(q.get("ubah") === U(7) && q.get("kode") === kode && q.get("bidang") === "alasan", `${nama}: the refusal does not keep the row's form open or name the reason: ${u?.slice(0, 120)}`);
       }
-      return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
+      // a problem report moved without its next step: refused by the database (REPORT_NEXT_STEP_REQUIRED), said by the step's field, the row's form kept open; a refusal about no one field names none
+      for (const [kode, bidang] of [["REPORT_NEXT_STEP_REQUIRED", "langkah"], ["REPORT_STATUS_INVALID", "status"], ["REPORT_NOT_ALLOWED", null]] as const) {
+        const u = await tekanSatu(repoRoot, "src/app/lapor/actions.ts", "pindahkanLaporanAksi", { laporan: U(6), status: "DITANGANI", langkah: "", hal_lapor: "2" }, { code: "PR100", details: kode });
+        const q = new URL(u ?? "/", "http://x").searchParams;
+        c.expect(q.get("lapor") === kode && q.get("baris") === U(6) && q.get("hal_lapor") === "2" && q.get("bidang") === bidang && (bidang === null ? !q.has("ubah") : q.get("ubah") === U(6) && q.get("hasil") === "gagal"), `pindahkanLaporanAksi ${kode}: the address is not the row, the page, the field and the open form: ${u?.slice(0, 160)}`);
+      }
+      return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason, a problem report moved without its next step) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
     },
   },
   {

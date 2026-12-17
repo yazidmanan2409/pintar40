@@ -579,7 +579,8 @@ export const d168Tests: SelfTest[] = [
         c.expect(form.test(konf) && konf.includes(`{result("${bagian}", "${asal}")}`), `Konfigurasi: ${aksi} is not answered at its form («${asal}»)`);
       }
       c.expect(/action=\{grantRoleAction\}[^>]*><input type="hidden" name="asal" value="angkat" \/>/.test(konf) && konf.includes('{result("roles", "angkat")}'), "the appointment's confirmation is not answered at itself");
-      c.expect(/sp\.baris === l\.id \? hasilLapor\(\) : null/.test(konf) && /name="hal_lapor"/.test(konf), "a problem report's move is not answered in its row");
+      // RESTATED, S2a: a move refused for one field is said by that field (FormAksi), so the row's own line yields to it, as every converted form's does
+      c.expect(/sp\.baris === l\.id && !\(sp\.hasil === "gagal" && sp\.bidang\) \? hasilLapor\(\) : null/.test(konf) && /name="hal_lapor"/.test(konf), "a problem report's move is not answered in its row");
       const aksiKonf = baca("src/app/konfigurasi/actions.ts");
       c.expect(!/back\("(roles|transfers)", (?:(?!, fd(?:, bidangDari\(h, [A-Z_]+\)(?:, \{ [a-z]+: id \})?)?\);).)*\);/.test(aksiKonf) /* RESTATED, S2a: a role refusal may also name its field (bidangDari) and keep its form open ({ ubah: id }) */ && /kembaliPemeliharaan = \(h: HasilAksi, fd\?: FormData\)/.test(aksiKonf), "a Konfigurasi action returns without its form");
       for (const [f, bagian, baris] of [["src/app/studio/definisi/page.tsx", "definisi-baris", "d.id"], ["src/app/studio/bank/page.tsx", "kesehatan", "i.id"],

@@ -37,6 +37,8 @@ export const PULIH: readonly string[] = [
   "pertanyaan", "ragu", "release", "sebab", "sumber", "tenggang_menit", "tingkat", "tujuan",
   // S2a: the maintenance forms (the message, the planned reason and its words, whether to announce); their selection (schools, classes, dates) stays in the address in its closed shapes
   "alasan_kode", "pesan", "umumkan", "reason", "valid_until", "persen", "keterangan", "jenis",
+  // S2a: the next step written when a problem report is moved (the reporter-facing sentence; a refusal keeps it)
+  "langkah",
 ];
 /** the second net: a pattern of names that are never kept, whatever the form declares */
 export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|^kode$|kode_(masuk|verifikasi|pemulihan|sekali)|otp|kartu|token|rahasia|secret|identitas|^email$|^username$/i;
@@ -50,7 +52,7 @@ export const TIDAK_PULIH: readonly string[] = [
   "cari", "cari_orang", "cari_sekolah", "d", "dari", "darurat", "definisi", "diverifikasi", "email", "finding", "from_enrollment", "guru_ditinjau",
   "hal", "hal_jendela", "hal_lapor", "hal_pengumuman", "hal_peran", "hal_pindah", "harapan", "hasil", "hentikan", "hk_kelas", "hk_sekolah", "id",
   "identitas", "institusi", "item", "jeda_ada", "jendela", "kartu", "kategori", "ke", "kelas", "kelas_banyak", "kembali", 
-  "kind", "kn_kelas", "kn_semua", "kn_tahun", "kode", "konfirmasi", "konfirmasi_admin", "koreksi", "kursus", "lakukan", "langkah", "lanjut",
+  "kind", "kn_kelas", "kn_semua", "kn_tahun", "kode", "konfirmasi", "konfirmasi_admin", "koreksi", "kursus", "lakukan", "lanjut",
   "laporan", "lesson", "luring_ada", "menggantikan", "menit", "mulai", "murid", "nama", "nilai", "opsi", "orang", "ordinal", "panjang", "pasangan",
   "password", "pekerjaan", "pendaftaran", "penempatan", "pengumuman", "penugasan", "permintaan", "person", "persona_id", "pid",
   "pin", "platform", "pm_cek", "pm_kelas", "pm_mulai", "pm_platform", "pm_sekolah", "pm_selesai", "pp_selesai", "putusan", "ref", "revisi",

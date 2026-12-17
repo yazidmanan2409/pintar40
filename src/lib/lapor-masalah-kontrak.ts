@@ -28,6 +28,9 @@ export function kodeGalatLaporan(e: { code?: string | null; details?: string | n
   return "REPORT_FAILED";
 }
 
+/** The field a refusal of moving a report is about (the form's closed list); any other code is about no one field (S2a). */
+export const BIDANG_PINDAH: Readonly<Partial<Record<string, "status" | "langkah">>> = { REPORT_STATUS_INVALID: "status", REPORT_NEXT_STEP_REQUIRED: "langkah" };
+
 /** The copy key of a code (D-014). */
 export function kunciKodeLaporan(k: KodeLaporan): HleEvent {
   return `lapor.kode.${k.toLowerCase()}` as HleEvent;

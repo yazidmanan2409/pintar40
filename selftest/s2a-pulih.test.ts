@@ -91,13 +91,14 @@ export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly strin
  */
 export const PEMASANGAN: Record<string, [number, string[]]> = {
   "src/app/konfigurasi/page.tsx": [
-    12,
+    13,
     [
       "alasan",
       "alasan_kode",
       "institution",
       "jenis",
       "keterangan",
+      "langkah",
       "pelajaran",
       "persen",
       "pesan",
@@ -203,6 +204,7 @@ export const PEMASANGAN: Record<string, [number, string[]]> = {
       "course",
       "kegunaan",
       "kunci",
+      "langkah",
       "pelajaran",
       "pertanyaan",
       "tujuan"
