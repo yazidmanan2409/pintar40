@@ -4,7 +4,7 @@
 
 ## Design Rules Version 1 (owner, 17 Dec 2026)
 
-The owner approved Design Rules Version 1 (the five blocks, the vocabulary page and the twelve shared guarantees as they stand in this folder and in `../04-FINAL-RECOMMENDATIONS.md`), applied within 4.1; the units and their timing are set by the coordinator. The three live cases that were shown to the owner (actual results, no sittings, withheld results; today's product beside the grammar at 1280 and 390) are recorded on the branch `claude/design-final` at `10b9005d2`, file `docs/design/ux-elevate/blok/TIGA-KASUS.md` and its images; they are not part of this change.
+The owner approved Design Rules Version 1 (the five blocks, the vocabulary page and the twelve shared guarantees as they stand in this folder and in `../04-FINAL-RECOMMENDATIONS.md`), applied within 4.1; the units and their timing are set by the coordinator. The three live cases that were shown to the owner (actual results, no sittings, withheld results; today's product beside the grammar at 1280 and 390) are recorded on the branch `claude/design-final` at `867eb32f3`, file `docs/design/ux-elevate/blok/TIGA-KASUS.md` and its images; they are not part of this change.
 
 **Privacy rulings accepted by the owner:** on a leader's class view, the Dekan's included, no class count is shown in 4.1; a subgroup figure (Kenaikan, Soal wajib, Capaian) is the phrase alone and only the school's own total keeps its count. The «nobody has sat» line appears only at whole-school level and in the educator's own class report.
 
