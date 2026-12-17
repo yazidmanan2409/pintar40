@@ -4991,3 +4991,6 @@ Owner: keep admin access. The school administrator continues to read their own s
 
 ### 17 Dec 04:05Z · S2a: transfer request ruling (Bob)
 S2a head e9347455 (not frozen); Z-UX «Tetapkan» RED fixed (a81b008c); Daisy 21 keys SAMA; static gate 767/0. Ruling on «Minta pindah» (two-step form, request part exists only with the search term in the address): (A) class P, refusal at the section line, named limit in the PR; (B) carry the school uuid and re-read by id = later candidate, owner first if it needs a new RPC; (C) typed term in the address refused (Sharon rule). Z-UX 4fa2a13d confirms the dean report audiences (closed by the owner).
+
+### 17 Dec 04:25Z · S2b preparation complete; F3 conditions (Sharon)
+Z-UX fixtures complete (774153fb, Bootstrap decision for F3 (b')); feedback rounds dark under D-6 (walk = absent); R-3 states exist in the base world. Sharon accepts ruling (i) on two conditions: (1) a static red-first test that putuskanAksi never chooses its redirect from the error's code, message or details (covers the same-school other department by construction); (2) the walk of (b') must equal (a), with no school chooser and no other-school name, or it is a finding. Both go into the S2b spec.
