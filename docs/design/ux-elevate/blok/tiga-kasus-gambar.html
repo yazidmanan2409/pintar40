@@ -60,15 +60,16 @@ const a1 = (w) => `
 <div class="label">Menunggu Anda</div><p class="dalam" style="font-size:14px">Tidak ada yang menunggu keputusan Anda.</p>
 <div class="label teal">Pimpinan · Yang didukung bukti</div>
 <div class="kalimat-utama">14 murid mengerjakan asesmen di sekolah ini.</div>
-<div class="tally" style="margin-top:-8px">14 dari 14 murid yang terdaftar mengerjakan asesmen.</div>
+<div class="tally" style="margin-top:-8px">14 dari 14 murid.</div>
 <div class="grp"><div class="label">Capaian kompetensi</div>
  <div class="row"><span>Menyebutkan organ pertama pencernaan.</span><b>90%<small> · 10 murid</small></b><div class="bar"><i style="width:90%"></i></div></div>
  <div class="row"><span>Menjelaskan fungsi lambung.</span><b>70%<small> · 10 murid</small></b><div class="bar"><i style="width:70%"></i></div></div>
  <div class="row"><span>Menjelaskan tempat penyerapan sari makanan.</span><b>40%<small> · 10 murid</small></b><div class="bar"><i style="width:40%"></i></div></div>
 </div>
 <div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
- <p>5 tujuan pembelajaran lain, satu keadaan untuk semuanya. Banyak murid: 1, 3, 10, 3, 1.</p></div>
-${note("Satu tujuan (Menjelaskan pengertian dan satuan gaya) tercatat 10 murid tetapi tanpa angka, sedangkan ringkasan sekolah menyebut «kurang dari 10 murid» untuk tujuan lain. Alasan angka itu tidak tampil belum dinyatakan oleh produk hari ini; gambar ini tidak mengarangnya. Untuk dicek bersama Sharon dan Z-UX.")}
+ <p>5 tujuan pembelajaran lain belum ditampilkan karena masing-masing dikerjakan kurang dari 10 murid.</p>
+ <p>1 tujuan pembelajaran lain belum ditampilkan karena ada murid yang pindah kelas lalu mengerjakannya lagi, sehingga hasil murid itu dapat terbaca dari angka sekolah.</p></div>
+${note("Alasan angka tidak tampil sudah diketahui produk per tujuan (empat alasan: terlalu sedikit murid, satu kelas terlalu kecil, murid pindah kelas, lebih dari satu tes). Halaman ini hari ini menampilkannya tidak sama sekali, sedangkan ringkasan sekolah mencetaknya sebagai kalimat gabungan: dua kalimat di atas, kata demi kata. Gambar memakai dua kalimat itu karena pembaca yang sama sudah berwenang membacanya di ringkasan sekolah. Satu ketidakcocokan belum terjelaskan: ringkasan menyebut 5 + 1 = 6 tujuan yang ditahan, sedangkan daftar ini memuat 5 baris tanpa angka; satu baris (Menjelaskan pengertian dan satuan gaya) tercatat 10 murid, tepat di minimum. Pembacaan satu kali, hanya-baca, atas nilai «ditahan karena» tiap tujuan diminta dari Z-UX; sampai ada, gambar tidak menetapkan alasan per baris.")}
 <div class="dasar"><span><b>Dasar:</b> 14 dari 14 murid · tujuan pembelajaran dengan paling sedikit 10 murid <span class="tag">Baru</span> · dihitung 17 Des 2026</span></div>
 <div class="kaki"><div><b>Batas bacaan*</b> Belum ada target kelas yang dapat dibaca di sini, jadi tidak ada angka yang ditandai di bawah target.</div></div>`;
 F["a-pimpinan"] = [a1(), a1()];
@@ -78,13 +79,13 @@ const a2 = () => `
 <div class="label teal">Matematika · Persamaan linear satu variabel</div>
 <h2>Belum lulus.</h2>
 <div><div class="syarat">
- <div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div>
- <div><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting dijawab tepat</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat. Tanyakan kepada guru Anda langkah berikutnya.</small></span></div>
+ <div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small><b>Terpenuhi.</b></small></span></div>
+ <div><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting dijawab tepat</b><small><b>Belum terpenuhi.</b> Ada soal penting yang belum dijawab dengan tepat. Tanyakan kepada guru Anda langkah berikutnya.</small></span></div>
 </div></div>
 <div><div style="display:flex;gap:4px;align-items:center"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></div><div class="tally">5 dari 6 soal dijawab tepat · Kesempatan ke-1.</div></div>
 <div class="t-card"><div class="label">Saran dari Uji Penguasaan · kesempatan ke-1</div><h3>Baca lagi: Menyelesaikan Persamaan</h3><p>Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.</p></div>
 <p style="font-size:14px;color:var(--ink-2)">Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.</p>
-<div class="kaki"><div><b>Batas</b> Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Kotak di atas hanya hitungan; tidak menunjukkan soal yang mana.</div></div>`;
+<div class="kaki"><div><b>Status</b> Setiap syarat membawa kata «Terpenuhi.» atau «Belum terpenuhi.»; tanda centang dan cincin hanya hiasan.</div><div><b>Batas</b> Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Kotak di atas hanya hitungan; tidak menunjukkan soal yang mana.</div></div>`;
 F["a-hasil"] = [a2(), a2()];
 
 // ---------- B1: school with nobody having sat ----------
