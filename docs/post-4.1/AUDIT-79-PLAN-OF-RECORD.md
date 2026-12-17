@@ -4962,3 +4962,11 @@ Sharon record e541a42d: identifier grep over main 62911280 returns zero; stubs, 
 
 ### 17 Dec 01:21Z · Main green after L1 and trim (Bob)
 Main push ci 49934373893 on 62911280: success 19/19, attempt 1 (00:25:42Z). S2a branch head 1f8853e9 (01:08Z), not frozen.
+
+### 17 Dec 02:35Z · Parallel work while S2a builds (owner asked; Bob assigns)
+Only Second Eye changes src (S2a). The others work on their own branches, records and specs only:
+- Sharon: rolling S2a review commit by commit; S2b step 0 (Tier C field-and-code lists, eligibility classification, R-3 before-and-after test shape); later, review of the guard-unit spec.
+- Daisy: rolling S2a wording check; S2b words inventory and draft keys.
+- Z-UX: S2a walks first; then S2b fixture (account and school language differ), walk plan per role, and the S2b route list against S4.
+- Pete: guard-unit spec draft (parity guard, static mode, test-loss guard, «pengenal-platform» rule, bare-object note from L1), the handover PR, and a focused refresh of the records to main.
+Goal: S2b and the guard unit are ready to start the moment their predecessor merges.
