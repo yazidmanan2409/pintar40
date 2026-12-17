@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **Settings inventory (claude/settings-inventory): confidentiality NOT YET PASS** @ 5d186f144 (three changes asked CI-1 to CI-3, rows by message; rebuild as one fresh commit; advice on single authority for security numbers) | 5d186f144 | `SETTINGS-INVENTORY-CONFIDENTIALITY-5d186f14.md` |
 | 2026-12-17 | **S2a (PR #105) FINAL, round 2** @ 5e112351a (ci 50033301753 `success` 11:20:29Z, 19/19, selftest 1869 passed 0 failed; journeys 50034194745 `success` 11:16:26Z; base = main d2b1a2bc; empty diffs on guarded paths; no migration so no S8; Daisy and Z-UX gates are theirs) | 5e112351a | `S2A-FINAL-r2-5e112351.md` |
 | 2026-12-17 | **PR #108 (records, replaces #106): confidentiality PASS** @ d8834805c (one commit on main d2b1a2bc; only the two asked lines differ from the head read on #106; C106-1 met) | d8834805c | `PR108-RECORDS-3-CONFIDENTIALITY-d8834805.md` |
 | 2026-12-17 | **PR #106 (records, claude/bob-records-2): confidentiality NOT YET PASS** @ 81de3ae9e (one change asked, C106-1: two sentences in the 09:20Z and 09:24Z entries say more than the rule needs; wording sent by message; rest clean) | 81de3ae9e | `PR106-RECORDS-2-CONFIDENTIALITY-81de3ae9.md` |
