@@ -5062,3 +5062,6 @@ Owner: «Design Rules Version 1 — APPROVED.» Both conservative privacy ruling
 
 ### 17 Dec 07:59Z · Severity: Low; fix stays in S2b
 Sharon rates the learner count printed beside a withheld objective on the leader page LOW (a participation count, never a score or identity; the reader already holds the school participants figure; inconsistency with the school summary). Fixed in S2b, in the single shared-component fix with the eight-row cut; no earlier unit. Production release remains the owner's.
+
+### 17 Dec 08:05Z · #99 merged; governance updated (Bob)
+#99: Sharon PASS @ 41b3bf82, ci 19/19, fresh check clean; pinned merge → main 5a9a3fa3. ACTIVE-GOVERNANCE §7 now records the owner's design decisions of 17 Dec (v1 approved and its rulings) and the team working rule. Batch 1b can now be built.
