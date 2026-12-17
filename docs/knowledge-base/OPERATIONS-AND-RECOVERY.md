@@ -33,8 +33,8 @@
   | 2 New credentials for the new project | the owner |
   | 3 Repoint the workflows, once, in one reviewed commit | the coordinator (engineering lead), on the owner's decision |
   | 4 Re-apply Auth and email settings and read them back | the coordinator |
-  | 5 Put back the files from the independent bundle | a custodian and the coordinator, with the owner's storage key |
-  | 6 Keep or recover the two durable secrets | the coordinator (a custodian for a recovery) |
+  | 5 Operational resilience step | Status is held in the restricted repository. |
+  | 6 Operational resilience step | Status is held in the restricted repository. |
   | 7 Redeploy the application against the new project | the coordinator |
   | 8 Verify from outside and through the application | the coordinator; staff sign-in and Storage checks by the owner in production |
   | 9 Reopen, and record | the owner |
@@ -67,4 +67,4 @@
 | **Verified and recorded** | The request, grant and withdrawal recorded without the credential; scheduled review | The window or stop and its audit row, reviewed afterwards | Each alert has a recorded outcome | An incident record: time, level, actions, who was told, review afterwards |
 | **State** | Documented; policy adopted; **not demonstrated** | Feature built; rule documented; policy adopted; **not demonstrated** | Documented; policy adopted; watch built, switched off; **not demonstrated** | Documented; policy adopted; **not demonstrated** |
 
-**No regulator duty or deadline is written here until counsel confirms it.** Recovery follows §3, in a separate environment; the standing emergency recovery authorisation is approved in principle ([public principle](STANDING-RECOVERY-AUTHORISATION.md)); its terms are held in restricted storage. The timed restore rehearsal (policy 8) happens before real data enters production; until it has, recovery is documented, not demonstrated.
+**No regulator duty or deadline is written here until counsel confirms it.** Recovery follows §3. Operational resilience: Status is held in the restricted repository. Public principle: [standing recovery authorisation](STANDING-RECOVERY-AUTHORISATION.md).

@@ -5,7 +5,7 @@
 **Method:** read-only analysis of the migration files and of both application versions (`git show`, `git grep`). Production's database was **not** read. It has not been read since 23 Sep (F-18).
 
 **In one line:**
-- Production needs migration 162 for its backups.
+- Production needs migration 162 (an operational resilience step).
 - Reaching it means applying 51 migrations in order, several of them high-risk.
 - A database stopped at exactly 162 runs **neither** the current production app nor the current candidate correctly.
 - **The recommended path changes:** upgrade production to the **full candidate**, database and app together, in one rehearsed technical release with no new users. Not «162 alone».
@@ -14,10 +14,7 @@
 
 - Migration **162** is `20261125100000_a_backup_reads_everything_and_writes_nothing.sql`, ordinal 162 of 177.
 - It creates the cluster role **`pintar_backup`**: LOGIN, BYPASSRLS, `pg_read_all_data`, and nothing else.
-- Every production backup path of #150 depends on that role:
-  - the logical bundle (G4/G5);
-  - the escrowed copies R1 and R2;
-  - the O8 reconstruction rehearsal.
+- #150's operational resilience steps depend on that role. Status is held in the restricted repository.
 - Without it, **#150 cannot PASS**, and Gate 4 cannot pass (`G-FINAL-ACCEPTANCE-MATRIX` §4).
 - Staging has had it since run 37414019844 (161 → 162). Its 16-line profile matches.
 
@@ -83,11 +80,11 @@ Other effects: changed behaviour from 117, 149 and 150 (§3). Sign-in, magic lin
    - **together with** the candidate app;
    - in **one** rehearsed release;
    - the old app is not left running against the new schema.
-   - After it, #150's G4–G9 and the escrow can complete on production.
+   - After it, #150's production steps can proceed.
 2. **PRODUCTION READY** for real schools, gated on #150 PASS (Gate 4) and Gates 5–6.
 
 **When (owner choice, E batch 9):**
-- **(B, recommended):** once, in batch 11, on the candidate people accepted at Gate 5. Production changes one time. #150's production-only steps (bundle, escrow and O8 on production's own backup) move from Gate 4 to Gate 6, still before Dr Gladys and before any real user.
+- **(B, recommended):** once, in batch 11, on the candidate people accepted at Gate 5. Production changes one time. #150's production-only steps move from Gate 4 to Gate 6, still before Dr Gladys and before any real user.
 - **(A):** a separate no-users upgrade in batch 9 so #150 passes at Gate 4. Production then changes twice (technical upgrade, then the accepted release), and the first change precedes internal acceptance.
 - Either way the migration set is the candidate's at that time, Batch 1's migrations included.
 
@@ -95,38 +92,32 @@ Other effects: changed behaviour from 117, 149 and 150 (§3). Sign-in, magic lin
 
 | Step | Action | What it proves | Needs |
 |---|---|---|---|
-| R-1 | Restore production's latest native backup into a **temporary, billable project** | Production's real data takes the upgrade: 127, 139, 155, 162's catalogue assertions | Owner: billable project; C1 token (O2) so G6 can read the backup |
+| R-1 | Operational resilience step on a **temporary, billable project**. Status is held in the restricted repository. | Production's real data takes the upgrade: 127, 139, 155, 162's catalogue assertions | Owner: billable project |
 | R-2 | On that copy, run the workflow's own sequence: facts before → `db push` 112 → 177 → history check → readiness → standing assertions | The exact production procedure, timed | The workflow pointed at the rehearsal project (a new, owner-approved target) |
 | R-3 | Deploy the candidate app against the copy; run the critical journeys and the staff transition (W9.14): the sole admin completes `account_setup` | App and database match; nobody is locked out | A preview deployment pointed at the copy |
-| R-4 | Restore the pre-upgrade backup again and confirm it reproduces production as it was, roles and `authenticator` setting included | The way back works and its time is known | Same project |
+| R-4 | Operational resilience step. Status is held in the restricted repository. | The way back works and its time is known | Same project |
 | R-5 | Tear down the rehearsal project | No copy of production data left behind | — |
 
 **Pass:**
 - every step green;
-- durations recorded;
-- the restore point's age and the data loss window stated in writing.
+- durations recorded.
 
 **Data handling:** the copy holds production data (real persons). It stays in the owner's Supabase organisation and is deleted at R-5. No data leaves it, and journeys use only synthetic accounts added for the rehearsal.
 
-## 7. Backup and recovery for the real upgrade
+## 7. Operational resilience for the real upgrade
 
-- **Restore point:** the native daily physical backup, no older than 26 h. G6 checks this before any production migration, and it refuses until the C1 token exists (B3/O2).
-- **Point-in-time recovery is off (D-103):** a restore loses every write since that backup, up to 26 h. With no real users in production that loss is small, but it must be stated.
-- **Storage objects are not in the native backup (G1).** Before the upgrade, record the object list and checksums; after a restore, verify them.
-- **No down-migrations exist** and none is claimed (E, Rollback). The way back is:
-  - (a) **restore** the pre-upgrade backup (database) **and** redeploy `5b5b68d` (app), as a pair; or
-  - (b) a corrective forward migration, rehearsed on a copy first.
-- The cluster-level changes (`pintar_backup` role, `authenticator` setting) are reproduced by a native restore (G2 on staging). R-4 must prove it on production's copy.
+- Status is held in the restricted repository.
+- **No down-migrations exist** and none is claimed (E, Rollback). The way back: Status is held in the restricted repository.
 
 ## 8. Failure and contingency during the real upgrade
 
 | Failure | Detected by | Action |
 |---|---|---|
-| A migration's assertion fails mid-push (e.g. 139 or 155 on unexpected data) | `db push` stops; that migration rolled back; history < 177 | Stop. Production stays at the last good migration with the **old app**, which breaks from 115 on (115, 122, 147, 148; earlier ones not separately verified against it). **Restore the pre-upgrade backup.** Fix forward on the rehearsal copy, then retry in a new window |
-| Push completes but readiness or assertions fail | Workflow's readiness and standing assertions | Restore the backup and redeploy `5b5b68d`. Investigate on the copy |
-| Sign-in or API blocked (149, 153, 154) | Post-deploy facts and critical journeys | Restore and redeploy (a). The `authenticator` setting is cluster-level: confirm it after the restore |
+| A migration's assertion fails mid-push (e.g. 139 or 155 on unexpected data) | `db push` stops; that migration rolled back; history < 177 | Stop. Production stays at the last good migration with the **old app**, which breaks from 115 on (115, 122, 147, 148; earlier ones not separately verified against it). Operational resilience: Status is held in the restricted repository. Fix forward on the rehearsal copy, then retry in a new window |
+| Push completes but readiness or assertions fail | Workflow's readiness and standing assertions | Operational resilience step: Status is held in the restricted repository. Investigate on the copy |
+| Sign-in or API blocked (149, 153, 154) | Post-deploy facts and critical journeys | Operational resilience step: Status is held in the restricted repository. The `authenticator` setting is cluster-level |
 | Admin locked out by `account_setup` (127) | The staff transition step | Use the break-glass account (W9.12); it must exist **before** the upgrade |
-| Candidate app fails against the new database | Critical journeys | Redeploy the previous app only if the database is still compatible; otherwise restore the pair |
+| Candidate app fails against the new database | Critical journeys | Redeploy the previous app only if the database is still compatible; otherwise: Status is held in the restricted repository. |
 
 **Window:** a maintenance window announced in advance, with the app's maintenance mode (158) on during the push.
 
@@ -135,11 +126,11 @@ Other effects: changed behaviour from 117, 149 and 150 (§3). Sign-in, magic lin
 This is the text for the owner to sign at Batch 9 or 10. **It is not requested in Batch 0.**
 
 > I authorise the technical upgrade of PINTAR production (Supabase project production, Vercel production) from database migration 111 and application `5b5b68d` to database migration **[N]** and application **[candidate SHA]**, as one release, in the window **[date, time WIB]**, on these conditions:
-> (1) the rehearsal R-1 … R-5 passed on a copy of production restored from its own backup, with evidence **[run ids]**;
-> (2) a native backup no older than 26 h exists and G6 confirmed it;
+> (1) the rehearsal R-1 … R-5 passed on a copy of production, with evidence **[run ids]**;
+> (2) operational resilience condition: Status is held in the restricted repository.
 > (3) the Storage object list was recorded;
 > (4) the break-glass account exists and was tested;
-> (5) the way back is: restore that backup and redeploy `5b5b68d`;
+> (5) the way back: Status is held in the restricted repository.
 > (6) no real users are admitted until PRODUCTION READY is separately approved.
 
 **Owner actions it depends on:**
@@ -157,7 +148,7 @@ This is the text for the owner to sign at Batch 9 or 10. **It is not requested i
 
 `20270112210000` adds `audit_log.run_id`, a stored generated column (Sharon's paging ruling). The audit payload of every row is unchanged, but adding the column **rewrites `audit_log` under an ACCESS EXCLUSIVE lock**: every audited action (and so almost every write in PINTAR) waits until it finishes.
 
-- **R-2 must measure it.** Time this migration's statement on the restored copy of production, with its real row count, and record both.
+- **R-2 must measure it.** Time this migration's statement on the copy of production, with its real row count, and record both.
 - **The production push runs inside a maintenance window** sized from that measurement, never from an estimate. A local timing, or a guess of «seconds», does not establish the hosted duration.
 - The same migration adds the run's indexes (`audit_log_run_idx`, `audit_log_run_parent_uq`) and the deferred constraint trigger `audit_log_run_parent`. R-2's standing assertions should confirm all three exist after the push.
 
