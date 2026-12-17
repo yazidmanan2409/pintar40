@@ -13,3 +13,7 @@ The calculator returns nine objectives; three are shown; five are withheld for t
 Yes, as the aggregate sentence exactly as the school summary prints it (conditions 1 to 4 of my second-look record). Here exactly one objective is withheld for that reason, so the sentence is the per-row attribution in effect; the school summary already prints it to the same reader. Not to be copied to any new surface, and no per-row line with the word «pindah» or «class» (the one neutral line of OPEN-POINT-1 remains my preference if a per-row reason is ever drawn).
 
 Pinned to 8b3e5189d; lapses on any head move.
+
+## Addendum, 07:44Z 17 Dec: F3 ruled by Bob (message of 07:44Z)
+Bob does not extend the amendment: subgroup figures get the phrase alone; only the school's own total, already shown by the participants figure, may carry a count. So F3 becomes a drawing change: c-pimpinan «Soal wajib: Sekarang 1 murid; perlu 10» with its bar, and in b-pimpinan the Kenaikan, Soal wajib and Capaian counts (Murid, the school total, stays) read the phrase alone. The verdict at 8b3e5189d therefore reads: PASS except these two images; on Pete's next sha I re-read c-pimpinan and b-pimpinan (1280 and 390) and give the PASS for that sha.
+Open point 1 live value: Z-UX's read (moved) came via Pete; I have asked Z-UX to send the values (withheld, learners, needed, mean_score null) to me directly so the record quotes the primary reading.
