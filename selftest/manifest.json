@@ -9893,6 +9893,11 @@
       "id": "D1-F3",
       "runner": "static",
       "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the source of the section primitive (src/components/blok/Bagian.tsx) and the rules of .pin-bagian in src/app/globals.css: no literal word, tokens only, every text at least 12 px and at least 4.5 : 1 on its fill, no tracking or fetch, a scroll-margin that clears the sticky header; renders the real section to markup at level 2 and level 3 (the heading is h2 or h3 by its position, has its id and tabindex -1, names the section; the letter badge is aria-hidden; the eyebrow comes before the heading) and with neither label nor badge (no eyebrow); plants: a literal sentence, an 11 px eyebrow, a colour below 4.5, a raw size, an analytics import, the scroll offset 0, and four doctored copies run (the level always h2, tabIndex removed, aria-hidden removed from the badge, the heading before the eyebrow), each red naming the guarantee"
+    },
+    {
+      "id": "D1-T02",
+      "runner": "static",
+      "proves": "AR-79 D1 F0 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md), selftest/d1-primitif.test.ts reads the file docs/post-4.1/d1/TOKENS.md and compares it with what scripts/dev/token-tabel.mjs prints from the :root block of the source src/app/globals.css (every existing token with its value and, for a colour, its measured contrast on both grounds): they are equal; plants: a colour value changed, a spacing value changed and a token added in globals.css each move the generated table, so the file would differ and the test would be red"
     }
   ]
 }

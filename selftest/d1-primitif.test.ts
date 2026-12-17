@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
 import { Checks, type SelfTest } from "./lib";
 
 const PRIMITIF = "src/components/blok/BarisTautan.tsx";
@@ -331,6 +332,22 @@ export const d1PrimitifTests: SelfTest[] = [
       const terbalik = muat(repoRoot, { primitif: (x) => { const y = x.replace(/(<p className="pin-bagian-eyebrow">[\s\S]*?<\/p>\n      \) : null\}\n)(      <Judul[^\n]*\n)/, "$2$1"); if (y === x) throw new Error("PLANT_MISSED: the eyebrow and the heading were not found"); return y; } }, BAGIAN);
       tolak(c, "the heading before the eyebrow in source order (a doctored copy, run)", bentuk(terbalik({ id: "s1", tingkat: 2, label: "LABEL-UJI", judul: "J" }, ""), 2, { label: true }), /guarantee 10/);
       return c.verdict("reads the source of the section primitive (src/components/blok/Bagian.tsx) and the rules of .pin-bagian in src/app/globals.css: no literal word, tokens only, every text at least 12 px and at least 4.5 : 1 on its fill, no tracking or fetch, a scroll-margin that clears the sticky header; renders the real section to markup at level 2 and level 3 (the heading is h2 or h3 by its position, has its id and tabindex -1, names the section; the letter badge is aria-hidden; the eyebrow comes before the heading) and with neither label nor badge (no eyebrow); plants: a literal sentence, an 11 px eyebrow, a colour below 4.5, a raw size, an analytics import, the scroll offset 0, and four doctored copies run (the level always h2, tabIndex removed, aria-hidden removed from the badge, the heading before the eyebrow), each red naming the guarantee");
+    },
+  },
+  {
+    id: "D1-T02", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const { tabel } = (await import(pathToFileURL(join(repoRoot, "scripts/dev/token-tabel.mjs")).href)) as { tabel: (css: string) => string };
+      const css = baca(repoRoot, "src/app/globals.css");
+      const berkas = baca(repoRoot, "docs/post-4.1/d1/TOKENS.md");
+      const dibuat = tabel(css);
+      c.expect(berkas === dibuat, "docs/post-4.1/d1/TOKENS.md differs from what scripts/dev/token-tabel.mjs prints from globals.css: run node scripts/dev/token-tabel.mjs and commit the file (the token list and its measured contrast must not drift)");
+      c.expect(/\| `--ink-3` \| `#5F6A73` \| 5\.53 : 1 \|/.test(dibuat), "the table does not carry --ink-3 with its measured contrast on the surface");
+      c.expect(tabel(css.replace("--ink-3: #5F6A73;", "--ink-3: #9AA5AD;")) !== berkas, "plant not caught: a token value changed in globals.css and the table did not move");
+      c.expect(tabel(css.replace("--space-5: 24px;", "--space-5: 25px;")) !== berkas, "plant not caught: a spacing token changed and the table did not move");
+      c.expect(tabel(css.replace("--status-ok: #2F6E4A;", "--status-ok: #2F6E4A; --status-nova: #123456;")) !== berkas, "plant not caught: a token added in globals.css and the table did not move (no new token is allowed without the list)");
+      return c.verdict("reads the file docs/post-4.1/d1/TOKENS.md and compares it with what scripts/dev/token-tabel.mjs prints from the :root block of the source src/app/globals.css (every existing token with its value and, for a colour, its measured contrast on both grounds): they are equal; plants: a colour value changed, a spacing value changed and a token added in globals.css each move the generated table, so the file would differ and the test would be red");
     },
   },
   {
