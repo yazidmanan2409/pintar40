@@ -5010,3 +5010,6 @@ Owner: «Before finalising the design grammar, get Pete to go through the design
 - Step 1 (now): Pete's final review on main f66752ac plus the S1/S2a forms, synthetic world, docs only: final language and tokens, ranked recommendations (in 4.1 or later), an adoption plan (shared foundation first; each guarantee tested once; pages mapped to S2b/S3a/S3b/S4 so each page is changed and walked once), owner-only decisions.
 - Grammar finalisation (Daisy, Sharon's «Never», Second Eye's «Built from») and #56 batch 4 wait for his final.
 - Step 2: Bob sizes the design units and sets timing and order. Unit count grows when sized. The acceptance rules are unchanged.
+
+### 17 Dec 06:12Z · Owner agrees the design timing plan
+Owner: «I agree with your plan. Proceed as planned.» Provisional design timing, to be confirmed by sizing after Pete's final review: S2a, L2 and the guard unit unchanged; a design foundation unit before S2b; S2b, S3a, S3b and S4 apply the design to their own pages as they convert them (each page changed and walked once); a closing design unit for pages already done (Studio, Konfigurasi) and any outside the S units. Daisy's v1 block columns (f749cd31) go to Pete as input.
