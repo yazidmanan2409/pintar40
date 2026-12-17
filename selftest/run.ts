@@ -196,6 +196,8 @@ const DB_RUNNERS = [
   { file: "fable39.sql", fn: "selftest.run_fable39()", done: "F39-DONE", emits: ["D2R-D01", "D2R-D02", "D2R-D03", "D2R-D04", "D2R-D06", "D2R-D07", "D2R-D08", "D2R-D09", "D2R-D10", "D2R-H01", "D2R-H02", "D2R-H03", "D2R-H04", "D2R-H05", "D2R-H07", "D2R-H12", "D2R-H14", "D2R-H16", "D2R-H20", "D2R-C01", "D2R-C04", "D2R-E01", "D2R-F01"] },
   // R-1 (Z-READINESS; 4.1 closure): a departed learner cannot start, resume, answer or submit by address; reuses fable39's helpers
   { file: "r1.sql", fn: "selftest.run_r1()", done: "R1-DONE", emits: ["R1-K01", "R1-K02", "R1-K03"] },
+  // UNIT 19 (Sharon's spec): who may start a sitting, by the database's own refusal; reuses fable39's helpers
+  { file: "fable40.sql", fn: "selftest.run_u19()", done: "U19-DONE", emits: ["U19-K00", "U19-K01", "U19-K02", "U19-K03", "U19-K04"] },
 ] as const;
 
 /**

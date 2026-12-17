@@ -9973,6 +9973,36 @@
       "id": "D1-B06",
       "runner": "static",
       "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md §3), selftest/d1-peramban.test.ts reads the file list of src/app and the built route manifests (.next/routes-manifest.json and app-path-routes-manifest.json, the compiled bundle of the working tree): no gallery, blok or primitive route and no such file exists in the product, so the primitives' static page is served only by the audit package on its own port; two plants (a gallery route file, a gallery path in the manifest) are each red"
+    },
+    {
+      "id": "U19-K00",
+      "runner": "db",
+      "proves": "Unit 19 (the owner approved it; Sharon's spec), selftest/db/fable40.sql: start_learning_session, run as the signed-in bootstrap learner (role authenticated, not the service role), starts exactly one sitting on the learner's own valid assignment (the control of the three refusals); no change to supabase/.",
+      "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
+    },
+    {
+      "id": "U19-K01",
+      "runner": "db",
+      "proves": "Unit 19, selftest/db/fable40.sql, red first by plant u19-1: on the assignment of a class of the same school the learner holds no active membership under, start_learning_session raises exactly \u00abcannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)\u00bb; plant u19-1 (the membership clause undone) turns this row red.",
+      "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
+    },
+    {
+      "id": "U19-K02",
+      "runner": "db",
+      "proves": "Unit 19, selftest/db/fable40.sql, red first by plant u19-2: on the assignment of another school start_learning_session raises exactly \u00abcannot start this assessment: NO_ACTIVE_ENROLMENT (INV-27)\u00bb; plant u19-2 (the enrolment clause undone) turns this row red.",
+      "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
+    },
+    {
+      "id": "U19-K03",
+      "runner": "db",
+      "proves": "Unit 19, selftest/db/fable40.sql, red first by plant u19-3: a suspended learner starting their own valid assignment is refused exactly \u00abcannot start this assessment: PERSON_SUSPENDED (INV-27)\u00bb; plant u19-3 (the suspension line undone) turns this row red.",
+      "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
+    },
+    {
+      "id": "U19-K04",
+      "runner": "db",
+      "proves": "Unit 19, selftest/db/fable40.sql, red first by plant u19-4: after each of the three refusals no sitting row exists for the learner or for anyone else on that assignment, and the refusal's words carry no id, no class name and no school name; plant u19-4 (the refusal ignored, the sitting written) turns this row red.",
+      "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
     }
   ]
 }
