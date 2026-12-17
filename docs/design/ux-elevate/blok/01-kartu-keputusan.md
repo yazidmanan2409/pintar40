@@ -31,6 +31,7 @@
 - **Place.** Desktop 1280: right column, top, «Menunggu Anda» above the teal card, 12px apart; the teal card is drawn only when there is a suggestion or a next step. Phone 390: directly under the headline, full width, same order.
 - **Empty.** «Menunggu Anda» after a successful empty read: one plain line at body size, no card, no border.
 - **Every role, the admin included** (Bob): the admin's «Aktivasi akun · n menunggu» and «Perpindahan · n permintaan» are «Menunggu Anda» rows above the next-step card.
+  - *Open, found 17 Dec when reading the code:* on main the admin's waiting rows are not this block's keys. They are `config.menunggu.*` fragments (count first, e.g. «orang menunggu akun di Aktivasi», «pendataan menunggu persetujuan Anda di Pendataan», «murid belum punya kelas…», «paket menunggu tindakan atau tinjauan Anda di Studio») under the label «Yang menunggu»; «Perpindahan · n permintaan» has no such key. Adopting the block for the admin means either new keys named like the block's (new, AR-G) or leaving the admin's rows under their own label. One name per meaning says the first; it is Daisy's and the owner's to confirm.
 - **Drawn on:** concepts 02, 03, 04, 05, 06, 07.
 
 ## Guarantees

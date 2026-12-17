@@ -36,4 +36,6 @@ Every block guarantees:
 10. **Reading order is the order a person reads the block.** `[component]` The sentence comes first. A figure is read with its unit, then its label («73 persen. Tes A, versi 2, selesai 3 Agu – 12 Nov 2026»). A line that belongs to a row is the next thing read after that row; it is never a tooltip and never announced as an alert. Only a real failure is announced as an alert. *(Daisy)*
 11. **Decorative marks are hidden from assistive technology** `[component]` and never repeat the sentence: the chevron, dots, bars and threshold marks. A group of dots or a bar has one name, the summary sentence, not one announcement per dot. *(Daisy)*
 
+12. **Counts read right at 0, 1 and many in English** `[unit]` *(Daisy, 17 Dec; PROPOSAL)*. The number follows its label («Students: 3», «Handed in: 26 of 28»), so no sentence has a singular branch; Indonesian has no plural and keeps its form. The test fills each count key at 0, 1 and many (real counts, not one example).
+
 Each block page lists only what its block adds.

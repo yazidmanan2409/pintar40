@@ -41,7 +41,7 @@ A piece is a named block only if it has one meaning, appears on more than one bo
 |---|---|---|
 | Kesiapan bukti | The reader's own scope only, stated positively («Lingkup Anda: 12 kelas»); a class they may not see is absent without a word | Sharon |
 | Batang tujuan | 0–100, target line, words with any below-target value | Daisy, 4.0 C1 |
-| Partisipasi | One dot per learner; a thin bar above a threshold of 12 | Owner |
+| Partisipasi | One dot per learner; on a phone a thin bar above a threshold of 12 (at 1280 the dots stay) | Owner |
 | Sebaran kelas | Position and band only; only above the class minimum; never on a leader's page; «bukan peringkat» | Sharon |
 | Peta tujuan | Each cell the class's own figure; same chapter and version; official latest results; minimum per cell; name order; no totals; no drill to a learner; column states how many sat and the dates | Sharon 3e9a091f |
 | Belum dapat disimpulkan | One state; each withheld figure named by class and topic with its distance to the threshold; nothing the reader may not see | Sharon |
