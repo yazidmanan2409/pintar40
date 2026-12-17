@@ -9843,6 +9843,11 @@
       "id": "S2A-S01",
       "runner": "static",
       "proves": "AR-79 S2a (L-88a, L-90), selftest/s2a-struktur.test.ts reads the source of src/components/struktur/PanelStruktur.tsx: every form is noValidate (the empty name, the missing year and the missing reason reach the server, whose refusal is said by PINTAR's line), a field a refusal is about is marked invalid and described by the line, a success is said on one line of the panel only (L-90), and the add and rename name fields select their text on focus (L-91, Option A); four plants are each red"
+    },
+    {
+      "id": "S2A-L01",
+      "runner": "static",
+      "proves": "AR-79 S2a (the English sweep), selftest/s2a-lokal.test.ts reads the source of every .ts and .tsx file of those folders with the type-checker scanner of W1-L01 over src/app/konfigurasi and the components Konfigurasi draws and finds no lookup without a locale and no call that leaves a defaulted locale out; src/app/konfigurasi/page.tsx is off the known list and has no module-level Indonesian-only reader s; two plants (the module reader put back, a lookup without a locale) are each found"
     }
   ]
 }

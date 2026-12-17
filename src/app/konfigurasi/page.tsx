@@ -87,7 +87,6 @@ export const generateMetadata = judulHalaman("/konfigurasi");
  * control when its behaviour exists.
  */
 
-const s = (event: HleEvent) => t(event, "staff");
 const short = (id: string | null | undefined) => (id ? id.slice(0, 8) : "—");
 // L4 (CR-85, investigation §E item 15): a name this reader cannot resolve shows the dash, never a fragment of an id
 const TANPA_NAMA = "\u2014";
@@ -101,8 +100,6 @@ const namaDari = (v: unknown): string | null => {
   return typeof o?.display_name === "string" ? o.display_name : null;
 };
 const tautanTempat = "text-ink-2 underline underline-offset-4 hover:text-ink-1";
-const roleLabel = (r: string) => (["EDUCATOR", "HEAD_OF_DEPARTMENT", "DEAN", "INSTITUTION_ADMIN", "SYSTEM_ADMIN"].includes(r) ? s(`role.${r}` as HleEvent) : TANPA_NAMA);
-const transferLabel = (st: string) => (["REQUESTED", "AUTHORIZED", "EXECUTED", "REJECTED", "CANCELLED"].includes(st) ? s(`transfer.${st}` as HleEvent) : TANPA_NAMA);
 
 const card = "rounded-[var(--radius-2)] border border-line-1 bg-surface-1 p-4";
 const field = "pin-input"; // D-138 step 4d/4f: the v3 Field (44 px, the 3:1 outline), not a Tailwind look-alike
@@ -117,9 +114,6 @@ const label = "grid gap-1 text-sm text-ink-2";
 const STANDARD_REPORTS = ["class_learning_intelligence", "institution_learning_intelligence", "learner_result"] as const;
 /** The report titles a template may carry, chosen by their words (D-140(c)). */
 const JUDUL_LAPORAN = ["laporan.institusi.judul", "laporan.kelas.judul"] as const;
-/** A standard report's or a visualization's words; an unknown value says nothing rather than its code. */
-const kataLaporan = (jenis: "standar" | "tampilan", v: string) =>
-  allKeys().includes(`laporan.${jenis}.${v}` as HleEvent) ? s(`laporan.${jenis}.${v}` as HleEvent) : TANPA_NAMA;
 
 type MetricDefinition = {
   metric_id: string;
@@ -167,10 +161,17 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   // the new one once extended, the current one when the new end was not later. The page's own copy reader is the
   // module's, filling that one token pair from the row acted on (set below, once it is read) for this request only.
   const isiPm: { jam: string | null } = { jam: null };
-  const s = (event: HleEvent) => { const v = t(event, "staff"); return isiPm.jam ? isi(v, { jam_zona: isiPm.jam }) : v; };
+  // S2a (the English sweep): every word of the page is read in the reader's language, from the first line on
+  const locale = await currentLocale();
+  const s = (event: HleEvent) => { const v = t(event, "staff", { locale }); return isiPm.jam ? isi(v, { jam_zona: isiPm.jam }) : v; };
   // The viewer (DAISY-02/03); their roles are read by the shared navigation (NavKonfigurasi, R-10).
   const viewer = await currentViewer();
   const pemilik = viewer?.personId ?? "";
+  const roleLabel = (r: string) => (["EDUCATOR", "HEAD_OF_DEPARTMENT", "DEAN", "INSTITUTION_ADMIN", "SYSTEM_ADMIN"].includes(r) ? s(`role.${r}` as HleEvent) : TANPA_NAMA);
+  const transferLabel = (st: string) => (["REQUESTED", "AUTHORIZED", "EXECUTED", "REJECTED", "CANCELLED"].includes(st) ? s(`transfer.${st}` as HleEvent) : TANPA_NAMA);
+  /** A standard report's or a visualization's words; an unknown value says nothing rather than its code. */
+  const kataLaporan = (jenis: "standar" | "tampilan", v: string) =>
+    allKeys().includes(`laporan.${jenis}.${v}` as HleEvent) ? s(`laporan.${jenis}.${v}` as HleEvent) : TANPA_NAMA;
   const supabase = await supabaseServer();
   const sp = await searchParams;
   // B1 (D-166(a)): the index (/konfigurasi) or one section's page (/konfigurasi/<section>), the same page drawn either
@@ -593,8 +594,8 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
     ? await supabase.rpc("maintenance_collisions", { p_platform: barisPm.platform, p_institutions: barisPm.institution_ids,
         p_starts_at: barisPm.ends_at, p_ends_at: ppSelesai, p_nodes: barisPm.node_ids ?? [] })
     : { data: null };
-  const [struktur, locale, { data: akar }, bolehPendataan, ketuntasan, peserta, catatanPd, { isi: laporan, lagi: lagiLapor }, kelolaSemua, { data: tabrakan, error: galatTabrakan }] = await Promise.all([
-    bacaanStruktur, currentLocale(), bacaanAkar,
+  const [struktur, { data: akar }, bolehPendataan, ketuntasan, peserta, catatanPd, { isi: laporan, lagi: lagiLapor }, kelolaSemua, { data: tabrakan, error: galatTabrakan }] = await Promise.all([
+    bacaanStruktur, bacaanAkar,
     // L3: sekolahPendataan is already the working context's school (none in «Seluruh platform»), /pendataan's own rule
     sekolahPendataan().then((x) => x.length > 0).catch(() => false),
     sekolahStruktur ? pelajaranDanBatas(supabase, sekolahStruktur.id) : Promise.resolve(null),
