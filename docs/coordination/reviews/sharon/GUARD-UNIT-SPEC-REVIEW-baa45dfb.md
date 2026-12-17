@@ -20,3 +20,6 @@ Given 03:00Z, 17 Dec 2026 (clock read). Read-only; as a guidance-path change (sc
 
 ## Not changed by this review
 The unit does not make the guards un-editable (said in the spec); my review of any change to scripts/guard stays the compensating control.
+
+## Re-read of r2 (a26bcdc61f5f13dfb8af4d47e41b747e7a82b651), given 03:14Z
+All my conditions are folded in. Two small corrections asked: (1) Part B still quotes the OLD last line «preflight: PASS (static mode: db steps not run: …)» in the same paragraph that says the last line begins «preflight: STATIC PASS (»; keep only the second, or the spec contradicts itself; (2) Part D says the rule matches the closed prefix list «and the platform's own short codes for them»: name those short codes in the constant (the forms in use), one list, one test per kind; a phrase that leaves the list open is not a closed list. With those two the spec is FIT TO BUILD as r3; no new sha review needed unless the text changes beyond them.
