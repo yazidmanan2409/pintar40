@@ -1,5 +1,5 @@
 {
- "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built). 17 Dec (v1.2): the owner's one phrase «Belum dapat disimpulkan» / «Not enough evidence to say yet» across the blocks.",
+ "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built). 17 Dec (v1.2): the owner's one phrase «Belum dapat disimpulkan» / «Not enough evidence to say yet» across the blocks. 17 Dec (v1.3): block 05 text status for each pass condition (owner's decision 2), standard and SD (kamu) rows; 'sd' rows are checked with periksa-kata-sd.py when built.",
  "kunci": {
   "menunggu.guru.lepas": [
    "{n} pengerjaan ditahan, menunggu keputusan Anda",
@@ -88,6 +88,52 @@
   "tur.pg.6.isi": [
    "PINTAR baru menyimpulkan bila buktinya cukup. «Belum dapat disimpulkan» adalah keadaan biasa — artinya belum, bukan buruk.",
    "PINTAR only draws a conclusion when there is enough evidence. «Not enough evidence to say yet» is a normal state — it means not yet, not bad."
+  ],
+  "hasil.syarat.terpenuhi": [
+   "Terpenuhi.",
+   "Met."
+  ],
+  "hasil.syarat.belum": [
+   "Belum terpenuhi.",
+   "Not met yet."
+  ],
+  "hasil.syarat.persen": [
+   "Persentase penguasaan memenuhi target",
+   "Mastery percentage meets the target"
+  ],
+  "hasil.syarat.gerbang": [
+   "Soal penting dijawab tepat",
+   "Important questions answered correctly"
+  ],
+  "hasil.syarat.persen_belum_arti": [
+   "Persentase penguasaan Anda masih di bawah target.",
+   "Your mastery percentage is still below the target."
+  ],
+  "hasil.syarat.gerbang_belum_arti": [
+   "Masih ada soal penting yang belum Anda jawab dengan tepat.",
+   "An important question has not been answered correctly yet."
+  ],
+  "hasil.syarat.satu_belum": [
+   "Satu dari dua syarat belum terpenuhi.",
+   "One of the two conditions is not met yet."
+  ],
+  "hasil.syarat.dua_belum": [
+   "Dua syarat belum terpenuhi.",
+   "Neither condition is met yet."
+  ]
+ },
+ "sd": {
+  "hasil.syarat.terpenuhi": [
+   "Sudah terpenuhi.",
+   "Met."
+  ],
+  "hasil.syarat.persen_belum_arti": [
+   "Persentase penguasaanmu masih di bawah target.",
+   "Your mastery percentage is still below the target."
+  ],
+  "hasil.syarat.gerbang_belum_arti": [
+   "Masih ada soal penting yang belum kamu jawab dengan tepat.",
+   "An important question has not been answered correctly yet."
   ]
  }
 }

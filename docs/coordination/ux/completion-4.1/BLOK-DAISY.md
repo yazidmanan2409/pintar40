@@ -146,3 +146,15 @@ Add to the register: **Terpenuhi / Belum terpenuhi** (a condition's state; never
 9. **Class sentence kept (Bob, 17 Dec 07:07Z).** On a leader's grid, where Sharon's 1edea684 wording «belum dapat dibaca» appears it becomes «Belum dapat disimpulkan»: a wording change, not a disclosure change; Sharon confirms. A class reads the phrase, then today's `laporan.komposisi.tertahan` as the line after it; that key is therefore not rewritten (removed from the harapan). The owner's decision stands over my class and figure split (G.6).
 
 10. **Placement (Bob, 17 Dec 07:12Z):** `mengajar.bukti.intro` and `tur.pg.6.isi` go in S3a (Mengajar and the teacher chrome); the grid keys (`laporan.kisi.belum` and the three legends) go in D2; `pimpinan.kesiapan.catatan` goes in S2b.
+
+## H · Block 05, the learner's result: a text status for each pass condition (owner, 17 Dec, decision 2)
+Each condition is a line the learner can read without a tick or a colour: **its title, then its status in words; an unmet condition adds one line of what is still to do** (yes or no, never how many questions; never which). Read aloud as one sentence per condition («Soal penting dijawab tepat. Belum terpenuhi. Masih ada soal penting yang belum Anda jawab dengan tepat.»). Two conditions today: the mastery percentage and the important questions.
+| key (new) | standard («Anda») ID / EN | SD («kamu») ID |
+|---|---|---|
+| `hasil.syarat.persen` / `.gerbang` (titles) | «Persentase penguasaan memenuhi target» / «Soal penting dijawab tepat»; EN «Mastery percentage meets the target» / «Important questions answered correctly» | same (no pronoun) |
+| `hasil.syarat.terpenuhi` | «Terpenuhi.» / «Met.» | «Sudah terpenuhi.» |
+| `hasil.syarat.belum` | «Belum terpenuhi.» / «Not met yet.» | same |
+| `.persen_belum_arti` (unmet only) | «Persentase penguasaan Anda masih di bawah target.» / «Your mastery percentage is still below the target.» | «Persentase penguasaanmu masih di bawah target.» |
+| `.gerbang_belum_arti` (unmet only) | «Masih ada soal penting yang belum Anda jawab dengan tepat.» / «An important question has not been answered correctly yet.» | «Masih ada soal penting yang belum kamu jawab dengan tepat.» |
+| `.satu_belum` / `.dua_belum` | «Satu dari dua syarat belum terpenuhi.» / «Dua syarat belum terpenuhi.» (EN «One of the two conditions is not met yet.» / «Neither condition is met yet.») | same |
+Why these words: «Terpenuhi» / «Belum terpenuhi» is the register already used for the grades' own state («Belum lulus»); for an SD learner the one change is «Sudah terpenuhi.» (a child's «already»), and the unmet lines carry «kamu»/«-mu» from the K1 rules. The state word comes first and is the same whether met or not, so the line is read the same way each time. The explanation of an unmet condition stays open by default (the button «Apa artinya?» for any longer gloss). «Lulus.» / «Belum lulus.» stay the result of the check; a condition is never «lulus» or «gagal». In `alat/blok-harapan.json` the standard rows are in `kunci` (not built, so BELUM) and the SD rows under `sd`.
