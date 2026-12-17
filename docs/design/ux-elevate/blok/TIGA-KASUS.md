@@ -39,6 +39,10 @@ Owner decisions applied: (1) insufficient evidence reads **«Belum dapat disimpu
 - **Why a figure is missing.** The product already knows, per objective, one of four reasons (too few learners, one class too small, a learner who moved class and re-sat, more than one test); the school summary prints them in aggregate, the leader page prints none. The drawing of case (a) now carries the two aggregate sentences exactly as the school summary prints them. One mismatch is unexplained: the summary counts 5 + 1 withheld objectives, the leader list has 5 rows without a figure, and one row (10 murid, exactly the minimum) states no reason. A one-time read-only look at each objective's withheld reason is asked of Z-UX; until then the drawing assigns no reason to a row.
 - **Learner result.** Each pass condition is its title, then a status in words («Terpenuhi.» or «Belum terpenuhi.», the same word whether met or not), and an unmet one adds one yes-or-no line; the summary line reads «Satu dari dua syarat belum terpenuhi.» Words from Daisy (lane-daisy @ d12693d9, BLOK-DAISY §H); the tick and ring are decoration only.
 
+## Revision after Sharon's addendum (2a928987e, 17 Dec)
+
+On the leader page a class cell shows the phrase alone. Numbers, the progress line and the «nobody» line appear only on the educator's own class and at the whole-school level. So the per-class rows lose their bars and counts (classes with figures read «Ada angka.»), and the Dekan's view of a class (8J, 8K) is the phrase alone, identical for both; the educator's own class views (8A, 8K) keep their count lines and dots. The earlier two-reader contrast therefore becomes: both reader types see byte-identical renders for 8J and 8K; only the educator over the class sees the difference. If Sharon allows the class participants figure for a Dekan, the Dekan pair returns as in the first version.
+
 ## Open points (not invented away in the drawings)
 
 1. **Where decision 2 shows**: leader page (b) four-number state and per-class rows; leader page (c) per-class rows; class summary (b) first line. Sharon writes the condition; until then the drawings use the neutral sentence.

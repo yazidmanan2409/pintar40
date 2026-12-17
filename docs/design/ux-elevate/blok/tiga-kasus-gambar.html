@@ -99,9 +99,9 @@ const b1 = () => `
  </div></div>
 ${note("Titik pembeda ke-2, per Never line Sharon (17 Des). Kalimat «Belum ada murid yang mengerjakannya» hanya tampil karena pembaca ini adalah audiens angka partisipan sekolah, dan angka itu (kartu Murid, minimum 1) tergambar di halaman yang sama dan untuk periode yang sama. Bagi pembaca yang bukan audiensnya, seluruh blok ini hanya «Belum dapat disimpulkan.» tanpa angka, sama persis. Peran «Dekan» untuk kepala sekolah di dunia audit: untuk dikonfirmasi Z-UX.")}
 <div class="grp"><div class="label">Per kelas</div>
- <div class="kelas"><b>8A</b><div>${bar(0, 5)}</div><span class="s">Sekarang 0 murid; perlu 5.</span></div>
- <div class="kelas"><b>8B</b><div>${bar(0, 5)}</div><span class="s">Sekarang 0 murid; perlu 5.</span></div>
- <div class="kelas"><b>8C</b><div>${bar(0, 5)}</div><span class="s">Sekarang 0 murid; perlu 5.</span></div></div>
+ <div class="kelas"><b>8A</b><span></span><span class="s">Belum dapat disimpulkan.</span></div>
+ <div class="kelas"><b>8B</b><span></span><span class="s">Belum dapat disimpulkan.</span></div>
+ <div class="kelas"><b>8C</b><span></span><span class="s">Belum dapat disimpulkan.</span></div></div>
 <div class="kaki"><div><b>Tanda —</b> berarti belum dapat disimpulkan.</div></div>
 <div class="dasar"><span><b>Dasar:</b> 0 murid di sekolah ini mengerjakan asesmen · dihitung 17 Des 2026 <span class="tag">Baru</span></span></div>`;
 F["b-pimpinan"] = [b1(), b1()];
@@ -120,7 +120,7 @@ ${note("Titik pembeda ke-2. Guru kelas ini adalah audiens angka partisipan kelas
 F["b-kelas"] = [b2(), b2()];
 
 // ---------- C1: withheld results on the leader page ----------
-const kls = (n, k, extra, showBar = true) => `<div class="kelas"><b>${n}</b>${showBar ? `<div>${bar(k, 5)}</div>` : `<span></span>`}<span class="s">${extra}</span></div>`;
+const kls = (n, extra) => `<div class="kelas"><b>${n}</b><span></span><span class="s">${extra}</span></div>`;
 const c1 = () => `
 <div class="label teal">Pimpinan · Yang didukung bukti</div>
 <div class="grp"><div class="label">Kenaikan</div>
@@ -131,11 +131,11 @@ const c1 = () => `
  <div class="belum stack" style="margin-top:4px"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
   ${bar(1, 10)}
   <p style="margin-top:6px">Sekarang 1 murid; perlu 10. 27 hasil lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.</p></div></div>
-<div class="grp"><div class="label">Per kelas · diurutkan abjad, bukan peringkat · batang: 0 sampai dua kali minimum, garis tegak = minimum</div>
- ${kls("5B", 0, "Sekarang 0 murid; perlu 5.")}${kls("8J", 0, "Sekarang 0 murid; perlu 5.")}${kls("8K", 1, "Sekarang 1 murid; perlu 5.")}
- ${kls("8P", 0, "Ada angka.", false)}${kls("8Q", 0, "Ada angka.", false)}${kls("8R", 1, "Sekarang 1 murid; perlu 5.")}${kls("9A", 3, "Sekarang 3 murid; perlu 5.")}
+<div class="grp"><div class="label">Per kelas · diurutkan abjad, bukan peringkat</div>
+ ${kls("5B", "Belum dapat disimpulkan.")}${kls("8J", "Belum dapat disimpulkan.")}${kls("8K", "Belum dapat disimpulkan.")}
+ ${kls("8P", "Ada angka.")}${kls("8Q", "Ada angka.")}${kls("8R", "Belum dapat disimpulkan.")}${kls("9A", "Belum dapat disimpulkan.")}
 </div>
-${note("Titik pembeda ke-2. Hari ini halaman ini sudah membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1, 3 murid). Di tata bahasa pembedaan itu hanya tampil bila pembaca berwenang mengetahuinya untuk kelompok dan periode yang sama; tanpa titik di halaman pimpinan (hanya guru kelas yang membaca titik); selebihnya semua baris itu satu keadaan, «Belum dapat disimpulkan.», tanpa angka. Kelas di luar lingkup pembaca tidak tampil sama sekali (kepala departemen IPA hanya melihat 8P, 8Q, 8R).")}
+${note("Titik pembeda ke-2. Hari ini halaman ini membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1 atau 3 murid) dan mencetak hitungannya di kepala tabel. Menurut addendum Sharon (2a928987e) sel kelas di halaman pimpinan memakai frasa saja; angka, baris kemajuan dan baris «belum ada murid» hanya di kelas milik guru itu dan di tingkat seluruh sekolah (Soal wajib di atas). Kelas di luar lingkup pembaca tidak tampil sama sekali (kepala departemen IPA hanya melihat 8P, 8Q, 8R).")}
 <div class="kaki"><div><b>Dasar angka*</b> Dihitung per kelas, tidak dijumlahkan antarkelas. Dihitung 17 Des 2026.</div></div>`;
 F["c-pimpinan"] = [c1(), c1()];
 
@@ -155,15 +155,14 @@ F["c-kelas"] = [c2(), c2()];
 
 
 // ---------- D: the same two classes for two kinds of reader (Sharon, decision 2) ----------
-const pa = (kelas, n, tot) => `
+const pa = (kelas) => `
 <div class="label teal">Ringkasan kelas · ${kelas} · TA 2026/2027 · pembaca: Dekan</div>
 <h2>Belum dapat disimpulkan. Belum cukup bukti untuk menyimpulkan apa pun tentang ${kelas}.</h2>
-<div><b style="font-size:15px">${n} dari ${tot} murid mengerjakan Uji Penguasaan.</b><div class="tally">Angka partisipan kelas; tanpa titik (titik hanya untuk guru kelas).</div></div>
-<div class="belum stack"><p><b>${ID_DESC}</b> ${n === 0 ? "Belum ada murid yang mengerjakannya." : ""} <span class="dalam">EN: Not enough evidence to say yet.${n === 0 ? " No student has taken it yet." : ""}</span></p>
- <p>Sekarang ${n} murid; perlu 5. Enam bagian, satu keadaan.</p></div>
-${note("Beda dengan kelas lain hanya angka partisipan dan kalimatnya (dan kalimat «Belum ada murid…» bila 0). Hari ini kedua halaman berbeda di banyak kalimat lain.")}`;
-F["d-aud-8J"] = [pa("8J", 0, 1), pa("8J", 0, 1)];
-F["d-aud-8K"] = [pa("8K", 1, 1), pa("8K", 1, 1)];
+<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+ <p>Enam bagian, satu keadaan, tanpa angka.</p></div>
+${note("Menurut addendum Sharon (2a928987e), angka dan baris kemajuan atau «belum ada murid» hanya di kelas milik guru itu dan di tingkat seluruh sekolah; maka Dekan melihat kelas ini dengan frasa saja, sama persis untuk 8J (belum ada yang mengerjakan) dan 8K (satu murid). Hari ini keduanya berbeda di banyak kalimat. Bila Sharon mengizinkan angka partisipan kelas bagi Dekan, gambar ini berubah menjadi dua gambar yang hanya berbeda oleh angka itu.")}`;
+F["d-aud-8J"] = [pa("8J"), pa("8J")];
+F["d-aud-8K"] = [pa("8K"), pa("8K")];
 const na = () => `
 <div class="label teal">Ringkasan kelas · pembaca: kepala departemen di luar kelas ini</div>
 <h2>Belum ada angka yang bisa ditampilkan untuk Anda di sini.</h2>
