@@ -862,6 +862,12 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 ### P-API-1
 - P-API-1: review the tool and connector scope of team AI sessions (post-4.1; Sharon). Detail held in a restricted location.
 
+### T-LOCAL-ZERO · a local selftest run reports GREEN with 0 tests passed (the audit builder, 1 Dec 15:15Z; F-UJI-JALAN 372f6d32)
+- **What happens:** `npm run selftest:only -- 'F01-T0*'` with no environment set, in local mode (`--accept-justified-skips`), printed «0 passed, 0 failed, 0 skipped, 9 justified skips accepted → GREEN». Nothing was tested.
+- **Why it matters:** a successor, or any session, can read GREEN as proof. CI is not affected: it never accepts justified skips.
+- **Class:** a test-reliability issue, **not an accepted exception** (the owner's 1 Dec principle for T-F22-K06 applies).
+- **To decide (Bob, after AR-C):** whether a local run with 0 passed should report «NOTHING RUN» rather than GREEN. It touches the runner, so it is a separate small change under the usual review. Meanwhile, F §2 warns explicitly.
+
 ### T-F22-K06 · the app runner's partial db load fails F22-K06 (owner, 1 Dec 03:15Z: a test-reliability issue, not an accepted exception)
 - **What happens:** the app runner loads only six db files, while F22-K06's persona (qac-guru-a) is created by fable05t1_quick_canonical.sql. The test fails in every local app run and passes in the full sweep and in CI. Every report since 30 Nov carries «app 234/1 (F22-K06 known)».
 - **Why it matters:** a standing «known» failure trains everyone to read past a red row. That is exactly how a real failure gets missed.
