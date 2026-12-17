@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **Guard unit spec review** (baa45dfb): FIT TO BUILD; answers: static pass exit code 10, journeys floor not now, Part E Option 2 with extra plants (template literal, String(e), JSON.stringify, any catch parameter name, allSettled reason), Part D tail rule and two added kinds, Part C helper for the floor | GUARD-UNIT-SPEC-REVIEW-baa45dfb.md |
 | 2026-12-17 | **S2b step-0 preparation** (Pendataan, Pimpinan, Dekan, /aktivasi; read-only): inventory with per-form eligibility, six findings (a typed code and an unchecked id in addresses, silent decision forms, hidden-field storage, name-level eligibility), the ONE-failure constraint of putuskanAksi, and the shape of R-3's before-and-after test | S2B-STEP0-PREP-62911280.md |
 | 2026-12-17 | **S2a rolling review** (running record, last sha at its top): pass 1 over ar79/s2a-konfigurasi to 5abeb3fe, partial: nothing blocking; one nit, two notes (narrow the alternations at the end; per-form classification before S2b) | S2A-ROLLING-REVIEW.md |
 | 2026-12-16 | **KB trim confirmed** on main 62911280 (PR #96 merged, pinned 73bed196): identifier grep zero on main; zero on my branch after f6260c69; three records re-read, nothing to change | KB-TRIM-r1-CONFIRMED-62911280.md |
