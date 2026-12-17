@@ -4,6 +4,8 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
+*Seen 17 Dec:* on /pimpinan the same unreadable sentence is drawn four times, once per measure. The block should draw the shared reason once and each measure's own «Sekarang n; perlu m» (R2; S2b).
+
 ## Says, Words, Reads aloud as
 *(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim; leader's-grid row from 2bafd817. «selesai {tanggal}» and «Tes A · versi n» come from ARD2-KATA.md v2.)*
 

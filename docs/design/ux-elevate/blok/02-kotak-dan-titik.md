@@ -4,6 +4,8 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
+*Seen 17 Dec:* the teacher's class page draws participation as text inside a status row («0/3 mengumpulkan»), not as this block; adoption is S3a (R1). The block's dots were not seen on a live screen (the seeded world has too little evidence).
+
 ## Says, Words, Reads aloud as
 *(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 

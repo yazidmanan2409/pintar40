@@ -4,6 +4,8 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
+*Seen 17 Dec (final review, `04-FINAL-RECOMMENDATIONS.md`):* «Tidak ada yang menunggu keputusan Anda.» is drawn as the plain empty line, only after a read that succeeded: as specified. The admin's rows are still `config.menunggu.*` under «Yang menunggu» (R8).
+
 ## Says, Words, Reads aloud as
 *(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 

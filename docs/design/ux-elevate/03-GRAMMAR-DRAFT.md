@@ -4,6 +4,8 @@
 
 **Status:** working draft by Pete with Daisy's edits applied (a9ecf5b7), 7 December 2026. §4–§6 are Daisy's text. It gathers what the boards, the reviews and the rulings have settled so far. Recommendations only; nothing here changes the product before the post-4.1 sequence allows it. Where a line says *(open)*, it is not settled.
 
+**Final (17 Dec):** the language, the ranked recommendations and the adoption plan are in [`04-FINAL-RECOMMENDATIONS.md`](04-FINAL-RECOMMENDATIONS.md); this page remains the 7 Dec working draft and the block pages are the specification.
+
 **Purpose:** a builder adding a new PINTAR page should be able to make it look, read and behave like PINTAR from this page alone, without redesigning anything.
 
 **Block pages:** `blok/`, one page per block: Says, Words, Reads aloud as (Daisy) · Looks like (Pete) · Never (Sharon) · Built from (Second Eye; «belum ada» where it needs new behaviour). Division settled by Bob, 7 December. Bob also accepted Daisy's grammar rules as the working rules.
