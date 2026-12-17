@@ -61,4 +61,4 @@ Every D1 test is added to the manifest and counted by the test-loss guard (the g
 
 Sharon's conditions as for any unit; each plant red first with its message asserted; full CI; the one walked page (Konfigurasi lists at 320, 390, 1280 and print) by Z-UX; Daisy's wording check is empty by design (no word changes).
 
-**Size (my estimate, in the cadence of H1 and K1): about 8 to 10 working days for D1 in all** (F0 small; F1 medium; F2 and F3 small each; the walk and reviews included).
+**Size (my estimate, in the cadence of H1 and K1): about 6 to 8 working days for D1** (F0 about 1; F1 about 3 to 4; F2 and F3 about 1 to 2 each; the walk and reviews included). The 8 to 10 days in the final recommendations covered F0 to F4; F4 is now D2.
