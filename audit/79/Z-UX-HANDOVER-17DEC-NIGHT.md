@@ -1,0 +1,6 @@
+# Z-UX handover, 17 Dec 2026 night (owner pause)
+
+State: S2a-r1 @ 5e112351 PASS, sent to Second Eye, Sharon, Daisy, Bob. Record: audit/79/tangkapan/5e112351/s2a-verdict/ (README table). No walk is running.
+D1 walk plan: audit/79/D1-WALK-PLAN-DRAFT.md (first at 9008d004, with Pete's answers at 4c84e4a8). blok.mjs does not exist; D1 writes it. Annotation markers are classes «catatan*» and .tag «Baru» (scan already in ar-s1 part s2i).
+Next on resume: (1) D1 walk after the guard unit merges and D1 freezes: static gallery + Konfigurasi lists, 1280/390/320, ID+EN, accessibility, then verdict «D1-rN @ sha» with remote head at start and end. (2) S2b walk when S2b freezes (audit/79/S2B-PREPARATION-DRAFT.md; walker parts s2b*). (3) L2: no walk unless Sharon asks.
+Method notes: world loader audit/dunia/muat.sh; walker audit/perjalanan/ar-s1.mjs (AUDIT_S1_PART, AUDIT_TANPA_MUAT=1 shares a world); scratch scripts (vh.sh pattern) are outside the repo: fase = checkout sha, bangun-app.sh, pasang-walk.sh up (:3999), muat.sh, copy scripts; bilingual selectors via :text-matches('A|B'); redact e-mail strings before commit; no AI/session trailers in commits. If docker is idle run scripts/dev/siap.sh then restart the app.
