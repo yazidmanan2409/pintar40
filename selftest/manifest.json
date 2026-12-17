@@ -9795,6 +9795,26 @@
       "proves": "AR-79 L1 (the owner's usefulness rule; Sharon 20:23Z), selftest/l1-log.test.ts executes the shared log helpers on each class of failure with a canary in the database's message, a details string that is not a code token, the hint and an address in the Auth message: the line keeps the label, reference, function, code, constraint name, the detail only as a closed code token, and for Auth the status, code and class name in their closed shapes; and executes the real activation route in its three modes with stubbed clients: lines carry the mode and those fields, never the canary or the address, and no response carries them"
     },
     {
+      "id": "L2-M01",
+      "runner": "static",
+      "proves": "AR-79 L2 (Sharon's spec 9ccc560d), selftest/l2-pesan.test.ts executes the engine's call() (through myAssignments) on a stub client: a database error carrying a canary in its message, details and hint comes out as «my_learning_assignments failed» with its code intact and its «Key (col)=(value)» detail dropped to null, while a closed token and a number arrive; a plant that returns the details raw is red; PINTAR_DIHENTIKAN and PINTAR_PEMELIHARAAN under PT503 arrive and route as EMERGENCY and PLANNED, a message containing PASSED_IN_FORCE arrives as exactly that; reads the source of every file under src: no file but pemeliharaan-kontrak.ts reads a contract token out of a message; two plants (a regex in a new file, a comparison in a new file) are red"
+    },
+    {
+      "id": "L2-M02",
+      "runner": "static",
+      "proves": "AR-79 L2, selftest/l2-pesan.test.ts executes mulaiAsesmen of src/app/belajar/actions.ts with only the framework and the client stubbed: a canary as penugasan makes no call to the database, throws nothing, logs nothing that carries it and goes back to its page; a valid-shaped id still starts a session once; reads the source: the shape is checked before engine.startSession; a plant (the shape check removed, in a doctored copy that is executed) lets the canary reach the database and is red"
+    },
+    {
+      "id": "L2-M03",
+      "runner": "static",
+      "proves": "AR-79 L2, selftest/l2-pesan.test.ts reads the source of every file under src: the allow-list of L1-N01 is empty, the engine's database helper does not throw the database's message (a plant that puts the throw back is red), and every page under src/app/belajar/[tugas]/ that hands the address segment to an engine function calls tugasSaya before it (a plant moves the guard after the call and is red)"
+    },
+    {
+      "id": "L2-M04",
+      "runner": "static",
+      "proves": "AR-79 L2 (L2-F2), selftest/l2-pesan.test.ts executes a real learner action (assistance in src/app/belajar/actions.ts) against a stub client whose error carries a canary in its details: the refusal that crosses to the browser holds the code and no canary, a closed token as detail still crosses; a plant (the engine returns the details raw, in a doctored copy that is executed) is red"
+    },
+    {
       "id": "S2A-B01",
       "runner": "static",
       "proves": "AR-79 S2a (Sharon 20:47Z, the owner's S2a rule 3), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src/app and src/components for every literal field name (input, select, textarea and the form components) and the two lists in src/lib/isian.ts: each name is declared eligible or not eligible, none in both, none eligible that matches the never-restore pattern (PIN, password, confirmation, identifier, one-time code), none listed that no form draws; five plants are each red"
