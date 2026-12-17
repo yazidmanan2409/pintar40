@@ -4,6 +4,8 @@
 
 Each image: **left = the product as it runs today** on the local stack (audit world, synthetic), **right = the same data drawn in the grammar** (blocks 02–05 as they apply; block 01 stays where today's page has a suggestion). Footer hidden; the school name on screen is replaced by «Sekolah sintetis». Drawing source: `tiga-kasus-gambar.html` (same folder). 1280 shows the content column only; 390 is the phone width.
 
+Revised 17 Dec after two records arrived: Daisy's final keys (record lane-daisy @ 4f2eef68, BLOK-DAISY §G.7 to G.9: the phrase, then the progress line «Sekarang N murid; perlu M.», or for a class the phrase then today's sentence) and Sharon's Never line for decision 2 (record e731eab2). The drawings now use that wording, and a fourth pair of images shows the two reader types she asked for.
+
 Owner decisions applied: (1) insufficient evidence reads **«Belum dapat disimpulkan»** (EN «Not enough evidence to say yet.»); (2) «nobody has sat» is told apart from «too few» only where the leader is already authorised to know it for the same group and period; the blue «Catatan» in each drawing marks where, pending Sharon's condition; (3) suggestions and «Lewati» stay in 4.5.
 
 | Case | Screen | 1280 | 390 |
@@ -15,11 +17,19 @@ Owner decisions applied: (1) insufficient evidence reads **«Belum dapat disimpu
 | (c) withheld | Leader page: Kenaikan withheld with reason; Soal wajib 1 dari 10; per-class rows | [kasus/c-pimpinan-1280.png](../final/kasus/c-pimpinan-1280.png) | [kasus/c-pimpinan-390.png](../final/kasus/c-pimpinan-390.png) |
 | (c) withheld | Class summary, class 8K, 1 dari 5 murid | [kasus/c-kelas-1280.png](../final/kasus/c-kelas-1280.png) | [kasus/c-kelas-390.png](../final/kasus/c-kelas-390.png) |
 
+| (b)/(c) two readers | The same two classes, one with nobody having sat (8J) and one with one learner below the minimum (8K), seen by an audience of the participants figure (Dekan) and by a head of department outside the class | [kasus/d-pembaca-1280.png](../final/kasus/d-pembaca-1280.png) | [kasus/d-pembaca-390.png](../final/kasus/d-pembaca-390.png) |
+
 ## What the cases show
 
 - **(a)** Three capaian rows carry figures (90% · 10 murid, 70% · 10 murid, 40% · 10 murid); the five others collapse into one «Belum dapat disimpulkan» line instead of five «— · N murid» cards. A basis line («Dasar … dihitung 17 Des 2026») is added; today the leader page carries no calculation date (class pages do). The learner page keeps its facts and gains the two-condition list (block 05) and the 5-of-6 tally (block 02); the amber box becomes the neutral unmet-condition ring, no warm colour, since the warm token means only «di bawah target».
 - **(b)** Four separate «Belum ada bukti…» cards become one state with four counts (0 dari 1 / 10 / 10 / 10 murid). Class 8A: six sections become one.
 - **(c)** «Tidak ditampilkan, dengan alasan» (a rule, not a shortage) is drawn differently from «Belum dapat disimpulkan» (a shortage, with a count). The leader page already tells «Belum ada angka» (0) from «Sudah ada yang mengerjakan» (1 or 3) per class; under decision 2 that distinction is kept only where authorised, otherwise every such row reads «Belum dapat disimpulkan».
+
+## The two readers (Sharon's proof, live)
+
+- **Reader 1, an audience of the participants figure (Dekan):** today 8J and 8K differ in many lines, not only the participants figure: «Belum ada bukti…» against «Belum cukup data…», the sentence about learners with both Pemetaan Awal and Uji Penguasaan (1 murid), and the 1-murid sentence in the Kenaikan and other sections. In the grammar they differ only by the participants figure and its sentence («0 dari 1 murid…» with «Belum ada murid yang mengerjakannya», against «1 dari 1 murid…»).
+- **Reader 2, a head of department outside the class (IPA department head, classes 8J and 8K are not in that scope):** live, both class pages send the reader silently to «Mau ke mana hari ini?», and the two responses carry identical text (checked by comparing the page text, same hash for both). That meets the byte-identical requirement but gives no sentence; the grammar draws the sentence the product already shows to a Dekan of another school, «Belum ada angka yang bisa ditampilkan untuk Anda di sini.», the same for both. This reader's leader page lists only the classes in scope (8P, 8Q, 8R), so classes outside the scope do not appear at all.
+- **To confirm live (Z-UX):** the class participants figure's minimum sample of 1 in the catalogue seed, and which audit-world role stands for «Dekan» on the SMP leader page (the SMP leader drawing assumes the school head is an audience of the school participants figure).
 
 ## Open points (not invented away in the drawings)
 

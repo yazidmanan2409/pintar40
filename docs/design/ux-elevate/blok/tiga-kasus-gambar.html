@@ -55,6 +55,7 @@ const F = {}; // name -> [html1280, html390]
 
 // ---------- A1: populated school, /pimpinan ----------
 const a1 = (w) => `
+<div class="label">Menunggu Anda</div><p class="dalam" style="font-size:14px">Tidak ada yang menunggu keputusan Anda.</p>
 <div class="label teal">Pimpinan · Yang didukung bukti</div>
 <div class="kalimat-utama">14 murid mengerjakan asesmen di sekolah ini.</div>
 <div>${dots(14, 14)}<div class="tally">14 dari 14 murid.</div></div>
@@ -85,33 +86,33 @@ const a2 = () => `
 F["a-hasil"] = [a2(), a2()];
 
 // ---------- B1: school with nobody having sat ----------
-const sedang = (lbl, need) => `<div class="row"><span>${lbl}</span><span class="tidak">0 dari ${need} murid</span></div>`;
+const sedang = (lbl, n, need) => `<div class="row"><span>${lbl}</span><span class="tidak">Sekarang ${n} murid; perlu ${need}.</span></div>`;
 const b1 = () => `
+<div class="label">Menunggu Anda</div><p class="dalam" style="font-size:14px">Tidak ada yang menunggu keputusan Anda.</p>
 <div class="label teal">Pimpinan · Yang didukung bukti</div>
-<p class="dalam" style="font-size:14px">Tidak ada yang menunggu keputusan Anda.</p>
-<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
- <p>Empat angka, satu keadaan. Angka ini muncul sendiri setelah murid menyelesaikan asesmen pertamanya.</p>
+<div class="belum stack"><p><b>${ID_DESC}</b> Belum ada murid yang mengerjakannya. <span class="dalam">EN: Not enough evidence to say yet. No student has taken it yet.</span></p>
  <div class="grp" style="margin-top:10px;background:transparent;border-style:dashed">
-  ${sedang("Murid", 1)}${sedang("Kenaikan", 10)}${sedang("Soal wajib", 10)}${sedang("Capaian kompetensi", 10)}
+  ${sedang("Murid", 0, 1)}${sedang("Kenaikan", 0, 10)}${sedang("Soal wajib", 0, 10)}${sedang("Capaian kompetensi", 0, 10)}
  </div></div>
-${note("Titik pembeda ke-2. Di sini dan hanya di sini kalimat itu boleh menjadi «Belum ada yang mengerjakan» (bukan «terlalu sedikit»), dan hanya bila pembaca sudah berwenang mengetahui pembedaan itu untuk kelompok dan periode yang sama. Sharon menulis syaratnya; sampai itu ditulis, gambar memakai kalimat netral di atas.")}
+${note("Titik pembeda ke-2, per Never line Sharon (17 Des). Kalimat «Belum ada murid yang mengerjakannya» hanya tampil karena pembaca ini adalah audiens angka partisipan sekolah, dan angka itu (kartu Murid, minimum 1) tergambar di halaman yang sama dan untuk periode yang sama. Bagi pembaca yang bukan audiensnya, seluruh blok ini hanya «Belum dapat disimpulkan.» tanpa angka, sama persis. Peran «Dekan» untuk kepala sekolah di dunia audit: untuk dikonfirmasi Z-UX.")}
 <div class="grp"><div class="label">Per kelas</div>
- <div class="kelas"><b>8A</b>${dots(0, 5)}<span class="s">0 dari 5 murid</span></div>
- <div class="kelas"><b>8B</b>${dots(0, 5)}<span class="s">0 dari 5 murid</span></div>
- <div class="kelas"><b>8C</b>${dots(0, 5)}<span class="s">0 dari 5 murid</span></div></div>
+ <div class="kelas"><b>8A</b>${dots(0, 5)}<span class="s">Sekarang 0 murid; perlu 5.</span></div>
+ <div class="kelas"><b>8B</b>${dots(0, 5)}<span class="s">Sekarang 0 murid; perlu 5.</span></div>
+ <div class="kelas"><b>8C</b>${dots(0, 5)}<span class="s">Sekarang 0 murid; perlu 5.</span></div></div>
+<div class="kaki"><div><b>Tanda —</b> berarti belum dapat disimpulkan.</div></div>
 <div class="dasar"><span><b>Dasar:</b> 0 murid di sekolah ini mengerjakan asesmen · dihitung 17 Des 2026 <span class="tag">Baru</span></span></div>`;
 F["b-pimpinan"] = [b1(), b1()];
 
 // ---------- B2: class with nobody having sat ----------
 const b2 = () => `
 <div class="label teal">Ringkasan kelas · 8A · TA 2026/2027</div>
-<h2>Belum dapat disimpulkan tentang 8A.</h2>
-<div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
+<h2>Belum dapat disimpulkan. Belum cukup bukti untuk menyimpulkan apa pun tentang 8A.</h2>
+<div class="belum stack"><p><b>${ID_DESC}</b> Belum ada murid yang mengerjakannya. <span class="dalam">EN: Not enough evidence to say yet. No student has taken it yet.</span></p>
  <div class="ukur">${Array.from({ length: 5 }, () => '<i class="titik kosong"></i>').join("")}</div>
- <p>0 dari 5 murid yang diperlukan. Angka kelas muncul setelah paling sedikit 5 murid mengerjakan Uji Penguasaan.</p></div>
+ <p>Sekarang 0 murid; perlu 5. Angka kelas muncul setelah paling sedikit 5 murid mengerjakan Uji Penguasaan.</p></div>
 <div class="grp"><div class="label">Satu keadaan untuk enam bagian</div>
  <div class="row"><span>Penguasaan per topik · Sebaran hasil · Kenaikan · Pemahaman keliru yang berulang · Pemahaman</span><span class="tidak">tidak tampil</span></div></div>
-${note("Titik pembeda ke-2. Guru kelas ini sudah berwenang mengetahui jumlah murid di kelasnya, jadi di sini kalimat «0 murid di kelas ini · belum ada yang mengerjakan» boleh tampil; syaratnya tetap ditulis Sharon.")}
+${note("Titik pembeda ke-2. Guru kelas ini adalah audiens angka partisipan kelas (minimum 1 di benih katalog; Sharon minta Z-UX memastikan langsung), dan angka itu tergambar di halaman yang sama; maka «Belum ada murid yang mengerjakannya» boleh tampil.")}
 <div class="dasar"><span><b>Dasar:</b> 0 murid di kelas · 0 sudah mengerjakan Uji Penguasaan · dihitung 17 Des 2026, 14.12 WIB</span></div>`;
 F["b-kelas"] = [b2(), b2()];
 
@@ -126,28 +127,47 @@ const c1 = () => `
 <div class="grp"><div class="label">Soal wajib</div>
  <div class="belum stack" style="margin-top:4px"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
   <div class="ukur">${Array.from({ length: 10 }, (_, i) => `<i class="titik ${i < 1 ? "" : "kosong"}"></i>`).join("")}</div>
-  <p>1 dari 10 murid yang diperlukan. 27 hasil lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.</p></div></div>
+  <p>Sekarang 1 murid; perlu 10. 27 hasil lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.</p></div></div>
 <div class="grp"><div class="label">Per kelas · diurutkan abjad, bukan peringkat</div>
  ${kls("5B", 0, "Belum ada angka")}${kls("8J", 0, "Belum ada angka")}${kls("8K", 1, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}
  ${kls("8P", 5, "Ada angka · 5 dari 5 murid")}${kls("8Q", 5, "Ada angka · 5 dari 5 murid")}${kls("8R", 1, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}${kls("9A", 3, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}
 </div>
-${note("Titik pembeda ke-2. Hari ini halaman ini sudah membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1, 3 murid). Di tata bahasa pembedaan itu hanya tampil bila pembaca berwenang mengetahuinya untuk kelompok dan periode yang sama; selebihnya semua baris memakai «Belum dapat disimpulkan». Syaratnya ditulis Sharon.")}
+${note("Titik pembeda ke-2. Hari ini halaman ini sudah membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1, 3 murid). Di tata bahasa pembedaan itu hanya tampil bila pembaca berwenang mengetahuinya untuk kelompok dan periode yang sama; selebihnya semua baris itu satu keadaan, «Belum dapat disimpulkan.», tanpa angka. Kelas di luar lingkup pembaca tidak tampil sama sekali (kepala departemen IPA hanya melihat 8P, 8Q, 8R).")}
 <div class="kaki"><div><b>Dasar angka*</b> Dihitung per kelas, tidak dijumlahkan antarkelas. Dihitung 17 Des 2026.</div></div>`;
 F["c-pimpinan"] = [c1(), c1()];
 
 // ---------- C2: class below the small-group threshold, with a count ----------
 const c2 = () => `
 <div class="label teal">Ringkasan kelas · 8K · TA 2026/2027</div>
-<h2>Belum dapat disimpulkan tentang 8K.</h2>
+<h2>Belum dapat disimpulkan. Belum cukup bukti untuk menyimpulkan apa pun tentang 8K.</h2>
 <div class="belum stack"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
  <div class="ukur">${Array.from({ length: 5 }, (_, i) => `<i class="titik ${i < 1 ? "" : "kosong"}"></i>`).join("")}</div>
- <p>1 dari 5 murid yang diperlukan. Angka kelas muncul setelah paling sedikit 5 murid mengerjakan Uji Penguasaan.</p></div>
+ <p>Sekarang 1 murid; perlu 5. Angka kelas muncul setelah paling sedikit 5 murid mengerjakan Uji Penguasaan.</p></div>
 <div class="grp"><div class="label">Satu keadaan untuk bagian yang sama</div>
  <div class="row"><span>Penguasaan per topik · Sebaran hasil</span><span class="tidak">1 dari 5 murid</span></div>
  <div class="row"><span>Kenaikan: 1 murid punya Pemetaan Awal dan Uji Penguasaan bab yang sama; ada bab yang baru punya kurang dari 5 murid seperti itu.</span><span class="tidak">tidak tampil</span></div></div>
 <div class="dasar"><span><b>Dasar:</b> 1 murid di kelas · 1 sudah mengerjakan Uji Penguasaan · 0 belum · dihitung 17 Des 2026, 14.11 WIB</span></div>
-${note("Di kelas ini hitungan 1 murid sudah tampil, karena guru kelas itu berwenang mengetahuinya.")}`;
+${note("Di kelas ini hitungan 1 murid tampil karena guru kelas itu adalah audiens angka partisipan kelas.")}`;
 F["c-kelas"] = [c2(), c2()];
+
+
+// ---------- D: the same two classes for two kinds of reader (Sharon, decision 2) ----------
+const pa = (kelas, n, tot) => `
+<div class="label teal">Ringkasan kelas · ${kelas} · TA 2026/2027 · pembaca: Dekan</div>
+<h2>Belum dapat disimpulkan. Belum cukup bukti untuk menyimpulkan apa pun tentang ${kelas}.</h2>
+<div><b style="font-size:15px">${n} dari ${tot} murid mengerjakan Uji Penguasaan.</b>${dots(n, tot)}<div class="tally">Angka partisipan kelas.</div></div>
+<div class="belum stack"><p><b>${ID_DESC}</b> ${n === 0 ? "Belum ada murid yang mengerjakannya." : ""} <span class="dalam">EN: Not enough evidence to say yet.${n === 0 ? " No student has taken it yet." : ""}</span></p>
+ <p>Sekarang ${n} murid; perlu 5. Enam bagian, satu keadaan.</p></div>
+${note("Beda dengan kelas lain hanya angka partisipan dan kalimatnya (dan kalimat «Belum ada murid…» bila 0). Hari ini kedua halaman berbeda di banyak kalimat lain.")}`;
+F["d-aud-8J"] = [pa("8J", 0, 1), pa("8J", 0, 1)];
+F["d-aud-8K"] = [pa("8K", 1, 1), pa("8K", 1, 1)];
+const na = () => `
+<div class="label teal">Ringkasan kelas · pembaca: kepala departemen di luar kelas ini</div>
+<h2>Belum ada angka yang bisa ditampilkan untuk Anda di sini.</h2>
+<p style="font-size:14px;color:var(--ink-2)">Satu keadaan, tanpa angka. Sama persis untuk kelas mana pun yang bukan lingkup Anda; kelas itu juga tidak muncul di daftar «Per kelas» Anda.</p>
+${note("Kalimat ini sudah ada hari ini (dilihat sebagai Dekan sekolah lain). Hari ini kepala departemen di luar kelas dialihkan diam-diam ke «Mau ke mana hari ini?», juga sama persis untuk kedua kelas, tetapi tanpa kalimat.")}`;
+F["d-non-8J"] = [na(), na()];
+F["d-non-8K"] = [na(), na()];
 
 const out = document.getElementById("out");
 for (const [k, [a, b]] of Object.entries(F)) {
