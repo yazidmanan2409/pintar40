@@ -28,11 +28,19 @@ import { isSystemAdmin } from "@/lib/auth";
  * beside the reference the reader is shown.
  */
 
-function back(section: string, h: HasilAksi, fd?: FormData): never {
+function back(section: string, h: HasilAksi, fd?: FormData, bidang?: string): never {
   // E-K4: the sending form's origin and its list's page come back with the result (queryHasil)
   // B1: the answer is said on the section's own page (alamatBagian), at its form or row
-  redirect(adalahBagian(section) ? alamatBagian(section, queryHasil(section, h, fd), section) : `/konfigurasi?${queryHasil(section, h, fd).toString()}#${section}`);
+  // S2a: and the NAME of the field the refusal is about, from the form's closed list (never a typed value)
+  redirect(adalahBagian(section) ? alamatBagian(section, queryHasil(section, h, fd, bidang), section) : `/konfigurasi?${queryHasil(section, h, fd, bidang).toString()}#${section}`);
 }
+
+/** the field a refusal is about, by its code, from a form's own closed map; a failure nobody named (it has a reference) names none */
+function bidangDari(h: HasilAksi, peta: Readonly<Record<string, string>>): string | undefined {
+  return h.ok || h.ref ? undefined : peta[h.kode];
+}
+const BIDANG_PERPANJANG_PERAN: Readonly<Record<string, string>> = { ROLE_RENEW_UNTIL_INVALID: "valid_until", ROLE_RENEW_REASON_REQUIRED: "alasan" };
+const BIDANG_CABUT_PERAN: Readonly<Record<string, string>> = { ROLE_REASON_REQUIRED: "alasan" };
 
 /** A2b (Daisy's batch 2 review, BL-1 and its sweep), S2a: a refused maintenance form comes back to ITS OWN PLACE with what the next step of the page needs to be
  *  drawn again: the schools and classes chosen (ids) and the dates (a strict date-time), each only in its closed shape, NEVER a typed reason or message (Sharon
@@ -270,17 +278,18 @@ export async function perpanjangPeranAction(fd: FormData): Promise<void> {
   const id = uuidOrNull(str(fd, "assignment"));
   const until = str(fd, "valid_until");
   const alasan = str(fd, "alasan");
+  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_PERPANJANG_PERAN));
   if (!id) back("roles", { ok: false, kode: "ACTION_NOT_FOUND" }, fd);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) back("roles", { ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" }, fd);
-  if (alasan.length < 10 || alasan.length > 300) back("roles", { ok: false, kode: "ROLE_RENEW_REASON_REQUIRED" }, fd);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) pulang({ ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" });
+  if (alasan.length < 10 || alasan.length > 300) pulang({ ok: false, kode: "ROLE_RENEW_REASON_REQUIRED" });
   const supabase = await supabaseServer();
   const { data: hibah } = await supabase.from("role_assignments").select("role, institution_id").eq("id", id).limit(1);
   const h = (hibah?.[0] ?? null) as { role?: string; institution_id?: string | null } | null;
   if (h) await wajibDalamKonteks(h.role === "SYSTEM_ADMIN" ? { platform: true } : { sekolah: h.institution_id ?? null }, "roles");
   const sampai = batasHari(until, "akhir", await zonaSekolah(supabase, h?.institution_id ?? null));
-  if (!sampai) back("roles", { ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" }, fd);
+  if (!sampai) pulang({ ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" });
   const { error } = await supabase.rpc("perpanjang_peran", { p_assignment: id, p_valid_until: sampai, p_alasan: alasan });
-  back("roles", error ? await ditolakPeran(supabase, "perpanjang_peran", error, id) : { ok: true, kode: "ROLE_RENEWED" }, fd);
+  pulang(error ? await ditolakPeran(supabase, "perpanjang_peran", error, id) : { ok: true, kode: "ROLE_RENEWED" });
 }
 
 export async function revokeRoleAction(fd: FormData): Promise<void> {
@@ -288,7 +297,8 @@ export async function revokeRoleAction(fd: FormData): Promise<void> {
   // D-097(a): a revocation states why; the database asks again (revoke_role)
   const alasan = str(fd, "alasan");
   if (!id) back("roles", { ok: false, kode: "ACTION_NOT_FOUND" }, fd);
-  if (!alasan || alasan.length > 300) back("roles", { ok: false, kode: "ROLE_REASON_REQUIRED" }, fd);
+  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_CABUT_PERAN));
+  if (!alasan || alasan.length > 300) pulang({ ok: false, kode: "ROLE_REASON_REQUIRED" });
   const supabase = await supabaseServer();
   {
     const { data: hibah } = await supabase.from("role_assignments").select("role, institution_id").eq("id", id).limit(1);
@@ -297,7 +307,7 @@ export async function revokeRoleAction(fd: FormData): Promise<void> {
   }
   const { error } = await supabase.rpc("revoke_role", { p_assignment: id, p_reason: alasan });
   // B0: the last-holder refusal in its own sentence, and recorded
-  back("roles", error ? await ditolakPeran(supabase, "revoke_role", error, id) : { ok: true, kode: "ROLE_REVOKED" }, fd);
+  pulang(error ? await ditolakPeran(supabase, "revoke_role", error, id) : { ok: true, kode: "ROLE_REVOKED" });
 }
 
 /**

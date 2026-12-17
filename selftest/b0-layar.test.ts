@@ -246,7 +246,7 @@ export const b0LayarTests: SelfTest[] = [
         const b = bentukDengan(h2, `data-perpanjang="${ra}"`);
         c.expect(b !== "" && /id="perpanjang"/.test(b) && teks(b).includes(nama) && teks(b).includes(id("peran.perpanjang.judul")), `the renewal form does not open naming the role: ${teks(b).slice(0, 200)}`);
         c.expect(/<label[^>]*for="cfg-perpanjang-sampai"/.test(b) && /<input[^>]*type="date"[^>]*id="cfg-perpanjang-sampai"|<input[^>]*id="cfg-perpanjang-sampai"[^>]*type="date"/.test(b)
-          && /<label[^>]*for="cfg-perpanjang-alasan"/.test(b) && /<input[^>]*id="cfg-perpanjang-alasan"[^>]*required/.test(b) && /minLength="10"|minlength="10"/.test(b)
+          && /<label[^>]*>(?:(?!<\/label>)[\s\S])*<input[^>]*id="cfg-perpanjang-alasan"[^>]*required/.test(b) /* RESTATED, S2a: the reason's label wraps its input (TeksAksi) */ && /<input[^>]*id="cfg-perpanjang-alasan"[^>]*required/.test(b) && /minLength="10"|minlength="10"/.test(b)
           && /<button[^>]*type="submit"/.test(b) && !/tabindex="-1"/i.test(b),
           "the renewal form is not a native form with a labelled date, a labelled required reason and one submit button");
         c.expect(teks(b).includes(tanggal(lama, "baca", "id", d.zona)), "the renewal form does not say the role's current end date on the school's clock");

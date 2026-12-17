@@ -40,6 +40,13 @@ export const KUNCI_ALAMAT: Record<string, (v: string) => boolean> = {
   angkat: (v) => UUID.test(v), lingkup: (v) => UUID.test(v), sampai: (v) => TANGGAL.test(v) && NYATA(v), pertama: (v) => UUID.test(v),
   // the promotion screen and the staff screen (closed codes and ids)
   kn_kelas: (v) => UUID.test(v), kn_tahun: (v) => UUID.test(v), kn_langkah: (v) => ["keputusan", "tinjau", "selesai"].includes(v), kn_kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), kn_n: (v) => /^\d{1,6}$/.test(v), kn_ref: (v) => /^[A-Z0-9]{4,12}$/.test(v),
+  // the promotion screen's decisions (Sharon 23:24Z (c)): base64url of [[person uuid, value], …] where each value is one of the closed forms of src/lib/kenaikan.ts (ids and codes only)
+  kn_d: (v) => { try {
+    if (v.length > 16000) return false;
+    const x = JSON.parse(Buffer.from(v, "base64url").toString("utf8")) as unknown;
+    return Array.isArray(x) && x.every((e) => Array.isArray(e) && e.length === 2 && typeof e[0] === "string" && UUID.test(e[0]) && typeof e[1] === "string"
+      && /^(?:(?:NAIK|TINGGAL):[0-9a-f-]{36}|KELUAR:(?:WITHDRAWN|TRANSFER_EXTERNAL|MOVED_ABROAD|DECEASED)|LULUS|PINDAH)$/.test(e[1]) && (!/:/.test(e[1]) || UUID.test(e[1].split(":")[1]!) || e[1].startsWith("KELUAR")));
+  } catch { return false; } },
   jenis: (v) => v === "ubah" || v === "akhiri", k_kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), k_hasil: (v) => v === "setuju" || v === "tolak",
 };
 
@@ -85,7 +92,8 @@ export async function kumpulkan(root: string): Promise<Array<{ aksi: string; kas
   let galat: Record<string, unknown> | null = null;
   const klien = () => {
     const c: any = rantai();
-    return new Proxy(c, { get: (t, p) => (p === "rpc" ? async () => ({ data: galat ? null : { ok: true, changed: true }, error: galat }) : p === "auth" ? { getUser: async () => ({ data: { user: { id: U(5) } } }) } : t[p as string]) });
+    // the client itself is not awaitable (a `then` would make `await supabaseServer()` hand back a query result, not the client)
+    return new Proxy(c, { get: (t, p) => (p === "then" ? undefined : p === "rpc" ? async (fn: string) => ({ data: galat ? null : fn.endsWith("_tempat") ? { platform: false, sekolah: [U(9)], selesai: "2027-03-01T08:00", zona: "Asia/Jakarta" } : { ok: true, changed: true }, error: galat }) : p === "auth" ? { getUser: async () => ({ data: { user: { id: U(5) } } }) } : t[p as string]) });
   };
   const stub: Record<string, unknown> = {
     "next/navigation": { redirect: (u: string) => { throw new Alihkan(u); }, RedirectType: { replace: "replace" } },
@@ -126,8 +134,57 @@ export async function kumpulkan(root: string): Promise<Array<{ aksi: string; kas
   } finally { Module._load = asli; bersih(); }
   return hasil;
 }
+/** one action pressed with the given form, its address (a redirect) or null */
+export async function tekanSatu(root: string, file: string, nama: string, isi: Record<string, string>): Promise<string | null> {
+  const req = createRequire(join(root, "package.json"));
+  const Module = req("node:module") as { _load: (r: string, ...a: unknown[]) => unknown };
+  const asli = Module._load;
+  const bersih = () => { for (const k of Object.keys(req.cache)) if (k.startsWith(join(root, "src"))) delete req.cache[k]; };
+  bersih();
+  const klien = () => new Proxy(rantai(), { get: (t, p) => (p === "then" ? undefined : p === "rpc" ? async (fn: string) => ({ data: fn.endsWith("_tempat") ? { platform: false, sekolah: [U(9)], selesai: "2027-03-01T08:00", zona: "Asia/Jakarta" } : { ok: true }, error: null }) : t[p as string]) });
+  const stub: Record<string, unknown> = {
+    "next/navigation": { redirect: (u: string) => { throw new Alihkan(u); }, RedirectType: { replace: "replace" } },
+    "next/cache": { revalidatePath: () => undefined },
+    "@/lib/supabase/server": { supabaseServer: async () => klien() },
+    "@/lib/konteks-server": { sekolahDari: async () => U(9), wajibDalamKonteks: async () => undefined, sekolahKonteks: async () => U(9), sasaranDalamKonteks: async () => true },
+    "@/lib/auth": { isSystemAdmin: async () => true },
+  };
+  Module._load = function (request: string, ...rest: unknown[]) { return request in stub ? stub[request] : asli.call(this, request, ...rest); };
+  try {
+    const m = req(join(root, file)) as Record<string, (fd: FormData) => Promise<unknown>>;
+    const fd = new FormData();
+    for (const [k, v] of Object.entries(isi)) fd.set(k, v);
+    try { await m[nama]!(fd); return "(no redirect)"; } catch (e) { return e instanceof Alihkan ? e.url : `THROW:${(e as Error).message}`; }
+  } finally { Module._load = asli; bersih(); }
+}
+
+/** the refusals that are about one field, pressed as a person does: [file, action, form, the field the address must name, the code] */
+export const KASUS_BIDANG: Array<[string, string, Record<string, string>, string, string]> = [
+  ["src/app/konfigurasi/actions.ts", "revokeRoleAction", { assignment: U(7), alasan: "" }, "alasan", "ROLE_REASON_REQUIRED"],
+  ["src/app/konfigurasi/actions.ts", "perpanjangPeranAction", { assignment: U(7), valid_until: "", alasan: "cukup panjang sekali" }, "valid_until", "ROLE_RENEW_UNTIL_INVALID"],
+  ["src/app/konfigurasi/actions.ts", "perpanjangPeranAction", { assignment: U(7), valid_until: "2027-03-02", alasan: "pendek" }, "alasan", "ROLE_RENEW_REASON_REQUIRED"],
+  ["src/app/konfigurasi/actions.ts", "perpanjangPemeliharaanAction", { jendela: U(7), selesai: "2027-03-01T10:00", alasan: "" }, "alasan", "MAINTENANCE_EXTEND_REASON"],
+  ["src/app/konfigurasi/actions.ts", "jadwalkanPemeliharaanAction", { sekolah: U(7), mulai: "", selesai: "2027-03-01T10:00", alasan_kode: "", alasan: "" }, "alasan_kode", "MAINTENANCE_REASON_INVALID"],
+];
+
 void readFileSync;
 export const s2aAlamatTests: SelfTest[] = [
+  {
+    id: "S2A-K02",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      for (const [file, nama, isi, bidang, kode] of KASUS_BIDANG) {
+        const dua: Array<string | null> = [];
+        for (let i = 0; i < 2; i++) dua.push(await tekanSatu(repoRoot, file, nama, isi));
+        c.expect(dua[0] !== null && dua[0] === dua[1], `${nama}: two presses gave ${dua.join(" | ")}`);
+        const q = new URL(dua[0] ?? "/", "http://x").searchParams;
+        c.expect(q.get("bidang") === bidang && q.get("kode") === kode, `${nama}: the refusal does not name «${bidang}» with ${kode}: ${dua[0]?.slice(0, 120)}`);
+        c.expect(!q.has("sampai") || q.get("sampai") !== "", `${nama}: an empty date in the address`);
+      }
+      return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
+    },
+  },
   {
     id: "S2A-K01",
     requires: [],
@@ -147,6 +204,8 @@ export const s2aAlamatTests: SelfTest[] = [
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, `x=${CANARY}`) }]).length > 0, "plant not caught: a canary under an unknown key");
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "pm_pesan=halo") }]).length > 0, "plant not caught: the old free-text key pm_pesan");
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "sampai=2027-02-31") }]).length > 0, "plant not caught: a date that is not a real date");
+      c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, `kn_d=${Buffer.from(JSON.stringify([[U(1), "Sari Dewi"]])).toString("base64url")}`) }]).length > 0, "plant not caught: a name inside the promotion decisions");
+      c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, `kn_d=${Buffer.from(JSON.stringify([[U(1), "LULUS"], [U(2), `NAIK:${U(3)}`]])).toString("base64url")}`) }]).length === 0, "the control: closed decisions are refused");
       c.expect(periksaAlamat([{ ...sampel, alamat: sisip(sampel.alamat, "pm_sekolah=nama-sekolah") }]).length > 0, "plant not caught: a name where an id belongs");
       return c.verdict("executes every plain server action of src/app/konfigurasi (actions.ts, kenaikan-aksi.ts, staf/actions.ts, kesempatan/actions.ts) with only the framework and the client stubbed, a canary in every text field and in the database's message, details and hint, with no refusal and under four refusal shapes, once with the form full and once with only the text fields: no address carries the canary, and every query key of every address is on the closed list with its shape (a row's uuid, a closed code, a bounded number, \"1\", a real calendar date or date-time); an unknown key, a free-text key, an unreal date and a name where an id belongs are each red");
     },

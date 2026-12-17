@@ -51,7 +51,7 @@ function useB() {
   };
 }
 
-export default function FormAksi({ aksi, awalan, hasil = null, id, className, data, ariaLabel, children }: {
+export default function FormAksi({ aksi, awalan, hasil = null, id, className, data, ariaLabel, ariaLabelledby, children }: {
   aksi: (fd: FormData) => Promise<void>;
   /** the prefix of this form's field and line ids (idBidang / idGalat) */
   awalan: string;
@@ -62,6 +62,7 @@ export default function FormAksi({ aksi, awalan, hasil = null, id, className, da
   data?: Record<string, string>;
   /** the form's accessible name, where the page names it (a row's own form) */
   ariaLabel?: string;
+  ariaLabelledby?: string;
   children: ReactNode;
 }) {
   const [diubah, setDiubah] = useState<string[]>([]);
@@ -75,7 +76,7 @@ export default function FormAksi({ aksi, awalan, hasil = null, id, className, da
   }, []);
   return (
     <Konteks.Provider value={{ hasil, awalan, diubah, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
-      <form id={id} action={aksi} noValidate className={className} aria-label={ariaLabel} {...dataAttr}>
+      <form id={id} action={aksi} noValidate className={className} aria-label={ariaLabel} aria-labelledby={ariaLabelledby} {...dataAttr}>
         {children}
       </form>
     </Konteks.Provider>
@@ -90,14 +91,16 @@ function Garis({ nama }: { nama: string }) {
 }
 
 /** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */
-export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional }: {
+export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional, autoFocus, describedBy, autoComplete }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; textarea?: boolean; rows?: number; maxLength?: number; minLength?: number;
   required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
-  inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string
+  inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string;
+  /** a form opened in place takes the focus on its first field (a refusal's focus goes to the field it is about) */
+  autoFocus?: boolean; describedBy?: string; autoComplete?: string
 }) {
   const { b, awalan } = useB();
-  const sifat = b.sifat(nama, ...(hint ? [hint.id] : []));
-  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, ...sifat };
+  const sifat = b.sifat(nama, ...(hint ? [hint.id] : []), ...(describedBy ? [describedBy] : []));
+  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, autoFocus, autoComplete, ...sifat };
   return (
     <>
       <label className={kelasLabel}>
