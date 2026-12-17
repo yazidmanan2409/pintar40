@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "selftest": "tsx selftest/run.ts",
+    "floor": "tsx selftest/floor.ts --tulis",
     "selftest:local": "tsx selftest/run.ts --accept-justified-skips",
     "selftest:only": "tsx selftest/run.ts --accept-justified-skips",
     "selftest:build-identity": "tsx selftest/build-identity.check.ts",

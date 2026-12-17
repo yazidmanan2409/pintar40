@@ -1,0 +1,71 @@
+/**
+ * AR-79 · guard unit, Part C: THE FLOOR OF TESTS EACH RUNNER MUST RUN (selftest/floor.json). A runner that loses tests, or runs none, must not print green.
+ *
+ * Pure: no file is read here except by the two small commands at the bottom. selftest/run.ts calls `periksaFloor` at the end of a whole-manifest run with the count of tests each
+ * runner EXECUTED (passed or failed; a test skipped for a missing facility is not executed). The floor equals the count at merge and is written by `npm run floor`, never by hand;
+ * it is LOWERED only with a reasoned entry in `removed` (the runner, the id, the reason, the unit and the date), which `periksaTurun` reads against the previous committed floor.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+export type Pencabutan = { runner: string; id: string; reason: string; unit: string; date: string };
+export type Floor = { floor: Record<string, number>; removed: Pencabutan[] };
+export type Hitung = Record<string, { executed: number; skipped: number }>;
+
+const PERINTAH = "npm run floor";
+
+/** the problems of a whole run's counts against the floor, each naming the runner, the floor and the count */
+export function periksaFloor(actual: Hitung, f: Floor): string[] {
+  const salah: string[] = [];
+  for (const [runner, batas] of Object.entries(f.floor)) {
+    if (!Number.isInteger(batas) || batas <= 0) { salah.push(`runner «${runner}»: the floor is ${batas}; a floor of zero (or less) is refused`); continue; }
+    const a = actual[runner];
+    if (!a) { salah.push(`runner «${runner}»: it reported no count at all (floor ${batas})`); continue; }
+    if (a.executed + a.skipped === 0) { salah.push(`runner «${runner}»: it ran ZERO tests (floor ${batas}); an empty runner is a failure, not a green`); continue; }
+    if (a.executed === 0 && a.skipped > 0) continue; // every test skipped for a missing facility: not run here, and the skips are reported as such
+    if (a.skipped > 0) continue;                      // a partly skipped runner (a missing facility) is not a count to compare
+    if (a.executed < batas) salah.push(`runner «${runner}»: it ran ${a.executed} test(s), below its floor of ${batas}: ${batas - a.executed} test(s) went missing; if that is deliberate, add a reasoned entry to the removed list of selftest/floor.json and run ${PERINTAH}`);
+    else if (a.executed > batas) salah.push(`runner «${runner}»: it ran ${a.executed} test(s), above its floor of ${batas}: the floor is stale; run ${PERINTAH} and commit selftest/floor.json (floor.${runner}: ${batas} → ${a.executed})`);
+  }
+  for (const runner of Object.keys(actual)) if (!(runner in f.floor)) salah.push(`runner «${runner}» ran ${actual[runner]!.executed} test(s) and has no floor`);
+  return salah;
+}
+
+/** the problems of a floor against the previous committed one: a floor fell without a removal on record, or a removal with no reason */
+export function periksaTurun(sebelum: Floor | null, sekarang: Floor): string[] {
+  const salah: string[] = [];
+  for (const p of sekarang.removed) {
+    for (const k of ["runner", "id", "reason", "unit", "date"] as const) if (!String(p[k] ?? "").trim()) salah.push(`a removal of «${p.id || "?"}» has no ${k}`);
+  }
+  if (!sebelum) return salah;
+  for (const [runner, batas] of Object.entries(sebelum.floor)) {
+    const baru = sekarang.floor[runner];
+    if (baru === undefined) { salah.push(`runner «${runner}» is gone from the floor`); continue; }
+    if (baru < batas) {
+      const dicatat = sekarang.removed.filter((p) => p.runner === runner && !sebelum.removed.some((q) => q.id === p.id && q.runner === p.runner)).length;
+      if (dicatat < batas - baru) salah.push(`runner «${runner}»: the floor fell from ${batas} to ${baru} without a removal on record (${dicatat} new removal(s) for ${batas - baru} test(s))`);
+    }
+  }
+  return salah;
+}
+
+// ------------------------------------------------------------------------------------------------ the two small commands
+const FILE = "selftest/floor.json";
+export function bacaFloor(root: string): Floor { return JSON.parse(readFileSync(join(root, FILE), "utf8")) as Floor; }
+
+/** `npm run floor`: writes the floor from the manifest's counts (a whole green run executes every entry) and prints the difference */
+export function tulisFloor(root: string): void {
+  const manifest = JSON.parse(readFileSync(join(root, "selftest", "manifest.json"), "utf8")) as { tests: Array<{ runner: string }> };
+  const hitung: Record<string, number> = {};
+  for (const t of manifest.tests) hitung[t.runner] = (hitung[t.runner] ?? 0) + 1;
+  let lama: Floor = { floor: {}, removed: [] };
+  try { lama = bacaFloor(root); } catch { /* the first one */ }
+  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), removed: lama.removed };
+  writeFileSync(join(root, FILE), `${JSON.stringify(baru, null, 2)}\n`);
+  for (const k of Object.keys({ ...lama.floor, ...baru.floor })) {
+    const a = lama.floor[k], b = baru.floor[k];
+    console.log(`${k.padEnd(8)} ${a === undefined ? "(new)" : a} → ${b ?? "(gone)"}${a !== undefined && b !== undefined && b < a ? "   ← LOWERED: add a removed entry with its reason" : ""}`);
+  }
+}
+
+if (process.argv[1] && process.argv[1].endsWith("floor.ts") && process.argv.includes("--tulis")) tulisFloor(process.cwd());

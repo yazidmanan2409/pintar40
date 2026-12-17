@@ -9808,6 +9808,11 @@
       "id": "GU-P01",
       "runner": "static",
       "proves": "AR-79 guard unit Part A, selftest/guard-unit.test.ts reads scripts/dev/parity.json, the ALL= list of scripts/dev/preflight.sh and the jobs of .github/workflows/ci.yml: every preflight step has a row naming the ci.yml job and step it mirrors (the step is found in that job), every ci.yml job is mirrored or has a «CI only» row, every «CI only» and «local only» row has a reason and how it is shown; six plants (a step with no row, a job with no row, a CI step renamed, a reason emptied, a «shown» emptied, a row for a removed step) are each red, the message naming the step or job"
+    },
+    {
+      "id": "GU-T01",
+      "runner": "static",
+      "proves": "AR-79 guard unit Part C, selftest/guard-unit.test.ts reads selftest/floor.json against the manifest (the floor of each runner equals its count of entries) and selftest/run.ts (the floor check is called at the end of a whole run); the pure check fails with the runner, the floor and the count when a runner runs fewer tests, zero tests, reports no count, has a floor of zero or a stale floor, and a floor that fell against the previous one needs one reasoned removal per lost test; six plants and one control, each asserted by its message"
     }
   ]
 }

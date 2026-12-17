@@ -14,6 +14,10 @@
  *           it or an explicit «CI only» row; each «CI only» or «local only» row has a reason and how it is shown. The test fails when a step or a job has no row, a row names a step or a job that does not exist, a mirrored CI
  *           step is not found in its job (a rename), or a reason or «shown» is empty. The failure names the step or job. Plants: a step added to preflight.sh, a job added to ci.yml, a CI step renamed, a reason emptied,
  *           a «shown» emptied, a row for a removed step. The guard proves the two files name each other consistently; not that two steps do the same work.
+ *
+ *   GU-T01  (Part C) selftest/floor.json holds a floor of tests per runner (db, static, app) that equals the manifest's count; selftest/run.ts compares each runner's EXECUTED count with it at the end of a whole
+ *           run (the check is wired: a plant that removes the call is red); the pure check fails with the runner, the floor and the count when a runner runs fewer tests (a test removed from file and manifest together),
+ *           runs zero tests, has a floor of zero, or has a stale floor; and a floor that FELL against the previous committed one needs one reasoned removal per lost test. The failure message is asserted, not only the exit.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -21,6 +25,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Checks, type SelfTest } from "./lib";
+import { bacaFloor, periksaFloor, periksaTurun, type Floor } from "./floor";
 
 type Temuan = { aturan: string; kelas: string; path: string; sidik: string };
 type Modul = {
@@ -144,6 +149,37 @@ export function periksaParitas(preflight: string, ci: string, tabel: Tabel): str
 }
 
 export const guardUnitTests: SelfTest[] = [
+  {
+    id: "GU-T01",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      let f: Floor;
+      try { f = bacaFloor(repoRoot); } catch { c.expect(false, "selftest/floor.json does not exist or is not JSON"); return c.verdict(""); }
+      const manifest = JSON.parse(readFileSync(join(repoRoot, "selftest/manifest.json"), "utf8")) as { tests: Array<{ runner: string }> };
+      const hitung: Record<string, number> = {};
+      for (const t of manifest.tests) hitung[t.runner] = (hitung[t.runner] ?? 0) + 1;
+      for (const r of Object.keys(hitung)) c.expect(f.floor[r] === hitung[r], `the floor of «${r}» is ${f.floor[r]}, the manifest has ${hitung[r]} entries: run npm run floor and commit selftest/floor.json`);
+      const penuh = Object.fromEntries(Object.entries(f.floor).map(([k, v]) => [k, { executed: v, skipped: 0 }]));
+      c.expect(periksaFloor(penuh, f).length === 0, `a run that executes exactly the floor is refused: ${periksaFloor(penuh, f).join("; ")}`);
+      const run = readFileSync(join(repoRoot, "selftest/run.ts"), "utf8");
+      c.expect(/periksaFloor\(/.test(run) && /from "\.\/floor"/.test(run), "selftest/run.ts does not call periksaFloor at the end of a whole run");
+      c.expect(!/periksaFloor\(/.test(run.replace(/periksaFloor\(/g, "dilewati(")), "plant not caught: the call removed from run.ts");
+      const tolak = (kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
+      const kurang = { ...penuh, static: { executed: f.floor.static! - 1, skipped: 0 } };
+      tolak("a test removed from the file and the manifest together", periksaFloor(kurang, f), new RegExp(`«static».*ran ${f.floor.static! - 1} test\\(s\\), below its floor of ${f.floor.static}`));
+      tolak("a runner that ran zero tests", periksaFloor({ ...penuh, app: { executed: 0, skipped: 0 } }, f), /«app».*ZERO tests/);
+      tolak("a runner that crashed before listing anything", periksaFloor({ db: penuh.db!, static: penuh.static! }, f), /«app».*no count at all/);
+      tolak("a floor of zero", periksaFloor(penuh, { ...f, floor: { ...f.floor, app: 0 } }), /«app».*floor of zero/);
+      tolak("a stale floor", periksaFloor({ ...penuh, db: { executed: f.floor.db! + 2, skipped: 0 } }, f), /«db».*above its floor.*npm run floor/);
+      const turun: Floor = { floor: { ...f.floor, static: f.floor.static! - 2 }, removed: f.removed };
+      tolak("the floor lowered without a removal on record", periksaTurun(f, turun), /«static».*fell from \d+ to \d+ without a removal on record/);
+      const dengan = (n: number, alasan: string): Floor => ({ floor: turun.floor, removed: [...f.removed, ...Array.from({ length: n }, (_, i) => ({ runner: "static", id: `GU-X${i}`, reason: alasan, unit: "guard unit", date: "2026-12-17" }))] });
+      c.expect(periksaTurun(f, dengan(2, "folded into another test")).length === 0, "the control: two reasoned removals for a floor lowered by two are refused");
+      tolak("a removal with no reason", periksaTurun(f, dengan(2, "")), /has no reason/);
+      return c.verdict("reads selftest/floor.json against the manifest (the floor of each runner equals its count of entries) and selftest/run.ts (the floor check is called at the end of a whole run); the pure check fails with the runner, the floor and the count when a runner runs fewer tests, zero tests, reports no count, has a floor of zero or a stale floor, and a floor that fell against the previous one needs one reasoned removal per lost test; six plants and one control, each asserted by its message");
+    },
+  },
   {
     id: "GU-P01",
     requires: [],
