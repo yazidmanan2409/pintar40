@@ -1,0 +1,61 @@
+{
+ "sumber": "S2b-r1 words first (Daisy, 17 Dec 2026, from main e9df266c+; pages: Pendataan, Pimpinan, Dekan, Aktivasi). ID byte-identical to main except the two refusals; EN agreement-free at 0, 1 and many.",
+ "kunci": {
+  "laporan.sekolah.mapel_cukup": [
+   "{mapel}: {n} dari {m} kelas cukup untuk ditafsirkan.",
+   "{mapel}: classes with enough to interpret: {n} of {m}."
+  ],
+  "aktivasi.kelas.banyak.akun": [
+   "{n} yang sudah punya akun",
+   "already with an account ({n})"
+  ],
+  "aktivasi.kelas.banyak.staf": [
+   "{n} guru atau staf",
+   "teachers or staff ({n})"
+  ],
+  "aktivasi.kelas.banyak.pendataan": [
+   "{n} murid yang datanya masih menunggu di Pendataan",
+   "students whose data still waits in Pendataan ({n})"
+  ],
+  "aktivasi.kelas.banyak.terpilih": [
+   "Dipilih: {murid} murid di {kelas} kelas.",
+   "Selected: students {murid}, classes {kelas}."
+  ],
+  "aktivasi.kelas.banyak.tombol": [
+   "Buat kartu untuk {murid} murid",
+   "Make cards (students: {murid})"
+  ],
+  "pendataan.peta.tanpa_kelas": [
+   "{n} baris belum punya kelas. Murid tanpa kelas bisa masuk, tetapi tidak menerima materi apa pun. Untuk daftar murid, pilih kelasnya pada Tempat («Satu pilihan untuk semua»).",
+   "Rows with no class yet: {n}. A student without a class can sign in but receives no material. For a list of students, choose their class under Place («One choice for everyone»)."
+  ],
+  "pendataan.periksa_nama.sisa": [
+   "{n} nama yang ditandai belum diperiksa.",
+   "Flagged names still to check: {n}."
+  ],
+  "pendataan.mungkin_ganda.sisa": [
+   "{n} pasangan nama sama belum dipilih.",
+   "Same-name pairs still needing a choice: {n}."
+  ],
+  "pendataan.staf.selesai": [
+   "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.",
+   "✓ Teachers or staff recorded at this school: {n}. Next: give their role in Roles & access."
+  ],
+  "aktivasi.tunggu.jumlah": [
+   "{n} orang menunggu akun.",
+   "People waiting for an account: {n}."
+  ],
+  "aktivasi.tunggu.cocok": [
+   "{n} orang yang menunggu akun cocok dengan pencarian ini.",
+   "People waiting for an account who match this search: {n}."
+  ],
+  "pendataan.kode.gagal": [
+   "Kode itu tidak bisa dipakai. Pilih tiga huruf atau angka yang lain.",
+   "That code can't be used. Choose another three letters or digits."
+  ],
+  "aktivasi.galat.ditolak": [
+   "PINTAR menolak, dan tidak ada yang dibuat. Periksa data orang ini, atau minta Admin PINTAR. Muat ulang halaman ini untuk melihat daftar terbaru.",
+   "PINTAR refused, and nothing was made. Check this person's details, or ask an Admin PINTAR. Reload this page to see the current list."
+  ]
+ }
+}
