@@ -575,7 +575,13 @@ export const d168Tests: SelfTest[] = [
         ["terbitkanPengumumanAction", "pemeliharaan", "umumkan"], ["tarikPengumumanAction", "pemeliharaan", "tarik"], ["hentikanSekarangAction", "pemeliharaan", "henti"]];
       for (const [aksi, bagian, asal] of ASAL) {
         // RESTATED, S2a: a maintenance form is a FormAksi (aksi=), with its SimpanIsian before the origin; the origin is still the form's first hidden field
-        const form = new RegExp(`(?:<form\\b[^>]*action=\\{${aksi}\\}[^>]*>|<FormAksi\\b[^>]*aksi=\\{${aksi}\\}[^>]*>\\s*<SimpanIsian[^>]*/>\\s*)<input type="hidden" name="asal" value="${asal}" />`);
+        // RV-2 (narrowed at the freeze): each form is exactly what it is: the three forms with only hidden fields stay plain forms, every other one is a FormAksi
+        const BIASA = ["transferAuthorizeAction", "transferExecuteAction", "transferTerimaAction"];
+        const bentuk = (aks: string, adalah: boolean) => new RegExp(adalah
+          ? `<form\\b[^>]*action=\\{${aks}\\}[^>]*>\\s*<input type="hidden" name="asal" value="${asal}" />`
+          : `<FormAksi\\b[^>]*aksi=\\{${aks}\\}[^>]*>\\s*<SimpanIsian[^>]*/>\\s*<input type="hidden" name="asal" value="${asal}" />`);
+        const form = bentuk(aksi, BIASA.includes(aksi));
+        if (!BIASA.includes(aksi)) c.expect(!form.test(konf.replace(`<FormAksi aksi={${aksi}}`, `<div aksi={${aksi}}`)), `plant not caught: ${aksi} is neither a form nor a FormAksi`);
         c.expect(form.test(konf) && konf.includes(`{result("${bagian}", "${asal}")}`), `Konfigurasi: ${aksi} is not answered at its form («${asal}»)`);
       }
       c.expect(/action=\{grantRoleAction\}[^>]*><input type="hidden" name="asal" value="angkat" \/>/.test(konf) && konf.includes('{result("roles", "angkat")}'), "the appointment's confirmation is not answered at itself");
@@ -791,9 +797,12 @@ export const d168Tests: SelfTest[] = [
         c.expect(new RegExp(`data-buka-ubah="">\\s*\\{${esc(kunci)}\\}<span className="pin-sr"> · \\{${esc(nama)}\\}</span>`).test(b),
           `${id}: the row's action is not named with its record`);
         // RESTATED, S2a: a converted form is a FormAksi (aksi=, ariaLabel=)
-        c.expect(new RegExp(`<form action=\\{${aksi}\\}[^>]*aria-label=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}|<FormAksi aksi=\\{${aksi}\\}[^>]*ariaLabel=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}`).test(b), `${id}: the opened form is not named like its action`);
+        // RV-2 (narrowed at the freeze): FormAksi only; a plant puts the plain form back and is red
+        const dinamai = new RegExp(`<FormAksi aksi=\\{${aksi}\\}[^>]*ariaLabel=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}`);
+        c.expect(dinamai.test(b), `${id}: the opened form is not named like its action`);
+        c.expect(!dinamai.test(b.replace(`<FormAksi aksi={${aksi}}`, `<form action={${aksi}}`)), `${id}: plant not caught: the form is a plain form`);
         c.expect(/ubah === [a-z]\.(id|course_id) \? "bg-surface-2"/.test(b) && /\{s\("config\.angkat\.batal"\)\}<\/Link>/.test(b), `${id}: the opened row does not take surface-2 or has no «Batal»`);
-        c.expect((b.match(new RegExp(`<(?:form action|FormAksi aksi)=\\{${aksi}\\}`, "g")) ?? []).length === 1 && /ubah !== [a-z]\.(id|course_id)/.test(b), `${id}: a row's form is drawn while it is closed`);
+        c.expect((b.match(new RegExp(`<FormAksi aksi=\\{${aksi}\\}`, "g")) ?? []).length === 1 && /ubah !== [a-z]\.(id|course_id)/.test(b), `${id}: a row's form is drawn while it is closed`);
       }
       // Persiapan sekolah (J3.2): each step's state is a badge, «Sudah» ok with its icon, «Belum» neutral
       c.expect(/<strong className="pin-pill pin-ok pin-pill-ikon"><Ikon nama="check" \/>\{sl\("config\.persiapan\.sudah"\)\}<\/strong>/.test(src)

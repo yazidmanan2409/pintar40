@@ -411,11 +411,11 @@ export const m148Tests: SelfTest[] = [
         && /mulai === "ditolak"/.test(halaman) && /action="\/keluar" method="post"/.test(halaman),
         "the maintenance page does not tell planned from emergency, acknowledge a handed-in sitting, explain a refused start, or offer leaving");
       const konf = baca("src", "app", "konfigurasi", "page.tsx");
-      c.expect(/<section id="pemeliharaan"/.test(konf) && /rpc\("maintenance_collisions"/.test(konf) && /(?:action|aksi)=\{jadwalkanPemeliharaanAction\}/.test(konf) /* RESTATED, S2a: the form is a FormAksi (aksi=) */
+      c.expect(/<section id="pemeliharaan"/.test(konf) && /rpc\("maintenance_collisions"/.test(konf) && /aksi=\{jadwalkanPemeliharaanAction\}/.test(konf) && !/aksi=\{jadwalkanPemeliharaanAction\}/.test(konf.replace("aksi={jadwalkanPemeliharaanAction}", "action={jadwalkanPemeliharaanAction}")) /* RV-2: FormAksi only, a plain form is red */ /* RESTATED, S2a: the form is a FormAksi (aksi=) */
         // RESTATED, A2a change C (Daisy A1): Admin PINTAR's «Hentikan sekarang» in «Seluruh platform» and in a school's own
         // context, where a class stop's school is the working context (L3); still Admin platform's alone
         && /const hentiDiSini = isSys === true && \(platformIni \|\| satuSekolah !== null\);/.test(konf)
-        && /\{hentiDiSini \? \(\s*<section[^>]*data-hentikan="1"/.test(konf) && /(?:action|aksi)=\{hentikanSekarangAction\}/.test(konf),
+        && /\{hentiDiSini \? \(\s*<section[^>]*data-hentikan="1"/.test(konf) && /aksi=\{hentikanSekarangAction\}/.test(konf) && !/aksi=\{hentikanSekarangAction\}/.test(konf.replace("aksi={hentikanSekarangAction}", "action={hentikanSekarangAction}")) /* RV-2: FormAksi only, a plain form is red */,
         "Konfigurasi does not check the window against the assessments before scheduling, or offers «Hentikan sekarang» beyond Admin platform");
       // the schools a window or notice may name are the school picker's own (sekolahDitawarkan): never the national library
       const bagian148 = konf.slice(konf.indexOf('<section id="pemeliharaan"'), konf.indexOf("</section>", konf.indexOf('data-hentikan="1"')));
