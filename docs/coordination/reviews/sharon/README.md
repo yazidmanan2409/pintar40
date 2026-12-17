@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **After the owner's approval: catalogue-vs-rules arrangement (precedence rule + tests in S2b, no migration), severities (counts Low; the eight-row cut Medium), two new review checks (P: explanations never compromise privacy; A: design annotations out of production)** | main (read) | OWNER-APPROVAL-FOLLOWUPS-17DEC.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS** @ bb0bcacff (note text only since 6b1888cc1); the neutral reason line on the named row allowed under conditions | bb0bcacff | TIGA-KASUS-NEVER-PASS-bb0bcacf.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS** @ 6b1888cc1 (d-pembaca: the Dekan's 8J and 8K identical, the phrase alone; the rest unchanged since ef92f0a86) | 6b1888cc1 | TIGA-KASUS-NEVER-PASS-6b1888cc.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS** @ ef92f0a86 (images identical to 21b78fefc; the d-pembaca change reverted; F4 text records the second-amendment condition) | ef92f0a86 | TIGA-KASUS-NEVER-PASS-ef92f0a8.md |
