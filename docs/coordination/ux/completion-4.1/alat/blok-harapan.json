@@ -122,8 +122,8 @@
    "Neither condition is met yet."
   ],
   "laporan.belum_dapat_disimpulkan.alasan": [
-   "Angka ini tidak ditampilkan agar hasil perorangan tidak dapat dibaca darinya.",
-   "This figure is not shown so that no individual's result can be worked out from it."
+   "Angka ini tidak ditampilkan agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.",
+   "This figure is not shown, so that the result of a smaller part cannot be worked out from it."
   ]
  },
  "sd": {
