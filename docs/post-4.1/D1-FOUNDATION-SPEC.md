@@ -66,6 +66,18 @@ Every D1 test is added to the manifest and counted by the test-loss guard (the g
 3. Does the Konfigurasi list's row-link change touch anything S2a leaves half-done?
 4. Is any of D1-U01..U05 already covered by a test he has (so we do not test a guarantee twice)?
 
+## 7a · Acceptance criteria every design unit carries (owner, 17 Dec 2026, Design Rules Version 1 approved)
+
+The owner approved Design Rules Version 1 and set five implementation conditions. They are acceptance criteria for D1 and for every later design unit (D2, S2b, S3a, S3b, S4, and any unit that draws a block):
+
+1. **Eliminate unnecessary repetition.** One state per screen instead of one card per figure; a sentence is not repeated where the page already says it. Evidence: the unit's before-and-after images and the count of repeated sentences on the walked pages.
+2. **Design-review annotations stay out of production.** The «CATATAN» notes and the «BARU» marks exist only in review drawings. Evidence: a static scan that no production source or built page contains them (a plant: a «CATATAN» string added to a component turns the scan red), listed in the manifest and counted by the floor.
+3. **Existing authorised functionality and navigation are preserved.** Evidence: the journeys pass unchanged; every link and action a role had before the unit it still has, and none is added for a role that did not have it.
+4. **Withheld-result explanations never compromise learner privacy.** The conservative rulings accepted by the owner apply: on a leader's class view, the Dekan's included, no class count appears in 4.1; subgroup figures are the phrase alone, and only the school's own total keeps its count; a withheld row prints no learner count; the neutral reason line for a named row has no class, moved, learner or number. Evidence: Sharon's Never lines, the before-and-after proof (a group with no evidence and the same group with one learner's evidence render byte-identically for a reader who is not an audience), and a sweep of every screen that draws the figure.
+5. **Verified at desktop and mobile, for accessibility, and in both languages.** Evidence: the browser layer at 1280, 390 and 320 at the unit's final, the accessibility guarantees (focus ring, 44 px, wrapping, anchors, forced colours and print), and the key check that every new word exists in Indonesian and English, with the English counts right at 0, 1 and many.
+
+The unit's freeze review lists the five, each with its evidence, as a table; a unit with one unmet is not frozen.
+
 ## 7 · Evidence at the freeze
 
 Sharon's conditions as for any unit; each plant red first with its message asserted; full CI; the one walked page (Konfigurasi lists at 320, 390, 1280 and print) by Z-UX; Daisy's wording check is empty by design (no word changes).
