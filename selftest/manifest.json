@@ -9817,7 +9817,7 @@
     {
       "id": "S2A-K02",
       "runner": "static",
-      "proves": "AR-79 S2a, selftest/s2a-alamat.test.ts presses the Konfigurasi forms whose refusal is about one field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address"
+      "proves": "AR-79 S2a, selftest/s2a-alamat.test.ts executes the real Konfigurasi actions (the source of src/app/konfigurasi/actions.ts) on the forms whose refusal is about one field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address"
     }
   ]
 }

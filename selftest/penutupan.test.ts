@@ -703,7 +703,8 @@ export const penutupanTests: SelfTest[] = [
         `a role's row cannot wrap («${baris}»): its revoke form runs past a 320 px window (CR-94: 374 px)`);
       c.expect(kelas.includes("sm:flex-nowrap"), `a role's row also wraps from 640 px up («${baris}»), where it did not before`);
       // (B1: opened in place, the form is also named like its action; its layout is CR-94's)
-      c.expect(/<form action=\{revokeRoleAction\} className="flex flex-wrap items-center gap-2"(?: aria-label=\{`[^`]*`\})?>/.test(peran),
+      // RESTATED, S2a: the form is a FormAksi (aksi=, ariaLabel=); its layout class is unchanged
+      c.expect(/<form action=\{revokeRoleAction\} className="flex flex-wrap items-center gap-2"(?: aria-label=\{`[^`]*`\})?>|<FormAksi aksi=\{revokeRoleAction\} awalan=\{`[^`]*`\} id=\{`[^`]*`\} className="flex flex-wrap items-center gap-2"(?: ariaLabel=\{`[^`]*`\})?/.test(peran),
         "the revoke form itself changed");
       return c.verdict("the report form's file field may shrink to its column and keeps its own width where it fits (CR-93); a role's "
         + "row in Konfigurasi wraps below 640 px, so its revoke form goes below the name, and from 640 px up stays as it was (CR-94). The seeded crawl measures both "
