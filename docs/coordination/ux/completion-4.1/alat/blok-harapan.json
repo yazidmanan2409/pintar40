@@ -122,8 +122,8 @@
    "Neither condition is met yet."
   ],
   "laporan.belum_dapat_disimpulkan.blok": [
-   "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.",
-   "Figures are not shown here so that the result of a smaller part cannot be worked out from them."
+   "Sebagian tujuan pembelajaran tidak ditampilkan agar hasil bagian yang lebih kecil tidak dapat dihitung dari angka sekolah.",
+   "Some learning objectives are not shown so that the result of a smaller part cannot be worked out from the school figure."
   ],
   "hasil.tepat_dari": [
    "{n} dari {m} soal dijawab tepat.",
@@ -136,10 +136,6 @@
   "laporan.murid_seluruh_sekolah": [
    "Murid (jumlah seluruh sekolah)",
    "Students (whole school total)"
-  ],
-  "laporan.belum_dapat_disimpulkan.alasan": [
-   "Angka ini tidak ditampilkan agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.",
-   "This figure is not shown so that the result of a smaller part cannot be worked out from it."
   ]
  },
  "sd": {
