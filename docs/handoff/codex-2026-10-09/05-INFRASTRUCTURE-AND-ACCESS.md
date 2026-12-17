@@ -91,15 +91,14 @@ Columns: Workflow | Purpose | Trigger | Touches
 
 | Workflow | Purpose | Trigger | Touches |
 |---|---|---|---|
-| `deploy-supabase-production.yml` | Apply migrations to production. Requires a green `ci.yml` run on the release SHA, plus a completed backup no older than 26 h | P `main` on `.github/deploy-request.txt`; D. Main-only guard | **prod W** |
+| `deploy-supabase-production.yml` | Apply migrations to production. Requires a green `ci.yml` run on the release SHA | P `main` on `.github/deploy-request.txt`; D. Main-only guard | **prod W** |
 | `deploy-vercel-production.yml` | Deploy the frozen `RELEASE_SHA` to Vercel project `pintar40`, then write the origin into production Auth. Requires a green `ci.yml` run on that SHA. Never mints durable secrets | P `main` on `.github/vercel-request.txt`; D. Main-only guard | **prod W** (Vercel and Supabase Auth) |
 | `configure-supabase-auth.yml` | Production Auth configuration (sign-in boundary) | P `main` on `.github/auth-request.txt`; D. Main-only guard | **prod W** |
 | `configure-supabase-smtp.yml` | Production Auth custom SMTP | P `main` on `.github/smtp-request.txt`; D. Main-only guard | **prod W** |
 | `diagnose-vercel-origin.yml` | Forensics: what the production origin serves | P `main` on `.github/diagnose-request.txt`; D | prod R |
 | `check-front-door.yml` | Production sign-in page and its assets are served | P working branch (own file); D | prod R |
 | `production-watch.yml` | Hourly external watch on production; opens or closes an issue. **Off unless** var `PINTAR_PRODUCTION_WATCH` = `on` | S `17 * * * *`; D | prod R; GitHub issues W |
-| `escrow-durable-secrets.yml` | Escrow (or first mint) `CARD_PEPPER` and `CERT_SECRET_KEY_V1` outside Vercel | D. Environment `escrow` | **prod W** (Vercel env), S3 W |
-| `recover-durable-secret.yml` | Recover one durable secret from escrow into Vercel | D. Environment `production-recovery` | **prod W** |
+| (resilience workflows) | Status is held in the restricted repository. | | |
 
 **Staging: database, deploy and app origin**
 
@@ -145,20 +144,10 @@ Columns: Workflow | Purpose | Trigger | Touches
 
 **Backup and recovery (#150)**
 
-| Workflow | Purpose | Trigger | Touches |
-|---|---|---|---|
-| `backup-offsite.yml` | Nightly encrypted off-site backup. Gated by var `PINTAR_OFFSITE_BACKUP` | S `0 20 * * *`; D. Environment `backup` | prod R, staging R; S3 W; issues W |
-| `backup-credential.yml` | Set or revoke the `pintar_backup` database credential | D. Environment `backup`; input staging/production | **prod W** or **staging W** |
-| `staging-backup-path.yml` | Staging backup path check | D | staging R |
-| `recovery-facts.yml` | Backup configuration of both projects (GET only) | D | staging R; prod R |
-| `recovery-target.yml` | Is the recorded project the right one, and does it carry its settings? | D | staging R or prod R |
-| `restore-rehearsal.yml` | Restore staging's backup into an empty local stack | D | staging R |
-| `recovery-rehearsal.yml` | Runbook proven on a **copy** of staging (`…-DELETE-ME` project) | D. Environment `staging-recovery-drill` | copy W; staging R |
-| `restore-drill.yml` | Monthly restore drill. Gated by var `PINTAR_RECOVERY_DRILL` | S `41 21 1 * *`; D. Environment `staging-recovery-drill` | S3 R; staging data |
-| `key-possession-check.yml` | Quarterly custodian key check. Gated by var `PINTAR_POSSESSION_CHECK` | S `23 2 1 1,4,7,10 *`; D | none (encrypts only) |
+Status is held in the restricted repository.
 
 Notes:
-- The "Touches" column comes from each file's header comments, its secrets and its project references. The R/W split is **[verified from headers]** for the production rows, the `staging.yml` row and the read-only rows. It is **[unverified]** in detail for the backup and recovery rows: read each file's header before you dispatch one.
+- The "Touches" column comes from each file's header comments, its secrets and its project references. The R/W split is **[verified from headers]** for the production rows, the `staging.yml` row and the read-only rows.
 - The last production deploy runs were on **23 Sep 2026, from Bob's branch** `claude/quirky-meitner-a04smj`:
   - Vercel 35851746640;
   - Supabase 35845602075.
@@ -192,8 +181,7 @@ Two consequences:
 - **Workflow token.** Every workflow declares `contents: read`. The exceptions:
   - `ci.yml` job `reuse`: `actions: write`, to cancel its own run;
   - `actions-spend.yml`, `deploy-*`: `actions: read`;
-  - `backup-offsite.yml`, `production-watch.yml`: `issues: write`.
-- **GitHub environments** used: `backup`, `escrow`, `production-recovery`, `staging-recovery-drill`. Their protection rules could not be read through this session's proxy **[unverified]**. Ask the owner whether they require reviewers.
+- **GitHub environments:** Status is held in the restricted repository.
 - **What Codex needs on GitHub:**
   - write access to push branches and dispatch workflows;
   - admin, or the owner's help, to read or set repository **secrets**, **variables** and **environments**.
@@ -329,11 +317,7 @@ Notes:
 | `STAGING_DB_BACKUP_PASSWORD` | backup-offsite, backup-credential | `pintar_backup` role, staging |
 | `PRODUCTION_SUPABASE_STORAGE_S3_KEY_ID`, `PRODUCTION_SUPABASE_STORAGE_S3_SECRET` | backup-offsite | Production Storage through its S3 protocol (2 names) |
 | `STAGING_SUPABASE_STORAGE_S3_KEY_ID`, `STAGING_SUPABASE_STORAGE_S3_SECRET` | backup-offsite | Staging Storage through its S3 protocol (2 names) |
-| `AWS_BACKUP_WRITER_KEY_ID`, `AWS_BACKUP_WRITER_SECRET` | backup-offsite, escrow-durable-secrets | AWS S3 (ap-southeast-1, Object Lock; D-107 D1), writer (2 names) |
-| `AWS_BACKUP_READER_KEY_ID`, `AWS_BACKUP_READER_SECRET` | restore-drill, recovery-rehearsal, recover-durable-secret | AWS S3 reader ("C5") (2 names) |
-| `RECOVERY_PRIVATE_KEY`, `RECOVERY_KEY_PASSPHRASE` | recover-durable-secret (environment `production-recovery`) | OpenPGP recovery key for the durable-secret escrow (2 names) |
-| `STAGING_DRILL_PRIVATE_KEY` | restore-drill, recovery-rehearsal | R3, the staging-drill-only decryption key (D-107 D2) |
-| `REHEARSAL_SUPABASE_ACCESS_TOKEN`, `REHEARSAL_SUPABASE_DB_URL`, `REHEARSAL_STORAGE_S3_KEY_ID`, `REHEARSAL_STORAGE_S3_SECRET`, `REHEARSAL_VERCEL_BYPASS` | recovery-rehearsal | The throw-away staging copy for the O8 rehearsal (5 names) |
+| (backup and recovery secret names) | (see right) | Status is held in the restricted repository. |
 | `PINTAR_SMTP_PASSWORD` | staging, configure-supabase-smtp, check-smtp-secret, recovery-rehearsal, audit-identify-credentials | Password of the `noreply@` mailbox. It is written into Supabase Auth SMTP. The same mailbox serves staging and production (D-036) |
 | `GS_MAILBOX_PASSWORD` | staging-golden-school*, staging-journey-human, staging-platform-operator, phase1-mailbox-check, recovery-rehearsal | The Golden School test mailbox. Automation reads sign-in mail from it |
 
@@ -345,11 +329,7 @@ The rows above hold 26 distinct names. `audit-identify-credentials.yml` exists b
 |---|---|---|
 | `ACTIONS_DAILY_MINUTES_BUDGET` | actions-spend | Daily billed-minutes alarm threshold (default 600) |
 | `PINTAR_PRODUCTION_WATCH` | production-watch | `on` turns on the hourly watch |
-| `PINTAR_OFFSITE_BACKUP` | backup-offsite | Turns on the nightly backup |
-| `PINTAR_RECOVERY_DRILL` | restore-drill | Turns on the monthly drill |
-| `PINTAR_POSSESSION_CHECK` | key-possession-check | Turns on the quarterly check |
-| `PINTAR_BACKUP_BUCKET` | backup-offsite, escrow, recover, restore-drill, recovery-rehearsal | S3 bucket name |
-| `PINTAR_BACKUP_RECIPIENTS_STAGING` | backup-offsite | OpenPGP recipients for staging bundles |
+| (backup and recovery switches and names) | (see right) | Status is held in the restricted repository. |
 | `PINTAR_APP_URL` | configure-supabase-auth, deploy-vercel-production | Overrides the production origin (unset = `app.pintarselalu.com`) |
 | `PINTAR_CONFIGURE_AUTH` | configure-supabase-auth | Gate on the deploy workflow's Auth step |
 
@@ -410,5 +390,5 @@ Two kinds of name are not listed:
 2. **Supabase.** Your own personal access tokens, or a seat in the organization, for staging (`keijhmdtsgrfvnvocfvk`) and, only if the owner approves, production (`trtlvibiybwixfumjrrx`). Reading the production database needs explicit owner permission [facts]. The workflows' tokens stay as repository secrets. You do not need to see them to dispatch a workflow.
 3. **Vercel.** Team access to `pintar40-staging`, and to `pintar40` only if approved. A Vercel token only if you will run the CLI outside GitHub Actions.
 4. **SMTP.** The `noreply@pintarselalu.com` mailbox and the Golden School test mailbox belong to the owner. You do not need their passwords for local work: the selftest uses a Mailpit sink.
-5. **AWS (backups) and recovery keys.** These are held by the owner and custodians (D-107). Codex should not need them.
+5. **Backup and recovery access.** Status is held in the restricted repository. Codex should not need it.
 6. **CI allowance.** CI time is a budget the owner grants. See 06 §5. Do not dispatch CI or journeys until the owner confirms the allowance.
