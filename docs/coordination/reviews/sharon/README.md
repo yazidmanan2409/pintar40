@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **S2a rolling review** (running record, last sha at its top): pass 1 over ar79/s2a-konfigurasi to 5abeb3fe, partial: nothing blocking; one nit, two notes (narrow the alternations at the end; per-form classification before S2b) | S2A-ROLLING-REVIEW.md |
 | 2026-12-16 | **KB trim confirmed** on main 62911280 (PR #96 merged, pinned 73bed196): identifier grep zero on main; zero on my branch after f6260c69; three records re-read, nothing to change | KB-TRIM-r1-CONFIRMED-62911280.md |
 | 2026-12-16 | **L2 spec** for the builder (after S2a): close the message in call() keeping three contract tokens, readers use them, mulaiAsesmen validates penugasan, L1's allow-list emptied; **my L2 analysis corrected: the [tugas] finding is WITHDRAWN** (the ownership guard tugasSaya runs first) | L2-SPEC-ef43813b.md; L2-ANALYSIS-ef43813b.md |
 | 2026-12-16 | **S2a rulings addendum**: a checked closed-shape date, uuid or closed code may be in an address (the grant confirm steps stay as they are); free text never; staf kembali and kenaikan kn_d under the same test | S2A-RULINGS-ADDENDUM-ar79-s2a-konfigurasi.md |
