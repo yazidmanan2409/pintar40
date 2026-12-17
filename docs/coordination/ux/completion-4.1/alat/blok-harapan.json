@@ -124,6 +124,10 @@
   "laporan.belum_dapat_disimpulkan.blok": [
    "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.",
    "Figures are not shown here so that the result of a smaller part cannot be worked out from them."
+  ],
+  "hasil.tepat_dari": [
+   "{n} dari {m} soal dijawab tepat.",
+   "Questions answered correctly: {n} of {m}."
   ]
  },
  "sd": {
@@ -138,6 +142,10 @@
   "hasil.syarat.gerbang_belum_arti": [
    "Masih ada soal penting yang belum kamu jawab dengan tepat.",
    "An important question has not been answered correctly yet."
+  ],
+  "hasil.tepat_dari": [
+   "{n} dari {m} soal kamu jawab dengan tepat.",
+   "Questions answered correctly: {n} of {m}."
   ]
  }
 }
