@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #103 (governance 1b on a fresh branch, replaces #100): confidentiality PASS** @ 2447beca5 (one commit on main a177bcb1; the two files' blobs are identical to #100's reviewed head 40ff6dbc4) | 2447beca5 | PR103-GOVERNANCE-1B-CLEAN-CONFIDENTIALITY-2447beca.md |
 | 2026-12-17 | **Batches 1b, 2 and 6 after the merge of main (a177bcb10): confidentiality PASS stands at the merge heads** #100 @ 40ff6dbc4, #101 @ 9c7adad04, #102 @ b37704b5e (each PR's own diff against main unchanged; only #98's files came in) | merge heads | BATCH-MERGES-OF-MAIN-a177bcb1.md |
 | 2026-12-17 | **PR #102 (batch 6: Daisy's word records and lists, 9 files): confidentiality PASS** @ 402b0ec3a (886 added lines scanned; four JSON lists parse; nothing restricted or personal; advisory: a «Historical» label for lines later rulings changed) | 402b0ec3a | PR102-BATCH-6-CONFIDENTIALITY-402b0ec3.md |
 | 2026-12-17 | **PR #101 (batch 2: eight handover packs): confidentiality PASS once one Low redaction (C101-1) is applied** @ aacdfe5fc (all 257 added lines read; scans clean; one parenthesis in the reviewer's pack names objects whose grants a staging correction removed) | aacdfe5fc | PR101-BATCH-2-CONFIDENTIALITY-aacdfe5f.md |

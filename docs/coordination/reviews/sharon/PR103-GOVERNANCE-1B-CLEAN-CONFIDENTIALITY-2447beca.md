@@ -1,0 +1,5 @@
+# PR #103 (governance 1b, fresh branch; replaces #100): confidentiality PASS @ 2447beca5
+
+Given 09:23Z 17 Dec 2026. Head 2447beca550216380a728d67890dfd3100245490 (claude/governance-1b-clean), base main a177bcb10 (the current main); API: 1 commit, 2 files, +4251 −1, open.
+Checked by git: exactly ONE commit on main (2447beca5, parent a177bcb10, no intermediate version); its two files are the plan of record and ACTIVE-GOVERNANCE.md; the blob ids of both are IDENTICAL to those of #100's reviewed head 40ff6dbc4 (plan of record 2b4a9f75d2ee…, ACTIVE-GOVERNANCE ef20bf0f22a5…), which carries every redaction I required (C100-1 to C100-3) and passed; the commit message carries none of the removed material. So everything I read and passed on #100 is exactly what #103 would put on main.
+**Confidentiality PASS for #103 pinned to 2447beca5.** Bob pins the merge after CI and a fresh check; #100 then closes unmerged (its commits stay visible through the closed PR, as the owner has been told). Not a merge approval; lapses on any head or base move (if main moves, one plain merge of main needs only the same blob check).
