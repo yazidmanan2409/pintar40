@@ -95,7 +95,7 @@ async function ukurSemua(browser, alamat) {
     catat("D1-B02", w, kecil.length ? `D1-B02, ${kecil[0].t} px tall by ${kecil[0].l} wide («${kecil[0].nama}»), needs 44 by 44 (${kecil.length} of ${kotak.length} below)` : null, `${kotak.length} boxes, smallest ${Math.min(...kotak.map((k) => k.t))} px tall`);
     // B03: tab through every interactive element and measure its ring
     let potong = null, tanpaCincin = null, jumlah = 0;
-    await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    await page.evaluate(() => { if (document.activeElement) document.activeElement.blur(); window.scrollTo(0, 0); });
     for (let i = 0; i < kotak.length + 2; i++) {
       await page.keyboard.press("Tab");
       const kena = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; e.setAttribute("data-kena", "1"); return e.matches(":focus-visible"); });
