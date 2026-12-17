@@ -1,5 +1,7 @@
 # AR-D: Daisy's judgement of the walk's captures (7 Dec 2026, 03:30Z)
 
+> **Historical (written 7 Dec 2026); later rulings govern where they differ.**
+
 **Judged:** Z-UX's green run on `ar79/ar-d` **c95ab6f0** (ACCEPTED, 72 green / 0 red; `audit/79/tangkapan/c95ab6f0/ar-d-hijau`, 57 PNGs at 1280, 390, 320), read against ARD-KATA §1–§6 and §8, twice: as a word list, then as a first-time user (a teacher, a head of school, a Studio reviewer).
 **Not judged:** the link rows (the captures predate the link build: the rows are plain text), and the failed-read case (no capture). Words: `ard-harapan.json` against ar-d **99b77fe8** = 11 SAME, 1 BEDA (`menunggu.pimpinan.keputusan` EN must read «{n} management decisions waiting for you»), 0 BELUM.
 

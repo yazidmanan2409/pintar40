@@ -1,5 +1,7 @@
 # AR-D words: «Menunggu Anda» covers every decision a person owns (C-4) (Daisy, 2 Dec 2026)
 
+> **Historical (written 7 Dec 2026); later rulings govern where they differ.**
+
 **Scope:**
 - AUDIT-79-AR79-PLAN §3 AR-D: findings L-45, L-58, L-69 and L-83, plus R-2.
 - These words come before code. Read against `ar79/ar-c` `0be7d015` `hle.ts`.

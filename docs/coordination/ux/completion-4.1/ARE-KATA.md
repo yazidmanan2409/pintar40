@@ -1,5 +1,7 @@
 # AR-E words (Daisy, 7 Dec 2026): first item ARE-K01, the used-up not-passed end
 
+> **Historical (written 7 Dec 2026); later rulings govern where they differ.**
+
 **Placement:** Bob, 7 Dec 02:53Z: AR-E's first item, not AR-D, not AR-G (it is an untrue sentence to a learner, not polish). It gets its own red-first test and walk. No policy change, no time promise.
 **Found by:** Pete's independent review (w6 Sinta Maharani, SMP Sintetis Cendekia 8B, chapter «Persamaan Linear Satu Variabel», `batas_percobaan` 1, one attempt used, none requested or approved; main 2fb7a377). Classified by Daisy: the used-up end, not a defect in policy; the words are the defect.
 

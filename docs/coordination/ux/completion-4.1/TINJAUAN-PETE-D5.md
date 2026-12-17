@@ -1,5 +1,7 @@
 # Daisy's review of Pete's latest drawings and the vocabulary page (7 Dec 2026)
 
+> **Historical (written 7 Dec 2026); later rulings govern where they differ.**
+
 **Read:** `claude/hopeful-turing-43hvpr` at f4b49b69: `blok/blok-gambar.png` (the five blocks at 1280 and 390), the five block pages, `blok/00-kosakata.md`, concept 04 (leader, desktop and phone) and concept 01 (learner, five phone screens). Not read this round: concepts 02, 03, 05, 06, 07 (I reviewed 02, 03, 07 at 1cd5e0a6; any change since is unseen).
 **Order, as always:** words, accessibility, layout. Words and reads-aloud are mine; layout and visuals are Pete's. Evidence and privacy lines go to Sharon via Bob.
 **Overall:** the five block pages now carry my lines and my corrections, and the sheet draws them faithfully: the Kriteria row (neutral ink ring, no «!», no amber), the tally («5 dari 6 soal dijawab tepat.»), the dot strip («26 dari 28 sudah mengumpulkan»), the real-integer basis line («versi 3»), the used-up card, the sign-in labels. Nothing on the sheet is wrong in kind. Concept 04 is behind two decisions made after it was drawn (option A on the grid, Sharon's ARD2 rulings) and carries one sentence I think Sharon will refuse.

@@ -1,5 +1,7 @@
 # AR-D2: words for the /pimpinan class × topic grid, option A (Daisy, 7 Dec 2026; revised after Sharon's review)
 
+> **Historical (written 7 Dec 2026); later rulings govern where they differ.**
+
 **Status:** v2, ACCEPTED by Sharon (04:18Z), for the builder and Bob. v1 (3aa750d9) was reviewed by Sharon (`docs/coordination/reviews/sharon/CLASS-GRID-VERSION-RESPONSE.md`, 6a0f985a): accepted with five changes, all taken below. AR-D acceptance stays first.
 **Source of the facts:** the AR-D builder's read-only finding (03:57Z) and Sharon's response. Nothing here asks for behaviour beyond option A and her five changes.
 **Rule for every line:** one fact, one phrase; the grid already says what a cell is (`laporan.kisi.arti`). Every line below is **new (AR-D2)**: no existing key says it; each needs an ID and an EN string, and `alat/periksa-kata.py` runs on the final strings in both languages before they ship (I write `ard2-harapan.json` once the builder names the keys).
