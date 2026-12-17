@@ -24,6 +24,7 @@ body { background: var(--paper); padding: 20px; }
 .row b small { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .row .tidak { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
 .bar { position: relative; height: 6px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px var(--garis-kuat); margin-top: 6px; grid-column: 1 / -1; }
+.bar u { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 2px; background: var(--ink); }
 .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--teal); }
 .belum.stack { display: block; }
 .belum.stack .ukur { display: flex; gap: 4px; margin: 8px 0 2px; flex-wrap: wrap; }
@@ -49,6 +50,7 @@ body { background: var(--paper); padding: 20px; }
 <div id="out"></div>
 <script>
 const dots = (n, of, cls = "") => `<div class="dots" role="img" aria-label="${n} dari ${of}">` + Array.from({ length: of }, (_, i) => `<i class="titik ${i < n ? cls : "kosong"}"></i>`).join("") + `</div>`;
+const bar = (n, min) => `<div class="bar" role="img" aria-label="${n} murid; minimum ${min}" style="margin-top:8px"><i style="width:${Math.min(100, n / (2 * min) * 100)}%"></i><u></u></div>`;
 const note = (t) => `<div class="catatan-peninjau"><b>Catatan</b> · ${t}</div>`;
 const ID_DESC = "Belum dapat disimpulkan.";
 const F = {}; // name -> [html1280, html390]
@@ -58,7 +60,7 @@ const a1 = (w) => `
 <div class="label">Menunggu Anda</div><p class="dalam" style="font-size:14px">Tidak ada yang menunggu keputusan Anda.</p>
 <div class="label teal">Pimpinan · Yang didukung bukti</div>
 <div class="kalimat-utama">14 murid mengerjakan asesmen di sekolah ini.</div>
-<div>${dots(14, 14)}<div class="tally">14 dari 14 murid.</div></div>
+<div class="tally" style="margin-top:-8px">14 dari 14 murid yang terdaftar mengerjakan asesmen.</div>
 <div class="grp"><div class="label">Capaian kompetensi</div>
  <div class="row"><span>Menyebutkan organ pertama pencernaan.</span><b>90%<small> · 10 murid</small></b><div class="bar"><i style="width:90%"></i></div></div>
  <div class="row"><span>Menjelaskan fungsi lambung.</span><b>70%<small> · 10 murid</small></b><div class="bar"><i style="width:70%"></i></div></div>
@@ -96,9 +98,9 @@ const b1 = () => `
  </div></div>
 ${note("Titik pembeda ke-2, per Never line Sharon (17 Des). Kalimat «Belum ada murid yang mengerjakannya» hanya tampil karena pembaca ini adalah audiens angka partisipan sekolah, dan angka itu (kartu Murid, minimum 1) tergambar di halaman yang sama dan untuk periode yang sama. Bagi pembaca yang bukan audiensnya, seluruh blok ini hanya «Belum dapat disimpulkan.» tanpa angka, sama persis. Peran «Dekan» untuk kepala sekolah di dunia audit: untuk dikonfirmasi Z-UX.")}
 <div class="grp"><div class="label">Per kelas</div>
- <div class="kelas"><b>8A</b>${dots(0, 5)}<span class="s">Sekarang 0 murid; perlu 5.</span></div>
- <div class="kelas"><b>8B</b>${dots(0, 5)}<span class="s">Sekarang 0 murid; perlu 5.</span></div>
- <div class="kelas"><b>8C</b>${dots(0, 5)}<span class="s">Sekarang 0 murid; perlu 5.</span></div></div>
+ <div class="kelas"><b>8A</b><div>${bar(0, 5)}</div><span class="s">Sekarang 0 murid; perlu 5.</span></div>
+ <div class="kelas"><b>8B</b><div>${bar(0, 5)}</div><span class="s">Sekarang 0 murid; perlu 5.</span></div>
+ <div class="kelas"><b>8C</b><div>${bar(0, 5)}</div><span class="s">Sekarang 0 murid; perlu 5.</span></div></div>
 <div class="kaki"><div><b>Tanda —</b> berarti belum dapat disimpulkan.</div></div>
 <div class="dasar"><span><b>Dasar:</b> 0 murid di sekolah ini mengerjakan asesmen · dihitung 17 Des 2026 <span class="tag">Baru</span></span></div>`;
 F["b-pimpinan"] = [b1(), b1()];
@@ -117,7 +119,7 @@ ${note("Titik pembeda ke-2. Guru kelas ini adalah audiens angka partisipan kelas
 F["b-kelas"] = [b2(), b2()];
 
 // ---------- C1: withheld results on the leader page ----------
-const kls = (n, k, extra) => `<div class="kelas"><b>${n}</b>${dots(k, 5)}<span class="s">${extra}</span></div>`;
+const kls = (n, k, extra, showBar = true) => `<div class="kelas"><b>${n}</b>${showBar ? `<div>${bar(k, 5)}</div>` : `<span></span>`}<span class="s">${extra}</span></div>`;
 const c1 = () => `
 <div class="label teal">Pimpinan · Yang didukung bukti</div>
 <div class="grp"><div class="label">Kenaikan</div>
@@ -126,13 +128,13 @@ const c1 = () => `
  <div class="dasar" style="margin-top:8px"><span><b>Dasar:</b> 14 murid punya Pemetaan Awal dan Uji Penguasaan; ada kelas yang baru punya kurang dari 5 murid seperti itu.</span></div></div>
 <div class="grp"><div class="label">Soal wajib</div>
  <div class="belum stack" style="margin-top:4px"><p><b>${ID_DESC}</b> <span class="dalam">EN: Not enough evidence to say yet.</span></p>
-  <div class="ukur">${Array.from({ length: 10 }, (_, i) => `<i class="titik ${i < 1 ? "" : "kosong"}"></i>`).join("")}</div>
-  <p>Sekarang 1 murid; perlu 10. 27 hasil lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.</p></div></div>
-<div class="grp"><div class="label">Per kelas · diurutkan abjad, bukan peringkat</div>
- ${kls("5B", 0, "Belum ada angka")}${kls("8J", 0, "Belum ada angka")}${kls("8K", 1, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}
- ${kls("8P", 5, "Ada angka · 5 dari 5 murid")}${kls("8Q", 5, "Ada angka · 5 dari 5 murid")}${kls("8R", 1, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}${kls("9A", 3, "Sudah ada yang mengerjakan; belum dapat ditampilkan")}
+  ${bar(1, 10)}
+  <p style="margin-top:6px">Sekarang 1 murid; perlu 10. 27 hasil lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.</p></div></div>
+<div class="grp"><div class="label">Per kelas · diurutkan abjad, bukan peringkat · batang: 0 sampai dua kali minimum, garis tegak = minimum</div>
+ ${kls("5B", 0, "Sekarang 0 murid; perlu 5.")}${kls("8J", 0, "Sekarang 0 murid; perlu 5.")}${kls("8K", 1, "Sekarang 1 murid; perlu 5.")}
+ ${kls("8P", 0, "Ada angka.", false)}${kls("8Q", 0, "Ada angka.", false)}${kls("8R", 1, "Sekarang 1 murid; perlu 5.")}${kls("9A", 3, "Sekarang 3 murid; perlu 5.")}
 </div>
-${note("Titik pembeda ke-2. Hari ini halaman ini sudah membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1, 3 murid). Di tata bahasa pembedaan itu hanya tampil bila pembaca berwenang mengetahuinya untuk kelompok dan periode yang sama; selebihnya semua baris itu satu keadaan, «Belum dapat disimpulkan.», tanpa angka. Kelas di luar lingkup pembaca tidak tampil sama sekali (kepala departemen IPA hanya melihat 8P, 8Q, 8R).")}
+${note("Titik pembeda ke-2. Hari ini halaman ini sudah membedakan «Belum ada angka» (0 murid) dari «Sudah ada yang mengerjakan» (1, 3 murid). Di tata bahasa pembedaan itu hanya tampil bila pembaca berwenang mengetahuinya untuk kelompok dan periode yang sama; tanpa titik di halaman pimpinan (hanya guru kelas yang membaca titik); selebihnya semua baris itu satu keadaan, «Belum dapat disimpulkan.», tanpa angka. Kelas di luar lingkup pembaca tidak tampil sama sekali (kepala departemen IPA hanya melihat 8P, 8Q, 8R).")}
 <div class="kaki"><div><b>Dasar angka*</b> Dihitung per kelas, tidak dijumlahkan antarkelas. Dihitung 17 Des 2026.</div></div>`;
 F["c-pimpinan"] = [c1(), c1()];
 
@@ -155,7 +157,7 @@ F["c-kelas"] = [c2(), c2()];
 const pa = (kelas, n, tot) => `
 <div class="label teal">Ringkasan kelas · ${kelas} · TA 2026/2027 · pembaca: Dekan</div>
 <h2>Belum dapat disimpulkan. Belum cukup bukti untuk menyimpulkan apa pun tentang ${kelas}.</h2>
-<div><b style="font-size:15px">${n} dari ${tot} murid mengerjakan Uji Penguasaan.</b>${dots(n, tot)}<div class="tally">Angka partisipan kelas.</div></div>
+<div><b style="font-size:15px">${n} dari ${tot} murid mengerjakan Uji Penguasaan.</b><div class="tally">Angka partisipan kelas; tanpa titik (titik hanya untuk guru kelas).</div></div>
 <div class="belum stack"><p><b>${ID_DESC}</b> ${n === 0 ? "Belum ada murid yang mengerjakannya." : ""} <span class="dalam">EN: Not enough evidence to say yet.${n === 0 ? " No student has taken it yet." : ""}</span></p>
  <p>Sekarang ${n} murid; perlu 5. Enam bagian, satu keadaan.</p></div>
 ${note("Beda dengan kelas lain hanya angka partisipan dan kalimatnya (dan kalimat «Belum ada murid…» bila 0). Hari ini kedua halaman berbeda di banyak kalimat lain.")}`;

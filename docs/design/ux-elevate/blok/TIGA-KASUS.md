@@ -6,6 +6,8 @@ Each image: **left = the product as it runs today** on the local stack (audit wo
 
 Revised 17 Dec after two records arrived: Daisy's final keys (record lane-daisy @ 4f2eef68, BLOK-DAISY §G.7 to G.9: the phrase, then the progress line «Sekarang N murid; perlu M.», or for a class the phrase then today's sentence) and Sharon's Never line for decision 2 (record e731eab2). The drawings now use that wording, and a fourth pair of images shows the two reader types she asked for.
 
+Corrected 17 Dec on Sharon's item 1 («no dots on any leader page», record 1edea684): every dot strip is removed from the leader pages and from the Dekan's class view. Where a count is allowed the drawing uses the participation sentence and a thin bar with a threshold mark (bar runs from 0 to twice the minimum, the tick is the minimum); a class with figures and no count shows «Ada angka.» only. The counts on the per-class rows are the «Sekarang N murid; perlu 5» lines that today's topic grid already prints; the earlier «0 dari 5 murid» wording is gone, because 5 is the minimum, not a class size. Dots remain only where the educator reads their own class (class 8A and 8K views).
+
 Owner decisions applied: (1) insufficient evidence reads **«Belum dapat disimpulkan»** (EN «Not enough evidence to say yet.»); (2) «nobody has sat» is told apart from «too few» only where the leader is already authorised to know it for the same group and period; the blue «Catatan» in each drawing marks where, pending Sharon's condition; (3) suggestions and «Lewati» stay in 4.5.
 
 | Case | Screen | 1280 | 390 |
