@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **S2a (PR #105) FINAL, round 2** @ 5e112351a (ci 50033301753 `success` 11:20:29Z, 19/19, selftest 1869 passed 0 failed; journeys 50034194745 `success` 11:16:26Z; base = main d2b1a2bc; empty diffs on guarded paths; no migration so no S8; Daisy and Z-UX gates are theirs) | 5e112351a | `S2A-FINAL-r2-5e112351.md` |
 | 2026-12-17 | **PR #108 (records, replaces #106): confidentiality PASS** @ d8834805c (one commit on main d2b1a2bc; only the two asked lines differ from the head read on #106; C106-1 met) | d8834805c | `PR108-RECORDS-3-CONFIDENTIALITY-d8834805.md` |
 | 2026-12-17 | **PR #106 (records, claude/bob-records-2): confidentiality NOT YET PASS** @ 81de3ae9e (one change asked, C106-1: two sentences in the 09:20Z and 09:24Z entries say more than the rule needs; wording sent by message; rest clean) | 81de3ae9e | `PR106-RECORDS-2-CONFIDENTIALITY-81de3ae9.md` |
 | 2026-12-17 | **PR #105 (S2a) freeze read r1: NOT FINAL** @ f34ade215 (CI run 50019969757 `failure` 10:15:58Z: selftest contract 1865 passed, 3 failed: D168-B1-6, W217-SKALA-01, A2B-B2K; main green; journeys 50021082090 `success`; condition 4 empty; my three conditions on 4cecf5cb met) | f34ade215 | `S2A-FREEZE-r1-f34ade21.md` |
