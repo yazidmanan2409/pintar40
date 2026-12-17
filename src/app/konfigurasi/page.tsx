@@ -1075,9 +1075,9 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                             {sl("config.ketuntasan.tombol")}<span className="pin-sr"> · {p.title}</span>
                           </Link>
                         ) : (
-                        <FormAksi aksi={tetapkanBatasAction} awalan={`batas-${p.course_id}`} id={`batas-${p.course_id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${sl("config.ketuntasan.tombol")} · ${p.title}`}
+                        <FormAksi aksi={tetapkanBatasAction} awalan={`batas-${p.course_id}`} id={`form-batas-${p.course_id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${sl("config.ketuntasan.tombol")} · ${p.title}`}
                           hasil={sp.ubah === p.course_id ? hasilBidang(sp, "ketuntasan", ["persen", "alasan"], sl) : null}>
-                          <SimpanIsian form={`batas-${p.course_id}`} ditolak={sp.hasil === "gagal" && sp.bagian === "ketuntasan" && sp.ubah === p.course_id} pemilik={pemilik} />
+                          <SimpanIsian form={`form-batas-${p.course_id}`} ditolak={sp.hasil === "gagal" && sp.bagian === "ketuntasan" && sp.ubah === p.course_id} pemilik={pemilik} />
                           <input type="hidden" name="sekolah" value={sekolahStruktur.id} />
                           <input type="hidden" name="pelajaran" value={p.course_id} />
                           <TeksAksi nama="persen" label={sl("config.ketuntasan.nilai")} kelasLabel={label} kelas={`${field} w-24`} type="number" inputMode="numeric" min={1} step={1} required awal={p.percent === null ? "" : String(p.percent)} />

@@ -220,6 +220,20 @@ export function petaPemasangan(root: string, pulih: readonly string[]): Record<s
   return hasil;
 }
 
+/** a SimpanIsian form key that is also the id of another element of the same file: document.getElementById returns the FIRST, which is not the form, and nothing is kept or restored (Z-UX's walk of the pass mark) */
+export function idGanda(berkas: Record<string, string>): string[] {
+  const salah: string[] = [];
+  for (const [f, t] of Object.entries(berkas)) {
+    const kunci = new Set([...t.matchAll(/<SimpanIsian\s+form=(\{`[^`]*`\}|"[^"]*")/g)].map((m) => m[1]!));
+    if (kunci.size === 0) continue;
+    for (const m of t.matchAll(/<(\w+)\b[^<>]*?\bid=(\{`[^`]*`\}|"[^"]*")/g)) {
+      // KonfirmasiBahaya takes an id only as the base of its question's id («<id>-tanya»), never as an element's own id
+      if (kunci.has(m[2]!) && m[1] !== "FormAksi" && m[1] !== "form" && m[1] !== "KonfirmasiBahaya") salah.push(`${f}: a <${m[1]}> has the id ${m[2]}, which is a SimpanIsian form key`);
+    }
+  }
+  return salah;
+}
+
 const medan = (): Bidang[] => [
   { name: "alasan", type: "text", value: "isi alasan" },
   { name: "item", type: "hidden", value: "i-1" },
@@ -325,6 +339,31 @@ export const s2aPulihTests: SelfTest[] = [
       const tanpa = { ...nyata }; delete tanpa[acuan];
       c.expect(beda(tanpa).length > 0, "plant not caught: a listed mount that is gone");
       return c.verdict("reads the source of every .tsx file under src and lists each SimpanIsian mount (the file, the number of mounts, the eligible field names that file draws): it is exactly the list in the test, so a new mount, a second mount, a new eligible name in a mounting file, or a listed mount that is gone is red until it is listed; four plants are each red");
+    },
+  },
+  {
+    id: "S2A-B04",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const berkas: Record<string, string> = {};
+      const jalan = (d: string) => {
+        for (const n of readdirSync(join(repoRoot, d))) {
+          const p = `${d}/${n}`;
+          if (statSync(join(repoRoot, p)).isDirectory()) jalan(p); else if (n.endsWith(".tsx")) berkas[p] = readFileSync(join(repoRoot, p), "utf8");
+        }
+      };
+      jalan("src");
+      const nyata = idGanda(berkas);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      const konf = "src/app/konfigurasi/page.tsx";
+      const asli = berkas[konf]!;
+      const kunci = /<SimpanIsian form=(\{`[^`]*`\})/.exec(asli)?.[1];
+      if (!kunci) throw new Error("PLANT_MISSED: no SimpanIsian form key in the Konfigurasi page");
+      c.expect(idGanda({ [konf]: `${asli}\n<li id=${kunci}>x</li>` }).length > 0, "plant not caught: a list row with the id of a SimpanIsian form");
+      c.expect(idGanda({ [konf]: `${asli}\n<KonfirmasiBahaya id=${kunci} />` }).length === 0, "the control: KonfirmasiBahaya's id is only the base of its question's id");
+      return c.verdict("reads the source of every .tsx file under src: no element other than the form itself carries the id that its SimpanIsian is given as the form key (document.getElementById would return the first element, which is not a form, and nothing would be kept or restored); a plant (a list row with a form's key as its id) is red and KonfirmasiBahaya's id, which is only the base of its question's id, is the control");
     },
   },
 ];
