@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **PR #108 (records, replaces #106): confidentiality PASS** @ d8834805c (one commit on main d2b1a2bc; only the two asked lines differ from the head read on #106; C106-1 met) | d8834805c | `PR108-RECORDS-3-CONFIDENTIALITY-d8834805.md` |
 | 2026-12-17 | **PR #106 (records, claude/bob-records-2): confidentiality NOT YET PASS** @ 81de3ae9e (one change asked, C106-1: two sentences in the 09:20Z and 09:24Z entries say more than the rule needs; wording sent by message; rest clean) | 81de3ae9e | `PR106-RECORDS-2-CONFIDENTIALITY-81de3ae9.md` |
 | 2026-12-17 | **PR #105 (S2a) freeze read r1: NOT FINAL** @ f34ade215 (CI run 50019969757 `failure` 10:15:58Z: selftest contract 1865 passed, 3 failed: D168-B1-6, W217-SKALA-01, A2B-B2K; main green; journeys 50021082090 `success`; condition 4 empty; my three conditions on 4cecf5cb met) | f34ade215 | `S2A-FREEZE-r1-f34ade21.md` |
 | 2026-12-17 | **PR #104 (batch 2 on a fresh branch, replaces #101): confidentiality PASS** @ 86d1870cf (one commit on main a177bcb1; the eight files' blobs are identical to #101's reviewed head 1f75a7a23) | 86d1870cf | PR104-BATCH-2-CLEAN-CONFIDENTIALITY-86d1870c.md |
