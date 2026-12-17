@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-17 | **The three cases @ 4cb873a73: the d-pembaca change (class participants figure back in the Dekan's class view) NOT accepted; the PASS stays at 21b78fefc** (item 2 and Bob's operating rule) | 4cb873a73 | TIGA-KASUS-NEVER-CHECK-4cb873a7.md |
 | 2026-12-17 | **The three live cases vs the «Never» lines: PASS** @ 21b78fefc (F1 to F4 closed; F3 per Bob's ruling: subgroup figures the phrase alone; open point 1 answered live; carried to builds: F5, the NilaiLaporan fixes, the block 03 item 7 two-render test) | 21b78fefc | TIGA-KASUS-NEVER-PASS-21b78fef.md |
 | 2026-12-17 | **D1 spec re-read** @ 87c82a5ff: S1 to S6 all written in; acceptable to hand to Second Eye | 87c82a5ff | D1-SPEC-REVIEW-87c82a5f.md |
 | 2026-12-17 | **PR #98 (the design text) confidentiality: PASS** @ 691d0e494 (diff a4bd135d..691d0e494 only: pointers and strike-throughs in blocks 03 and 04; names confirmed invented) | 691d0e494 | PR98-CONFIDENTIALITY-PASS-691d0e49.md |
