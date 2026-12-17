@@ -230,8 +230,12 @@ export const guardUnitTests: SelfTest[] = [
       tolak("one suite row that is not ok", lain.periksaBaris(1, 187), /1 of 187 row\(s\) is not ok/);
       c.expect(lain.periksaBaris(0, 187).length === 0, "the control: no row failing is accepted");
       const sdb = readFileSync(join(repoRoot, "scripts/dev/selftest-db.mjs"), "utf8");
-      c.expect(/periksaBaris\(/.test(sdb) && /filter \(where not ok\)/.test(sdb), "selftest-db.mjs does not count the rows that are not ok and hand them to periksaBaris");
+      c.expect(/periksaBaris\(/.test(sdb) && /filter \(where ok is not true\)/.test(sdb), "selftest-db.mjs does not count the rows that are not ok and hand them to periksaBaris");
       c.expect(!/periksaBaris\(/.test(sdb.replace(/periksaBaris\(/g, "dilewati(")), "plant not caught: the call removed from selftest-db.mjs");
+      // Sharon's nit: a row whose ok is NULL is neither «ok» nor counted by «not ok»; it must be a failure too
+      const sdbNull = sdb.replace("filter (where ok is not true)", "filter (where not ok)");
+      c.expect(sdbNull !== sdb && !/filter \(where ok is not true\)/.test(sdbNull), "plant not caught: the count taken back to «where not ok» (a NULL row would pass)");
+      c.expect(!/count\(\*\) filter \(where not ok\)/.test(sdb), "selftest-db.mjs counts failures with «where not ok»: a row whose ok is NULL is not counted");
       // G3: what CI enforces and what only a local run does, said in the output of both
       c.expect(/CI enforces/.test(sdb) && /local/.test(sdb), "selftest-db.mjs does not say in its output that CI does not run selftest:db");
       const fl = readFileSync(join(repoRoot, "selftest/floor.ts"), "utf8");

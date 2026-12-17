@@ -22,7 +22,7 @@ for (const f of readdirSync(join(repo, "selftest/db")).filter((n) => /^fable0.*\
 const table = psql(["-c", SUITES]);
 process.stdout.write(table.stdout ?? "");
 if (table.status !== 0) process.exit(1);
-const n = psql(["-Atq", "-F", "|", "-c", `select count(*) filter (where not ok), count(*) from (${SUITES}) s(a, b, ok, d)`]);
+const n = psql(["-Atq", "-F", "|", "-c", `select count(*) filter (where ok is not true), count(*) from (${SUITES}) s(a, b, ok, d)`]);
 const [gagal, jumlah] = (n.stdout ?? "").trim().split("|").map(Number);
 if (process.argv.includes("--tulis")) {
   const path = join(repo, "selftest/floor.json");
