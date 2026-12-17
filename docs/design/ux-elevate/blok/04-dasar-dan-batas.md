@@ -34,7 +34,7 @@
 - **320.** `[browser]` The footer columns stack, with no horizontal overflow.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a, updated for option A and the footer rulings, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a updated for option A and the footer rulings; **item 9 added from BLOCKS-NEVER-LINES-V1.md, record cb47a94c; file last changed at 8759f053 on her branch, 17 Dec**; copied verbatim)*
 
 Daisy's nevers confirmed: the version prints the real integer (assessment_definitions.version), never «1.0.0»; no bare date; the limits beside any list of names.
 Never:
@@ -46,6 +46,7 @@ Never:
 6. **A comparison drawn as a ranking** («Perbandingan angkatan» is a neutral link to the existing page, year order, never best/worst).
 7. **A cell's date as a header or class-wide range** (dates belong to each figure, per cell, with their label «selesai»); and **a «not shown» line that names a signal the same page counts or links** (concept 04's «Yang tidak tampil», concept 02's «ditinjau Kepala departemen» were refused: LEADER-FOOTER-RULINGS.md). A «not shown» line is static and true for every reader of that page.
 8. **The sentence «tercatat» about opening a learner's record** may appear only where the reader can open one (head of department, dean), static, and never with anything read back from the audit log (LEADER-FOOTER-RULINGS.md).
+9. **[v1, 17 Dec, R-3]** **A figure, a threshold or a withheld reason that moves** when an empty section's method text is shortened: only the method paragraph of an EMPTY section may go; the method text of a populated section stays. The before-and-after test (the figures, the thresholds and the withheld reasons equal, section by section) is the proof.
 
 ## Built from
 *(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*

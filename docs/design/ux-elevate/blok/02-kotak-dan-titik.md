@@ -40,7 +40,7 @@
 - **320.** `[browser]` The squares wrap and the strip never scrolls sideways.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim; her v1 record cb47a94c says these lines stand as written, read 17 Dec)*
 
 Daisy's nevers confirmed: dots never on a leader's page; fill from the left; a dot never named.
 Never:

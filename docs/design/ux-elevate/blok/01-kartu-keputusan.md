@@ -47,7 +47,7 @@
 - **One card name per meaning.** `[unit]` The card's label comes from one of three values («Menunggu Anda», «Layak dikerjakan lebih dulu», «Langkah berikutnya»). A page cannot pass in its own label.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim; her v1 record cb47a94c says these lines stand as written, read 17 Dec)*
 
 Daisy's nevers confirmed: a waiting decision before any suggestion; «PINTAR mengusulkan, manusia memutuskan» never under «Menunggu Anda» rows; the empty line only after a successful empty read.
 Never:

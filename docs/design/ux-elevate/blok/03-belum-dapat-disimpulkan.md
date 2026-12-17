@@ -40,12 +40,12 @@
 - **320.** `[browser]` The meter and the sentence stack, with no horizontal overflow.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a, updated for option A and the footer rulings, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a updated for option A and the footer rulings; **item 2 re-pulled from BLOCKS-NEVER-LINES-V1.md, record cb47a94c; file last changed at 8759f053 on her branch, 17 Dec**; copied verbatim)*
 
 Daisy's nevers confirmed: no estimate, no percent for a withheld figure; the numbers also in words. Daisy's table of levels is consistent with 1edea684 and COMPARABLE-CELLS-RULE.md.
 Never:
 1. **A value, estimate, range, direction or band** for a withheld figure, and never a zero or «tidak ada» in its place.
-2. **A number below the class minimum on a leader's page.** The educator's own class may keep «3 dari 5» as today.
+2. **A number below the class minimum on a leader's page.** The educator's own class may keep «3 dari 5» as today. **[v1, 17 Dec; AMENDMENT to ruling 1edea684 item 2, accepted by Bob, record RULING-1EDEA684-ITEM2-AMENDMENT.md]** The school's own total («Sekarang N murid; perlu M») may stand beside a withheld school-level figure **only where the participants figure on the same page already shows N to this reader; the whole of the reader's scope only; never a class or a part of the school.**
 3. **A not-permitted figure in this state.** A figure the reader may not see is absent, with no gap, no count of what is hidden, no greyed column, no named out-of-scope class. This state is only for figures the reader may see and that lack evidence.
 4. ~~**«versi lain» with a figure or a value from the other version.** It is a state of a class inside the reader's scope; it never disguises not-permitted.~~ **Superseded (option A, AR-D2, 7 Dec 2026 ~05:30Z):** «versi lain» is retired. A cell whose figure would mix tests reads **«Lebih dari satu tes»**, with no figure, no percent, no count of tests or learners, no tint and no ordering; it appears only for a cell at or above the minimum (below it the cell is the existing dash, whatever stands behind it). A class on a different test or version reads «Tes A · versi n · selesai {tanggal}»; it never disguises not-permitted.
 5. ~~**A cell mixing sittings of two versions,** or two classes on different versions presented as comparable.~~ **Superseded (same):** never a cell mixing sittings of two tests (the figure is withheld once, in the calculator, on every surface); never two classes on different tests or versions presented as comparable: the row says «tidak dibandingkan», the letters (Tes A, Tes B) are the page's and apply to that row only, a date is on every figure, and **no class-wide date or version total** is drawn (a header range included).
