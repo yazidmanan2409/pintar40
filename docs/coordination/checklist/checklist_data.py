@@ -255,7 +255,7 @@ RELEASE = [
                "the (i) sends. "
                "Production settings change only at Gate 8, with Yazid's approval (D-039).", "P0", "NOT VERIFIED: Yazid, in the Supabase dashboard (against the 24 Sep wording)."),
     ("REL-09", "Before the first production class card or certificate is issued, the intended production CARD_PEPPER and CERT_SECRET_KEY_V1 "
-               "are set and verified offline recovery copies exist (D-066). CARD_PEPPER is never changed once cards exist, except through an "
+               "are set (D-066). CARD_PEPPER is never changed once cards exist, except through an "
                "explicit reissuance procedure; when a newer certificate key version is introduced, the earlier versions' verification material "
                "is kept.", "P0", "NOT VERIFIED: Yazid."),
     ("REL-10", "A rollback point is recorded and the release is logged in RELEASES.md.", "P0", "PASS for 5b5b68d (rollback c358f58)."),
@@ -298,7 +298,7 @@ CHANGES_FROM_DRAFT = [
     "Routes and landings corrected to the product as built and to D-010 (/belajar, /mengajar, /pimpinan, /konfigurasi); the non-existent /kelas and /sekolah routes are removed.",
     "Every check now has a Gate (P0 blocks go-live; P1 needs a fix or Yazid's written acceptance; P2 after go-live), a How (AUTO / RUN / PROD / CODE) and a Baseline status with its evidence and ticket.",
     "New checks: STU-20 language; PUB-07 unknown page; U-ERR error pages; the D-009 sign-out rules (this device only, 60-minute idle for class cards); D-020 first names; the release-day checks REL-01…12.",
-    "New section: release-day production checks (read-only), including the Supabase settings and secret custody only Yazid can confirm.",
+    "New section: release-day production checks (read-only), including the Supabase settings only Yazid can confirm.",
     "Rule added: never create test data in production; pre-release runs use a production-like copy (D-013, D-017).",
     "The known-findings list now maps each finding to its ticket and current state.",
     "New section: capacity (D-031), 150 schools and 60,000 students, with load levels L1–L5 that gate onboarding.",
@@ -1351,10 +1351,8 @@ CURRENT.update({
                "staging read them back on 6 Oct (staging.yml run 37437241796: codes 6 digits valid 10 minutes, the password policy, the "
                "leaked-password check); Gate 3 cards were made and signed in (GS-07, GS-12, GS-21). (iii) DAISY-20's emails landed. "
                "Open: Gate 8's production settings and production's SMTP password (Yazid, D-039)."),
-    "REL-09": ("NOT VERIFIED: Yazid, before the first production card or certificate (D-066). Since D-107 D8 the recovery copy is "
-               "the dual-recipient encrypted escrow (R1 and R2, two custodians who have each proven possession, D-109(c)), never a sealed "
-               "offline plaintext copy; the row's wording predates that ruling. Built and proven on stand-ins (#150 B5: DR-S01 to "
-               "DR-S03, DR-S10); waiting for O3, O4, R2 and O7. The deploy never silently replaces either secret (G5). Production "
+    "REL-09": ("NOT VERIFIED: Yazid, before the first production card or certificate (D-066). Operational resilience: Status is held in "
+               "the restricted repository. The deploy never silently replaces either secret (G5). Production "
                "has 0 cards."),
     "REL-12": ("N/A until the release. Before it, human acceptance on staging (charter Phase 6): Dr Gladys walks Sekolah Demo PINTAR "
                "on 7 Oct under D-117 (freeze, no coaching, findings reviewed before any change). No journey is HUMAN-ACCEPTED yet."),
@@ -1412,7 +1410,7 @@ NOW["evidence"] = NOW["evidence"].replace(
     "(declared in the walk; a bypass under the evidence model; it maps to no inventory line) (C1 run 37431278133; ")
 CHANGES_V21.append("6 Oct (v2.7): status pinned to the Dr Gladys walkthrough specimen 12b480b (application code = 3a7501b, CI "
                    "37430770665; staging machine-read GREEN, run 37438389611) and to the full Golden School walk of Sekolah Demo PINTAR "
-                   "(GS-01 to GS-21, 41 of 41 PASS). Evidence refreshed on X-09, DEA-05, ADM-18 and REL-08; REL-09 read against D-107 D8 (escrow, not an offline plaintext copy); REL-12 notes Phase 6. The findings list (§14) brought up to date "
+                   "(GS-01 to GS-21, 41 of 41 PASS). Evidence refreshed on X-09, DEA-05, ADM-18 and REL-08; REL-12 notes Phase 6. The findings list (§14) brought up to date "
                    "(B4–B6, M5, M7, M9, Capacity) and the certificate-number conflict added; CAP-01's stale reason replaced. STU-01, STU-19, REL-01 and REL-03 brought to current "
                    "evidence; ADM-19 PASS → PARTIAL (its evidence was the class move, not the transfer it checks; P2). P0 PASS stays 77 of 84. From 6 Oct evening the application is frozen for the walkthrough (D-117).")
 
@@ -1428,7 +1426,7 @@ NOW.update({
                  "Golden School walks of «Sekolah Uji B8 1105» on main 38d7e701 (5 Nov), all green: GS-01 to GS-21 (runs 42037667705, "
                  "42043970344, 42046058740, 42049795788), administration 42054817245, Studio and Uji Cepat 42057142327, Batch 5 "
                  "42059820670, accessibility 42062130434. The existing-staff transition J2.7 (run 42163941604, 15/15, main 12d357ce); "
-                 "the restore rehearsal from main (run 42174482669, launch readiness 24/24); U-PERF journeys 42174494519 and 42192239336; "
+                 "U-PERF journeys 42174494519 and 42192239336; "
                  "the 50-learner test 42110164855. Ledger: docs/completion-4.0/batch-8/evidence/w69-bukti-pemeriksaan.md."),
 })
 CURRENT.update({
@@ -1460,7 +1458,7 @@ VERDICT_NOW = ("NO-GO. What stands, by kind: capacity and responsiveness (U-PERF
                "regional evidence not provided, owner 6 Nov; CAP-01 and the 1,000 cohort not run; CAP-08 production's tier, F-15); "
                "two screen-reader device runs (NVDA, TalkBack: a person with the devices); real assessment content (K6: residency, "
                "the owner after counsel, and E-K6-2); the release-day rows and Gate 6 (docs/completion-4.0/batch-9/RELEASE-EVIDENCE-PACK.md: "
-               "the production baseline and rehearsed upgrade W9.10, mail by received headers W9.13, DNS, support, backup escrow, "
+               "the production baseline and rehearsed upgrade W9.10, mail by received headers W9.13, DNS, support, an operational resilience step, "
                "counsel F-16); and human acceptance.")
 CHANGES_V21.append("6 Nov (v2.8): status moved to main 4d325a33 on staging (P-1, P-2, P-3). Rows marked only with staging evidence (W6.9): "
                    "U-PERF PASS → FAIL by little (the v2.4 PASS was the lesson page's save loop; on 6 Nov the staging journey measures a 2.5–3.2 s first screen; clicks and saves under 3 s), CAP-02 FAIL at 50 (save p95 1,828 ms; "

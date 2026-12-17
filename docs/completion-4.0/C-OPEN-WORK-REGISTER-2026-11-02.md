@@ -154,10 +154,10 @@ Status per screen: the design reconciliation found **J2, J5 and J6 not applied**
 | W9.2 | Staging session-pooler host/port/user (pre-O3) | D-111(c) | Y | now | BLOCKED — OWNER DECISION |
 | W9.3 | Compute tier chosen (Q2) on the first-deployment size (Q3); L1 rerun at that tier (CAP-02, CAP-07, CAP-08) | D-089; R.4 | Y then E | 9 | BLOCKED — OWNER DECISION |
 | W9.4 | Auth IP forwarding and key; CAP-01 burst | D-092(c), A8 | Y then E | 9 | BLOCKED — OWNER DECISION |
-| W9.5 | **#150 B4/B9**: off-platform backup on real infrastructure (O3 AWS S3 Singapore with Object Lock, O5 Storage keys, O6 C2); a green run, a planted red, a drill 24/24 | D-106(b)(g), D-107 | Y + X then E | 9 | BLOCKED — EXTERNAL DEPENDENCY |
+| W9.5 | **#150 B4/B9**: operational resilience step. Status is held in the restricted repository. | D-106(b)(g), D-107 | Y + X then E | 9 | Status is held in the restricted repository. |
 | W9.6 | **#150 B5**: escrow to R1 + R2, separate custodians, possession proofs | D-109(c) | Y | 9 | BLOCKED — OWNER DECISION |
 | W9.7 | **#150 B6**: second administrators on every account; offline recovery codes | D-106(d) | Y | 9 | BLOCKED — OWNER DECISION |
-| W9.8 | **#150 B7**: production watch on (O10) | D-106 | Y at release | 10 | NOT STARTED |
+| W9.8 | **#150 B7**: Status is held in the restricted repository. | D-106 | Y at release | 10 | Status is held in the restricted repository. |
 | W9.9 | **#150 B8**: configuration reconstruction rehearsal (O8, billable restore) | D-106(f), D-111(g) | Y + E | 9 | IMPLEMENTED — NOT VERIFIED |
 | W9.10 | **Production upgrade rehearsal** 111 → 177+ on a scratch copy of production (P1, CR-68); production DB read for the first time (with permission); the order of migration 162 (F-5) | P1; Q15 | Y + E | 9 | NOT STARTED |
 | W9.11 | **Legal gate**: UU PDP, PSE registration, controller/processor, retention, parental consent; content rights (Q5); AI-tooling policy (Q6); commercial answers (Q19); privacy line on backup retention (O11) | D-117(m), CR-74 | Y + X (counsel) | 9 | BLOCKED — EXTERNAL DEPENDENCY |
