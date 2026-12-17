@@ -41,7 +41,7 @@
 | **R-2, retention and deletion** (with backups and a restore that resurrects deleted data), and legal items PR-1 and PR-19 | D | owner with counsel | register; ACTIVE-GOVERNANCE §7 |
 | **The four operating procedures** (access, maintenance, alerting, incident response) | D | owner | [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md) |
 | **Recovery rehearsal items** (restore of files, settings and secrets; point-in-time recovery) | D / F | owner, Sharon | the register rows PR-7 to PR-9 |
-| **The restricted repository (KB-A)** is approved and not created | D | owner creates, Sharon maintains | ACTIVE-GOVERNANCE §7 |
+| ~~**The restricted repository (KB-A)** is approved and not created~~ Created 17 Dec by the owner; first records transferred and verified | D | owner, Sharon | ACTIVE-GOVERNANCE §7 |
 | **Setup from zero re-run green by a fresh reader** on the closing commit | F | Pete with a fresh reader; Bob observes | [COLD-TAKEOVER](COLD-TAKEOVER.md) |
 | **CI-W54322**, the port fault: root cause open | F | Second Eye | F · Development §3 |
 | **PR #57**, the one-line CLAUDE.md clarification | D | owner | GitHub; plan of record |
