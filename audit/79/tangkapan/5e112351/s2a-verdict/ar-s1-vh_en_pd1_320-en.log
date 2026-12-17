@@ -1,0 +1,6 @@
+SAMPAI       ar-s1 320 S2A-PD-AK Akhiri pendaftaran: no reason chosen, explanation typed, twice in a row
+SAMPAI       ar-s1 320 S2A-PD-KELUAR end two enrolments validly (to make learners who have left)
+SAMPAI       ar-s1 320 S2A-PD-KB-JENIS Daftarkan kembali: no kind chosen, reason typed, in the first row, twice in a row
+SAMPAI       ar-s1 320 S2A-PD-KB-ALASAN Daftarkan kembali: a kind chosen, no reason, in the second row, twice in a row
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

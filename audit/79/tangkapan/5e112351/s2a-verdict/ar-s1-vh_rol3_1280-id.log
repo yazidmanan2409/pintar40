@@ -1,0 +1,6 @@
+SAMPAI       ar-s1 1280 S2A-RL-C Lepaskan: reason empty, twice in a row
+SAMPAI       ar-s1 1280 S2A-RL-P1 Perpanjang peran: no date, reason typed, twice in a row
+SAMPAI       ar-s1 1280 S2A-RL-P2 Perpanjang peran: date typed, short reason (under 10), twice in a row
+SAMPAI       ar-s1 1280 S2A-PM2-SIAP schedule a platform window and publish an announcement; list the forms
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

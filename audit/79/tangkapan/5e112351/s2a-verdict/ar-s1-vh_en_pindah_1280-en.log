@@ -1,0 +1,7 @@
+SAMPAI       ar-s1 1280 S2A-P0 the movable release form on the package page
+SAMPAI       ar-s1 1280 S2A-P1 release move refused three times in a row: blank reason and no target chosen
+SAMPAI       ar-s1 1280 S2A-P1b no target chosen, a reason typed: the reason is kept (twice in a row)
+SAMPAI       ar-s1 1280 S2A-P2 target chosen, reason blank: refused three times in a row
+SAMPAI       ar-s1 1280 S2A-P3 LAST: a valid move
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

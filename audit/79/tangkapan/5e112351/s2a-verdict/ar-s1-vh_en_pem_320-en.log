@@ -1,0 +1,8 @@
+SAMPAI       ar-s1 320 S2A-PM-J1 Jadwalkan (step two): message and explanation typed, NO reason chosen, twice in a row
+SAMPAI       ar-s1 320 S2A-PM-J2 Jadwalkan: reason «Lainnya» with no text, twice in a row
+SAMPAI       ar-s1 320 S2A-PM-A1 Terbitkan pengumuman: empty message, twice in a row (one form-level line, nothing lost, address clean)
+SAMPAI       ar-s1 320 S2A-PM-A2 Terbitkan pengumuman: message typed, no end time, twice in a row
+SAMPAI       ar-s1 320 S2A-PM-V a valid Jadwalkan (data-changing, makes the planned window for Perpanjang)
+SAMPAI       ar-s1 320 S2A-PM-P1 Perpanjang: empty reason, twice in a row (the field marked, its line under it, focus there, the new end kept)
+ar-s1: 2 red assertion(s)
+S1 check: FAILED (2 assertion(s) MERAH)

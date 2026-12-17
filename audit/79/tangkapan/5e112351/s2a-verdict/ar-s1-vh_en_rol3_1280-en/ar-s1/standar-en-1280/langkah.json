@@ -1,0 +1,228 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · rol3",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T12:13:49.667Z",
+  "langkah": [
+    {
+      "id": "S2A-RL-C",
+      "judul": "Lepaskan: reason empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-rl-c"
+      ],
+      "amatan": [],
+      "data": {
+        "sel": "#cabut-bc254d9a-4469-4db5-98e7-f4522a56aa52",
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/roles?bagian=roles&hasil=gagal&asal=cabut&hal_peran=1&kode=ROLE_REASON_REQUIRED&bidang=alasan&ubah=bc254d9a-4469-4db5-98e7-f4522a56aa52",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write why this role is being revoked."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/roles?bagian=roles&hasil=gagal&asal=cabut&hal_peran=1&kode=ROLE_REASON_REQUIRED&bidang=alasan&ubah=bc254d9a-4469-4db5-98e7-f4522a56aa52",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write why this role is being revoked."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:13:57.364Z",
+      "url": "/konfigurasi/roles",
+      "ms": 9862
+    },
+    {
+      "id": "S2A-RL-P1",
+      "judul": "Perpanjang peran: no date, reason typed, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-rl-p1"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/roles?bagian=roles&hasil=gagal&asal=perpanjang&hal_peran=1&kode=ROLE_RENEW_UNTIL_INVALID&bidang=valid_until&perpanjang=bc254d9a-4469-4db5-98e7-f4522a56aa52",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[valid_until]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "The new valid-until date must be after today and after the current one."
+            ],
+            "fokus_di": "input[valid_until]",
+            "nilai": {
+              "valid_until": "",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/roles?bagian=roles&hasil=gagal&asal=perpanjang&hal_peran=1&kode=ROLE_RENEW_UNTIL_INVALID&bidang=valid_until&perpanjang=bc254d9a-4469-4db5-98e7-f4522a56aa52",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[valid_until]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "The new valid-until date must be after today and after the current one."
+            ],
+            "fokus_di": "input[valid_until]",
+            "nilai": {
+              "valid_until": "",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:14:07.226Z",
+      "url": "/konfigurasi/roles",
+      "ms": 7207
+    },
+    {
+      "id": "S2A-RL-P2",
+      "judul": "Perpanjang peran: date typed, short reason (under 10), twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s2a-rl-p2"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/roles?bagian=roles&hasil=gagal&asal=perpanjang&hal_peran=1&kode=ROLE_RENEW_REASON_REQUIRED&bidang=alasan&perpanjang=bc254d9a-4469-4db5-98e7-f4522a56aa52",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write the reason, 10 to 300 characters."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "valid_until": "2040-01-15",
+              "alasan": "abc"
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/roles?bagian=roles&hasil=gagal&asal=perpanjang&hal_peran=1&kode=ROLE_RENEW_REASON_REQUIRED&bidang=alasan&perpanjang=bc254d9a-4469-4db5-98e7-f4522a56aa52",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write the reason, 10 to 300 characters."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "valid_until": "2040-01-15",
+              "alasan": "abc"
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ],
+        "echo": [
+          "After 17 Dec 2036, the current end date.",
+          "Sunday, 15 Jan 2040"
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:14:14.434Z",
+      "url": "/konfigurasi/roles",
+      "ms": 9632
+    },
+    {
+      "id": "S2A-PM2-SIAP",
+      "judul": "schedule a platform window and publish an announcement; list the forms",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "langkah_dua": 1
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:14:24.066Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 12365
+    }
+  ],
+  "selesai": "2026-12-17T12:14:36.431Z",
+  "sampai_akhir": true
+}

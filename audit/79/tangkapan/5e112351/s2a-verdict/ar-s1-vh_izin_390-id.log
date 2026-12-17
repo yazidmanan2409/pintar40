@@ -1,0 +1,4 @@
+SAMPAI       ar-s1 390 S2A-IZ-A «Berikan izin»: neither chosen, three in a row
+SAMPAI       ar-s1 390 S2A-IZ-B «Berikan izin»: package chosen, school empty, three in a row
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

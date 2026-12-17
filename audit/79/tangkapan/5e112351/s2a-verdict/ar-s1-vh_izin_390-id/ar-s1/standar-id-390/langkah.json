@@ -1,0 +1,188 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · izin",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T10:58:36.359Z",
+  "langkah": [
+    {
+      "id": "S2A-IZ-A",
+      "judul": "«Berikan izin»: neither chosen, three in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-iz-a"
+      ],
+      "amatan": [],
+      "data": {
+        "bidang": [
+          "select[release,req]",
+          "select[institution,req]",
+          "input[alasan]"
+        ],
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/studio/kanonik?bagian=izin-beri&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=release",
+            "invalid": [
+              {
+                "el": "select[release]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select[release]",
+            "nilai": {
+              "release": "",
+              "institution": "",
+              "alasan": ""
+            },
+            "gulir_datar": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/studio/kanonik?bagian=izin-beri&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=release",
+            "invalid": [
+              {
+                "el": "select[release]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select[release]",
+            "nilai": {
+              "release": "",
+              "institution": "",
+              "alasan": ""
+            },
+            "gulir_datar": false
+          },
+          {
+            "n": 3,
+            "form": true,
+            "url": "/studio/kanonik?bagian=izin-beri&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=release",
+            "invalid": [
+              {
+                "el": "select[release]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select[release]",
+            "nilai": {
+              "release": "",
+              "institution": "",
+              "alasan": ""
+            },
+            "gulir_datar": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:58:43.552Z",
+      "url": "/studio/kanonik",
+      "ms": 9683
+    },
+    {
+      "id": "S2A-IZ-B",
+      "judul": "«Berikan izin»: package chosen, school empty, three in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-iz-b"
+      ],
+      "amatan": [],
+      "data": {
+        "dipilih": "2599917e-8ed9-4de3-8274-bcbe8071968a",
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/studio/kanonik?bagian=izin-beri&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=institution",
+            "invalid": [
+              {
+                "el": "select[institution]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select[institution]",
+            "nilai": {
+              "release": "2599917e-8ed9-4de3-8274-bcbe8071968a",
+              "institution": "",
+              "alasan": ""
+            },
+            "gulir_datar": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/studio/kanonik?bagian=izin-beri&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=institution",
+            "invalid": [
+              {
+                "el": "select[institution]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select[institution]",
+            "nilai": {
+              "release": "2599917e-8ed9-4de3-8274-bcbe8071968a",
+              "institution": "",
+              "alasan": ""
+            },
+            "gulir_datar": false
+          },
+          {
+            "n": 3,
+            "form": true,
+            "url": "/studio/kanonik?bagian=izin-beri&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=institution",
+            "invalid": [
+              {
+                "el": "select[institution]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select[institution]",
+            "nilai": {
+              "release": "2599917e-8ed9-4de3-8274-bcbe8071968a",
+              "institution": "",
+              "alasan": ""
+            },
+            "gulir_datar": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:58:53.236Z",
+      "url": "/studio/kanonik",
+      "ms": 6959
+    }
+  ],
+  "selesai": "2026-12-17T10:59:00.195Z",
+  "sampai_akhir": true
+}

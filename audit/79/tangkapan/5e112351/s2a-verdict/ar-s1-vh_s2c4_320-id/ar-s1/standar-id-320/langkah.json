@@ -1,0 +1,147 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s2c4",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T11:30:19.722Z",
+  "langkah": [
+    {
+      "id": "S2C4",
+      "judul": "Minta pindah: search, choose, enrolment, empty reason",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "awal": {
+          "url": "/konfigurasi/transfers",
+          "forms": [
+            {
+              "id": "",
+              "nv": false,
+              "bidang": [
+                "input[text,cari_sekolah]"
+              ],
+              "tombol": [
+                "Cari sekolah"
+              ]
+            }
+          ],
+          "alerts": [],
+          "links": [
+            "← Konfigurasi -> /konfigurasi",
+            "Beri peran Guru untuk Ke -> /konfigurasi/roles",
+            "Tolak · Sekar Ayu -> /konfigurasi/transfers?ubah=1726beb4-fb10-46e5-9646-9095ea94",
+            "Tolak · Rangga Saputra -> /konfigurasi/transfers?ubah=3204de60-a941-44da-9f65-a2b11214",
+            "Tolak · Qori Ananda -> /konfigurasi/transfers?ubah=7d77e91f-5979-40ed-82a9-8e3dd488"
+          ]
+        },
+        "sesudah_cari": {
+          "url": "/konfigurasi/transfers?bagian=transfers&cari_sekolah=KNR",
+          "forms": [
+            {
+              "id": "",
+              "nv": false,
+              "bidang": [
+                "input[text,cari_sekolah]"
+              ],
+              "tombol": [
+                "Cari sekolah"
+              ]
+            },
+            {
+              "id": "",
+              "nv": false,
+              "bidang": [
+                "input[text,cari_orang]"
+              ],
+              "tombol": [
+                "Cari orang"
+              ]
+            },
+            {
+              "id": "",
+              "nv": true,
+              "bidang": [
+                "input[radio,to_institution]",
+                "select[select-one,from_enrollment]",
+                "input[text,reason]"
+              ],
+              "tombol": [
+                "Ajukan perpindahan"
+              ]
+            }
+          ],
+          "alerts": [],
+          "links": [
+            "← Konfigurasi -> /konfigurasi",
+            "Beri peran Guru untuk Ke -> /konfigurasi/roles",
+            "Tolak · Sekar Ayu -> /konfigurasi/transfers?ubah=1726beb4-fb10-46e5-9646-9095ea94",
+            "Tolak · Rangga Saputra -> /konfigurasi/transfers?ubah=3204de60-a941-44da-9f65-a2b11214",
+            "Tolak · Qori Ananda -> /konfigurasi/transfers?ubah=7d77e91f-5979-40ed-82a9-8e3dd488"
+          ]
+        },
+        "setelah_pilih_sekolah": {
+          "url": "/konfigurasi/transfers?bagian=transfers&cari_sekolah=KNR",
+          "forms": [
+            {
+              "id": "",
+              "nv": false,
+              "bidang": [
+                "input[text,cari_sekolah]"
+              ],
+              "tombol": [
+                "Cari sekolah"
+              ]
+            },
+            {
+              "id": "",
+              "nv": false,
+              "bidang": [
+                "input[text,cari_orang]"
+              ],
+              "tombol": [
+                "Cari orang"
+              ]
+            },
+            {
+              "id": "",
+              "nv": true,
+              "bidang": [
+                "input[radio,to_institution]",
+                "select[select-one,from_enrollment]",
+                "input[text,reason]"
+              ],
+              "tombol": [
+                "Ajukan perpindahan"
+              ]
+            }
+          ],
+          "alerts": [],
+          "links": [
+            "← Konfigurasi -> /konfigurasi",
+            "Beri peran Guru untuk Ke -> /konfigurasi/roles",
+            "Tolak · Sekar Ayu -> /konfigurasi/transfers?ubah=1726beb4-fb10-46e5-9646-9095ea94",
+            "Tolak · Rangga Saputra -> /konfigurasi/transfers?ubah=3204de60-a941-44da-9f65-a2b11214",
+            "Tolak · Qori Ananda -> /konfigurasi/transfers?ubah=7d77e91f-5979-40ed-82a9-8e3dd488"
+          ]
+        },
+        "form": {
+          "select": "from_enrollment",
+          "nilai": "1f1cc606-6a5f-4a63-b456-e5e0f5a0ce28",
+          "alasan": "reason"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:30:27.194Z",
+      "url": "/konfigurasi/transfers",
+      "ms": 9373
+    }
+  ],
+  "selesai": "2026-12-17T11:30:36.568Z",
+  "sampai_akhir": true
+}

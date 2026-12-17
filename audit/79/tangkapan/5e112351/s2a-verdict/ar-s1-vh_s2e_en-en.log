@@ -1,0 +1,35 @@
+SAMPAI       ar-s1 1280 S2E-smp.admin-struktur smp.admin /konfigurasi/struktur
+SAMPAI       ar-s1 1280 S2E-smp.admin-persiapan smp.admin /konfigurasi/persiapan
+SAMPAI       ar-s1 1280 S2E-smp.admin-ketuntasan smp.admin /konfigurasi/ketuntasan
+SAMPAI       ar-s1 1280 S2E-smp.admin-pindah smp.admin /konfigurasi/pindah
+SAMPAI       ar-s1 1280 S2E-smp.admin-peserta smp.admin /konfigurasi/peserta
+SAMPAI       ar-s1 1280 S2E-smp.admin-laporan-masalah smp.admin /konfigurasi/laporan-masalah
+SAMPAI       ar-s1 1280 S2E-smp.admin-rollover smp.admin /konfigurasi/rollover
+SAMPAI       ar-s1 1280 S2E-smp.admin-transfers smp.admin /konfigurasi/transfers
+SAMPAI       ar-s1 1280 S2E-smp.admin-intelligence smp.admin /konfigurasi/intelligence
+SAMPAI       ar-s1 1280 S2E-smp.admin-roles smp.admin /konfigurasi/roles
+SAMPAI       ar-s1 1280 S2E-smp.admin-kesempatan smp.admin /konfigurasi/kesempatan
+SAMPAI       ar-s1 1280 S2E-smp.admin-sertifikat smp.admin /konfigurasi/sertifikat
+SAMPAI       ar-s1 1280 S2E-smp.admin-audit smp.admin /konfigurasi/audit
+SAMPAI       ar-s1 1280 S2E-smp.admin-catatan-masuk smp.admin /konfigurasi/catatan-masuk
+SAMPAI       ar-s1 1280 S2E-smp.admin-system smp.admin /konfigurasi/system
+SAMPAI       ar-s1 1280 S2E-smp.admin-pemeliharaan smp.admin /konfigurasi/pemeliharaan
+SAMPAI       ar-s1 1280 S2E-smp.admin-keamanan smp.admin /konfigurasi/keamanan
+SAMPAI       ar-s1 1280 S2E-smp.admin-staf smp.admin /konfigurasi/staf
+SAMPAI       ar-s1 1280 S2E-w16a.admin-transfers w16a.admin /konfigurasi/transfers
+SAMPAI       ar-s1 1280 S2E-w16a.admin-roles w16a.admin /konfigurasi/roles
+SAMPAI       ar-s1 1280 S2E-w16a.admin-pindah w16a.admin /konfigurasi/pindah
+SAMPAI       ar-s1 1280 S2E-w14.admin-kesempatan w14.admin /konfigurasi/kesempatan
+SAMPAI       ar-s1 1280 S2E-w14.admin-struktur w14.admin /konfigurasi/struktur
+SAMPAI       ar-s1 1280 S2E-w14.admin-laporan-masalah w14.admin /konfigurasi/laporan-masalah
+SAMPAI       ar-s1 1280 S2E-w14.admin-pindah w14.admin /konfigurasi/pindah
+SAMPAI       ar-s1 1280 S2E-w14.admin-ketuntasan w14.admin /konfigurasi/ketuntasan
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-roles pintar.admin1 /konfigurasi/roles
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-pemeliharaan pintar.admin1 /konfigurasi/pemeliharaan
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-laporan-masalah pintar.admin1 /konfigurasi/laporan-masalah
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-system pintar.admin1 /konfigurasi/system
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-audit pintar.admin1 /konfigurasi/audit
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-catatan-masuk pintar.admin1 /konfigurasi/catatan-masuk
+SAMPAI       ar-s1 1280 S2E-pintar.admin1-kesempatan pintar.admin1 /konfigurasi/kesempatan
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

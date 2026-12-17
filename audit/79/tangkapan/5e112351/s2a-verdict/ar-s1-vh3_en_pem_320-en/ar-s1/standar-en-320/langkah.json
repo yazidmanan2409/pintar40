@@ -1,0 +1,381 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · pem",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T13:14:57.161Z",
+  "langkah": [
+    {
+      "id": "S2A-PM-J1",
+      "judul": "Jadwalkan (step two): message and explanation typed, NO reason chosen, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-pm-j1"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jadwal&kode=MAINTENANCE_REASON_INVALID&bidang=alasan_kode&pm_cek=1&pm_sekolah=fb047a51-bfb3-4d6f-a3f4-544ba66c7ae6&pm_mulai=2026-12-17T23%3A15&pm_selesai=2026-12-18T00%3A15",
+            "url_bersih": true,
+            "invalid": [
+              {
+                "el": "fieldset#lasan_kode",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose the reason. If you choose «Other», explain briefly, up to 120 characters."
+            ],
+            "fokus_di": "fieldset#lasan_kode",
+            "nilai": {
+              "pesan": "Sintetis: pemeliharaan uji audit S2a.",
+              "alasan_kode=RUTIN": "",
+              "alasan_kode=PEMBARUAN": "",
+              "alasan_kode=GANGGUAN": "",
+              "alasan_kode=JARINGAN_LISTRIK": "",
+              "alasan_kode=LAINNYA": "",
+              "alasan": "Sintetis jelaskan singkat audit.",
+              "umumkan": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jadwal&kode=MAINTENANCE_REASON_INVALID&bidang=alasan_kode&pm_cek=1&pm_sekolah=fb047a51-bfb3-4d6f-a3f4-544ba66c7ae6&pm_mulai=2026-12-17T23%3A15&pm_selesai=2026-12-18T00%3A15",
+            "url_bersih": true,
+            "invalid": [
+              {
+                "el": "fieldset#lasan_kode",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose the reason. If you choose «Other», explain briefly, up to 120 characters."
+            ],
+            "fokus_di": "fieldset#lasan_kode",
+            "nilai": {
+              "pesan": "Sintetis: pemeliharaan uji audit S2a.",
+              "alasan_kode=RUTIN": "",
+              "alasan_kode=PEMBARUAN": "",
+              "alasan_kode=GANGGUAN": "",
+              "alasan_kode=JARINGAN_LISTRIK": "",
+              "alasan_kode=LAINNYA": "",
+              "alasan": "Sintetis jelaskan singkat audit.",
+              "umumkan": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T13:15:04.542Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 10085
+    },
+    {
+      "id": "S2A-PM-J2",
+      "judul": "Jadwalkan: reason «Lainnya» with no text, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-pm-j2"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jadwal&kode=MAINTENANCE_REASON_INVALID&bidang=alasan_kode&pm_cek=1&pm_sekolah=fb047a51-bfb3-4d6f-a3f4-544ba66c7ae6&pm_mulai=2026-12-17T23%3A15&pm_selesai=2026-12-18T00%3A15",
+            "url_bersih": true,
+            "invalid": [
+              {
+                "el": "fieldset#lasan_kode",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose the reason. If you choose «Other», explain briefly, up to 120 characters."
+            ],
+            "fokus_di": "fieldset#lasan_kode",
+            "nilai": {
+              "pesan": "Sintetis: pemeliharaan uji audit S2a.",
+              "alasan_kode=RUTIN": "",
+              "alasan_kode=PEMBARUAN": "",
+              "alasan_kode=GANGGUAN": "",
+              "alasan_kode=JARINGAN_LISTRIK": "",
+              "alasan_kode=LAINNYA": "on",
+              "alasan": "",
+              "umumkan": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jadwal&kode=MAINTENANCE_REASON_INVALID&bidang=alasan_kode&pm_cek=1&pm_sekolah=fb047a51-bfb3-4d6f-a3f4-544ba66c7ae6&pm_mulai=2026-12-17T23%3A15&pm_selesai=2026-12-18T00%3A15",
+            "url_bersih": true,
+            "invalid": [
+              {
+                "el": "fieldset#lasan_kode",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose the reason. If you choose «Other», explain briefly, up to 120 characters."
+            ],
+            "fokus_di": "fieldset#lasan_kode",
+            "nilai": {
+              "pesan": "Sintetis: pemeliharaan uji audit S2a.",
+              "alasan_kode=RUTIN": "",
+              "alasan_kode=PEMBARUAN": "",
+              "alasan_kode=GANGGUAN": "",
+              "alasan_kode=JARINGAN_LISTRIK": "",
+              "alasan_kode=LAINNYA": "on",
+              "alasan": "",
+              "umumkan": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T13:15:14.628Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 7544
+    },
+    {
+      "id": "S2A-PM-A1",
+      "judul": "Terbitkan pengumuman: empty message, twice in a row (one form-level line, nothing lost, address clean)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s2a-pm-a1"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=umumkan&kode=NOTICE_INPUT_INVALID&pu_sampai=2026-12-19T02%3A15",
+            "url_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. Fill in the scope, the notice, and an expiry after its publication."
+            ],
+            "fokus_di": "div",
+            "nilai": {
+              "sekolah": "",
+              "pesan": "",
+              "terbit": "",
+              "sampai": "2026-12-19T02:15"
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=umumkan&kode=NOTICE_INPUT_INVALID&pu_sampai=2026-12-19T02%3A15",
+            "url_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. Fill in the scope, the notice, and an expiry after its publication."
+            ],
+            "fokus_di": "div",
+            "nilai": {
+              "sekolah": "",
+              "pesan": "",
+              "terbit": "",
+              "sampai": "2026-12-19T02:15"
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T13:15:22.172Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 5318
+    },
+    {
+      "id": "S2A-PM-A2",
+      "judul": "Terbitkan pengumuman: message typed, no end time, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s2a-pm-a2"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=umumkan&kode=NOTICE_INPUT_INVALID",
+            "url_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. Fill in the scope, the notice, and an expiry after its publication."
+            ],
+            "fokus_di": "div",
+            "nilai": {
+              "sekolah": "",
+              "pesan": "Sintetis: pemeliharaan uji audit S2a.",
+              "terbit": "",
+              "sampai": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=umumkan&kode=NOTICE_INPUT_INVALID",
+            "url_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. Fill in the scope, the notice, and an expiry after its publication."
+            ],
+            "fokus_di": "div",
+            "nilai": {
+              "sekolah": "",
+              "pesan": "Sintetis: pemeliharaan uji audit S2a.",
+              "terbit": "",
+              "sampai": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 0
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T13:15:27.490Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 5313
+    },
+    {
+      "id": "S2A-PM-V",
+      "judul": "a valid Jadwalkan (data-changing, makes the planned window for Perpanjang)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-s2a-pm-v"
+      ],
+      "amatan": [],
+      "data": {
+        "semua": {
+          "tombol": [
+            "← Configuration|-",
+            "Check this time|",
+            "Cancel it · PINTAR Bootstrap (OFFICIAL e|-",
+            "Extend · PINTAR Bootstrap (OFFICIAL evid|-",
+            "Previous|-",
+            "Next|-",
+            "Publish the notice|pm-umumkan",
+            "Check this time|",
+            "Stop PINTAR now|henti"
+          ],
+          "teks": "dence — development and CI only) Start (WIB; leave empty for now) No date yet. Expected end (WIB) No date yet. Check this time Maintenance Scheduled · Planned · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Thursday, 17 Dec 2026, 23.15 WIB until Friday, 18 Dec 2026, 00.15 WIB Sintetis: pemeliharaan uji audit S2a. Scheduled by Hendra Kusuma Reason: Routine maintenance Cancel it · PINTAR Bootstrap (OFFICIAL evidence — development and CI only), Thursday, 17 Dec 2026, 23.15 WIB Extend · PINTAR Bootstrap (OFFICIAL evidence — development and CI only), Thursday, 17 Dec 2026, 23.15 WIB Showing 1–1 in the list of maintenance windows Previous Page 1 Next Notices One line for the people of the chosen schools, from its publication to its expiry. Not a messaging system. No notices yet. For PINTAR Bootstrap (OFFICIAL evidence — development and CI only) The notice Publish (WIB; leave empty for now) No date yet. Until (WIB) N"
+        },
+        "setelah": {
+          "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=ok&asal=jadwal&kode=MAINTENANCE_SCHEDULED",
+          "ada": [
+            "Extend · PINTAR Bootstrap (OFFICIAL evid|-"
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T13:15:32.803Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 7820
+    },
+    {
+      "id": "S2A-PM-P1",
+      "judul": "Perpanjang: empty reason, twice in a row (the field marked, its line under it, focus there, the new end kept)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-s2a-pm-p1"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jendela&baris=6b3dcd0d-843b-4e16-8077-05ba6e3fb802&hal_jendela=1&kode=MAINTENANCE_EXTEND_REASON&bidang=alasan&panjang=6b3dcd0d-843b-4e16-8077-05ba6e3fb802&pp_selesai=2026-12-18T02%3A15",
+            "url_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]#802-alasan",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write the reason for the extension. Nothing was changed."
+            ],
+            "fokus_di": "input[alasan]#802-alasan",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 1
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jendela&baris=6b3dcd0d-843b-4e16-8077-05ba6e3fb802&hal_jendela=1&kode=MAINTENANCE_EXTEND_REASON&bidang=alasan&panjang=6b3dcd0d-843b-4e16-8077-05ba6e3fb802&pp_selesai=2026-12-18T02%3A15",
+            "url_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]#802-alasan",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write the reason for the extension. Nothing was changed."
+            ],
+            "fokus_di": "input[alasan]#802-alasan",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "isian_tab": 1
+          }
+        ],
+        "info": {
+          "nama": [
+            "alasan[text,req]"
+          ],
+          "tombol": [
+            "Save the extension"
+          ],
+          "sel": "[data-z=pj]"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T13:15:40.623Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 8294
+    }
+  ],
+  "selesai": "2026-12-17T13:15:48.917Z",
+  "sampai_akhir": true
+}

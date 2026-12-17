@@ -1,0 +1,7 @@
+SAMPAI       ar-s1 320 S2A-PM2-SIAP schedule a platform window and publish an announcement; list the forms
+SAMPAI       ar-s1 320 S2A-PM3-TARIK Tarik|Withdraw: reason empty, twice in a row
+SAMPAI       ar-s1 320 S2A-PM3-BATAL Batalkan|Cancel it: reason empty, twice in a row
+SAMPAI       ar-s1 320 S2A-PM3-HENTI1 Hentikan sekarang: reason empty, phrase typed, twice in a row
+SAMPAI       ar-s1 320 S2A-PM3-HENTI2 Hentikan sekarang: reason typed, wrong phrase, twice in a row
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

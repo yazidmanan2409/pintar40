@@ -1,0 +1,7 @@
+SAMPAI       ar-s1 390 S2D-BAGIAN Tambah Bagian: the name empty, twice in a row
+SAMPAI       ar-s1 390 S2D-TINGKAT Tambah Tingkat: a name typed, the year empty, twice in a row
+SAMPAI       ar-s1 390 S2D-UBAH Ubah nama: renamed to empty, twice in a row
+SAMPAI       ar-s1 390 S2D-NONAKTIF Nonaktifkan: no reason, twice in a row
+SAMPAI       ar-s1 390 S2D-SUKSES success lines: two valid adds, then a refusal; focus and selection
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

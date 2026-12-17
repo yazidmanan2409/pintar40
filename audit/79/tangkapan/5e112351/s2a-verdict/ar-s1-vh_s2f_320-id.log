@@ -1,0 +1,4 @@
+SAMPAI       ar-s1 320 S2F-UMUMKAN schedule with the announce box ticked: a refusal first (box stays ticked), then a valid schedule (a notice exists afterwards)
+SAMPAI       ar-s1 320 S2F-PERAN-LISTA Berikan peran: the size of the person list
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

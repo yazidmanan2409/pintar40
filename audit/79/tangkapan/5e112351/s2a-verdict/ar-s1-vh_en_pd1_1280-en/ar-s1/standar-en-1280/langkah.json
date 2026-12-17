@@ -1,0 +1,321 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · pd1",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T12:37:14.957Z",
+  "langkah": [
+    {
+      "id": "S2A-PD-AK",
+      "judul": "Akhiri pendaftaran: no reason chosen, explanation typed, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-pd-ak"
+      ],
+      "amatan": [],
+      "data": {
+        "info": {
+          "id": "akhiri-b68d3d41-73ba-4832-b1c7-f6bb289d9f39",
+          "nv": true,
+          "bidang": [
+            "select,alasan,req,opsi=—|Graduated|Withdrew|Moved to a school outs|Moved abroad|Passed away|Other (write the expla",
+            "input,tanggal,req",
+            "textarea,keterangan"
+          ],
+          "tombol": [
+            "End the enrolment · Galih Prat"
+          ]
+        },
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pindah?bagian=akhiri&hasil=gagal&kode=ENROL_REASON_INVALID&bidang=alasan&dari=ca63ecc8-6c16-4a62-9bc8-b43c488caa25&sekolah=52fe1e03-3ebe-4f67-9a3b-56545707e6f0&akhiri=b68d3d41-73ba-4832-b1c7-f6bb289d9f39",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "select[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose one of the listed reasons."
+            ],
+            "fokus_di": "select[alasan]",
+            "nilai": {
+              "alasan": "",
+              "tanggal": "2026-12-17",
+              "keterangan": "Sintetis catatan uji audit S2a"
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pindah?bagian=akhiri&hasil=gagal&kode=ENROL_REASON_INVALID&bidang=alasan&dari=ca63ecc8-6c16-4a62-9bc8-b43c488caa25&sekolah=52fe1e03-3ebe-4f67-9a3b-56545707e6f0&akhiri=b68d3d41-73ba-4832-b1c7-f6bb289d9f39",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "select[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose one of the listed reasons."
+            ],
+            "fokus_di": "select[alasan]",
+            "nilai": {
+              "alasan": "",
+              "tanggal": "2026-12-17",
+              "keterangan": "Sintetis catatan uji audit S2a"
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:37:24.346Z",
+      "url": "/konfigurasi/pindah",
+      "ms": 14840
+    },
+    {
+      "id": "S2A-PD-KELUAR",
+      "judul": "end two enrolments validly (to make learners who have left)",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:37:39.186Z",
+      "url": "/konfigurasi/pindah",
+      "ms": 25403
+    },
+    {
+      "id": "S2A-PD-KB-JENIS",
+      "judul": "Daftarkan kembali: no kind chosen, reason typed, in the first row, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-pd-kb-jenis"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pindah?bagian=kembali&hasil=gagal&baris=ee8dc9c0-a847-4e47-9d2f-ec6bd2f5b68d&kode=ENROL_KIND_INVALID&bidang=jenis&sekolah=52fe1e03-3ebe-4f67-9a3b-56545707e6f0",
+            "url_bersih": true,
+            "tab_bersih": false,
+            "invalid": [
+              {
+                "el": "select[jenis]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose the kind: undo a mistaken record, or a return to school."
+            ],
+            "fokus_di": "select[jenis]",
+            "nilai": {
+              "jenis": "",
+              "kelas": "",
+              "alasan": "Sintetis catatan uji audit S2a"
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "baris": [
+              {
+                "k": 0,
+                "invalid": 1,
+                "nilai": [
+                  "jenis=",
+                  "kelas=",
+                  "alasan=Sintetis catatan uji audit S2a"
+                ]
+              },
+              {
+                "k": 1,
+                "invalid": 0,
+                "nilai": [
+                  "jenis=",
+                  "kelas=",
+                  "alasan="
+                ]
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pindah?bagian=kembali&hasil=gagal&baris=ee8dc9c0-a847-4e47-9d2f-ec6bd2f5b68d&kode=ENROL_KIND_INVALID&bidang=jenis&sekolah=52fe1e03-3ebe-4f67-9a3b-56545707e6f0",
+            "url_bersih": true,
+            "tab_bersih": false,
+            "invalid": [
+              {
+                "el": "select[jenis]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Choose the kind: undo a mistaken record, or a return to school."
+            ],
+            "fokus_di": "select[jenis]",
+            "nilai": {
+              "jenis": "",
+              "kelas": "",
+              "alasan": "Sintetis catatan uji audit S2a"
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "baris": [
+              {
+                "k": 0,
+                "invalid": 1,
+                "nilai": [
+                  "jenis=",
+                  "kelas=",
+                  "alasan=Sintetis catatan uji audit S2a"
+                ]
+              },
+              {
+                "k": 1,
+                "invalid": 0,
+                "nilai": [
+                  "jenis=",
+                  "kelas=",
+                  "alasan="
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:38:04.589Z",
+      "url": "/konfigurasi/pindah",
+      "ms": 7663
+    },
+    {
+      "id": "S2A-PD-KB-ALASAN",
+      "judul": "Daftarkan kembali: a kind chosen, no reason, in the second row, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s2a-pd-kb-alasan"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pindah?bagian=kembali&hasil=gagal&baris=66297c87-6554-40fc-b42c-fbabac574d2b&kode=ENROL_REASON_REQUIRED&bidang=alasan&sekolah=52fe1e03-3ebe-4f67-9a3b-56545707e6f0",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write the reason, at most 300 characters."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "jenis": "CORRECTION",
+              "kelas": "",
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "baris": [
+              {
+                "k": 0,
+                "invalid": 0,
+                "nilai": [
+                  "jenis=",
+                  "kelas=",
+                  "alasan="
+                ]
+              },
+              {
+                "k": 1,
+                "invalid": 1,
+                "nilai": [
+                  "jenis=CORRECTION",
+                  "kelas=",
+                  "alasan="
+                ]
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pindah?bagian=kembali&hasil=gagal&baris=66297c87-6554-40fc-b42c-fbabac574d2b&kode=ENROL_REASON_REQUIRED&bidang=alasan&sekolah=52fe1e03-3ebe-4f67-9a3b-56545707e6f0",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Write the reason, at most 300 characters."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "jenis": "CORRECTION",
+              "kelas": "",
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "baris": [
+              {
+                "k": 0,
+                "invalid": 0,
+                "nilai": [
+                  "jenis=",
+                  "kelas=",
+                  "alasan="
+                ]
+              },
+              {
+                "k": 1,
+                "invalid": 1,
+                "nilai": [
+                  "jenis=CORRECTION",
+                  "kelas=",
+                  "alasan="
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:38:12.252Z",
+      "url": "/konfigurasi/pindah",
+      "ms": 7519
+    }
+  ],
+  "selesai": "2026-12-17T12:38:19.771Z",
+  "sampai_akhir": true
+}

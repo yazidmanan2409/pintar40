@@ -1,0 +1,142 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s2i",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T12:53:00.540Z",
+  "langkah": [
+    {
+      "id": "S2I-smp.admin-struktur",
+      "judul": "smp.admin struktur",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-forcedcolors-struktur"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:09.088Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 2680
+    },
+    {
+      "id": "S2I-smp.admin-roles",
+      "judul": "smp.admin roles",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-forcedcolors-roles"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:11.768Z",
+      "url": "/konfigurasi/roles",
+      "ms": 3321
+    },
+    {
+      "id": "S2I-smp.admin-ketuntasan",
+      "judul": "smp.admin ketuntasan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-forcedcolors-ketuntasan"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:15.089Z",
+      "url": "/konfigurasi/ketuntasan",
+      "ms": 2647
+    },
+    {
+      "id": "S2I-smp.admin-pindah",
+      "judul": "smp.admin pindah",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-forcedcolors-pindah"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:17.736Z",
+      "url": "/konfigurasi/pindah",
+      "ms": 2607
+    },
+    {
+      "id": "S2I-smp.admin-laporan-masalah",
+      "judul": "smp.admin laporan-masalah",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-forcedcolors-laporan-masalah"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:20.343Z",
+      "url": "/konfigurasi/laporan-masalah",
+      "ms": 2521
+    },
+    {
+      "id": "S2I-smp.admin-transfers",
+      "judul": "smp.admin transfers",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-forcedcolors-transfers"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:22.864Z",
+      "url": "/konfigurasi/transfers",
+      "ms": 2676
+    },
+    {
+      "id": "S2I-pintar.admin1-pemeliharaan",
+      "judul": "pintar.admin1 pemeliharaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-forcedcolors-pemeliharaan"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:31.402Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 2591
+    },
+    {
+      "id": "S2I-pintar.admin1-roles",
+      "judul": "pintar.admin1 roles",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-forcedcolors-roles"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:33.993Z",
+      "url": "/konfigurasi/roles",
+      "ms": 2623
+    },
+    {
+      "id": "S2I-w14.admin-kesempatan",
+      "judul": "w14.admin kesempatan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-forcedcolors-kesempatan"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:53:40.470Z",
+      "url": "/konfigurasi/kesempatan",
+      "ms": 2438
+    }
+  ],
+  "selesai": "2026-12-17T12:53:42.909Z",
+  "sampai_akhir": true
+}

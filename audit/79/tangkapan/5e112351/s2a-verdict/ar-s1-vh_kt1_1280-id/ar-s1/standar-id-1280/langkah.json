@@ -1,0 +1,389 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · kt1",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T11:43:06.126Z",
+  "langkah": [
+    {
+      "id": "S2A-KT-150",
+      "judul": "Batas ketuntasan: mark 150 with a reason typed, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-kt-150"
+      ],
+      "amatan": [],
+      "data": {
+        "info": {
+          "nv": true,
+          "bidang": [
+            "number,persen,req",
+            "text,alasan,req"
+          ],
+          "tombol": [
+            "Tetapkan"
+          ]
+        },
+        "ids": [
+          "li#batas-8688cf46(42)",
+          "input#batas-8688cf46(49)",
+          "input#batas-8688cf46(49)",
+          "li#batas-15b6f279(42)",
+          "li#batas-07ba0425(42)"
+        ],
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=persen&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[persen]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[persen]",
+            "nilai": {
+              "persen": "150",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "dat": {
+              "saatKlik": [
+                "pintar:isian:form-batas-8688cf46-c9a2-4850-99b1-8a1f9cfcd76a"
+              ],
+              "kunci": [],
+              "nav": "navigate"
+            }
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=persen&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[persen]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[persen]",
+            "nilai": {
+              "persen": "150",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "dat": {
+              "saatKlik": [
+                "pintar:isian:form-batas-8688cf46-c9a2-4850-99b1-8a1f9cfcd76a"
+              ],
+              "kunci": [],
+              "nav": "navigate"
+            }
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:43:13.719Z",
+      "url": "/konfigurasi/ketuntasan",
+      "ms": 10059
+    },
+    {
+      "id": "S2A-KT-0",
+      "judul": "Batas ketuntasan: mark 0 with a reason typed, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-kt-0"
+      ],
+      "amatan": [],
+      "data": {
+        "info": {
+          "nv": true,
+          "bidang": [
+            "number,persen,req",
+            "text,alasan,req"
+          ],
+          "tombol": [
+            "Tetapkan"
+          ]
+        },
+        "ids": [
+          "li#batas-8688cf46(42)",
+          "input#batas-8688cf46(49)",
+          "input#batas-8688cf46(49)",
+          "li#batas-15b6f279(42)",
+          "li#batas-07ba0425(42)"
+        ],
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=persen&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[persen]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[persen]",
+            "nilai": {
+              "persen": "0",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "dat": {
+              "saatKlik": [
+                "pintar:isian:form-batas-8688cf46-c9a2-4850-99b1-8a1f9cfcd76a"
+              ],
+              "kunci": [],
+              "nav": "navigate"
+            }
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=persen&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[persen]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[persen]",
+            "nilai": {
+              "persen": "0",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "dat": {
+              "saatKlik": [
+                "pintar:isian:form-batas-8688cf46-c9a2-4850-99b1-8a1f9cfcd76a"
+              ],
+              "kunci": [],
+              "nav": "navigate"
+            }
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:43:23.778Z",
+      "url": "/konfigurasi/ketuntasan",
+      "ms": 10116
+    },
+    {
+      "id": "S2A-KT-705",
+      "judul": "Batas ketuntasan: mark 70.5 with a reason typed, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s2a-kt-705"
+      ],
+      "amatan": [],
+      "data": {
+        "info": {
+          "nv": true,
+          "bidang": [
+            "number,persen,req",
+            "text,alasan,req"
+          ],
+          "tombol": [
+            "Tetapkan"
+          ]
+        },
+        "ids": [
+          "li#batas-8688cf46(42)",
+          "input#batas-8688cf46(49)",
+          "input#batas-8688cf46(49)",
+          "li#batas-15b6f279(42)",
+          "li#batas-07ba0425(42)"
+        ],
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=persen&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[persen]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[persen]",
+            "nilai": {
+              "persen": "70.5",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "dat": {
+              "saatKlik": [
+                "pintar:isian:form-batas-8688cf46-c9a2-4850-99b1-8a1f9cfcd76a"
+              ],
+              "kunci": [],
+              "nav": "navigate"
+            }
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=persen&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[persen]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[persen]",
+            "nilai": {
+              "persen": "70.5",
+              "alasan": "Sintetis: alasan uji audit S2a."
+            },
+            "gulir_datar": false,
+            "di_halaman": false,
+            "dat": {
+              "saatKlik": [
+                "pintar:isian:form-batas-8688cf46-c9a2-4850-99b1-8a1f9cfcd76a"
+              ],
+              "kunci": [],
+              "nav": "navigate"
+            }
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:43:33.894Z",
+      "url": "/konfigurasi/ketuntasan",
+      "ms": 10163
+    },
+    {
+      "id": "S2A-KT-ALASAN",
+      "judul": "Batas ketuntasan: valid mark 70, reason empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s2a-kt-alasan"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=alasan&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "persen": "70",
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/ketuntasan?bagian=ketuntasan&hasil=gagal&kode=PASS_MARK_INPUT_INCOMPLETE&bidang=alasan&sekolah=b9cad198-14bf-4c6f-9662-8d87a04f0eec&ubah=8688cf46-c9a2-4850-99b1-8a1f9cfcd76a",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Isi nilai bulat dari 1 sampai 100 dan alasannya."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "persen": "70",
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:43:44.057Z",
+      "url": "/konfigurasi/ketuntasan",
+      "ms": 10050
+    },
+    {
+      "id": "S2A-PD-PROBE",
+      "judul": "pindah page: choose a class, list the learner forms",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "opsi": [
+          "—",
+          "8A (TA 2026/2027)",
+          "8B (TA 2026/2027)",
+          "8C (TA 2026/2027)",
+          "Kelas 8 — 2026/27 (TA 2026/2027)"
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:43:54.108Z",
+      "url": "/konfigurasi/pindah",
+      "ms": 5144
+    }
+  ],
+  "selesai": "2026-12-17T11:43:59.252Z",
+  "sampai_akhir": true
+}

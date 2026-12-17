@@ -1,0 +1,126 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s2c2",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T11:22:17.760Z",
+  "langkah": [
+    {
+      "id": "S2A-C-LAP",
+      "judul": "Perbarui status: a status changed, the next step empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "sel": "#form-laporan-f8ac560c-d5f2-41c1-8e6d-d2c8de8aadcb",
+        "status": {
+          "opsi": [
+            ":—",
+            "DITANGANI:Ditangani",
+            "SELESAI:Selesai"
+          ],
+          "ada": "DITANGANI"
+        },
+        "dipilih": "SELESAI"
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:22:25.060Z",
+      "url": "/konfigurasi/laporan-masalah",
+      "ms": 8591
+    },
+    {
+      "id": "S2A-C-PERAN-TGL",
+      "judul": "Berikan peran: person, role and place chosen, the DATE empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "pilihan": {
+          "p": true,
+          "rl": "EDUCATOR",
+          "sc": true
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:22:37.123Z",
+      "url": "/konfigurasi/roles",
+      "ms": 7503
+    },
+    {
+      "id": "S2A-C-PERAN-ORANG",
+      "judul": "Berikan peran: role and place and a date chosen, NO person, twice in a row (the date echo)",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T11:22:44.626Z",
+      "url": "/konfigurasi/roles",
+      "ms": 7319
+    },
+    {
+      "id": "S2A-C-PERAN-TEMPAT",
+      "judul": "Berikan peran: a school role with NO place, person and date chosen, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T11:22:51.946Z",
+      "url": "/konfigurasi/roles",
+      "ms": 7338
+    },
+    {
+      "id": "S2A-C-STAF",
+      "judul": "Akhiri tugas di sekolah ini: the reason empty, then too short, twice each",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "awal": {
+          "kategori": "RESIGNATION",
+          "tanggal": "2026-12-17"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:22:59.284Z",
+      "url": "/konfigurasi/staf",
+      "ms": 20090
+    },
+    {
+      "id": "S2A-C-PERTAMA",
+      "judul": "Menunjuk admin sekolah pertama: a person chosen, the DATE empty; then a date and NO person, twice each",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "ada": 1
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:23:22.413Z",
+      "url": "/konfigurasi/roles",
+      "ms": 16599
+    },
+    {
+      "id": "S2A-C-KES",
+      "judul": "Tolak with the reason empty, twice in a row (the reason is not restored here by design)",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "sel": "#form-k-9a7cc26a-5427-4db1-9e26-34b6f91149be"
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:23:42.570Z",
+      "url": "/konfigurasi/kesempatan",
+      "ms": 7046
+    }
+  ],
+  "selesai": "2026-12-17T11:23:49.616Z",
+  "sampai_akhir": true
+}

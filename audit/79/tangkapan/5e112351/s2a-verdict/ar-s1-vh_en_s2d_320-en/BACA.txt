@@ -1,0 +1,18 @@
+EVIDENCE PACKAGE · S1-r1 walk s2d
+Run validity: ACCEPTED
+Product commit: 5e112351a2fa4f4f5954937d5caf92bf41422900 (siap.sh --app READY: siap: disk ok (44.9G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 5779 from /home/user/ard2, stamped 5e112351a2fa); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-s1-vh_en_s2d_320-en); READY; last migration after load 20270202100000)
+Script commit: 4a8fe6ef765ce7e4f2046c6d4e3ffb5d4f667f3b
+Run: 2026-12-17T12:34:04.459Z to 2026-12-17T12:35:46.586Z. Chromium, EN.
+Viewports: 320x640
+Remote head: ar79/s2a-konfigurasi: 5e112351a2fa4f4f5954937d5caf92bf41422900 at the start (2026-12-17T12:34:05.992Z), 5e112351a2fa4f4f5954937d5caf92bf41422900 at the end (2026-12-17T12:35:46.142Z); asked 5e112351a2fa4f4f5954937d5caf92bf41422900: SAME
+Steps: 5 REACHED, 0 STOPPED. Assertions: 5 HIJAU, 0 MERAH (1 file(s) ar-s1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 5 PNG(s).
+Stated limit: the screen reader is read through the browser's accessibility tree, not a live reader
+Files:
+  ar-s1/standar-en-320/ar-s1.jsonl
+  ar-s1/standar-en-320/langkah.json
+  ar-s1/standar-en-320/01-s2d-bagian.png
+  ar-s1/standar-en-320/02-s2d-tingkat.png
+  ar-s1/standar-en-320/03-s2d-ubah.png
+  ar-s1/standar-en-320/04-s2d-nonaktif.png
+  ar-s1/standar-en-320/05-s2d-sukses.png

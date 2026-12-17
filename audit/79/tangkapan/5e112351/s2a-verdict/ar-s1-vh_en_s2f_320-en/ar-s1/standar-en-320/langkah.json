@@ -1,0 +1,59 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s2f",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T11:51:51.600Z",
+  "langkah": [
+    {
+      "id": "S2F-UMUMKAN",
+      "judul": "schedule with the announce box ticked: a refusal first (box stays ticked), then a valid schedule (a notice exists afterwards)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2f-recusa"
+      ],
+      "amatan": [],
+      "data": {
+        "kotak": [
+          {
+            "nama": "umumkan",
+            "nilai": "1",
+            "id": "pm-jadwal-umumkan",
+            "teks": "Also publish it as a notice"
+          }
+        ],
+        "sesudah_recusa": {
+          "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jadwal&kode=MAINTENANCE_REASON_INVALID&bidang=alasan_kode&pm_cek=1&pm_platform=1&pm_mulai=2026-12-17T23%3A52&pm_selesai=2026-12-18T00%3A52&pm_umumkan=1",
+          "alerts": [
+            "Choose the reason. If you choose «Other», explain briefly, up to 120 characters."
+          ],
+          "kotak_dicentang": true,
+          "pesan": "Sintetis: pengumuman dari jadwal uji S2a."
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T11:51:58.297Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 13392
+    },
+    {
+      "id": "S2F-PERAN-LISTA",
+      "judul": "Berikan peran: the size of the person list",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T11:52:11.690Z",
+      "url": "/konfigurasi/roles",
+      "ms": 2023
+    }
+  ],
+  "selesai": "2026-12-17T11:52:13.713Z",
+  "sampai_akhir": true
+}

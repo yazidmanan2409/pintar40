@@ -1,0 +1,9 @@
+SAMPAI       ar-s1 1280 S2A-C-LAP Perbarui status: a status changed, the next step empty, twice in a row
+SAMPAI       ar-s1 1280 S2A-C-PERAN-TGL Berikan peran: person, role and place chosen, the DATE empty, twice in a row
+SAMPAI       ar-s1 1280 S2A-C-PERAN-ORANG Berikan peran: role and place and a date chosen, NO person, twice in a row (the date echo)
+SAMPAI       ar-s1 1280 S2A-C-PERAN-TEMPAT Berikan peran: a school role with NO place, person and date chosen, twice in a row
+SAMPAI       ar-s1 1280 S2A-C-STAF Akhiri tugas di sekolah ini: the reason empty, then too short, twice each
+SAMPAI       ar-s1 1280 S2A-C-PERTAMA Menunjuk admin sekolah pertama: a person chosen, the DATE empty; then a date and NO person, twice each
+SAMPAI       ar-s1 1280 S2A-C-KES Tolak with the reason empty, twice in a row (the reason is not restored here by design)
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

@@ -1,0 +1,304 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · pem3",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T12:11:58.822Z",
+  "langkah": [
+    {
+      "id": "S2A-PM2-SIAP",
+      "judul": "schedule a platform window and publish an announcement; list the forms",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "langkah_dua": 1
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:12:05.034Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 13733
+    },
+    {
+      "id": "S2A-PM3-TARIK",
+      "judul": "Tarik|Withdraw: reason empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-pm3-tarik"
+      ],
+      "amatan": [],
+      "data": {
+        "info": {
+          "id": "tarik-7eb281a9-d220-4937-8b20-9ae928f8bcdf",
+          "bidang": [
+            "text,alasan,req"
+          ],
+          "url": "/konfigurasi/pemeliharaan?ubah=7eb281a9-d220-4937-8b20-9ae928f8bcdf"
+        },
+        "refusals": [
+          {
+            "n": 1,
+            "tanya": {
+              "teks": "Withdraw this announcement now? It will no longer be shown.WithdrawCancel",
+              "tombol": [
+                "Withdraw",
+                "Cancel"
+              ]
+            },
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=tarik&hal_pengumuman=1&kode=ACTION_INPUT_INVALID&bidang=alasan&ubah=7eb281a9-d220-4937-8b20-9ae928f8bcdf",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "A field is empty or not in the right form. Check the form and try again."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "tanya": {
+              "teks": "Withdraw this announcement now? It will no longer be shown.WithdrawCancel",
+              "tombol": [
+                "Withdraw",
+                "Cancel"
+              ]
+            },
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=tarik&hal_pengumuman=1&kode=ACTION_INPUT_INVALID&bidang=alasan&ubah=7eb281a9-d220-4937-8b20-9ae928f8bcdf",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "A field is empty or not in the right form. Check the form and try again."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:12:18.767Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 10058
+    },
+    {
+      "id": "S2A-PM3-BATAL",
+      "judul": "Batalkan|Cancel it: reason empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-pm3-batal"
+      ],
+      "amatan": [],
+      "data": {
+        "info": {
+          "id": "ubah-af47af77-3257-4c81-8a4a-4808f84463fe",
+          "bidang": [
+            "text,alasan,req"
+          ],
+          "url": "/konfigurasi/pemeliharaan?ubah=af47af77-3257-4c81-8a4a-4808f84463fe"
+        },
+        "refusals": [
+          {
+            "n": 1,
+            "tanya": null,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jendela&hal_jendela=1&kode=ACTION_INPUT_INVALID&bidang=alasan&ubah=af47af77-3257-4c81-8a4a-4808f84463fe",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "A field is empty or not in the right form. Check the form and try again."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "tanya": null,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=jendela&hal_jendela=1&kode=ACTION_INPUT_INVALID&bidang=alasan&ubah=af47af77-3257-4c81-8a4a-4808f84463fe",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [
+              {
+                "el": "input[alasan]",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "A field is empty or not in the right form. Check the form and try again."
+            ],
+            "fokus_di": "input[alasan]",
+            "nilai": {
+              "alasan": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:12:28.826Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 6851
+    },
+    {
+      "id": "S2A-PM3-HENTI1",
+      "judul": "Hentikan sekarang: reason empty, phrase typed, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s2a-pm3-henti1"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=henti&kode=MAINTENANCE_CONFIRMATION",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. To stop PINTAR at once, choose the scope, write the reason and type HENTIKAN SEKARANG exactly as shown (the phrase is t"
+            ],
+            "fokus_di": "body",
+            "nilai": {
+              "platform": "",
+              "alasan": "",
+              "konfirmasi": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": true,
+            "dlg": {
+              "dialog": false,
+              "tanya": ""
+            }
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=henti&kode=MAINTENANCE_CONFIRMATION",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. To stop PINTAR at once, choose the scope, write the reason and type HENTIKAN SEKARANG exactly as shown (the phrase is t"
+            ],
+            "fokus_di": "body",
+            "nilai": {
+              "platform": "",
+              "alasan": "",
+              "konfirmasi": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": true,
+            "dlg": {
+              "dialog": false,
+              "tanya": ""
+            }
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:12:35.677Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 6082
+    },
+    {
+      "id": "S2A-PM3-HENTI2",
+      "judul": "Hentikan sekarang: reason typed, wrong phrase, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s2a-pm3-henti2"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=henti&kode=MAINTENANCE_CONFIRMATION",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. To stop PINTAR at once, choose the scope, write the reason and type HENTIKAN SEKARANG exactly as shown (the phrase is t"
+            ],
+            "fokus_di": "body",
+            "nilai": {
+              "platform": "",
+              "alasan": "Sintetis alasan audit S2a",
+              "konfirmasi": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/konfigurasi/pemeliharaan?bagian=pemeliharaan&hasil=gagal&asal=henti&kode=MAINTENANCE_CONFIRMATION",
+            "url_bersih": true,
+            "tab_bersih": true,
+            "invalid": [],
+            "alerts": [
+              "Not saved. To stop PINTAR at once, choose the scope, write the reason and type HENTIKAN SEKARANG exactly as shown (the phrase is t"
+            ],
+            "fokus_di": "body",
+            "nilai": {
+              "platform": "",
+              "alasan": "Sintetis alasan audit S2a",
+              "konfirmasi": ""
+            },
+            "gulir_datar": false,
+            "di_halaman": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:12:41.759Z",
+      "url": "/konfigurasi/pemeliharaan",
+      "ms": 6133
+    }
+  ],
+  "selesai": "2026-12-17T12:12:47.892Z",
+  "sampai_akhir": true
+}

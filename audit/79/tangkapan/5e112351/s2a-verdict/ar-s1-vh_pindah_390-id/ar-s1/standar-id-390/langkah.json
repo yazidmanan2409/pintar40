@@ -1,0 +1,327 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · pindah",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T10:53:35.990Z",
+  "langkah": [
+    {
+      "id": "S2A-P0",
+      "judul": "the movable release form on the package page",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2a-p0"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "botol": "<button class=\"pin-btn pin-btn-awal\" type=\"submit\">Pindahkan</button>",
+          "form_tag": "FORM",
+          "kumpulan_form": [
+            "FORM"
+          ],
+          "select_disabled": false,
+          "opsi": [
+            {
+              "v": "",
+              "d": true,
+              "t": "—"
+            },
+            {
+              "v": "uuid",
+              "d": false,
+              "t": "17 Des 2026, 17.53 WIB"
+            }
+          ],
+          "alasan": 0,
+          "tombol_disabled": false,
+          "invalid": [],
+          "alerts": [],
+          "fokus_di": "body",
+          "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:53:43.498Z",
+      "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1",
+      "ms": 2332
+    },
+    {
+      "id": "S2A-P1",
+      "judul": "release move refused three times in a row: blank reason and no target chosen",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2a-p1-1",
+        "03-s2a-p1-2"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "botol": "<button class=\"pin-btn pin-btn-awal\" type=\"submit\">Pindahkan</button>",
+            "form_tag": "FORM",
+            "kumpulan_form": [
+              "FORM"
+            ],
+            "select_disabled": false,
+            "opsi": [
+              {
+                "v": "",
+                "d": true,
+                "t": "—"
+              },
+              {
+                "v": "uuid",
+                "d": false,
+                "t": "17 Des 2026, 17.53 WIB"
+              }
+            ],
+            "alasan": 0,
+            "tombol_disabled": false,
+            "invalid": [
+              {
+                "el": "select#d6c8-release",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select#d6c8-release",
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID&bidang=release",
+            "gulir_datar": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "botol": "<button class=\"pin-btn pin-btn-awal\" type=\"submit\">Pindahkan</button>",
+            "form_tag": "FORM",
+            "kumpulan_form": [
+              "FORM"
+            ],
+            "select_disabled": false,
+            "opsi": [
+              {
+                "v": "",
+                "d": true,
+                "t": "—"
+              },
+              {
+                "v": "uuid",
+                "d": false,
+                "t": "17 Des 2026, 17.53 WIB"
+              }
+            ],
+            "alasan": 0,
+            "tombol_disabled": false,
+            "invalid": [
+              {
+                "el": "select#d6c8-release",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select#d6c8-release",
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID&bidang=release",
+            "gulir_datar": false
+          },
+          {
+            "n": 3,
+            "form": true,
+            "botol": "<button class=\"pin-btn pin-btn-awal\" type=\"submit\">Pindahkan</button>",
+            "form_tag": "FORM",
+            "kumpulan_form": [
+              "FORM"
+            ],
+            "select_disabled": false,
+            "opsi": [
+              {
+                "v": "",
+                "d": true,
+                "t": "—"
+              },
+              {
+                "v": "uuid",
+                "d": false,
+                "t": "17 Des 2026, 17.53 WIB"
+              }
+            ],
+            "alasan": 0,
+            "tombol_disabled": false,
+            "invalid": [
+              {
+                "el": "select#d6c8-release",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select#d6c8-release",
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID&bidang=release",
+            "gulir_datar": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:53:45.830Z",
+      "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1",
+      "ms": 6999
+    },
+    {
+      "id": "S2A-P1b",
+      "judul": "no target chosen, a reason typed: the reason is kept (twice in a row)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s2a-p1b"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID&bidang=release",
+            "select_nilai": "",
+            "alasan_panjang": 34,
+            "invalid": [
+              {
+                "el": "select",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select#d6c8-release",
+            "gulir_datar": false,
+            "alasan_isi_sama": true,
+            "url_tanpa_teks": true
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID&bidang=release",
+            "select_nilai": "",
+            "alasan_panjang": 34,
+            "invalid": [
+              {
+                "el": "select",
+                "ada_garis": true,
+                "fokus": true
+              }
+            ],
+            "alerts": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "select#d6c8-release",
+            "gulir_datar": false,
+            "alasan_isi_sama": true,
+            "url_tanpa_teks": true
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:53:52.829Z",
+      "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1",
+      "ms": 5585
+    },
+    {
+      "id": "S2A-P2",
+      "judul": "target chosen, reason blank: refused three times in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-s2a-p2-1"
+      ],
+      "amatan": [],
+      "data": {
+        "refusals": [
+          {
+            "n": 1,
+            "form": true,
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID",
+            "select_nilai": "chosen",
+            "alasan_panjang": 0,
+            "invalid": [],
+            "alerts": [
+              "Belum tersimpan. Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "body",
+            "gulir_datar": false
+          },
+          {
+            "n": 2,
+            "form": true,
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID",
+            "select_nilai": "chosen",
+            "alasan_panjang": 0,
+            "invalid": [],
+            "alerts": [
+              "Belum tersimpan. Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "body",
+            "gulir_datar": false
+          },
+          {
+            "n": 3,
+            "form": true,
+            "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=gagal&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ACTION_INPUT_INVALID",
+            "select_nilai": "chosen",
+            "alasan_panjang": 0,
+            "invalid": [],
+            "alerts": [
+              "Belum tersimpan. Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "fokus_di": "body",
+            "gulir_datar": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:53:58.414Z",
+      "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1",
+      "ms": 7152
+    },
+    {
+      "id": "S2A-P3",
+      "judul": "LAST: a valid move",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-s2a-p3"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil_pindah": {
+          "form": true,
+          "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1?bagian=koreksi&hasil=ok&baris=904d324b-3e90-4a87-ac16-350f3357d6c8&kode=ASSIGNMENT_MOVED",
+          "select_nilai": "",
+          "alasan_panjang": 0,
+          "invalid": [],
+          "alerts": [],
+          "fokus_di": "body",
+          "gulir_datar": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-17T10:54:05.566Z",
+      "url": "/studio/paket/0e98527d-b172-4f60-9ed6-008af9cbe5b1",
+      "ms": 4078
+    }
+  ],
+  "selesai": "2026-12-17T10:54:09.644Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,90 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s2d",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-17T12:35:09.439Z",
+  "langkah": [
+    {
+      "id": "S2D-BAGIAN",
+      "judul": "Tambah Bagian: the name empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s2d-bagian"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:35:17.293Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 4767
+    },
+    {
+      "id": "S2D-TINGKAT",
+      "judul": "Tambah Tingkat: a name typed, the year empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s2d-tingkat"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:35:22.060Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 4725
+    },
+    {
+      "id": "S2D-UBAH",
+      "judul": "Ubah nama: renamed to empty, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-s2d-ubah"
+      ],
+      "amatan": [],
+      "data": {
+        "fokus_awal": "str-ubah-7f093e4a-cfbc-40dd-ad44-47f8fcd82951"
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:35:26.785Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 6544
+    },
+    {
+      "id": "S2D-NONAKTIF",
+      "judul": "Nonaktifkan: no reason, twice in a row",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-s2d-nonaktif"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-17T12:35:33.329Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 6498
+    },
+    {
+      "id": "S2D-SUKSES",
+      "judul": "success lines: two valid adds, then a refusal; focus and selection",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-s2d-sukses"
+      ],
+      "amatan": [],
+      "data": {
+        "idK": "str-nama-KELAS-12c58597-f201-4b43-b8ad-a89b82fa0abc"
+      },
+      "tab": 0,
+      "t0": "2026-12-17T12:35:39.827Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 6250
+    }
+  ],
+  "selesai": "2026-12-17T12:35:46.077Z",
+  "sampai_akhir": true
+}

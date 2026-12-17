@@ -1,0 +1,7 @@
+SAMPAI       ar-s1 1280 S2A-KT-150 Batas ketuntasan: mark 150 with a reason typed, twice in a row
+SAMPAI       ar-s1 1280 S2A-KT-0 Batas ketuntasan: mark 0 with a reason typed, twice in a row
+SAMPAI       ar-s1 1280 S2A-KT-705 Batas ketuntasan: mark 70.5 with a reason typed, twice in a row
+SAMPAI       ar-s1 1280 S2A-KT-ALASAN Batas ketuntasan: valid mark 70, reason empty, twice in a row
+SAMPAI       ar-s1 1280 S2A-PD-PROBE pindah page: choose a class, list the learner forms
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED

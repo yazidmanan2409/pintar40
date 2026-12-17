@@ -1,0 +1,11 @@
+SAMPAI       ar-s1 1280 S2I-smp.admin-struktur smp.admin struktur
+SAMPAI       ar-s1 1280 S2I-smp.admin-roles smp.admin roles
+SAMPAI       ar-s1 1280 S2I-smp.admin-ketuntasan smp.admin ketuntasan
+SAMPAI       ar-s1 1280 S2I-smp.admin-pindah smp.admin pindah
+SAMPAI       ar-s1 1280 S2I-smp.admin-laporan-masalah smp.admin laporan-masalah
+SAMPAI       ar-s1 1280 S2I-smp.admin-transfers smp.admin transfers
+SAMPAI       ar-s1 1280 S2I-pintar.admin1-pemeliharaan pintar.admin1 pemeliharaan
+SAMPAI       ar-s1 1280 S2I-pintar.admin1-roles pintar.admin1 roles
+SAMPAI       ar-s1 1280 S2I-w14.admin-kesempatan w14.admin kesempatan
+ar-s1: 0 red assertion(s)
+S1 check: ACCEPTED
