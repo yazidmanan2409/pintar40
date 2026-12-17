@@ -43,6 +43,10 @@ function bidangDari(h: HasilAksi, peta: Readonly<Record<string, string>>): strin
   return h.ok || h.ref ? undefined : peta[h.kode];
 }
 const BIDANG_PERPANJANG_PERAN: Readonly<Record<string, string>> = { ROLE_RENEW_UNTIL_INVALID: "valid_until", ROLE_RENEW_REASON_REQUIRED: "alasan" };
+/** the first of the grant form's own fields (person, role, valid_until) that is wanting; the places of the form's closed list, never a typed value */
+function bidangBeri(person: string | null, peranSah: boolean): string { return !person ? "person" : !peranSah ? "role" : "valid_until"; }
+/** the first-admin form's: the person, or the date (the school is hidden and no field of the form) */
+function bidangPertama(person: string | null, sekolah: string | null): string | undefined { return !person ? "person" : !sekolah ? undefined : "valid_until"; }
 const BIDANG_CABUT_PERAN: Readonly<Record<string, string>> = { ROLE_REASON_REQUIRED: "alasan" };
 
 /** A2b (Daisy's batch 2 review, BL-1 and its sweep), S2a: a refused maintenance form comes back to ITS OWN PLACE with what the next step of the page needs to be
@@ -189,10 +193,11 @@ export async function grantRoleAction(fd: FormData): Promise<void> {
   const role = str(fd, "role");
   const scope = uuidOrNull(str(fd, "scope"));
   const until = str(fd, "valid_until");
+  // S2a: a refusal says the first of the form's own fields it is about (the form's closed list: person, role, scope, valid_until), never a typed value
   if (!person || !GRANTABLE.has(role) || !/^\d{4}-\d{2}-\d{2}$/.test(until)) {
-    back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd);
+    back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd, bidangBeri(person, GRANTABLE.has(role)));
   }
-  if (role !== "SYSTEM_ADMIN" && !scope) back("roles", { ok: false, kode: "ROLE_SCOPE_REQUIRED" }, fd);
+  if (role !== "SYSTEM_ADMIN" && !scope) back("roles", { ok: false, kode: "ROLE_SCOPE_REQUIRED" }, fd, "scope");
   // L3 (§2.11, C7): a school's role in that school's context; Admin platform's own, in «Seluruh platform»
   const sekolahPeran = role === "SYSTEM_ADMIN" ? null : await sekolahDari("simpul", scope);
   await wajibDalamKonteks(role === "SYSTEM_ADMIN" ? { platform: true } : { sekolah: sekolahPeran }, "roles");
@@ -232,7 +237,7 @@ export async function tunjukAdminPertamaAction(fd: FormData): Promise<void> {
   const person = uuidOrNull(str(fd, "person"));
   const sekolah = uuidOrNull(str(fd, "sekolah"));
   const until = str(fd, "valid_until");
-  if (!person || !sekolah || !/^\d{4}-\d{2}-\d{2}$/.test(until)) back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd);
+  if (!person || !sekolah || !/^\d{4}-\d{2}-\d{2}$/.test(until)) back("roles", { ok: false, kode: "ROLE_INPUT_INCOMPLETE" }, fd, bidangPertama(person, sekolah));
   await wajibDalamKonteks({ sekolah }, "roles");
   const supabase = await supabaseServer();
   // Z9-K01 (Sharon): the request-cached isSystemAdmin(), the same rpc read as «data === true» (a failed call refuses);

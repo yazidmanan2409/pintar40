@@ -113,10 +113,23 @@ export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLe
   );
 }
 
+/** the options in the order given, consecutive ones of the same group together */
+function kelompok<T extends { grup?: string }>(pilihan: T[]): Array<[string | undefined, T[]]> {
+  const hasil: Array<[string | undefined, T[]]> = [];
+  for (const p of pilihan) {
+    const akhir = hasil[hasil.length - 1];
+    if (akhir && akhir[0] === p.grup) akhir[1].push(p); else hasil.push([p.grup, [p]]);
+  }
+  return hasil;
+}
+
 /** a choice from a list the server drew, with the first (empty) option disabled; the choice made is given back */
-export function PilihAksi({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy, awal }: {
-  nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; pilihan: Array<{ nilai: string; teks: string; mati?: boolean }>;
-  required?: boolean; disabled?: boolean; describedBy?: string; awal?: string
+export function PilihAksi({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy, awal, kosongBoleh }: {
+  /** `grup` puts consecutive options under one group label (a person known to the reader, a person awaiting a role) */
+  nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; pilihan: Array<{ nilai: string; teks: string; mati?: boolean; grup?: string }>;
+  required?: boolean; disabled?: boolean; describedBy?: string; awal?: string;
+  /** the empty option is a choice (no place: the platform's own role) and not only the prompt */
+  kosongBoleh?: boolean
 }) {
   const { b, awalan } = useB();
   const sifat = b.sifat(nama, ...(describedBy ? [describedBy] : []));
@@ -125,8 +138,11 @@ export function PilihAksi({ nama, label, kelasLabel, kelas, pilihan, required, d
       <label className={kelasLabel}>
         <span>{label}</span>
         <select id={idBidang(awalan, nama)} name={nama} className={kelas} required={required} disabled={disabled} defaultValue={b.nilai(nama, awal ?? "")} key={`${nama}${b.nomor}`} {...sifat}>
-          <option value="" disabled>—</option>
-          {pilihan.map((p) => <option key={p.nilai} value={p.nilai} disabled={p.mati}>{p.teks}</option>)}
+          <option value="" disabled={!kosongBoleh}>—</option>
+          {kelompok(pilihan).map(([g, isi]) => {
+            const op = isi.map((p) => <option key={p.nilai} value={p.nilai} disabled={p.mati}>{p.teks}</option>);
+            return g ? <optgroup key={g} label={g}>{op}</optgroup> : op;
+          })}
         </select>
       </label>
       <Garis nama={nama} />

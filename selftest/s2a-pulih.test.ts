@@ -91,7 +91,7 @@ export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly strin
  */
 export const PEMASANGAN: Record<string, [number, string[]]> = {
   "src/app/konfigurasi/page.tsx": [
-    13,
+    15,
     [
       "alasan",
       "alasan_kode",

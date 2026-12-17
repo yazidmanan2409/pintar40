@@ -192,6 +192,10 @@ export const KASUS_BIDANG: Array<[string, string, Record<string, string>, string
   ["src/app/konfigurasi/actions.ts", "daftarkanKembaliAction", { orang: U(7), sekolah: U(9), pendaftaran: U(8), baris: U(8), jenis: "", alasan: "x" }, "jenis", "ENROL_KIND_INVALID"],
   ["src/app/konfigurasi/actions.ts", "daftarkanKembaliAction", { orang: U(7), sekolah: U(9), pendaftaran: U(8), baris: U(8), jenis: "RETURN", alasan: "" }, "alasan", "ENROL_REASON_REQUIRED"],
   ["src/app/konfigurasi/actions.ts", "jadwalkanPemeliharaanAction", { sekolah: U(7), mulai: "", selesai: "2027-03-01T10:00", alasan_kode: "", alasan: "" }, "alasan_kode", "MAINTENANCE_REASON_INVALID"],
+  ["src/app/konfigurasi/actions.ts", "grantRoleAction", { person: "", role: "EDUCATOR", scope: U(8), valid_until: "2027-03-01" }, "person", "ROLE_INPUT_INCOMPLETE"],
+  ["src/app/konfigurasi/actions.ts", "grantRoleAction", { person: U(7), role: "EDUCATOR", scope: U(8), valid_until: "" }, "valid_until", "ROLE_INPUT_INCOMPLETE"],
+  ["src/app/konfigurasi/actions.ts", "grantRoleAction", { person: U(7), role: "EDUCATOR", scope: "", valid_until: "2027-03-01" }, "scope", "ROLE_SCOPE_REQUIRED"],
+  ["src/app/konfigurasi/actions.ts", "tunjukAdminPertamaAction", { person: U(7), sekolah: U(9), valid_until: "" }, "valid_until", "ROLE_INPUT_INCOMPLETE"],
 ];
 
 void readFileSync;

@@ -733,6 +733,9 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   const zonaKonteks = await zonaSekolah(supabase, sekolahStruktur?.id);
   const hariIni = hariIniSekolah(undefined, zonaKonteks);
   const sl = (event: HleEvent) => t(event, "staff", { locale });
+  // S2a: the refusals of the two grant forms that name a field (the form's closed list); the date says its own, the selects through FormAksi
+  const hasilBeri = asalKini === null ? hasilBidang(sp, "roles", ["person", "role", "scope", "valid_until"], sl) : null;
+  const hasilPertama = asalKini === "pertama" ? hasilBidang(sp, "roles", ["person", "valid_until"], sl) : null;
   // W3.3 (Batch 2; RV-16): every moment through the one date helper, with its year and its zone's word —
   // a record as the timestamp («9 Okt 2026, 07.30 WIB»), a window someone acts on with its day. The owner's ruling
   // (10 Nov): on the shown school's clock (WIB in «Seluruh platform»); a row of another school passes its own zone.
@@ -2262,69 +2265,48 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                     <Link href={alamatBagian("roles", undefined, "roles")} className={tautanTempat}>{s("config.angkat.batal")}</Link>
                   </form>
                 ) : (
-                  <form action={tunjukAdminPertamaAction} className="grid gap-2 sm:grid-cols-2"><input type="hidden" name="asal" value="pertama" />
+                  <FormAksi aksi={tunjukAdminPertamaAction} awalan="cfg-pertama" id="form-pertama" className="grid gap-2 sm:grid-cols-2" ariaLabelledby="pin-admin-pertama"
+                    hasil={hasilPertama && hasilPertama.bidang !== "valid_until" ? hasilPertama : null}>
+                    <SimpanIsian form="form-pertama" ditolak={sp.hasil === "gagal" && asalKini === "pertama"} pemilik={pemilik} />
+                    <input type="hidden" name="asal" value="pertama" />
                     <input type="hidden" name="sekolah" value={satuSekolah} />
-                    <label className={label}>{s("config.label.person")}
-                      <select name="person" className={field} required defaultValue="">
-                        <option value="" disabled>—</option>
-                        {calonPertama.map((p) => <option key={p.person_id} value={p.person_id}>{p.display_name}</option>)}
-                      </select>
-                    </label>
+                    <PilihAksi nama="person" label={s("config.label.person")} kelasLabel={label} kelas={field} required
+                      pilihan={calonPertama.map((p) => ({ nilai: p.person_id, teks: p.display_name }))} />
                     <div className={label}>
                       <label htmlFor="cfg-admin-pertama-sampai">{s("config.label.valid_until")}</label>
-                      <TanggalDenganGema id="cfg-admin-pertama-sampai" name="valid_until" className={field} required locale={locale} />
+                      <TanggalDenganGema id="cfg-admin-pertama-sampai" name="valid_until" className={field} required locale={locale} galat={hasilPertama?.bidang === "valid_until" ? hasilPertama.kalimat : undefined} />
                     </div>
                     <div><TombolKirim className={primer} sibuk={s("tombol.menyimpan")}>{s("config.action.grant")}</TombolKirim></div>
-                  </form>
+                  </FormAksi>
                 )}
               </div>
             ) : null}
             {result("roles", "pertama")}
             <div className="mt-3">{cariOrangForm("roles")}</div>
-            <form action={grantRoleAction} className="mt-3 grid gap-2 rounded-[var(--radius-1)] bg-surface-2 p-3 sm:grid-cols-2" aria-labelledby="pin-beri-peran">
+            <FormAksi aksi={grantRoleAction} awalan="cfg-beri" id="form-beri-peran" className="mt-3 grid gap-2 rounded-[var(--radius-1)] bg-surface-2 p-3 sm:grid-cols-2" ariaLabelledby="pin-beri-peran"
+              hasil={hasilBeri && hasilBeri.bidang !== "valid_until" ? hasilBeri : null}>
+              <SimpanIsian form="form-beri-peran" ditolak={sp.hasil === "gagal" && asalKini === null && sp.bagian === "roles"} pemilik={pemilik} />
               <h2 id="pin-beri-peran" className="font-medium sm:col-span-2">{s("config.action.grant")}</h2>
-              <label className={label}>{s("config.label.person")}
-                <select name="person" className={field} required defaultValue="">
-                  <option value="" disabled>—</option>
-                  {/* Two groups, and the union is total: everyone the reader
-                      may see either holds something already or holds nothing
-                      yet. A school's first administrator is always in the
-                      second group, which is why it had to exist. */}
-                  {awaitingPersons.length > 0 && (
-                    <optgroup label={s("config.label.person_new")}>
-                      {awaitingPersons.map((p) => (
-                        <option key={p.person_id} value={p.person_id}>{p.display_name}</option>
-                      ))}
-                    </optgroup>
-                  )}
-                  <optgroup label={s("config.label.person_known")}>
-                    {(persons ?? []).filter((p) => p.id !== viewer.personId).map((p) => <option key={p.id} value={p.id}>{p.display_name}</option>)}
-                  </optgroup>
-                </select>
-              </label>
-              <label className={label}>{s("config.label.role")}
-                <select name="role" className={field} required defaultValue="EDUCATOR">
-                  {/* D-101 (2): a School Admin may appoint another, at the school itself; Admin platform stays the platform's */}
-                  {(["EDUCATOR", "HEAD_OF_DEPARTMENT", "DEAN", ...(sekolahIni.length > 0 || (lama && isSys === true) ? ["INSTITUTION_ADMIN"] : []), ...(platformIni ? ["SYSTEM_ADMIN"] : [])]).map((r) => (
-                    <option key={r} value={r}>{roleLabel(r)}</option>
-                  ))}
-                </select>
-              </label>
-              <label className={label}>{s("config.label.scope")}
-                <span className="text-xs text-ink-3">{s("config.roles.lingkup_arti")}</span>
-                {/* a school role needs its place; only the platform's own role (SYSTEM_ADMIN) has none */}
-                <select name="scope" className={field} defaultValue="" required={!platformIni}>
-                  <option value="">—</option>
-                  {lingkupPeran(platformKonteks ? [] : nodes ?? [], institutionName).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                </select>
-              </label>
+              {/* Two groups, and the union is total: everyone the reader may see either holds something already or holds nothing yet. A school's first
+                  administrator is always in the second group, which is why it had to exist. */}
+              <PilihAksi nama="person" label={s("config.label.person")} kelasLabel={label} kelas={field} required
+                pilihan={[
+                  ...awaitingPersons.map((p) => ({ nilai: p.person_id, teks: p.display_name, grup: s("config.label.person_new") })),
+                  ...(persons ?? []).filter((p) => p.id !== viewer.personId).map((p) => ({ nilai: p.id, teks: p.display_name, grup: s("config.label.person_known") })),
+                ]} />
+              {/* D-101 (2): a School Admin may appoint another, at the school itself; Admin platform stays the platform's */}
+              <PilihAksi nama="role" label={s("config.label.role")} kelasLabel={label} kelas={field} required awal="EDUCATOR"
+                pilihan={(["EDUCATOR", "HEAD_OF_DEPARTMENT", "DEAN", ...(sekolahIni.length > 0 || (lama && isSys === true) ? ["INSTITUTION_ADMIN"] : []), ...(platformIni ? ["SYSTEM_ADMIN"] : [])]).map((r) => ({ nilai: r, teks: roleLabel(r) }))} />
+              {/* a school role needs its place; only the platform's own role (SYSTEM_ADMIN) has none */}
+              <PilihAksi nama="scope" label={<>{s("config.label.scope")} <span className="text-xs text-ink-3">{s("config.roles.lingkup_arti")}</span></>} kelasLabel={label} kelas={field} required={!platformIni} kosongBoleh
+                pilihan={lingkupPeran(platformKonteks ? [] : nodes ?? [], institutionName).map((o) => ({ nilai: o.id, teks: o.label }))} />
               <div className={label}>
                 <label htmlFor="cfg-peran-sampai">{s("config.label.valid_until")}</label>
                 <span className="text-xs text-ink-3" id="cfg-peran-sampai-arti">{s("config.roles.sampai_arti")}</span>
-                <TanggalDenganGema id="cfg-peran-sampai" name="valid_until" className={field} required locale={locale} />
+                <TanggalDenganGema id="cfg-peran-sampai" name="valid_until" className={field} required locale={locale} galat={hasilBeri?.bidang === "valid_until" ? hasilBeri.kalimat : undefined} />
               </div>
               <div><TombolKirim className={primer} sibuk={s("tombol.menyimpan")}>{s("config.action.grant")}</TombolKirim></div>
-            </form>
+            </FormAksi>
             {result("roles")}
           </section>
           ) : null}
