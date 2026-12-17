@@ -5022,3 +5022,10 @@ Pete's final recommendations (claude/design-final 8b56651d, 04-FINAL-RECOMMENDAT
 - Placement: R1, R9, R11 in S3a; R2, R4, R6, R8 with D2/S2b; R3 (learner voice in SD) checked now by Daisy and Z-UX; R5 in D1, swept in S4; R10 later; R12 4.5.
 - Units: 18 (9 done). Pete's estimate for the foundation: 8 to 10 working days in the H1/K1 cadence.
 - Owner decisions (Pete §5) go to the owner with Daisy's and Sharon's recommendations, needed before D2 and S2b.
+
+### 17 Dec 07:00Z · Owner decisions on the design (Pete §5)
+1. Insufficient evidence reads «Belum dapat disimpulkan» / «Not enough evidence to say yet» (Daisy's wording).
+2. «Nobody has sat» is told apart from «too few» only where the leader is already authorised to know that distinction for the same group and reporting period (Sharon writes the condition).
+3. Evidence-derived suggestions and «Lewati» stay in 4.5.
+4. Before grammar v1 is approved, Pete shows three live cases on synthetic data: actual results, no sittings, withheld results.
+To be added to ACTIVE-GOVERNANCE §7 after #99 merges (governance edits paused until then).
