@@ -1,0 +1,22 @@
+# The three live cases against the «Never» lines: NOT YET PASS, five findings @ 269ebb9b7
+
+Given 07:24Z 17 Dec 2026. Read: claude/design-final @ 269ebb9b7f1591357e21c09894065c2c6bbf0e85, TIGA-KASUS.md and the 1280 images a-pimpinan, b-pimpinan, c-pimpinan, c-kelas, d-pembaca (the 390 images carry the same drawings). Against: 1edea684 items 1 and 2 as amended, e731eab2 with the 2a928987e addendum, block 03 «Never» lines 1 to 7. Drawings are proposals; nothing here is a code finding.
+
+## Passes
+- No dot strip on any leader page (item 1): met. Dots only in the educator's own class (c-kelas 8K): allowed.
+- Reader 2 (head of department outside the class): one sentence, identical for both classes; no number; classes out of scope absent from the list: met.
+- Phrase «Belum dapat disimpulkan» without a number on the school-level collapsed line shape: right in shape (see F1 for what it carries).
+- Educator's own class report keeps its fuller line: met.
+
+## Findings (drawing corrections, before the owner sees them as the intended design)
+- **F1 · a-pimpinan:** the collapsed line reads «5 tujuan pembelajaran lain … Banyak murid: 1, 3, 10, 3, 1». Counts of 1 and 3 learners per objective are numbers below the minimum (10) on a leader's page, and the amendment allows only the school's own total. Draw the phrase alone, with the number of objectives if wanted (a count of objectives, not learners).
+- **F2 · b-pimpinan and c-pimpinan per-class rows:** «Sekarang 0/1/3 murid; perlu 5» with a bar per class is a number below the class minimum on a leader's page; the bar is the same number drawn. Under the class-level rule for leaders (addendum 2a928987e) the row is the phrase alone; a class with figures reads «Ada angka.». The answer to Pete's question 1: not accepted for the grammar. That today's grid prints these counts is a defect to carry into S2b's per-class rework (R-3), not a licence.
+- **F3 · b-pimpinan and c-pimpinan, subgroup counts:** «Soal wajib: Sekarang 1 murid; perlu 10», and in b the four counts (Murid, Kenaikan, Soal wajib, Capaian). The amendment covers the school's OWN TOTAL beside a withheld school-level figure, where the participants figure on the same page shows that N. A count of a subgroup (learners with a required-question test, learners with both tests) is a different number and is not covered; in b it equals the total only because the total is 0. Draw the school total once, and phrase alone for every subgroup figure. If the owner wants subgroup counts kept, that is an extension of the amendment and a ruling of Bob's or the owner's, not a drawing choice.
+- **F4 · d-pembaca reader 1 (Dekan):** the proof line says 8J and 8K differ only by the participants figure and its sentence. They also differ by «Sekarang 0/1 murid; perlu 5» (the class-minimum count, not the participants figure) and the «Enam bagian, satu keadaan» line. Remove the class-minimum count line from the Dekan's class summary; keep the participants sentence («0 dari 1 / 1 dari 1 murid mengerjakan Uji Penguasaan») and its «Belum ada murid yang mengerjakannya» variant. Also: the class participants row (minimum 1 for a Dekan) is still the seed's until Z-UX reads it live; this reader pair stands or falls with that read.
+- **F5 · reader 2 sentence:** «Belum ada angka yang bisa ditampilkan untuk Anda di sini.» is new behaviour on a class page (today a silent redirect). When built it must be the same response for a class in another school, an out-of-scope class and a nonexistent id (my F3 walk), with no chooser. A step-0 item for S2b, not a drawing change.
+
+## Open point 1 (the «— · 10 murid» objective): hypothesis, not a finding
+A figure withheld at 10 learners with no reason is most plausibly an objective tested with more than one test (the school summary already has keys for it: «diuji dengan lebih dari satu tes»). That is a code reading until the live payload is read. If it is so, the objective must NOT be folded into the phrase (that says no evidence exists, when ten learners sat); it reads «Lebih dari satu tes» as its own state (block 03 item 5c), and F1's collapsed line holds only the objectives below the minimum. Ask: Z-UX reads that objective's reason from the live report payload (read only).
+
+## Verdict
+**Not yet PASS.** F1 to F4 change drawings; F5 and open point 1 are for the build and Z-UX. When Pete sends a new sha with F1 to F4 and the F6 handling, I re-read only those images and the changed lines and give the PASS for that sha. Pinned to 269ebb9b7; lapses on any head move.
