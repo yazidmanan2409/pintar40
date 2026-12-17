@@ -679,9 +679,9 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         const info = await j.page.evaluate(() => { const f = [...document.querySelectorAll("form")].find((x) => x.querySelector("[name=alasan]") && x.id && x.id !== "henti" && x.id !== "pm-umumkan" && x.id !== "pm-jadwal"); return f ? { id: f.id, bidang: [...f.querySelectorAll("input,select,textarea")].filter((x) => x.type !== "hidden").map((x) => x.type + "," + x.name + (x.required ? ",req" : "")), url: location.pathname + location.search } : null; });
         data("info", info); if (!info) { P.nyatakan("S2A-PM3-" + kode, "form opens", false, { info }); return; }
         const sel = "#" + info.id;
-        const res = []; for (let n = 1; n <= 2; n++) { await tekan(sel); res.push({ n, ...(await bacaF(sel)) }); if (n === 1) await foto("s2a-pm3-" + kode.toLowerCase()); }
+        const res = []; for (let n = 1; n <= 2; n++) { await tekan(sel); const tanya = await j.page.evaluate(() => { const d = document.querySelector("[data-bahaya-tanya]"); return d ? { teks: (d.textContent ?? "").replace(/\s+/g, " ").slice(0, 160), tombol: [...d.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim()) } : null; }); if (tanya) { await j.page.locator("[data-bahaya-tanya] button").first().click(); await tunggu(); await j.page.waitForTimeout(700); } res.push({ n, tanya, ...(await bacaF(sel)) }); if (n === 1) await foto("s2a-pm3-" + kode.toLowerCase()); }
         data("refusals", res);
-        P.nyatakan("S2A-PM3-" + kode, "empty reason: ONE form-level line (or by the field), page stays, address clean", res.every((x) => x.form && (x.alerts ?? []).length === 1 && !x.gulir_datar), { info, h: hakim(res), refusals: ringkas(res) });
+        P.nyatakan("S2A-PM3-" + kode, "empty reason: ONE form-level line (or by the field), page stays, address clean", res.every((x) => x.form && (x.alerts ?? []).length === 1 && !x.gulir_datar), { info, h: hakim(res), refusals: ringkas(res).map((x, k) => ({ ...x, tanya: res[k].tanya })) });
       });
     }
     await j.langkah("S2A-PM3-HENTI1", "Hentikan sekarang: reason empty, phrase typed, twice in a row", async ({ foto, data }) => {
