@@ -13,3 +13,6 @@ Given 03:38Z, 17 Dec 2026 (clock read). Neutral record: what is shown to whom, n
 - No finding. One sentence in S2b's spec: «the administrator reads their own school's aggregate report by design (metric catalogue MC-1)».
 - If the owner wants the administrator out of that audience it is an authorisation-rule change (a catalogue version and a migration), his decision, not a defect fix.
 - Open, small: Z-UX's live registry read (the allowed_audiences of the institution metrics on his local world) would confirm that the seed is still what runs; one line is enough.
+
+## Owner decision (relayed by Bob, read 03:54Z, 17 Dec 2026)
+Keep the administrator's access. The school administrator reads their own school's aggregate report on /dekan/ringkasan, as metric catalogue MC-1 says. No change, no migration; the question is closed. The sentence for S2b's spec reads: «The school administrator reads their own school's aggregate report by design (metric catalogue MC-1); owner confirmed 17 Dec.» Z-UX's live confirmation of the seed remains a confirmation, not a gate.
