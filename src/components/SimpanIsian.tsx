@@ -34,7 +34,12 @@ export default function SimpanIsian({ form, ditolak, pemilik }: { form: string; 
       // S2a: React puts a form's fields back to their defaults when its action ends, which can come after this: what is still empty by then is filled once more,
       // never what the reader has typed since (a field with a value is left alone)
       const kosong = () => bidang().filter((b) => b.type === "hidden" || (b.type === "checkbox" || b.type === "radio" ? !b.checked : b.value === ""));
-      for (const ms of [0, 120, 600]) susulan.push(window.setTimeout(() => { if (pulihkanIsian(kosong(), isian, pemilik) > 0) for (const e of bidang() as unknown as HTMLElement[]) e.dispatchEvent(new Event("pintar:pulih")); }, ms));
+      // the fields below this one in the form mount AFTER this effect: a field that shows its value another way (a date with its echo) listens only once it is mounted,
+      // so every pass tells all of them again
+      for (const ms of [0, 120, 600]) susulan.push(window.setTimeout(() => {
+        pulihkanIsian(kosong(), isian, pemilik);
+        for (const e of bidang() as unknown as HTMLElement[]) e.dispatchEvent(new Event("pintar:pulih"));
+      }, ms));
     }
     const simpan = () => {
       try { window.sessionStorage.setItem(kunci, JSON.stringify(isianDari(bidang(), pemilik))); } catch { /* not kept */ }
