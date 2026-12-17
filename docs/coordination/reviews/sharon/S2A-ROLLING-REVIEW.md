@@ -1,6 +1,6 @@
 # S2a · rolling review (read-only) · branch ar79/s2a-konfigurasi · base main 62911280
 
-**LAST SHA REVIEWED: 345b533cdfc2663dc3b564adc509acd989a2d25c (all 16 commits read at the level of tests, actions and shared code; the final converted page forms and s2a-aksi still to read; see Pass 2); updated 02:56Z, 17 Dec 2026 (clock read).**
+**LAST SHA REVIEWED: 81835dd0c8ae9eb7797e587b1ee5ee9044535d88 (pass 3: F5, RV-5, restore passes read; the final converted page forms and s2a-aksi still to read; see Pass 3); updated 03:16Z, 17 Dec 2026 (clock read).**
 A code reading is a hypothesis until walked: each item says what I read and what a test or walk must show. Not a verdict, not a freeze review.
 
 ## Pass 1 (14 commits, 1b26613d to 5abeb3fe, 42 files)
@@ -24,3 +24,9 @@ selftest/s2a-alamat.test.ts, s2a-pulih.test.ts, s2a-aksi.test.ts in full (the pl
 - **Restated tests read (old, new, why): no weakening found.** The restatements in experience, studio3b, s1-render, s1-bentuk, s1-nolog, l4, a2b-batas, b5, bob49, c3w-z, e7-app, m148, retro, z-ux, b0-layar are names (FormStudio to FormAksi, TeksStudio and the others to the Aksi names), or the same assertion widened to accept the converted form, or (experience) a label that now wraps its input instead of using for=, with the id and required checks kept. S1-F01's closed list gained «release» for the library grant, which names a field the form draws (Z-UX's walk).
 - **S2A-B01 and B02 read in full.** namaBidang reads only literal name= and nama= attributes: a computed name (for example a radio group named with a row id) is invisible to the classification test, but the default for any name not in PULIH is NOT eligible, so it is cleared: safe by default; state it in the test's comment. B02 executes the real isian.ts: the hidden-field point (F5) is Second Eye's now (Bob's instruction); the test must gain the plant «a hidden field carrying JSON or people's data is not in the stored entry».
 - **Still to read at the freeze:** the converted forms of konfigurasi/page.tsx in their final state, s2a-aksi.test.ts in full, and the walks (Z-UX's evidence, Daisy's pre-check).
+
+## Pass 3 (given 03:16Z): 729c51196, b515e01b8, 7ae145de7, 81835dd0c (head 81835dd0c8ae9eb7797e587b1ee5ee9044535d88)
+- **F5 closed (b515e01b8):** a hidden field is stored only if its NAME is in the declared list ID_PENCOCOK (rows, sections, closed flags) AND its value matches an id's shape (letters, digits and _ : . - only, 1 to 80 characters: no space, no @, no braces, no quotes). JSON, an e-mail address, a name with a space and a typed reason cannot pass. The names listed are all row ids, section names or flags. One check at the freeze: every ID_PENCOCOK name is drawn by some hidden field (the stale-entry check of B01 should cover it).
+- **RV-5 closed (7ae145de7):** bagian, asal and baris are now the code's closed sets read at run time (bagian-konfigurasi.ts plus the section literals of every back and queryHasil call; every asal value the pages draw; baris a uuid only), with a lowercase-word plant per key, red.
+- **729c51196 and 81835dd0c:** every restore pass tells all fields (the fields below SimpanIsian mount after its effect); the restore fills only what is empty (a plant exists in B02 per Second Eye); B02 now also refuses hidden JSON or people's data. Read: sound.
+- Nothing open from me on 81835dd0c. Still to read at the freeze: the final converted forms in konfigurasi/page.tsx, s2a-aksi in full, the walks.
