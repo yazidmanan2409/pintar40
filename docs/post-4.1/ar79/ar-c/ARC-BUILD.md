@@ -311,7 +311,7 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   4. The freeze (Bob calls it). Read ci and the journeys on the frozen sha from the API, with the time read.
   5. The walk, the merge, staging. Production stays outside the delegation and needs the owner.
 - **Carried, not blocking:** AR-H gets one rule for «Ini yang sedang berjalan hari ini.» on every home state with nothing under way (Daisy; the 5b card and row 3's «sudah berakhir» card). The intro withholding in ecd603b8 does not cover a lead that is a new, unopened result.
-- **Local state:** nothing unpushed. This container has no working stack (kong and storage-api images: 429; the two mirror hosts are refused). No run is in flight here. A scheduled reminder of mine (trig_01KPqbAcYjGn5DuuH4MtSSYk) was disabled earlier, not deleted.
+- **Local state:** nothing unpushed. This container has no working stack (kong and storage-api images: 429; the two mirror hosts are refused). No run is in flight here. A scheduled reminder of mine ([trigger id removed]) was disabled earlier, not deleted.
 
 ## Resumed 04:35Z (the owner's instruction via Bob: disregard the 04:34Z stop; pause at the AR-C freeze)
 
