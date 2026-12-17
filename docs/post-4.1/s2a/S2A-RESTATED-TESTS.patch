@@ -1,0 +1,679 @@
+diff --git a/selftest/a1-layar.test.ts b/selftest/a1-layar.test.ts
+index fb80956b6..23ecf5d68 100644
+--- a/selftest/a1-layar.test.ts
++++ b/selftest/a1-layar.test.ts
+@@ -630,7 +630,7 @@ rollback;
+         c.expect(dikirim === arg, `${f} is sent ${dikirim || "nothing"}; it takes ${arg}`);
+       }
+       const antre = baca(repoRoot, "src/components/kesempatan/DaftarAntrean.tsx");
+-      c.expect(/\{r\.milik_sendiri \? \(\s*<p className="pin-sub" data-kesempatan-sendiri="">\{s\("kesempatan\.sendiri"\)\}<\/p>\s*\) : \(\s*<form action=\{putuskanKesempatanAksi\}/.test(antre),
++      c.expect(/\{r\.milik_sendiri \? \(\s*<p className="pin-sub" data-kesempatan-sendiri="">\{s\("kesempatan\.sendiri"\)\}<\/p>\s*\) : \(\s*<FormAksi aksi=\{putuskanKesempatanAksi\}/.test(antre) /* RESTATED, S2a: the decision's form is a FormAksi (aksi=) */,
+         "the requester's own row carries the decision's form");
+       return c.verdict(`${KATA.length} of Daisy's sentences are in the copy table word for word, each with its English; no A1 sentence says a sitting is suspended and no learner sentence `
+         + "shows a reason, «ditolak» or «sesi»; the deadline's ending is never said as a hand-in; the eight new audit actions have labels; tindakanUntuk offers only the acts that "
+diff --git a/selftest/a2b-batas.test.ts b/selftest/a2b-batas.test.ts
+index 4bd692c95..5388ec76b 100644
+--- a/selftest/a2b-batas.test.ts
++++ b/selftest/a2b-batas.test.ts
+@@ -1880,8 +1880,9 @@ rollback;`);
+       const halaman = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");
+       const aksi = readFileSync(join(repoRoot, "src/app/konfigurasi/actions.ts"), "utf8");
+       for (const k of KODE_ALASAN) c.expect(halaman.includes(`value="${k}"`) || /KODE_ALASAN\.map/.test(halaman), `the planned form must offer the reason ${k}`);
+-      c.expect(/name="alasan_kode"/.test(halaman) && /type="radio"/.test(halaman) && /<fieldset/.test(halaman), "the planned form's reason must be a required radio group in a fieldset (alasan_kode)");
+-      c.expect(/name="alasan"[^>]*maxLength=\{120\}/.test(halaman), "«Lainnya»'s text field must take at most 120 characters");
++      // RESTATED, S2a: the group is a RadioAksi (S1-F03 renders it as a fieldset radiogroup of radio inputs, required kept)
++      c.expect(/<RadioAksi nama="alasan_kode"[^>]*\brequired\b/.test(halaman), "the planned form's reason must be a required radio group in a fieldset (alasan_kode)");
++      c.expect(/(?:name|nama)="alasan"[^>]*maxLength=\{120\}/.test(halaman), "«Lainnya»'s text field must take at most 120 characters");
+       const jadwal = /export async function jadwalkanPemeliharaanAction[\s\S]*?\n}\n/.exec(aksi)?.[0] ?? "";
+       c.expect(/MAINTENANCE_REASON_INVALID/.test(jadwal) && jadwal.indexOf("MAINTENANCE_REASON_INVALID") < jadwal.indexOf('rpc("schedule_maintenance"'),
+         "the scheduling action must refuse no reason, or «Lainnya» without text, before it calls the database");
+diff --git a/selftest/a2b-s1.test.ts b/selftest/a2b-s1.test.ts
+index a3ffb4501..45a06297f 100644
+--- a/selftest/a2b-s1.test.ts
++++ b/selftest/a2b-s1.test.ts
+@@ -136,29 +136,34 @@ commit;`);
+         const ke1 = alamat(await kirim(ctx, cookie, jadwal!, isi));
+         const q1 = ke1.q;
+         c.expect(q1.get("kode") === "MAINTENANCE_REASON_INVALID" && q1.get("pm_cek") === "1" && q1.get("pm_sekolah") === A && q1.get("pm_kelas") === K
+-          && q1.get("pm_mulai") === isi.mulai && q1.get("pm_selesai") === isi.selesai && q1.get("pm_pesan") === isi.pesan
+-          && q1.get("pm_alasan_kode") === "LAINNYA" && q1.get("pm_umumkan") === "1",
+-          `BL-1: a refused schedule must come back with every entered value: ${ke1.jalan}`);
++          && q1.get("pm_mulai") === isi.mulai && q1.get("pm_selesai") === isi.selesai && q1.get("pm_umumkan") === "1"
++          // RESTATED, S2a (Sharon 20:58Z, the owner's rule: no typed text in any address): the selection (schools, class, times, the announce flag) still
++          // comes back in the address in its strict shapes; the message and the reason's words do NOT (the tab keeps them, SimpanIsian), and the
++          // refusal names its field («alasan_kode»)
++          && !q1.has("pm_pesan") && !q1.has("pm_alasan") && !q1.has("pm_alasan_kode") && q1.get("bidang") === "alasan_kode",
++          `BL-1: a refused schedule must come back with its selection and no typed text: ${ke1.jalan}`);
+         const h1 = await halaman(ctx, cookie, ke1.jalan);
+         c.expect(tercentang(h1, "pm_kelas", K) && masukan(h1, "kelas", K) !== "",
+           "BL-1: the class stays chosen (its checkbox) and step two carries it");
+-        c.expect(tercentang(h1, "alasan_kode", "LAINNYA") && /Pesan uji BL-1<\/textarea>/.test(h1) && tercentang(h1, "umumkan", "1"),
+-          "BL-1: step two is redrawn with its reason, message and announcement box as entered");
++        // RESTATED, S2a: step two is redrawn with its announcement box as chosen; the typed message is NOT in the page (it comes back from the tab)
++        c.expect(!h1.includes("Pesan uji BL-1") && tercentang(h1, "umumkan", "1"),
++          "BL-1: step two is redrawn with its announcement box as chosen and no typed message");
+         c.expect(masukan(h1, "pm_mulai", "2030-01-05T19:00") !== "" && masukan(h1, "pm_selesai", "2030-01-05T21:00") !== "", "BL-1: the times stay in their fields");
+-        c.expect(/role="alert"/.test(h1) && /data-fokus-peringatan/.test(h1), "BL-1: the refusal is an alert that takes focus");
++        // RESTATED, S2a: the refusal is said by its field (an alert under the reason group, the group marked invalid); focus is the form's own
++        c.expect(/role="alert"/.test(h1) && /aria-invalid="true"/.test(h1), "BL-1: the refusal is an alert by its field");
+         // the sweep: the extend's refusal keeps its new end and reason, and its form stays open
+         const ke2 = alamat(await kirim(ctx, cookie, panjang!, { asal: "jendela", hal_jendela: "1", jendela: WK, baris: WK, selesai: "2020-01-01T08:00", alasan: "Alasan uji" }));
+-        c.expect(ke2.q.get("kode") === "MAINTENANCE_EXTEND_NOT_LATER" && ke2.q.get("panjang") === WK && ke2.q.get("pp_selesai") === "2020-01-01T08:00" && ke2.q.get("pp_alasan") === "Alasan uji",
+-          `the extend's refusal must keep its new end and reason, its form open: ${ke2.jalan}`);
++        c.expect(ke2.q.get("kode") === "MAINTENANCE_EXTEND_NOT_LATER" && ke2.q.get("panjang") === WK && ke2.q.get("pp_selesai") === "2020-01-01T08:00" && !ke2.q.has("pp_alasan"),
++          `RESTATED, S2a: the extend's refusal keeps its new end and its form open, and its reason is NOT in the address: ${ke2.jalan}`);
+         const h2 = await halaman(ctx, cookie, ke2.jalan);
+-        c.expect(/data-perpanjang=""/.test(h2) && masukan(h2, "alasan", "Alasan uji") !== "", "the extend form is open again with its reason");
++        c.expect(/data-perpanjang=""/.test(h2) && !h2.includes("Alasan uji"), "the extend form is open again, and the typed reason is not in the page (the tab keeps it)");
+         // the sweep: the announcement's refusal keeps its scope and message
+         const ke3 = alamat(await kirim(ctx, cookie, umumkan!, { asal: "umumkan", sekolah: A, pesan: "Pengumuman uji BL-1", terbit: "", sampai: "" }));
+-        c.expect(ke3.q.get("kode") === "NOTICE_INPUT_INVALID" && ke3.q.get("pu_sekolah") === A && ke3.q.get("pu_pesan") === "Pengumuman uji BL-1",
+-          `the announcement's refusal must keep its scope and message: ${ke3.jalan}`);
++        c.expect(ke3.q.get("kode") === "NOTICE_INPUT_INVALID" && ke3.q.get("pu_sekolah") === A && !ke3.q.has("pu_pesan"),
++          `RESTATED, S2a: the announcement's refusal keeps its scope, and its message is NOT in the address: ${ke3.jalan}`);
+         const h3 = await halaman(ctx, cookie, ke3.jalan);
+         c.expect([...h3.matchAll(/<input\b[^>]*>/g)].some((m) => m[0].includes('type="checkbox"') && m[0].includes(`value="${A}"`) && m[0].includes('name="sekolah"') && /\bchecked=""/.test(m[0]))
+-          && masukan(h3, "pesan", "Pengumuman uji BL-1") !== "", "the announcement form is drawn again as entered");
++          && !h3.includes("Pengumuman uji BL-1"), "RESTATED, S2a: the announcement form is drawn again with its scope chosen, and its typed message is not in the page");
+         // BL-2 and C-5: the row names the class and who scheduled it; a coded reason is «Alasan: …», old text «Alasan (dicatat): …»
+         const daftar = await halaman(ctx, cookie, "/konfigurasi/pemeliharaan");
+         const bk = teks(barisJendela(daftar, WK)), bt = teks(barisJendela(daftar, WT));
+diff --git a/selftest/arc-l166-kata.test.ts b/selftest/arc-l166-kata.test.ts
+index a5d7cd4ad..dae56d52e 100644
+--- a/selftest/arc-l166-kata.test.ts
++++ b/selftest/arc-l166-kata.test.ts
+@@ -100,7 +100,7 @@ export function salahTolakLulus(m: ModKontrak, src: SumberTolak): string[] {
+   // «Setujui» / «Tolak»: the decision's refusal goes to the queue as k_kode, which the queue reads back
+   if (!/const kode = kodePengerjaanDariGalat\(error\)/.test(aksiPutus) || !/k_kode: kode, untuk: id/.test(aksiPutus)) out.push("putuskanKesempatanAksi does not carry the refusal's code to the queue (k_kode)");
+   if (!/kodePengerjaanDari\(kodeMentah\)/.test(antrean)) out.push("the queue does not read the code back");
+-  if (!/\{kode && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue does not say the refusal on the request's own row");
++  if (!/\{kode && !sebutBidang && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) /* RESTATED, S2a: unless the reason field says it (the one code that names a field) */ out.push("the queue does not say the refusal on the request's own row");
+   if (!/\{kode && !urut\.some\(\(r\) => r\.id === untuk\) \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue says nothing for a lapsed request that is no longer listed (the case after a pass)");
+   for (const [apa, h] of [["/konfigurasi/kesempatan", src.halamanKonfigurasi], ["/pimpinan", src.halamanPimpinan]] as const) {
+     if (!/kode=\{sp\.k_kode\}\s+untuk=\{sp\.untuk\}/.test(kode(h))) out.push(`${apa} does not hand the queue the refusal's code and its request`);
+diff --git a/selftest/arc-lokal.test.ts b/selftest/arc-lokal.test.ts
+index 9ee47d28d..b343bdca0 100644
+--- a/selftest/arc-lokal.test.ts
++++ b/selftest/arc-lokal.test.ts
+@@ -34,7 +34,6 @@ type Temuan = { berkas: string; baris: number; jenis: "t-tanpa-locale" | "bawaan
+ export const MASIH_ADA: Record<string, { jumlah: number; pemilik: string }> = {
+   "src/components/pelajaran/Halaman.tsx": { jumlah: 1, pemilik: "the lesson page (pelajaran.visual.pecahan)" },
+   "src/app/evaluasi/page.tsx": { jumlah: 1, pemilik: "S4 (the whole page is Indonesian)" },
+-  "src/app/konfigurasi/page.tsx": { jumlah: 2, pemilik: "S2a (the reader s, 182 uses, and the transfers language L-135, L-136, L-140)" },
+ };
+ 
+ /** the problems of a set of findings against a known list; empty when they agree exactly, file by file and count by count */
+diff --git a/selftest/b0-layar.test.ts b/selftest/b0-layar.test.ts
+index 20901dde6..96555cbde 100644
+--- a/selftest/b0-layar.test.ts
++++ b/selftest/b0-layar.test.ts
+@@ -246,7 +246,7 @@ export const b0LayarTests: SelfTest[] = [
+         const b = bentukDengan(h2, `data-perpanjang="${ra}"`);
+         c.expect(b !== "" && /id="perpanjang"/.test(b) && teks(b).includes(nama) && teks(b).includes(id("peran.perpanjang.judul")), `the renewal form does not open naming the role: ${teks(b).slice(0, 200)}`);
+         c.expect(/<label[^>]*for="cfg-perpanjang-sampai"/.test(b) && /<input[^>]*type="date"[^>]*id="cfg-perpanjang-sampai"|<input[^>]*id="cfg-perpanjang-sampai"[^>]*type="date"/.test(b)
+-          && /<label[^>]*for="cfg-perpanjang-alasan"/.test(b) && /<input[^>]*id="cfg-perpanjang-alasan"[^>]*required/.test(b) && /minLength="10"|minlength="10"/.test(b)
++          && /<label[^>]*>(?:(?!<\/label>)[\s\S])*<input[^>]*id="cfg-perpanjang-alasan"[^>]*required/.test(b) /* RESTATED, S2a: the reason's label wraps its input (TeksAksi) */ && /<input[^>]*id="cfg-perpanjang-alasan"[^>]*required/.test(b) && /minLength="10"|minlength="10"/.test(b)
+           && /<button[^>]*type="submit"/.test(b) && !/tabindex="-1"/i.test(b),
+           "the renewal form is not a native form with a labelled date, a labelled required reason and one submit button");
+         c.expect(teks(b).includes(tanggal(lama, "baca", "id", d.zona)), "the renewal form does not say the role's current end date on the school's clock");
+diff --git a/selftest/b5.test.ts b/selftest/b5.test.ts
+index 27f6e2f95..c12c760f5 100644
+--- a/selftest/b5.test.ts
++++ b/selftest/b5.test.ts
+@@ -107,10 +107,10 @@ export const b5Tests: SelfTest[] = [
+     run: async (ctx) => {
+       const c = new Checks();
+       const p = kode(baca(ctx.repoRoot, "src/app/studio/integritas/page.tsx"));
+-      c.expect(/\{group\.map\(\(g\) => \([\s\S]*?<FormStudio aksi=\{recordIntegrityReviewAction\} awalan=\{`integritas-sinyal-\$\{g\.id\}`\}[^>]*id=\{`integritas-sinyal-\$\{g\.id\}`\}[\s\S]*?<input type="hidden" name="sinyal" value=\{g\.id\} \/>/.test(p),
++      c.expect(/\{group\.map\(\(g\) => \([\s\S]*?<FormAksi aksi=\{recordIntegrityReviewAction\} awalan=\{`integritas-sinyal-\$\{g\.id\}`\}[^>]*id=\{`integritas-sinyal-\$\{g\.id\}`\}[\s\S]*?<input type="hidden" name="sinyal" value=\{g\.id\} \/>/.test(p),
+         "each waiting observation does not have its own form posting its own id");
+       c.expect(!/value=\{group\[0\]\.id\}/.test(p), "a sitting's form still posts its newest observation only");
+-      c.expect(/<TeksStudio nama="catatan"[^>]*label=\{<>\{s\("studio\.paket\.catatan"\)\}/.test(p), "the note is not a labelled field");
++      c.expect(/<TeksAksi nama="catatan"[^>]*label=\{<>\{s\("studio\.paket\.catatan"\)\}/.test(p), "the note is not a labelled field");
+       c.expect(/persons!assessment_sessions_person_id_fkey\(display_name, pintar_id\)/.test(p) && /<p className="pin-judul-baris">\{n\?\.nama \|\| "(?:—|\\u2014)"\}<\/p>\s*\{n\?\.pintarId \? <p className="pin-meta pin-num">\{n\.pintarId\}<\/p> : null\}/.test(p),
+         "a sitting is not named by its learner first with the PINTAR ID beneath");
+       c.expect(/studio\.integritas\.keadaan\.menunggu/.test(p) && /studio\.integritas\.keadaan\.ditinjau/.test(p) && /className=\{keadaan === "menunggu" \? "pin-pill pin-attention" : "pin-pill pin-ok"\}/.test(p),
+@@ -259,7 +259,7 @@ export const b5Tests: SelfTest[] = [
+       const halaman = kode(baca(ctx.repoRoot, "src/app/konfigurasi/staf/page.tsx"));
+       c.expect(/<form method="get" action="\/konfigurasi\/staf"/.test(halaman) && /p_terapkan: false/.test(halaman), "the review is not a GET render answered with apply false");
+       c.expect(/<form action=\{ubahPeranAksi\}/.test(halaman) && /name="sidik" value=\{orang\.sidik\}/.test(halaman), "the confirmation does not post the fingerprint to ubahPeranAksi");
+-      c.expect(/<form action=\{akhiriTugasAksi\}/.test(halaman) && /name="kategori"/.test(halaman) && /id="staf-akhiri-tanggal"[^>]*max=\{hariIni\}/.test(halaman),
++      c.expect(/<FormAksi aksi=\{akhiriTugasAksi\}/.test(halaman) && /nama="kategori"/.test(halaman) /* RESTATED, S2a: the form is a FormAksi and its choice a PilihAksi (aksi=, nama=) */ && /id="staf-akhiri-tanggal"[^>]*max=\{hariIni\}/.test(halaman),
+         "«Akhiri tugas» has no category or no date bounded by today");
+       return c.verdict("staf_tolak's 13 codes are the contract's, each raised and read back by its PR130 DETAIL; the categories are akhiri_tugas_staf's own list and order; every code, category and responsibility (including every capability the registry migration names) has words in both languages naming no machinery; both actions ask the working context before acting; the review is a GET render answered by ubah_peran with apply false, the confirmation posts the fingerprint, and «Akhiri tugas» asks a category and a date no later than today");
+     },
+diff --git a/selftest/bob15.test.ts b/selftest/bob15.test.ts
+index 3560a8626..cb44de2e8 100644
+--- a/selftest/bob15.test.ts
++++ b/selftest/bob15.test.ts
+@@ -216,7 +216,7 @@ export const bob15Tests: SelfTest[] = [
+         "a screenshot is read without asking whether its report may be read");
+       const konf = baca("src", "app", "konfigurasi", "page.tsx");
+       c.expect(/<section id="laporan-masalah"/.test(konf) && /laporanTriase\(platformIni \? null : sekolahIni, halLapor\)/.test(konf)
+-        && /action=\{pindahkanLaporanAksi\}/.test(konf), "Konfigurasi has no triage list for the school's and the platform's admins");
++        && /aksi=\{pindahkanLaporanAksi\}/.test(konf), "Konfigurasi has no triage list for the school's and the platform's admins");
+       return c.verdict("the source: sending is one database call (submit_support_report) with the page, reference, the request's device and the " +
+         "screenshot path, landing on «Laporan saya»; moving is one (move_support_report); the form asks three questions and whether a class " +
+         "is stopped, attaches the page, sends once and tells a student to tell their teacher; the reports are read under row security; the " +
+diff --git a/selftest/bob49.test.ts b/selftest/bob49.test.ts
+index 52a619453..6d1a82b9b 100644
+--- a/selftest/bob49.test.ts
++++ b/selftest/bob49.test.ts
+@@ -295,7 +295,7 @@ export const bob49Tests: SelfTest[] = [
+ 
+       const konf = buang(readFileSync(join(repoRoot, "src", "app", "konfigurasi", "page.tsx"), "utf8"));
+       c.expect(/id="ketuntasan"/.test(konf) && /pelajaranDanBatas\(supabase, sekolahStruktur\.id\)/.test(konf)
+-        && /action=\{tetapkanBatasAction\}/.test(konf) && /name="persen"[^>]*step=\{1\}/.test(konf) && /p\.history\.map/.test(konf),
++        && /aksi=\{tetapkanBatasAction\}/.test(konf) && !/aksi=\{tetapkanBatasAction\}/.test(konf.replace("aksi={tetapkanBatasAction}", "action={tetapkanBatasAction}")) /* RV-2: FormAksi only, a plain form is red */ && /(?:name|nama)="persen"[^>]*step=\{1\}/.test(konf) /* RESTATED, S2a: a FormAksi and its TeksAksi */ && /p\.history\.map/.test(konf),
+         "Konfigurasi does not set each lesson's mark, whole numbers only, with its history");
+       const aksi = readFileSync(join(repoRoot, "src", "app", "konfigurasi", "actions.ts"), "utf8");
+       c.expect(/rpc\("set_school_pass_mark"/.test(aksi) && /bacaPersen\(/.test(aksi), "the action does not set the mark through set_school_pass_mark");
+diff --git a/selftest/c3w-z.test.ts b/selftest/c3w-z.test.ts
+index f9b583a17..53d983d36 100644
+--- a/selftest/c3w-z.test.ts
++++ b/selftest/c3w-z.test.ts
+@@ -60,11 +60,11 @@ export const c3wZStaticTests: SelfTest[] = [
+       c.expect(!/notFound\(/.test(koreksi), "the key-correction page tells an unknown id apart from a forbidden one (an existence oracle, V-3)");
+       // N-6 and N-7 on Kanonik's withdraw form
+       const kanonik = baca("src", "app", "studio", "kanonik", "page.tsx");
+-      const tarik = /<FormStudio aksi=\{withdrawDistributionAction\}[\s\S]*?<\/FormStudio>/.exec(kanonik)?.[0] ?? "";
++      const tarik = /<FormAksi aksi=\{withdrawDistributionAction\}[\s\S]*?<\/FormAksi>/.exec(kanonik)?.[0] ?? "";
+       c.expect(tarik !== "", "Kanonik's withdraw form was not found");
+       c.expect(/akibat=\{<p>\{s\("studio\.kanonik\.tarik\.akibat"\)\}<\/p>\}/.test(tarik) && !/studio\.kanonik\.ditarik/.test(tarik),
+         "N-6: the withdraw confirmation still says the result («… sudah berakhir») before the admin confirms");
+-      c.expect(/<PilihStudio nama="distribusi" label=\{s\("studio\.kanonik\.izin_berlaku"\)\}/.test(tarik) && !/studio\.paket\.judul/.test(tarik),
++      c.expect(/<PilihAksi nama="distribusi" label=\{s\("studio\.kanonik\.izin_berlaku"\)\}/.test(tarik) && !/studio\.paket\.judul/.test(tarik),
+         "N-7: the withdraw select is not labelled «Izin yang berlaku»");
+       for (const [k, id, en] of KATA) {
+         c.expect(t(k, "staff", { locale: "id" }) === id, `${k} (id): ${t(k, "staff", { locale: "id" })}`);
+diff --git a/selftest/d006.test.ts b/selftest/d006.test.ts
+index 10ca898ab..09fd58139 100644
+--- a/selftest/d006.test.ts
++++ b/selftest/d006.test.ts
+@@ -46,7 +46,7 @@ export const d006Tests: SelfTest[] = [
+       c.expect(daftar.find((o) => o.label.includes("SD Zayd"))?.id === "sd-akar", "the first «SD Zayd…» entry is not the school");
+       const halaman = readFileSync(join(repoRoot, "src", "app", "konfigurasi", "page.tsx"), "utf8");
+       // L3 (D-132 C7): «Seluruh platform» grants no school-scoped role, so it is offered no school's places
+-      c.expect(/<select name="scope"[^>]*>[\s\S]{0,200}lingkupPeran\(platformKonteks \? \[\] : nodes \?\? \[\], institutionName\)\.map\(/.test(halaman),
++      c.expect(/(?:<select name="scope"[^>]*>|<PilihAksi nama="scope"[^>]*>)[\s\S]{0,400}lingkupPeran\(platformKonteks \? \[\] : nodes \?\? \[\], institutionName\)\.map\(/.test(halaman),
+         "Peran & akses does not offer its scopes through lingkupPeran");
+       return c.verdict(
+         "executes lingkupPeran on two schools' trees with their hidden Jenjang and Reguler: none is offered; each school comes " +
+diff --git a/selftest/d168.test.ts b/selftest/d168.test.ts
+index c53a12db3..10fae148a 100644
+--- a/selftest/d168.test.ts
++++ b/selftest/d168.test.ts
+@@ -249,7 +249,7 @@ export const d168Tests: SelfTest[] = [
+       const ke = (x: string, arah: string, n: number) => tombol(x, arah).includes(`href="/x?hal=${n}"`);
+       c.expect(mati(p1, "sebelum") && ke(p1, "sesudah", 2), "page 1 hides «Sebelumnya» (or links it) or does not link onward");
+       c.expect(ke(p2, "sebelum", 1) && ke(p2, "sesudah", 3) && /Menampilkan 21–40 laporan/.test(teks(p2)), `page 2: ${teks(p2)}`);
+-      c.expect(/Showing 41–45 laporan/.test(teks(p3en)) && /Page 3\b/.test(teks(p3en)) && mati(p3en, "sesudah") && /Previous/.test(p3en), `the last page in English: ${teks(p3en)}`);
++      c.expect(/Showing 41–45 in the list of laporan/.test(teks(p3en)) /* RESTATED, S2a: Daisy's ARS2A English for the collection line */ && /Page 3\b/.test(teks(p3en)) && mati(p3en, "sesudah") && /Previous/.test(p3en), `the last page in English: ${teks(p3en)}`);
+       // RESTATED FOR E3 #12 (Daisy): a single page keeps the one grammar — «Halaman 1», both moves disabled
+       c.expect(/Menampilkan 1–20 laporan/.test(teks(satu)) && mati(satu, "sebelum") && mati(satu, "sesudah"), `a one-page list: ${teks(satu)}`);
+       c.expect(/Menampilkan 1–1 dari 1 laporan/.test(teks(satuTotal)) && /Halaman 1 dari 1/.test(teks(satuTotal)) && mati(satuTotal, "sebelum") && mati(satuTotal, "sesudah"), `a one-page list with its total: ${teks(satuTotal)}`);
+@@ -568,19 +568,27 @@ export const d168Tests: SelfTest[] = [
+       c.expect(/OK/.test(diBaris.html) && !/OK/.test(barisLain.html) && !/OK/.test(daftarAda.html) && /OK/.test(daftarTiada.html),
+         "HasilDi does not answer a row in its row, and a row not on the page at the list");
+       const konf = baca("src/app/konfigurasi/page.tsx");
+-      c.expect(/const result = \(section: string, asal\?: string\) =>\s*sp\.bagian === section && sp\.hasil && \(asal \? asalKini === asal : asalKini === null\)/.test(konf), "Konfigurasi's result line does not follow the form's origin");
++      c.expect(/const result = \(section: string, asal\?: string\) =>\s*sp\.bagian === section && sp\.hasil && !\(sp\.hasil === "gagal" && sp\.bidang\) && \(asal \? asalKini === asal : asalKini === null\)/.test(konf), "Konfigurasi's result line does not follow the form's origin"); // RESTATED, S2a: a refusal that names a field is said by that field alone
+       const ASAL: Array<[string, string, string]> = [["revokeRoleAction", "roles", "cabut"], ["tunjukAdminPertamaAction", "roles", "pertama"],
+         ["transferAuthorizeAction", "transfers", "baris"], ["transferExecuteAction", "transfers", "baris"], ["transferRejectAction", "transfers", "baris"],
+         ["transferTerimaAction", "transfers", "terima"], ["jadwalkanPemeliharaanAction", "pemeliharaan", "jadwal"], ["ubahPemeliharaanAction", "pemeliharaan", "jendela"],
+         ["terbitkanPengumumanAction", "pemeliharaan", "umumkan"], ["tarikPengumumanAction", "pemeliharaan", "tarik"], ["hentikanSekarangAction", "pemeliharaan", "henti"]];
+       for (const [aksi, bagian, asal] of ASAL) {
+-        const form = new RegExp(`<form\\b[^>]*action=\\{${aksi}\\}[^>]*><input type="hidden" name="asal" value="${asal}" />`);
++        // RESTATED, S2a: a maintenance form is a FormAksi (aksi=), with its SimpanIsian before the origin; the origin is still the form's first hidden field
++        // RV-2 (narrowed at the freeze): each form is exactly what it is: the three forms with only hidden fields stay plain forms, every other one is a FormAksi
++        const BIASA = ["transferAuthorizeAction", "transferExecuteAction", "transferTerimaAction"];
++        const bentuk = (aks: string, adalah: boolean) => new RegExp(adalah
++          ? `<form\\b[^>]*action=\\{${aks}\\}[^>]*>\\s*<input type="hidden" name="asal" value="${asal}" />`
++          : `<FormAksi\\b[^>]*aksi=\\{${aks}\\}[^>]*>\\s*<SimpanIsian[^>]*/>\\s*<input type="hidden" name="asal" value="${asal}" />`);
++        const form = bentuk(aksi, BIASA.includes(aksi));
++        if (!BIASA.includes(aksi)) c.expect(!form.test(konf.replace(`<FormAksi aksi={${aksi}}`, `<div aksi={${aksi}}`)), `plant not caught: ${aksi} is neither a form nor a FormAksi`);
+         c.expect(form.test(konf) && konf.includes(`{result("${bagian}", "${asal}")}`), `Konfigurasi: ${aksi} is not answered at its form («${asal}»)`);
+       }
+       c.expect(/action=\{grantRoleAction\}[^>]*><input type="hidden" name="asal" value="angkat" \/>/.test(konf) && konf.includes('{result("roles", "angkat")}'), "the appointment's confirmation is not answered at itself");
+-      c.expect(/sp\.baris === l\.id \? hasilLapor\(\) : null/.test(konf) && /name="hal_lapor"/.test(konf), "a problem report's move is not answered in its row");
++      // RESTATED, S2a: a move refused for one field is said by that field (FormAksi), so the row's own line yields to it, as every converted form's does
++      c.expect(/sp\.baris === l\.id && !\(sp\.hasil === "gagal" && sp\.bidang\) \? hasilLapor\(\) : null/.test(konf) && /name="hal_lapor"/.test(konf), "a problem report's move is not answered in its row");
+       const aksiKonf = baca("src/app/konfigurasi/actions.ts");
+-      c.expect(!/back\("(roles|transfers)", (?:(?!, fd\);).)*\);/.test(aksiKonf) && /kembaliPemeliharaan = \(h: HasilAksi, fd\?: FormData\)/.test(aksiKonf), "a Konfigurasi action returns without its form");
++      c.expect(!/back\("(roles|transfers)", (?:(?!, fd(?:, bidangDari\(h, [A-Z_]+\)(?:, \{ [a-z]+: id \})?|, "[a-z_]+"|, bidang(?:Beri|Pertama|Minta)\([a-zA-Z.(), ]*\))?\);).)*\);/.test(aksiKonf) /* RESTATED, S2a: a role refusal may also name its field (bidangDari, a literal of the form's closed list, or the grant forms' bidangBeri/bidangPertama and the platform transfer form's bidangMinta) and keep its form open ({ ubah: id }) */ && /kembaliPemeliharaan = \(h: HasilAksi, fd\?: FormData\)/.test(aksiKonf), "a Konfigurasi action returns without its form");
+       for (const [f, bagian, baris] of [["src/app/studio/definisi/page.tsx", "definisi-baris", "d.id"], ["src/app/studio/bank/page.tsx", "kesehatan", "i.id"],
+         ["src/app/studio/integritas/page.tsx", "integritas", "g.id"], ["src/app/studio/paket/[course]/page.tsx", "koreksi", "a.id as string"]]) {
+         const src = baca(f);
+@@ -788,9 +796,13 @@ export const d168Tests: SelfTest[] = [
+         const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+         c.expect(new RegExp(`data-buka-ubah="">\\s*\\{${esc(kunci)}\\}<span className="pin-sr"> · \\{${esc(nama)}\\}</span>`).test(b),
+           `${id}: the row's action is not named with its record`);
+-        c.expect(new RegExp(`<form action=\\{${aksi}\\}[^>]*aria-label=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}`).test(b), `${id}: the opened form is not named like its action`);
++        // RESTATED, S2a: a converted form is a FormAksi (aksi=, ariaLabel=)
++        // RV-2 (narrowed at the freeze): FormAksi only; a plant puts the plain form back and is red
++        const dinamai = new RegExp(`<FormAksi aksi=\\{${aksi}\\}[^>]*ariaLabel=\\{\`\\$\\{${esc(kunci)}\\} · \\$\\{${esc(nama)}\\}\`\\}`);
++        c.expect(dinamai.test(b), `${id}: the opened form is not named like its action`);
++        c.expect(!dinamai.test(b.replace(`<FormAksi aksi={${aksi}}`, `<form action={${aksi}}`)), `${id}: plant not caught: the form is a plain form`);
+         c.expect(/ubah === [a-z]\.(id|course_id) \? "bg-surface-2"/.test(b) && /\{s\("config\.angkat\.batal"\)\}<\/Link>/.test(b), `${id}: the opened row does not take surface-2 or has no «Batal»`);
+-        c.expect((b.match(new RegExp(`<form action=\\{${aksi}\\}`, "g")) ?? []).length === 1 && /ubah !== [a-z]\.(id|course_id)/.test(b), `${id}: a row's form is drawn while it is closed`);
++        c.expect((b.match(new RegExp(`<FormAksi aksi=\\{${aksi}\\}`, "g")) ?? []).length === 1 && /ubah !== [a-z]\.(id|course_id)/.test(b), `${id}: a row's form is drawn while it is closed`);
+       }
+       // Persiapan sekolah (J3.2): each step's state is a badge, «Sudah» ok with its icon, «Belum» neutral
+       c.expect(/<strong className="pin-pill pin-ok pin-pill-ikon"><Ikon nama="check" \/>\{sl\("config\.persiapan\.sudah"\)\}<\/strong>/.test(src)
+diff --git a/selftest/e7-app.test.ts b/selftest/e7-app.test.ts
+index 2e3d3c9c5..484affbf3 100644
+--- a/selftest/e7-app.test.ts
++++ b/selftest/e7-app.test.ts
+@@ -71,7 +71,7 @@ export const e7AppTests: SelfTest[] = [
+       c.expect(!/from\("(key_reports|key_report_raises)"\)/.test(tinjau), "the section reads the report tables directly");
+       c.expect(/l\.milik && l\.course \? <Link/.test(tinjau), "«Buka soal» is not drawn for an owned report only");
+       c.expect(/l\.some\(\(l\) => !l\.milik\)|laporanSekolah\.some\(\(l\) => !l\.milik\)/.test(tinjau) && /studio\.tinjau\.laporan\.arti\.penerima/.test(tinjau), "a receiving school is not told the penerima line");
+-      c.expect(/<FormStudio aksi=\{tutupLaporanKunciAksi\}/.test(tinjau) && /pilihan=\{TUTUP\.map\(\(k\) => \(/.test(tinjau) && /<RadioStudio nama="sebab"[^>]*required/.test(tinjau) && /<TombolKirim sibuk=/.test(tinjau) && /<SimpanIsian form=\{`tutup-\$\{item\}`\} ditolak=\{/.test(tinjau), "the dismissal is not a form with a required closed reason, the one button and what was sent kept for a refusal");
++      c.expect(/<FormAksi aksi=\{tutupLaporanKunciAksi\}/.test(tinjau) && /pilihan=\{TUTUP\.map\(\(k\) => \(/.test(tinjau) && /<RadioAksi nama="sebab"[^>]*required/.test(tinjau) && /<TombolKirim sibuk=/.test(tinjau) && /<SimpanIsian form=\{`tutup-\$\{item\}`\} ditolak=\{/.test(tinjau), "the dismissal is not a form with a required closed reason, the one button and what was sent kept for a refusal");
+       c.expect(/l\.milik && l\.item && l\.status === "OPEN"/.test(tinjau) && /<FormTutup [^>]*item=\{m\.item\}/.test(tinjau), "the dismissal control is not drawn only for the owner's own open reports and its counts");
+       c.expect(/KUNCI_STATUS\[l\.status\]/.test(tinjau), "the section does not say the state beside each report");
+       // 5. plants
+diff --git a/selftest/experience.test.ts b/selftest/experience.test.ts
+index 0e5607fb5..e2e973a91 100644
+--- a/selftest/experience.test.ts
++++ b/selftest/experience.test.ts
+@@ -11106,12 +11106,12 @@ export const experienceTests: SelfTest[] = [
+       const periksa = (src: string) => {
+         const salah: string[] = [];
+         let n = 0;
+-        // RESTATED FOR S1: a Studio form is drawn as <FormStudio aksi={…}> (its <form> is the one wrapper in FormStudio.tsx, which draws
++        // RESTATED FOR S1: a Studio form is drawn as <FormAksi aksi={…}> (its <form> is the one wrapper in FormAksi.tsx, which draws
+         // whatever its page puts inside it): the button is checked in each such block, and the wrapper's own <form> is not a form of its own
+-        for (const m of src.matchAll(/<(form|FormStudio)\b([^>]*)>/g)) {
+-          const bungkus = m[1] === "FormStudio";
++        for (const m of src.matchAll(/<(form|FormAksi)\b([^>]*)>/g)) {
++          const bungkus = m[1] === "FormAksi";
+           if (!new RegExp(bungkus ? "\\baksi=\\{" : "\\baction=\\{").test(m[2])) continue;
+-          const akhir = src.indexOf(bungkus ? "</FormStudio>" : "</form>", m.index!);
++          const akhir = src.indexOf(bungkus ? "</FormAksi>" : "</form>", m.index!);
+           const isi = src.slice(m.index! + m[0].length, akhir < 0 ? undefined : akhir);
+           if (!bungkus && /\{children\}/.test(isi) && /\baction=\{(?:b\.kirim|aksi)\}/.test(m[2])) continue;
+           n++;
+@@ -11147,8 +11147,8 @@ export const experienceTests: SelfTest[] = [
+       const ditanam = periksa(`<form action={simpan}><input name="x" /><button className="pin-btn">Simpan</button></form>`);
+       const tanpaTipe = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button>Lagi</button></form>`);
+       const baik = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button type="button">Batal</button></form>`);
+-      const studioTanpa = periksa(`<FormStudio aksi={simpan} awalan="x" locale={locale}><TeksStudio nama="a" label="A" /></FormStudio>`);
+-      const studioBaik = periksa(`<FormStudio aksi={simpan} awalan="x" locale={locale}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim></FormStudio>`);
++      const studioTanpa = periksa(`<FormAksi aksi={simpan} awalan="x" locale={locale}><TeksAksi nama="a" label="A" /></FormAksi>`);
++      const studioBaik = periksa(`<FormAksi aksi={simpan} awalan="x" locale={locale}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim></FormAksi>`);
+       c.expect(ditanam.salah.length === 1 && tanpaTipe.salah.length === 1 && baik.salah.length === 0 && studioTanpa.salah.length === 1 && studioBaik.salah.length === 0,
+         "the control: a planted plain button, or a second untyped button, or a Studio form without its button, is not caught, or a cancel button is");
+ 
+@@ -12552,7 +12552,7 @@ export const experienceTests: SelfTest[] = [
+        */
+       for (const f of [["src", "app", "studio", "kanonik", "page.tsx"]]) {
+         const src = baca(...f);
+-        c.expect(/<PilihStudio nama="institution" label=\{s\("studio\.sekolah"\)\}/.test(src) && !/config\.section\.roles/.test(src),
++        c.expect(/<PilihAksi nama="institution" label=\{s\("studio\.sekolah"\)\}/.test(src) && !/config\.section\.roles/.test(src),
+           `${f.slice(2).join("/")}: the school picker is not labelled «Sekolah»`);
+       }
+       c.expect(!/name="institution"/.test(baca("src", "app", "studio", "definisi", "page.tsx")),
+@@ -12610,8 +12610,8 @@ export const experienceTests: SelfTest[] = [
+        *    and each form names the class it moves.
+        */
+       c.expect(/<h2 className="pin-studio-h3">\{s\("studio\.paket\.pindah\.judul"\)\}<\/h2>/.test(paket)
+-        // RESTATED FOR S1: the picker is a PilihStudio field whose label is the same word
+-        && /<PilihStudio nama="release" label=\{s\("studio\.paket\.pindah\.tujuan"\)\}/.test(paket)
++        // RESTATED FOR S1: the picker is a PilihAksi field whose label is the same word
++        && /<PilihAksi nama="release" label=\{s\("studio\.paket\.pindah\.tujuan"\)\}/.test(paket)
+         && /\{s\("studio\.paket\.pindah\.tombol"\)\}<\/TombolKirim>/.test(paket)
+         && /\{namaKelas\.get\(a\.node_id as string\) \?\? "—"\}/.test(paket) && !/studio\.paket\.tugaskan/.test(paket),
+         "the move form is not headed, labelled and buttoned as a move, or does not name the class it moves");
+diff --git a/selftest/h1-struktur-hasil.test.ts b/selftest/h1-struktur-hasil.test.ts
+index 457f1684a..91935cb83 100644
+--- a/selftest/h1-struktur-hasil.test.ts
++++ b/selftest/h1-struktur-hasil.test.ts
+@@ -28,10 +28,11 @@ export const h1StrukturHasilTests: SelfTest[] = [
+       const nyata = periksaStrukturHasil(tsx);
+       c.expect(nyata.length === 0, nyata.join("; "));
+       if (nyata.length > 0) return c.verdict("");
++      // RESTATED, S2a (L-90): the plants name the two <Pesan> lines by their new props (id=, no apa=: a success is the panel's one line); every assertion is unchanged
+       const tanam: Array<[string, string, string]> = [
+-        ["a polite wrapper on the first line", "<div>\n        <Pesan jejak={jejak} apa=\"dibuat\"", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} apa=\"dibuat\""],
+-        ["a polite wrapper on the second line", "<div>\n        <Pesan jejak={jejak} apa={terakhir}", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} apa={terakhir}"],
+-        ["an assertive wrapper on the second line", "<div>\n        <Pesan jejak={jejak} apa={terakhir}", "<div aria-live=\"assertive\">\n        <Pesan jejak={jejak} apa={terakhir}"],
++        ["a polite wrapper on the first line", "<div>\n        <Pesan jejak={jejak} id={idNama}", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} id={idNama}"],
++        ["a polite wrapper on the second line", "<div>\n        <Pesan jejak={jejak} id={simpul.node_id}", "<div aria-live=\"polite\">\n        <Pesan jejak={jejak} id={simpul.node_id}"],
++        ["an assertive wrapper on the second line", "<div>\n        <Pesan jejak={jejak} id={simpul.node_id}", "<div aria-live=\"assertive\">\n        <Pesan jejak={jejak} id={simpul.node_id}"],
+       ];
+       for (const [kata, dari, ke] of tanam) {
+         if (!tsx.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
+diff --git a/selftest/kc1-app.test.ts b/selftest/kc1-app.test.ts
+index 095037602..85385b165 100644
+--- a/selftest/kc1-app.test.ts
++++ b/selftest/kc1-app.test.ts
+@@ -26,7 +26,7 @@ export const kc1AppTests: SelfTest[] = [
+         "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": ["Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key."],
+         "audit.aksi.LEARNING_RELEASE_LEFT": ["Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki", "Class stayed on the same test after an answer-key correction"],
+         "config.koreksi_kunci.pemberitahuan.tanpa_hasil": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.", "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating."],
+-        "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review."],
++        "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. Results at this school recalculated: {a}; certificates under review: {c}."],  // RESTATED, S2a: Daisy's ARS2A English (a count after its noun, never «1 results»)
+       };
+       for (const [k, [id, en]] of Object.entries(harap)) {
+         c.expect(src.includes(`"${k}": { default: ${JSON.stringify(id)}, en: ${JSON.stringify(en)} }`), `${k} is not Daisy's text in hle.ts`);
+diff --git a/selftest/l4.test.ts b/selftest/l4.test.ts
+index bf700234c..9a73dd180 100644
+--- a/selftest/l4.test.ts
++++ b/selftest/l4.test.ts
+@@ -135,15 +135,15 @@ export const l4Tests: SelfTest[] = [
+       // Aturan Penilaian: no typed JSON; the bank in its words; one page of rules; edit by «Ubah»
+       const def = baca("src", "app", "studio", "definisi", "page.tsx");
+       const aksi = baca("src", "app", "studio", "actions.ts");
+-      // RESTATED FOR S1: the three bands are three fields of the form (TeksStudio), each a number in the band's own word
+-      c.expect(["MUDAH", "SEDANG", "SULIT"].every((b) => new RegExp(`<TeksStudio nama="komposisi_${b}" type="number"`).test(def) && new RegExp(`s\\("mengajar\\.cepat\\.tingkat\\.${b}"\\)`).test(def))
++      // RESTATED FOR S1: the three bands are three fields of the form (TeksAksi), each a number in the band's own word
++      c.expect(["MUDAH", "SEDANG", "SULIT"].every((b) => new RegExp(`<TeksAksi nama="komposisi_${b}" type="number"`).test(def) && new RegExp(`s\\("mengajar\\.cepat\\.tingkat\\.${b}"\\)`).test(def))
+         && !/placeholder='komposisi/.test(def), "the difficulty mix is still asked for as typed JSON");
+       c.expect(/for \(const b of \["MUDAH", "SEDANG", "SULIT"\]\) \{ const n = num\(fd, `komposisi_\$\{b\}`\)/.test(aksi) && !/JSON\.parse\(mix\)/.test(aksi),
+         "the rule's action does not build the mix from one number per band");
+       // RESTATED FOR W1.9 (Batch 3): the bank's words in the reader's language (UX-25); still its words, never the value
+       c.expect(/enumLabel\("bank", b(?:, locale)?\)/.test(def), "Aturan Penilaian draws the bank's value instead of its words");
+       c.expect(/\.range\(\.\.\.rentang\(halaman\)\)/.test(def) && /<Penomoran halaman=\{halaman\}/.test(def)
+-        && /bukaUbah\(d\.id\) \? \(\s*<FormStudio aksi=\{saveDefinitionAction\}/.test(def) && /s\("koleksi\.ubah"\)/.test(def),
++        && /bukaUbah\(d\.id\) \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(def) && /s\("koleksi\.ubah"\)/.test(def),
+         "Aturan Penilaian is not one page at a time with its edit opened by «Ubah»");
+       // Bank Soal: the author's word for the difficulty, by the database's band rule
+       const { pitaKesulitan } = await import("../src/lib/unggah-kontrak");
+diff --git a/selftest/m148.test.ts b/selftest/m148.test.ts
+index 9c00d8168..a5435720f 100644
+--- a/selftest/m148.test.ts
++++ b/selftest/m148.test.ts
+@@ -411,11 +411,11 @@ export const m148Tests: SelfTest[] = [
+         && /mulai === "ditolak"/.test(halaman) && /action="\/keluar" method="post"/.test(halaman),
+         "the maintenance page does not tell planned from emergency, acknowledge a handed-in sitting, explain a refused start, or offer leaving");
+       const konf = baca("src", "app", "konfigurasi", "page.tsx");
+-      c.expect(/<section id="pemeliharaan"/.test(konf) && /rpc\("maintenance_collisions"/.test(konf) && /action=\{jadwalkanPemeliharaanAction\}/.test(konf)
++      c.expect(/<section id="pemeliharaan"/.test(konf) && /rpc\("maintenance_collisions"/.test(konf) && /aksi=\{jadwalkanPemeliharaanAction\}/.test(konf) && !/aksi=\{jadwalkanPemeliharaanAction\}/.test(konf.replace("aksi={jadwalkanPemeliharaanAction}", "action={jadwalkanPemeliharaanAction}")) /* RV-2: FormAksi only, a plain form is red */ /* RESTATED, S2a: the form is a FormAksi (aksi=) */
+         // RESTATED, A2a change C (Daisy A1): Admin PINTAR's «Hentikan sekarang» in «Seluruh platform» and in a school's own
+         // context, where a class stop's school is the working context (L3); still Admin platform's alone
+         && /const hentiDiSini = isSys === true && \(platformIni \|\| satuSekolah !== null\);/.test(konf)
+-        && /\{hentiDiSini \? \(\s*<section[^>]*data-hentikan="1"/.test(konf) && /action=\{hentikanSekarangAction\}/.test(konf),
++        && /\{hentiDiSini \? \(\s*<section[^>]*data-hentikan="1"/.test(konf) && /aksi=\{hentikanSekarangAction\}/.test(konf) && !/aksi=\{hentikanSekarangAction\}/.test(konf.replace("aksi={hentikanSekarangAction}", "action={hentikanSekarangAction}")) /* RV-2: FormAksi only, a plain form is red */,
+         "Konfigurasi does not check the window against the assessments before scheduling, or offers «Hentikan sekarang» beyond Admin platform");
+       // the schools a window or notice may name are the school picker's own (sekolahDitawarkan): never the national library
+       const bagian148 = konf.slice(konf.indexOf('<section id="pemeliharaan"'), konf.indexOf("</section>", konf.indexOf('data-hentikan="1"')));
+diff --git a/selftest/penutupan.test.ts b/selftest/penutupan.test.ts
+index 6079ea5f8..30aa9d16d 100644
+--- a/selftest/penutupan.test.ts
++++ b/selftest/penutupan.test.ts
+@@ -532,9 +532,9 @@ export const penutupanTests: SelfTest[] = [
+       c.expect(/const mayGrant = isSys === true && peran\.includes\("SYSTEM_ADMIN"\) && pustakaIni\.length > 0;/.test(h),
+         "the grant form is not Admin platform's alone");
+       c.expect(!/placeholder="id|id sekolah|id izin|\.slice\(0, 8\)/.test(h), "the grant form still asks for an id or shows an id fragment");
+-      c.expect(/<PilihStudio nama="release"[\s\S]*?paketPustaka\.map/.test(h)
+-        && /<PilihStudio nama="institution"[\s\S]*?sekolahTujuan\.map/.test(h)
+-        && /<PilihStudio nama="distribusi"[\s\S]*?izinBerlaku\.map/.test(h),
++      c.expect(/<PilihAksi nama="release"[\s\S]*?paketPustaka\.map/.test(h)
++        && /<PilihAksi nama="institution"[\s\S]*?sekolahTujuan\.map/.test(h)
++        && /<PilihAksi nama="distribusi"[\s\S]*?izinBerlaku\.map/.test(h),
+         "the package, the school and the grant to withdraw are not chosen by name");
+       // RESTATED, C2w A2B-R2 (Second Eye, this test's author): the open grants are still a read made for the form, now
+       // through distribusi_berlaku, the controller-only read (the direct read of release_distributions was always empty:
+@@ -572,7 +572,7 @@ export const penutupanTests: SelfTest[] = [
+       const c = new Checks();
+       const h = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "definisi", "page.tsx"), "utf8");
+       const aksi = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "actions.ts"), "utf8");
+-      c.expect(/const draf = \(courses \?\? \[\]\)\.filter\(\(c\) => c\.status === "INGESTED"\);/.test(h) && /\.\.\.draf\.map\(\(c\) => \(\{ nilai:/.test(h), // RESTATED FOR S1: the chapters are the list a PilihStudio field is given
++      c.expect(/const draf = \(courses \?\? \[\]\)\.filter\(\(c\) => c\.status === "INGESTED"\);/.test(h) && /\.\.\.draf\.map\(\(c\) => \(\{ nilai:/.test(h), // RESTATED FOR S1: the chapters are the list a PilihAksi field is given
+         
+         "Aturan Penilaian offers chapters that are no longer being drafted");
+       c.expect(!/name="institution"|nama="institution"/.test(h), "Aturan Penilaian still asks for a school apart from the chapter");
+@@ -580,8 +580,8 @@ export const penutupanTests: SelfTest[] = [
+       c.expect(/const MODE_SIKLUS = \["PRE_TEST", "POST_TEST"\];/.test(h) && /filter\(\(b\) => MODE_SIKLUS\.includes\(b\.mode\)\)/.test(h),
+         "Aturan Penilaian offers modes the learning cycle never reads");
+       // RESTATED FOR L4 (CR-88): the row's form opens by «Ubah» (bukaUbah), and still only while the chapter is a draft
+-      c.expect(/\{bab\?\.status === "INGESTED" && bukaUbah\(d\.id\) \? \(\s*<FormStudio aksi=\{saveDefinitionAction\}/.test(h)
+-        && !/\{bab\?\.status === "INGESTED" \? \(\s*<FormStudio aksi=\{saveDefinitionAction\}/.test(h),
++      c.expect(/\{bab\?\.status === "INGESTED" && bukaUbah\(d\.id\) \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(h)
++        && !/\{bab\?\.status === "INGESTED" \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(h),
+         "a saved rule can be changed after its chapter has moved on");
+       c.expect(/const \{ data: bab \} = await supabase\.from\("courses"\)\.select\("institution_id"\)\.eq\("id", course\)\.maybeSingle\(\);/.test(aksi)
+         && /put\("institution_id", bab\.institution_id\);/.test(aksi), "the rule's school is not the chapter's own");
+@@ -654,11 +654,11 @@ export const penutupanTests: SelfTest[] = [
+           const nama = id.startsWith('"') ? id : id;
+           c.expect(src.includes(`<SimpanIsian form=${nama} ditolak={`), `${f}: the ${m[1]} form ${nama} does not keep what was sent`);
+         }
+-        // RESTATED (S1-r1, flagged to Sharon): a Studio form is a <FormStudio aksi={…}> block whose fields are Studio field components; it says a refusal
++        // RESTATED (S1-r1, flagged to Sharon): a Studio form is a <FormAksi aksi={…}> block whose fields are Studio field components; it says a refusal
+         // by its field from the address (the code and the field's name), and SimpanIsian puts back what was typed (nothing typed comes from the
+         // server): so it is counted and held to the same two conditions as a plain form
+-        for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormStudio>/g)) {
+-          if (!/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
++        for (const m of src.matchAll(/<FormAksi\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormAksi>/g)) {
++          if (!/<(?:TeksAksi|PilihAksi|RadioAksi|CentangAksi|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
+           n++;
+           const id = /\bid=(\{`[^`]+`\}|"[^"]+")/.exec(m[2])?.[1];
+           c.expect(!!id, `${f}: the ${m[1]} form has no id to keep what was sent`);
+@@ -668,7 +668,7 @@ export const penutupanTests: SelfTest[] = [
+       }
+       c.expect(n >= 9, `only ${n} Studio form(s) with a field found`);
+       const komponen = readFileSync(join(ctx.repoRoot, "src", "components", "SimpanIsian.tsx"), "utf8");
+-      c.expect(/window\.sessionStorage\.removeItem\(kunci\)/.test(komponen) && /if \(ditolak\) pulihkanIsian\(/.test(komponen)
++      c.expect(/window\.sessionStorage\.removeItem\(kunci\)/.test(komponen) && /if \(ditolak\) \{\s*isi\(\);/.test(komponen) && /pulihkanIsian\(bidang\(\), isian, pemilik\)/.test(komponen) /* RESTATED, S2a: the restore also tells a date field it was filled, and fills again what React emptied after the action */
+         && !/localStorage|document\.cookie|fetch\(/.test(komponen), "what was sent is not kept for one press in the tab alone");
+       return c.verdict(`each of the ${n} Studio forms a person types into or chooses in keeps what was sent for one press in the tab's `
+         + "own session storage (never the address, a cookie or the server) and, when its page says that submission was refused, puts "
+@@ -703,8 +703,11 @@ export const penutupanTests: SelfTest[] = [
+         `a role's row cannot wrap («${baris}»): its revoke form runs past a 320 px window (CR-94: 374 px)`);
+       c.expect(kelas.includes("sm:flex-nowrap"), `a role's row also wraps from 640 px up («${baris}»), where it did not before`);
+       // (B1: opened in place, the form is also named like its action; its layout is CR-94's)
+-      c.expect(/<form action=\{revokeRoleAction\} className="flex flex-wrap items-center gap-2"(?: aria-label=\{`[^`]*`\})?>/.test(peran),
+-        "the revoke form itself changed");
++      // RESTATED, S2a: the form is a FormAksi (aksi=, ariaLabel=); its layout class is unchanged
++      // RV-2 (narrowed at the freeze): FormAksi only; a form that is neither (here: the old plain form) is red
++      const revokeForm = /<FormAksi aksi=\{revokeRoleAction\} awalan=\{`[^`]*`\} id=\{`[^`]*`\} className="flex flex-wrap items-center gap-2"(?: ariaLabel=\{`[^`]*`\})?/;
++      c.expect(revokeForm.test(peran), "the revoke form itself changed");
++      c.expect(!revokeForm.test(peran.replace("<FormAksi aksi={revokeRoleAction}", "<form action={revokeRoleAction}")), "plant not caught: the revoke form is a plain form");
+       return c.verdict("the report form's file field may shrink to its column and keeps its own width where it fits (CR-93); a role's "
+         + "row in Konfigurasi wraps below 640 px, so its revoke form goes below the name, and from 640 px up stays as it was (CR-94). The seeded crawl measures both "
+         + "at 320 px (X.6, D-046)");
+diff --git a/selftest/retro.test.ts b/selftest/retro.test.ts
+index fe23f3b83..558d8c2be 100644
+--- a/selftest/retro.test.ts
++++ b/selftest/retro.test.ts
+@@ -263,8 +263,8 @@ export const retroTests: SelfTest[] = [
+       c.expect(tanda.length === 0, `an optional field marked by its own words, not the one key: ${tanda.join(", ")}`);
+       c.expect(!/"studio\.definisi\.opsional"/.test(hle), "a second «(opsional)» key");
+       const integritas = readFileSync(join(repoRoot, "src/app/studio/integritas/page.tsx"), "utf8");
+-      // RESTATED FOR S1: the note is a TeksStudio field whose label still carries the one optional mark
+-      c.expect(/<TeksStudio nama="catatan"[^\n]*label=\{<>\{s\("studio\.paket\.catatan"\)\} <span className="pin-opsional">\{s\("bentuk\.opsional"\)\}<\/span><\/>\}/.test(integritas) && k("studio.paket.catatan", "id") === "Catatan",
++      // RESTATED FOR S1: the note is a TeksAksi field whose label still carries the one optional mark
++      c.expect(/<TeksAksi nama="catatan"[^\n]*label=\{<>\{s\("studio\.paket\.catatan"\)\} <span className="pin-opsional">\{s\("bentuk\.opsional"\)\}<\/span><\/>\}/.test(integritas) && k("studio.paket.catatan", "id") === "Catatan",
+         "the integrity note is not «Catatan» with the one optional mark");
+       // A5 B10: a package's page is headed by its title, the one h1, with Studio's head stepping aside
+       const paket = readFileSync(join(repoRoot, "src/app/studio/paket/[course]/page.tsx"), "utf8");
+diff --git a/selftest/s1-bentuk.test.ts b/selftest/s1-bentuk.test.ts
+index 10b85698c..e25717f34 100644
+--- a/selftest/s1-bentuk.test.ts
++++ b/selftest/s1-bentuk.test.ts
+@@ -2,7 +2,7 @@
+  * AR-79 · S1 · THE STUDIO FORMS SAY A REFUSAL BY ITS FIELD AND NOTHING TYPED GOES INTO A RESPONSE (M1's pattern; Sharon's 05:11Z, 05:16Z and
+  * 05:17Z rulings; Bob 05:12Z and 05:55Z).
+  *
+- *   S1-F01  every Studio form `<FormStudio aksi={X} …>`: X is a plain server action (`(fd: FormData): Promise<void>`), no Studio action or
++ *   S1-F01  every Studio form `<FormAksi aksi={X} …>`: X is a plain server action (`(fd: FormData): Promise<void>`), no Studio action or
+  *           component takes the foundation's value return (tolakBentuk, useBentuk), no `back(` / `redirect(` / `kembaliKoreksi(` /
+  *           `alamatSoal(` call in a converted action carries a typed value (no `str(fd`, no `fd.get`), and the field NAMES a refusal may
+  *           carry are a CLOSED list per form: the names the action can emit are exactly the expected ones, the page reads them back against
+@@ -23,7 +23,8 @@ const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const f =
+ /** the field names each converted action may put in an address (the closed lists), and the page's section of each */
+ export const NAMA_DITERIMA: Record<string, string[]> = {
+   moveReleaseAction: ["release"],
+-  grantDistributionAction: ["institution"],
++  // RESTATED, S2a (Z-UX's walk): Pustaka's grant draws both the package (release) and the school (institution) as choices, so a missing one is named by its field
++  grantDistributionAction: ["institution", "release"],
+   withdrawDistributionAction: ["distribusi"],
+   recordIntegrityReviewAction: ["keputusan"],
+   recordQuestionHealthReviewAction: ["keputusan"],
+@@ -37,10 +38,10 @@ type Blok = { aksi: string; berkas: string; tampak: string[]; tersembunyi: strin
+ export function blokForm(sumber: Record<string, string>): Blok[] {
+   const out: Blok[] = [];
+   for (const [berkas, src] of Object.entries(sumber)) {
+-    for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}[\s\S]*?<\/FormStudio>/g)) {
++    for (const m of src.matchAll(/<FormAksi\s+aksi=\{(\w+)\}[\s\S]*?<\/FormAksi>/g)) {
+       const b = m[0];
+       const tersembunyi = [...b.matchAll(/<input[^>]*type="hidden"[^>]*name="([^"]+)"/g), ...b.matchAll(/<input[^>]*name="([^"]+)"[^>]*type="hidden"/g)].map((x) => x[1]!);
+-      const tampak = [...b.matchAll(/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
++      const tampak = [...b.matchAll(/<(?:TeksAksi|PilihAksi|RadioAksi|CentangAksi)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
+       const daftarHalaman = [...b.matchAll(/hasilBidang\([^,]+,\s*"[^"]+",\s*\[([^\]]*)\]/g)].flatMap((x) => [...x[1]!.matchAll(/"([^"]+)"/g)].map((y) => y[1]!));
+       out.push({ berkas, aksi: m[1]!, tampak, tersembunyi, daftarHalaman });
+     }
+@@ -76,7 +77,7 @@ export function periksaBentukStudio(sumber: Record<string, string>, actions: str
+   for (const b of blok) perAksi.set(b.aksi, [...(perAksi.get(b.aksi) ?? []), b]);
+   for (const [aksi, harap] of Object.entries(NAMA_DITERIMA)) {
+     const bs = perAksi.get(aksi) ?? [];
+-    if (bs.length === 0 && aksi !== "tutupLaporanKunciAksi") salah.push(`${aksi} has no FormStudio block`);
++    if (bs.length === 0 && aksi !== "tutupLaporanKunciAksi") salah.push(`${aksi} has no FormAksi block`);
+     if (!new RegExp(`export async function ${aksi}\\(fd: FormData\\): Promise<void>`).test(actions)) salah.push(`${aksi} is not a plain server action (fd): Promise<void>`);
+     const dipakai = namaAksi(actions, aksi);
+     if (JSON.stringify(dipakai) !== JSON.stringify([...harap].sort())) salah.push(`${aksi} may put the names [${dipakai.join(", ")}] in an address; the closed list is [${harap.join(", ")}]`);
+@@ -163,10 +164,10 @@ export const s1BentukTests: SelfTest[] = [
+       const dari = '"izin-tarik", ["distribusi", "alasan"], s)';
+       if (!sumber[kanonik]!.includes(dari)) throw new Error("PLANT_MISSED: page list");
+       c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.split(dari).join('"izin-tarik", ["distribusi", "alasan", "release"], s)') }, actions).length > 0, "plant not caught: a name added to a page's list");
+-      const tarik = '<FormStudio aksi={withdrawDistributionAction}';
++      const tarik = '<FormAksi aksi={withdrawDistributionAction}';
+       if (!sumber[kanonik]!.includes(tarik)) throw new Error("PLANT_MISSED: hidden id");
+-      c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.replace(tarik, tarik.replace(">", "")).replace('className="pin-baris-aksi">\n              <PilihStudio nama="distribusi"', 'className="pin-baris-aksi">\n              <input type="hidden" name="alasan" value="x" />\n              <PilihStudio nama="distribusi"') }, actions).length > 0, "plant not caught: a name that is a hidden id");
+-      return c.verdict("reads every FormStudio block of the Studio pages, the Studio action files and the shared query: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red");
++      c.expect(periksaBentukStudio({ ...sumber, [kanonik]: sumber[kanonik]!.replace(tarik, tarik.replace(">", "")).replace('className="pin-baris-aksi">\n              <PilihAksi nama="distribusi"', 'className="pin-baris-aksi">\n              <input type="hidden" name="alasan" value="x" />\n              <PilihAksi nama="distribusi"') }, actions).length > 0, "plant not caught: a name that is a hidden id");
++      return c.verdict("reads every FormAksi block of the Studio pages, the Studio action files and the shared query: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red");
+     },
+   },
+   {
+diff --git a/selftest/s1-nolog.test.ts b/selftest/s1-nolog.test.ts
+index a90e72b41..332dcd898 100644
+--- a/selftest/s1-nolog.test.ts
++++ b/selftest/s1-nolog.test.ts
+@@ -2,7 +2,7 @@
+  * AR-79 · S1 · NOTHING TYPED IS LOGGED OR THROWN (Sharon 06:43Z, condition 3).
+  *
+  *   S1-N01  a static read over the converted action files (src/app/studio/actions.ts, soal-actions.ts, laporan-kunci-aksi.ts), the shared address
+- *           builder (src/lib/galat-kontrak.ts) and the keeping of typed text (src/lib/isian.ts, SimpanIsian, FormStudio): no console call, no
++ *           builder (src/lib/galat-kontrak.ts) and the keeping of typed text (src/lib/isian.ts, SimpanIsian, FormAksi): no console call, no
+  *           logger call and no thrown message is built from form data, a typed field's name or the address the person is sent to. A
+  *           console.log of a field put back turns it red.
+  */
+@@ -12,7 +12,7 @@ import { Checks, type SelfTest } from "./lib";
+ 
+ export const BERKAS = [
+   "src/app/studio/actions.ts", "src/app/studio/soal-actions.ts", "src/app/studio/laporan-kunci-aksi.ts", "src/lib/galat-kontrak.ts",
+-  "src/lib/isian.ts", "src/components/SimpanIsian.tsx", "src/components/studio/FormStudio.tsx", "src/components/studio/CatatanPeninjau.tsx", "src/components/studio/LangkahTerbit.tsx",
++  "src/lib/isian.ts", "src/components/SimpanIsian.tsx", "src/components/bentuk/FormAksi.tsx", "src/components/studio/CatatanPeninjau.tsx", "src/components/studio/LangkahTerbit.tsx",
+ ];
+ /** what a log or a throw may not be built from */
+ const TERLARANG = /\b(fd|str\(|num\(|alamat|redirect|url|Location|tulis|alasan|catatan|isi|judul|sebab|keputusan|nilai|body)\b|fd\.get|formData/i;
+diff --git a/selftest/s1-render.test.ts b/selftest/s1-render.test.ts
+index a6a112620..feeafb0bc 100644
+--- a/selftest/s1-render.test.ts
++++ b/selftest/s1-render.test.ts
+@@ -1,7 +1,7 @@
+ /**
+  * AR-79 · S1 · THE STUDIO FIELDS, RENDERED (Sharon 06:02Z: «from a rendered check, not from reading»).
+  *
+- *   S1-F03  the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) are rendered to markup in a
++ *   S1-F03  the real FormAksi and its four field components (TeksAksi, PilihAksi, RadioAksi, CentangAksi) are rendered to markup in a
+  *           child process, once with no refusal and once with a refusal about one field: every field carries the `name` the action reads, the id
+  *           `<awalan>-<name>` its line is keyed to, and its own label; with no refusal there is no line and no field is marked; with a refusal about
+  *           «alasan» that field alone is aria-invalid and described by its line (`<awalan>-alasan-galat`), the line is an alert with the code's
+@@ -19,17 +19,17 @@ import { Checks, type SelfTest } from "./lib";
+ const SKRIP = `
+ const { createElement: h } = await import("react");
+ const { renderToStaticMarkup } = await import("react-dom/server");
+-const m = await import("file://" + process.cwd() + "/src/components/studio/FormStudio.tsx");
+-const M = m.TeksStudio ? m : m.default;
++const m = await import("file://" + process.cwd() + "/src/components/bentuk/FormAksi.tsx");
++const M = m.TeksAksi ? m : m.default;
+ const F = typeof M.default === "function" ? M.default : M.default.default;
+-const { TeksStudio, PilihStudio, RadioStudio, CentangStudio } = M;
++const { TeksAksi, PilihAksi, RadioAksi, CentangAksi } = M;
+ const hasil = JSON.parse(process.env.HASIL);
+ const pohon = h(F, { aksi: async () => undefined, awalan: "f", hasil, id: "f" },
+-  h(TeksStudio, { nama: "alasan", label: "Alasan", textarea: true }),
+-  h(TeksStudio, { nama: "judul", label: "Judul", awal: "Judul awal" }),
+-  h(PilihStudio, { nama: "release", label: "Rilis", pilihan: [{ nilai: "x", teks: "X" }] }),
+-  h(RadioStudio, { nama: "sebab", legenda: "Sebab", pilihan: [{ nilai: "A", teks: "a" }, { nilai: "B", teks: "b" }], awal: "A" }),
+-  h(CentangStudio, { nama: "jeda", label: "Jeda" }));
++  h(TeksAksi, { nama: "alasan", label: "Alasan", textarea: true }),
++  h(TeksAksi, { nama: "judul", label: "Judul", awal: "Judul awal" }),
++  h(PilihAksi, { nama: "release", label: "Rilis", pilihan: [{ nilai: "x", teks: "X" }] }),
++  h(RadioAksi, { nama: "sebab", legenda: "Sebab", pilihan: [{ nilai: "A", teks: "a" }, { nilai: "B", teks: "b" }], awal: "A" }),
++  h(CentangAksi, { nama: "jeda", label: "Jeda" }));
+ process.stdout.write(renderToStaticMarkup(pohon));
+ `;
+ 
+@@ -98,7 +98,7 @@ export const s1RenderTests: SelfTest[] = [
+           : html.replace(dari, '<input value="KANARI"');
+         c.expect(periksaMarkup(doktor, salah).length > 0, `plant not caught: ${kata}`);
+       }
+-      return c.verdict("renders the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
++      return c.verdict("renders the real FormAksi and its four field components (TeksAksi, PilihAksi, RadioAksi, CentangAksi) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
+     },
+   },
+   {
+diff --git a/selftest/studio3b.test.ts b/selftest/studio3b.test.ts
+index 9d798ab60..1c9abdc67 100644
+--- a/selftest/studio3b.test.ts
++++ b/selftest/studio3b.test.ts
+@@ -156,19 +156,19 @@ export const studio3bTests: SelfTest[] = [
+       // the page
+       const hal = kode(baca(repoRoot, "src/app/studio/definisi/page.tsx"));
+       for (const [nama, ket] of [["mode", "the assessment type"], ["bank", "what it is used for"], ["acak", "the order"]] as const) {
+-        // RESTATED FOR S1: the radio group is a RadioStudio field (it draws the same radio inputs, the choices handed to it as a list)
+-        c.expect(new RegExp(`<RadioStudio nama="${nama}"[^>]*kelasPilihan="pin-pilihan"`).test(hal) && !new RegExp(`<select[^>]*name="${nama}"`).test(hal),
++        // RESTATED FOR S1: the radio group is a RadioAksi field (it draws the same radio inputs, the choices handed to it as a list)
++        c.expect(new RegExp(`<RadioAksi nama="${nama}"[^>]*kelasPilihan="pin-pilihan"`).test(hal) && !new RegExp(`<select[^>]*name="${nama}"`).test(hal),
+           `${ket} is not a group of radio rows (components/Radio: two to four options)`);
+       }
+-      // (the three radio groups are RadioStudio fields, each a fieldset with its question as the legend; the two switches stay label rows)
+-      c.expect((hal.match(/<RadioStudio nama="[^"]+" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda=/g) ?? []).length === 3
+-        && (hal.match(/<CentangStudio nama="[^"]+" kelasPilihan="pin-pilihan"/g) ?? []).length === 2
++      // (the three radio groups are RadioAksi fields, each a fieldset with its question as the legend; the two switches stay label rows)
++      c.expect((hal.match(/<RadioAksi nama="[^"]+" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda=/g) ?? []).length === 3
++        && (hal.match(/<CentangAksi nama="[^"]+" kelasPilihan="pin-pilihan"/g) ?? []).length === 2
+         && (hal.match(/<fieldset className="pin-fieldset"/g) ?? []).length >= 2 && (hal.match(/<legend>/g) ?? []).length >= 2, "the choices are not 44 px rows in fieldsets with their question as the legend");
+-      c.expect(/<CentangStudio nama="jeda"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.jeda"\)\}/.test(hal)
+-        && /<CentangStudio nama="luring"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.luring"\)\}/.test(hal),
++      c.expect(/<CentangAksi nama="jeda"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.jeda"\)\}/.test(hal)
++        && /<CentangAksi nama="luring"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.luring"\)\}/.test(hal),
+         "the two switches are not checkbox rows with their explanation under them");
+       for (const [nama, kunci] of [["jumlah", "jumlah"], ["keselamatan", "keselamatan"], ["ragu", "ragu"], ["tenggang_menit", "tenggang"], ["percobaan", "percobaan"]]) {
+-        c.expect(new RegExp(`<TeksStudio nama="${nama}"[\\s\\S]*?hint=\\{petunjuk\\.${kunci} \\?`).test(hal), `«${nama}» has no hint under its label`);
++        c.expect(new RegExp(`<TeksAksi nama="${nama}"[\\s\\S]*?hint=\\{petunjuk\\.${kunci} \\?`).test(hal), `«${nama}» has no hint under its label`);
+       }
+       c.expect((hal.match(/ opsional=\{opsional\}/g) ?? []).length === 4 && /s\("studio\.definisi\.wajib"\)/.test(hal),
+         "the optional numbers are not marked «(opsional)», or the form does not say once that the rest are required");
+diff --git a/selftest/w1-galat-kontrak.golden.json b/selftest/w1-galat-kontrak.golden.json
+index d4a37f1c2..f8532022c 100644
+--- a/selftest/w1-galat-kontrak.golden.json
++++ b/selftest/w1-galat-kontrak.golden.json
+@@ -67,7 +67,7 @@
+  "LEARNER_PLACED": "13f406e8e33d",
+  "LEARNER_REENROLLED": "e93ade47cfec",
+  "MAINTENANCE_ACTIVE": "511bd84e92f0",
+- "MAINTENANCE_CONFIRMATION": "c809dca6ca22",
++ "MAINTENANCE_CONFIRMATION": "d05fa81c95d8",
+  "MAINTENANCE_EMERGENCY_LIFT_ONLY": "ac8beccc37af",
+  "MAINTENANCE_ENDED": "cc75da2884d7",
+  "MAINTENANCE_EXTENDED": "743255da0ed6",
+diff --git a/selftest/z-ux.test.ts b/selftest/z-ux.test.ts
+index 8075b243f..dc04b9e91 100644
+--- a/selftest/z-ux.test.ts
++++ b/selftest/z-ux.test.ts
+@@ -667,8 +667,8 @@ export const zUxStaticTests: SelfTest[] = [
+       ], "staff");
+       const baca = (...f: string[]) => buang(readFileSync(join(repoRoot, ...f), "utf8"));
+       const def = baca("src", "app", "studio", "definisi", "page.tsx");
+-      const baru = /<FormStudio aksi=\{saveDefinitionAction\} awalan="definisi-baru"[\s\S]*?<\/FormStudio>/.exec(def)?.[0] ?? "";
+-      const baris = /<FormStudio aksi=\{saveDefinitionAction\} awalan=\{`definisi-\$\{d\.id\}`\}[\s\S]*?<\/FormStudio>/.exec(def)?.[0] ?? "";
++      const baru = /<FormAksi aksi=\{saveDefinitionAction\} awalan="definisi-baru"[\s\S]*?<\/FormAksi>/.exec(def)?.[0] ?? "";
++      const baris = /<FormAksi aksi=\{saveDefinitionAction\} awalan=\{`definisi-\$\{d\.id\}`\}[\s\S]*?<\/FormAksi>/.exec(def)?.[0] ?? "";
+       c.expect(/sibuk=\{s\("tombol\.menyimpan"\)\}>\{s\("studio\.definisi\.buat"\)\}<\/TombolKirim>/.test(baru), "the new rule's button is not «Buat aturan» (studio.definisi.buat)");
+       c.expect(/sibuk=\{s\("tombol\.menyimpan"\)\}>\{s\("studio\.definisi\.simpan"\)\}<\/TombolKirim>/.test(baris), "a rule's edit row is not «Simpan perubahan» (studio.definisi.simpan)");
+       const kan = baca("src", "app", "studio", "kanonik", "page.tsx");
