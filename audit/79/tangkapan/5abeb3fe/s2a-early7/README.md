@@ -4,3 +4,6 @@
 - Daftarkan kembali (two learners who left, made by two valid «Akhiri» presses): no kind + reason typed: GREEN, the kind select says it in that row only, reason kept, the other row has no mark. A kind and no reason: GREEN, the reason field says it in that row only, kind kept.
 Not walked: the date echo of «Perpanjang peran» (asked earlier), 320.
 Files: ketuntasan-id-*.jsonl, pindah-id-*.jsonl.
+
+## Echo of the restored date on «Perpanjang peran» (5abeb3fe, ID, 1280, read 2.5 s after the refusal)
+The date value is back (2040-01-15) but the echo text under the field still reads «Belum ada tanggal.» (the hint above it: «Setelah 17 Des 2036, tanggal akhir yang sekarang.»). File: roles-echo-id-1280.jsonl (row S2A-RL-P2, key echo).

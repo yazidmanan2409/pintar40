@@ -620,7 +620,8 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       await bukaBaris("Perpanjang"); const tgl = "2040-01-15"; await j.page.locator("#perpanjang [name=valid_until]").fill(tgl); await j.page.locator("#perpanjang [name=alasan]").fill("abc");
       const res = []; for (let n = 1; n <= 2; n++) { await tekan("#perpanjang"); res.push({ n, ...(await bacaF("#perpanjang", ["abc"])) }); if (n === 1) await foto("s2a-rl-p2"); }
       data("refusals", res); const h = hakim(res);
-      P.nyatakan("S2A-RL-P2", "short reason: the REASON field says it, date kept, ONE line", h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus) && res.every((x) => (x.invalid ?? []).some((i) => i.el.includes("alasan")) && x.nilai.valid_until === tgl), { h, refusals: ringkas(res) });
+      await j.page.waitForTimeout(2500); const echo = await j.page.evaluate(() => { const e = document.querySelector("#perpanjang [name=valid_until]"); if (!e) return null; const w = e.closest("label") ?? e.parentElement; const txt = [...(w?.parentElement?.querySelectorAll("*") ?? [])].map((x) => (x.children.length === 0 ? (x.textContent ?? "").trim() : "")).filter((t) => /20\d\d|Belum ada tanggal/.test(t)); return txt.slice(0, 4); }); data("echo", echo);
+      P.nyatakan("S2A-RL-P2", "short reason: the REASON field says it, date kept, ONE line", h.every((x) => x.form && x.satu_garis && x.bentuk === "by the field" && x.tanda_dgn_garis && x.fokus) && res.every((x) => (x.invalid ?? []).some((i) => i.el.includes("alasan")) && x.nilai.valid_until === tgl), { h, echo, refusals: ringkas(res) });
     });
     // maintenance: make one planned window and one announcement, then look at what the page offers
     await j.langkah("S2A-PM2-SIAP", "schedule a platform window and publish an announcement; list the forms", async ({ foto, data }) => {
