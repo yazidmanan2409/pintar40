@@ -8,6 +8,8 @@ First five (they appear on almost every board): 01 Kartu keputusan · 02 Kotak d
 
 *OBSERVATION (7 December):* a line copied verbatim from a reviewer carries its source commit, because a later ruling can supersede it. Sharon's first «Never» lines (949b0d20) predated option A, and copying them as they stood copied text she had already replaced (8d7e472a). Before a block page is settled, each copied line is re-pulled from its source.
 
+**Adoption plan (v1 draft, 17 Dec):** [ADOPTION-PLAN.md](ADOPTION-PLAN.md): block → shared component → order → the one test per guarantee, and the short list of what is still open.
+
 Drawings: the concept boards in `../konsep/` show each block at 1280 and 390; each page lists where.
 
 ## Guarantees: design once, build once, verify once
