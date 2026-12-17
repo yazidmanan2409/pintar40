@@ -4790,7 +4790,7 @@ The full preflight on 3a2203d2 passed nine steps, then the machine rebooted at 0
 Head a921bc1a (main c09c6eb9 merged plainly). The PR body quotes Sharon's six conditions at that head: static checks by step name PASS (08:03Z); static selftest gate 753 passed, 0 failed, 414 db-facility skips (Sharon to judge); preflight:rpc exit 0; Bob verified the compare has no change under supabase/, .github/, src/lib/supabase or preflight.sh. PR ci running; journeys run 49749974270 on the full sha. Sharon (FINAL), Daisy (words/§2) and Z-UX (sheet 137fa8bd) asked to review at that head. Subscribed. The platform appends an AI footer to every PR body and it cannot be removed through the API (as on #90-#92).
 
 ### 16 Dec 08:16Z · KB-A options received (Sharon); policy 7 draft to Sharon
-Sharon's KB-A advice, sent by message only and recorded here without detail: minimum access for the shared engineering account is write, not maintain; options for technically enforced protection and for the backup arrangement go to the owner by message, with no costs in the repository. Nothing is created or granted until the owner decides. Pete's policy 7 draft (c7955f74 on claude/kb-handover-16dec, no PR) is with Sharon for security and placement review after S1.
+Sharon's KB-A advice, sent by message only and recorded here without detail: options sent to the owner by message; nothing created or granted until he decides. Pete's policy 7 draft (c7955f74 on claude/kb-handover-16dec, no PR) is with Sharon for security and placement review after S1.
 
 ### 16 Dec 08:17Z · Owner observations; S1 candidate is 847c924d (owner, Bob)
 - Unit count corrected: six units closed (P1, W1, F1, H1, K1, M1); S1 is the seventh, under verification; five remain (S2a, S2b, S3a, S3b, S4). Bob's 08:15Z summary said seven merged: wrong. The detailed plan is unchanged; a unit count is not an effort estimate.
@@ -4875,7 +4875,7 @@ All five teammates confirmed saved and stopped yesterday (Second Eye and Z-UX by
 Agreed: L1 before S2a (close the known exposure before extending the shared logging mechanism); KB-A on the free plan; the guard unit after S2a, which must also cover the silent loss of required tests across all runners; parallel preparation by Daisy and Z-UX. To watch: L1 logs must stay diagnosable without personal data (Sharon confirms per site class; one before/after line per class in the PR); S2a (33 Konfigurasi forms) needs substantially more preparation before freeze (per-form table and commit plan by concern from Second Eye; words and counts from Daisy; fixture and walk plan from Z-UX), so that it is frozen once. 4.1: seven of twelve original units closed; L1 and the guard unit are additional.
 
 ### 17 Dec · KB-A setup steps relayed; second recovery key (owner)
-Sharon's owner-side setup steps for the restricted repository were relayed to the owner by message (no credentials). Owner decision: the second recovery key stays unassigned until he names a custodian. The resulting dependency, and its limits for a successor, are recorded in restricted material only; Sharon reflects it in the recovery draft review.
+Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec · Release-move walk and finding (Z-UX); placed in S2a (Bob)
 Z-UX built a synthetic movable-release fixture (s2a-pindah.sql) and walked the release move on the S1 code: a blank reason gives the form-level line three times in a row, target kept (S1's named gap now walked for that case). Finding: pressing with no target chosen sends the person to the Studio home with the generic line, losing the form (actions.ts treats an empty target as a hand-made post). Placed in S2a as its first item with a red-first executed test and a walk; Second Eye checks for the same pattern in other actions so they are fixed together. L1 stays logging only.
@@ -4891,7 +4891,7 @@ Sharon: r5 meets the owner's three matters, nothing unsafe; six edits before fin
 
 ### 17 Dec 20:37Z · L1 open as PR #94; backup correction (Second Eye, Sharon, Bob)
 - L1: PR #94, head 87dc601d (confirmed from the API before dispatch), base main 1dbd4144; 18 sites through the shared helper with diagnostic fields kept (closed detail token, Auth status and code, mode in the label); app-wide static test with one allowed entry («L2: thrown messages»); executed tests including the activation route in its three modes; no user-visible text, no screen change, no protected files. Counted ci 49897860018; journeys 49898945213 on that sha. Sharon asked for FINAL «L1-r1 @ 87dc601d». Carry 19 does not fit L1 (a page change) and stays its own item.
-- Correction (Sharon): the production offsite encrypted backup does not run until both recovery keys have proven custodians (by design, D-109(c)); production therefore has no off-platform encrypted backup by that route today. Bob had told the owner otherwise; corrected to the owner. The recovery authorisation cannot be in force until both keys have custodians other than the owner.
+- Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 20:41Z · L1 journeys job A: runner fault before any test body (Bob)
 Journeys run 49898945213, job A («every role's screens in the seeded world», 153780119152) failed in setup: full log lines «Error response from daemon: toomanyrequests: Rate exceeded» (×3) and «docker: Error response from daemon: Head "https://registry-1.docker.io/v2/axllent/mailpit/manifests/v1.31.3": unauthorized: incorrect username or password» (exit 125); the browser package was then never installed («Cannot find package playwright»), so no journey ran. Classified as a runner fault before any test body (container-registry rate limit); one re-run of the failed job is allowed and will be made when job B ends. Not a product failure.
@@ -4907,10 +4907,10 @@ Sharon reviewed Second Eye's S2a answers (477eb358): the certificate forms move 
 
 ### 17 Dec 21:05Z · CI-T3 opened (owner-approved); recovery decisions (owner)
 - CI-T3, owner-approved workflow change: PR #95 (ar79/ci-t3-mailpit, head 05abe971). The Mailpit sink in ci.yml and audit-journeys.yml pulls the same image from GHCR, pinned by the digest already in scripts/dev/images.lock; nothing else changes. Cause: Docker Hub refused the image on every job from 20:37Z, before any test body, blocking all units. Built by Bob; ci 49903963212 and journeys 49903974722 on that head; Sharon reviews. L1 merges main in after CI-T3.
-- Recovery authorisation: an unverified stop holds indefinitely for now; the owner will identify the second key's custodian; the authorisation stays unsigned until the custodians demonstrate the isolated restore.
+- Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:08Z · Second key custodian and unverified stop (owner)
-The owner starts identifying the second key's custodian now: that unblocks the nightly encrypted production backup but does not by itself give enforced two-person recovery. The unverified stop holds indefinitely for now, to be revisited after rehearsal; any future expiry would only end the pause, with the custodians still confirming every restore condition and the stand-in a contact only. The authorisation stays unsigned until the intended custodians demonstrate an isolated restore with their actual access.
+Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:20Z · KB-A created (owner)
 The owner created the restricted repository under his account: private, no external collaborators, no installed apps, no deploy keys, no webhooks, hosting integration excluded. Sharon provides the exact transfer list (record IDs, commit-pinned source links); the owner performs the transfer and manual backup himself. No public record is trimmed until he confirms the restricted copies are complete. L1 and S2a continue independently.
@@ -4919,7 +4919,7 @@ The owner created the restricted repository under his account: private, no exter
 The owner transferred the first restricted records into KB-A himself: 5 record groups, 12 source files (7 whole, 5 extracts) and an index; whole files matched their source fingerprints; all 13 read back. No public record, permission or setting changed. Next: the owner's manual backup; Sharon's independent fingerprint verification (by blob ids supplied by the owner, since KB-A is owner-only); only then are the public versions trimmed.
 
 ### 17 Dec 21:46Z · Second key custodian: candidate identified (owner)
-The owner has a candidate for the second recovery key and will confirm after speaking to them. The name is recorded privately by the owner, not here. Sharon prepares the possession-and-decryption proof steps once the custodian has agreed.
+Recovery authorisation and backup custody: owner decisions and status are held in the restricted repository (KB-A).
 
 ### 17 Dec 21:56Z · KB-A copies verified by the owner; Sharon to confirm (owner)
 The owner created his local mirror of KB-A at its current commit; all seven whole files match Sharon's expected fingerprints, and the five extracts, rebuilt from the pinned sources, match the committed copies. Sharon confirms independently before trimming the public versions. KB-A stays owner-only.
