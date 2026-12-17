@@ -136,6 +136,10 @@
   "laporan.murid_seluruh_sekolah": [
    "Murid (jumlah seluruh sekolah)",
    "Students (whole school total)"
+  ],
+  "laporan.sekolah.ranah_tertahan.murid": [
+   "Ada tujuan pembelajaran yang belum ditampilkan karena masing-masing dikerjakan kurang dari {m} murid.",
+   "Some learning objectives are not shown because each was taken by fewer than {m} students."
   ]
  },
  "sd": {
