@@ -2,6 +2,9 @@
 
 > **Standing (7 Dec 2026):** PROPOSAL for after 4.1 (rationalisation foundation). What is APPROVED is listed in `README.md`; everything else on this page is a proposal.
 
+
+> **Update, 17 Dec 2026 (pointer):** the phrase for insufficient evidence is now «Belum dapat disimpulkan.» everywhere (owner, 17 Dec); Sharon's Never lines gained item 7 (record e731eab2) and her addendum 2a928987e on what a leader page may count. Where this page quotes an older phrase, read the new one. Worked examples: `TIGA-KASUS.md` on the branch `claude/design-final` (not part of this PR).
+
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 *Seen 17 Dec:* the leader's page states its limits as «Angka ini muncul setelah…» lines; the teacher's class page states no basis. The basis line is not built anywhere yet (F5).
