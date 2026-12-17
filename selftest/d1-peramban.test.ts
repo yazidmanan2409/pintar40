@@ -12,6 +12,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { Checks, compiledBundle, type SelfTest } from "./lib";
 
 const IDS = ["D1-B01", "D1-B02", "D1-B03", "D1-B04", "D1-B05"];
@@ -56,7 +57,18 @@ export const d1PerambanTests: SelfTest[] = [
       merah("the plants mode not spawned by the journeys", periksaKabel(blok, galeri, jurnal.replace('["D1P", "D1 browser layer, plants mode: each of the five defects turns its own check red", ["--plants"]]', '["D1P", "x", []]')), /does not spawn blok\.mjs/);
       merah("the stylesheet hard-coded", periksaKabel(blok, galeri.replaceAll("entryCSSFiles", "entryCSS"), jurnal), /stylesheet's name/);
       merah("the page not written by the real components", periksaKabel(blok, galeri.replaceAll("renderToStaticMarkup", "renderX"), jurnal), /real components/);
-      return c.verdict("reads the source of audit/blok.mjs, scripts/dev/galeri-statis.mjs and audit/journey.mjs: blok.mjs records the five checks (D1-B01 wrapping, B02 44 px, B03 whole focus ring, B04 anchors, B05 forced colours and print) and reports a plant that stayed green; it declares five plants, the static page the same five, each named after the check it must turn red; the page is written by the real components rendered to markup and links the stylesheet read from the build manifest (never hard-coded); journey.mjs spawns blok.mjs twice among its last steps (D1B the measurements, D1P the plants mode, no workflow change); five plants (a check, a plant, the plants step, the manifest read, the real components) are each red");
+      // the floor of the browser layer, named separately (S6): its checks and its plants, from the script itself, through the guard unit's own check
+      const lain = (await import(pathToFileURL(join(repoRoot, "scripts/dev/floor-lain.mjs")).href)) as { periksaLain: (n: string, h: number, f: Record<string, number>) => string[] };
+      const f = JSON.parse(baca("selftest/floor.json")) as { other?: Record<string, number> };
+      const cek = new Set([...blok.matchAll(/catat\("(D1-B0\d)"/g)].map((x) => x[1])).size;
+      const tanam = [...(/const TANAM = \{([^}]*)\}/.exec(blok)?.[1] ?? "").matchAll(/"[A-Z0-9-]+[a-z-]+":\s*"D1-B0\d"/g)].length;
+      const lantai = f.other ?? {};
+      c.expect(lain.periksaLain("browser-checks", cek, lantai).length === 0, `browser layer floor (checks): ${lain.periksaLain("browser-checks", cek, lantai).join("; ")}`);
+      c.expect(lain.periksaLain("browser-plants", tanam, lantai).length === 0, `browser layer floor (plants): ${lain.periksaLain("browser-plants", tanam, lantai).join("; ")}`);
+      merah("a browser check lost (four found, floor five)", lain.periksaLain("browser-checks", cek - 1, lantai), /below its floor of 5/);
+      merah("a browser plant lost", lain.periksaLain("browser-plants", tanam - 1, lantai), /below its floor of 5/);
+      merah("no browser floor entry", lain.periksaLain("browser-checks", cek, { ...lantai, "browser-checks": 0 }), /no floor/);
+      return c.verdict("reads the source of audit/blok.mjs, scripts/dev/galeri-statis.mjs and audit/journey.mjs and the file selftest/floor.json: the browser layer's own floor entries (its five checks and its five plants, named separately from the other runners) equal what audit/blok.mjs declares, through the guard unit's pure check, and a check or a plant lost, or a missing entry, is red; blok.mjs records the five checks (D1-B01 wrapping, B02 44 px, B03 whole focus ring, B04 anchors, B05 forced colours and print) and reports a plant that stayed green; it declares five plants, the static page the same five, each named after the check it must turn red; the page is written by the real components rendered to markup and links the stylesheet read from the build manifest (never hard-coded); journey.mjs spawns blok.mjs twice among its last steps (D1B the measurements, D1P the plants mode, no workflow change); five plants (a check, a plant, the plants step, the manifest read, the real components) are each red");
     },
   },
   {
