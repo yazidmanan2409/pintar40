@@ -1,5 +1,5 @@
 {
- "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build.",
+ "sumber": "BLOK-DAISY v1 (17 Dec 2026): EN of the existing count keys the five blocks draw; ID byte-identical; agreement-free at 0, 1 and many. Not built; for the 4.5 component build. 17 Dec (v1.1): the five admin rows of «Menunggu Anda» (new keys; the old config.menunggu.* fragments under «Yang menunggu» retire when the block is built).",
  "kunci": {
   "menunggu.guru.lepas": [
    "{n} pengerjaan ditahan, menunggu keputusan Anda",
@@ -36,6 +36,26 @@
   "laporan.bab.belum": [
    "Belum cukup data: {n} murid; perlu {m}.",
    "Not enough data yet. Students so far: {n}; needed: {m}."
+  ],
+  "menunggu.admin.aktivasi": [
+   "{n} orang menunggu akun di Aktivasi",
+   "People waiting for an account in Aktivasi: {n}"
+  ],
+  "menunggu.admin.pendataan": [
+   "{n} pendataan menunggu persetujuan Anda di Pendataan",
+   "Imports waiting for your go-ahead in Pendataan: {n}"
+  ],
+  "menunggu.admin.tanpa_kelas": [
+   "{n} murid belum punya kelas: masukkan di Pindah kelas",
+   "Students without a class, to place under Pindah kelas: {n}"
+  ],
+  "menunggu.admin.studio": [
+   "{n} paket menunggu tindakan atau tinjauan Anda di Studio",
+   "Packages waiting for your action or review in Studio: {n}"
+  ],
+  "menunggu.admin.perpindahan": [
+   "{n} permintaan perpindahan menunggu keputusan Anda",
+   "Transfer requests waiting for your decision: {n}"
   ]
  }
 }
