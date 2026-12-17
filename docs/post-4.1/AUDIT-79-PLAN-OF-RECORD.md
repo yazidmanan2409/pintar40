@@ -4988,3 +4988,6 @@ Z-UX walk 9b7d1d6f: the school administrator reads their own school's aggregate 
 
 ### 17 Dec 03:50Z · Owner decision: administrator keeps the dean report
 Owner: keep admin access. The school administrator continues to read their own school's aggregate report on /dekan/ringkasan, per metric catalogue MC-1. No change, no migration. Closed.
+
+### 17 Dec 04:05Z · S2a: transfer request ruling (Bob)
+S2a head e9347455 (not frozen); Z-UX «Tetapkan» RED fixed (a81b008c); Daisy 21 keys SAMA; static gate 767/0. Ruling on «Minta pindah» (two-step form, request part exists only with the search term in the address): (A) class P, refusal at the section line, named limit in the PR; (B) carry the school uuid and re-read by id = later candidate, owner first if it needs a new RPC; (C) typed term in the address refused (Sharon rule). Z-UX 4fa2a13d confirms the dean report audiences (closed by the owner).
