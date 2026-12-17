@@ -28,11 +28,13 @@ const ANDA = /\bAnda\b/g;
 const PERSONA = [
   ...(SITTINGS ? [["k1.kelas1", "kamu", false], ["k1.smp7", "anda", false], ["w1.murid1", "kamu", true], ["ds.a.murid1", "anda", false]] : [["k1.sd", "kamu", false], ["k1.kelas1", "kamu", false], ["k1.smp7", "anda", false], ["k1.sek", "anda", false], ["k1.smp", "anda", false], ["k1.sdsmp", "anda", false], ["k1.dua", "anda", false], ["k1.sdkecil", "anda", false], ["k1.sdlawan", "anda", false], ["k1.kartu", "anda", true], ["w1.murid1", "kamu", true]]),
 ];
+const EKSTRA = process.env.AUDIT_K1_EKSTRA ? process.env.AUDIT_K1_EKSTRA.split(",").map((x) => { const [k, h] = x.split(":"); return [k, h, false]; }) : null;   // a read-only look at chosen learners (key:kamu|anda): replaces the persona list
+if (EKSTRA) { PERSONA.length = 0; PERSONA.push(...EKSTRA); }
 let D;
 let merahSemua = 0;
 let dimuat = false;
 for (const lebar of LEBAR) {
-  if (!dimuat) { if (SITTINGS) muat("dua-sekolah", "dua-sekolah-koreksi", "k1-murid"); else muat("k1-murid"); dimuat = true; }
+  if (!dimuat) { if (SITTINGS || EKSTRA) muat("dua-sekolah", "dua-sekolah-koreksi", "k1-murid"); else muat("k1-murid"); dimuat = true; }
   D = dunia();
   const j = await jalan({ perjalanan: "ar-k1", lebar, zona: "WIB", nama: "AR-F/G/H K1 · the «kamu» register", label: ["bukti SYNTHETIC, dunia + K1 (sintetis)"] });
   const P = pemeriksa(j);
