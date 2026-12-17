@@ -753,9 +753,9 @@ export async function ubahPemeliharaanAction(fd: FormData): Promise<void> {
   const kembali = (h: HasilAksi, f?: FormData): never => back("pemeliharaan", h, f, undefined, { ubah: uuidOrNull(str(fd, "jendela")) });
   const jendela = uuidOrNull(str(fd, "jendela"));
   const aksi = str(fd, "aksi");
-  if (!jendela || (aksi !== "MULAI" && aksi !== "AKHIRI") || !str(fd, "alasan")) {
-    kembali({ ok: false, kode: "MAINTENANCE_INPUT_INVALID" }, fd);
-  }
+  if (!jendela || (aksi !== "MULAI" && aksi !== "AKHIRI")) kembali({ ok: false, kode: "MAINTENANCE_INPUT_INVALID" }, fd);
+  // a missing reason is about the reason field alone, in the generic sentence (the schedule's «Lengkapi cakupan, waktu…» is not this act's)
+  if (!str(fd, "alasan")) back("pemeliharaan", { ok: false, kode: "ACTION_INPUT_INVALID" }, fd, "alasan", { ubah: jendela });
   const supabase = await supabaseServer();
   await cakupanDalamKonteks(await tempatJendela(supabase, jendela, fd));
   const { error } = await supabase.rpc("change_maintenance", { p_window: jendela, p_action: aksi, p_reason: str(fd, "alasan") });
@@ -811,7 +811,8 @@ export async function tarikPengumumanAction(fd: FormData): Promise<void> {
   // S2a: a refusal of a form opened in place keeps it open (the row's id under the key the page opens it by)
   const kembali = (h: HasilAksi, f?: FormData): never => back("pemeliharaan", h, f, undefined, { ubah: uuidOrNull(str(fd, "pengumuman")) });
   const pengumuman = uuidOrNull(str(fd, "pengumuman"));
-  if (!pengumuman || !str(fd, "alasan")) kembali({ ok: false, kode: "NOTICE_INPUT_INVALID" }, fd);
+  if (!pengumuman) kembali({ ok: false, kode: "NOTICE_INPUT_INVALID" }, fd);
+  if (!str(fd, "alasan")) back("pemeliharaan", { ok: false, kode: "ACTION_INPUT_INVALID" }, fd, "alasan", { ubah: pengumuman });
   const supabase = await supabaseServer();
   await cakupanDalamKonteks(await tempatPengumuman(supabase, pengumuman, fd));
   const { error } = await supabase.rpc("withdraw_notice", { p_notice: pengumuman, p_reason: str(fd, "alasan") });

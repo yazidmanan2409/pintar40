@@ -1574,7 +1574,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                           </div>
                         ) : (
                           <FormAksi aksi={ubahPemeliharaanAction} awalan={`ubah-${w.id}`} id={`ubah-${w.id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${kata} · ${nama}`}
-                    hasil={null}>
+                    hasil={asalKini === "jendela" && sp.ubah === w.id ? hasilBidang(sp, "pemeliharaan", ["alasan"], sl) : null}>
                     <SimpanIsian form={`ubah-${w.id}`} ditolak={sp.hasil === "gagal" && asalKini === "jendela"} pemilik={pemilik} /><input type="hidden" name="asal" value="jendela" /><input type="hidden" name="hal_jendela" value={String(halJendela)} />
                             <input type="hidden" name="jendela" value={w.id} />
                             {daruratKelas ? <input type="hidden" name="darurat" value="1" /> : null}
@@ -1597,9 +1597,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                               // and one «Batal», which closes the panel
                               terbuka={akhiriTerencana || undefined} batalKe={akhiriTerencana ? tautanUbah(null, `jendela-${w.id}`) : undefined}
                               akibat={akhiriTerencana ? (
-                                <label className={label}>{sl("config.pemeliharaan.alasan")}
-                                  <input name="alasan" className={field} required maxLength={300} autoComplete="off" autoFocus />
-                                </label>
+                                <TeksAksi nama="alasan" label={sl("config.pemeliharaan.alasan")} kelasLabel={label} kelas={field} required maxLength={300} autoComplete="off" autoFocus />
                               ) : undefined} />
                             {akhiriTerencana ? null : <Link href={tautanUbah(null, `jendela-${w.id}`)} className={tautanTempat}>{s("config.angkat.batal")}</Link>}
                           </FormAksi>
@@ -1704,7 +1702,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                           </div>
                         ) : (
                           <FormAksi aksi={tarikPengumumanAction} awalan={`tarik-${n.id}`} id={`tarik-${n.id}`} className="flex flex-wrap items-end gap-2" ariaLabel={`${kata} · ${nama}`}
-                    hasil={null}>
+                    hasil={asalKini === "tarik" && sp.ubah === n.id ? hasilBidang(sp, "pemeliharaan", ["alasan"], sl) : null}>
                     <SimpanIsian form={`tarik-${n.id}`} ditolak={sp.hasil === "gagal" && asalKini === "tarik"} pemilik={pemilik} /><input type="hidden" name="asal" value="tarik" /><input type="hidden" name="hal_pengumuman" value={String(halPengumuman)} />
                             <input type="hidden" name="pengumuman" value={n.id} />
                             <TeksAksi nama="alasan" label={sl("config.pemeliharaan.alasan")} kelasLabel={label} kelas={field} required maxLength={300} autoComplete="off" autoFocus />
