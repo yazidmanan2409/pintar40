@@ -5,7 +5,7 @@
  *            (menunggu.guru.ulang never existed in the table; mengajar.layak.kosong and pimpinan.menunggu.nihil are retired,
  *            the empty line is menunggu.kosong alone).
  *   ARD-A02  src/lib/menunggu.ts, executed: the reading is parsed defensively (an unknown kind, a zero or a non-number is
- *            dropped), the sentence fills {n} and says «1 student» in English, the empty line is claimed only for a reading
+ *            dropped), the sentence fills {n} and, in English, says the number after its label («Students asking to continue: 1»), the empty line is claimed only for a reading
  *            that succeeded and held nothing (a failed reading says nothing, never «nothing waits»), the kinds a surface
  *            draws are filtered by kind, the sum counts every kind. Plant: a parser that keeps a zero row.
  *   ARD-A03  the block, rendered: the heading element is exactly «Menunggu Anda»; the hook data-menunggu-anda; each row
@@ -53,13 +53,13 @@ const kata = (k: string, locale: "id" | "en", persona: "learner" | "educator" | 
 const PERSIS: Record<string, [string, string]> = {
   "menunggu.judul": ["Menunggu Anda", "Waiting for you"],
   "menunggu.kosong": ["Tidak ada yang menunggu keputusan Anda.", "Nothing is waiting on your decision."],
-  "menunggu.guru.lepas": ["{n} pengerjaan ditahan, menunggu keputusan Anda", "{n} held sittings waiting for your decision"],
-  "menunggu.guru.lanjut": ["{n} murid meminta izin melanjutkan", "{n} students asking to continue"],
+  "menunggu.guru.lepas": ["{n} pengerjaan ditahan, menunggu keputusan Anda", "Held sittings waiting for your decision: {n}"],
+  "menunggu.guru.lanjut": ["{n} murid meminta izin melanjutkan", "Students asking to continue: {n}"],
   // RESTATED, D2 (Daisy, 17 Dec, BLOK-DAISY §G): the English reads agreement-free, the number after its label. Old: «{n} management decisions waiting for you». The Indonesian is unchanged.
   "menunggu.pimpinan.keputusan": ["{n} keputusan pimpinan menunggu Anda", "Management decisions waiting for you: {n}"],
-  "menunggu.pimpinan.ulang": ["{n} permintaan kesempatan tambahan menunggu persetujuan Anda", "{n} requests for an extra attempt waiting for your approval"],
-  "menunggu.koreksi": ["{n} perbaikan kunci menunggu konfirmasi Anda", "{n} key corrections waiting for your confirmation"],
-  "menunggu.integritas": ["{n} catatan integritas menunggu tinjauan Anda", "{n} integrity notes waiting for your review"],
+  "menunggu.pimpinan.ulang": ["{n} permintaan kesempatan tambahan menunggu persetujuan Anda", "Requests for an extra attempt waiting for your approval: {n}"],
+  "menunggu.koreksi": ["{n} perbaikan kunci menunggu konfirmasi Anda", "Key corrections waiting for your confirmation: {n}"],
+  "menunggu.integritas": ["{n} catatan integritas menunggu tinjauan Anda", "Integrity notes waiting for your review: {n}"],
   "studio.state.explain.ACTION_REQUIRED": ["Langkah berikutnya, «{langkah}», menunggu Anda.", "The next step, «{langkah}», is waiting for you."],
   "mengajar.berjalan.dibuka": ["dibuka {tanggal}", "opened {tanggal}"],
   "mengajar.berjalan.ditutup": ["jadwal ditutup {tanggal}", "the schedule closes {tanggal}"],
@@ -122,11 +122,12 @@ export const ardMenungguAppTests: SelfTest[] = [
       const s = (k: string) => kata(k, "id");
       c.expect(kalimat({ jenis: "lanjut", n: 2, tertua: null, lingkup: null }, s, "id") === "2 murid meminta izin melanjutkan", "the sentence fills {n}");
       const e = (k: string) => kata(k, "en");
-      c.expect(kalimat({ jenis: "lanjut", n: 1, tertua: null, lingkup: null }, e, "en") === "1 student asking to continue", "English counts its noun: «1 student»");
-      c.expect(kalimat({ jenis: "koreksi", n: 1, tertua: null, lingkup: null }, e, "en") === "1 key correction waiting for your confirmation", "«1 key correction»");
-      c.expect(kalimat({ jenis: "integritas", n: 1, tertua: null, lingkup: null }, e, "en") === "1 integrity note waiting for your review", "«1 integrity note»");
-      c.expect(kalimat({ jenis: "lepas", n: 1, tertua: null, lingkup: null }, e, "en") === "1 held sitting waiting for your decision", "«1 held sitting»");
-      c.expect(kalimat({ jenis: "ulang", n: 1, tertua: null, lingkup: null }, e, "en") === "1 request for an extra attempt waiting for your approval", "«1 request»");
+      c.expect(kalimat({ jenis: "lanjut", n: 1, tertua: null, lingkup: null }, e, "en") === "Students asking to continue: 1", "English reads label then number: «Students asking to continue: 1»");
+      // RESTATED, D2 (Daisy 21:53Z): the English of the six existing row keys reads agreement-free. Old: «1 key correction waiting for your confirmation», «1 integrity note waiting for your review», «1 held sitting waiting for your decision», «1 request for an extra attempt waiting for your approval». New: label, colon, number.
+      c.expect(kalimat({ jenis: "koreksi", n: 1, tertua: null, lingkup: null }, e, "en") === "Key corrections waiting for your confirmation: 1", "«Key corrections …: 1»");
+      c.expect(kalimat({ jenis: "integritas", n: 1, tertua: null, lingkup: null }, e, "en") === "Integrity notes waiting for your review: 1", "«Integrity notes …: 1»");
+      c.expect(kalimat({ jenis: "lepas", n: 1, tertua: null, lingkup: null }, e, "en") === "Held sittings waiting for your decision: 1", "«Held sittings …: 1»");
+      c.expect(kalimat({ jenis: "ulang", n: 1, tertua: null, lingkup: null }, e, "en") === "Requests for an extra attempt waiting for your approval: 1", "«Requests …: 1»");
       c.expect(garisKosong([]) === true && garisKosong(null) === false, "the empty line is claimed for a reading that held nothing, never for one that failed");
       c.expect(garisKosong(baris) === false, "and never while anything waits");
       c.expect(garisKosong(baris, ["koreksi"]) === true && garisKosong(baris, ["lanjut"]) === false, "a surface that draws some kinds is empty when those are");
@@ -176,7 +177,7 @@ export const ardMenungguAppTests: SelfTest[] = [
         c.expect(/data-menunggu-jenis="lanjut"[^>]*data-n="2"|data-n="2"[^>]*data-menunggu-jenis="lanjut"/.test(id) && id.includes("2 murid meminta izin melanjutkan"), "the lanjut row: kind, n and the words say 2");
         c.expect(/data-menunggu-jenis="ulang"[^>]*data-n="1"|data-n="1"[^>]*data-menunggu-jenis="ulang"/.test(id) && id.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"), "the ulang row: 1");
         c.expect(!id.includes("SD Rahasia Lingkup") && !id.includes("2026-12-01") && !/tertua|lingkup/i.test(id), "the oldest-wait and the school label are never drawn");
-        c.expect(/<h2[^>]*>Waiting for you<\/h2>/.test(en) && en.includes("1 key correction waiting for your confirmation"), "English: heading and «1 key correction»");
+        c.expect(/<h2[^>]*>Waiting for you<\/h2>/.test(en) && en.includes("Key corrections waiting for your confirmation: 1"), "English: heading and «Key corrections waiting for your confirmation: 1»");
         c.expect(!/data-menunggu-anda/.test(r.kosong) && teks(r.kosong).includes("Tidak ada yang menunggu keputusan Anda.") && !/hari ini/.test(r.kosong), "an empty reading: no block, exactly the empty line (no «hari ini»)");
         c.expect(r.gagal === "", `a failed reading draws nothing at all, not «nothing waits»: ${r.gagal}`);
         c.expect(r.saring.includes("data-menunggu-jenis=\"koreksi\"") && !r.saring.includes("data-menunggu-jenis=\"lanjut\""), "a surface that names its kinds draws those only");

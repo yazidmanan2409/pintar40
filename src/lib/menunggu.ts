@@ -41,7 +41,6 @@ export const KUNCI: Record<Jenis | JenisAdmin, HleEvent> = {
   akun: "menunggu.admin.aktivasi",
   kelas: "menunggu.admin.tanpa_kelas",
   studio: "menunggu.admin.studio",
-  // an existing row with its existing words (A1): a count-first fragment, so the count is put before it
   kesempatan: "kesempatan.menunggu",
   lepas: "menunggu.guru.lepas",
   lanjut: "menunggu.guru.lanjut",
@@ -107,8 +106,8 @@ export function garisKosong(baris: BarisMenunggu[] | null, jenis?: readonly (Jen
 export function kalimat(b: Pick<BarisMenunggu, "jenis" | "n"> & Partial<BarisMenunggu>, s: (k: HleEvent) => string, locale: Locale): string {
   const kata = s(KUNCI[b.jenis]);
   const n = format.number(b.n, locale);
-  // the attempts row keeps its existing words, a fragment that follows its count; every other kind's key holds its own count
-  return format.tunggal(b.jenis === "kesempatan" ? `${n} ${kata}` : isi(kata, { n }), locale);
+  // every kind's key holds its own count
+  return format.tunggal(isi(kata, { n }), locale);
 }
 
 /**

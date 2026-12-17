@@ -488,7 +488,7 @@ rollback;
         ["jadwal.catatan", "educator", "Murid yang sedang mengerjakan tetap memakai batas waktunya sendiri."],
         ["pengerjaan.galat.sitting_already_ended", "educator", "Sesi ini sudah berakhir sebelum perubahan Anda disimpan. Tidak ada yang diubah."],
         ["kesempatan.judul", "staff", "Permintaan kesempatan tambahan"],
-        ["kesempatan.menunggu", "staff", "permintaan kesempatan tambahan menunggu persetujuan"],
+        ["kesempatan.menunggu", "staff", "{n} permintaan kesempatan tambahan menunggu persetujuan"],
         ["kesempatan.setujui", "staff", "Setujui"],
         ["kesempatan.tolak", "staff", "Tolak"],
         ["kesempatan.sendiri", "staff", "Anda yang meminta ini. Orang lain yang menyetujuinya."],

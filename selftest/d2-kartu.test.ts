@@ -110,7 +110,7 @@ export const d2KartuTests: SelfTest[] = [
         const html = muat(repoRoot, {}, KARTU)({ baris: semua, locale: bahasa, persona: "staff", tautan: rute }, "");
         c.expect(periksa(html).length === 0, periksa(html).join("; "));
         c.expect(!/Sekolah Rahasia|2020-01-01/.test(html), `the reading's school or oldest wait is drawn (${bahasa})`);
-        for (const n of [3, 2, 1, 4, 5, 6]) c.expect(new RegExp(`data-n="${n}"`).test(html) && html.includes(`${n} `), `the count ${n} is not in its row (${bahasa})`);
+        for (const n of [3, 2, 1, 4, 5, 6]) c.expect(new RegExp(`data-n="${n}"`).test(html) && new RegExp(`(^|[^\\d.,])${n}([^\\d.,]|$)`).test(html.replace(/<[^>]+>/g, " ")), `the count ${n} is not in its row (${bahasa})`);
       }
       const salah = muat(repoRoot, { primitif: ganti("{kata}</BarisTautan>", "{kata} {b.lingkup}</BarisTautan>") }, KARTU);
       c.expect(/Sekolah Rahasia/.test(salah({ baris: semua, locale: "id", persona: "staff" }, "")), "the control for the plant: the doctored card should draw the school");
@@ -150,7 +150,7 @@ export const d2KartuTests: SelfTest[] = [
       const c = new Checks();
       const render = muat(repoRoot, {}, KARTU);
       const SAMA = { tertua: null, lingkup: null };
-      const kunci: Array<[string, string, string]> = [["impor", "menunggu.admin.pendataan", "Imports waiting for your go-ahead in Pendataan"], ["akun", "menunggu.admin.aktivasi", "People waiting for an account in Aktivasi"], ["kelas", "menunggu.admin.tanpa_kelas", "Students without a class, to place under Pindah kelas"], ["studio", "menunggu.admin.studio", "Packages waiting for your action or review in Studio"], ["keputusan", "menunggu.pimpinan.keputusan", "Management decisions waiting for you"]];
+      const kunci: Array<[string, string, string]> = [["impor", "menunggu.admin.pendataan", "Imports waiting for your go-ahead in Pendataan"], ["akun", "menunggu.admin.aktivasi", "People waiting for an account in Aktivasi"], ["kelas", "menunggu.admin.tanpa_kelas", "Students without a class, to place under Pindah kelas"], ["studio", "menunggu.admin.studio", "Packages waiting for your action or review in Studio"], ["keputusan", "menunggu.pimpinan.keputusan", "Management decisions waiting for you"], ["kesempatan", "kesempatan.menunggu", "Requests for an extra attempt waiting for approval"], ["lepas", "menunggu.guru.lepas", "Held sittings waiting for your decision"], ["lanjut", "menunggu.guru.lanjut", "Students asking to continue"], ["ulang", "menunggu.pimpinan.ulang", "Requests for an extra attempt waiting for your approval"], ["koreksi", "menunggu.koreksi", "Key corrections waiting for your confirmation"], ["integritas", "menunggu.integritas", "Integrity notes waiting for your review"]];
       const periksa = (html: string, bahasa: string, n: number, jenis: string, label: string): string[] => {
         const m: string[] = [];
         const li = (html.match(new RegExp(`<li[^>]*data-menunggu-jenis="${jenis}"[^>]*>[\\s\\S]*?</li>`)) ?? [""])[0];
