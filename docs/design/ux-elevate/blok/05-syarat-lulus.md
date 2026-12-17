@@ -25,7 +25,7 @@
 *(Pete. Drawing: `blok-gambar.png`, this block at 1280 and 390.)*
 
 - **One row per condition.** White card, 14px radius, hairline border; a 30px circle at left: met = filled primary with a white check; not met = white circle with a 2px ink ring (`--ink-1`, 14.6:1), no «!», no amber (amber is only «di bawah target»; on a learner's result a warning sign reads as an alarm: Daisy), with the words of the unmet condition; the card's border stays neutral. Title 15px/700, the same words met or not («Persentase memenuhi target», «Soal penting dijawab tepat»); under it the state word («Terpenuhi.» / «Belum terpenuhi.») at 12.5px and, for an unmet condition only, the product's sentence «Ada soal penting yang belum dijawab dengan tepat.» (Daisy); open by default at every width (at 320px too; if ever folded, a visible «Apa artinya?» button at least 44px with `aria-expanded`).
-- **Order on a result:** result word → «Satu dari dua syarat belum terpenuhi.» → the conditions → the tally → what can be done.
+- **Order on a result:** result word → «Satu dari dua syarat belum terpenuhi.» → the conditions → the aggregate count sentence «5 dari 6 soal dijawab tepat.» with a single progress bar (no row of boxes; owner, 17 Dec) → what can be done.
 - **Not drawn as settled:** an explanation of what an «important question» is («Soal penting adalah soal yang harus dijawab tepat untuk lulus.») is a new candidate on Daisy's AR-G list, for Sharon to check.
 - **Drawn on:** concepts 01, 07.
 

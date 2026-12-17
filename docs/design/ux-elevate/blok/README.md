@@ -8,6 +8,8 @@ The owner approved Design Rules Version 1 (the five blocks, the vocabulary page 
 
 **Privacy rulings accepted by the owner:** on a leader's class view, the Dekan's included, no class count is shown in 4.1; a subgroup figure (Kenaikan, Soal wajib, Capaian) is the phrase alone and only the school's own total keeps its count. The «nobody has sat» line appears only at whole-school level and in the educator's own class report.
 
+**Refinements of the same day (owner, 17 Dec 2026):** (1) small groups stay private: on a leader's class view, the Dekan's included, zero sittings and below-threshold look the same; the authorised school-wide total and the sample sizes attached to results already shown (e.g. «90% · 10 murid») stay; participant counts for withheld groups are suppressed. (2) A withheld figure is explained by one neutral sentence for the whole block that points at no individual learner, no class and no named objective; withheld rows read the phrase alone. (3) A learner's result reads as an aggregate: «5 dari 6 soal dijawab tepat.» stays, the row of boxes is removed, and a single progress bar is the only visual allowed.
+
 **Implementation conditions (acceptance criteria every design unit carries):**
 1. eliminate unnecessary repetition;
 2. keep design-review annotations (the «CATATAN» notes, the «BARU» marks) out of production;

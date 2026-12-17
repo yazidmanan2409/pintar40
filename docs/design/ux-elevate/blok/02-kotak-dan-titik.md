@@ -13,7 +13,7 @@
 
 | Mark | Means | Words | Reads aloud as |
 |---|---|---|---|
-| **Square, no number** | A tally for the learner: «answered correctly» | «5 dari 6 soal dijawab tepat.» Fill from the left, always; never a position that maps to a question | The one sentence is the accessible name; the squares are decorative |
+| **Learner's result tally (revised 17 Dec, owner)** | The count of questions answered correctly, read as ONE aggregate | «5 dari 6 soal dijawab tepat.» as one sentence, with at most a SINGLE progress bar beneath it (a threshold-free bar, 5 of 6). **No row of boxes**: a row of six boxes could read as question-by-question marking. | The sentence is the accessible name; the bar is `role=img` with the same name |
 | **Square with a number** | One question (Studio), with its own state | The state is a word as well as a mark («ada catatan Anda») | Each square is a control named «Soal 3, ada catatan Anda»; ≥44 px |
 | **Dot** | One learner (a teacher's view) | «26 dari 28 sudah mengumpulkan» | The row's sentence is the name; the dots are decorative; never named |
 
@@ -44,7 +44,7 @@
 
 Daisy's nevers confirmed: dots never on a leader's page; fill from the left; a dot never named.
 Never:
-1. **A square position that maps to a question** on a tally (certifying sittings disclose counts only). A numbered square for one question is the Studio's own content view, never a learner's result.
+1. **A row of boxes on a learner's result, or a square position that maps to a question** on a tally (certifying sittings disclose counts only). A numbered square for one question is the Studio's own content view, never a learner's result.
 2. **A dot that can be tied to a name:** not in alphabetical order, not in the order of any list beside it, with no title, tooltip, hover, data attribute or accessible name (position and band colour only; class minimum; educator over the class only).
 3. **Dots on any leader's page,** and never a dot strip from a read other than the one that returns no person.
 4. **A colour that carries judgement of a person;** a band colour is a band, with its words.
