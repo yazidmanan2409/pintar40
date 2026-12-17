@@ -12,9 +12,10 @@
 
 import { chromium, firefox, webkit } from "playwright";
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { jalankanC12 } from "./c12.mjs";
 
 const APP = process.env.APP_URL;
@@ -5298,6 +5299,18 @@ await step("L3A", "L3 scenario A (design §3; D-132 C3, C4): Admin platform who 
 // that fails, so a run can show once that this harness turns the job red.
 if (["journey", "both"].includes(process.env.AUDIT_PLANT)) {
   await step("PLANT", "planted failure: proves the harness goes red", async (rec) => { rec.verdict = "FAIL"; return "AUDIT_PLANT=journey"; });
+}
+
+// D1 (the design foundation), THE LAST STEPS: the browser layer of the design guarantees (audit/blok.mjs), on a static page it writes and serves on its own
+// port (4399): no world, no sign-in, no product route. One step for the measurements at 320 / 390 / 768 / 1280 and one for the plants mode (each browser
+// guarantee has a deliberate defect that must turn its own check red), run once here, in the final pass. No workflow change: this script spawns it.
+for (const [id, title, extra] of [["D1B", "D1 browser layer: wrapping, 44 px targets, whole focus ring, anchors below the sticky header, forced colours and print", []], ["D1P", "D1 browser layer, plants mode: each of the five defects turns its own check red", ["--plants"]]]) {
+  await step(id, title, async (rec) => {
+    const r = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), "blok.mjs"), `--app=${process.env.APP_DIR}`, `--out=${join(OUT, "blok", id)}`, ...extra], { encoding: "utf8", env: { ...process.env, OUT_DIR: OUT } });
+    const ket = (r.stdout ?? "").split("\n").filter(Boolean);
+    if (r.status !== 0) { rec.verdict = "FAIL"; return `${ket.filter((l) => /^(FAIL|PLANT_MISSED)|plants:/.test(l)).slice(0, 6).join(" | ")} ${(r.stderr ?? "").split("\n").filter(Boolean).slice(-2).join(" ")}`.slice(0, 1500); }
+    return ket.slice(-1)[0];
+  });
 }
 
 await browser.close();

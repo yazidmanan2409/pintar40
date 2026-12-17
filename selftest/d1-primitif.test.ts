@@ -308,8 +308,8 @@ export const d1PrimitifTests: SelfTest[] = [
         const m: string[] = [];
         const h = /<h([1-6])\b([^>]*)>/.exec(html);
         if (!h || Number(h[1]) !== tingkat + 0) m.push(`${N}: a section at level ${tingkat} draws h${h?.[1] ?? "none"}`);
-        if (!h || !/\bid="s1-judul"/.test(h[2]!) || !/tabindex="-1"/.test(h[2]!)) m.push(`${N}: guarantee 5: the heading has no id or no tabindex -1 (an anchor cannot land on it and hold focus)`);
-        if (!/<section[^>]*aria-labelledby="s1-judul"/.test(html)) m.push(`${N}: the section is not named by its heading`);
+        if (!h || !/\bid="s1"/.test(h[2]!) || !/tabindex="-1"/.test(h[2]!)) m.push(`${N}: guarantee 5: the heading has no id or no tabindex -1 (an anchor cannot land on it and hold focus)`);
+        if (!/<section[^>]*aria-labelledby="s1"/.test(html)) m.push(`${N}: the section is not named by its heading`);
         if (dengan.huruf && !/<span[^>]*class="pin-bagian-huruf"[^>]*aria-hidden="true"/.test(html)) m.push(`${N}: guarantee 11: the letter badge is not aria-hidden`);
         const e = html.indexOf("pin-bagian-eyebrow"), j = html.indexOf("pin-bagian-judul");
         if (dengan.label && !(e >= 0 && e < j)) m.push(`${N}: guarantee 10 (reading order): the eyebrow does not come before the heading`);
