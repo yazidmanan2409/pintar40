@@ -47,6 +47,8 @@ export const KUNCI_ALAMAT: Record<string, (v: string) => boolean> = {
     return Array.isArray(x) && x.every((e) => Array.isArray(e) && e.length === 2 && typeof e[0] === "string" && UUID.test(e[0]) && typeof e[1] === "string"
       && /^(?:(?:NAIK|TINGGAL):[0-9a-f-]{36}|KELUAR:(?:WITHDRAWN|TRANSFER_EXTERNAL|MOVED_ABROAD|DECEASED)|LULUS|PINDAH)$/.test(e[1]) && (!/:/.test(e[1]) || UUID.test(e[1].split(":")[1]!) || e[1].startsWith("KELUAR")));
   } catch { return false; } },
+  // a form opened in place stays open after its refusal: the row it is open on
+  ubah: (v) => UUID.test(v), perpanjang: (v) => UUID.test(v),
   jenis: (v) => v === "ubah" || v === "akhiri", k_kode: (v) => /^[A-Z][A-Z0-9_]{2,60}$/.test(v), k_hasil: (v) => v === "setuju" || v === "tolak",
 };
 
@@ -181,6 +183,14 @@ export const s2aAlamatTests: SelfTest[] = [
         const q = new URL(dua[0] ?? "/", "http://x").searchParams;
         c.expect(q.get("bidang") === bidang && q.get("kode") === kode, `${nama}: the refusal does not name «${bidang}» with ${kode}: ${dua[0]?.slice(0, 120)}`);
         c.expect(!q.has("sampai") || q.get("sampai") !== "", `${nama}: an empty date in the address`);
+        if (nama === "revokeRoleAction") c.expect(q.get("ubah") === U(7), `${nama}: the refusal does not keep the row's form open (ubah): ${dua[0]?.slice(0, 120)}`);
+        if (nama === "perpanjangPeranAction") c.expect(q.get("perpanjang") === U(7), `${nama}: the refusal does not keep the renewal form open (perpanjang): ${dua[0]?.slice(0, 120)}`);
+      }
+      // a refusal of a row form opened in place keeps that row open (form-level: no field named)
+      for (const [nama, isi, kode] of [["ubahPemeliharaanAction", { jendela: U(7), aksi: "AKHIRI", alasan: "" }, "MAINTENANCE_INPUT_INVALID"], ["tarikPengumumanAction", { pengumuman: U(7), alasan: "" }, "NOTICE_INPUT_INVALID"]] as const) {
+        const u = await tekanSatu(repoRoot, "src/app/konfigurasi/actions.ts", nama, { ...isi });
+        const q = new URL(u ?? "/", "http://x").searchParams;
+        c.expect(q.get("ubah") === U(7) && q.get("kode") === kode && !q.has("bidang"), `${nama}: the refusal does not keep the row's form open, or names a field: ${u?.slice(0, 120)}`);
       }
       return c.verdict("presses the forms whose refusal is about ONE field (the role revoke without a reason, the role renewal without a date and with a short reason, the window extension without a reason, the schedule without a planned reason) on the real Konfigurasi actions with only the framework and the client stubbed: each is refused where its form is, naming that one field with its code, and the same press twice gives the same address");
     },

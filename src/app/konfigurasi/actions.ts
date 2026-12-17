@@ -28,11 +28,14 @@ import { isSystemAdmin } from "@/lib/auth";
  * beside the reference the reader is shown.
  */
 
-function back(section: string, h: HasilAksi, fd?: FormData, bidang?: string): never {
+function back(section: string, h: HasilAksi, fd?: FormData, bidang?: string, buka?: Record<string, string | null>): never {
   // E-K4: the sending form's origin and its list's page come back with the result (queryHasil)
   // B1: the answer is said on the section's own page (alamatBagian), at its form or row
-  // S2a: and the NAME of the field the refusal is about, from the form's closed list (never a typed value)
-  redirect(adalahBagian(section) ? alamatBagian(section, queryHasil(section, h, fd, bidang), section) : `/konfigurasi?${queryHasil(section, h, fd, bidang).toString()}#${section}`);
+  // S2a: and the NAME of the field the refusal is about, from the form's closed list (never a typed value); a refusal of a form opened in place
+  // keeps it open: the row's id (a row the caller may see) under the key the page opens it by
+  const q = queryHasil(section, h, fd, bidang);
+  if (!h.ok) for (const [k, v] of Object.entries(buka ?? {})) if (v) q.set(k, v);
+  redirect(adalahBagian(section) ? alamatBagian(section, q, section) : `/konfigurasi?${q.toString()}#${section}`);
 }
 
 /** the field a refusal is about, by its code, from a form's own closed map; a failure nobody named (it has a reference) names none */
@@ -278,7 +281,7 @@ export async function perpanjangPeranAction(fd: FormData): Promise<void> {
   const id = uuidOrNull(str(fd, "assignment"));
   const until = str(fd, "valid_until");
   const alasan = str(fd, "alasan");
-  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_PERPANJANG_PERAN));
+  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_PERPANJANG_PERAN), { perpanjang: id });
   if (!id) back("roles", { ok: false, kode: "ACTION_NOT_FOUND" }, fd);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) pulang({ ok: false, kode: "ROLE_RENEW_UNTIL_INVALID" });
   if (alasan.length < 10 || alasan.length > 300) pulang({ ok: false, kode: "ROLE_RENEW_REASON_REQUIRED" });
@@ -297,7 +300,7 @@ export async function revokeRoleAction(fd: FormData): Promise<void> {
   // D-097(a): a revocation states why; the database asks again (revoke_role)
   const alasan = str(fd, "alasan");
   if (!id) back("roles", { ok: false, kode: "ACTION_NOT_FOUND" }, fd);
-  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_CABUT_PERAN));
+  const pulang = (h: HasilAksi): never => back("roles", h, fd, bidangDari(h, BIDANG_CABUT_PERAN), { ubah: id });
   if (!alasan || alasan.length > 300) pulang({ ok: false, kode: "ROLE_REASON_REQUIRED" });
   const supabase = await supabaseServer();
   {
@@ -746,22 +749,24 @@ export async function perpanjangPemeliharaanAction(fd: FormData): Promise<void> 
 }
 
 export async function ubahPemeliharaanAction(fd: FormData): Promise<void> {
+  // S2a: a refusal of a form opened in place keeps it open (the row's id under the key the page opens it by)
+  const kembali = (h: HasilAksi, f?: FormData): never => back("pemeliharaan", h, f, undefined, { ubah: uuidOrNull(str(fd, "jendela")) });
   const jendela = uuidOrNull(str(fd, "jendela"));
   const aksi = str(fd, "aksi");
   if (!jendela || (aksi !== "MULAI" && aksi !== "AKHIRI") || !str(fd, "alasan")) {
-    kembaliPemeliharaan({ ok: false, kode: "MAINTENANCE_INPUT_INVALID" }, fd);
+    kembali({ ok: false, kode: "MAINTENANCE_INPUT_INVALID" }, fd);
   }
   const supabase = await supabaseServer();
   await cakupanDalamKonteks(await tempatJendela(supabase, jendela, fd));
   const { error } = await supabase.rpc("change_maintenance", { p_window: jendela, p_action: aksi, p_reason: str(fd, "alasan") });
-  if (error) kembaliPemeliharaan(ditolak("change_maintenance", error), fd);
+  if (error) kembali(ditolak("change_maintenance", error), fd);
   revalidatePath("/konfigurasi");
   // A2a (Daisy A4): an emergency stop's lift says how many held assessments can be reopened, read after the lift
   if (aksi === "AKHIRI" && str(fd, "darurat") === "1") {
     const { data: n } = await supabase.rpc("penghentian_ditahan_jendela", { p_window: jendela });
-    kembaliPemeliharaan({ ok: true, kode: "MAINTENANCE_STOP_ENDED", n: typeof n === "number" ? n : 0 }, fd);
+    kembali({ ok: true, kode: "MAINTENANCE_STOP_ENDED", n: typeof n === "number" ? n : 0 }, fd);
   }
-  kembaliPemeliharaan({ ok: true, kode: aksi === "MULAI" ? "MAINTENANCE_STARTED" : "MAINTENANCE_ENDED" }, fd);
+  kembali({ ok: true, kode: aksi === "MULAI" ? "MAINTENANCE_STARTED" : "MAINTENANCE_ENDED" }, fd);
 }
 
 /** «Hentikan sekarang» (D-094(h), D-100(c)): Admin platform only, a reason and the typed phrase. */
@@ -803,12 +808,14 @@ export async function terbitkanPengumumanAction(fd: FormData): Promise<void> {
 }
 
 export async function tarikPengumumanAction(fd: FormData): Promise<void> {
+  // S2a: a refusal of a form opened in place keeps it open (the row's id under the key the page opens it by)
+  const kembali = (h: HasilAksi, f?: FormData): never => back("pemeliharaan", h, f, undefined, { ubah: uuidOrNull(str(fd, "pengumuman")) });
   const pengumuman = uuidOrNull(str(fd, "pengumuman"));
-  if (!pengumuman || !str(fd, "alasan")) kembaliPemeliharaan({ ok: false, kode: "NOTICE_INPUT_INVALID" }, fd);
+  if (!pengumuman || !str(fd, "alasan")) kembali({ ok: false, kode: "NOTICE_INPUT_INVALID" }, fd);
   const supabase = await supabaseServer();
   await cakupanDalamKonteks(await tempatPengumuman(supabase, pengumuman, fd));
   const { error } = await supabase.rpc("withdraw_notice", { p_notice: pengumuman, p_reason: str(fd, "alasan") });
-  if (error) kembaliPemeliharaan(ditolak("withdraw_notice", error), fd);
+  if (error) kembali(ditolak("withdraw_notice", error), fd);
   revalidatePath("/konfigurasi");
-  kembaliPemeliharaan({ ok: true, kode: "NOTICE_WITHDRAWN" }, fd);
+  kembali({ ok: true, kode: "NOTICE_WITHDRAWN" }, fd);
 }
