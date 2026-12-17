@@ -1,0 +1,9 @@
+# S2a early walk 13 — re-walk of the fixed forms, ar79/s2a-konfigurasi, build 13fa8e1b (the head when I started; Second Eye named 4cecf5cb; no pin, not a verdict); ID; 1280 and 390
+- (1) problem-report move, step empty, the status CHANGED: the step field marked, focus there, and the chosen status now comes BACK. GREEN.
+- (2) «Berikan peran»: no date: date marked, person/role/scope now ALL come back (nothing to re-fill on the second press). No person: person marked, scope and date back. No place: place marked, person and date back. GREEN. (My step S2A-C-PERAN-TGL shows MERAH only because it still asserted the OLD behaviour «person empty after the refusal»; the values are back.)
+- (3) «Menunjuk admin sekolah pertama»: no date: date marked, person back; no person: person marked, date back. GREEN.
+- (4) «Akhiri tugas»: unchanged GREEN; category resets to the empty choice (by design), date and short reason back.
+- (5) attempt queue «Tolak» no reason: the reason field is now MARKED, with the line and the focus on it; nothing typed to restore (by design). GREEN at both widths.
+- «Minta pindah» (Flamboyan's Admin sekolah, /konfigurasi/transfers): search «KNR», choose the school (radio), choose an enrolment, leave the reason empty, press (twice): NO line is shown. The form is not noValidate and the reason field is `required`: the BROWSER's own check answers (form invalid, focus moves into the reason field), nothing reaches the server, the address does not change. So the refusal is said by the browser's bubble, not by PINTAR at the section's line.
+- (6) the platform-wide transfer form: not reachable in my world (only with no working context, the evaluation persona's page): not walked, held by S2A-K02 per Second Eye.
+Files: seis-form-id-1280.jsonl, seis-form-id-390.jsonl, minta-pindah-id-1280.jsonl (e-mail strings redacted).
