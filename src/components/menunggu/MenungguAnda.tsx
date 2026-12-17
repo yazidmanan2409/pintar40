@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BarisTautan from "@/components/blok/BarisTautan";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { kalimat, untuk, type BarisMenunggu, type Jenis } from "@/lib/menunggu";
 
@@ -50,9 +50,9 @@ export default function MenungguAnda({
           const ke = tautan?.[b.jenis];
           return (
             <li key={b.jenis} data-menunggu-jenis={b.jenis} data-n={b.n}>
-              {/* the whole row is the one link, its own sentence the text, a chevron drawn at its end by the stylesheet; a row
-                  with no route is the sentence alone, with none of that (Daisy, 02:46Z) */}
-              {ke ? <Link className="pin-menunggu-tautan" href={ke}><span className="pin-menunggu-kata">{kata}</span></Link> : kata}
+              {/* D2: the row is D1's row-link, the one primitive (whole row one link, 44 px, the chevron at the right edge and hidden from
+                  assistive technology, a ring inside the row); a row with no route is plain text, with none of that (BarisTautan) */}
+              <BarisTautan href={ke ?? null}>{kata}</BarisTautan>
             </li>
           );
         })}

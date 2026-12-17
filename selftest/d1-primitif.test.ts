@@ -23,7 +23,7 @@ const BAGIAN = "src/components/blok/Bagian.tsx";
 const NAMA = "row-link";
 
 /** a doctored in-memory copy of one source file of the child's world: the primitive's own, or the icon's */
-type Ubah = { primitif?: (src: string) => string; ikon?: (src: string) => string };
+export type Ubah = { primitif?: (src: string) => string; ikon?: (src: string) => string };
 
 const ANAK = `
 const Module = require("node:module");
@@ -53,7 +53,7 @@ process.stdout.write(renderToStaticMarkup(h(K, props, anak)));
 `;
 
 /** the primitive, real or doctored, rendered to markup in a child process (the S1-F03 technique) */
-function muat(root: string, ubah: Ubah = {}, berkas = PRIMITIF): (props: Record<string, unknown>, anak: string) => string {
+export function muat(root: string, ubah: Ubah = {}, berkas = PRIMITIF): (props: Record<string, unknown>, anak: string) => string {
   const src = (rel: string, f?: (s: string) => string) => (f ? f(readFileSync(join(root, rel), "utf8")) : "");
   const SRC_PRIMITIF = src(berkas, ubah.primitif), SRC_IKON = src("src/components/Ikon.tsx", ubah.ikon);
   return (props, anak) => {
