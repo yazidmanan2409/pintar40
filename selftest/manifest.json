@@ -10058,6 +10058,11 @@
       "id": "S2B-U05b",
       "runner": "static",
       "proves": "AR-79 S2b (Sharon's build condition on the class report entry, the dari=pimpinan case), selftest/s2b-blok.test.ts reads the source of the class report entry (src/app/edukator/ringkasan/page.tsx): the reader's persona is decided by the reader's own relation to the class (they teach it), never by the dari=pimpinan parameter, so a leader arriving from the leader's page gets the leader's view; plant: the persona decided by the dari parameter is red."
+    },
+    {
+      "id": "S2B-U07",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 7 and U07), selftest/s2b-blok.test.ts reads experience.css and the readiness components: Kesiapan bukti is on a neutral surface, never the blue info ground (blue stays a reviewer's note), its figure is set larger, and its note is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red."
     }
   ]
 }

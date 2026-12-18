@@ -177,6 +177,22 @@ export function periksaPersona(src: string): string[] {
   return m;
 }
 
+/** «Kesiapan bukti»: a neutral surface (blue stays a reviewer's note), its figure larger, and its note drawn once on any page */
+export function periksaKesiapan(css: string, ringkas: string, mapel: string, sekolah: string): string[] {
+  const m: string[] = [];
+  const kotak = /\.pin-kesiapan \{[^}]*\}/.exec(css)?.[0] ?? "";
+  if (kotak === "") m.push("css: S2B-U07: the .pin-kesiapan rule is not found");
+  if (/status-info/.test(kotak)) m.push(`css: S2B-U07: the readiness block is on the blue «info» surface: ${kotak}`);
+  const angka = /\.pin-kesiapan-list \.pin-num \{[^}]*\}/.exec(css)?.[0] ?? "";
+  if (!/font-size:\s*var\(--type-section\)/.test(angka)) m.push(`css: S2B-U07: the readiness figure is not larger (type-section): ${angka}`);
+  const catatan = (src: string) => (src.match(/pimpinan\.kesiapan\.catatan/g) ?? []).length;
+  if (catatan(ringkas) !== 1 || catatan(mapel) !== 1) m.push("component: S2B-U07: a readiness component does not draw its note exactly once");
+  // the two components are alternatives on the school summary: never both on one page, so the note is drawn once
+  const dua = /KesiapanMapel[\s\S]{0,200}RingkasKesiapan|\)\s*:\s*hKesiapan/.test(sekolah);
+  if (!dua) m.push("page: S2B-U07: the school summary does not draw the readiness note as one OR the other component");
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -300,6 +316,19 @@ export const s2bBlokTests: SelfTest[] = [
       c.expect(nyata.length === 0, nyata.join("; "));
       tolak(c, "the persona decided by the dari parameter", periksaPersona(src.replace(/const untuk: Persona = [^;]*;/, 'const untuk: Persona = dari === "pimpinan" ? "staff" : "educator";')), /relation|from-where/);
       return c.verdict("reads the source of the class report entry (src/app/edukator/ringkasan/page.tsx): the reader's persona is decided by the reader's own relation to the class (they teach it), never by the dari=pimpinan parameter, so a leader who arrives from the leader's page gets the leader's view and cannot be given the educator's by an address; plant: the persona decided by the dari parameter is red");
+    },
+  },
+  {
+    id: "S2B-U07", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const css = baca(repoRoot, "src/app/experience.css");
+      const ringkas = baca(repoRoot, "src/components/pimpinan/RingkasKesiapan.tsx"), mapel = baca(repoRoot, "src/components/pimpinan/KesiapanMapel.tsx"), sekolah = baca(repoRoot, "src/components/laporan/KomposisiSekolah.tsx");
+      const nyata = periksaKesiapan(css, ringkas, mapel, sekolah);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      tolak(c, "the blue surface back", periksaKesiapan(css.replace(/(\.pin-kesiapan \{[^}]*background:\s*)var\(--surface-1\)/, "$1var(--status-info-soft)"), ringkas, mapel, sekolah), /blue/);
+      tolak(c, "the note drawn twice in one component", periksaKesiapan(css, ringkas + 'pimpinan.kesiapan.catatan', mapel, sekolah), /exactly once/);
+      return c.verdict("reads experience.css and the readiness components: «Kesiapan bukti» is on a neutral surface, never the blue «info» ground (blue stays a reviewer's note), its figure is set larger, and its note (pimpinan.kesiapan.catatan) is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red");
     },
   },
 ];

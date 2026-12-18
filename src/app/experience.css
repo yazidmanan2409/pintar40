@@ -2133,11 +2133,13 @@ a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--spac
 /* ALWAYS THE QUIET GROUND. A figure PINTAR may not yet interpret is not a
    warning, and tinting it like one would say in colour what the copy refuses to
    say in words. */
-.pin-kesiapan { border-radius: var(--radius-2); background: var(--status-info-soft); padding: var(--space-5); }
+/* S2b (R6; Pete, Daisy): the readiness block is a SYSTEM figure, so it sits on a neutral surface; blue stays a reviewer's note (S2B-U07) */
+.pin-kesiapan { border-radius: var(--radius-2); background: var(--surface-1); border: 1px solid var(--line); padding: var(--space-5); }
 .pin-kesiapan h2 { margin-top: 0; }
 .pin-kesiapan-list { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; gap: var(--space-3); }
 .pin-kesiapan-list li { display: flex; align-items: baseline; gap: var(--space-3); }
-.pin-kesiapan-list .pin-num { font-size: var(--type-subhead); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.pin-kesiapan-list .pin-num { font-size: var(--type-section); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.pin-kesiapan-list .pin-mm { font-size: var(--type-body); }
 
 /* ------------------------------------------------------------ names, plainly */
 /* NO ORDER BUT THE ALPHABET AND NO MARK BESIDE A NAME. No dot, no bar, no tint,
