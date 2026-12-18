@@ -438,8 +438,15 @@ await step("L3", "GS-17 the dean: signs in (first time) → /pimpinan: the schoo
   await shot(p, "l3-dekan-pimpinan");
   out.push(harus(sekolah, "Peserta", { nilai: ANGKA.format(S.peserta) }));
   // («Soal wajib»: Terminology v1, «butir» → «soal», D-068 E11–E15)
+  // S2b: a figure withheld for too few is no longer a card but one row in the block «Belum dapat disimpulkan» (the phrase alone, no count): the label then
+  // sits in that block's text, so the check reads the section for the label and the phrase
+  const bagianBukti = norm(await p.locator('section[aria-labelledby="pin-bukti"]').innerText());
   for (const label of ["Kenaikan", "Soal wajib", "Capaian kompetensi"]) {
     if (sekolah.some((f) => f.label === label)) out.push(harus(sekolah, label, { kurang: true }));
+    else if (bagianBukti.includes(label)) {
+      if (!new RegExp(`${label}\\. Belum dapat disimpulkan\\.`).test(bagianBukti)) throw new Error(`«${label}» is withheld but not said as «${label}. Belum dapat disimpulkan.»`);
+      out.push(`«${label}»: withheld, said in the phrase alone`);
+    }
   }
   out.push(...await kelasDiPimpinan(p, "l3-dekan-kelas"));
   await p.getByRole("link", { name: "Buka ringkasan sekolah" }).click();
