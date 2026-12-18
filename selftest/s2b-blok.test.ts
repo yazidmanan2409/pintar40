@@ -74,7 +74,7 @@ const HARAPAN_B: Array<[string, string, string]> = [
   ["laporan.sekolah.ranah_tertahan_semua", "Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", "There are results for learning objectives, but none can be shown yet."],
 ];
 /** section C: the school summary's cause lines the block sentence replaces (the .uji.* family stays) */
-const PENSIUN_C: string[] = ["laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
+const PENSIUN_C: string[] = ["laporan.sekolah.angkatan_belum.murid", "laporan.sekolah.angkatan_belum.pindah", "laporan.sekolah.angkatan_belum.kelas", "laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
 
 export function periksaKataB(hle: string): string[] {
   const m: string[] = [];
@@ -194,19 +194,23 @@ export function periksaKesiapan(css: string, ringkas: string, mapel: string, sek
 }
 
 /** the pages draw their sections through D1's one section primitive (Bagian), never a hand-built section with its own heading */
-export function periksaSeksi(nama: string, src: string): string[] {
+export function periksaSeksi(nama: string, src: string, tautan = true): string[] {
   const m: string[] = [];
   const kode = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
   if (!/import Bagian from "@\/components\/blok\/Bagian"/.test(kode)) m.push(`page: S2B-U06: ${nama} does not import the section primitive (Bagian)`);
   if (!/<Bagian\b/.test(kode)) m.push(`page: S2B-U06: ${nama} draws no section through Bagian`);
-  if (/<section className="pin-sec"[^>]*aria-labelledby=/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section with its own aria-labelledby`);
+  if (/<section\b/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section (a <section> of its own, with its own aria-labelledby or heading)`);
   if (/<h2 id="pin-[a-z-]+">/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section heading (an h2 with its own id)`);
   if (/judulBagian\(/.test(kode)) m.push(`page: S2B-U06: ${nama} still draws a section heading through judulBagian`);
   // spec row 6 (R5): the lists of destinations are row-links
-  if (!/<BarisTautan\b/.test(kode)) m.push(`page: S2B-U06: ${nama} has no row-link (BarisTautan) for its lists of destinations`);
+  if (tautan && !/<BarisTautan\b/.test(kode)) m.push(`page: S2B-U06: ${nama} has no row-link (BarisTautan) for its lists of destinations`);
   return m;
 }
-const HALAMAN_SEKSI = ["src/app/pendataan/page.tsx", "src/app/pimpinan/page.tsx"];
+// the pages and components whose sections are all drawn through the primitive; `tautan`: the file has a list of destinations (row-links)
+const HALAMAN_SEKSI: { f: string; tautan: boolean }[] = [
+  { f: "src/app/pendataan/page.tsx", tautan: true }, { f: "src/app/pimpinan/page.tsx", tautan: true }, { f: "src/app/pimpinan/[simpul]/page.tsx", tautan: false },
+  { f: "src/components/laporan/KomposisiSekolah.tsx", tautan: false }, { f: "src/components/pimpinan/KesiapanMapel.tsx", tautan: false }, { f: "src/components/pimpinan/RingkasKesiapan.tsx", tautan: false },
+];
 
 // S2B-U03 (spec row 2): the callers of NilaiLaporan print no learner count of their own, and NilaiLaporan prints one only after its early
 // return for a leader's withheld row, so a count never stands beside a withheld figure.
@@ -379,20 +383,53 @@ export const s2bBlokTests: SelfTest[] = [
     },
   },
   {
+    id: "S2B-U09", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const SEK = "src/components/laporan/KomposisiSekolah.tsx";
+      const render = muat(repoRoot, {}, SEK);
+      const kohort = (sebab: string) => [{ status: "ok", readiness: "OK", metric_id: "institution.cohort_comparison", label_key: "metrik.perbandingan_kohort.label",
+        value: [{ cohort_node_id: "c1", recorded: true, learners: 2, needed: 5, mean_mastery: null, withheld: sebab }] }];
+      const teks = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const BATAS = /kurang dari|fewer than|pindah|moved|terlalu sedikit|too few|under|di bawah/i;
+      for (const bahasa of ["id", "en"]) {
+        const hasil = ["learners", "class", "moved"].map((x) => render({ entries: kohort(x), locale: bahasa, tempat: { c1: "Angkatan 2026" } }, ""));
+        c.expect(hasil[0] === hasil[1] && hasil[1] === hasil[2], `a withheld cohort row's markup differs by cause (${bahasa}): too few, class too small and moved are told apart`);
+        const t = teks(hasil[0]!);
+        c.expect((hasil[0]!.match(/data-blok-kalimat/g) ?? []).length === 1, `the block sentence is not drawn exactly once over the withheld cohort rows (${bahasa})`);
+        c.expect(/Angkatan 2026\. (Belum dapat disimpulkan\.|Not enough evidence to say yet\.)/.test(t), `the cohort row is not «{name}. phrase» (${bahasa}): «${t.slice(0, 200)}»`);
+        c.expect(!BATAS.test(t.replace(/Angkatan 2026\. (Belum dapat disimpulkan\.|Not enough evidence to say yet\.)/, "")), `a withheld cohort row still says a cause or a threshold (${bahasa}): «${t.slice(0, 240)}»`);
+      }
+      // plants, one per cause: the old cause-dependent sentence drawn again for that cause is caught (the three renderings differ)
+      for (const sebab of ["learners", "class", "moved"]) {
+        const lama = muat(repoRoot, { primitif: (src) => {
+          const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace(/\{`\$\{r\.cohort_node_id[^`]*`\}/, `{r.withheld === "${sebab}" ? "sebab: ${sebab}" : "x"}`);
+          if (y === src) throw new Error("PLANT_MISSED: the cohort line was not found");
+          return y;
+        } }, SEK);
+        const h = ["learners", "class", "moved"].map((x) => lama({ entries: kohort(x), locale: "id", tempat: { c1: "Angkatan 2026" } }, ""));
+        c.expect(!(h[0] === h[1] && h[1] === h[2]), `plant not caught: a cause-dependent cohort line for «${sebab}» renders identically`);
+      }
+      return c.verdict("renders the real school summary (src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) for a withheld cohort row under each cause (too few learners, a class too small, a learner who moved), ID and EN: the three renderings are byte-identical, each reads «{name}. Belum dapat disimpulkan.» (EN «Not enough evidence to say yet.») and none says a cause or a threshold, so the causes cannot be told apart on a leader's surface");
+    },
+  },
+  {
     id: "S2B-U06", requires: [],
     run: async ({ repoRoot }) => {
       const c = new Checks();
-      for (const h of HALAMAN_SEKSI) {
-        const src = baca(repoRoot, h);
-        const nyata = periksaSeksi(h, src);
+      for (const { f, tautan } of HALAMAN_SEKSI) {
+        const src = baca(repoRoot, f);
+        const nyata = periksaSeksi(f, src, tautan);
         c.expect(nyata.length === 0, nyata.join("; "));
+        // one hand-built section planted on each file is red (the data-lk hooks do not excuse a hand-built section)
+        tolak(c, `a hand-built section planted on ${f}`, periksaSeksi(f, src + '\n<section className="pin-lk-bagian" data-lk="x"><h2>x</h2></section>', tautan), /hand-builds a section/);
       }
       const pend = baca(repoRoot, "src/app/pendataan/page.tsx");
       tolak(c, "a hand-built section back on Pendataan", periksaSeksi("pendataan", pend + '\n<section className="pin-sec" aria-labelledby="pin-x"><h2 id="pin-x">x</h2></section>'), /hand-builds a section/);
       tolak(c, "a hand-built heading back", periksaSeksi("pendataan", pend + '\n<h2 id="pin-kode">x</h2>'), /hand-builds a section heading/);
       tolak(c, "no primitive", periksaSeksi("pendataan", pend.replaceAll("<Bagian", "<Div")), /draws no section through Bagian/);
       tolak(c, "no row-link", periksaSeksi("pendataan", pend.replaceAll("<BarisTautan", "<Div")), /no row-link/);
-      return c.verdict("reads the source of Pendataan and Pimpinan: every section is drawn through D1's one section primitive (Bagian: label, optional letter, a heading whose level is fixed by position, the section named by it), none is a hand-built section with its own aria-labelledby and heading, none is drawn by the old heading helper, and the lists of destinations are row-links (BarisTautan); plants: a page with no row-link, a hand-built section, a hand-built heading and a page with no primitive are each red");
+      return c.verdict("reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian: label, optional letter, a heading whose level is fixed by position, the section named by it), none is a hand-built section with its own aria-labelledby and heading, none is drawn by the old heading helper, and the lists of destinations are row-links (BarisTautan); plants: one hand-built section on each of those files, a hand-built section, a hand-built heading and a page with no primitive are each red");
     },
   },
 ];

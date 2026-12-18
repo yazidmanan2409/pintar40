@@ -997,9 +997,13 @@ export const b5aTests: SelfTest[] = [
         // C: the cohorts by name on the same scale, captioned as states, not a ranking
         c.expect(t1.includes("Angkatan 2026 (kelas 7)") && t1.includes("Ini perbandingan keadaan, bukan peringkat."), "the cohort comparison is not named or captioned");
         // KESETIAAN #2, #4, #18: no advice line; every letter read aloud; «Kesiapan bukti» drawn as a section of its own
-        c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D</.test(isi) && !/data-lk-tindakan/.test(isi) && !/aria-hidden="true">[A-F]</.test(isi)
-          && /<span class="pin-sr">Bagian <\/span>A</.test(isi), "the sections are not lettered and read, or an advice line is drawn");
-        c.expect(/data-lk="kesiapan"[\s\S]*?<h2 class="pin-lk-h" id="pin-kesiapan">[\s\S]*?Kesiapan bukti/.test(isi), "«Kesiapan bukti» is not a section of the school report");
+        // RESTATED, S2b (Bob's ruling, row 5: the sections take D1's Bagian). Old: «the letter is not aria-hidden» and «<span class="pin-sr">Bagian </span>A». New: the badge
+        // is decoration (aria-hidden, D1 guarantee 11) and the letter is READ ALOUD by screen-reader-only text beside it: «Bagian » then the letter. Same property (every letter read aloud),
+        // another markup; the sr word and the sr letter are both asserted, so a badge with no read-aloud text is still red.
+        c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D</.test(isi) && !/data-lk-tindakan/.test(isi)
+          && /<span class="pin-sr">Bagian <\/span><span class="pin-bagian-huruf" aria-hidden="true">A<\/span><span class="pin-sr">A<\/span>/.test(isi), "the sections are not lettered and read, or an advice line is drawn");
+        // RESTATED, S2b (row 5): old heading «<h2 class="pin-lk-h" id="pin-kesiapan">», new D1's Bagian heading «<h2 id="pin-kesiapan" tabindex="-1" class="pin-bagian-judul">»; the same section, the same words
+        c.expect(/data-lk="kesiapan"[\s\S]*?<h2 id="pin-kesiapan"[^>]*class="pin-bagian-judul"[^>]*>[\s\S]*?Kesiapan bukti/.test(isi), "«Kesiapan bukti» is not a section of the school report");
         const t2 = teks(belum);
         c.expect(!/data-lk-kalimat/.test(belum) && (t2.match(/Sekarang 4 murid; perlu 10\./g) ?? []).length >= 3, `the not-yet school report does not keep each figure's place: ${t2.slice(0, 200)}`);
       }

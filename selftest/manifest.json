@@ -10105,9 +10105,14 @@
       "proves": "AR-79 S2b (spec row 2), selftest/s2b-blok.test.ts reads the source of NilaiLaporan and of every page and component that draws it: a caller prints no learner count of its own, and NilaiLaporan prints one only after its early return for a leader's withheld row, so no count stands beside a withheld figure; plants: a count printed before that return, no early return, and a caller printing its own count are each red."
     },
     {
+      "id": "S2B-U09",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec row 3, Pete's ruling; R-priv-1), selftest/s2b-blok.test.ts renders the real school summary (the rendered markup of src/components/laporan/KomposisiSekolah.tsx) (src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) for a withheld cohort row under each cause (too few learners, a class too small, a learner who moved), ID and EN: the three renderings are byte-identical, each reads the phrase alone after the name and none says a cause or a threshold, so the causes cannot be told apart on a leader's surface."
+    },
+    {
       "id": "S2B-U06",
       "runner": "static",
-      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan and Pimpinan: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."
     }
   ]
 }

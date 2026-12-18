@@ -1,5 +1,5 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
-import { JudulBagian } from "@/components/laporan/tata";
+import Bagian from "@/components/blok/Bagian";
 import { isi } from "@/lib/isi";
 
 /**
@@ -17,8 +17,7 @@ export type MapelKesiapan = {
 export default function KesiapanMapel({ mapel, locale, huruf }: { mapel: readonly MapelKesiapan[]; locale: Locale; huruf: string }) {
   const s = (k: string) => t(k as HleEvent, "staff", { locale });
   return (
-    <section className="pin-lk-bagian" data-lk="kesiapan" aria-labelledby="pin-kesiapan">
-      <JudulBagian huruf={huruf} judul={s("pimpinan.kesiapan.judul")} id="pin-kesiapan" locale={locale} />
+    <Bagian id="pin-kesiapan" tingkat={2} huruf={huruf} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.kesiapan.judul")} className="pin-lk-bagian" dataAttr={{ "data-lk": "kesiapan" }}>
       <ul className="pin-lk-daftar" data-lk-kesiapan-mapel="">
         {mapel.map((m) => (
           <li key={m.mapel}>
@@ -36,6 +35,6 @@ export default function KesiapanMapel({ mapel, locale, huruf }: { mapel: readonl
         ))}
       </ul>
       <p className="pin-lk-arti">{s("pimpinan.kesiapan.catatan")}</p>
-    </section>
+    </Bagian>
   );
 }

@@ -183,7 +183,7 @@ export default async function Pimpinan({
         ) : null}
 
         {/* ── B. NEEDS ATTENTION ────────────────────────────────────────── */}
-        <Bagian id="pin-antre" tingkat={2} huruf={huruf()} judul={s("pimpinan.menunggu.judul")}>
+        <Bagian id="pin-antre" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.menunggu.judul")}>
 
           {/* AR-D (L-58), D2 (Pete, Daisy, Z-UX D2-W1): ONE list and no second sentence above it. The card is the headline: each row says
               its own kind with its own count (a decision, a request for another attempt, a key correction, an integrity note), so a
@@ -219,7 +219,7 @@ export default async function Pimpinan({
         </Bagian>
 
         {/* ── C. WHAT THE EVIDENCE SUPPORTS ─────────────────────────────── */}
-        <Bagian id="pin-bukti" tingkat={2} huruf={huruf()} judul={s("pimpinan.bukti.judul")}>
+        <Bagian id="pin-bukti" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.bukti.judul")}>
           {bukti.length === 0 ? (
             // W10: a head of department reads no school-wide figure, but the classes below may have theirs
             <Kosong jenis="belum" kalimat={s(perKelas.some(({ bukti: bk }) => bk.some((e) => e.status === "ok")) ? "pimpinan.bukti.di_kelas" : "pimpinan.bukti.kosong")} />
@@ -269,7 +269,7 @@ export default async function Pimpinan({
           <KisiTopik huruf={huruf()} kolom={kolomKisi} locale={locale} />
         ) : null}
         {!diKelas ? (
-          <Bagian id="pin-perkelas" tingkat={2} huruf={huruf()} judul={s("pimpinan.kelas.judul")}>
+          <Bagian id="pin-perkelas" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.kelas.judul")}>
             <p className="pin-mm">{s("pimpinan.kelas.arti")}</p>
             {perKelas.length === 0 ? (
               <Kosong jenis="belum" kalimat={s("pimpinan.kelas.kosong")} />
@@ -324,7 +324,7 @@ export default async function Pimpinan({
         {adaKesiapan(bukti) ? <RingkasKesiapan entries={bukti} locale={locale} huruf={huruf()} /> : null}
 
         {/* ── E. DELIBERATELY DEEPER ────────────────────────────────────── */}
-        <Bagian id="pin-lanjut" tingkat={2} huruf={huruf()} judul={s("pimpinan.perlu_diketahui")}>
+        <Bagian id="pin-lanjut" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.perlu_diketahui")}>
           <p className="pin-mm">{s("pimpinan.perlu_diketahui.sub")}</p>
           {/* S2b (R5): destinations are row-links, the whole row one link (44 px, chevron at the right edge) */}
           <ul className="pin-list">
@@ -347,7 +347,7 @@ export default async function Pimpinan({
         {/* ── F. EDUCATORS' PROFESSIONAL LEARNING (DAISY-34, D-069(b)G) ──── *
             Outside the decision queue and the figures: a link to each record, read-only. */}
         {catatanPd.length > 0 ? (
-          <Bagian id="pin-pengembangan" tingkat={2} huruf={huruf()} judul={s("config.peserta.catatan")}>
+          <Bagian id="pin-pengembangan" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("config.peserta.catatan")}>
             <div className="pin-actions">
               {catatanPd.map((k) => (
                 <Link key={k.id} className="pin-btn" href={alamatCatatan(k.id)}>

@@ -469,7 +469,10 @@ export const d168Tests: SelfTest[] = [
         const f = "src/components/laporan/KomposisiSekolah.tsx";
         const src = kode(readFileSync(join(repoRoot, f), "utf8"));
         // restated (KESETIAAN #4, 7 Nov): every section heading is the shared JudulBagian, its title the figure's words
-        c.expect(/const judul = \(e: Envelope, h: string\) => kepala\(h, labelMetrik\(e, untuk, locale\)\);/.test(src)
+        // RESTATED, S2b (Bob's ruling, row 5): old «judul = (e, h) => kepala(h, labelMetrik(...))» (the shared JudulBagian); new: every section of the school summary is D1's
+        // Bagian, its title the figure's words (labelMetrik) and its letter read aloud (kataHuruf, the key «laporan.bagian»). Same property: a heading is never empty and its letter is read.
+        const bagian = [...src.matchAll(/<Bagian\b[^>]*>/g)].map((m) => m[0]);
+        c.expect(bagian.length >= 4 && bagian.every((b) => /huruf=\{/.test(b) && /kataHuruf=\{s\("laporan\.bagian"\)\}/.test(b) && /judul=\{(labelMetrik\(|s\("laporan\.)/.test(b))
           && /\{labelMetrik\(e, untuk, locale\)\}<\/h3>/.test(src) && judulBersama, `${f}: an entry's heading can be empty`);
       }
       // CONTOH LAPORAN (approved 7 Nov): the class report's every section heading is its letter and the figure's words,
