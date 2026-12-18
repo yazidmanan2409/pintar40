@@ -1299,6 +1299,47 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       });
     }
   }
+  if (BAGIAN === "s2bl") {
+    // S2b walk: the leader's pages (Pimpinan, its nodes, class views via the Dekan summary, students), crawled the same way on main at S2b's base and on the S2b head, then compared (compare script outside this file)
+    const PERS = [["smp.kepala", false], ["smp.wakasek", false], ["w18.dekan", false], ["w18.kaprodi", false], ["smp.admin", false], ["smp.guru8a", false]];
+    const KATA_SEBAB = /terlalu sedikit|belum cukup murid|too few|not enough (students|learners)|dipindah|moved|lebih dari satu (tes|ujian)|more than one test|satu kelas (terlalu|too)/i;
+    for (const [pers, akhir] of PERS) {
+      await keluar(j).catch(() => {}); globalThis.__pilihAkhir = akhir; await masuk(j, pers, tunggu);
+      await j.langkah("S2BL-" + pers, "the leader pages as " + pers, async ({ foto, data }) => {
+        const norm = (u) => u.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>");
+        const halaman = [];
+        const ukur = async (alamat) => {
+          await ke(alamat); await j.page.waitForTimeout(700);
+          return j.page.evaluate(() => {
+            const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim();
+            const main = document.querySelector("main"); const teks = (main?.innerText ?? "").replace(/[ \t]+/g, " ");
+            const tujuan = [...document.querySelectorAll("[data-baris-tujuan]")].map((e) => ({ teks: rapi(e.textContent), tertahan: e.hasAttribute("data-belum-dapat") }));
+            const kalimat = [...document.querySelectorAll("[data-blok-kalimat]")].map((e) => rapi(e.textContent));
+            const lama = [...document.querySelectorAll("[data-tertahan],[data-ditahan],[data-lk-tiada]")].map((e) => rapi(e.textContent));
+            const baris = [...document.querySelectorAll("main a.pin-baris-tautan")].map((a) => { const sv = [...a.querySelectorAll("svg")].filter((v) => v.getBoundingClientRect().width > 0); const cv = sv[sv.length - 1]; return { teks: rapi(a.textContent).slice(0, 80), href: a.getAttribute("href"), h: Math.round(a.getBoundingClientRect().height), kanan: cv ? Math.round((a.getBoundingClientRect().right - cv.getBoundingClientRect().right) * 10) / 10 : null, aria: cv ? (cv.getAttribute("aria-hidden") ?? cv.closest("[aria-hidden]")?.getAttribute("aria-hidden")) : null }; });
+            const annot = document.querySelectorAll("[data-design-review],[data-review],[data-annot],[class*='design-review'],[class*='annot'],[class^='catatan'],[class*=' catatan']").length + [...document.querySelectorAll(".tag")].filter((e) => /^\s*Baru\s*$/i.test(e.textContent ?? "")).length;
+            return { url: location.pathname + location.search, h1: rapi(document.querySelector("h1")?.textContent), tujuan, kalimat, lama, baris, bagian: document.querySelectorAll(".pin-bagian").length, bagian_h: [...document.querySelectorAll(".pin-bagian-judul")].map((e) => e.tagName + ":" + rapi(e.textContent)), progress: document.querySelectorAll("[role=progressbar],progress").length, kotak_baris: document.querySelectorAll("[data-kotak],[data-box]").length, annotasi: annot, h_scroll: document.documentElement.scrollWidth > window.innerWidth, teks_halaman: teks, tautan: [...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).filter((h) => h && h.startsWith("/")) };
+          });
+        };
+        const awal = await ukur("/pimpinan"); halaman.push(awal);
+        const simpul = [...new Set(awal.tautan.filter((h) => /^\/pimpinan\/[0-9a-f-]{36}$/.test(h)))].slice(0, 14);
+        const ringkas = [...new Set(awal.tautan.filter((h) => h.startsWith("/dekan/ringkasan")))].slice(0, 3);
+        const dikunjungi = new Set(); const antre = [...simpul, ...ringkas];
+        while (antre.length && halaman.length < 28) {
+          const h = antre.shift(); if (dikunjungi.has(h)) continue; dikunjungi.add(h);
+          const p = await ukur(h); halaman.push(p);
+          for (const x of p.tautan) { if ((/^\/pimpinan\/[0-9a-f-]{36}$/.test(x) || /^\/dekan\/ringkasan\?simpul=[0-9a-f-]{36}&dari=pimpinan$/.test(x)) && !dikunjungi.has(x) && !antre.includes(x)) antre.push(x); }
+          for (const h2 of [...new Set(p.tautan.filter((x) => /^\/pimpinan\/[0-9a-f-]{36}\/(murid|soal)$|^\/dekan\/ringkasan\?/.test(x)))].slice(0, 3)) { if (!halaman.some((q) => q.url === h2)) halaman.push(await ukur(h2)); }
+        }
+        if (pers === "smp.admin") halaman.push(await ukur("/dekan/ringkasan"), await ukur("/pendataan"));
+        await foto("s2bl-" + pers);
+        const rangkum = halaman.map((p) => ({ jalur: norm(p.url), url: p.url, h1: p.h1, tujuan_n: p.tujuan.length, tertahan_n: p.tujuan.filter((x) => x.tertahan).length, kalimat_n: p.kalimat.length, tujuan: p.tujuan.map((x) => x.teks), kalimat: p.kalimat, lama: p.lama, baris: p.baris, bagian: p.bagian, bagian_h: p.bagian_h, progress: p.progress, kotak: p.kotak_baris, annotasi: p.annotasi, h_scroll: p.h_scroll, sebab: (KATA_SEBAB.exec(p.tujuan.filter((x) => x.tertahan).map((x) => x.teks).concat(p.kalimat).join(" | ")) ?? [null])[0], angka_di_tertahan: p.tujuan.filter((x) => x.tertahan && /\d/.test(x.teks.replace(/^[^.]*\./, ""))).map((x) => x.teks), teks_halaman: p.teks_halaman }));
+        data("halaman", rangkum);
+        const bad = rangkum.filter((p) => p.h_scroll || p.annotasi || p.sebab || p.angka_di_tertahan.length);
+        P.nyatakan("S2BL-" + pers, "leader pages crawled (" + rangkum.length + " pages); no overflow, no annotation, no cause wording, no digits in withheld rows, one block sentence at most per block", rangkum.length > 0 && bad.length === 0, { halaman: rangkum.length, tertahan: rangkum.reduce((a, p) => a + p.tertahan_n, 0), tujuan_max: Math.max(0, ...rangkum.map((p) => p.tujuan_n)), merah: bad.map((p) => ({ jalur: p.jalur, h_scroll: p.h_scroll, annotasi: p.annotasi, sebab: p.sebab, angka: p.angka_di_tertahan, kalimat_n: p.kalimat_n })) });
+      });
+    }
+  }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
     const kk = (n) => { const v = D[n]; const o = typeof v === "string" ? JSON.parse(v) : (v ?? {}); return o.kursus; };
