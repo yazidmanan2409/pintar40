@@ -1,6 +1,6 @@
 # Gaps: what a newcomer still cannot get from the knowledge base
 
-**As of 18 Dec 2026 (main `298e23c0`). The one gap list.** It answers three questions: what can now be checked independently, what still needs an owner or specialist decision, and what can be carried forward with a named follow-up. «TO VERIFY: <owner>» on a page means written from the records and not yet confirmed by the person who owns the fact. Verification is batched by Bob between F/G/H units; no development unit waits on this list. Production actions always need the owner's separate authorisation.
+**As of 18 Dec 2026 (main `5afa9f54`). The one gap list.** It answers three questions: what can now be checked independently, what still needs an owner or specialist decision, and what can be carried forward with a named follow-up. «TO VERIFY: <owner>» on a page means written from the records and not yet confirmed by the person who owns the fact. Verification is batched by Bob between F/G/H units; no development unit waits on this list. Production actions always need the owner's separate authorisation.
 
 **Measure of completion:** a newcomer can pick up the work, explain decisions, verify a change and respond safely when something goes wrong. The cold-takeover exercise ([COLD-TAKEOVER](COLD-TAKEOVER.md)) is the test; it has not yet been run.
 
