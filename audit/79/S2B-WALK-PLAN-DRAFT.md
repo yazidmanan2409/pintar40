@@ -43,3 +43,11 @@ For each: **before** (main 62911280 capture, same fixture) and **after** (frozen
 ## E · Corrections from Pete's design-record check (17 Dec 17:22Z)
 
 A1, A2, A3, A6 rewritten above. A4/A5: the «nobody has sat» wording is from Bob's relay of the owner's ruling; Pete cannot confirm it from his record, so I check **absence on the class view** (follows from «zero sittings and below-threshold look identical») and take the owner's ruling text as governing if it differs. Added **A8: no calculation date on the leader page** unless the unit adds a data source for it (open point 3 of the record; not S2b unless added). A7 unchanged. The A1 open point is answered: nine rows.
+
+## F · Scope and build answers (Second Eye, 18 Dec 01:24Z)
+
+- **Scope: walk only what Pete's amended S2b spec names** (spec fc67e5156: Pendataan, Pimpinan, Dekan; Bob scoped S2b to exactly the spec). /murid, /soal, /aktivasi and the learner result row (recommended for S3) are NOT walked in S2b unless the amended spec names them; Second Eye sends the final page list when the amended spec lands. Section B above is therefore a ceiling, not the list.
+- Hooks promised: `data-baris-tujuan` on each objective row, `data-belum-dapat` on a withheld row, `data-blok-kalimat` on the one block sentence; existing `data-n` (D2 card), `data-tertahan` / `data-ditahan` (withheld rows of KomposisiKelas). No cause attribute on a leader's view (the no-pointing rule); causes are read in the unit tests from the component's input.
+- Unit tests per A-rule with plants; S2B-U01 done (red first: nine and twenty objectives drew 8).
+- Seed: none exists on their side; **I write the nine-objective, zero-sittings and below-threshold fixtures** (audit/dunia/fiksasi).
+- D2 gaps (integrity card, tanpa-kelas, kesempatan, nothing-waiting administrator) are D2 text cases covered at component level (D2-U06/K01); not part of S2b; Second Eye gives the integrity card's reading state later.
