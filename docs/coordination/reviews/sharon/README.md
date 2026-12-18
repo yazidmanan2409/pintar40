@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-18 | **PR #129 (KB refresh with the D2 update, rebuilt on main 298e23c03; replaces #124/#128): confidentiality PASS** @ aa79ada53 (one commit; five KB files; no restricted detail; one NOTE: «appears to be» for the A2A-C716 reading; CI 50196891010 success 01:38:57Z 19/19) | PASS | aa79ada53 | `PR129-KB-REFRESH-WITH-D2-CONFIDENTIALITY-aa79ada5.md` |
 | 2026-12-18 | **S2b specification: FINAL on the spec** @ b155d73d9 (one line more than d42a479ff: the plants of S2B-U08, the NOTE I asked for) | FINAL (spec) | b155d73d9 | `S2B-SPEC-READ-b155d73d.md` |
 | 2026-12-18 | **S2b specification: FINAL on the spec** @ d42a479ff (builder's amendments read: no cap; both row kinds; six callers; the reader's relation to the class as the switch, stricter form when unsure; one build condition on the dari=pimpinan case) | FINAL (spec) | d42a479ff | `S2B-SPEC-READ-d42a479f.md` |
 | 2026-12-18 | **S2b specification: FINAL on the spec** @ 4fbdf595f (claude/s2b-spec; my first read's two spec BLOCKERs and four NOTEs all applied; one NOTE: add plants to S2B-U08) | FINAL (spec) | 4fbdf595f | `S2B-SPEC-READ-4fbdf595.md` |
