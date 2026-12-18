@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-18 | **PR #125 (batch 7: thirteen of my review records): confidentiality PASS** @ 8fb9bb0a1 (one commit on f643386cd; 13 blobs identical to my 37e316bb7; the eight left out are absent; CI 50181342215 success 00:05:16Z 19/19) | PASS | 8fb9bb0a1 | `PR125-BATCH-7-REVIEW-RECORDS-CONFIDENTIALITY-8fb9bb0a.md` |
+| 2026-12-18 | **PR #124 (knowledge-base refresh after D1, rebuilt; replaces #121/#122/#123): confidentiality PASS** @ 11488c631 (one commit on f643386cd; five KB files; my two NOTEs applied; neutral post-4.1 list and lesson; CI 50181142509 success 00:06:21Z 19/19) | PASS | 11488c631 | `PR124-KB-REFRESH-CONFIDENTIALITY-11488c63.md` |
 | 2026-12-18 | **PR #126 (batch 3: roadmap direction, four files): confidentiality PASS** @ 09c3e90dd (one commit on f643386cd; blobs identical to bob-41-master-plan 2b1fde2e2; restricted markers already in place; CI 50181416005 success 00:01:55Z 19/19) | PASS | 09c3e90dd | `PR126-ROADMAP-DIRECTION-CONFIDENTIALITY-09c3e90d.md` |
 | 2026-12-17 | **D2 (PR #120) read @ 93792083d: NOT FINAL**, one BLOCKER D2-J1 (journeys run 50177179598 failure 23:30:01Z: B4-W8 in audit/admin-ujung.mjs reads `.pin-num` in the row; not swept); tests and plants otherwise hold; two NOTEs | NOT FINAL | 93792083d | `D2-READ-r1-93792083.md` |
 | 2026-12-17 | **PR #119 (status statements replaced by a pointer, second set, rebuilt on main 18cdd644b; replaces #118): confidentiality PASS** @ e44ba7568 (one commit; 22 files, blobs identical to the reviewed 12e7f9143; CI 50163183431 success 22:24:09Z 19/19) | PASS | e44ba7568 | `PR119-STATUS-POINTER-SECOND-SET-REBUILT-CONFIDENTIALITY-e44ba756.md` |
