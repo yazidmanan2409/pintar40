@@ -163,8 +163,9 @@ export const b5aTests: SelfTest[] = [
         let x: string[] = [];
         try { x = JSON.parse(r.out); } catch { /* reported below */ }
         c.expect(x.length === 4 && !x.some((s) => /\(\s*\d+\s*\/\s*\d+\s*\)/.test(s ?? "")), `a report still says «(have/needed)»: ${JSON.stringify(x)}`);
+        // RESTATED, S2b (Daisy, section B): the English count line reads «Students so far: n; needed: m.»; old «0 students so far; 10 needed.»
         c.expect(x[0] === t("laporan.metrik.belum_cukup_data", "educator") && x[1] === "Sekarang 0 murid; perlu 5."
-          && x[2] === "0 students so far; 10 needed.", `the absence reads ${JSON.stringify(x)}`);
+          && x[2] === "Students so far: 0; needed: 10.", `the absence reads ${JSON.stringify(x)}`);
       }
       // CONTOH LAPORAN (approved 7 Nov): the class report's body is its composition, src/components/laporan/KomposisiKelas.tsx
       const KOMPOSISI: Record<string, string> = { "src/app/edukator/ringkasan/page.tsx": "src/components/laporan/KomposisiKelas.tsx",

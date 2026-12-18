@@ -63,6 +63,32 @@ export function periksaKataA(hle: string): string[] {
   return m;
 }
 
+/** Daisy's design-block words, section B and the count-free «semua» line of section C */
+const HARAPAN_B: Array<[string, string, string]> = [
+  ["laporan.belum_dapat_disimpulkan", "Belum dapat disimpulkan.", "Not enough evidence to say yet."],
+  ["laporan.belum_dapat_disimpulkan.blok", "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.", "Figures are not shown here so that the result of a smaller part cannot be worked out from them."],
+  ["pimpinan.kesiapan.catatan", "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun, dan angkanya muncul sendiri ketika buktinya memenuhi syarat.", "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet, and the figure appears on its own once the evidence qualifies."],
+  ["laporan.bab.belum", "Belum dapat disimpulkan. Sekarang {n} murid; perlu {m}.", "Not enough evidence to say yet. Students so far: {n}; needed: {m}."],
+  ["ketiadaan.jumlah.murid", "Sekarang {have} murid; perlu {needed}.", "Students so far: {have}; needed: {needed}."],
+  ["laporan.murid_seluruh_sekolah", "Murid (jumlah seluruh sekolah)", "Students (whole school total)"],
+  ["laporan.sekolah.ranah_tertahan_semua", "Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", "There are results for learning objectives, but none can be shown yet."],
+];
+/** section C: the school summary's cause lines the block sentence replaces (the .uji.* family stays) */
+const PENSIUN_C: string[] = ["laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
+
+export function periksaKataB(hle: string): string[] {
+  const m: string[] = [];
+  for (const [k, id, en] of HARAPAN_B) {
+    const t = teksKunci(hle, k);
+    if (!t) { m.push(`dictionary: S2B-U08b: the key «${k}» is not in the dictionary in the plain form`); continue; }
+    if (t.id !== id) m.push(`dictionary: S2B-U08b: «${k}» ID is «${t.id}», Daisy's is «${id}»`);
+    if (t.en !== en) m.push(`dictionary: S2B-U08b: «${k}» EN is «${t.en}», Daisy's is «${en}»`);
+  }
+  for (const k of PENSIUN_C) if (hle.includes(`"${k}"`)) m.push(`dictionary: S2B-U08b: the retired key «${k}» is still in the source`);
+  for (const k of ["laporan.sekolah.ranah_tertahan.uji.satu", "laporan.sekolah.ranah_tertahan.uji.banyak", "laporan.sekolah.ranah_tertahan_semua.uji.satu", "laporan.sekolah.ranah_tertahan_semua.uji.banyak"]) if (!hle.includes(`"${k}"`)) m.push(`dictionary: S2B-U08b: the key «${k}» (more than one test) must stay`);
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -90,6 +116,19 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "an English count put before its noun again", periksaKataA(hle.replace("{n} orang menunggu akun.\", en: \"People waiting for an account: {n}.\"", "{n} orang menunggu akun.\", en: \"{n} people are waiting for an account.\"")), /aktivasi\.tunggu\.jumlah/);
       tolak(c, "a key missing", periksaKataA(hle.replace('"aktivasi.galat.dipakai":', '"aktivasi.galat.dipakai_x":')), /aktivasi\.galat\.dipakai/);
       return c.verdict("reads the dictionary source (src/lib/hle.ts): Daisy's 17 ARS2B keys (S2B-KATA-TABEL.md section A) are each in the dictionary with exactly her Indonesian and her English (the English counts agreement-free, the three «address already used» lines one neutral sentence, the two refusals naming no cause); plants: an English count back before its noun and a missing key are each red");
+    },
+  },
+  {
+    id: "S2B-U08b", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const hle = baca(repoRoot, "src/lib/hle.ts");
+      const nyata = periksaKataB(hle);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      tolak(c, "a retired cause line back", periksaKataB(hle + '\n  "laporan.sekolah.ranah_tertahan.pindah.satu": { default: "x", en: "y" },'), /retired key/);
+      tolak(c, "the uji family dropped", periksaKataB(hle.replaceAll('"laporan.sekolah.ranah_tertahan.uji.satu"', '"x.uji.satu"')), /must stay/);
+      tolak(c, "the block sentence naming a cause", periksaKataB(hle.replace("agar hasil bagian yang lebih kecil", "karena murid pindah, agar hasil bagian yang lebih kecil")), /laporan\.belum_dapat_disimpulkan\.blok/);
+      return c.verdict("reads the dictionary source (src/lib/hle.ts): Daisy's design-block keys (the phrase «Belum dapat disimpulkan.», the one block sentence, the neutral readiness note, the bab line, the school total label, the educator-only count line, the count-free «semua» line) each exactly her Indonesian and English; the retired school-summary cause lines (murid, kelas, pindah, with their «semua» variants) are gone from the source and the .uji.* family stays; plants: a retired line back, the uji family dropped and a block sentence naming a cause are each red");
     },
   },
 ];

@@ -10028,6 +10028,11 @@
       "id": "S2B-U08a",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3 and U08; Daisy's S2B-KATA-TABEL.md section A), selftest/s2b-blok.test.ts reads the dictionary source (src/lib/hle.ts): the 17 ARS2B keys are each in the dictionary with exactly Daisy's Indonesian and English; plants: an English count back before its noun and a missing key are each red."
+    },
+    {
+      "id": "S2B-U08b",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3 and U08; Daisy's S2B-KATA-TABEL.md sections B and C), selftest/s2b-blok.test.ts reads the dictionary source (src/lib/hle.ts): the design-block keys (the phrase, the one block sentence, the neutral readiness note, the bab line, the school total label, the educator-only count line, the count-free line) are each exactly Daisy's Indonesian and English; the retired school-summary cause lines (murid, kelas, pindah and their semua variants) are gone from the source and the .uji family stays; plants: a retired line back, the uji family dropped and a block sentence naming a cause are each red."
     }
   ]
 }

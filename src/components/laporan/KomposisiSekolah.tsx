@@ -130,12 +130,15 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
     && (alasan === "learners" ? d.withheld !== "class" && d.withheld !== "moved" && d.withheld !== "definitions" : d.withheld === alasan)).length;
   // when none is shown, the reasons are «of them», never «other» objectives
   const tidakAdaTampil = !domain.some((d) => typeof d.mean_score === "number");
-  const alasanTertahan = (["learners", "class", "moved", "definitions"] as const).flatMap((alasan) => {
-    const n = tertahanKarena(alasan);
-    if (n === 0) return [];
-    const kunci = `laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.${alasan === "class" ? "kelas" : alasan === "moved" ? "pindah" : alasan === "definitions" ? "uji" : "murid"}.${n === 1 ? "satu" : "banyak"}`;
-    return [isi(s(kunci), { n: format.number(n, locale), m: format.number(minimumDomain, locale) })];
-  });
+  // S2b (spec row 3; Pete, Daisy, Sharon): a leader reads ONE neutral sentence for every objective withheld for a person or group
+  // reason (too few learners, a class too small, a learner who moved), whatever the cause, so no cause is named and none can be
+  // told from another; the «more than one test» line is a fact about the measurement, not a person, and keeps its own line
+  const nUji = tertahanKarena("definitions");
+  const adaTertahanOrang = tertahanKarena("learners") + tertahanKarena("class") + tertahanKarena("moved") > 0;
+  const alasanTertahan = [
+    ...(adaTertahanOrang ? [s("laporan.belum_dapat_disimpulkan.blok")] : []),
+    ...(nUji > 0 ? [isi(s(`laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.uji.${nUji === 1 ? "satu" : "banyak"}`), { n: format.number(nUji, locale) })] : []),
+  ];
   const urut = [...domain].filter((d) => typeof d.mean_score === "number").sort((a, b) => Number(b.mean_score) - Number(a.mean_score));
   const rendah = urut.filter((d) => Number(d.mean_score) < ZONA[0]);
   const hKomp = komp ? huruf() : "";
@@ -230,7 +233,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
             // owner decision 7: every row withheld is said, never an empty section that reads as «nothing measured»
             alasanTertahan.length > 0 ? (
               <>
-                <p className="pin-lk-arti" data-lk-tertahan="">{isi(s("laporan.sekolah.ranah_tertahan_semua"), { n: format.number(domain.length, locale) })}</p>
+                <p className="pin-lk-arti" data-lk-tertahan="">{s("laporan.sekolah.ranah_tertahan_semua")}</p>
                 {alasanTertahan.map((a) => <p key={a} className="pin-lk-arti" data-lk-tertahan="">{a}</p>)}
               </>
             ) : null
