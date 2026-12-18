@@ -9973,6 +9973,51 @@
       "id": "D1-B06",
       "runner": "static",
       "proves": "AR-79 D1 (spec docs/post-4.1/D1-FOUNDATION-SPEC.md §3), selftest/d1-peramban.test.ts reads the file list of src/app and the built route manifests (.next/routes-manifest.json and app-path-routes-manifest.json, the compiled bundle of the working tree): no gallery, blok or primitive route and no such file exists in the product, so the primitives' static page is served only by the audit package on its own port; two plants (a gallery route file, a gallery path in the manifest) are each red"
+    },
+    {
+      "id": "D2-U01",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §2), selftest/d2-kartu.test.ts renders the real card (src/components/menunggu/MenungguAnda.tsx, compiled and run in a child process) to rendered markup with one row that has a route and one that has none: the first is exactly one row-link to its fixed address, the second is plain text with no link and no chevron; a plant (a doctored copy that gives every row a route) is red"
+    },
+    {
+      "id": "D2-U02",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §2), selftest/d2-kartu.test.ts renders the real card (its source compiled and run in a child process) to rendered markup: an empty successful read is the one plain line (no card, no role, no live region); a failed read draws nothing; a page that says its own empty line passes kosong={false} and the card says none; two plants (the empty line drawn over a failed read, the empty line given role=status) are each red"
+    },
+    {
+      "id": "D2-U03",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §2), selftest/d2-kartu.test.ts reads the source of the card with the TypeScript compiler API: its props are exactly baris, locale, persona, jenis, kosong, tautan, bawah (what a row says under its sentence), judulSebagai and tanpaJudul, none of them a label, and the label drawn is the one key menunggu.judul; a plant (a `judul` prop added so a page could pass its own label) is red"
+    },
+    {
+      "id": "D2-U04",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §2), selftest/d2-kartu.test.ts renders the real card in Indonesian and English with all six kinds and a reading that carries a school name and an oldest-wait date: every sentence holds its count and neither of those, and every address is a fixed path or anchor (no id, no query carrying a person); plants: the school drawn in a row's sentence (a doctored copy, run), an id in a route and a query carrying a person are each red"
+    },
+    {
+      "id": "D2-U05",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md \u00a72; restated for D2-W1: Z-UX's blocker, Pete's and Daisy's rulings), selftest/d2-kartu.test.ts reads the source of /pimpinan: no count line is drawn beside the card (the card is the headline; the page neither sums nor draws menunggu.pimpinan.keputusan itself), the block draws exactly JENIS_PIMPINAN and that list holds none of the teacher's kinds; renders the real card (its source compiled and run) with the four leader kinds at four different counts in Indonesian and English: each row's rendered sentence carries its own kind's count and no other; plants (a count line back above the card, the row's key drawn by the page, a block drawing every kind) are each red."
+    },
+    {
+      "id": "D2-U07",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §2), selftest/d2-kartu.test.ts renders the real card (its source compiled and run in a child process) to rendered markup: the block is one region named by its heading «Menunggu Anda» (or by a label where the page's own line says it) and every row's whole name is its own sentence, the count first, no aria-label of its own; two plants (the region left unnamed, a row given an aria-label) are each red"
+    },
+    {
+      "id": "D2-U06",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts renders the real card (its source compiled and run in a child process) to rendered markup in Indonesian and English with the keys D2 adds or changes (the four administrator kinds and the leader's decisions) at counts 1, 5 and 25: the number is in the sentence exactly once, the English reads «<label>: <n>» (agreement-free, the number after its label, no singular or plural branch), no bracketed plural; plants (a bracketed plural, a number put before the noun in English) are each red"
+    },
+    {
+      "id": "D2-K01",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts reads the source of /konfigurasi: the administrator's five kinds (impor, akun, kelas, studio, kesempatan) are rows of the one card (MenungguAnda, kosong={false} so nothing waits draws nothing), keep their destinations, the pendataan reason and the account reasons (D-195) stay under their rows, and no retired fragment is read; renders the real card with three of the kinds: the sentences are the new keys' (and the attempts row's existing words), each a link to its page; plants (a retired fragment back, a kind dropped, a destination changed, the reasons dropped) are each red"
+    },
+    {
+      "id": "D2-K02",
+      "runner": "static",
+      "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: it draws no count line of its own (the key menunggu.pimpinan.keputusan is the card row's text, once); a plant (a retired key back) is red"
     }
   ]
 }

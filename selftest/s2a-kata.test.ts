@@ -12,7 +12,7 @@ export const HARAPAN_2A: Record<string, [string, string]> = {
   // Daisy's 17 Dec ruling (fd7a2ea2, 23 keys): the phrase is ONE fixed token in both languages; only the English sentence around it changes, the Indonesian is byte-identical
   "config.pemeliharaan.darurat.ketik": ["Ketik HENTIKAN SEKARANG untuk mengonfirmasi", "Type HENTIKAN SEKARANG exactly as shown to confirm. The phrase is the same in Indonesian and English."],
   "galat.maintenance_confirmation": ["Untuk menghentikan PINTAR seketika, pilih cakupan, tulis alasannya dan ketik HENTIKAN SEKARANG persis seperti itu.", "To stop PINTAR at once, choose the scope, write the reason and type HENTIKAN SEKARANG exactly as shown (the phrase is the same in both languages)."],
-  "config.menunggu.judul": ["Menunggu Anda", "Waiting for you"],
+  // RESTATED, D2: config.menunggu.judul is retired by Daisy («Yang menunggu» as a label is retired; the one label is menunggu.judul, «Menunggu Anda»): 23 keys → 22.
   "staf.ubah.antrean_arti": ["Di {tempat} tidak akan ada lagi yang memutuskan. {n} keputusan yang menunggu tetap menunggu dan tidak dialihkan; tetapkan pemegang baru agar ada yang memutuskannya.", "At {tempat} no one will be left to decide. Waiting decisions: {n}. They keep waiting and are not passed on; name a new holder so someone decides them."],
   "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. Results at this school recalculated: {a}; certificates under review: {c}."],
   "kesempatan.baris.dipakai": ["{n} kesempatan dipakai", "Attempts used: {n}"],
@@ -54,8 +54,8 @@ export const s2aKataTests: SelfTest[] = [
       const c = new Checks();
       const beda = bedaDariHarapan2A(baca);
       c.expect(beda.length === 0, `texts that are not Daisy's: ${beda.join(", ")}`);
-      c.expect(Object.keys(HARAPAN_2A).length === 23, "the table is not Daisy's 23 keys");
-      for (const k of ["config.menunggu.judul", "koleksi.menampilkan", "kenaikan.murid.intro"]) {
+      c.expect(Object.keys(HARAPAN_2A).length === 22, "the table is not Daisy's 22 keys (23 of S2a, one retired by D2)");
+      for (const k of ["config.pemeliharaan.darurat.ketik", "koleksi.menampilkan", "kenaikan.murid.intro"]) {
         const tanam = (kk: string, l: "id" | "en") => baca(kk, l).replace(/e/, "E");
         c.expect(bedaDariHarapan2A((kk, l) => (kk === k ? tanam(kk, l) : baca(kk, l))).length > 0, `plant not caught: one character of ${k} changed`);
       }
