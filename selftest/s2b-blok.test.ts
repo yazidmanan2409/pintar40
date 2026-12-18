@@ -202,6 +202,8 @@ export function periksaSeksi(nama: string, src: string): string[] {
   if (/<section className="pin-sec"[^>]*aria-labelledby=/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section with its own aria-labelledby`);
   if (/<h2 id="pin-[a-z-]+">/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section heading (an h2 with its own id)`);
   if (/judulBagian\(/.test(kode)) m.push(`page: S2B-U06: ${nama} still draws a section heading through judulBagian`);
+  // spec row 6 (R5): the lists of destinations are row-links
+  if (!/<BarisTautan\b/.test(kode)) m.push(`page: S2B-U06: ${nama} has no row-link (BarisTautan) for its lists of destinations`);
   return m;
 }
 const HALAMAN_SEKSI = ["src/app/pendataan/page.tsx", "src/app/pimpinan/page.tsx"];
@@ -357,7 +359,8 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "a hand-built section back on Pendataan", periksaSeksi("pendataan", pend + '\n<section className="pin-sec" aria-labelledby="pin-x"><h2 id="pin-x">x</h2></section>'), /hand-builds a section/);
       tolak(c, "a hand-built heading back", periksaSeksi("pendataan", pend + '\n<h2 id="pin-kode">x</h2>'), /hand-builds a section heading/);
       tolak(c, "no primitive", periksaSeksi("pendataan", pend.replaceAll("<Bagian", "<Div")), /draws no section through Bagian/);
-      return c.verdict("reads the source of Pendataan and Pimpinan: every section is drawn through D1's one section primitive (Bagian: label, optional letter, a heading whose level is fixed by position, the section named by it), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red");
+      tolak(c, "no row-link", periksaSeksi("pendataan", pend.replaceAll("<BarisTautan", "<Div")), /no row-link/);
+      return c.verdict("reads the source of Pendataan and Pimpinan: every section is drawn through D1's one section primitive (Bagian: label, optional letter, a heading whose level is fixed by position, the section named by it), none is a hand-built section with its own aria-labelledby and heading, none is drawn by the old heading helper, and the lists of destinations are row-links (BarisTautan); plants: a page with no row-link, a hand-built section, a hand-built heading and a page with no primitive are each red");
     },
   },
 ];

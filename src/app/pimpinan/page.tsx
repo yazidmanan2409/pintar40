@@ -6,6 +6,7 @@ import { JENIS_PIMPINAN, menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
 import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import KepalaCetak from "@/components/laporan/KepalaCetak";
 import Kosong from "@/components/Kosong";
@@ -325,21 +326,22 @@ export default async function Pimpinan({
         {/* ── E. DELIBERATELY DEEPER ────────────────────────────────────── */}
         <Bagian id="pin-lanjut" tingkat={2} huruf={huruf()} judul={s("pimpinan.perlu_diketahui")}>
           <p className="pin-mm">{s("pimpinan.perlu_diketahui.sub")}</p>
-          <div className="pin-actions">
-            <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(dipilih.id)}`}>
-              {s("pimpinan.buka.simpul")}
-            </Link>
+          {/* S2b (R5): destinations are row-links, the whole row one link (44 px, chevron at the right edge) */}
+          <ul className="pin-list">
+            <li>
+              <BarisTautan href={`/pimpinan/${encodeURIComponent(dipilih.id)}`}>{s("pimpinan.buka.simpul")}</BarisTautan>
+            </li>
             {bacaKelas ? (
-              <Link className="pin-btn" href={`/edukator/ringkasan?kelas=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>
-                {s("pimpinan.laporan.kelas")}
-              </Link>
+              <li>
+                <BarisTautan href={`/edukator/ringkasan?kelas=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>{s("pimpinan.laporan.kelas")}</BarisTautan>
+              </li>
             ) : null}
             {bacaSekolah ? (
-              <Link className="pin-btn" href={`/dekan/ringkasan?simpul=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>
-                {s("pimpinan.laporan.sekolah")}
-              </Link>
+              <li>
+                <BarisTautan href={`/dekan/ringkasan?simpul=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>{s("pimpinan.laporan.sekolah")}</BarisTautan>
+              </li>
             ) : null}
-          </div>
+          </ul>
         </Bagian>
 
         {/* ── F. EDUCATORS' PROFESSIONAL LEARNING (DAISY-34, D-069(b)G) ──── *
