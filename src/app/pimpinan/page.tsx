@@ -5,6 +5,7 @@ import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { JENIS_PIMPINAN, menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
+import Bagian from "@/components/blok/Bagian";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import { JudulBagian } from "@/components/laporan/tata";
 import KepalaCetak from "@/components/laporan/KepalaCetak";
@@ -183,8 +184,7 @@ export default async function Pimpinan({
         ) : null}
 
         {/* ── B. NEEDS ATTENTION ────────────────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-antre">
-          {judulBagian("pin-antre", s("pimpinan.menunggu.judul"))}
+        <Bagian id="pin-antre" tingkat={2} huruf={huruf()} judul={s("pimpinan.menunggu.judul")}>
 
           {/* AR-D (L-58), D2 (Pete, Daisy, Z-UX D2-W1): ONE list and no second sentence above it. The card is the headline: each row says
               its own kind with its own count (a decision, a request for another attempt, a key correction, an integrity note), so a
@@ -217,11 +217,10 @@ export default async function Pimpinan({
           {/* Daisy M2: «PINTAR proposes, a human decides» is true of a decision card PINTAR put up, and of nothing else here
               (a retake request, a key correction and an integrity note are other people's) */}
           {tertib.length > 0 ? <p className="pin-mm">{s("pimpinan.memutuskan")}</p> : null}
-        </section>
+        </Bagian>
 
         {/* ── C. WHAT THE EVIDENCE SUPPORTS ─────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-bukti">
-          {judulBagian("pin-bukti", s("pimpinan.bukti.judul"))}
+        <Bagian id="pin-bukti" tingkat={2} huruf={huruf()} judul={s("pimpinan.bukti.judul")}>
           {bukti.length === 0 ? (
             // W10: a head of department reads no school-wide figure, but the classes below may have theirs
             <Kosong jenis="belum" kalimat={s(perKelas.some(({ bukti: bk }) => bk.some((e) => e.status === "ok")) ? "pimpinan.bukti.di_kelas" : "pimpinan.bukti.kosong")} />
@@ -257,7 +256,7 @@ export default async function Pimpinan({
               ))}
             </div>
           )}
-        </section>
+        </Bagian>
 
         {/* ── C2. CLASS BY CLASS (DAISY-07) ──────────────────────────────────
             Above the classes, each class answers for its own figures, and a
@@ -271,8 +270,7 @@ export default async function Pimpinan({
           <KisiTopik huruf={huruf()} kolom={kolomKisi} locale={locale} />
         ) : null}
         {!diKelas ? (
-          <section className="pin-sec" aria-labelledby="pin-perkelas">
-            {judulBagian("pin-perkelas", s("pimpinan.kelas.judul"))}
+          <Bagian id="pin-perkelas" tingkat={2} huruf={huruf()} judul={s("pimpinan.kelas.judul")}>
             <p className="pin-mm">{s("pimpinan.kelas.arti")}</p>
             {perKelas.length === 0 ? (
               <Kosong jenis="belum" kalimat={s("pimpinan.kelas.kosong")} />
@@ -320,15 +318,14 @@ export default async function Pimpinan({
                 );
               })
             )}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* ── D. EVIDENCE READINESS ─────────────────────────────────────── */}
         {adaKesiapan(bukti) ? <RingkasKesiapan entries={bukti} locale={locale} huruf={huruf()} /> : null}
 
         {/* ── E. DELIBERATELY DEEPER ────────────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-lanjut">
-          {judulBagian("pin-lanjut", s("pimpinan.perlu_diketahui"))}
+        <Bagian id="pin-lanjut" tingkat={2} huruf={huruf()} judul={s("pimpinan.perlu_diketahui")}>
           <p className="pin-mm">{s("pimpinan.perlu_diketahui.sub")}</p>
           <div className="pin-actions">
             <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(dipilih.id)}`}>
@@ -345,13 +342,12 @@ export default async function Pimpinan({
               </Link>
             ) : null}
           </div>
-        </section>
+        </Bagian>
 
         {/* ── F. EDUCATORS' PROFESSIONAL LEARNING (DAISY-34, D-069(b)G) ──── *
             Outside the decision queue and the figures: a link to each record, read-only. */}
         {catatanPd.length > 0 ? (
-          <section className="pin-sec" aria-labelledby="pin-pengembangan">
-            {judulBagian("pin-pengembangan", s("config.peserta.catatan"))}
+          <Bagian id="pin-pengembangan" tingkat={2} huruf={huruf()} judul={s("config.peserta.catatan")}>
             <div className="pin-actions">
               {catatanPd.map((k) => (
                 <Link key={k.id} className="pin-btn" href={alamatCatatan(k.id)}>
@@ -359,7 +355,7 @@ export default async function Pimpinan({
                 </Link>
               ))}
             </div>
-          </section>
+          </Bagian>
         ) : null}
       </main>
       <KakiPintar className="pin-noprint" />

@@ -193,6 +193,19 @@ export function periksaKesiapan(css: string, ringkas: string, mapel: string, sek
   return m;
 }
 
+/** the pages draw their sections through D1's one section primitive (Bagian), never a hand-built section with its own heading */
+export function periksaSeksi(nama: string, src: string): string[] {
+  const m: string[] = [];
+  const kode = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+  if (!/import Bagian from "@\/components\/blok\/Bagian"/.test(kode)) m.push(`page: S2B-U06: ${nama} does not import the section primitive (Bagian)`);
+  if (!/<Bagian\b/.test(kode)) m.push(`page: S2B-U06: ${nama} draws no section through Bagian`);
+  if (/<section className="pin-sec"[^>]*aria-labelledby=/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section with its own aria-labelledby`);
+  if (/<h2 id="pin-[a-z-]+">/.test(kode)) m.push(`page: S2B-U06: ${nama} still hand-builds a section heading (an h2 with its own id)`);
+  if (/judulBagian\(/.test(kode)) m.push(`page: S2B-U06: ${nama} still draws a section heading through judulBagian`);
+  return m;
+}
+const HALAMAN_SEKSI = ["src/app/pendataan/page.tsx", "src/app/pimpinan/page.tsx"];
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -329,6 +342,22 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "the blue surface back", periksaKesiapan(css.replace(/(\.pin-kesiapan \{[^}]*background:\s*)var\(--surface-1\)/, "$1var(--status-info-soft)"), ringkas, mapel, sekolah), /blue/);
       tolak(c, "the note drawn twice in one component", periksaKesiapan(css, ringkas + 'pimpinan.kesiapan.catatan', mapel, sekolah), /exactly once/);
       return c.verdict("reads experience.css and the readiness components: «Kesiapan bukti» is on a neutral surface, never the blue «info» ground (blue stays a reviewer's note), its figure is set larger, and its note (pimpinan.kesiapan.catatan) is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red");
+    },
+  },
+  {
+    id: "S2B-U06", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      for (const h of HALAMAN_SEKSI) {
+        const src = baca(repoRoot, h);
+        const nyata = periksaSeksi(h, src);
+        c.expect(nyata.length === 0, nyata.join("; "));
+      }
+      const pend = baca(repoRoot, "src/app/pendataan/page.tsx");
+      tolak(c, "a hand-built section back on Pendataan", periksaSeksi("pendataan", pend + '\n<section className="pin-sec" aria-labelledby="pin-x"><h2 id="pin-x">x</h2></section>'), /hand-builds a section/);
+      tolak(c, "a hand-built heading back", periksaSeksi("pendataan", pend + '\n<h2 id="pin-kode">x</h2>'), /hand-builds a section heading/);
+      tolak(c, "no primitive", periksaSeksi("pendataan", pend.replaceAll("<Bagian", "<Div")), /draws no section through Bagian/);
+      return c.verdict("reads the source of Pendataan and Pimpinan: every section is drawn through D1's one section primitive (Bagian: label, optional letter, a heading whose level is fixed by position, the section named by it), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red");
     },
   },
 ];

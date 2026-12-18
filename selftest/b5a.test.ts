@@ -181,8 +181,11 @@ export const b5aTests: SelfTest[] = [
       c.expect(/\.pin-bukti-tumpuk \{ display: grid; gap: var\(--space-\d\);/.test(css), "no stack spaces the figures and the absence cards");
       for (const f of ["src/app/pimpinan/page.tsx", "src/app/pimpinan/[simpul]/page.tsx"]) {
         const src = kode(baca(ctx.repoRoot, f));
-        const i = src.indexOf('aria-labelledby="pin-bukti"');
-        const sek = src.slice(i, src.indexOf("</section>", i));
+        // RESTATED, S2b (spec row 5): the section is D1's Bagian (old «aria-labelledby="pin-bukti"» … «</section>», new «<Bagian id="pin-bukti"» … «</Bagian>»); the block's content is unchanged
+        // (the branch page keeps its hand-built section: outside S2b's pages, left for a later unit)
+        const bag = src.includes('<Bagian id="pin-bukti"');
+        const i = src.indexOf(bag ? '<Bagian id="pin-bukti"' : 'aria-labelledby="pin-bukti"');
+        const sek = src.slice(i, src.indexOf(bag ? "</Bagian>" : "</section>", i));
         // RESTATED, S2b (spec row 3): the cards after the figures are now the one block for figures withheld for too few, then the remaining cards (old pattern «{absen.map((e, i) => (<KartuKetiadaan»)
         c.expect(i > 0 && /<div className="pin-bukti-tumpuk">\s*\{angka\.length > 0 \? \(\s*<div className="pin-grid2">/.test(sek)
           && /<\/div>\s*\) : null\}\s*<BelumDapat\b[\s\S]*?\/>\s*\{absen\.filter\([\s\S]*?\)\.map\(\(e, i\) => \(\s*<KartuKetiadaan/.test(sek), `${f}: the figures and the absence cards touch`);
