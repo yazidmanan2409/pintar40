@@ -1,11 +1,11 @@
 {
   "floor": {
     "app": 139,
-    "db": 531,
+    "db": 536,
     "static": 1244
   },
   "other": {
-    "plants": 195,
+    "plants": 199,
     "redcase": 36,
     "selftest-db": 187,
     "browser-checks": 7,

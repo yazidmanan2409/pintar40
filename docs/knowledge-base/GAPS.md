@@ -1,6 +1,6 @@
 # Gaps: what a newcomer still cannot get from the knowledge base
 
-**As of 17 Dec 2026 (main `62911280`). The one gap list.** It answers three questions: what can now be checked independently, what still needs an owner or specialist decision, and what can be carried forward with a named follow-up. «TO VERIFY: <owner>» on a page means written from the records and not yet confirmed by the person who owns the fact. Verification is batched by Bob between F/G/H units; no development unit waits on this list. Production actions always need the owner's separate authorisation.
+**As of 18 Dec 2026 (main `5afa9f54`). The one gap list.** It answers three questions: what can now be checked independently, what still needs an owner or specialist decision, and what can be carried forward with a named follow-up. «TO VERIFY: <owner>» on a page means written from the records and not yet confirmed by the person who owns the fact. Verification is batched by Bob between F/G/H units; no development unit waits on this list. Production actions always need the owner's separate authorisation.
 
 **Measure of completion:** a newcomer can pick up the work, explain decisions, verify a change and respond safely when something goes wrong. The cold-takeover exercise ([COLD-TAKEOVER](COLD-TAKEOVER.md)) is the test; it has not yet been run.
 
@@ -33,7 +33,7 @@
 | Item | Owner · follow-up | Reason it can be carried |
 |---|---|---|
 | Cold-takeover exercise on the closing commit, including setup from zero by a reader with no context | Reader approved by the owner (own environment, synthetic data, no credentials, own scratch branch); starts after S1 merges, created by Bob; brief in [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md); observer by Bob; [COLD-TAKEOVER](COLD-TAKEOVER.md); run record stays empty until then | Needs a fresh reader after S1 and the documentation merge; nothing can be shown earlier |
-| Rehearsed restore, timed (proposal 8) | Owner approval, then the coordinator and custodians | Needs the owner's approval; production actions are separately authorised |
+| Operational resilience item (proposal 8) | Status is held in the restricted repository. | Production actions are separately authorised |
 | Pages marked «TO VERIFY» (C, D, E, F, G refreshed 14 Dec; ARCHITECTURE-OVERVIEW still at 1 Dec counts) | Second Eye, Sharon, Bob; Bob batches them between units | Written from the records; a wrong line is caught by the reader, not a safety risk |
 | A current capability table by role (SCOPE-REGISTER stops at 9 Nov) | Second Eye, Bob | Reconstructible from the ledger and plan of record |
 | Journey map of screens and recovery for J1 to J12 | Daisy | Journeys are scripted; the map is an aid |
@@ -51,7 +51,7 @@ A documentation gap is not automatically a blocker, and a real operating or secu
 |---|---|---|---|
 | B1 | **Operating procedures O-1 to O-4: policy adopted (owner, 16 Dec); procedures written and awaiting review; named people pending** (the stand-in and the watchers are recorded privately) | Until reviewed and the people are named, no one is authorised to act on them in practice | Sharon reviews; the owner names the people privately; then a demonstration |
 | B2 | **Recovery is not demonstrated end to end** (state read from the register rows PR-6 to PR-8 and PR-18; this page does not restate it). **Stays open until the timed restore rehearsal (policy 8, approved 16 Dec), which happens before real data enters production** | A document is not a restore | Owner authorises the rehearsal; the people in the step table execute it |
-| B3 | ~~**KB-A does not exist.**~~ KB-A exists (17 Dec). **Open part:** the standing recovery authorisation and the custodians' arrangements are unsigned and unrehearsed (see B1, B2); a successor can obtain the restricted index only through the owner | The restricted location is real; the content that makes recovery safe is not yet in force | Owner; Sharon | The owner signs after the custodians demonstrate the isolated restore |
+| B3 | ~~**KB-A does not exist.**~~ KB-A exists (17 Dec). **Open part:** status is held in the restricted repository; a successor can obtain the restricted index only through the owner | The restricted location is real | Owner; Sharon | Status is held in the restricted repository. |
 | B4 | **Setup and takeover not yet shown by a fresh reader** | The claim «a newcomer can set up and verify» is untested on the closing commit | Fresh reader after S1 and the documentation merge; three outcomes recorded apart |
 | B5 | **Main lags the live records until #56 merges** (temporary; mitigated by the live-copy pointer) | A reader of main reads old rules | Bob, at the refresh after S1 |
 | B6 | **Closure record not complete** (accepted commit, evidence, production baseline by read-only verification) | The handover record cannot be used before its evidence exists | Bob, at formal closure |
