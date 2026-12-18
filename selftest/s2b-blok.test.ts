@@ -1,0 +1,95 @@
+/**
+ * AR-79 · S2b · PENDATAAN, PIMPINAN, DEKAN ON THE DESIGN BLOCKS (spec docs/post-4.1/S2B-SPEC.md, Pete; claude/s2b-spec).
+ * Each plant runs on a doctored in-memory copy of the real component, compiled and rendered in a child process (D1/D2's technique).
+ *
+ *   S2B-U01  the leader's objectives and competency list shows every row (no cut at eight)
+ *   S2B-U08a Daisy's 17 ARS2B keys (docs S2B-KATA-TABEL.md section A, alat/ars2b-harapan.json on lane-daisy-k1-prep 3f3629072), ID and EN, exactly
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Checks, type SelfTest } from "./lib";
+import { muat } from "./d1-primitif.test";
+
+const NILAI = "src/components/bukti/NilaiLaporan.tsx";
+const baca = (root: string, rel: string) => readFileSync(join(root, rel), "utf8");
+const tolak = (c: Checks, kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
+
+/** a competency list of n objectives, each with a figure (nothing withheld), as the evaluator returns it */
+const daftar = (n: number) => ({ status: "ok", metric_id: "school.mastery_by_domain", value: Array.from({ length: n }, (_, i) => ({ competency: `Tujuan ${i + 1}`, mean_score: 0.7, learners: 30 })) });
+
+export function periksaDaftar(html: string, n: number): string[] {
+  const m: string[] = [];
+  const baris = (html.match(/<li\b/g) ?? []).length;
+  if (baris !== n) m.push(`list: S2B-U01: ${n} objectives draw ${baris} rows, not every one`);
+  for (let i = 1; i <= n; i++) if (!html.includes(`Tujuan ${i}<`)) { m.push(`list: S2B-U01: the objective «Tujuan ${i}» is not drawn`); break; }
+  return m;
+}
+
+/** Daisy's ARS2B words, section A (key, ID, EN): the English counts agreement-free, three «address already used» lines one neutral sentence, two refusals that name no cause */
+const HARAPAN_A: Array<[string, string, string]> = [
+  ["laporan.sekolah.mapel_cukup", "{mapel}: {n} dari {m} kelas cukup untuk ditafsirkan.", "{mapel}: classes with enough to interpret: {n} of {m}."],
+  ["aktivasi.kelas.banyak.akun", "{n} yang sudah punya akun", "already with an account ({n})"],
+  ["aktivasi.kelas.banyak.staf", "{n} guru atau staf", "teachers or staff ({n})"],
+  ["aktivasi.kelas.banyak.pendataan", "{n} murid yang datanya masih menunggu di Pendataan", "students whose data still waits in Pendataan ({n})"],
+  ["aktivasi.kelas.banyak.terpilih", "Dipilih: {murid} murid di {kelas} kelas.", "Selected: students {murid}, classes {kelas}."],
+  ["aktivasi.kelas.banyak.tombol", "Buat kartu untuk {murid} murid", "Make cards (students: {murid})"],
+  ["pendataan.peta.tanpa_kelas", "{n} baris belum punya kelas. Murid tanpa kelas bisa masuk, tetapi tidak menerima materi apa pun. Untuk daftar murid, pilih kelasnya pada Tempat («Satu pilihan untuk semua»).", "Rows with no class yet: {n}. A student without a class can sign in but receives no material. For a list of students, choose their class under Place («One choice for everyone»)."],
+  ["pendataan.periksa_nama.sisa", "{n} nama yang ditandai belum diperiksa.", "Flagged names still to check: {n}."],
+  ["pendataan.mungkin_ganda.sisa", "{n} pasangan nama sama belum dipilih.", "Same-name pairs still needing a choice: {n}."],
+  ["pendataan.staf.selesai", "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.", "✓ Teachers or staff recorded at this school: {n}. Next: give their role in Roles & access."],
+  ["aktivasi.tunggu.jumlah", "{n} orang menunggu akun.", "People waiting for an account: {n}."],
+  ["aktivasi.tunggu.cocok", "{n} orang yang menunggu akun cocok dengan pencarian ini.", "People waiting for an account who match this search: {n}."],
+  ["pendataan.kode.gagal", "Kode itu tidak bisa dipakai. Pilih tiga huruf atau angka yang lain.", "That code can't be used. Choose another three letters or digits."],
+  ["aktivasi.galat.ditolak", "PINTAR menolak, dan tidak ada yang dibuat. Periksa data orang ini, atau minta Admin PINTAR. Muat ulang halaman ini untuk melihat daftar terbaru.", "PINTAR refused, and nothing was made. Check this person's details, or ask an Admin PINTAR. Reload this page to see the current list."],
+  ["aktivasi.galat.dipakai", "Alamat ini tidak bisa dipakai. Pakai alamat lain.", "This address can't be used. Use another address."],
+  ["aktivasi.staf.gagal.EMAIL_TERPAKAI", "Alamat ini tidak bisa dipakai. Pakai alamat lain.", "This address can't be used. Use another address."],
+  ["orang.email.gagal.EMAIL_TERPAKAI", "Alamat ini tidak bisa dipakai. Pakai alamat lain.", "This address can't be used. Use another address."],
+];
+
+/** the ID and EN text of a key in the dictionary source, or null */
+export function teksKunci(hle: string, kunci: string): { id: string; en: string } | null {
+  const m = new RegExp(`^\\s*"${kunci.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}": \\{ default: "((?:[^"\\\\]|\\\\.)*)", en: "((?:[^"\\\\]|\\\\.)*)" \\},?\\s*$`, "m").exec(hle);
+  return m ? { id: JSON.parse(`"${m[1]}"`), en: JSON.parse(`"${m[2]}"`) } : null;
+}
+
+export function periksaKataA(hle: string): string[] {
+  const m: string[] = [];
+  for (const [k, id, en] of HARAPAN_A) {
+    const t = teksKunci(hle, k);
+    if (!t) { m.push(`dictionary: S2B-U08a: the key «${k}» is not in the dictionary in the plain form`); continue; }
+    if (t.id !== id) m.push(`dictionary: S2B-U08a: «${k}» ID is «${t.id}», Daisy's is «${id}»`);
+    if (t.en !== en) m.push(`dictionary: S2B-U08a: «${k}» EN is «${t.en}», Daisy's is «${en}»`);
+  }
+  return m;
+}
+
+export const s2bBlokTests: SelfTest[] = [
+  {
+    id: "S2B-U01", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const render = muat(repoRoot, {}, NILAI);
+      for (const n of [1, 8, 9, 20]) {
+        const h = periksaDaftar(render({ entry: daftar(n), locale: "id", persona: "staff" }, ""), n);
+        c.expect(h.length === 0, h.join("; "));
+      }
+      const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/bukti/').replace(".map((row, i) => {", ".slice(0, 8).map((row, i) => {"); if (y === src) throw new Error("PLANT_MISSED: the list's map was not found"); return y; } }, NILAI);
+      tolak(c, "the old cut at eight, at nine rows", periksaDaftar(lama({ entry: daftar(9), locale: "id", persona: "staff" }, ""), 9), /draw 8 rows/);
+      const sumber = baca(repoRoot, NILAI);
+      c.expect(!/\.slice\(\s*0\s*,\s*8\s*\)/.test(sumber), "the source still cuts the list at eight");
+      return c.verdict("renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) to rendered markup with 1, 8, 9 and 20 objectives: every objective is drawn, none is cut (the leader's list had a cut at eight); plant: the old cut at eight is red at nine rows; and the source holds no slice(0, 8)");
+    },
+  },
+  {
+    id: "S2B-U08a", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const hle = baca(repoRoot, "src/lib/hle.ts");
+      const nyata = periksaKataA(hle);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      tolak(c, "an English count put before its noun again", periksaKataA(hle.replace("{n} orang menunggu akun.\", en: \"People waiting for an account: {n}.\"", "{n} orang menunggu akun.\", en: \"{n} people are waiting for an account.\"")), /aktivasi\.tunggu\.jumlah/);
+      tolak(c, "a key missing", periksaKataA(hle.replace('"aktivasi.galat.dipakai":', '"aktivasi.galat.dipakai_x":')), /aktivasi\.galat\.dipakai/);
+      return c.verdict("reads the dictionary source (src/lib/hle.ts): Daisy's 17 ARS2B keys (S2B-KATA-TABEL.md section A) are each in the dictionary with exactly her Indonesian and her English (the English counts agreement-free, the three «address already used» lines one neutral sentence, the two refusals naming no cause); plants: an English count back before its noun and a missing key are each red");
+    },
+  },
+];

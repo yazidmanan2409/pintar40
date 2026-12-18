@@ -37,7 +37,7 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
   if (Array.isArray(v)) {
     return (
       <ul className="pin-lap-baris">
-        {(v as Baris[]).slice(0, 8).map((row, i) => {
+        {(v as Baris[]).map((row, i) => {
           // D5: a row of sittings that recorded no Angkatan is named so; D6: a withheld mean reads «—», never 0
           if (typeof row.cohort_node_id === "string" || (row as { recorded?: boolean }).recorded === false) {
             return (

@@ -32,7 +32,8 @@ const KATA: Array<[string, string, string]> = [
     "People your school has recorded who cannot sign in yet. Choose how each one signs in: with email, or with a class card and PIN. For teachers and staff, give their role in Roles & access first, then activate them with email. PINTAR sends no email or message of any kind when the account is made."],
   ["aktivasi.kelas.arti", "Buat kartu kelas untuk semua murid di satu kelas yang belum punya akun, dengan sekali tekan. Setiap kartu tetap dibuat dan dicatat untuk muridnya masing-masing.",
     "Make class cards for every student in one class who has no account yet, with one press. Each card is still made and recorded for its own student."],
-  ["aktivasi.kelas.banyak.staf", "{n} guru atau staf", "{n} teachers or staff"],
+  // RESTATED, S2b (Daisy's S2B-KATA-TABEL.md section A, 18 Dec): the English count reads agreement-free, the number after its label. Old EN: «{n} teachers or staff». The Indonesian is unchanged.
+  ["aktivasi.kelas.banyak.staf", "{n} guru atau staf", "teachers or staff ({n})"],
   ["config.menunggu.alasan.kartu", "murid: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus.",
     "students: make class cards in Aktivasi, for one class or several at once."],
   ["config.menunggu.alasan.email", "guru dan staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.",
@@ -45,7 +46,8 @@ const KATA: Array<[string, string, string]> = [
   ["pendataan.staf.sebelum", "Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses.",
     "These people are recorded without a class and without a role. You give their role afterwards in Roles & access."],
   ["pendataan.staf.selesai", "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.",
-    "✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access."],
+  // RESTATED, S2b (Daisy's S2B-KATA-TABEL.md section A, 18 Dec): the English count reads agreement-free, the number after its label. Old EN: «✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access.». The Indonesian is unchanged.
+    "✓ Teachers or staff recorded at this school: {n}. Next: give their role in Roles & access."],
   ["aktivasi.staf.tanpa_peran", "{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.",
     "{nama} · teacher or staff · no role yet. The account can be activated with email now; the role is given in Roles & access."],
   // RESTATED, Daisy (10:30Z): the staff row reuses aktivasi.dengan_surel («Activate with email»); no aktivasi.staf.aktifkan

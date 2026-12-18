@@ -10018,6 +10018,16 @@
       "id": "D2-K02",
       "runner": "static",
       "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: it draws no count line of its own (the key menunggu.pimpinan.keputusan is the card row's text, once); a plant (a retired key back) is red"
+    },
+    {
+      "id": "S2B-U01",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 1), selftest/s2b-blok.test.ts renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) to rendered markup with 1, 8, 9 and 20 objectives: every objective is drawn and none is cut; plant: the old cut at eight is red at nine rows; and the source holds no slice(0, 8)."
+    },
+    {
+      "id": "S2B-U08a",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3 and U08; Daisy's S2B-KATA-TABEL.md section A), selftest/s2b-blok.test.ts reads the dictionary source (src/lib/hle.ts): the 17 ARS2B keys are each in the dictionary with exactly Daisy's Indonesian and English; plants: an English count back before its noun and a missing key are each red."
     }
   ]
 }

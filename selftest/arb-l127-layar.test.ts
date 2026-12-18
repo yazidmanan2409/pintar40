@@ -46,7 +46,8 @@ const KATA: Array<[string, string, string]> = [
   ["pendataan.mungkin_ganda.berbeda", "Dua orang berbeda", "Two different people"],
   ["pendataan.mungkin_ganda.sama", "Orang yang sama: hapus baris {b}", "The same person: remove row {b}"],
   ["pendataan.mungkin_ganda.dicatat", "Pilihan ini dicatat.", "This choice is recorded."],
-  ["pendataan.mungkin_ganda.sisa", "{n} pasangan nama sama belum dipilih.", "{n} same-name pairs still need a choice."],
+  // RESTATED, S2b (Daisy's S2B-KATA-TABEL.md section A, 18 Dec): the English count reads agreement-free, the number after its label. Old EN: «{n} same-name pairs still need a choice.». The Indonesian is unchanged.
+  ["pendataan.mungkin_ganda.sisa", "{n} pasangan nama sama belum dipilih.", "Same-name pairs still needing a choice: {n}."],
   ["pendataan.mungkin_ganda.dikonfirmasi", "· dikonfirmasi berbeda", "· confirmed different"],
   ["pendataan.masalah.nis_terpakai", "Baris {a}: NIS {nis} sudah tercatat di sekolah ini. Satu NIS untuk satu murid: bila orangnya memang sudah tercatat, hapus baris ini; bila belum, perbaiki NIS-nya.",
     "Row {a}: NIS {nis} is already recorded at this school. One NIS per student: if this person is already recorded, remove the row; if not, correct the NIS."],
