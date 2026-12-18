@@ -1381,9 +1381,12 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         data("kelas", kelas.map((k) => ({ ...k, teks: k.teks.slice(0, 1200) })));
         const tanpaNama = (k) => k.teks.split(k.h1).join("").replace(/\d+/g, "#");
         const pola = new Map(); for (const k of kelas) { const kk = k.ditahan.join(" | ") || "(none)"; pola.set(kk, (pola.get(kk) ?? 0) + 1); }
-        const hitung = kelas.map((k) => ({ h1: k.h1, ditahan: k.ditahan, ada_angka_peserta: /(Sekarang|Now)\s+\d+\s+(murid|students)|\d+\s+(murid|students)[;,]?\s+(perlu|needs)/i.test(k.teks) }));
+        const KELASNAMA = /^\d+[A-Z]\b/;
+        const kartuMurid = (k) => { const m = k.teks.match(/\bMurid\b(.*?)(Capaian kompetensi|Capaian)/s) ?? k.teks.match(/\bStudents\b(.*?)(Competency|Competence|Achievement)/s); return m ? m[1].replace(k.h1, "<K>").replace(/\s+/g, " ").trim() : null; };
+        const hitung = kelas.map((k) => ({ h1: k.h1, ditahan: k.ditahan, kelas: KELASNAMA.test(k.h1), kartu_murid: kartuMurid(k)?.slice(0, 160) ?? null, ada_angka_peserta: KELASNAMA.test(k.h1) && /(Sekarang|Now|So far)\s+\d+\s+(murid|students)|\d+\s+(murid|students)[;,]?\s+(perlu|needs)|di kelas ini|in this class/i.test(k.teks) }));
+        const kartuKelas = hitung.filter((x) => x.kelas).map((x) => x.kartu_murid); const kartuSama = new Set(kartuKelas).size <= 1;
         const beda = [...new Set(kelas.flatMap((k) => k.ditahan))];
-        P.nyatakan("S2BM-KELAS-" + pers, "class views: withheld lines identical for every class, no participant count (" + kelas.length + " class pages read)", kelas.length > 0 && beda.length <= 1 && hitung.every((x) => !x.ada_angka_peserta), { kelas: hitung, ragam_kalimat_tertahan: beda });
+        P.nyatakan("S2BM-KELAS-" + pers, "class views: withheld lines identical for every class, no participant count (" + kelas.length + " class pages read)", kelas.length > 0 && beda.length <= 1 && hitung.every((x) => !x.ada_angka_peserta) && kartuSama, { kelas: hitung, ragam_kalimat_tertahan: beda, kartu_murid_sama_di_semua_kelas: kartuSama });
       });
     }
     await keluar(j).catch(() => {}); globalThis.__pilihAkhir = false; await masuk(j, "w18.dekan", tunggu);
