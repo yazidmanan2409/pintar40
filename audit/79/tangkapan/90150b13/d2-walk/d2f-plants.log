@@ -1,0 +1,9 @@
+red as expected  B01-lebar → D1-B01: row-link: D1-B01, the page is 672 px wide in a 320 px window at 320, needs no horizontal scroll
+red as expected  B02-tinggi → D1-B02: row-link: D1-B02, 32 px tall by 256 wide («satu-0»), needs 44 by 44 (9 of 13 below)
+red as expected  B03-cincin → D1-B03: row-link: D1-B03, the focus ring is cut by «galeri-daftar» (offset 6 px, 2 px thick)
+red as expected  B04-jangkar → D1-B04: section: D1-B04, the heading of «a» lands at 0 px, under the sticky header that ends at 56 px at 320
+red as expected  B05-chevron → D1-B05: row-link: D1-B05 (forced colours), 9 of 9 chevrons are not drawn (display, size or stroke lost)
+red as expected  B07-tengah → D1-B07: row-link: D1-B07, the chevron of «satu-0» is 86.1 px from the row's inner right edge at 320, needs it at the edge (9 of 9 rows off; distances 86.1, 48, -560.5, -356, 57.3)
+red as expected  B08-cetak → D1-B08: row-link: D1-B08, the administrator's card is not drawn in print (display none)
+blok: plants: 7 of 7 red as expected
+plants rc=0
