@@ -40,3 +40,22 @@ State after S1 closed. `main` = `1dbd41446` (S1 merged as PR #93, main CI 19/19)
 6. Carried from S2a, not blocking: the person picker cap of 50 was code-read only; the platform-wide transfer form was not walked.
 
 **Reporting under the owner's eco mode:** messages to Bob only for blockers or a final pin he asks for; results go to Second Eye and Sharon directly. No scheduled action of mine is pending (all were one-shots that have fired).
+
+---
+
+## Update, 18 Dec 13:00Z (supersedes the open list above where they differ)
+
+**Merged since the 17 Dec update:** S2a (main `05773d26`), D1 (PR #116, final pin at `2bde2ad3`), D2 (PR #120, final pin at `90150b13`). **S2b-r1** (PR #133): words and §2 FINAL PASS sent to Bob and Sharon at `66bb8022165200e7580e379a49c5a609100547b0` (Z-UX walk PASS, head unchanged); merge is Bob's. Words: 24 keys SAMA, 21 keys retired against main; join rule for a withheld row (`sambungFrasa`: one space after a name ending in . ! ? …, else «. »); the hidden section word is the existing key `laporan.bagian`.
+
+**Words records on `lane-daisy-k1-prep` (docs only):** `S2B-KATA-TABEL.md` (S2b), `alat/ard2-harapan.json` (D2, 11 keys), `alat/ars2b-harapan.json`, `S3A-KATA.md` with `alat/ars3a-harapan.json` (S3a, 11 keys, head `c2b659896`). Scratch checks: the combined S2b file was built from `ars2b-harapan.json` plus the section B/C keys; recreate from `S2B-KATA-TABEL.md` if needed.
+
+**Open, in order**
+1. **S3a** (spec `claude/s3a-spec` at `4119ab36f`; Pete asked for words, sent to Pete and Second Eye): pre-check every candidate sha against `ars3a-harapan.json`; final pin after Z-UX's walk at counts 1, 5 and 25 in ID and EN (PD class with no headline, a class with 0 students, two open assessments, a leader reading the same report seeing none of it). Check Pete's answer on whether `mengajar.bukti.intro` matches the page.
+2. **Small later unit, carried from S2b:** the school-wide Murid card with no sitting does not name the school on class pages; suggest «di sekolah ini» in that state (new key text, ID and EN, its own unit).
+3. S3b (learner and certificate pages: tally `hasil.tepat_dari`, attempt line, pass-condition text `hasil.syarat.*`), then S4; all words in `BLOK-DAISY.md` §A to §O and `alat/blok-harapan.json`.
+4. Carry 19 (the «kode rujukan» promise on a real database failure of the close; own unit with the logging inventory), L1 (pre-check only if text changes), G3a/G3b/G3c/G4 units, carry list, the M1 residual notice wording if ever built.
+5. Carried from S2a, not blocking: person picker cap of 50 code-read only; platform-wide transfer form not walked. From D2: kesempatan and tanpa-kelas rows and the card on `/studio/integritas` not reachable in the walk world (covered by `D2-U06`).
+
+**Working rules as before** (revision discipline, words first, pre-check every candidate sha before CI, final pin after Z-UX's walk of the exact sha, head unchanged start to end; eco mode: Bob only for PASS, blocker or decision). Pronouns: they/them unless stated. I add no attribution lines and no platform identifiers to the repository.
+
+**Owner's instruction 18 Dec:** usage at 97%; keep working until 21:00 Jakarta time (14:00Z), find a good pause point, save. Pause point reached when S3a words are with Pete and Second Eye.
