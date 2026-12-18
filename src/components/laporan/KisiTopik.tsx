@@ -1,5 +1,5 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
-import { kalimatJumlah, type Envelope } from "@/components/bukti";
+import type { Envelope } from "@/components/bukti";
 import { nilaiMetrik } from "@/lib/nilai-metrik";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
@@ -143,7 +143,8 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                         {punya && typeof k.target === "number"
                           ? <small>{isi(s("laporan.komposisi.target"), { p: format.percent(k.target, locale) })}</small> : null}
                         {/* KESETIAAN #13: a class without enough evidence says so once, here; its cells are «—» */}
-                        {!punya ? <small data-kisi-belum="">{(k.topik && kalimatJumlah(k.topik, locale, "staff")) || s("laporan.kisi.belum")}</small> : null}
+                        {/* S2b (Pete, row 4): a leader's class view carries no count: the phrase alone, the same for nobody sat and too few */}
+                        {!punya ? <small data-kisi-belum="">{s("laporan.belum_dapat_disimpulkan")}</small> : null}
                       </th>
                     );
                   })}
@@ -195,7 +196,7 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                         punya && typeof pop?.assessed === "number" && typeof pop?.placed === "number"
                           ? isi(s("laporan.kisi.dasar"), { n: format.number(pop.assessed, locale), m: format.number(pop.placed, locale) }) : null,
                         punya && typeof k.target === "number" ? isi(s("laporan.komposisi.target"), { p: format.percent(k.target, locale) }) : null,
-                        !punya ? (k.topik && kalimatJumlah(k.topik, locale, "staff")) || s("laporan.kisi.belum") : null,
+                        !punya ? s("laporan.belum_dapat_disimpulkan") : null,
                       ].filter(Boolean).join(" · ")}
                     </dd>
                   </div>

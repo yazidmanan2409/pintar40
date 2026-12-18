@@ -34,10 +34,15 @@ export default function BelumDapat({ entries, locale = "id", persona = "staff" }
       <ul className="pin-lap-baris">
         {baris.map((e, i) => (
           <li key={e.metric_id ?? i} data-baris-tujuan="" data-belum-dapat="">
-            <span>{`${labelMetrik(e, persona, locale)}. ${s("laporan.belum_dapat_disimpulkan")}`}</span>
+            <span>{`${tanpaTitik(labelMetrik(e, persona, locale))}. ${s("laporan.belum_dapat_disimpulkan")}`}</span>
           </li>
         ))}
       </ul>
     </div>
   );
+}
+
+/** S2b (W1): a name that already ends with a full stop is joined to the phrase with one stop, never two. */
+export function tanpaTitik(nama: string): string {
+  return nama.replace(/\.+\s*$/, "");
 }

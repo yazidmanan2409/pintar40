@@ -192,7 +192,7 @@ export const d78Tests: SelfTest[] = [
         && /wajib === 0 \? "tidak_ada" : "ok"/.test(hasil) && /review\.length === 0 \? null/.test(hasil) && /hasil\.safety\.tidak_ada/.test(hasil),
         "the chapter result can say «Semua soal penting sudah dijawab dengan tepat» over a check with no required question, or over unread items");
       const pim = kode(baca(ctx.repoRoot, "src/app/pimpinan/page.tsx"));
-      c.expect(/const ada = bk\.filter\(\(e\) => e\.status === "ok" && e\.metric_id !== "class\.participants"\);/.test(pim) && /pimpinan\.kelas\.bukti_saja/.test(pim),
+      c.expect(/const ada = bk\.filter\(\(e\) => e\.status === "ok" && e\.metric_id !== "class\.participants"\);/.test(pim) && /laporan\.belum_dapat_disimpulkan/.test(pim), // RESTATED, S2b (Pete, row 4): old «pimpinan.kelas.bukti_saja» («Sudah ada yang mengerjakan; angkanya belum dapat ditampilkan»), new the phrase alone: a class with only its headcount is not «Ada angka» and says what zero sittings says
         "Pimpinan says «Ada angka» for a class whose only figure is its headcount");
       const css = baca(ctx.repoRoot, "src/app/experience.css");
       c.expect(/a\.pin-tautan \{ display: inline-flex; align-items: center; column-gap: var\(--space-1\); \}/.test(css), "a count-and-link loses its space («1murid»), or wraps its count onto a line of its own");

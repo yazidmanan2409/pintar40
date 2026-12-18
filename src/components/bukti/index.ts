@@ -6,4 +6,4 @@ export { default as BarisLingkup, type Lingkup } from "./BarisLingkup";
 export { default as KeadaanHariIni, keadaanHariIni, type AsesmenKelas } from "./KeadaanHariIni";
 export { labelMetrik } from "./label";
 export type { Envelope, BuktiProps, Populasi } from "./types";
-export { default as BelumDapat, tertahanBelumCukup } from "./BelumDapat";
+export { default as BelumDapat, tertahanBelumCukup, tanpaTitik } from "./BelumDapat";

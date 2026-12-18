@@ -278,14 +278,13 @@ export default async function Pimpinan({
                 // Daisy (9 Nov): «Ada angka» means a performance figure is shown. «Peserta» is a headcount, so a class whose
                 // only «ok» is that count has evidence but no figure yet, which is what the grid beside it says too
                 const ada = bk.filter((e) => e.status === "ok" && e.metric_id !== "class.participants");
-                const adaBukti = bk.some((e) => (e.status === "ok" && e.metric_id === "class.participants" && Number(e.value) > 0)
-                  || (e.status === "below_minimum" && Number(e.have) > 0));
                 return (
                   <details key={kelas.id} className="pin-kelas-bukti">
                     <summary>
                       <span className="pin-kelas-nama">{kelas.nama}</span>
                       <span className="pin-kelas-tanda">
-                        {s(bk.length === 0 ? "laporan.metrik.bukan_untuk_anda" : ada.length > 0 ? "pimpinan.kelas.ada" : adaBukti ? "pimpinan.kelas.bukti_saja" : "pimpinan.kelas.belum")}
+                        {/* S2b (Pete, row 4): zero sittings and below the minimum are the same cell for a leader: the phrase alone */}
+                        {s(bk.length === 0 ? "laporan.metrik.bukan_untuk_anda" : ada.length > 0 ? "pimpinan.kelas.ada" : "laporan.belum_dapat_disimpulkan")}
                       </span>
                       <Ikon nama="chevron-down" kelas="pin-chevron" />
                     </summary>

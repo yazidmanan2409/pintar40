@@ -811,7 +811,8 @@ export const b5aTests: SelfTest[] = [
         c.expect(/>7A<[\s\S]*>7B<[\s\S]*>7C<[\s\S]*>7D<[\s\S]*>7E</.test(html) && !/>7F</.test(html), "the columns are not the classes the reader may see");
         // KESETIAAN #13: a class without enough evidence says so once, in its header («Sekarang 2 murid; perlu 5.»), no target there, «—» in its cells
         const kepala7e = html.slice(html.indexOf('data-kisi-kelas="7e"'), html.indexOf("</th>", html.indexOf('data-kisi-kelas="7e"')));
-        c.expect(/data-kisi-belum="">Sekarang 2 murid; perlu 5\.</.test(kepala7e) && !/Target/.test(kepala7e) && !/Belum cukup bukti/.test(teks),
+        // RESTATED, S2b (Pete, row 4; Z-UX S2B-Q1): old «Sekarang 2 murid; perlu 5.» (a count on a leader's class view), new the phrase alone «Belum dapat disimpulkan.»; still once, in the header, no target, «—» in the cells
+        c.expect(/data-kisi-belum="">Belum dapat disimpulkan\.</.test(kepala7e) && !/Target/.test(kepala7e) && !/Belum cukup bukti/.test(teks),
           `a class without enough evidence is not said once in its header: ${kepala7e.slice(0, 200)}`);
         // KESETIAAN #14: the class's base under its name, and the Kenaikan row at the foot
         c.expect(/data-kisi-dasar="">29 dari 32 murid</.test(html) && /<tfoot><tr data-kisi-kenaikan=""><th scope="row">Kenaikan<\/th><td><b>\+20 poin<\/b><\/td>/.test(html),

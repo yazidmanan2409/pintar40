@@ -1,6 +1,7 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { nilaiIsi, nilaiMetrik, urutkanPita } from "@/lib/nilai-metrik";
 import type { Envelope } from "./types";
+import { tanpaTitik } from "./BelumDapat";
 import PopulasiKelas from "./PopulasiKelas";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 import { isi } from "@/lib/isi";
@@ -47,7 +48,7 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
           if (persona === "staff" && (tertahanTujuan || tertahanAngkatan)) {
             return (
               <li key={i} data-baris-tujuan="" data-belum-dapat="">
-                <span>{`${nama}. ${s("laporan.belum_dapat_disimpulkan")}`}</span>
+                <span>{`${tanpaTitik(nama)}. ${s("laporan.belum_dapat_disimpulkan")}`}</span>
               </li>
             );
           }

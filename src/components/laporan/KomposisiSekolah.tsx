@@ -1,6 +1,6 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { nilaiMetrik } from "@/lib/nilai-metrik";
-import { kalimatJumlah, labelMetrik, type Envelope } from "@/components/bukti";
+import { kalimatJumlah, labelMetrik, tanpaTitik, type Envelope } from "@/components/bukti";
 import { kunciMuncul } from "@/components/bukti/muncul";
 import NilaiLaporan from "@/components/bukti/NilaiLaporan";
 import Bagian from "@/components/blok/Bagian";
@@ -276,7 +276,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
               {(kohort.value as Angkatan[]).filter((r) => typeof r.mean_mastery !== "number").map((r, i) => (
                 <p key={r.cohort_node_id ?? `x${i}`} className="pin-lk-arti" data-lk-tertahan="">
                   {/* S2b (Pete, R-priv-1): the phrase alone, the same for every cause, so too few, a class too small and a learner who moved cannot be told apart */}
-                  {`${r.cohort_node_id ? (tempat[r.cohort_node_id] || "—") : s("laporan.sekolah.angkatan_tak_tercatat")}. ${s("laporan.belum_dapat_disimpulkan")}`}
+                  {`${tanpaTitik(r.cohort_node_id ? (tempat[r.cohort_node_id] || "—") : s("laporan.sekolah.angkatan_tak_tercatat"))}. ${s("laporan.belum_dapat_disimpulkan")}`}
                 </p>
               ))}
             </>

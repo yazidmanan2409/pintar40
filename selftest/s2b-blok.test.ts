@@ -281,6 +281,10 @@ export const s2bBlokTests: SelfTest[] = [
         const h = periksaTertahan(render({ entry: campur(jenis), locale: "id", persona: "staff", tempat }, ""), jenis);
         c.expect(h.length === 0, h.join("; "));
       }
+      // S2B-W1 (Z-UX): an objective name that already ends with a full stop reads with ONE stop before the phrase, never two
+      const bertitik = { status: "ok", metric_id: "school.mastery_by_domain", value: [{ competency: "Menyelesaikan persamaan linear satu variabel.", mean_score: null, learners: 2, needed: 5, withheld: "learners" }] };
+      const tt = render({ entry: bertitik, locale: "id", persona: "staff", tempat }, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      c.expect(/variabel\. Belum dapat disimpulkan\./.test(tt) && !/\.\./.test(tt), `a name ending with a full stop reads with two stops or without the phrase: «${tt.trim().slice(0, 160)}»`);
       // the educator's own class report keeps its progress line (Pete's spec row 2): the same row still carries its learners for an educator
       const guru = render({ entry: campur("kompetensi"), locale: "id", persona: "educator", tempat }, "").replace(/<[^>]+>/g, " ");
       c.expect(/\b4 murid/.test(guru), `the educator's own row lost her progress line: «${guru.trim().slice(0, 200)}»`);
@@ -403,7 +407,7 @@ export const s2bBlokTests: SelfTest[] = [
       // plants, one per cause: the old cause-dependent sentence drawn again for that cause is caught (the three renderings differ)
       for (const sebab of ["learners", "class", "moved"]) {
         const lama = muat(repoRoot, { primitif: (src) => {
-          const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace(/\{`\$\{r\.cohort_node_id[^`]*`\}/, `{r.withheld === "${sebab}" ? "sebab: ${sebab}" : "x"}`);
+          const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace(/\{`\$\{tanpaTitik\(r\.cohort_node_id[^`]*`\}/, `{r.withheld === "${sebab}" ? "sebab: ${sebab}" : "x"}`);
           if (y === src) throw new Error("PLANT_MISSED: the cohort line was not found");
           return y;
         } }, SEK);
@@ -411,6 +415,48 @@ export const s2bBlokTests: SelfTest[] = [
         c.expect(!(h[0] === h[1] && h[1] === h[2]), `plant not caught: a cause-dependent cohort line for «${sebab}» renders identically`);
       }
       return c.verdict("renders the real school summary (src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) for a withheld cohort row under each cause (too few learners, a class too small, a learner who moved), ID and EN: the three renderings are byte-identical, each reads «{name}. Belum dapat disimpulkan.» (EN «Not enough evidence to say yet.») and none says a cause or a threshold, so the causes cannot be told apart on a leader's surface");
+    },
+  },
+  {
+    id: "S2B-U10", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const KISI = "src/components/laporan/KisiTopik.tsx";
+      const render = muat(repoRoot, {}, KISI);
+      const kolom = (have: number) => [{ id: "k1", nama: "Kelas 5A", topik: { status: "below_minimum", readiness: "INSUFFICIENT_EVIDENCE", metric_id: "class.topic_mastery", label_key: "metrik.topik.label", have, needed: 5 }, target: 0.7, populasi: null, kenaikan: null }];
+      const teks = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&#?\w+;/g, "'").replace(/\s+/g, " ").trim();
+      for (const bahasa of ["id", "en"]) {
+        const hasil = [0, 1, 3].map((n) => render({ kolom: kolom(n), locale: bahasa, huruf: "A" }, ""));
+        c.expect(hasil[0] === hasil[1] && hasil[1] === hasil[2], `the topic grid's class header differs by how many learners sat (0, 1, 3) (${bahasa})`);
+        const t = teks(hasil[1]!);
+        c.expect(!/\d/.test(t.replace(/Kelas 5A/g, "")) , `the topic grid prints a count for a withheld class (${bahasa}): «${t.slice(0, 200)}»`);
+        c.expect(/(Belum dapat disimpulkan\.|Not enough evidence to say yet\.)/.test(t), `the withheld class is not said as the phrase (${bahasa}): «${t.slice(0, 200)}»`);
+      }
+      // the per-class section of /pimpinan: zero sittings and below-threshold are the same cell for a leader (Pete's application of row 4)
+      const hal = baca(repoRoot, "src/app/pimpinan/page.tsx").replace(/\/\*[\s\S]*?\*\//g, "");
+      c.expect(!/pimpinan\.kelas\.bukti_saja|pimpinan\.kelas\.belum\b/.test(hal) && /pimpinan\.kelas\.ada/.test(hal) && /laporan\.belum_dapat_disimpulkan/.test(hal),
+        "the per-class section still tells «nobody sat» from «below the minimum» (pimpinan.kelas.belum / bukti_saja), or does not say the phrase");
+      return c.verdict("renders the real topic grid (src/components/laporan/KisiTopik.tsx, compiled and run in a child process) for a withheld class where 0, 1 and 3 learners sat, ID and EN: the three renderings are byte-identical, hold no number, and say the phrase alone; and reads the source of /pimpinan: the «Per kelas» section does not tell zero sittings from below the minimum (the two retired status keys are not drawn), it says the phrase");
+    },
+  },
+  {
+    id: "S2B-U11", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const BAG = "src/components/blok/Bagian.tsx";
+      // what a screen reader reads of the eyebrow: the text outside every aria-hidden element
+      const dibaca = (h: string) => h.replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const render = muat(repoRoot, {}, BAG);
+      for (const [bahasa, kata] of [["id", "Bagian"], ["en", "Section"]] as const) {
+        const h = render({ id: "x", tingkat: 2, huruf: "A", kataHuruf: kata, judul: "Judul" }, "");
+        c.expect(dibaca(h).startsWith(`${kata} A`), `a lettered section does not read «${kata} A» (${bahasa}): «${dibaca(h)}»`);
+        c.expect(/<span class="pin-bagian-huruf" aria-hidden="true">A<\/span>/.test(h), `the visible letter badge is not decoration (${bahasa}): the letter would be read twice`);
+      }
+      // plants: the letter only in an aria-hidden badge (the read-aloud text gone) reads nothing of it
+      const lama = muat(repoRoot, { primitif: (src) => { const y = src.replace(/\{huruf && kataHuruf \? <span className="pin-sr">\{huruf\}<\/span> : null\}/, "").replace(/\{huruf && kataHuruf \? <span className="pin-sr">\{kataHuruf\} <\/span> : null\}/, ""); if (y === src) throw new Error("PLANT_MISSED: the read-aloud text was not found"); return y; } }, BAG);
+      const tanam = dibaca(lama({ id: "x", tingkat: 2, huruf: "A", kataHuruf: "Bagian", judul: "Judul" }, ""));
+      c.expect(!tanam.startsWith("Bagian A"), "plant not caught: a letter in an aria-hidden badge alone still reads «Bagian A»");
+      return c.verdict("renders the real section primitive (src/components/blok/Bagian.tsx, compiled and run in a child process) with a letter, ID and EN: the section reads «Bagian A» / «Section A» to a screen reader (the word and the letter in screen-reader-only text) while the visible badge stays aria-hidden so it is not read twice; plant: the primitive with the read-aloud text removed (a letter in an aria-hidden badge alone) reads no letter");
     },
   },
   {

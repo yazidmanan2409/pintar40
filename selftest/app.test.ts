@@ -2779,7 +2779,8 @@ export const appTests: SelfTest[] = [
         const sec = x.slice(i, x.indexOf("</section>", i));
         // (D-138 step 4: the Disclosure's chevron icon follows the tag, hidden from readers)
         const ringkas = [...sec.matchAll(/<summary><span class="pin-kelas-nama">([^<]+)<\/span><span class="pin-kelas-tanda">([^<]+)<\/span>(?:<svg class="pin-ikon pin-chevron"[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>)?<\/summary>/g)];
-        const tanda = new Set(["pimpinan.kelas.ada", "pimpinan.kelas.belum", "laporan.metrik.bukan_untuk_anda"].map((k) => t(k as HleEvent, "staff")));
+        // RESTATED, S2b (Pete, row 4; Z-UX S2B-Q1): old «pimpinan.kelas.belum» («Belum ada angka»), new the phrase «Belum dapat disimpulkan.»: for a leader zero sittings and below the minimum are one cell; «pimpinan.kelas.bukti_saja» was never in this set
+        const tanda = new Set(["pimpinan.kelas.ada", "laporan.belum_dapat_disimpulkan", "laporan.metrik.bukan_untuk_anda"].map((k) => t(k as HleEvent, "staff")));
         c.expect(ringkas.length > 0 || visibleText(sec).includes(t("pimpinan.kelas.kosong", "staff")), `${peran}: the section neither lists a class nor says there is none`);
         c.expect(ringkas.every((m) => tanda.has(m[2].replace(/&#x27;/g, "'"))), `${peran}: a class is summarised as ${ringkas.map((m) => m[2]).join(", ")}`);
 
