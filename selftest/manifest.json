@@ -10048,6 +10048,16 @@
       "id": "S2B-U04b",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3), selftest/s2b-blok.test.ts reads the source of the leader's pages (/pimpinan, which draws the school's figures and each class's, and /pimpinan/[simpul]): their figures withheld for too few go through the one block (BelumDapat), the other absence cards stay cards and none of the not-enough-yet cards is drawn beside the block; plants: each page back to one card per absence is red."
+    },
+    {
+      "id": "S2B-U05",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 4 and U05, byte identity; Sharon's build condition on the class report entry), selftest/s2b-blok.test.ts renders the real class report (src/components/laporan/KomposisiKelas.tsx, compiled and run in a child process) for a leader reader with every figure withheld: the render for a class where nobody sat is byte-identical to the render where one learner sat, and the render for the moved-learner cause is byte-identical to the small-class cause, in Indonesian and English, and no count of learners is drawn; the educator's own report keeps her progress line."
+    },
+    {
+      "id": "S2B-U05b",
+      "runner": "static",
+      "proves": "AR-79 S2b (Sharon's build condition on the class report entry, the dari=pimpinan case), selftest/s2b-blok.test.ts reads the source of the class report entry (src/app/edukator/ringkasan/page.tsx): the reader's persona is decided by the reader's own relation to the class (they teach it), never by the dari=pimpinan parameter, so a leader arriving from the leader's page gets the leader's view; plant: the persona decided by the dari parameter is red."
     }
   ]
 }

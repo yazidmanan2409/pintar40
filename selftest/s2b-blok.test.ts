@@ -148,6 +148,35 @@ export function periksaHalaman(nama: string, src: string): string[] {
   return m;
 }
 
+const KELAS = "src/components/laporan/KomposisiKelas.tsx";
+
+/** a leader's class view with every figure withheld for too few: n learners sat, and the cause named by `sebab` on the topic row */
+export function kelasTertahan(n: number, sebab: "learners" | "class" | "moved") {
+  const topik = { status: "ok", metric_id: "class.topic_mastery", label_key: "metrik.topik.label", sample: n,
+    value: [{ objective_id: "o1", competency: "Pecahan senilai", title: null, mean_score: null, learners: n, needed: 5, withheld: sebab }] };
+  const naik = { status: "below_minimum", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", have: n, needed: 5 };
+  const pita = { status: "below_minimum", metric_id: "class.readiness_distribution", label_key: "metrik.kesiapan.label", have: n, needed: 5, population: { placed: 20, assessed: n, not_yet: 20 - n } };
+  return [topik, naik, pita];
+}
+const BAB = (n: number) => ({ status: "ok", metric_id: "class.chapter_mastery", label_key: "metrik.bab.label", sample: n, value: [{ plp_release_id: "r1", chapter: "Bab Satu", learners: n, needed: 5, mean_mastery: null }] });
+
+export function periksaKelas(a: string, b: string, nama: string): string[] {
+  const m: string[] = [];
+  if (a !== b) m.push(`class view: S2B-U05: ${nama}: the two renders differ (a leader could tell them apart)`);
+  const teks = a.replace(/<[^>]+>/g, " ");
+  if (/\d+ murid|perlu \d|needed|so far/i.test(teks)) m.push(`class view: S2B-U05: ${nama}: a count of learners is drawn: «${teks.replace(/\s+/g, " ").slice(0, 200)}»`);
+  return m;
+}
+
+/** the class report decides the reader's persona by the reader's relation to the class, never by the dari (from where) parameter */
+export function periksaPersona(src: string): string[] {
+  const m: string[] = [];
+  const k = /const untuk: Persona = ([^;]*);/.exec(src)?.[1] ?? "";
+  if (!/tujuan === "MENGAJAR"/.test(k)) m.push("page: S2B-U05b: the persona is not decided by the reader's relation to the class (tujuan === MENGAJAR)");
+  if (/\bdari\b|\basal\b/.test(k)) m.push("page: S2B-U05b: the persona is decided by the from-where parameter");
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -236,6 +265,41 @@ export const s2bBlokTests: SelfTest[] = [
         tolak(c, `${h} back to one card per absence`, periksaHalaman(h, src.replaceAll("<BelumDapat", "<Div").replaceAll("!tertahanBelumCukup(e)", "true")), /does not draw|still draws/);
       }
       return c.verdict("reads the source of the leader's pages (/pimpinan, which draws the school's figures and each class's, and /pimpinan/[simpul]): their figures withheld for too few go through the one block (BelumDapat), the other absence cards stay cards and none of the «not enough yet» cards is drawn beside the block; plants: each page back to one card per absence is red");
+    },
+  },
+  {
+    id: "S2B-U05", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const render = muat(repoRoot, {}, KELAS);
+      const p = (n: number, sebab: "learners" | "class" | "moved") => ({ entries: kelasTertahan(n, sebab), perBab: BAB(n), locale: "id", persona: "staff", jenis: "LEARNER", namaKelas: "5C", buktiHref: null, target: 0.7, titik: null, awalAkhir: null });
+      for (const bahasa of ["id", "en"]) {
+        const q = (n: number, sebab: "learners" | "class" | "moved") => ({ ...p(n, sebab), locale: bahasa });
+        // (a) no evidence against ONE learner's evidence; (b) the moved-learner cause against the small-class cause
+        const a0 = periksaKelas(render(q(0, "learners"), ""), render(q(1, "learners"), ""), `nobody sat against one learner (${bahasa})`);
+        c.expect(a0.length === 0, a0.join("; "));
+        const b0 = periksaKelas(render(q(1, "moved"), ""), render(q(1, "class"), ""), `the moved-learner cause against the small-class cause (${bahasa})`);
+        c.expect(b0.length === 0, b0.join("; "));
+      }
+      // the plant: the leader treated as the educator (the page's reader check undone) tells «nobody» from «one learner» again
+      const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace('const pemimpin = untuk === "staff";', "const pemimpin = false;"); if (!y.includes("const pemimpin = false;")) throw new Error("PLANT_MISSED: the leader's switch was not found"); return y; } }, KELAS);
+      const tanam = periksaKelas(lama(p(0, "learners"), ""), lama(p(1, "learners"), ""), "the plant");
+      c.expect(tanam.length > 0, "plant not caught: the leader read as the educator renders nobody-sat and one-learner identically");
+      // the educator's own class report keeps her progress line (the same data, persona educator, still says how many sat)
+      const guru = render({ ...p(1, "learners"), persona: "educator" }, "").replace(/<[^>]+>/g, " ");
+      c.expect(/\b1 murid/.test(guru) || /Sekarang 1 murid/.test(guru), `the educator's own report lost her progress line: «${guru.replace(/\s+/g, " ").slice(0, 200)}»`);
+      return c.verdict("renders the real class report (src/components/laporan/KomposisiKelas.tsx, compiled and run in a child process) for a leader reader (persona staff, the reader's relation to the class, as /edukator/ringkasan decides it, never the dari=pimpinan parameter) with every figure withheld: the render for a class where nobody sat is byte-identical to the render for a class where ONE learner sat, and the render for the moved-learner cause is byte-identical to the small-class cause, in Indonesian and English, and no count of learners is drawn; the educator's own report keeps her progress line");
+    },
+  },
+  {
+    id: "S2B-U05b", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const src = baca(repoRoot, "src/app/edukator/ringkasan/page.tsx");
+      const nyata = periksaPersona(src);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      tolak(c, "the persona decided by the dari parameter", periksaPersona(src.replace(/const untuk: Persona = [^;]*;/, 'const untuk: Persona = dari === "pimpinan" ? "staff" : "educator";')), /relation|from-where/);
+      return c.verdict("reads the source of the class report entry (src/app/edukator/ringkasan/page.tsx): the reader's persona is decided by the reader's own relation to the class (they teach it), never by the dari=pimpinan parameter, so a leader who arrives from the leader's page gets the leader's view and cannot be given the educator's by an address; plant: the persona decided by the dari parameter is red");
     },
   },
 ];
