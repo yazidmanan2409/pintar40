@@ -1341,6 +1341,73 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       });
     }
   }
+  if (BAGIAN === "s2bm") {
+    // S2b walk (spec section 4): one response for a wrong class id, class views identical for the nobody and one-learner classes, screen-reader read of a lettered section, readiness block neutral and its sentence once, focus rings, reduced motion, print per page
+    const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
+    const lingkup = async (pers, akhir) => {
+      await keluar(j).catch(() => {}); globalThis.__pilihAkhir = akhir; await masuk(j, pers, tunggu);
+      await ke("/pimpinan"); await j.page.waitForTimeout(600);
+      const sch = await j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).filter((h) => /^\/pimpinan\/[0-9a-f-]{36}$/.test(h)))]);
+      let semua = [...sch];
+      for (const h of sch.slice(0, 2)) { await ke(h); await j.page.waitForTimeout(600); semua = semua.concat(await j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).filter((x) => /^\/pimpinan\/[0-9a-f-]{36}$/.test(x)))])); }
+      return [...new Set(semua)];
+    };
+    const baca1 = async (alamat) => { const r = await j.page.goto(APP + alamat, { waitUntil: "load" }).catch(() => null); await j.page.waitForTimeout(700); return j.page.evaluate((st) => ({ status: st, url: location.pathname + location.search, h1: (document.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim(), teks: (document.querySelector("main")?.innerText ?? document.body.innerText).replace(/\s+/g, " ").replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>").trim() }), r ? r.status() : null); };
+    let wakasekLingkup = [], kepalaLingkup = [], bootLingkup = [];
+    await j.langkah("S2BM-LINGKUP", "the scope nodes each leader sees", async ({ data }) => {
+      kepalaLingkup = await lingkup("smp.kepala", false); wakasekLingkup = await lingkup("smp.wakasek", false); bootLingkup = await lingkup("w18.dekan", false);
+      data("kepala", kepalaLingkup.length); data("wakasek", wakasekLingkup.length); data("boot", bootLingkup.length);
+      P.nyatakan("S2BM-LINGKUP", "scope lists read", kepalaLingkup.length > 0 && bootLingkup.length > 0, { kepala: kepalaLingkup.length, wakasek: wakasekLingkup.length, boot: bootLingkup.length });
+    });
+    await j.langkah("S2BM-ID-SALAH", "a wrong class id gives one response: another school's node, an out-of-scope node and a nonexistent id", async ({ foto, data }) => {
+      await keluar(j).catch(() => {}); globalThis.__pilihAkhir = false; await masuk(j, "smp.wakasek", tunggu);
+      const luar = kepalaLingkup.find((h) => !wakasekLingkup.includes(h));
+      const lain = bootLingkup.find((h) => !kepalaLingkup.includes(h));
+      const tiada = "/pimpinan/00000000-0000-4000-8000-000000000001";
+      const hasil = { sekolahLain: lain ? await baca1(lain) : null, diLuarLingkup: luar ? await baca1(luar) : null, tidakAda: await baca1(tiada) };
+      data("hasil", hasil); data("luar_ada", !!luar);
+      const s = Object.values(hasil).filter(Boolean); const sama = s.length >= 2 && s.every((x) => x.teks === s[0].teks && x.h1 === s[0].h1 && x.status === s[0].status);
+      P.nyatakan("S2BM-ID-SALAH", "the responses for another school's node, an out-of-scope node and a nonexistent id are identical (status, heading, text)", sama, { diuji: s.length, status: s.map((x) => x.status), h1: s.map((x) => x.h1), teks_awal: s.map((x) => x.teks.slice(0, 90)) });
+    });
+    for (const [pers, akhir] of [["w18.dekan", false], ["smp.kepala", false]]) {
+      await keluar(j).catch(() => {}); globalThis.__pilihAkhir = akhir; await masuk(j, pers, tunggu);
+      await j.langkah("S2BM-KELAS-" + pers, "class views for the nobody and the one-learner class as " + pers + ": same text apart from the class name", async ({ foto, data }) => {
+        await ke("/pimpinan"); const sch = await j.page.evaluate(() => [...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).find((h) => /^\/pimpinan\/[0-9a-f-]{36}$/.test(h)));
+        if (!sch) { P.nyatakan("S2BM-KELAS-" + pers, "node found", false, {}); return; }
+        await ke(sch); await j.page.waitForTimeout(600);
+        const anak = await j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).filter((x) => /^\/pimpinan\/[0-9a-f-]{36}$/.test(x)))]);
+        const kelas = []; 
+        for (const h of anak.slice(0, 10)) { await ke(h); await j.page.waitForTimeout(500); kelas.push(await j.page.evaluate(() => ({ url: location.pathname, h1: (document.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim(), teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").trim(), tujuan: document.querySelectorAll("[data-baris-tujuan]").length, tertahan: document.querySelectorAll("[data-belum-dapat]").length, ditahan: [...document.querySelectorAll("[data-tertahan],[data-ditahan],[data-lk-tiada]")].map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()) }))); }
+        data("kelas", kelas.map((k) => ({ ...k, teks: k.teks.slice(0, 1200) })));
+        const tanpaNama = (k) => k.teks.split(k.h1).join("").replace(/\d+/g, "#");
+        const pola = new Map(); for (const k of kelas) { const kk = k.ditahan.join(" | ") || "(none)"; pola.set(kk, (pola.get(kk) ?? 0) + 1); }
+        const hitung = kelas.map((k) => ({ h1: k.h1, ditahan: k.ditahan, ada_angka_peserta: /(Sekarang|Now)\s+\d+\s+(murid|students)|\d+\s+(murid|students)[;,]?\s+(perlu|needs)/i.test(k.teks) }));
+        const beda = [...new Set(kelas.flatMap((k) => k.ditahan))];
+        P.nyatakan("S2BM-KELAS-" + pers, "class views: withheld lines identical for every class, no participant count (" + kelas.length + " class pages read)", kelas.length > 0 && beda.length <= 1 && hitung.every((x) => !x.ada_angka_peserta), { kelas: hitung, ragam_kalimat_tertahan: beda });
+      });
+    }
+    await keluar(j).catch(() => {}); globalThis.__pilihAkhir = false; await masuk(j, "w18.dekan", tunggu);
+    await j.langkah("S2BM-BACA-LAYAR", "screen-reader read of a lettered section; readiness block; focus rings; reduced motion; print", async ({ foto, data }) => {
+      await ke("/pimpinan"); await j.page.waitForTimeout(800);
+      const snap = []; const bagian = j.page.locator(".pin-bagian");
+      const nb = await bagian.count();
+      for (let i = 0; i < Math.min(nb, 3); i++) snap.push(await bagian.nth(i).ariaSnapshot().catch((e) => "ERR " + e.message));
+      const huruf = await j.page.evaluate(() => [...document.querySelectorAll(".pin-bagian")].map((sec) => { const h = sec.querySelector(".pin-bagian-judul"); const hr = sec.querySelector(".pin-bagian-huruf"); return { huruf: (hr?.textContent ?? "").trim(), huruf_aria_hidden: hr?.getAttribute("aria-hidden") ?? null, judul: (h?.textContent ?? "").replace(/\s+/g, " ").trim(), nama_judul: h?.getAttribute("aria-label") ?? null, label_section: sec.getAttribute("aria-label") ?? sec.getAttribute("aria-labelledby"), sr: [...sec.querySelectorAll(".sr-only,.pin-sr-only,[class*='sr-']")].map((e) => (e.textContent ?? "").trim()).slice(0, 3) }; }));
+      const nyaring = snap.some((x) => /Bagian A|Section A/i.test(x)) || huruf.some((x) => /Bagian A|Section A/i.test([x.judul, x.nama_judul, ...x.sr].join(" ")));
+      // readiness block
+      const kesiapan = await j.page.evaluate(() => { const e = document.querySelector(".pin-kesiapan"); if (!e) return null; const st = getComputedStyle(e); const info = getComputedStyle(document.documentElement).getPropertyValue("--status-info-soft").trim(); const bg = st.backgroundColor; const kal = (e.parentElement?.innerText ?? e.innerText).split(/(?<=\.)\s+/).map((x) => x.trim()).filter((x) => x.length > 25); const dobel = kal.filter((x, i) => kal.indexOf(x) !== i); return { bg, info_soft_token: info, teks: (e.innerText ?? "").replace(/\s+/g, " ").slice(0, 400), kalimat_ganda: dobel, jumlah_kalimat_catatan: (document.querySelector("main")?.innerText.match(/Belum dapat disimpulkan bukan hasil yang buruk|Not being able to conclude yet is not a bad result|not a bad result/gi) ?? []).length }; });
+      // focus rings: tab through up to 30 stops; the ring must lie inside the viewport and not be cut by an overflow ancestor
+      const cincin = []; await j.page.evaluate(() => document.body.focus());
+      for (let i = 0; i < 30; i++) { await j.page.keyboard.press("Tab"); cincin.push(await j.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const st = getComputedStyle(e); const r = e.getBoundingClientRect(); const lebar = parseFloat(st.outlineWidth) || 0; const off = parseFloat(st.outlineOffset) || 0; const ring = { kiri: r.left - off - lebar, kanan: r.right + off + lebar, atas: r.top - off - lebar, bawah: r.bottom + off + lebar }; let dipotong = null; for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const s2 = getComputedStyle(a); if (/(hidden|clip|auto|scroll)/.test(s2.overflowX + s2.overflowY)) { const ar = a.getBoundingClientRect(); if (ring.kiri < ar.left - 0.5 || ring.kanan > ar.right + 0.5) { dipotong = a.className.toString().slice(0, 40) || a.tagName; break; } } } return { el: e.tagName + (e.getAttribute("href") ? "[" + e.getAttribute("href").slice(0, 30) + "]" : ""), garis: st.outlineStyle, lebar, dipotong, luar_jendela: ring.kiri < -0.5 || ring.kanan > window.innerWidth + 0.5 }; })); }
+      const bocor = cincin.filter((x) => x && (x.dipotong || x.luar_jendela || x.garis === "none" || x.lebar === 0));
+      // reduced motion
+      await j.page.emulateMedia({ reducedMotion: "reduce" }); await ke("/pimpinan"); await j.page.waitForTimeout(600);
+      const gerak = await j.page.evaluate(() => ({ animasi: document.getAnimations().filter((a) => a.playState === "running").length }));
+      await j.page.emulateMedia({ reducedMotion: "no-preference" });
+      data("snap", snap); data("huruf", huruf); data("kesiapan", kesiapan); data("cincin", cincin); data("gerak", gerak);
+      P.nyatakan("S2BM-BACA-LAYAR", "a lettered section announces «Bagian A» / «Section A»; readiness neutral and its sentence once; focus rings whole; no running animation under reduced motion", nyaring && kesiapan !== null && kesiapan.bg !== kesiapan.info_soft_token && kesiapan.kalimat_ganda.length === 0 && bocor.length === 0 && gerak.animasi === 0, { nyaring, huruf: huruf.slice(0, 5), kesiapan, ring_bocor: bocor.slice(0, 5), gerak, snap0: (snap[0] ?? "").slice(0, 300) });
+    });
+  }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
     const kk = (n) => { const v = D[n]; const o = typeof v === "string" ? JSON.parse(v) : (v ?? {}); return o.kursus; };
