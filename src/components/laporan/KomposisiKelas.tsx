@@ -7,6 +7,7 @@ import NilaiLaporan from "@/components/bukti/NilaiLaporan";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 import { isi } from "@/lib/isi";
+import { pesertaKelas } from "@/lib/peserta-kelas";
 
 /**
  * CONTOH LAPORAN 2-guru / 2b (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov): THE CLASS REPORT AS ONE COMPOSITION.
@@ -130,7 +131,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   const adaPopulasi = Boolean(pita?.population);
   // S2b (Z-UX's S2B-Q2, spec row 4): a leader's class view draws no class count of any kind, so the class's own Murid card (class.participants) is not drawn for a leader
   // (nobody, one learner and too few read alike); the educator of the class keeps it. The school's own total is a whole-school card, never this one.
-  const kartuPeserta = (e: Envelope) => e.metric_id === "class.participants" || e.label_key === "metrik.peserta.label";
+  const kartuPeserta = (e: Envelope) => pesertaKelas(e);
   const lain = sisa.filter((e) => !(e === paham && dalamKalimat)
     && !(adaPopulasi && kartuPeserta(e)) && !(untuk === "staff" && kartuPeserta(e)));
   // …and the participants figure is that line: it keeps its labelled place there (the template's entries stay countable)

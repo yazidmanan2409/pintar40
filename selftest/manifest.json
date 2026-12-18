@@ -10147,7 +10147,7 @@
     {
       "id": "S2B-U05f",
       "runner": "static",
-      "proves": "AR-79 S2b (Z-UX's S2B-Q2 on the class node page), selftest/s2b-blok.test.ts renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line, the educator's keeps it; and reads the source file src/app/pimpinan/[simpul]/page.tsx: the class node page leaves the class participants figure (the Murid card) out; plants: the line drawn again and the filter removed are each red."
+      "proves": "AR-79 S2b (Z-UX's S2B-Q2 on the class node page), selftest/s2b-blok.test.ts renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line, the educator's keeps it; and executes the one authority src/lib/peserta-kelas.ts (the leader's evidence read leaves the class participants figure out, nobody, one learner and too few alike, the school's own Murid total kept) and reads src/lib/pimpinan.ts: both reads route through it; plants: the line drawn again and either read routed round the authority are each red."
     },
     {
       "id": "S2B-U06",

@@ -294,7 +294,11 @@ export function periksaSapuanImpor(berkas: Record<string, string>): string[] {
     // why U12 first missed the class node page (Z-UX's S2B-Q2): the class Murid card is an ELIGIBLE figure (status ok, «Murid 1») and the «N murid di kelas ini · N sudah mengerjakan …» line is the readiness
     // population: neither is a withheld-state key, so the key families never saw them. Two structural rules close it: (c) a leader file that draws the managed figures (AngkaTerkelola) must leave the class
     // participants figure out; (d) the class population line (PopulasiKelas) is drawn only under a persona gate.
-    if (/import[^;]*\bAngkaTerkelola\b/.test(k) && !/class\.participants/.test(k)) m.push(`source: S2B-U12: ${f}: a leader-facing file draws the managed figures but never leaves the class participants figure (the Murid card) out`);
+    // (c) by CALL, not by key (Sharon's S2B-J5): every file that asks the leader's evidence read (buktiPimpinan / buktiPerKelas) is safe only because that one authority leaves the class participants
+    // figure out; a file that draws the managed figures without asking it must leave the figure out itself
+    const panggilBukti = /\b(buktiPimpinan|buktiPerKelas)\(/.test(k) && f !== "src/lib/pimpinan.ts";
+    if (panggilBukti) { const lib = berkas["src/lib/pimpinan.ts"]; const g = lib ? periksaSimpulKelas(lib) : ["the leader's evidence read (src/lib/pimpinan.ts) was not read"]; for (const x of g) m.push(`${x} (asked by ${f})`); }
+    if (/import[^;]*\bAngkaTerkelola\b/.test(k) && !panggilBukti && !/class\.participants/.test(k)) m.push(`source: S2B-U12: ${f}: a leader-facing file draws the managed figures but never leaves the class participants figure (the Murid card) out`);
     baris.forEach((ln, i) => {
       if (/<PopulasiKelas\b/.test(ln) && !/pemimpin|persona !== "staff"/.test(baris.slice(Math.max(0, i - 6), i + 1).join("\n"))) m.push(`source: S2B-U12: ${f}:${i + 1}: the class population line is drawn with no persona gate`);
     });
@@ -311,11 +315,13 @@ export function periksaKelasPemimpin(jalan: string, teks: string, muncul: readon
   return m;
 }
 
-// S2B-Q2 (the class node page /pimpinan/<class>, Z-UX): a leader's class node page draws no class Murid card and no «N murid di kelas ini · N sudah mengerjakan …» line.
-export function periksaSimpulKelas(sumber: string): string[] {
-  const k = sumber.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+// S2B-J5 (Sharon; Z-UX's S2B-Q2): the leader's evidence read is the ONE authority: both reads (the node's figures and each class's) leave the class participants figure out through
+// untukPemimpin (src/lib/peserta-kelas.ts), so every page that draws them, now or later, cannot draw the Murid card.
+export function periksaSimpulKelas(libPimpinan: string): string[] {
+  const k = libPimpinan.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
   const m: string[] = [];
-  if (!/filter\(\(e\) => e\.metric_id !== "class\.participants"\)/.test(k)) m.push("page: S2B-U05f: the class node page does not leave the class participants figure (the Murid card) out of what it draws");
+  if (!/return untukPemimpin\(out, terbaca\);/.test(k)) m.push("source: S2B-U05f: the node's evidence read (buktiPimpinanDari) does not leave the class participants figure out through untukPemimpin");
+  if (!/bukti: untukPemimpin\(bukti, terbaca\)/.test(k)) m.push("source: S2B-U05f: each class's evidence read (buktiPerKelasDari) does not leave the class participants figure out through untukPemimpin");
   return m;
 }
 
@@ -588,6 +594,7 @@ export const s2bBlokTests: SelfTest[] = [
       const semua: Record<string, string> = {};
       const jalan = (d: string) => { for (const e of readdirSync(join(repoRoot, d), { withFileTypes: true })) { const r = `${d}/${e.name}`; if (e.isDirectory()) jalan(r); else if (/\.(tsx|ts)$/.test(e.name)) semua[r] = baca(repoRoot, r); } };
       jalan("src/app"); jalan("src/components");
+      semua["src/lib/pimpinan.ts"] = baca(repoRoot, "src/lib/pimpinan.ts");
       const importir = Object.keys(semua).filter((f) => new RegExp(`import[^;]*\\b(${KOMPONEN_LAPORAN.join("|")})\\b`).test(semua[f]!));
       c.expect(importir.length >= 12, `the sweep found only ${importir.length} importers of a report component (it reads too little)`);
       const tidakDikelaskan = importir.filter((f) => !SAJA_PENGAJAR.some(([r]) => r.test(f)) && !/^src\/(app\/(pimpinan|dekan|edukator)\/|components\/)/.test(f));
@@ -596,6 +603,7 @@ export const s2bBlokTests: SelfTest[] = [
       c.expect(s0.length === 0, s0.join("; "));
       tolak(c, "a withheld count key in a leader file", periksaSapuanImpor({ "src/app/pimpinan/baru/page.tsx": 'import { KisiTopik } from "@/components/laporan/KisiTopik";\nconst x = s("ketiadaan.jumlah.murid");' }), /withheld-state count or cause key/);
       tolak(c, "a count sentence in a leader file", periksaSapuanImpor({ "src/app/dekan/baru/page.tsx": 'import { KartuKetiadaan } from "@/components/bukti";\nconst x = kalimatJumlah(e, locale, "staff");' }), /count sentence/);
+      tolak(c, "a leader page asking the evidence read while the read routes round the authority", periksaSapuanImpor({ "src/app/pimpinan/baru/page.tsx": 'import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";\nconst b = await pim.buktiPimpinan(a, b);', "src/lib/pimpinan.ts": "export async function buktiPimpinanDari() { return out.filter(terbaca); }" }), /does not leave the class participants figure out/);
       tolak(c, "a leader page drawing the managed figures with no class participants exclusion", periksaSapuanImpor({ "src/app/pimpinan/baru/page.tsx": 'import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";\nconst angka = bukti.filter((e) => e.status === "ok");' }), /never leaves the class participants figure/);
       tolak(c, "the class population line with no persona gate", periksaSapuanImpor({ "src/components/bukti/Baru.tsx": 'import { NilaiLaporan } from "@/components/bukti";\nconst x = 1;\n<PopulasiKelas populasi={p} locale={l} />' }), /no persona gate/);
       c.expect(periksaSapuanImpor({ "src/app/mengajar/[kelas]/baru/page.tsx": 'import { KartuKetiadaan } from "@/components/bukti";\nconst x = s("ketiadaan.jumlah.murid");' }).length === 0, "the educator-only allowlist does not hold the educator's own page");
@@ -699,12 +707,24 @@ export const s2bBlokTests: SelfTest[] = [
       const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/bukti/').replace(/\{persona !== "staff" \? <PopulasiKelas[\s\S]*?\/> : null\}/, '<PopulasiKelas populasi={entry.population} locale={locale} />'); if (y === src.replaceAll('from "./', 'from "@/components/bukti/')) throw new Error("PLANT_MISSED: the guarded population line was not found"); return y; } }, NILAI);
       const tanam = lama({ entry: pita, locale: "id", persona: "staff", tempat: {} }, "").replace(/<[^>]+>/g, " ");
       c.expect(/\b5\b[^.]*di kelas ini/.test(tanam), "plant not caught: the population line drawn again for a leader reads the same");
-      // (b) the class node page leaves the class participants figure out
-      const hal = baca(repoRoot, "src/app/pimpinan/[simpul]/page.tsx");
-      const nyata = periksaSimpulKelas(hal);
+      // (b) the leader's evidence read leaves the class participants figure out, for nobody, one learner and too few alike (the pure authority, executed), and both reads route through it
+      const { untukPemimpin } = await import("../src/lib/peserta-kelas");
+      const baca2 = (e: { status: string }) => e.status !== "not_permitted" && e.status !== "unavailable";
+      const lain = { status: "ok", metric_id: "class.comprehension", label_key: "metrik.pemahaman.label", value: 0.7 };
+      const murid = [
+        { status: "below_minimum", metric_id: "class.participants", label_key: "metrik.peserta.label", have: 0, needed: 1 },
+        { status: "ok", metric_id: "class.participants", label_key: "metrik.peserta.label", value: 1, sample: 1 },
+        { status: "below_minimum", metric_id: "class.participants", label_key: "metrik.peserta.label", have: 1, needed: 5 },
+      ];
+      const hasil = murid.map((e) => JSON.stringify(untukPemimpin([e, lain] as never, baca2 as never)));
+      c.expect(hasil[0] === hasil[1] && hasil[1] === hasil[2] && !hasil[0]!.includes("class.participants"), "the leader's evidence read tells nobody / one learner / too few apart by the class participants figure");
+      c.expect(JSON.stringify(untukPemimpin([{ status: "below_minimum", metric_id: "institution.participants", label_key: "metrik.peserta_institusi.label", have: 4, needed: 10 }] as never, baca2 as never)).includes("institution.participants"), "the school's own Murid total was dropped with the class figure");
+      const lib = baca(repoRoot, "src/lib/pimpinan.ts");
+      const nyata = periksaSimpulKelas(lib);
       c.expect(nyata.length === 0, nyata.join("; "));
-      tolak(c, "the filter removed", periksaSimpulKelas(hal.replaceAll('e.metric_id !== "class.participants"', "true")), /Murid card/);
-      return c.verdict("renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line («N murid di kelas ini · N sudah mengerjakan …»), the educator's keeps it; and reads the source file src/app/pimpinan/[simpul]/page.tsx: the class node page leaves the class participants figure (the Murid card) out; plants: the line drawn again and the filter removed are each red");
+      tolak(c, "the node read routed round the authority", periksaSimpulKelas(lib.replace("return untukPemimpin(out, terbaca);", "return out.filter(terbaca);")), /buktiPimpinanDari/);
+      tolak(c, "the per-class read routed round the authority", periksaSimpulKelas(lib.replace("bukti: untukPemimpin(bukti, terbaca)", "bukti: bukti.filter(terbaca)")), /buktiPerKelasDari/);
+      return c.verdict("renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line («N murid di kelas ini · N sudah mengerjakan …»), the educator's keeps it; and executes the one authority src/lib/peserta-kelas.ts (the leader's evidence read leaves the class participants figure out, nobody / one learner / too few alike, the school's own Murid total kept) and reads src/lib/pimpinan.ts: both reads route through it; plants: the line drawn again and either read routed round the authority are each red");
     },
   },
   {
