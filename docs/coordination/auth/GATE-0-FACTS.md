@@ -50,7 +50,7 @@ Nothing was written anywhere.
 |---|---|---|
 | SPF | `v=spf1 +mx +a +ip4:209.74.67.49 +include:spf.web-hosting.com ~all` | Namecheap's servers are authorised |
 | DKIM | `default._domainkey` published (RSA 2048) | Namecheap/cPanel signing is set up |
-| DMARC | `v=DMARC1; p=none;` (no reporting address) | Monitor-only. **Recommended:** add `rua=mailto:admin_gt@pintarselalu.com` for reports (Yazid's DNS; optional) |
+| DMARC | `v=DMARC1; p=none;` (no reporting address) | Monitor-only. **Recommended:** add a `rua=mailto:` reporting address for reports (the platform security mailbox) (Yazid's DNS; optional) |
 | MX | `mail.pintarselalu.com` | Mail is hosted at Namecheap |
 
 ## 2. Sending architecture (C8, fixed at Gate 0)
@@ -96,11 +96,11 @@ The SMTP settings Yazid read from cPanel on 29 Sep are the ones Supabase already
 
 | Role | Value | Status |
 |---|---|---|
-| Security recipient and initial email-operations owner | `admin_gt@pintarselalu.com` | Frozen (D-057(b)) |
+| Security recipient and initial email-operations owner | the platform security mailbox | Frozen (D-057(b)) |
 | SMTP authentication mailbox | `noreply@pintarselalu.com` | Established (Supabase SMTP); the same for the app path |
 | FROM (what users see) | **Tim PINTAR <noreply@pintarselalu.com>** (staging: "Tim PINTAR (Staging)", same address, so a staging message is never mistaken for production) | **Confirmed by Yazid 29 Sep (M3)** |
 | Reply-To / public contact | **info@pintarselalu.com** | **Confirmed by Yazid 29 Sep (M4)**; no separate support mailbox for the 4.0 pilot |
-| Reserved for future security operations | security@pintarselalu.com (exists) | Not used in 4.0; C7's recipient stays `admin_gt@` unless decided later |
+| Reserved for future security operations | the reserved security mailbox (exists) | Not used in 4.0; C7's recipient stays the platform security mailbox unless decided later |
 
 All four mailboxes exist in Namecheap cPanel (Email Accounts screen, 29 Sep, supplied by Yazid). **Operational note:** `noreply@` has a 50 MB quota. Bounces and stray replies land there, so the email-operations owner should check it periodically; it is not the Reply-To.
 
