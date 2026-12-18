@@ -674,8 +674,10 @@ export const b5aTests: SelfTest[] = [
         try { x = JSON.parse(r.out); } catch { /* reported below */ }
         const teks = (h: string) => (h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
         const [ada, tanpa] = x;
-        c.expect(teks(ada).includes("Matematika: 1 dari 2 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7E: sudah ada, belum cukup (4 dari 5 murid)")
-          && teks(ada).includes("IPA: 0 dari 1 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7A: belum ada"),
+        // RESTATED, S2b (Sharon's S2B-J3, Pete's correction): old «Kelas 7E: sudah ada, belum cukup (4 dari 5 murid)» and «Kelas 7A: belum ada» (a count and none-vs-some for a named class),
+        // new «Kelas 7E. Belum dapat disimpulkan.» and «Kelas 7A. Belum dapat disimpulkan.» (the phrase alone, identical); the whole-school «n dari m kelas cukup» lines are unchanged
+        c.expect(teks(ada).includes("Matematika: 1 dari 2 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7E. Belum dapat disimpulkan.")
+          && teks(ada).includes("IPA: 0 dari 1 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7A. Belum dapat disimpulkan.") && !/sudah ada, belum cukup|belum ada/.test(teks(ada)),
           `the readiness per subject is not said with its denominator and the classes not yet: ${teks(ada).slice(0, 300)}`);
         c.expect(/data-lk-kesiapan-mapel=""/.test(ada) && /id="pin-kesiapan"/.test(ada) && /<span class="pin-sr">Bagian <\/span>/.test(ada), "the section is not lettered and named");
         c.expect(!/data-lk-kesiapan-mapel/.test(tanpa) && /data-lk="kesiapan"/.test(tanpa), "an unread answer does not fall back to the readiness by figure");
@@ -684,7 +686,7 @@ export const b5aTests: SelfTest[] = [
       c.expect(/const kesiapanMapel = simpul \? await kesiapanPerMapel\(simpul\) : null;/.test(hal) && /kesiapanMapel=\{kesiapanMapel\}/.test(hal)
         && /c\.rpc\("kesiapan_kelas_per_mapel", \{ p_node: node \}\)/.test(kode(baca(ctx.repoRoot, "src/lib/pimpinan.ts"))), "Ringkasan Sekolah does not ask kesiapan_kelas_per_mapel for its node");
       return c.verdict("renders «Kesiapan bukti» per subject (#18): «n dari m kelas cukup untuk ditafsirkan» over every class the subject is assigned to, the classes not "
-        + "yet by how far («belum ada»; «sudah ada, belum cukup (4 dari 5 murid)»); the readiness by figure when unread; Ringkasan Sekolah asks for its node");
+        + "yet named with the phrase alone (S2b: «Kelas 7E. Belum dapat disimpulkan.», no count, none and some alike); the readiness by figure when unread; Ringkasan Sekolah asks for its node");
     },
   },
   {

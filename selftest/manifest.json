@@ -10120,6 +10120,11 @@
       "proves": "AR-79 S2b (Bob's ruling: a section's letter is read aloud, KESETIAAN #4), selftest/s2b-blok.test.ts renders the real section primitive (the rendered markup of src/components/blok/Bagian.tsx, compiled and run in a child process) with a letter, ID and EN: the section reads «Bagian A» / «Section A» to a screen reader (the word and the letter in screen-reader-only text) while the visible badge stays aria-hidden so it is not read twice; plant: the primitive with the read-aloud text removed (a letter in an aria-hidden badge alone) reads no letter."
     },
     {
+      "id": "S2B-U05c",
+      "runner": "static",
+      "proves": "AR-79 S2b (Sharon's S2B-J3, spec rows 3 and 4), selftest/s2b-blok.test.ts renders the real readiness per subject (the rendered markup of src/components/pimpinan/KesiapanMapel.tsx, compiled and run in a child process) for a class below its minimum where 0, 2 and 4 learners sat, ID and EN: the markup is byte-identical, the line reads the class name and the phrase alone with no digit, and the whole-school n of m classes line stays; plants: a line printing the count and a line telling none from some are each red."
+    },
+    {
       "id": "S2B-U06",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."

@@ -74,7 +74,7 @@ const HARAPAN_B: Array<[string, string, string]> = [
   ["laporan.sekolah.ranah_tertahan_semua", "Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", "There are results for learning objectives, but none can be shown yet."],
 ];
 /** section C: the school summary's cause lines the block sentence replaces (the .uji.* family stays) */
-const PENSIUN_C: string[] = ["laporan.sekolah.angkatan_belum.murid", "laporan.sekolah.angkatan_belum.pindah", "laporan.sekolah.angkatan_belum.kelas", "laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
+const PENSIUN_C: string[] = ["laporan.sekolah.mapel_belum_ada", "laporan.sekolah.mapel_belum_cukup", "laporan.sekolah.angkatan_belum.murid", "laporan.sekolah.angkatan_belum.pindah", "laporan.sekolah.angkatan_belum.kelas", "laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
 
 export function periksaKataB(hle: string): string[] {
   const m: string[] = [];
@@ -281,10 +281,15 @@ export const s2bBlokTests: SelfTest[] = [
         const h = periksaTertahan(render({ entry: campur(jenis), locale: "id", persona: "staff", tempat }, ""), jenis);
         c.expect(h.length === 0, h.join("; "));
       }
-      // S2B-W1 (Z-UX): an objective name that already ends with a full stop reads with ONE stop before the phrase, never two
-      const bertitik = { status: "ok", metric_id: "school.mastery_by_domain", value: [{ competency: "Menyelesaikan persamaan linear satu variabel.", mean_score: null, learners: 2, needed: 5, withheld: "learners" }] };
-      const tt = render({ entry: bertitik, locale: "id", persona: "staff", tempat }, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-      c.expect(/variabel\. Belum dapat disimpulkan\./.test(tt) && !/\.\./.test(tt), `a name ending with a full stop reads with two stops or without the phrase: «${tt.trim().slice(0, 160)}»`);
+      // S2B-W1 (Z-UX; Daisy's join rule): the name is trimmed, then joined to the phrase with one space if it already ends in . ! ? or …, otherwise with «. »
+      const FRASA = { id: "Belum dapat disimpulkan.", en: "Not enough evidence to say yet." } as const;
+      for (const bahasa of ["id", "en"] as const) {
+        for (const [nama, harap] of [["Menyelesaikan persamaan linear satu variabel.", "variabel. "], ["Apakah ini benar?", "benar? "], ["Pecahan", "Pecahan. "], ["Pecahan  ", "Pecahan. "], ["Selesai…", "Selesai… "]] as const) {
+          const e = { status: "ok", metric_id: "school.mastery_by_domain", value: [{ competency: nama, mean_score: null, learners: 2, needed: 5, withheld: "learners" }] };
+          const tt = render({ entry: e, locale: bahasa, persona: "staff", tempat }, "").replace(/<[^>]+>/g, "|").replace(/\|+/g, "|").replace(/\s+/g, " ");
+          c.expect(tt.includes(`${harap}${FRASA[bahasa]}`) && !/\.\.|\?\.|…\.|\s\./.test(tt.replace(FRASA[bahasa], "")), `a withheld row named «${nama}» is not joined as «${harap}${FRASA[bahasa]}» (${bahasa}): «${tt.slice(0, 160)}»`);
+        }
+      }
       // the educator's own class report keeps its progress line (Pete's spec row 2): the same row still carries its learners for an educator
       const guru = render({ entry: campur("kompetensi"), locale: "id", persona: "educator", tempat }, "").replace(/<[^>]+>/g, " ");
       c.expect(/\b4 murid/.test(guru), `the educator's own row lost her progress line: «${guru.trim().slice(0, 200)}»`);
@@ -407,7 +412,7 @@ export const s2bBlokTests: SelfTest[] = [
       // plants, one per cause: the old cause-dependent sentence drawn again for that cause is caught (the three renderings differ)
       for (const sebab of ["learners", "class", "moved"]) {
         const lama = muat(repoRoot, { primitif: (src) => {
-          const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace(/\{`\$\{tanpaTitik\(r\.cohort_node_id[^`]*`\}/, `{r.withheld === "${sebab}" ? "sebab: ${sebab}" : "x"}`);
+          const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace(/\{sambungFrasa\(r\.cohort_node_id[^}]*\)\}/, `{r.withheld === "${sebab}" ? "sebab: ${sebab}" : "x"}`);
           if (y === src) throw new Error("PLANT_MISSED: the cohort line was not found");
           return y;
         } }, SEK);
@@ -457,6 +462,32 @@ export const s2bBlokTests: SelfTest[] = [
       const tanam = dibaca(lama({ id: "x", tingkat: 2, huruf: "A", kataHuruf: "Bagian", judul: "Judul" }, ""));
       c.expect(!tanam.startsWith("Bagian A"), "plant not caught: a letter in an aria-hidden badge alone still reads «Bagian A»");
       return c.verdict("renders the real section primitive (src/components/blok/Bagian.tsx, compiled and run in a child process) with a letter, ID and EN: the section reads «Bagian A» / «Section A» to a screen reader (the word and the letter in screen-reader-only text) while the visible badge stays aria-hidden so it is not read twice; plant: the primitive with the read-aloud text removed (a letter in an aria-hidden badge alone) reads no letter");
+    },
+  },
+  {
+    id: "S2B-U05c", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const KM = "src/components/pimpinan/KesiapanMapel.tsx";
+      const render = muat(repoRoot, {}, KM);
+      const mapel = (ada: number) => [{ mapel: "Matematika", cukup: 1, semua: 2, belum: [{ kelas: "Kelas 7E", ada, perlu: 5 }] }];
+      const FRASA = { id: "Belum dapat disimpulkan.", en: "Not enough evidence to say yet." } as const;
+      for (const bahasa of ["id", "en"] as const) {
+        const [a0, a2, a4] = [0, 2, 4].map((n) => render({ mapel: mapel(n), locale: bahasa, huruf: "A" }, ""));
+        c.expect(a0 === a2 && a2 === a4, `the readiness per subject tells a class with nobody from a class with some or with almost enough (${bahasa}): the markup differs by how many sat`);
+        const baris = (a0!.match(/<small>[\s\S]*?<\/small>/g) ?? []).join(" ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+        c.expect(baris.includes(`Kelas 7E. ${FRASA[bahasa]}`) && !/\d/.test(baris.replace("Kelas 7E", "")), `the not-yet class line is not «Kelas 7E. phrase» without a digit (${bahasa}): «${baris}»`);
+        // the whole-school line keeps its «n of m classes»
+        c.expect(/1/.test(a0!.replace(/<[^>]+>/g, " ")) && /2/.test(a0!.replace(/<[^>]+>/g, " ")), `the whole-school «n of m classes» line is gone (${bahasa})`);
+      }
+      // plants: a line printing the count; a line that tells none from some
+      const tanam = (ubah: (y: string) => string) => muat(repoRoot, { primitif: (src) => { const y = ubah(src.replaceAll('from "./', 'from "@/components/pimpinan/')); if (y === src.replaceAll('from "./', 'from "@/components/pimpinan/')) throw new Error("PLANT_MISSED: the not-yet line was not found"); return y; } }, KM);
+      const cetak = tanam((y) => y.replace(/\{m\.belum\.map\(\(r\) => sambungFrasa[\s\S]*?\.join\(" "\)\}/, '{m.belum.map((r) => r.kelas + ": " + (r as { ada?: number }).ada).join("; ")}'));
+      const beda = tanam((y) => y.replace(/\{m\.belum\.map\(\(r\) => sambungFrasa[\s\S]*?\.join\(" "\)\}/, '{m.belum.map((r) => r.kelas + ((r as { ada?: number }).ada === 0 ? " belum ada" : " sudah ada")).join("; ")}'));
+      const p0 = (f: ReturnType<typeof tanam>, n: number) => f({ mapel: mapel(n), locale: "id", huruf: "A" }, "");
+      c.expect(p0(cetak, 0) !== p0(cetak, 2) || /\d/.test((p0(cetak, 2).match(/<small>[\s\S]*?<\/small>/g) ?? []).join("").replace(/<[^>]+>/g, "")), "plant not caught: a line printing the count");
+      c.expect(p0(beda, 0) !== p0(beda, 2), "plant not caught: a line telling none from some");
+      return c.verdict("renders the real readiness per subject (src/components/pimpinan/KesiapanMapel.tsx, compiled and run in a child process) for a class below its minimum where 0, 2 and 4 learners sat, ID and EN: the rendered markup is byte-identical, the line reads «{class}. Belum dapat disimpulkan.» with no digit, and the whole-school «n of m classes» line stays; plants: a line printing the count, and a line that tells none from some, are each red");
     },
   },
   {

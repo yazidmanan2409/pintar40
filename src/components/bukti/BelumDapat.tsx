@@ -34,7 +34,7 @@ export default function BelumDapat({ entries, locale = "id", persona = "staff" }
       <ul className="pin-lap-baris">
         {baris.map((e, i) => (
           <li key={e.metric_id ?? i} data-baris-tujuan="" data-belum-dapat="">
-            <span>{`${tanpaTitik(labelMetrik(e, persona, locale))}. ${s("laporan.belum_dapat_disimpulkan")}`}</span>
+            <span>{sambungFrasa(labelMetrik(e, persona, locale), s("laporan.belum_dapat_disimpulkan"))}</span>
           </li>
         ))}
       </ul>
@@ -42,7 +42,8 @@ export default function BelumDapat({ entries, locale = "id", persona = "staff" }
   );
 }
 
-/** S2b (W1): a name that already ends with a full stop is joined to the phrase with one stop, never two. */
-export function tanpaTitik(nama: string): string {
-  return nama.replace(/\.+\s*$/, "");
+/** S2b (W1, Daisy's join rule): a withheld row is its name and the phrase. The name is trimmed; if it already ends in . ! ? or … the phrase follows after one space, otherwise after «. ». */
+export function sambungFrasa(nama: string, frasa: string): string {
+  const n = nama.trimEnd();
+  return /[.!?…]$/.test(n) ? `${n} ${frasa}` : `${n}. ${frasa}`;
 }
