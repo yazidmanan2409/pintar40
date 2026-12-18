@@ -128,8 +128,11 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
     && topik?.status === "ok" && Array.isArray(topik.value) && topik.value.length > 0;
   // KESETIAAN #9: the participants are B's population line; no second «Peserta» tile repeats it
   const adaPopulasi = Boolean(pita?.population);
+  // S2b (Z-UX's S2B-Q2, spec row 4): a leader's class view draws no class count of any kind, so the class's own Murid card (class.participants) is not drawn for a leader
+  // (nobody, one learner and too few read alike); the educator of the class keeps it. The school's own total is a whole-school card, never this one.
+  const kartuPeserta = (e: Envelope) => e.metric_id === "class.participants" || e.label_key === "metrik.peserta.label";
   const lain = sisa.filter((e) => !(e === paham && dalamKalimat)
-    && !(adaPopulasi && (e.metric_id === "class.participants" || e.label_key === "metrik.peserta.label")));
+    && !(adaPopulasi && kartuPeserta(e)) && !(untuk === "staff" && kartuPeserta(e)));
   // …and the participants figure is that line: it keeps its labelled place there (the template's entries stay countable)
   const peserta = adaPopulasi ? sisa.find((e) => e.metric_id === "class.participants" || e.label_key === "metrik.peserta.label") : undefined;
   const entriPeserta = peserta && ["ok", "below_minimum", "deprecated"].includes(peserta.status) ? labelMetrik(peserta, untuk, locale) : undefined;

@@ -78,6 +78,8 @@
   min-width: 0; max-width: var(--measure-sesi);
   font-size: var(--type-fine); color: var(--ink-2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  /* S2b: room INSIDE the clip for the 2 px focus ring of the name's button, taken back by an equal negative margin so nothing moves */
+  padding: var(--space-1); margin: calc(-1 * var(--space-1));
 }
 .pin-sesi-ket strong { color: var(--ink-1); font-weight: var(--weight-strong); }
 .pin-sesi form { display: flex; flex: none; }

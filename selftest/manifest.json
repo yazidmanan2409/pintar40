@@ -10127,7 +10127,17 @@
     {
       "id": "S2B-U12",
       "runner": "static",
-      "proves": "AR-79 S2b (Bob's enforcement sweep of the owner's rule), selftest/s2b-blok.test.ts reads the source file of every leader-facing reporting component and entry page: none draws a cause or count key for a withheld figure; and renders the real school summary (the rendered markup of src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) with every kind of withheld school figure, ID and EN: the phrase alone beside no learner count and no cause, the school's own Murid total keeping its count; plants: a count, a cause, a moved-learner cause and a retired key are each red."
+      "proves": "AR-79 S2b (Bob's enforcement sweep of the owner's rule), selftest/s2b-blok.test.ts enumerates every importer of a report component under src (an importer that is neither a leader file nor on the educator-only allowlist fails) and reads the source file of each: none draws a withheld-state count or cause key outside a persona gate or calls a count sentence outside the school's own Murid total, and the leader-facing set draws no retired cause or count key; and renders the real school summary (the rendered markup of src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) with every kind of withheld school figure, ID and EN: the phrase alone beside no learner count and no cause, the school's own Murid total keeping its count; plants: a count, a cause, a moved-learner cause and a retired key are each red."
+    },
+    {
+      "id": "S2B-U05d",
+      "runner": "static",
+      "proves": "AR-79 S2b (Z-UX's S2B-Q2, spec row 4), selftest/s2b-blok.test.ts renders the real class report (the rendered markup of src/components/laporan/KomposisiKelas.tsx, compiled and run in a child process) for a leader reader with the same figures and a participants figure of nobody, one learner and too few, ID and EN: the three renderings are byte-identical (no Murid card for a class), while the educator's own report keeps her card; plant: the participants card drawn again for a leader tells them apart."
+    },
+    {
+      "id": "S2B-U13",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob; Z-UX: the focus ring of the session strip's buttons was clipped), selftest/s2b-blok.test.ts reads the file src/app/experience.css: the session strip's name (.pin-sesi-ket), which clips its overflow to truncate a long name, holds room inside the clip for the 2 px focus ring of the button it contains (padding of one space step with an equal negative margin, so nothing moves); plant: the room removed is red."
     },
     {
       "id": "S2B-U06",

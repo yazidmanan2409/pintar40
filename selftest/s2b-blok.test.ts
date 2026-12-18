@@ -5,7 +5,7 @@
  *   S2B-U01  the leader's objectives and competency list shows every row (no cut at eight)
  *   S2B-U08a Daisy's 17 ARS2B keys (docs S2B-KATA-TABEL.md section A, alat/ars2b-harapan.json on lane-daisy-k1-prep 3f3629072), ID and EN, exactly
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { muat } from "./d1-primitif.test";
@@ -249,6 +249,48 @@ export function periksaKunciTertahan(nama: string, src: string): string[] {
   const m: string[] = [];
   for (const k of ["ranah_tertahan.murid", "ranah_tertahan.kelas", "ranah_tertahan.pindah", "angkatan_belum", "mapel_belum", "pimpinan.kelas.bukti_saja", "pimpinan.kelas.belum", "ketiadaan.dilindungi", "laporan.kisi.belum\""]) {
     if (kode.includes(k)) m.push(`source: S2B-U12: ${nama} draws the cause or count key «${k}»`);
+  }
+  return m;
+}
+
+// S2B-U13 (Bob; Z-UX): the session strip's name menu button had its 2 px focus ring clipped by the strip's own overflow: hidden. The strip keeps its ellipsis, so the room for the ring is made
+// INSIDE the clip: padding at least the ring's width on every side, taken back by an equal negative margin so the layout does not move.
+export function periksaCincin(css: string): string[] {
+  const m: string[] = [];
+  const blok = /\n\.pin-sesi-ket \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  if (!blok) return ["css: S2B-U13: the .pin-sesi-ket rule was not found"];
+  if (/overflow:\s*hidden/.test(blok) && !(/padding:\s*var\(--space-1\)/.test(blok) && /margin:\s*calc\(-1\s*\*\s*var\(--space-1\)\)/.test(blok))) m.push("css: S2B-U13: .pin-sesi-ket clips its children (overflow: hidden) with no room inside the clip for a 2 px focus ring (padding var(--space-1) with an equal negative margin)");
+  return m;
+}
+
+// S2B-U12 (a), the sweep by imports and key families (Bob; Sharon's design): every file that imports a component drawing a result, a withheld state or a cause is either a LEADER file
+// (checked) or on the short EDUCATOR_ONLY allowlist with its reason; an unclassified importer fails, so a new page that imports a report component is caught. A leader file draws no
+// withheld-state count or cause key (ketiadaan.jumlah/dilindungi, laporan.bab.belum, keliru_tertahan, mapel_belum, bagian_tertahan) and calls no count sentence, unless it is the one shared
+// definition (KartuKetiadaan) or the reference sits under a persona gate (`pemimpin`, `institution.participants`) within the few lines above it.
+export const KOMPONEN_LAPORAN = ["KartuKetiadaan", "BelumDapat", "NilaiLaporan", "PopulasiKelas", "PasanganBukti", "KisiTopik", "KomposisiKelas", "KomposisiSekolah", "KomposisiMurid", "AngkaTerkelola", "RingkasKesiapan", "KesiapanMapel", "HasilKelas"];
+export const SAJA_PENGAJAR: Array<[RegExp, string]> = [
+  [/^src\/app\/mengajar\//, "the educator's own class (the mengajar context; its pages open with the educator guard and a refusal page for anyone who is not that class's educator)"],
+  [/^src\/app\/belajar\//, "the learner's own result (not a leader surface)"],
+];
+export const SAMA_SEMUA = [/^src\/components\//]; // components are checked by what they reference, whoever imports them
+const KELUARGA_TERTAHAN = /ketiadaan\.jumlah|ketiadaan\.dilindungi|laporan\.bab\.belum|laporan\.komposisi\.keliru_tertahan|laporan\.sekolah\.mapel_belum|mengajar\.bukti\.bagian_tertahan|laporan\.metrik\.dilindungi/;
+export function periksaSapuanImpor(berkas: Record<string, string>): string[] {
+  const m: string[] = [];
+  const kode = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, (b) => b.replace(/[^\n]/g, " ")).replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+  const impor = new RegExp(`import[^;]*\\b(${KOMPONEN_LAPORAN.join("|")})\\b`);
+  for (const [f, src] of Object.entries(berkas)) {
+    const k = kode(src);
+    const memuat = impor.test(k) || /KomposisiKelas|KomposisiSekolah/.test(f);
+    if (!memuat) continue;
+    const saja = SAJA_PENGAJAR.find(([r]) => r.test(f));
+    if (saja) continue;
+    const baris = k.split("\n");
+    baris.forEach((ln, i) => {
+      if (f.endsWith("/KartuKetiadaan.tsx")) return;
+      const jendela = baris.slice(Math.max(0, i - 10), i + 1).join("\n");
+      if (KELUARGA_TERTAHAN.test(ln) && !/pemimpin/.test(jendela)) m.push(`source: S2B-U12: ${f}:${i + 1}: a leader-facing file draws a withheld-state count or cause key outside a persona gate`);
+      if (/\b(kalimatJumlah|kalimatDilindungi|kalimatJumlahOrang)\(/.test(ln) && !/institution\.participants|pemimpin/.test(jendela)) m.push(`source: S2B-U12: ${f}:${i + 1}: a leader-facing file calls a count sentence outside the school's own Murid total or a persona gate`);
+    });
   }
   return m;
 }
@@ -518,6 +560,19 @@ export const s2bBlokTests: SelfTest[] = [
     id: "S2B-U12", requires: [],
     run: async ({ repoRoot }) => {
       const c = new Checks();
+      // (a0) the sweep by imports and key families over every importer of a report component under src (an importer that is neither checked nor on the educator-only allowlist is a failure)
+      const semua: Record<string, string> = {};
+      const jalan = (d: string) => { for (const e of readdirSync(join(repoRoot, d), { withFileTypes: true })) { const r = `${d}/${e.name}`; if (e.isDirectory()) jalan(r); else if (/\.(tsx|ts)$/.test(e.name)) semua[r] = baca(repoRoot, r); } };
+      jalan("src/app"); jalan("src/components");
+      const importir = Object.keys(semua).filter((f) => new RegExp(`import[^;]*\\b(${KOMPONEN_LAPORAN.join("|")})\\b`).test(semua[f]!));
+      c.expect(importir.length >= 12, `the sweep found only ${importir.length} importers of a report component (it reads too little)`);
+      const tidakDikelaskan = importir.filter((f) => !SAJA_PENGAJAR.some(([r]) => r.test(f)) && !/^src\/(app\/(pimpinan|dekan|edukator)\/|components\/)/.test(f));
+      c.expect(tidakDikelaskan.length === 0, `an importer of a report component is neither a leader file nor on the educator-only allowlist: ${tidakDikelaskan.join(", ")}`);
+      const s0 = periksaSapuanImpor(semua);
+      c.expect(s0.length === 0, s0.join("; "));
+      tolak(c, "a withheld count key in a leader file", periksaSapuanImpor({ "src/app/pimpinan/baru/page.tsx": 'import { KisiTopik } from "@/components/laporan/KisiTopik";\nconst x = s("ketiadaan.jumlah.murid");' }), /withheld-state count or cause key/);
+      tolak(c, "a count sentence in a leader file", periksaSapuanImpor({ "src/app/dekan/baru/page.tsx": 'import { KartuKetiadaan } from "@/components/bukti";\nconst x = kalimatJumlah(e, locale, "staff");' }), /count sentence/);
+      c.expect(periksaSapuanImpor({ "src/app/mengajar/[kelas]/baru/page.tsx": 'import { KartuKetiadaan } from "@/components/bukti";\nconst x = s("ketiadaan.jumlah.murid");' }).length === 0, "the educator-only allowlist does not hold the educator's own page");
       // (a) the leader-facing set, read as source: no cause or count key
       for (const f of LAPORAN_PEMIMPIN) { const h = periksaKunciTertahan(f, baca(repoRoot, f)); c.expect(h.length === 0, h.join("; ")); }
       // (b) the school summary (Dekan), rendered with every kind of withheld figure: the phrase alone, beside no count and no cause
@@ -550,6 +605,42 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "a moved-learner cause", periksaBersih("x", "<p>ada murid yang pindah kelas lalu mengerjakan</p>"), /names a cause/);
       tolak(c, "a retired cause key", periksaKunciTertahan("x", 's("laporan.sekolah.angkatan_belum.pindah")'), /cause or count key/);
       return c.verdict("sweeps the leader-facing reporting set (the school summary, the topic grid, the class report, the withheld block, the objectives list, the readiness components, the managed figures, and the Pimpinan, branch, Dekan and class-report entries): read as source, none draws a cause or count key for a withheld figure; and the real school summary (the rendered markup of src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) rendered with every kind of withheld school figure, ID and EN, shows the phrase alone beside no learner count and no cause, while the school's own Murid total keeps its count; plants: a count, a cause, a moved-learner cause and a retired key are each red");
+    },
+  },
+  {
+    id: "S2B-U05d", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // S2B-Q2 (Z-UX, Pete's application of row 4): on a leader's class view the Murid card (class.participants) is not a class count: the three class views below hold the same
+      // other figures and differ ONLY in the participants figure (nobody, one learner, too few), and must render byte-identically; the educator's own report keeps her card
+      const render = muat(repoRoot, {}, KELAS);
+      const peserta = {
+        nobody: { status: "below_minimum", readiness: "INSUFFICIENT_EVIDENCE", metric_id: "class.participants", label_key: "metrik.peserta.label", have: 0, needed: 1 },
+        satu: { status: "ok", readiness: "OK", metric_id: "class.participants", label_key: "metrik.peserta.label", value: 1, sample: 1 },
+        kurang: { status: "below_minimum", readiness: "INSUFFICIENT_EVIDENCE", metric_id: "class.participants", label_key: "metrik.peserta.label", have: 1, needed: 5 },
+      };
+      const p = (k: keyof typeof peserta, persona: string, bahasa: string) => ({ entries: [...kelasTertahan(1, "learners").map((e) => (e.metric_id === "class.readiness_distribution" ? { ...e, population: undefined } : e)), peserta[k]], perBab: null, locale: bahasa, persona, jenis: "LEARNER", namaKelas: "5C", buktiHref: null, target: 0.7, titik: null, awalAkhir: null });
+      for (const bahasa of ["id", "en"]) {
+        const [a, b, d] = (["nobody", "satu", "kurang"] as const).map((k) => render(p(k, "staff", bahasa), ""));
+        c.expect(a === b && b === d, `a leader's class view differs by the participants figure (nobody / one learner / too few) (${bahasa}): the Murid card is a class count`);
+      }
+      const guru = render(p("satu", "educator", "id"), "").replace(/<[^>]+>/g, " ");
+      c.expect(/\b1\b/.test(guru) && /murid|Murid/.test(guru), "the educator's own report lost her participants card");
+      const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/laporan/').replace(' && !(untuk === "staff" && kartuPeserta(e))', ""); if (y === src.replaceAll('from "./', 'from "@/components/laporan/')) throw new Error("PLANT_MISSED: the leader's participants card filter was not found"); return y; } }, KELAS);
+      const [x, y] = [lama(p("nobody", "staff", "id"), ""), lama(p("satu", "staff", "id"), "")];
+      c.expect(x !== y, "plant not caught: the participants card drawn again for a leader renders identically");
+      return c.verdict("renders the real class report (the rendered markup of src/components/laporan/KomposisiKelas.tsx, compiled and run in a child process) for a leader reader with the same figures and a participants figure of nobody, one learner and too few, ID and EN: the three renderings are byte-identical (no Murid card for a class), while the educator's own report keeps her card; plant: the leader read as the educator tells them apart");
+    },
+  },
+  {
+    id: "S2B-U13", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const css = baca(repoRoot, "src/app/experience.css");
+      const nyata = periksaCincin(css);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      tolak(c, "the room for the ring removed", periksaCincin(css.replace(/(\n\.pin-sesi-ket \{[^}]*?)\s*padding:[^;]*;/, "$1")), /focus ring/);
+      return c.verdict("reads the file src/app/experience.css: the session strip's name (.pin-sesi-ket), which clips its overflow to truncate a long name, holds room inside the clip for the 2 px focus ring of the button it contains (padding of one space step with an equal negative margin, so nothing moves); plant: the room removed is red");
     },
   },
   {
