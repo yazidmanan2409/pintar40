@@ -88,4 +88,44 @@ export const s2bRuteTests: SelfTest[] = [
       return c.verdict("in the running app, as the Siklus head of department, on both routes (/edukator/ringkasan?kelas=<id>, the class report entry the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (made here, synthetic), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page");
     },
   },
+  {
+    id: "S2B-J02", requires: ["app", "network", "db"],
+    run: async (ctx) => {
+      const c = new Checks();
+      // S2B-J5/J6 on the REAL route (Bob): as the head of department, /pimpinan/<a class with nobody> and /pimpinan/<a class with one enrolled learner> are the same page apart from the
+      // class name, and neither draws a class Murid card, a roster size or a participants count. The two classes are made here (synthetic; org_nodes cannot be deleted so a rerun reuses them).
+      // LIMIT, said plainly: a class with ONE learner who has SAT needs a whole sitting; this fixture enrols the learner and has no sitting, so it proves the roster and the Murid card, and the
+      // component renders (S2B-U05d, U05f, U14) prove the figure itself.
+      const inst = psql("select id from public.institutions where name = 'Sekolah Sintetis Siklus'");
+      const A = "Kelas Uji Kosong (S2B-J02)", B = "Kelas Uji Satu (S2B-J02)";
+      if (!c.expect(/^[0-9a-f-]{36}$/.test(inst), `the fixture school is missing: ${inst}`)) return c.verdict("");
+      for (const nama of [A, B]) {
+        if (psql(`select count(*) from public.org_nodes where name = ${lit(nama)} and institution_id = ${lit(inst)}`) === "0") psql(`do $$ declare coh uuid; per uuid; cls uuid; begin
+          select id into coh from public.org_nodes where institution_id = ${lit(inst)} and kind = 'COHORT' order by created_at limit 1;
+          select id into per from public.academic_periods where institution_id = ${lit(inst)} order by starts_on limit 1;
+          insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (${lit(inst)}, coh, 'CLASS', ${lit(nama)}, per) returning id into cls;
+          insert into public.classes (node_id, subject, status) values (cls, 'Matematika', 'ACTIVE');
+        end $$;`);
+      }
+      const idDari = (nama: string) => psql(`select id from public.org_nodes where name = ${lit(nama)} and institution_id = ${lit(inst)} limit 1`);
+      const [a, b] = [idDari(A), idDari(B)];
+      if (!c.expect(/^[0-9a-f-]{36}$/.test(a) && /^[0-9a-f-]{36}$/.test(b), `the two classes were not created: ${a} ${b}`)) return c.verdict("");
+      // one enrolled learner in B (an existing synthetic learner of the school; once)
+      psql(`insert into public.memberships (enrollment_id, node_id, academic_period_id)
+        select e.id, ${lit(b)}, e.academic_period_id from public.enrollments e where e.institution_id = ${lit(inst)} and e.status = 'ACTIVE'
+          and not exists (select 1 from public.memberships m where m.node_id = ${lit(b)}) order by e.created_at limit 1`);
+      const kadep0 = await masuk(ctx.appUrl!, KADEP, `MENGELOLA:${inst}`);
+      if (!c.expect(typeof kadep0 !== "string", String(kadep0))) return c.verdict("");
+      const kadep = kadep0 as Komputer;
+      const [ja, jb] = [await ambil(kadep, `/pimpinan/${a}`, a), await ambil(kadep, `/pimpinan/${b}`, b)];
+      const nama = (t: string, n: string) => t.split(n).join("<kelas>");
+      c.expect(ja.status === 200 && jb.status === 200, `the class pages answered ${ja.status} and ${jb.status}`);
+      const [ta, tb] = [nama(ja.teks, A), nama(jb.teks, B)];
+      c.expect(ta === tb, `the class page differs between a class with nobody and a class with one enrolled learner (beyond the name)`);
+      for (const [n, t] of [["nobody", ta], ["one learner", tb]] as const) {
+        c.expect(!/di kelas ini sekarang|murid di kelas ini|Sekarang \d+ murid|perlu \d+/i.test(t), `the ${n} class page draws a class count or a roster size: «${t.slice(0, 200)}»`);
+      }
+      return c.verdict("in the running app, as the Siklus head of department, /pimpinan/<a class with nobody> and /pimpinan/<a class with one enrolled learner> (two synthetic classes made by the test) are the same page apart from the class name, and neither draws a class Murid card, a roster size or a participants count; a leader's class node page cannot tell the two apart");
+    },
+  },
 ];

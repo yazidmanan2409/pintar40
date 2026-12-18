@@ -10100,6 +10100,11 @@
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."
     },
     {
+      "id": "S2B-J02",
+      "runner": "app",
+      "proves": "AR-79 S2b (Sharon's S2B-J5/J6, Bob's real-route test), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department: the class page /pimpinan/<id> of a class with nobody and of a class with one enrolled learner (two synthetic classes made by the test) are the same page text apart from the class name, and neither draws a class Murid card, a roster size or a participants count (the learner has no sitting in this fixture: the figure itself is proven by the component renders)."
+    },
+    {
       "id": "S2B-U03",
       "runner": "static",
       "proves": "AR-79 S2b (spec row 2), selftest/s2b-blok.test.ts reads the source of NilaiLaporan and of every page and component that draws it: a caller prints no learner count of its own, and NilaiLaporan prints one only after its early return for a leader's withheld row, so no count stands beside a withheld figure; plants: a count printed before that return, no early return, and a caller printing its own count are each red."

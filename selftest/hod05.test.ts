@@ -11,7 +11,6 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { t } from "../src/lib/hle";
 import { Checks, type SelfTest } from "./lib";
 
 const I = "11111111-0000-4000-8000-000000000001";
@@ -82,10 +81,7 @@ export const hod05Tests: SelfTest[] = [
       c.expect(tanpa !== null && tanpa.every((k) => k.murid === null && k.bukti.length === 3),
         "an unreadable roster costs the class its figures, or reads as a size");
 
-      for (const locale of ["id", "en"] as const) {
-        const k = t("pimpinan.kelas.murid", "staff", { locale });
-        c.expect(k.length > 5 && k !== t("metrik.peserta.label", "staff", { locale }), `(${locale}) the class size is labelled «${k}»`);
-      }
+      // RESTATED, S2b (S2B-J6): the label «Murid di kelas ini sekarang» (pimpinan.kelas.murid) is RETIRED with the line it labelled; the class size is no longer drawn on /pimpinan
       const buang = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
       const rumah = buang(readFileSync(join(ctx.repoRoot, "src", "app", "pimpinan", "page.tsx"), "utf8"));
 // RESTATED, S2b (Bob's ruling, S2B-J6): old «the class panel on /pimpinan shows the class's size beside its figures», new «it shows NO size»: next to a withheld result a roster size lets the reader infer
