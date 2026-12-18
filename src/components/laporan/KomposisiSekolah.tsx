@@ -1,9 +1,10 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { nilaiMetrik } from "@/lib/nilai-metrik";
-import { kalimatJumlah, labelMetrik, type Envelope } from "@/components/bukti";
+import { kalimatJumlah, labelMetrik, sambungFrasa, type Envelope } from "@/components/bukti";
 import { kunciMuncul } from "@/components/bukti/muncul";
 import NilaiLaporan from "@/components/bukti/NilaiLaporan";
-import { daftarKata, JudulBagian } from "@/components/laporan/tata";
+import Bagian from "@/components/blok/Bagian";
+import { daftarKata } from "@/components/laporan/tata";
 import RingkasKesiapan, { adaKesiapan } from "@/components/pimpinan/RingkasKesiapan";
 import KesiapanMapel from "@/components/pimpinan/KesiapanMapel";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
@@ -76,8 +77,13 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
   const huruf = () => HURUF[n++] ?? "";
 
   // AR-D3: a school figure withheld because a chapter stands on more than one test draws that one line and nothing else about it
+  // S2b (Bob's enforcement sweep, the owner's rule): every other withheld school figure is the phrase alone, with no count of learners and no cause; the school's own
+  // Murid total (institution.participants) is the one figure that keeps its «how far» line
+  const tertahanOrang = (e: Envelope) => e.status === "below_minimum" && e.metric_id !== "institution.participants" && e.withheld?.reason !== "definitions" && e.withheld?.reason !== "not_applicable";
   const tiada = (e: Envelope) => e.withheld?.reason === "definitions" ? (
     <p className="pin-lk-arti" data-banyak-tes="">{s("laporan.sekolah.banyak_tes")}</p>
+  ) : tertahanOrang(e) ? (
+    <p className="pin-lk-arti" data-lk-tiada="" data-belum-dapat="">{s("laporan.belum_dapat_disimpulkan")}</p>
   ) : (
     <>
       <p className="pin-lk-arti">{s(e.statement_key ?? "laporan.metrik.tidak_dikenal")}</p>
@@ -85,8 +91,6 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
       {kunciMuncul(e) ? <p className="pin-lk-arti">{s(kunciMuncul(e)!, untuk, locale)}</p> : null}
     </>
   );
-  const kepala = (h: string, j: string, id?: string) => <JudulBagian huruf={h} judul={j} id={id} locale={locale} />;
-  const judul = (e: Envelope, h: string) => kepala(h, labelMetrik(e, untuk, locale));
   // the band zones, named once, above the scale (R4-01)
   const zona = (
     <p className="pin-lk-arti">{isi(s("laporan.sekolah.zona"), {
@@ -122,7 +126,6 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
 
   const domain: Domain[] = komp?.status === "ok" && Array.isArray(komp.value) ? (komp.value as Domain[]) : [];
   // A5 (owner, 9 Nov): each withheld objective is counted under the reason its own row gives
-  const minimumDomain = Number(domain.find((d) => typeof d.needed === "number")?.needed ?? 0);
   // Sharon (e8a5efb9): a third reason, a learner who moved class and re-sat; anything else unnamed counts as too few
   // AR-D2 (Sharon's catch, 04:16Z): 'definitions' (more than one test) is counted EXPLICITLY under its own reason, never in
   // the «too few» bucket; the calculator decides it last ('learners', then 'class'/'moved', then 'definitions')
@@ -130,12 +133,15 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
     && (alasan === "learners" ? d.withheld !== "class" && d.withheld !== "moved" && d.withheld !== "definitions" : d.withheld === alasan)).length;
   // when none is shown, the reasons are «of them», never «other» objectives
   const tidakAdaTampil = !domain.some((d) => typeof d.mean_score === "number");
-  const alasanTertahan = (["learners", "class", "moved", "definitions"] as const).flatMap((alasan) => {
-    const n = tertahanKarena(alasan);
-    if (n === 0) return [];
-    const kunci = `laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.${alasan === "class" ? "kelas" : alasan === "moved" ? "pindah" : alasan === "definitions" ? "uji" : "murid"}.${n === 1 ? "satu" : "banyak"}`;
-    return [isi(s(kunci), { n: format.number(n, locale), m: format.number(minimumDomain, locale) })];
-  });
+  // S2b (spec row 3; Pete, Daisy, Sharon): a leader reads ONE neutral sentence for every objective withheld for a person or group
+  // reason (too few learners, a class too small, a learner who moved), whatever the cause, so no cause is named and none can be
+  // told from another; the «more than one test» line is a fact about the measurement, not a person, and keeps its own line
+  const nUji = tertahanKarena("definitions");
+  const adaTertahanOrang = tertahanKarena("learners") + tertahanKarena("class") + tertahanKarena("moved") > 0;
+  const alasanTertahan = [
+    ...(adaTertahanOrang ? [s("laporan.belum_dapat_disimpulkan.blok")] : []),
+    ...(nUji > 0 ? [isi(s(`laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.uji.${nUji === 1 ? "satu" : "banyak"}`), { n: format.number(nUji, locale) })] : []),
+  ];
   const urut = [...domain].filter((d) => typeof d.mean_score === "number").sort((a, b) => Number(b.mean_score) - Number(a.mean_score));
   const rendah = urut.filter((d) => Number(d.mean_score) < ZONA[0]);
   const hKomp = komp ? huruf() : "";
@@ -145,7 +151,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
   const hKesiapan = perMapel || adaKesiapan(entries) ? huruf() : "";
   const mapel = perMapel ? [...new Set(perMapel.map((r) => r.mapel))].map((m) => {
     const kelas = perMapel.filter((r) => r.mapel === m);
-    return { mapel: m, cukup: kelas.filter((r) => r.ada >= r.perlu).length, semua: kelas.length, belum: kelas.filter((r) => r.ada < r.perlu) };
+    return { mapel: m, cukup: kelas.filter((r) => r.ada >= r.perlu).length, semua: kelas.length, belum: kelas.filter((r) => r.ada < r.perlu).map((r) => ({ kelas: r.kelas })) };
   }) : [];
   const hLain = lain.length > 0 ? huruf() : "";
   const naik = per.get("institution.net_gain");
@@ -204,8 +210,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
   return (
     <div className="pin-lk">
       {komp ? (
-        <section className="pin-lk-bagian" aria-labelledby="lk-sekolah-a" data-lk="kompetensi" data-lk-entri={labelMetrik(komp, untuk, locale)}>
-          {kepala(hKomp, labelMetrik(komp, untuk, locale), "lk-sekolah-a")}
+        <Bagian id="lk-sekolah-a" tingkat={2} huruf={hKomp} kataHuruf={s("laporan.bagian")} judul={labelMetrik(komp, untuk, locale)} className="pin-lk-bagian" dataAttr={{ "data-lk": "kompetensi", "data-lk-entri": labelMetrik(komp, untuk, locale) }}>
           {komp.status === "ok" && urut.length > 0 ? (
             <div className="pin-lk-inti">
               <p className="pin-lk-kalimat" data-lk-kalimat="">{kalimat}</p>
@@ -230,17 +235,16 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
             // owner decision 7: every row withheld is said, never an empty section that reads as «nothing measured»
             alasanTertahan.length > 0 ? (
               <>
-                <p className="pin-lk-arti" data-lk-tertahan="">{isi(s("laporan.sekolah.ranah_tertahan_semua"), { n: format.number(domain.length, locale) })}</p>
+                <p className="pin-lk-arti" data-lk-tertahan="">{s("laporan.sekolah.ranah_tertahan_semua")}</p>
                 {alasanTertahan.map((a) => <p key={a} className="pin-lk-arti" data-lk-tertahan="">{a}</p>)}
               </>
             ) : null
           ) : tiada(komp)}
-        </section>
+        </Bagian>
       ) : null}
 
       {angka.length > 0 ? (
-        <section className="pin-lk-bagian" data-lk="angka">
-          {kepala(hAngka, s("laporan.sekolah.angka"))}
+        <Bagian id="lk-sekolah-angka" tingkat={2} huruf={hAngka} kataHuruf={s("laporan.bagian")} judul={s("laporan.sekolah.angka")} className="pin-lk-bagian" dataAttr={{ "data-lk": "angka" }}>
           <div className="pin-lk-angka-baris">
             {angka.map((e, i) => (
               <div key={e.metric_id ?? i} className="pin-lk-angka"
@@ -255,12 +259,11 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
               </div>
             ))}
           </div>
-        </section>
+        </Bagian>
       ) : null}
 
       {kohort ? (
-        <section className="pin-lk-bagian" data-lk="kohort" data-lk-entri={labelMetrik(kohort, untuk, locale)}>
-          {judul(kohort, hKohort)}
+        <Bagian id="lk-sekolah-kohort" tingkat={2} huruf={hKohort} kataHuruf={s("laporan.bagian")} judul={labelMetrik(kohort, untuk, locale)} className="pin-lk-bagian" dataAttr={{ "data-lk": "kohort", "data-lk-entri": labelMetrik(kohort, untuk, locale) }}>
           {kohort.status === "ok" && Array.isArray(kohort.value) && kohort.value.length > 0 ? (
             <>
               <p className="pin-lk-arti">{s("laporan.sekolah.kohort_arti")}</p>
@@ -271,18 +274,19 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
                 sub: typeof r.learners === "number" ? `${format.number(r.learners, locale)} ${format.satuan(r.learners, s("mengajar.bukti.murid"), locale)}` : undefined,
               })))}
               {titikKet((kohort.value as Angkatan[]).filter((r) => typeof r.mean_mastery === "number").map((r) => ({ v: Number(r.mean_mastery) })))}
-              {/* D5, D6: a row under its minimum gives its learners and no mean; sittings that recorded no Angkatan are said so */}
+              {/* D5, D6: a row under its minimum gives no mean and no count; sittings that recorded no Angkatan are said so */}
+              {(kohort.value as Angkatan[]).some((r) => typeof r.mean_mastery !== "number") ? (
+                <p className="pin-lk-arti" data-lk-tertahan="" data-blok-kalimat="">{s("laporan.belum_dapat_disimpulkan.blok")}</p>
+              ) : null}
               {(kohort.value as Angkatan[]).filter((r) => typeof r.mean_mastery !== "number").map((r, i) => (
                 <p key={r.cohort_node_id ?? `x${i}`} className="pin-lk-arti" data-lk-tertahan="">
-                  {isi(s(r.withheld === "class" ? "laporan.sekolah.angkatan_belum.kelas" : r.withheld === "moved" ? "laporan.sekolah.angkatan_belum.pindah" : "laporan.sekolah.angkatan_belum.murid"), {
-                    nama: r.cohort_node_id ? (tempat[r.cohort_node_id] || "—") : s("laporan.sekolah.angkatan_tak_tercatat"),
-                    m: format.number(Number(r.needed ?? 0), locale),
-                  })}
+                  {/* S2b (Pete, R-priv-1): the phrase alone, the same for every cause, so too few, a class too small and a learner who moved cannot be told apart */}
+                  {sambungFrasa(r.cohort_node_id ? (tempat[r.cohort_node_id] || "—") : s("laporan.sekolah.angkatan_tak_tercatat"), s("laporan.belum_dapat_disimpulkan"))}
                 </p>
               ))}
             </>
           ) : kohort.status === "ok" ? null : tiada(kohort)}
-        </section>
+        </Bagian>
       ) : null}
 
       {/* KESETIAAN #18: per subject, how many of its classes are enough to interpret (the denominator: every active class
@@ -292,8 +296,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
       ) : hKesiapan ? <div className="pin-lk-bagian" data-lk="kesiapan"><RingkasKesiapan entries={entries} locale={locale} huruf={hKesiapan} /></div> : null}
 
       {lain.length > 0 ? (
-        <section className="pin-lk-bagian" data-lk="lain">
-          {kepala(hLain, s("laporan.komposisi.lainnya"))}
+        <Bagian id="lk-sekolah-lain" tingkat={2} huruf={hLain} kataHuruf={s("laporan.bagian")} judul={s("laporan.komposisi.lainnya")} className="pin-lk-bagian" dataAttr={{ "data-lk": "lain" }}>
           <div className="pin-lk-angka-baris">
             {lain.map((e, i) => (
               <div key={e.metric_id ?? e.ordinal ?? i} className="pin-lk-angka"
@@ -307,11 +310,10 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
               </div>
             ))}
           </div>
-        </section>
+        </Bagian>
       ) : null}
 
-      <section className="pin-lk-bagian" data-lk="berikutnya">
-        {kepala(hBerikut, s("laporan.komposisi.berikutnya"))}
+      <Bagian id="lk-sekolah-berikutnya" tingkat={2} huruf={hBerikut} kataHuruf={s("laporan.bagian")} judul={s("laporan.komposisi.berikutnya")} className="pin-lk-bagian" dataAttr={{ "data-lk": "berikutnya" }}>
         {/* O1 (owner, 9 Nov; Daisy): said once per report */}
         <p className="pin-lk-arti" data-lk-memutuskan="">{s("laporan.anda_memutuskan")}</p>
         <ul className="pin-lk-langkah">
@@ -319,7 +321,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
               page the reader may not open; with no readiness section drawn there is nothing to point to */}
           {hKesiapan ? <li data-lk-ke-kesiapan="">{isi(s("laporan.sekolah.berikutnya_kesiapan"), { huruf: hKesiapan })}</li> : null}
         </ul>
-      </section>
+      </Bagian>
     </div>
   );
 }

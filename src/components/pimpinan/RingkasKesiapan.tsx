@@ -1,7 +1,7 @@
 import { t, format, type HleEvent, type Locale } from "@/lib/hle";
 import type { Envelope } from "@/components/bukti";
 import { KESIAPAN_KUNCI, KESIAPAN_URUT, hitungKesiapan } from "@/lib/pimpinan-kontrak";
-import { JudulBagian } from "@/components/laporan/tata";
+import Bagian from "@/components/blok/Bagian";
 
 /** Whether the section has anything to draw (a page letters it only then). */
 export const adaKesiapan = (entries: readonly Envelope[]) => KESIAPAN_URUT.some((k) => hitungKesiapan(entries)[k] > 0);
@@ -46,8 +46,7 @@ export default function RingkasKesiapan({
   if (ada.length === 0) return null;
 
   return (
-    <section className="pin-sec pin-kesiapan" aria-labelledby="pin-kesiapan">
-      {huruf ? <JudulBagian huruf={huruf} judul={s("pimpinan.kesiapan.judul")} id="pin-kesiapan" locale={locale} /> : <h2 id="pin-kesiapan">{s("pimpinan.kesiapan.judul")}</h2>}
+    <Bagian id="pin-kesiapan" tingkat={2} huruf={huruf} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.kesiapan.judul")} className="pin-kesiapan">
       <ul className="pin-kesiapan-list">
         {ada.map((k) => (
           <li key={k}>
@@ -57,6 +56,6 @@ export default function RingkasKesiapan({
         ))}
       </ul>
       <p className="pin-mm">{s("pimpinan.kesiapan.catatan")}</p>
-    </section>
+    </Bagian>
   );
 }

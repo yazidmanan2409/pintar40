@@ -28,7 +28,8 @@ const KATA: Array<[string, string, string]> = [
   ["pendataan.periksa_nama", "Baris {a}: nama «{nama}» berisi angka atau tanda yang jarang ada pada nama. Bila memang benar, pilih «Nama ini benar»; bila tidak, perbaiki di berkas.",
     "Row {a}: the name «{nama}» contains digits or symbols that names rarely have. If it is right, choose «This name is right»; if not, correct it in the file."],
   ["pendataan.periksa_nama.benar", "Nama ini benar", "This name is right"],
-  ["pendataan.periksa_nama.sisa", "{n} nama yang ditandai belum diperiksa.", "{n} flagged names still need a check."],
+  // RESTATED, S2b (Daisy's S2B-KATA-TABEL.md section A, 18 Dec): the English count reads agreement-free, the number after its label. Old EN: «{n} flagged names still need a check.». The Indonesian is unchanged.
+  ["pendataan.periksa_nama.sisa", "{n} nama yang ditandai belum diperiksa.", "Flagged names still to check: {n}."],
 ];
 
 export const arbL151LayarTests: SelfTest[] = [

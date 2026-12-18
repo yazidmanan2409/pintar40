@@ -452,10 +452,11 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(!/href=\{[^}]*\b(b\.|baris)/.test(blok.replace(/href=\{ke\}/g, "")), "the block builds an address from a row of the reading");
       // Sharon 02:55Z (4): every anchor a route names exists in the markup of the page it reaches
       const pimpinanSumber = sumber(repoRoot, "src/app/pimpinan/page.tsx");
-      c.expect(/judulBagian\("pin-antre"/.test(pimpinanSumber) && /<JudulBagian\b[^>]*\bid=\{id\}/.test(pimpinanSumber),
+      // RESTATED, S2b (spec row 5): old «judulBagian("pin-antre"» + JudulBagian renders the id; new: the section is D1's Bagian with id="pin-antre", and Bagian gives that id to its heading (the anchor lands on the heading, as before)
+      c.expect(/<Bagian id="pin-antre"/.test(pimpinanSumber),
         "#pin-antre: /pimpinan's «Keputusan» heading no longer carries the id the route names");
-      const jdl = sumber(repoRoot, "src/components/laporan/tata.tsx");
-      c.expect(/\bid=\{id\}/.test(jdl), "#pin-antre: JudulBagian does not render the id it is given");
+      const jdl = sumber(repoRoot, "src/components/blok/Bagian.tsx");
+      c.expect(/<Judul id=\{id\}/.test(jdl), "#pin-antre: Bagian does not render the id it is given on its heading");
       const antrean = sumber(repoRoot, "src/components/kesempatan/DaftarAntrean.tsx");
       c.expect(/<section\s+id="kesempatan"/.test(antrean), "#kesempatan: the approver's queue has no id=\"kesempatan\"");
       // Sharon 02:55Z (3): the count spans every school the reader holds and a page lists its own, so no sentence of the block

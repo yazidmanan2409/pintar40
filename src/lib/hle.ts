@@ -138,7 +138,7 @@ export type HleEvent =
   | "laporan.metrik.belum_ada_bukti"
   | "laporan.metrik.dilindungi" | "ketiadaan.dilindungi.bab.murid" | "ketiadaan.dilindungi.bab.peserta"
   | "ketiadaan.dilindungi.kelas.murid" | "ketiadaan.dilindungi.kelas.peserta"
-  | "laporan.metrik.tidak_berlaku" | "laporan.sekolah.dasar_gerbang_tidak_berlaku" | "laporan.sekolah.dasar_gerbang_murid" | "ketiadaan.dilindungi.bab_pasangan.murid" | "ketiadaan.dilindungi.bab_pasangan.peserta" | "laporan.komposisi.awal_akhir_dilindungi" | "laporan.komposisi.keliru_tertahan" | "laporan.komposisi.keliru_belum" | "laporan.komposisi.keliru_kosong" | "mengajar.bukti.bagian_tertahan" | "hasil.safety.tidak_ada" | "pimpinan.kelas.bukti_saja" | "laporan.sekolah.ranah_tertahan_semua" | "laporan.komposisi.kenaikan_dari_pasangan" | "mengajar.murid1.dihitung_ulang" | "mengajar.murid1.dihitung_ulang_alasan" | "hasil.dihitung_ulang" | "hasil.diakhiri_guru" | "hasil.review.kunci_terkini" | "map.kunci_terkini" | "laporan.kisi.arti_tanpa_target" | "laporan.kisi.arti_sebagian" | "laporan.kisi.kunci_sebagian"
+  | "laporan.metrik.tidak_berlaku" | "laporan.sekolah.dasar_gerbang_tidak_berlaku" | "laporan.sekolah.dasar_gerbang_murid" | "ketiadaan.dilindungi.bab_pasangan.murid" | "ketiadaan.dilindungi.bab_pasangan.peserta" | "laporan.komposisi.awal_akhir_dilindungi" | "laporan.komposisi.keliru_tertahan" | "laporan.komposisi.keliru_belum" | "laporan.komposisi.keliru_kosong" | "mengajar.bukti.bagian_tertahan" | "hasil.safety.tidak_ada" | "laporan.sekolah.ranah_tertahan_semua" | "laporan.komposisi.kenaikan_dari_pasangan" | "mengajar.murid1.dihitung_ulang" | "mengajar.murid1.dihitung_ulang_alasan" | "hasil.dihitung_ulang" | "hasil.diakhiri_guru" | "hasil.review.kunci_terkini" | "map.kunci_terkini" | "laporan.kisi.arti_tanpa_target" | "laporan.kisi.arti_sebagian" | "laporan.kisi.kunci_sebagian"
   | "laporan.komposisi.topik_di_bawah_sebagian" | "laporan.komposisi.topik_di_bawah_banyak_sebagian" | "laporan.komposisi.topik_semua_sebagian" | "laporan.komposisi.topik_tertahan.satu" | "laporan.komposisi.topik_tertahan.banyak" | "laporan.komposisi.topik_tertahan_semua"
   // AR-D2 (Daisy, ARD2-KATA.md v2, accepted by Sharon 04:18Z): a figure says which test and when, and a mixed one is withheld
   | "kisi.tes.banyak" | "kisi.tes.banyak_alasan" | "kisi.tes.banyak_sr" | "kisi.tanggal.selesai" | "kisi.tanggal.selesai_rentang"
@@ -159,7 +159,7 @@ export type HleEvent =
   | "pengembangan.tentang" | "pengembangan.siapa_melihat"
   | "laporan.bagian"
   | "laporan.komposisi.titik_arti" | "laporan.komposisi.awal_akhir_label" | "laporan.komposisi.awal_akhir_arti" | "laporan.komposisi.awal_akhir_tidak"
-  | "laporan.sekolah.mapel_cukup" | "laporan.sekolah.mapel_belum_ada" | "laporan.sekolah.mapel_belum_cukup"
+  | "laporan.sekolah.mapel_cukup"
   | "aktivasi.kelas.banyak.tidak_termasuk" | "aktivasi.kelas.banyak.akun" | "aktivasi.kelas.banyak.staf" | "aktivasi.kelas.banyak.pendataan"
   | "laporan.sekolah.naik" | "laporan.sekolah.ranah_baik"
   | "laporan.kisi.dasar" | "laporan.kisi.kunci" | "laporan.komposisi.bawah_ket" | "laporan.sekolah.bawah_ket"
@@ -178,7 +178,8 @@ export type HleEvent =
   | "pengembangan.tentang_catatan" | "pengembangan.tanpa_jawaban"
   | "laporan.komposisi.penguatan_judul" | "laporan.komposisi.penguatan_arti" | "laporan.komposisi.penguatan_nihil"
   | "laporan.komposisi.penguatan_ulang" | "laporan.komposisi.berikutnya_penguatan"
-  | "laporan.kisi.pola" | "laporan.kisi.pola_banyak" | "laporan.kisi.tanpa_target" | "laporan.kisi.tanpa_pola" | "laporan.kisi.arti" | "laporan.kisi.belum"
+  | "laporan.belum_dapat_disimpulkan" | "laporan.belum_dapat_disimpulkan.blok" | "laporan.murid_seluruh_sekolah"
+  | "laporan.kisi.pola" | "laporan.kisi.pola_banyak" | "laporan.kisi.tanpa_target" | "laporan.kisi.tanpa_pola" | "laporan.kisi.arti"
   | "laporan.sekolah.zona" | "laporan.sekolah.perhatian" | "laporan.sekolah.semua_cukup" | "laporan.sekolah.semua_cukup_sebagian" | "laporan.sekolah.angka"
   | "laporan.sekolah.dasar_gerbang" | "laporan.sekolah.dasar_sertifikat" | "laporan.sekolah.kohort_arti" | "laporan.sekolah.berikutnya_kesiapan"
   // ── WP4. The Management surface. `pimpinan` is Indonesian for the people who
@@ -188,7 +189,7 @@ export type HleEvent =
   // legitimately says "Menunggu tinjauan" about a queue where the same word on a
   // learner's screen would be the system telling a child to wait.
   | "pimpinan.eyebrow" | "pimpinan.judul" | "pimpinan.batas" | "pimpinan.urutan"
-  | "pimpinan.memutuskan" | "pimpinan.ditolak" | "laporan.ditolak" | "config.persiapan.murid.tanpa_kelas" | "laporan.sekolah.perhatian_banyak" | "laporan.sekolah.ranah_tertahan_semua.murid.satu" | "laporan.sekolah.ranah_tertahan_semua.murid.banyak" | "laporan.sekolah.ranah_tertahan_semua.kelas.satu" | "laporan.sekolah.ranah_tertahan_semua.kelas.banyak" | "laporan.sekolah.ranah_tertahan.murid.satu" | "laporan.sekolah.ranah_tertahan.murid.banyak" | "laporan.sekolah.ranah_tertahan.kelas.satu" | "laporan.sekolah.ranah_tertahan.kelas.banyak" | "laporan.sekolah.angkatan_belum.pindah" | "laporan.sekolah.ranah_tertahan.pindah.satu" | "laporan.sekolah.ranah_tertahan.pindah.banyak" | "laporan.sekolah.ranah_tertahan_semua.pindah.satu" | "laporan.sekolah.ranah_tertahan_semua.pindah.banyak" | "laporan.sekolah.angkatan_belum.murid" | "laporan.sekolah.angkatan_belum.kelas" | "laporan.sekolah.angkatan_tak_tercatat" | "laporan.bab.dasar" | "laporan.bab.belum" | "laporan.bab.murid" | "metrik.bab.label" | "metrik.bab.arti"
+  | "pimpinan.memutuskan" | "pimpinan.ditolak" | "laporan.ditolak" | "config.persiapan.murid.tanpa_kelas" | "laporan.sekolah.perhatian_banyak" | "laporan.sekolah.angkatan_tak_tercatat" | "laporan.bab.dasar" | "laporan.bab.belum" | "laporan.bab.murid" | "metrik.bab.label" | "metrik.bab.arti"
   | "pimpinan.menunggu.judul" | "pimpinan.perlu_diketahui" | "pimpinan.perlu_diketahui.sub"
   | "pimpinan.lingkup.judul" | "pimpinan.lingkup.pilih" | "pimpinan.lingkup.kosong"
   | "pimpinan.lingkup.semua" | "pimpinan.buka.simpul"
@@ -1360,11 +1361,10 @@ export type HleEvent =
   | "laporan.muncul.awal_akhir"
   | "laporan.muncul.miskonsepsi"
   | "laporan.muncul.sertifikat"
-  | "pimpinan.kelas.murid"
   | "pimpinan.kelas.judul"
   | "pimpinan.kelas.arti"
   | "pimpinan.kelas.ada"
-  | "pimpinan.kelas.belum"
+ 
   | "pimpinan.kelas.kosong"
   | "pimpinan.laporan.sekolah"
   | "pimpinan.laporan.kelas"
@@ -3923,13 +3923,11 @@ const table: Table = {
   "laporan.komposisi.awal_akhir_arti": { default: "Rata-rata Pemetaan Awal → rata-rata Uji Penguasaan, dari murid dan bab yang sama dengan Kenaikan.", en: "The average Initial Mapping → the average Mastery Check, over the same students and chapters as the Gain." },
   "laporan.komposisi.awal_akhir_tidak": { default: "Rata-rata sebelum dan sesudah belum dapat dibandingkan.", en: "The averages before and after cannot be compared yet." },
   "laporan.komposisi.awal_akhir_dilindungi": { default: "Rata-rata sebelum dan sesudah tidak ditampilkan: bersama angka per bab, keduanya dapat membuka hasil sekelompok kecil murid. Kenaikan di atas tetap dihitung dari semua pasangan.", en: "The before and after averages are not shown: together with the per-chapter figures they could reveal the results of a small group of students. The gain above is still over every pair." },
-  "laporan.sekolah.mapel_cukup": { default: "{mapel}: {n} dari {m} kelas cukup untuk ditafsirkan.", en: "{mapel}: {n} of {m} classes are enough to interpret." },
-  "laporan.sekolah.mapel_belum_ada": { default: "{kelas}: belum ada", en: "{kelas}: none yet" },
-  "laporan.sekolah.mapel_belum_cukup": { default: "{kelas}: sudah ada, belum cukup ({ada} dari {perlu} murid)", en: "{kelas}: some, not enough yet ({ada} of {perlu} students)" },
+  "laporan.sekolah.mapel_cukup": { default: "{mapel}: {n} dari {m} kelas cukup untuk ditafsirkan.", en: "{mapel}: classes with enough to interpret: {n} of {m}." },
   "aktivasi.kelas.banyak.tidak_termasuk": { default: "Tidak termasuk: {daftar}.", en: "Not included: {daftar}." },
-  "aktivasi.kelas.banyak.akun": { default: "{n} yang sudah punya akun", en: "{n} who already have an account" },
-  "aktivasi.kelas.banyak.staf": { default: "{n} guru atau staf", en: "{n} teachers or staff" },
-  "aktivasi.kelas.banyak.pendataan": { default: "{n} murid yang datanya masih menunggu di Pendataan", en: "{n} students whose data still waits in Pendataan" },
+  "aktivasi.kelas.banyak.akun": { default: "{n} yang sudah punya akun", en: "already with an account ({n})" },
+  "aktivasi.kelas.banyak.staf": { default: "{n} guru atau staf", en: "teachers or staff ({n})" },
+  "aktivasi.kelas.banyak.pendataan": { default: "{n} murid yang datanya masih menunggu di Pendataan", en: "students whose data still waits in Pendataan ({n})" },
   "laporan.bagian": { default: "Bagian", en: "Section" },
   "laporan.komposisi.lainnya": { default: "Angka lain", en: "Other figures" },
   "laporan.komposisi.penguatan_judul": { default: "Murid yang perlu penguatan", en: "Students who need strengthening" },
@@ -3945,7 +3943,9 @@ const table: Table = {
   "laporan.kisi.arti_tanpa_target": { default: "Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas.", en: "Each cell is that class's own «Mastery by topic» figure. Read across for a pattern; read down for one class." },
   "laporan.kisi.arti_sebagian": { default: "Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri, terhadap target kelas itu di kelas yang targetnya dapat dibaca. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas.", en: "Each cell is that class's own «Mastery by topic» figure, against that class's target where its target can be read. Read across for a pattern; read down for one class." },
   "laporan.kisi.kunci_sebagian": { default: "Garis tegak di sel: target kelas itu, hanya di kelas yang targetnya dapat dibaca; di kelas lain tidak ada angka yang ditandai di bawah target. Angka berwarna jingga menunjukkan penguasaan di bawah target. Tanda — berarti data belum cukup.", en: "The upright line in a cell: that class's target, only in classes whose target can be read; elsewhere no figure is marked as below target. An amber figure shows mastery below target. A dash means there is not enough data yet." },
-  "laporan.kisi.belum": { default: "Belum cukup bukti", en: "Not enough evidence yet" },
+  "laporan.belum_dapat_disimpulkan": { default: "Belum dapat disimpulkan.", en: "Not enough evidence to say yet." },
+  "laporan.belum_dapat_disimpulkan.blok": { default: "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.", en: "Figures are not shown here so that the result of a smaller part cannot be worked out from them." },
+  "laporan.murid_seluruh_sekolah": { default: "Murid (jumlah seluruh sekolah)", en: "Students (whole school total)" },
   "laporan.sekolah.zona": { default: "Batas pita: di bawah 60% «{penguatan}» · 60–79% «{berkembang}» · 80% ke atas «{mantap}».", en: "Band limits: below 60% «{penguatan}» · 60–79% «{berkembang}» · 80% and above «{mantap}»." },
   "laporan.sekolah.perhatian": { default: "{daftar} masih di pita «{pita}».", en: "{daftar}: still in the «{pita}» band." },
   "laporan.sekolah.semua_cukup": { default: "Semua bidang kompetensi berada di 60% ke atas.", en: "Every competency domain is at 60% or above." },
@@ -3956,18 +3956,6 @@ const table: Table = {
   "laporan.sekolah.dasar_gerbang_murid": { default: "Dari {n} murid yang mengerjakan Uji Penguasaan.", en: "From {n} students who sat a Mastery Check." },
   "laporan.sekolah.dasar_gerbang_tidak_berlaku": { default: "{k} hasil Uji Penguasaan lain berasal dari uji tanpa soal wajib, jadi tidak dihitung, baik sebagai lulus maupun tidak.", en: "{k} other Mastery Check results come from checks with no required item, so they are not counted, as a pass or otherwise." },
   "laporan.sekolah.perhatian_banyak": { default: "{n} tujuan pembelajaran masih di pita «{pita}»; yang paling rendah: {nama} ({p}). Semua tujuan pembelajaran ada di daftar di bawah.", en: "{n} learning objectives are still in the «{pita}» band; the lowest: {nama} ({p}). Every learning objective is in the list below." },
-  "laporan.sekolah.ranah_tertahan.murid.satu": { default: "1 tujuan pembelajaran lain belum ditampilkan karena dikerjakan kurang dari {m} murid.", en: "1 more learning objective is not shown because fewer than {m} students took it." },
-  "laporan.sekolah.ranah_tertahan.murid.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena masing-masing dikerjakan kurang dari {m} murid.", en: "{n} more learning objectives are not shown because each was taken by fewer than {m} students." },
-  "laporan.sekolah.ranah_tertahan.kelas.satu": { default: "1 tujuan pembelajaran lain belum ditampilkan karena di salah satu kelas dikerjakan terlalu sedikit murid, sehingga hasil kelas itu dapat terbaca dari angka sekolah.", en: "1 more learning objective is not shown because so few students took it in one class that the class's result could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan.kelas.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena di salah satu kelas dikerjakan terlalu sedikit murid, sehingga hasil kelas itu dapat terbaca dari angka sekolah.", en: "{n} more learning objectives are not shown because so few students took each in one class that the class's result could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan_semua.murid.satu": { default: "1 di antaranya dikerjakan kurang dari {m} murid.", en: "1 of them was taken by fewer than {m} students." },
-  "laporan.sekolah.ranah_tertahan_semua.murid.banyak": { default: "{n} di antaranya masing-masing dikerjakan kurang dari {m} murid.", en: "{n} of them were each taken by fewer than {m} students." },
-  "laporan.sekolah.ranah_tertahan_semua.kelas.satu": { default: "1 di antaranya di salah satu kelas dikerjakan terlalu sedikit murid, sehingga hasil kelas itu dapat terbaca dari angka sekolah.", en: "In 1 of them, so few students took it in one class that the class's result could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan_semua.kelas.banyak": { default: "{n} di antaranya di salah satu kelas dikerjakan terlalu sedikit murid, sehingga hasil kelas itu dapat terbaca dari angka sekolah.", en: "In {n} of them, so few students took each in one class that the class's result could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan.pindah.satu": { default: "1 tujuan pembelajaran lain belum ditampilkan karena ada murid yang pindah kelas lalu mengerjakannya lagi, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "1 more learning objective is not shown because a student moved class and took it again, so that student's result could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan.pindah.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena ada murid yang pindah kelas lalu mengerjakannya lagi, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "{n} more learning objectives are not shown because students moved class and took them again, so their results could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan_semua.pindah.satu": { default: "1 di antaranya dikerjakan lagi oleh murid yang pindah kelas, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "1 of them was taken again by a student who moved class, so that student's result could be read from the school figure." },
-  "laporan.sekolah.ranah_tertahan_semua.pindah.banyak": { default: "{n} di antaranya dikerjakan lagi oleh murid yang pindah kelas, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "{n} of them were taken again by students who moved class, so their results could be read from the school figure." },
   // AR-D2 (Daisy, ARD2-KATA.md v2): the source is finalized_at, so the date word is «selesai» (word and source agree)
   "kisi.tes.banyak": { default: "Lebih dari satu tes", en: "More than one test" },
   "kisi.tes.banyak_alasan": { default: "Sel «Lebih dari satu tes» tidak menampilkan angka: kelas itu mengerjakan lebih dari satu tes pada topik ini, dan angkanya tidak digabung.", en: "A cell marked «More than one test» shows no figure: that class sat more than one test on this topic, and the figures are not combined." },
@@ -3985,11 +3973,8 @@ const table: Table = {
   "laporan.sekolah.ranah_tertahan.uji.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "{n} more learning objectives are not shown because each was tested with more than one test, so the figures are not combined." },
   "laporan.sekolah.ranah_tertahan_semua.uji.satu": { default: "1 di antaranya diuji dengan lebih dari satu tes.", en: "1 of them was tested with more than one test." },
   "laporan.sekolah.ranah_tertahan_semua.uji.banyak": { default: "{n} di antaranya masing-masing diuji dengan lebih dari satu tes.", en: "{n} of them were each tested with more than one test." },
-  "laporan.sekolah.ranah_tertahan_semua": { default: "Sudah ada hasil untuk {n} tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", en: "There are results for {n} learning objectives, but none can be shown yet." },
+  "laporan.sekolah.ranah_tertahan_semua": { default: "Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", en: "There are results for learning objectives, but none can be shown yet." },
   "mengajar.bukti.bagian_tertahan": { default: "{n} tujuan pembelajaran lain baru dikerjakan kurang dari {m} murid, jadi angkanya tidak ditampilkan.", en: "{n} more learning objectives have been taken by fewer than {m} students, so their figures are not shown." },
-  "laporan.sekolah.angkatan_belum.murid": { default: "{nama}: belum ditampilkan — kurang dari {m} murid.", en: "{nama}: not shown — fewer than {m} students." },
-  "laporan.sekolah.angkatan_belum.pindah": { default: "{nama}: belum ditampilkan — ada murid yang pindah kelas lalu mengerjakan suatu bab lagi, sehingga hasil murid itu dapat terbaca dari angka ini.", en: "{nama}: not shown — a student moved class and took a chapter again, so that student's result could be read from this figure." },
-  "laporan.sekolah.angkatan_belum.kelas": { default: "{nama}: belum ditampilkan — ada kelas di dalamnya yang mengerjakan suatu bab dengan terlalu sedikit murid, sehingga hasil kelas itu dapat terbaca dari angka ini.", en: "{nama}: not shown — a class in it took a chapter with so few students that the class's result could be read from this figure." },
   "laporan.sekolah.angkatan_tak_tercatat": { default: "Angkatan tidak tercatat saat Uji Penguasaan", en: "Year group not recorded at the Mastery Check" },
   "laporan.sekolah.dasar_sertifikat": { default: "{v} dari {n} yang pernah terbit; {d} dicabut.", en: "{v} of {n} ever issued; {d} revoked." },
   "laporan.sekolah.kohort_arti": { default: "Penguasaan rata-rata tiap angkatan pada skala yang sama. Ini perbandingan keadaan, bukan peringkat.", en: "Each cohort's average mastery on the same scale. A comparison of states, not a ranking." },
@@ -4016,7 +4001,7 @@ const table: Table = {
   "pimpinan.urutan": { default: "Urutannya: yang paling lama menunggu lebih dulu. Ini urutan, bukan peringkat.", en: "Ordered by what has waited longest. It is an order, not a ranking." },
   "pimpinan.memutuskan": { default: "PINTAR mengusulkan, manusia memutuskan.", en: "PINTAR proposes, a human decides." },
   "laporan.bab.dasar": { default: "Pita di atas memakai Uji Penguasaan terakhir setiap murid, dari bab mana pun. Setiap bab, terpisah:", en: "The bands above use each student's latest Mastery Check, from any chapter. Each chapter, separately:" },
-  "laporan.bab.belum": { default: "Belum cukup data: {n} murid; perlu {m}.", en: "Not enough data yet: {n} students; {m} needed." },
+  "laporan.bab.belum": { default: "Belum dapat disimpulkan. Sekarang {n} murid; perlu {m}.", en: "Not enough evidence to say yet. Students so far: {n}; needed: {m}." },
   "laporan.bab.murid": { default: "{n} murid", en: "{n} students" },
   "metrik.bab.label": { default: "Penguasaan per bab", en: "Mastery by chapter" },
   "metrik.bab.arti": { default: "Rata-rata penguasaan pada Uji Penguasaan tiap bab, terpisah per bab; setiap murid dihitung sekali per bab.", en: "Mean mastery on each chapter's Mastery Check, chapter by chapter; each student counted once per chapter." },
@@ -4094,7 +4079,7 @@ const table: Table = {
   // sees "not enough" beside a figure will otherwise supply the missing
   // interpretation themselves, and it will be the wrong one.
   "pimpinan.kesiapan.judul": { default: "Kesiapan bukti", en: "Evidence readiness" },
-  "pimpinan.kesiapan.catatan": { default: "Bukti yang belum cukup bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun, dan angkanya muncul sendiri ketika buktinya memenuhi syarat.", en: "Evidence that is not yet enough is not a poor result. It means PINTAR may not conclude anything yet, and the figure appears on its own once the evidence qualifies." },
+  "pimpinan.kesiapan.catatan": { default: "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun, dan angkanya muncul sendiri ketika buktinya memenuhi syarat.", en: "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet, and the figure appears on its own once the evidence qualifies." },
   "pimpinan.kesiapan.cukup": { default: "Cukup untuk ditafsirkan", en: "Enough to interpret" },
   "pimpinan.kesiapan.belum_cukup": { default: "Sudah ada, belum cukup", en: "Some, not enough yet" },
   "pimpinan.kesiapan.belum_ada": { default: "Belum ada yang memenuhi syarat", en: "Nothing qualifying yet" },
@@ -4177,7 +4162,7 @@ const table: Table = {
   "pendataan.kode.beku": { default: "Kode ini sudah dipakai pada nomor registrasi sekolah yang diterbitkan, jadi tidak bisa diubah lagi.", en: "This code is already part of issued school registration numbers, so it can no longer be changed." },
   // S-04 (Daisy's sweep): a code of the wrong shape, said as its shape (the hint «Tiga huruf atau angka.» as a sentence)
   "pendataan.kode.bentuk_salah": { default: "Kode sekolah terdiri dari tiga huruf atau angka.", en: "A school code is three letters or digits." },
-  "pendataan.kode.gagal": { default: "Kode itu tidak bisa dipakai. Mungkin sudah dipakai sekolah lain, atau bentuknya tidak sesuai.", en: "That code cannot be used. It may already belong to another school, or its shape is wrong." },
+  "pendataan.kode.gagal": { default: "Kode itu tidak bisa dipakai. Pilih tiga huruf atau angka yang lain.", en: "That code can't be used. Choose another three letters or digits." },
   "pendataan.kode.label": { default: "Kode", en: "Code" },
 
   "pendataan.unggah.judul": { default: "Daftar orang", en: "The list of people" },
@@ -4196,7 +4181,7 @@ const table: Table = {
   "pendataan.peta.kolom": { default: "Kolom", en: "Column" },
   "pendataan.peta.sama": { default: "Satu pilihan untuk semua", en: "One choice for everyone" },
   "pendataan.peta.wajib": { default: "Kolom nama harus dipilih.", en: "A name column must be chosen." },
-  "pendataan.peta.tanpa_kelas": { default: "{n} baris belum punya kelas. Murid tanpa kelas bisa masuk, tetapi tidak menerima materi apa pun. Untuk daftar murid, pilih kelasnya pada Tempat («Satu pilihan untuk semua»).", en: "{n} rows have no class yet. A student without a class can sign in but receives no material. For a list of students, choose their class under Place («One choice for everyone»)." },
+  "pendataan.peta.tanpa_kelas": { default: "{n} baris belum punya kelas. Murid tanpa kelas bisa masuk, tetapi tidak menerima materi apa pun. Untuk daftar murid, pilih kelasnya pada Tempat («Satu pilihan untuk semua»).", en: "Rows with no class yet: {n}. A student without a class can sign in but receives no material. For a list of students, choose their class under Place («One choice for everyone»)." },
   "pendataan.peta.tanpa_kelas_ya": { default: "Ini daftar guru atau staf: catat tanpa kelas. Perannya diberikan sesudahnya di Peran & akses.", en: "This is a list of teachers or staff: record them without a class. Their role is given afterwards in Roles & access." },
   "pendataan.peta.lanjut": { default: "Lanjut ke pemeriksaan", en: "Continue to the check" },
   "pendataan.peta.pratayang": { default: "Beberapa baris pertama", en: "The first few rows" },
@@ -4248,7 +4233,7 @@ const table: Table = {
   // AR-B L-151 (Daisy): flagged, the admin's check
   "pendataan.periksa_nama": { default: "Baris {a}: nama «{nama}» berisi angka atau tanda yang jarang ada pada nama. Bila memang benar, pilih «Nama ini benar»; bila tidak, perbaiki di berkas.", en: "Row {a}: the name «{nama}» contains digits or symbols that names rarely have. If it is right, choose «This name is right»; if not, correct it in the file." },
   "pendataan.periksa_nama.benar": { default: "Nama ini benar", en: "This name is right" },
-  "pendataan.periksa_nama.sisa": { default: "{n} nama yang ditandai belum diperiksa.", en: "{n} flagged names still need a check." },
+  "pendataan.periksa_nama.sisa": { default: "{n} nama yang ditandai belum diperiksa.", en: "Flagged names still to check: {n}." },
   "pendataan.kolom.nis.arti": { default: "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.", en: "Used to tell apart students with the same name. Visible only to this school's intake and admin staff." },
   "pendataan.kolom.lahir": { default: "Tanggal lahir", en: "Birth date" },
   "pendataan.kolom.lahir.arti": { default: "Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.", en: "Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14." },
@@ -4258,7 +4243,7 @@ const table: Table = {
   "pendataan.mungkin_ganda.berbeda": { default: "Dua orang berbeda", en: "Two different people" },
   "pendataan.mungkin_ganda.sama": { default: "Orang yang sama: hapus baris {b}", en: "The same person: remove row {b}" },
   "pendataan.mungkin_ganda.dicatat": { default: "Pilihan ini dicatat.", en: "This choice is recorded." },
-  "pendataan.mungkin_ganda.sisa": { default: "{n} pasangan nama sama belum dipilih.", en: "{n} same-name pairs still need a choice." },
+  "pendataan.mungkin_ganda.sisa": { default: "{n} pasangan nama sama belum dipilih.", en: "Same-name pairs still needing a choice: {n}." },
   "pendataan.mungkin_ganda.dikonfirmasi": { default: "· dikonfirmasi berbeda", en: "· confirmed different" },
   "pendataan.masalah.lain": { default: "Baris ini belum bisa dicatat.", en: "This row cannot be recorded yet." },
   "pendataan.masalah.tempat_murid": { default: "Murid hanya bisa ditempatkan di Kelas atau Tingkat yang aktif.", en: "A student can only be placed in an active Kelas or Tingkat." },
@@ -5210,7 +5195,7 @@ const table: Table = {
   // W3.5 (JQ2(a); Daisy, components/Identity): the account menu's destructive item, which asks in the Dialog
   "sesi.menu.semua": { default: "Keluar dari semua perangkat…", en: "Sign out of every device…" },
   // W3.2 / CR-46 (Daisy, components/EmptyState «not enough yet»): how much there is and how much is needed, in words
-  "ketiadaan.jumlah.murid": { default: "Sekarang {have} murid; perlu {needed}.", en: "{have} students so far; {needed} needed." },
+  "ketiadaan.jumlah.murid": { default: "Sekarang {have} murid; perlu {needed}.", en: "Students so far: {have}; needed: {needed}." },
   // E-A3-1 (D-176(d)): the participant form; pending copy approval (DR-GLADYS-QUESTION-PACK B5)
   "ketiadaan.jumlah.gerbang": { default: "Dari hasil Uji Penguasaan yang memuat soal wajib, baru {have} murid; perlu {needed}.", en: "From Mastery Check results that hold required items, {have} students so far; {needed} needed." },
   "ketiadaan.jumlah.peserta": { default: "Sekarang {have} peserta; perlu {needed}.", en: "{have} participants so far; {needed} needed." },
@@ -5998,12 +5983,9 @@ const table: Table = {
   "laporan.muncul.awal_akhir": { default: "Angka ini muncul setelah cukup murid menyelesaikan Pemetaan Awal dan Uji Penguasaan. Hanya murid yang menyelesaikan keduanya yang dihitung.", en: "This figure appears once enough students have finished both the Initial Mapping and the Mastery Check. Only students who finished both are counted." },
   "laporan.muncul.miskonsepsi": { default: "Angka ini muncul setelah beberapa murid memilih jawaban keliru yang sama pada pilihan yang diberi kode miskonsepsi.", en: "This figure appears once several students choose the same wrong answer on an option that carries a misconception code." },
   "laporan.muncul.sertifikat": { default: "Angka ini muncul setelah sertifikat pertama sekolah ini terbit.", en: "This figure appears once this school's first certificate is issued." },
-  "pimpinan.kelas.murid": { default: "Murid di kelas ini sekarang", en: "Students in this class now" },
   "pimpinan.kelas.judul": { default: "Per kelas", en: "Class by class" },
   "pimpinan.kelas.arti": { default: "Angka kelas dihitung untuk tiap kelas sendiri dan tidak dijumlahkan antarkelas. Buka satu kelas untuk melihat angkanya, atau apa yang membuatnya muncul.", en: "Class figures are counted for each class on its own and never added across classes. Open a class to see its figures, or what will make them appear." },
   "pimpinan.kelas.ada": { default: "Ada angka", en: "Has figures" },
-  "pimpinan.kelas.bukti_saja": { default: "Sudah ada yang mengerjakan; angkanya belum dapat ditampilkan", en: "Students have sat; no figure can be shown yet" },
-  "pimpinan.kelas.belum": { default: "Belum ada angka", en: "No figures yet" },
   "pimpinan.kelas.kosong": { default: "Belum ada kelas dalam lingkup ini.", en: "There are no classes in this part yet." },
   "pimpinan.laporan.sekolah": { default: "Buka ringkasan sekolah", en: "Open the school summary" },
   "pimpinan.laporan.kelas": { default: "Buka ringkasan kelas ini", en: "Open this class\u2019s summary" },
@@ -6988,8 +6970,8 @@ const table: Table = {
   "aktivasi.tunggu.cari": { default: "Cari nama atau no. registrasi sekolah", en: "Search by name or school registration number" },
   // B2 (D-174, D-175): the approved explanation, as the search's help line
   "aktivasi.tunggu.cari_arti": { default: "Nomor registrasi orang ini di sekolah tersebut. Berbeda dari PINTAR ID dan NIS/NISN.", en: "This person's registration number at that school. Different from the PINTAR ID and the NIS/NISN." },
-  "aktivasi.tunggu.jumlah": { default: "{n} orang menunggu akun.", en: "{n} people are waiting for an account." },
-  "aktivasi.tunggu.cocok": { default: "{n} orang yang menunggu akun cocok dengan pencarian ini.", en: "{n} people waiting for an account match this search." },
+  "aktivasi.tunggu.jumlah": { default: "{n} orang menunggu akun.", en: "People waiting for an account: {n}." },
+  "aktivasi.tunggu.cocok": { default: "{n} orang yang menunggu akun cocok dengan pencarian ini.", en: "People waiting for an account who match this search: {n}." },
   "aktivasi.tunggu.tidak_cocok": { default: "Tidak ada orang yang menunggu akun yang cocok dengan pencarian ini.", en: "Nobody waiting for an account matches this search." },
   "aktivasi.surel": { default: "Alamat email", en: "Email address" },
   "aktivasi.dengan_surel": { default: "Aktifkan dengan email", en: "Activate with email" },
@@ -6998,7 +6980,7 @@ const table: Table = {
   "pendataan.pratinjau.staf": { default: "Guru atau staf (tanpa kelas) · {n}", en: "Teacher or staff (no class) · {n}" },
   "pendataan.pratinjau.staf_satu": { default: "Guru atau staf", en: "Teacher or staff" },
   "pendataan.staf.sebelum": { default: "Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses.", en: "These people are recorded without a class and without a role. You give their role afterwards in Roles & access." },
-  "pendataan.staf.selesai": { default: "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.", en: "✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access." },
+  "pendataan.staf.selesai": { default: "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.", en: "✓ Teachers or staff recorded at this school: {n}. Next: give their role in Roles & access." },
   "aktivasi.staf.tanpa_peran": { default: "{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.", en: "{nama} · teacher or staff · no role yet. The account can be activated with email now; the role is given in Roles & access." },
   "aktivasi.staf.buka_peran": { default: "Buka Peran & akses", en: "Open Roles & access" },
   "aktivasi.staf.peran_berakhir": { default: "{nama} · guru atau staf · perannya berakhir {tanggal}. Perpanjang perannya di Peran & akses.", en: "{nama} · teacher or staff · their role ended on {tanggal}. Renew it in Roles & access." },
@@ -7013,9 +6995,9 @@ const table: Table = {
   "aktivasi.kelas.tombol": { default: "Buat kartu untuk kelas ini", en: "Make cards for this class" },
   "aktivasi.kelas.banyak.judul": { default: "Beberapa kelas sekaligus", en: "Several classes at once" },
   "aktivasi.kelas.banyak.semua": { default: "Pilih semua", en: "Select all" },
-  "aktivasi.kelas.banyak.terpilih": { default: "Dipilih: {murid} murid di {kelas} kelas.", en: "Selected: {murid} students in {kelas} classes." },
+  "aktivasi.kelas.banyak.terpilih": { default: "Dipilih: {murid} murid di {kelas} kelas.", en: "Selected: students {murid}, classes {kelas}." },
   "aktivasi.kelas.banyak.dikecualikan": { default: "Tidak dihitung: murid yang sudah punya kartu atau akun, guru atau staf, dan murid yang datanya masih menunggu di Pendataan.", en: "Not counted: students who already have a card or an account, teachers or staff, and students whose data still waits in Pendataan." },
-  "aktivasi.kelas.banyak.tombol": { default: "Buat kartu untuk {murid} murid", en: "Make cards for {murid} students" },
+  "aktivasi.kelas.banyak.tombol": { default: "Buat kartu untuk {murid} murid", en: "Make cards (students: {murid})" },
   "aktivasi.kelas.membuat": { default: "Membuat kartu…", en: "Making cards…" },
   "aktivasi.kelas.lembar": { default: "Kartu kelas", en: "Class cards" },
   // AR-B L-142 (Daisy's ARB-KATA): the once-only warning stands on the sheet, where the PINs are
@@ -7040,11 +7022,11 @@ const table: Table = {
   "aktivasi.kartu_arti.lalu": { default: " ia memilih “Gunakan kartu kelas”, lalu mengetik keduanya.", en: " they choose “Use a class card” and type both." },
   "aktivasi.galat.nama": { default: "Tulis nama orangnya dulu.", en: "Write the person's name first." },
   "aktivasi.galat.surel": { default: "Alamat email ini belum lengkap. Contoh: nama@sekolah.sch.id", en: "This email address isn't complete. Example: name@school.sch.id" },
-  "aktivasi.galat.ditolak": { default: "PINTAR menolak, dan tidak ada yang dibuat. Orang ini mungkin sudah punya akun, atau bukan dari sekolah yang Anda kelola. Muat ulang halaman ini untuk melihat daftar terbaru.", en: "PINTAR refused, and nothing was made. This person may already have an account, or may not belong to a school you manage. Reload this page to see the current list." },
+  "aktivasi.galat.ditolak": { default: "PINTAR menolak, dan tidak ada yang dibuat. Periksa data orang ini, atau minta Admin PINTAR. Muat ulang halaman ini untuk melihat daftar terbaru.", en: "PINTAR refused, and nothing was made. Check this person's details, or ask an Admin PINTAR. Reload this page to see the current list." },
   "aktivasi.galat.baru_ditolak": { default: "PINTAR menolak, dan tidak ada yang dibuat. Hanya Admin PINTAR yang bisa membuat orang di luar pendataan.", en: "PINTAR refused, and nothing was made. Only an Admin PINTAR can create a person outside the intake." },
   // S-15 (Daisy's sweep): an account Auth did not create for a reason that is not the address (an outage, a limit)
   "aktivasi.galat.buat_gagal": { default: "Akun belum bisa dibuat. Coba lagi sebentar lagi.", en: "The account could not be made yet. Try again in a moment." },
-  "aktivasi.galat.dipakai": { default: "Akun belum bisa dibuat. Alamat email ini mungkin sudah dipakai akun lain. Coba alamat lain.", en: "The account could not be made. This email address may already belong to another account. Try another address." },
+  "aktivasi.galat.dipakai": { default: "Alamat ini tidak bisa dipakai. Pakai alamat lain.", en: "This address can't be used. Use another address." },
   "aktivasi.galat.kartu": { default: "Kartu belum bisa dibuat, dan tidak ada yang tersimpan. Coba lagi.", en: "The card could not be made, and nothing was saved. Try again." },
   "aktivasi.galat.sesi": { default: "Sesi Anda sudah berakhir, dan tidak ada yang dibuat. Masuk lagi, lalu ulangi.", en: "Your session has ended, and nothing was made. Sign in again, then repeat this." },
   "aktivasi.galat.jaringan": { default: "PINTAR belum bisa dihubungi. Periksa sambungan internet, lalu coba lagi.", en: "PINTAR could not be reached. Check the internet connection, then try again." },
@@ -7174,7 +7156,7 @@ const table: Table = {
   "aktivasi.staf.gagal.DITOLAK": { default: "Anda tidak bisa mengubah akun murid ini.", en: "You can't change this student's account." },
   "aktivasi.staf.gagal.ALASAN_WAJIB": { default: "Tuliskan alasannya, 10 sampai 500 karakter.", en: "Write the reason, 10 to 500 characters." },
   "aktivasi.staf.gagal.EMAIL_TIDAK_SAH": { default: "Periksa alamat emailnya.", en: "Check the email address." },
-  "aktivasi.staf.gagal.EMAIL_TERPAKAI": { default: "Alamat ini sudah dipakai akun lain. Pakai alamat lain.", en: "Another account already uses this address. Use another address." },
+  "aktivasi.staf.gagal.EMAIL_TERPAKAI": { default: "Alamat ini tidak bisa dipakai. Pakai alamat lain.", en: "This address can't be used. Use another address." },
   "aktivasi.staf.gagal.KARTU_TIDAK_ADA": { default: "Orang ini tidak punya kartu kelas.", en: "This person has no class card." },
   "aktivasi.staf.gagal.BELUM_MASUK": { default: "Sesi Anda sudah berakhir. Masuk lagi, lalu coba lagi.", en: "Your session has ended. Sign in again, then try again." },
   "aktivasi.staf.gagal.PERMINTAAN_DITOLAK": { default: "Muat ulang halaman ini, lalu coba lagi.", en: "Reload this page, then try again." },
@@ -7235,7 +7217,7 @@ const table: Table = {
   "orang.email.gagal.ALASAN_WAJIB": { default: "Tuliskan alasannya.", en: "Write the reason." },
   "orang.email.gagal.EMAIL_TIDAK_SAH": { default: "Periksa alamat emailnya.", en: "Check the email address." },
   "orang.email.gagal.EMAIL_SAMA": { default: "Itu sudah alamat orang ini.", en: "That is already this person's address." },
-  "orang.email.gagal.EMAIL_TERPAKAI": { default: "Alamat ini sudah dipakai akun lain.", en: "Another account already uses this address." },
+  "orang.email.gagal.EMAIL_TERPAKAI": { default: "Alamat ini tidak bisa dipakai. Pakai alamat lain.", en: "This address can't be used. Use another address." },
   "orang.email.gagal.AKUN_EMAIL_TIDAK_ADA": { default: "Orang ini tidak punya akun email.", en: "This person has no email account." },
   "akun.foto.judul": { default: "Foto profil", en: "Profile photo" },
   "akun.foto.arti": { default: "Foto ini hanya tampil di profil Anda. Foto tidak dicetak di sertifikat.", en: "This photo shows on your profile only. It is not printed on any certificate." },

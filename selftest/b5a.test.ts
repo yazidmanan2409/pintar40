@@ -163,8 +163,9 @@ export const b5aTests: SelfTest[] = [
         let x: string[] = [];
         try { x = JSON.parse(r.out); } catch { /* reported below */ }
         c.expect(x.length === 4 && !x.some((s) => /\(\s*\d+\s*\/\s*\d+\s*\)/.test(s ?? "")), `a report still says «(have/needed)»: ${JSON.stringify(x)}`);
+        // RESTATED, S2b (Daisy, section B): the English count line reads «Students so far: n; needed: m.»; old «0 students so far; 10 needed.»
         c.expect(x[0] === t("laporan.metrik.belum_cukup_data", "educator") && x[1] === "Sekarang 0 murid; perlu 5."
-          && x[2] === "0 students so far; 10 needed.", `the absence reads ${JSON.stringify(x)}`);
+          && x[2] === "Students so far: 0; needed: 10.", `the absence reads ${JSON.stringify(x)}`);
       }
       // CONTOH LAPORAN (approved 7 Nov): the class report's body is its composition, src/components/laporan/KomposisiKelas.tsx
       const KOMPOSISI: Record<string, string> = { "src/app/edukator/ringkasan/page.tsx": "src/components/laporan/KomposisiKelas.tsx",
@@ -180,10 +181,14 @@ export const b5aTests: SelfTest[] = [
       c.expect(/\.pin-bukti-tumpuk \{ display: grid; gap: var\(--space-\d\);/.test(css), "no stack spaces the figures and the absence cards");
       for (const f of ["src/app/pimpinan/page.tsx", "src/app/pimpinan/[simpul]/page.tsx"]) {
         const src = kode(baca(ctx.repoRoot, f));
-        const i = src.indexOf('aria-labelledby="pin-bukti"');
-        const sek = src.slice(i, src.indexOf("</section>", i));
+        // RESTATED, S2b (spec row 5): the section is D1's Bagian (old «aria-labelledby="pin-bukti"» … «</section>», new «<Bagian id="pin-bukti"» … «</Bagian>»); the block's content is unchanged
+        // (the branch page keeps its hand-built section: outside S2b's pages, left for a later unit)
+        const bag = src.includes('<Bagian id="pin-bukti"');
+        const i = src.indexOf(bag ? '<Bagian id="pin-bukti"' : 'aria-labelledby="pin-bukti"');
+        const sek = src.slice(i, src.indexOf(bag ? "</Bagian>" : "</section>", i));
+        // RESTATED, S2b (spec row 3): the cards after the figures are now the one block for figures withheld for too few, then the remaining cards (old pattern «{absen.map((e, i) => (<KartuKetiadaan»)
         c.expect(i > 0 && /<div className="pin-bukti-tumpuk">\s*\{angka\.length > 0 \? \(\s*<div className="pin-grid2">/.test(sek)
-          && /<\/div>\s*\) : null\}\s*\{absen\.map\(\(e, i\) => \(\s*<KartuKetiadaan/.test(sek), `${f}: the figures and the absence cards touch`);
+          && /<\/div>\s*\) : null\}\s*<BelumDapat\b[\s\S]*?\/>\s*\{absen\.filter\([\s\S]*?\)\.map\(\(e, i\) => \(\s*<KartuKetiadaan/.test(sek), `${f}: the figures and the absence cards touch`);
       }
       return c.verdict("the class and school figures keep Terminology v1's approved words, «Peserta» (ruling 8) and «Kenaikan», in both " +
         "languages; rendered, the report pages' absence sentence carries no «(0/5)» and " +
@@ -669,8 +674,10 @@ export const b5aTests: SelfTest[] = [
         try { x = JSON.parse(r.out); } catch { /* reported below */ }
         const teks = (h: string) => (h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
         const [ada, tanpa] = x;
-        c.expect(teks(ada).includes("Matematika: 1 dari 2 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7E: sudah ada, belum cukup (4 dari 5 murid)")
-          && teks(ada).includes("IPA: 0 dari 1 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7A: belum ada"),
+        // RESTATED, S2b (Sharon's S2B-J3, Pete's correction): old «Kelas 7E: sudah ada, belum cukup (4 dari 5 murid)» and «Kelas 7A: belum ada» (a count and none-vs-some for a named class),
+        // new «Kelas 7E. Belum dapat disimpulkan.» and «Kelas 7A. Belum dapat disimpulkan.» (the phrase alone, identical); the whole-school «n dari m kelas cukup» lines are unchanged
+        c.expect(teks(ada).includes("Matematika: 1 dari 2 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7E. Belum dapat disimpulkan.")
+          && teks(ada).includes("IPA: 0 dari 1 kelas cukup untuk ditafsirkan.") && teks(ada).includes("Kelas 7A. Belum dapat disimpulkan.") && !/sudah ada, belum cukup|belum ada/.test(teks(ada)),
           `the readiness per subject is not said with its denominator and the classes not yet: ${teks(ada).slice(0, 300)}`);
         c.expect(/data-lk-kesiapan-mapel=""/.test(ada) && /id="pin-kesiapan"/.test(ada) && /<span class="pin-sr">Bagian <\/span>/.test(ada), "the section is not lettered and named");
         c.expect(!/data-lk-kesiapan-mapel/.test(tanpa) && /data-lk="kesiapan"/.test(tanpa), "an unread answer does not fall back to the readiness by figure");
@@ -679,7 +686,7 @@ export const b5aTests: SelfTest[] = [
       c.expect(/const kesiapanMapel = simpul \? await kesiapanPerMapel\(simpul\) : null;/.test(hal) && /kesiapanMapel=\{kesiapanMapel\}/.test(hal)
         && /c\.rpc\("kesiapan_kelas_per_mapel", \{ p_node: node \}\)/.test(kode(baca(ctx.repoRoot, "src/lib/pimpinan.ts"))), "Ringkasan Sekolah does not ask kesiapan_kelas_per_mapel for its node");
       return c.verdict("renders «Kesiapan bukti» per subject (#18): «n dari m kelas cukup untuk ditafsirkan» over every class the subject is assigned to, the classes not "
-        + "yet by how far («belum ada»; «sudah ada, belum cukup (4 dari 5 murid)»); the readiness by figure when unread; Ringkasan Sekolah asks for its node");
+        + "yet named with the phrase alone (S2b: «Kelas 7E. Belum dapat disimpulkan.», no count, none and some alike); the readiness by figure when unread; Ringkasan Sekolah asks for its node");
     },
   },
   {
@@ -806,7 +813,8 @@ export const b5aTests: SelfTest[] = [
         c.expect(/>7A<[\s\S]*>7B<[\s\S]*>7C<[\s\S]*>7D<[\s\S]*>7E</.test(html) && !/>7F</.test(html), "the columns are not the classes the reader may see");
         // KESETIAAN #13: a class without enough evidence says so once, in its header («Sekarang 2 murid; perlu 5.»), no target there, «—» in its cells
         const kepala7e = html.slice(html.indexOf('data-kisi-kelas="7e"'), html.indexOf("</th>", html.indexOf('data-kisi-kelas="7e"')));
-        c.expect(/data-kisi-belum="">Sekarang 2 murid; perlu 5\.</.test(kepala7e) && !/Target/.test(kepala7e) && !/Belum cukup bukti/.test(teks),
+        // RESTATED, S2b (Pete, row 4; Z-UX S2B-Q1): old «Sekarang 2 murid; perlu 5.» (a count on a leader's class view), new the phrase alone «Belum dapat disimpulkan.»; still once, in the header, no target, «—» in the cells
+        c.expect(/data-kisi-belum="">Belum dapat disimpulkan\.</.test(kepala7e) && !/Target/.test(kepala7e) && !/Belum cukup bukti/.test(teks),
           `a class without enough evidence is not said once in its header: ${kepala7e.slice(0, 200)}`);
         // KESETIAAN #14: the class's base under its name, and the Kenaikan row at the foot
         c.expect(/data-kisi-dasar="">29 dari 32 murid</.test(html) && /<tfoot><tr data-kisi-kenaikan=""><th scope="row">Kenaikan<\/th><td><b>\+20 poin<\/b><\/td>/.test(html),
@@ -992,11 +1000,17 @@ export const b5aTests: SelfTest[] = [
         // C: the cohorts by name on the same scale, captioned as states, not a ranking
         c.expect(t1.includes("Angkatan 2026 (kelas 7)") && t1.includes("Ini perbandingan keadaan, bukan peringkat."), "the cohort comparison is not named or captioned");
         // KESETIAAN #2, #4, #18: no advice line; every letter read aloud; «Kesiapan bukti» drawn as a section of its own
-        c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D</.test(isi) && !/data-lk-tindakan/.test(isi) && !/aria-hidden="true">[A-F]</.test(isi)
-          && /<span class="pin-sr">Bagian <\/span>A</.test(isi), "the sections are not lettered and read, or an advice line is drawn");
-        c.expect(/data-lk="kesiapan"[\s\S]*?<h2 class="pin-lk-h" id="pin-kesiapan">[\s\S]*?Kesiapan bukti/.test(isi), "«Kesiapan bukti» is not a section of the school report");
+        // RESTATED, S2b (Bob's ruling, row 5: the sections take D1's Bagian). Old: «the letter is not aria-hidden» and «<span class="pin-sr">Bagian </span>A». New: the badge
+        // is decoration (aria-hidden, D1 guarantee 11) and the letter is READ ALOUD by screen-reader-only text beside it: «Bagian » then the letter. Same property (every letter read aloud),
+        // another markup; the sr word and the sr letter are both asserted, so a badge with no read-aloud text is still red.
+        c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D</.test(isi) && !/data-lk-tindakan/.test(isi)
+          && /<span class="pin-sr">Bagian <\/span><span class="pin-bagian-huruf" aria-hidden="true">A<\/span><span class="pin-sr">A<\/span>/.test(isi), "the sections are not lettered and read, or an advice line is drawn");
+        // RESTATED, S2b (row 5): old heading «<h2 class="pin-lk-h" id="pin-kesiapan">», new D1's Bagian heading «<h2 id="pin-kesiapan" tabindex="-1" class="pin-bagian-judul">»; the same section, the same words
+        c.expect(/data-lk="kesiapan"[\s\S]*?<h2 id="pin-kesiapan"[^>]*class="pin-bagian-judul"[^>]*>[\s\S]*?Kesiapan bukti/.test(isi), "«Kesiapan bukti» is not a section of the school report");
         const t2 = teks(belum);
-        c.expect(!/data-lk-kalimat/.test(belum) && (t2.match(/Sekarang 4 murid; perlu 10\./g) ?? []).length >= 3, `the not-yet school report does not keep each figure's place: ${t2.slice(0, 200)}`);
+        // RESTATED, S2b (Bob's enforcement sweep of the owner's rule; flagged to Bob): old «the count line «Sekarang 4 murid; perlu 10.» stands in at least three figures' places», new «each not-yet figure keeps its place as the
+        // phrase alone, and the count line stands ONLY at the school's own Murid total (exactly once)»: the property (no figure vanishes, none is an empty section) is kept; the count beside a withheld figure other than the Murid total is what the owner's rule removes
+        c.expect(!/data-lk-kalimat/.test(belum) && (t2.match(/Sekarang 4 murid; perlu 10\./g) ?? []).length === 1 && (t2.match(/Belum dapat disimpulkan\./g) ?? []).length >= 2, `the not-yet school report does not keep each figure's place: ${t2.slice(0, 200)}`);
       }
       c.expect(/<KomposisiSekolah entries=\{entries\}/.test(kode(baca(ctx.repoRoot, "src/app/dekan/ringkasan/page.tsx"))), "Ringkasan Sekolah does not draw the composition");
       return c.verdict("renders KomposisiSekolah (CONTOH LAPORAN 4-dekan): the lead names the domains below 60%; the dot plot high to low with PINTAR's zones named once above (R4-01), " +

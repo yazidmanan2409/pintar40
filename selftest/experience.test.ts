@@ -6174,8 +6174,9 @@ export const experienceTests: SelfTest[] = [
         "the readiness section took a warning ground");
       const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
       const blok = css.slice(css.indexOf(".pin-kesiapan {"));
-      c.expect(/status-info-soft/.test(blok.slice(0, 200)),
-        "the readiness ground is no longer the quiet one");
+      // RESTATED, S2b (R6; Pete's spec row 7, Daisy): old, the quiet ground was the blue «info» one (/status-info-soft/); new, a NEUTRAL surface (blue stays a reviewer's note): still no warning ground
+      c.expect(/surface-1/.test(blok.slice(0, 200)) && !/status-info|status-attention|status-blocked/.test(blok.slice(0, 200)),
+        "the readiness ground is no longer the quiet, neutral one");
 
       // 7. NO ZERO STANDS IN FOR A WITHHELD FIGURE anywhere on the surface.
       for (const f of walk(join(repoRoot, "src", "app", "pimpinan"))
@@ -10999,7 +11000,10 @@ export const experienceTests: SelfTest[] = [
        *    class inside the department lands on the department (CI #194 found
        *    "5A" sorting before "Matematika" on the seed).
        */
-      const pimpinan = code(readFileSync(join(repoRoot, "src", "app", "pimpinan", "page.tsx"), "utf8"));
+      const pimpinanHalaman = code(readFileSync(join(repoRoot, "src", "app", "pimpinan", "page.tsx"), "utf8"));
+      // RESTATED, S2b: a class's cell on /pimpinan is drawn by KelasBukti (old: inline in the page); the page and the cell are read together, as one surface
+      const kelasBukti = code(readFileSync(join(repoRoot, "src", "components", "pimpinan", "KelasBukti.tsx"), "utf8"));
+      const pimpinan = pimpinanHalaman + "\n" + kelasBukti;
       {
         const akar = "00000000-0000-4000-8000-0000000000a1";
         const dept = { id: "00000000-0000-4000-8000-0000000000d1", nama: "Matematika", jalur: [akar, "00000000-0000-4000-8000-0000000000d1"] };
@@ -11033,14 +11037,17 @@ export const experienceTests: SelfTest[] = [
       // `bukti` or a class's list, so that is checked where it is decided.
       const pimLib = code(readFileSync(join(repoRoot, "src", "lib", "pimpinan.ts"), "utf8"));
       c.expect(/return e\.status !== "not_permitted" && e\.status !== "unavailable";/.test(pimLib)
-        && /return out\.filter\(terbaca\);/.test(pimLib) && /bukti: bukti\.filter\(terbaca\)/.test(pimLib),
+        // RESTATED, S2b (the leader's evidence read is the one authority, src/lib/peserta-kelas.ts): old «out.filter(terbaca)» / «bukti.filter(terbaca)», new the same filter plus the class participants figure left out
+        && /return untukPemimpin\(out, terbaca\);/.test(pimLib) && /bukti: untukPemimpin\(bukti, terbaca\)/.test(pimLib),
         "a refusal can reach Pimpinan's figures, so a figure there no longer means the reader may read it");
       c.expect(/const bacaSekolah = bukti\.some\(\(e\) => e\.metric_id\?\.startsWith\("institution\."\)\);/.test(pimpinan)
         // RESTATED FOR H9 (Daisy, C1): each link also says where the report was opened from (`dari`), so its way back is named
-        && /\{bacaSekolah \? \(\s*<Link className="pin-btn" href=\{`\/dekan\/ringkasan\?simpul=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\s*\{s\("pimpinan\.laporan\.sekolah"\)\}/.test(pimpinan),
+        // RESTATED, S2b (spec row 6): the destination is a row-link (old «<Link className="pin-btn" href=…>{s(…)}», new «<BarisTautan href=…>{s(…)}</BarisTautan>» in a list item); same condition, same address, same words
+        && /\{bacaSekolah \? \(\s*<li>\s*<BarisTautan href=\{`\/dekan\/ringkasan\?simpul=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\{s\("pimpinan\.laporan\.sekolah"\)\}/.test(pimpinan),
         "Pimpinan does not link the school summary exactly where the reader may read a school figure");
       c.expect(/const bacaKelas = diKelas && bukti\.some\(\(e\) => e\.metric_id\?\.startsWith\("class\."\)\);/.test(pimpinan)
-        && /\{bacaKelas \? \(\s*<Link className="pin-btn" href=\{`\/edukator\/ringkasan\?kelas=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\s*\{s\("pimpinan\.laporan\.kelas"\)\}/.test(pimpinan),
+        // RESTATED, S2b (spec row 6): as above, the class summary destination is a row-link
+        && /\{bacaKelas \? \(\s*<li>\s*<BarisTautan href=\{`\/edukator\/ringkasan\?kelas=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\{s\("pimpinan\.laporan\.kelas"\)\}/.test(pimpinan),
         "Pimpinan, standing at a class the reader may read, does not link that class's summary");
       {
         // inside a class's disclosure only when it has figures the reader may read

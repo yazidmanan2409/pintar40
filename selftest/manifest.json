@@ -5998,7 +5998,7 @@
     {
       "id": "LAPORAN-SEKOLAH-02",
       "runner": "static",
-      "proves": "KESETIAAN #18, selftest/b5a.test.ts, rendered src/components/laporan/KomposisiSekolah.tsx and the source of the page and lib: «Kesiapan bukti» per subject says «n dari m kelas cukup untuk ditafsirkan» over every class the subject is assigned to, and the classes not yet by how far («belum ada»; «sudah ada, belum cukup (4 dari 5 murid)»), lettered and named; an unread answer falls back to the readiness by figure; Ringkasan Sekolah asks kesiapan_kelas_per_mapel for its node."
+      "proves": "KESETIAAN #18, selftest/b5a.test.ts, rendered src/components/laporan/KomposisiSekolah.tsx and the source of the page and lib: «Kesiapan bukti» per subject says «n dari m kelas cukup untuk ditafsirkan» over every class the subject is assigned to, and the classes not yet named with the phrase alone (S2b: «Kelas 7E. Belum dapat disimpulkan.», no count, none and some alike)), lettered and named; an unread answer falls back to the readiness by figure; Ringkasan Sekolah asks kesiapan_kelas_per_mapel for its node."
     },
     {
       "id": "AKTIVASI-KECUALI-01",
@@ -10048,6 +10048,121 @@
       "id": "D2-K02",
       "runner": "static",
       "proves": "AR-79 D2 (spec docs/post-4.1/D2-DECISION-CARD-SPEC.md §1, §2), selftest/d2-kartu.test.ts reads the source of the dictionary (src/lib/hle.ts): the seven retired keys (config.menunggu.judul, .pendataan, .aktivasi, .tanpa_kelas, .studio, pimpinan.menunggu.satu and .banyak) are gone, the kept ones (the reasons, kesempatan.menunggu, the empty line, the label) are still there, Daisy's four administrator keys have her shape (the number first in Indonesian, after its label in English), the Perpindahan key does not exist; and reads the source of /pimpinan: it draws no count line of its own (the key menunggu.pimpinan.keputusan is the card row's text, once); a plant (a retired key back) is red"
+    },
+    {
+      "id": "S2B-U01",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 1), selftest/s2b-blok.test.ts renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) to rendered markup with 1, 8, 9 and 20 objectives: every objective is drawn and none is cut; plant: the old cut at eight is red at nine rows; and the source holds no slice(0, 8)."
+    },
+    {
+      "id": "S2B-U08a",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3 and U08; Daisy's S2B-KATA-TABEL.md section A), selftest/s2b-blok.test.ts reads the dictionary source (src/lib/hle.ts): the 17 ARS2B keys are each in the dictionary with exactly Daisy's Indonesian and English; plants: an English count back before its noun and a missing key are each red."
+    },
+    {
+      "id": "S2B-U08b",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3 and U08; Daisy's S2B-KATA-TABEL.md sections B and C), selftest/s2b-blok.test.ts reads the dictionary source (src/lib/hle.ts): the design-block keys (the phrase, the one block sentence, the neutral readiness note, the bab line, the school total label, the educator-only count line, the count-free line) are each exactly Daisy's Indonesian and English; the retired school-summary cause lines (murid, kelas, pindah and their semua variants) are gone from the source and the .uji family stays; plants: a retired line back, the uji family dropped and a block sentence naming a cause are each red."
+    },
+    {
+      "id": "S2B-U02",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md rows 2 and U02), selftest/s2b-blok.test.ts renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader reader: a withheld objective row and a withheld cohort row each read exactly the name and Belum dapat disimpulkan. with no digit, carry their hooks (data-baris-tujuan, data-belum-dapat), the rows with a figure keep it, the educator's own row keeps her learners; plant: a withheld row printing its count again is red."
+    },
+    {
+      "id": "S2B-U04",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md rows 3 and U04), selftest/s2b-blok.test.ts renders the real block (src/components/bukti/BelumDapat.tsx, compiled and run in a child process) for three withheld figures in Indonesian and English: Daisy's one block sentence is drawn exactly once, with its hook, directly before the rows; each row is the figure's name and Belum dapat disimpulkan. with no digit and its hook; no figure draws nothing; a refusal and a more-than-one-test figure are left to their own cards; plant: the sentence drawn twice is red."
+    },
+    {
+      "id": "S2B-U04b",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3), selftest/s2b-blok.test.ts reads the source of the leader's pages (/pimpinan, which draws the school's figures and each class's, and /pimpinan/[simpul]): their figures withheld for too few go through the one block (BelumDapat), the other absence cards stay cards and none of the not-enough-yet cards is drawn beside the block; plants: each page back to one card per absence is red."
+    },
+    {
+      "id": "S2B-U05",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 4 and U05, byte identity; Sharon's build condition on the class report entry), selftest/s2b-blok.test.ts renders the real class report (src/components/laporan/KomposisiKelas.tsx, compiled and run in a child process) for a leader reader with every figure withheld: the render for a class where nobody sat is byte-identical to the render where one learner sat, and the render for the moved-learner cause is byte-identical to the small-class cause, in Indonesian and English, and no count of learners is drawn; the educator's own report keeps her progress line."
+    },
+    {
+      "id": "S2B-U05b",
+      "runner": "static",
+      "proves": "AR-79 S2b (Sharon's build condition on the class report entry, the dari=pimpinan case), selftest/s2b-blok.test.ts reads the source of the class report entry (src/app/edukator/ringkasan/page.tsx): the reader's persona is decided by the reader's own relation to the class (they teach it), never by the dari=pimpinan parameter, so a leader arriving from the leader's page gets the leader's view; plant: the persona decided by the dari parameter is red."
+    },
+    {
+      "id": "S2B-U07",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 7 and U07), selftest/s2b-blok.test.ts reads the file src/app/experience.css and the source of the readiness components: Kesiapan bukti is on a neutral surface, never the blue info ground (blue stays a reviewer's note), its figure is set larger, and its note is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red."
+    },
+    {
+      "id": "S2B-J01",
+      "runner": "app",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."
+    },
+    {
+      "id": "S2B-J02",
+      "runner": "app",
+      "proves": "AR-79 S2b (Sharon's S2B-J5/J6, Bob's real-route test), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department: the class page /pimpinan/<id> of a class with nobody and of a class with one enrolled learner (two synthetic classes made by the test) are the same page text apart from the class name, and neither draws a class Murid card, a roster size or a participants count (the one-learner class has a completed official sitting made by the test, so its participants figure is ok: «Murid 1» on the old page)."
+    },
+    {
+      "id": "S2B-U03",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec row 2), selftest/s2b-blok.test.ts reads the source of NilaiLaporan and of every page and component that draws it: a caller prints no learner count of its own, and NilaiLaporan prints one only after its early return for a leader's withheld row, so no count stands beside a withheld figure; plants: a count printed before that return, no early return, and a caller printing its own count are each red."
+    },
+    {
+      "id": "S2B-U09",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec row 3, Pete's ruling; R-priv-1), selftest/s2b-blok.test.ts renders the real school summary (the rendered markup of src/components/laporan/KomposisiSekolah.tsx) (src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) for a withheld cohort row under each cause (too few learners, a class too small, a learner who moved), ID and EN: the three renderings are byte-identical, each reads the phrase alone after the name and none says a cause or a threshold, so the causes cannot be told apart on a leader's surface."
+    },
+    {
+      "id": "S2B-U10",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec row 4, Pete's ruling on Z-UX's S2B-Q1), selftest/s2b-blok.test.ts renders the real topic grid (the rendered markup of src/components/laporan/KisiTopik.tsx, compiled and run in a child process) for a withheld class where 0, 1 and 3 learners sat, ID and EN: the three renderings are byte-identical, hold no number and say the phrase alone; and reads the source file src/components/pimpinan/KelasBukti.tsx: the per-class cell does not tell zero sittings from below the minimum for a leader."
+    },
+    {
+      "id": "S2B-U11",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob's ruling: a section's letter is read aloud, KESETIAAN #4), selftest/s2b-blok.test.ts renders the real section primitive (the rendered markup of src/components/blok/Bagian.tsx, compiled and run in a child process) with a letter, ID and EN: the section reads «Bagian A» / «Section A» to a screen reader (the word and the letter in screen-reader-only text) while the visible badge stays aria-hidden so it is not read twice; plant: the primitive with the read-aloud text removed (a letter in an aria-hidden badge alone) reads no letter."
+    },
+    {
+      "id": "S2B-U05c",
+      "runner": "static",
+      "proves": "AR-79 S2b (Sharon's S2B-J3, spec rows 3 and 4), selftest/s2b-blok.test.ts renders the real readiness per subject (the rendered markup of src/components/pimpinan/KesiapanMapel.tsx, compiled and run in a child process) for a class below its minimum where 0, 2 and 4 learners sat, ID and EN: the markup is byte-identical, the line reads the class name and the phrase alone with no digit, and the whole-school n of m classes line stays; plants: a line printing the count and a line telling none from some are each red."
+    },
+    {
+      "id": "S2B-U12",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob's enforcement sweep of the owner's rule), selftest/s2b-blok.test.ts enumerates every importer of a report component under the source directory (an importer that is neither a leader file nor on the educator-only allowlist fails) and reads the source file of each: none draws a withheld-state count or cause key outside a persona gate or calls a count sentence outside the school's own Murid total; a leader file that draws the managed figures leaves the class participants figure (the Murid card) out; the class population line is drawn only under a persona gate (red on the c203434b1 class node page and objectives list, clean on the fixed files); and it renders the real school summary and class report (the rendered markup of src/components/laporan/KomposisiSekolah.tsx and KomposisiKelas.tsx, compiled and run in a child process) with every kind of withheld figure, ID and EN: the phrase alone beside no learner count and no cause, the school's own Murid total keeping its count; plants: a count, a cause, a moved-learner cause, a retired key, a count key and a count sentence in a new leader file, a page with no participants exclusion and a population line with no gate are each red."
+    },
+    {
+      "id": "S2B-U05d",
+      "runner": "static",
+      "proves": "AR-79 S2b (Z-UX's S2B-Q2, spec row 4), selftest/s2b-blok.test.ts renders the real class report (the rendered markup of src/components/laporan/KomposisiKelas.tsx, compiled and run in a child process) for a leader reader with the same figures and a participants figure of nobody, one learner and too few, ID and EN: the three renderings are byte-identical (no Murid card for a class), while the educator's own report keeps her card; plant: the participants card drawn again for a leader tells them apart."
+    },
+    {
+      "id": "S2B-U13",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob; Z-UX: the focus ring of the session strip's buttons was clipped), selftest/s2b-blok.test.ts reads the file src/app/experience.css: the session strip's name (.pin-sesi-ket), which clips its overflow to truncate a long name, holds room inside the clip for the 2 px focus ring of the button it contains (padding of one space step with an equal negative margin, so nothing moves); plant: the room removed is red."
+    },
+    {
+      "id": "S2B-U05e",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob's ruling on DAISY-07-LAPORAN-02), selftest/s2b-blok.test.ts: the checker behind the restated DAISY-07-LAPORAN-02 (the rendered markup of the class report read by a staff reader, in selftest/app.test.ts): the leader's page says the phrase alone for a figure not yet shown and no line saying what will make a figure appear; plants: a page with that line, a page with the 2b lead and a page without the phrase are each red."
+    },
+    {
+      "id": "S2B-U05f",
+      "runner": "static",
+      "proves": "AR-79 S2b (Z-UX's S2B-Q2 on the class node page), selftest/s2b-blok.test.ts renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line, the educator's keeps it; and executes the one authority src/lib/peserta-kelas.ts (the leader's evidence read leaves the class participants figure out, nobody, one learner and too few alike, the school's own Murid total kept) and reads src/lib/pimpinan.ts: both reads route through it; plants: the line drawn again and either read routed round the authority are each red."
+    },
+    {
+      "id": "S2B-U14",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob's ruling, Sharon's S2B-J6), selftest/s2b-blok.test.ts renders the real class cell of /pimpinan «Per kelas» (the rendered markup of src/components/pimpinan/KelasBukti.tsx, compiled and run in a child process) for classes of 1, 2 and 30 learners, ID and EN: the three cells are byte-identical and none says the class's size (a roster size next to a withheld result tells the cause); plant: a cell that draws the size it is given is red."
+    },
+    {
+      "id": "S2B-U06",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."
     }
   ]
 }

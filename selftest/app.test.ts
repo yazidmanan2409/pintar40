@@ -6,6 +6,7 @@
  * evidence forwarded from the CI workflow's own jobs.
  */
 import { pilihKonteksCookie, pintuDi, tersusun } from "./konteks-uji";
+import { periksaKelasPemimpin } from "./s2b-blok.test";
 import { tanpaIsiMateri } from "./isi-materi";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -40,6 +41,7 @@ import { kenaikanAppTests } from "./kenaikan.test";
 import { m1FormTests } from "./m1-form.test";
 import { b0LayarTests } from "./b0-layar.test";
 import { a1LayarTests } from "./a1-layar.test";
+import { s2bRuteTests } from "./s2b-rute.test";
 import { a3LayarAppTests } from "./a3-layar.test";
 import { c3wZAppTests } from "./c3w-z.test";
 import { zUxAppTests } from "./z-ux.test";
@@ -2765,7 +2767,15 @@ export const appTests: SelfTest[] = [
         if (teks.includes(t("laporan.tak_ada_angka", "staff"))) {
           // a figure's own «Angka ini muncul setelah …», or the class report's 2b lead (KESETIAAN #11), which says it once for all
           const lead = new RegExp(t("laporan.komposisi.tertahan_sub" as HleEvent, "staff").replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(n|m|perlu)\}/g, "[0-9.]+"));
-          c.expect(muncul.some((m) => teks.includes(m)) || lead.test(teks), `${jalan} has no figure yet and does not say what will make one appear`);
+          // RESTATED, S2b (Bob's ruling; owner's rule: a leader's withheld figure is the phrase alone, the three states byte-identical). OLD: every report with no figure yet says what will make one appear
+          // (an «Angka ini muncul setelah …» line or the 2b lead). NEW: that holds for the school summary; the CLASS report read by this staff reader says the phrase alone and NO such line (it would tell
+          // nobody-sat from some-sat); the educator's own class report keeps the line (S2B-U05). WHY: R-priv-1 / row 4.
+          if (jalan.startsWith("/edukator/ringkasan")) {
+            const salah = periksaKelasPemimpin(jalan, teks, muncul, lead, t("laporan.belum_dapat_disimpulkan" as HleEvent, "staff"), true);
+            c.expect(salah.length === 0, salah.join("; "));
+          } else {
+            c.expect(muncul.some((m) => teks.includes(m)) || lead.test(teks), `${jalan} has no figure yet and does not say what will make one appear`);
+          }
         }
       }
       for (const [peran, orang] of [["HEAD_OF_DEPARTMENT", PERSONA.alphaHod], ["DEAN", PERSONA.dean]] as const) {
@@ -2778,7 +2788,8 @@ export const appTests: SelfTest[] = [
         const sec = x.slice(i, x.indexOf("</section>", i));
         // (D-138 step 4: the Disclosure's chevron icon follows the tag, hidden from readers)
         const ringkas = [...sec.matchAll(/<summary><span class="pin-kelas-nama">([^<]+)<\/span><span class="pin-kelas-tanda">([^<]+)<\/span>(?:<svg class="pin-ikon pin-chevron"[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>)?<\/summary>/g)];
-        const tanda = new Set(["pimpinan.kelas.ada", "pimpinan.kelas.belum", "laporan.metrik.bukan_untuk_anda"].map((k) => t(k as HleEvent, "staff")));
+        // RESTATED, S2b (Pete, row 4; Z-UX S2B-Q1): old «pimpinan.kelas.belum» («Belum ada angka»), new the phrase «Belum dapat disimpulkan.»: for a leader zero sittings and below the minimum are one cell; «pimpinan.kelas.bukti_saja» was never in this set
+        const tanda = new Set(["pimpinan.kelas.ada", "laporan.belum_dapat_disimpulkan", "laporan.metrik.bukan_untuk_anda"].map((k) => t(k as HleEvent, "staff")));
         c.expect(ringkas.length > 0 || visibleText(sec).includes(t("pimpinan.kelas.kosong", "staff")), `${peran}: the section neither lists a class nor says there is none`);
         c.expect(ringkas.every((m) => tanda.has(m[2].replace(/&#x27;/g, "'"))), `${peran}: a class is summarised as ${ringkas.map((m) => m[2]).join(", ")}`);
 
@@ -2823,8 +2834,8 @@ export const appTests: SelfTest[] = [
       }
       return c.verdict(
         "Alpha's school administrator finds one school summary linked at the school's own INSTITUTION node and a summary for " +
-        "each active class at a CLASS node of that school; both open on the school's report, and one with no figure yet says " +
-        "what will make one appear. A head of department and a dean get Pimpinan's class-by-class section, each class " +
+        "each active class at a CLASS node of that school; both open on the school's report; the school summary with no figure yet says " +
+        "what will make one appear, and the class report read by a staff reader says the phrase alone with no such line (S2b). A head of department and a dean get Pimpinan's class-by-class section, each class " +
         "summarised as having figures, none yet, or not theirs; from Pimpinan the dean opens the school summary, which is " +
         "linked exactly when a school figure is theirs, and each readable class opens its own summary, never a page of refusals",
       );
@@ -3630,6 +3641,7 @@ export const appTests: SelfTest[] = [
   ...kenaikanAppTests,
   ...m1FormTests,
   ...b0LayarTests.filter((x) => x.id !== "B0-K02"),
+  ...s2bRuteTests,
   ...a1LayarTests.filter((x) => !["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
   ...a3LayarAppTests,
   ...c3wZAppTests,

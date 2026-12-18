@@ -2707,9 +2707,10 @@ await step("S23", "the head of department reads Kelas 1A's figures beside the cl
   const pahamTeks = persen(HARAP.paham);
   // W9: the net gain reads as «Lihat bukti» reads it (S22), not as a percentage
   const naikTeks = `${HARAP.naik > 0 ? "+" : ""}${Math.round(HARAP.naik * 100)} poin`;
-  // HOD-J05: «Peserta» is read against the class: its size now, in the same panel
+  // HOD-J05, RESTATED (S2b, Bob's ruling, Sharon's S2B-J6): old: «Peserta» is read against the class, its size now, in the same panel. New: the panel shows NO size: next to a withheld result a roster size
+  // lets a leader infer the cause (3 against a minimum of 5 is «too few»), the cause the owner's rule bans; the roster stays where it is an administrative fact (Pendataan, the class administration)
   const ukuran = isi.match(/Murid di kelas ini sekarang · (\d+)/);
-  if (!/Ada angka/.test(tanda) || !isi.includes(pahamTeks) || !isi.includes(naikTeks) || Number(ukuran?.[1]) !== MURID.length) rec.verdict = "FAIL";
+  if (!/Ada angka/.test(tanda) || !isi.includes(pahamTeks) || !isi.includes(naikTeks) || ukuran !== null) rec.verdict = "FAIL";
   // HOD-J09: the class's report from its panel; it prints without its controls, and «Kembali» returns to /pimpinan
   let laporan = "";
   try {
@@ -2782,7 +2783,7 @@ await step("S23", "the head of department reads Kelas 1A's figures beside the cl
   rekam = `${rekam}; HOD-02 outside the department: ${JSON.stringify(luar)}`;
   await hc.close();
   return `«Yang didukung bukti» says: "${bagianC.slice(0, 160)}"${kosongC ? " (NO FIGURES, while Kelas 1A has them: W10)" : ""}; the department's roster lists ${tercantum} of ${MURID.length} students; below the department: "${bawahDept.slice(0, 160)}"${tersembunyi ? " (HIDDEN LEVEL SHOWN: W11)" : ""}; ` +
-    `${laporan} (HOD-J09); ${rekam}; Kelas 1A: "${tanda}", size shown ${ukuran?.[1] ?? "no"} (expected ${MURID.length}: HOD-J05); expected comprehension ${pahamTeks} and net gain ${naikTeks}, as on «Lihat bukti»; comprehension shown ${isi.includes(pahamTeks)}, ` +
+    `${laporan} (HOD-J09); ${rekam}; Kelas 1A: "${tanda}", size shown ${ukuran?.[1] ?? "no"} (expected none: HOD-J05 restated, S2b); expected comprehension ${pahamTeks} and net gain ${naikTeks}, as on «Lihat bukti»; comprehension shown ${isi.includes(pahamTeks)}, ` +
     `net gain shown ${isi.includes(naikTeks)}; the class's figures say: "${isi.slice(0, 500)}"`;
 });
 

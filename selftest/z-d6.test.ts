@@ -57,8 +57,12 @@ export const zD6Tests: SelfTest[] = [
       c.expect(/const umpanBalik = UMPAN_BALIK_TERBUKA \? \(\(await ub\.siklusSaya\(\)\) \?\? \[\]\) : \[\];/.test(belajar), "Belajar still reads the learner's rounds while dark");
       c.expect(/\{UMPAN_BALIK_TERBUKA \? \(\s*<Link className="pin-btn" href=\{`\/mengajar\/\$\{id\}\/umpan-balik`\}>/.test(baca("src", "app", "mengajar", "[kelas]", "page.tsx")),
         "the class page's link is not held by UMPAN_BALIK_TERBUKA");
-      c.expect(/\{UMPAN_BALIK_TERBUKA \? \(\s*<section className="pin-sec" aria-labelledby="pin-ub">/.test(baca("src", "app", "pimpinan", "[simpul]", "page.tsx")),
-        "Pimpinan's section is not held by UMPAN_BALIK_TERBUKA");
+      // RESTATED, S2b (row 5: the section is D1's Bagian). Old: «{UMPAN_BALIK_TERBUKA ? (<section className="pin-sec" aria-labelledby="pin-ub">». New: «{UMPAN_BALIK_TERBUKA ? (<Bagian id="pin-ub" …». Same strength: the
+      // section is drawn only when the flag is true; a plant that removes the guard is red.
+      const pagarPimpinan = (src: string) => /\{UMPAN_BALIK_TERBUKA \? \(\s*<Bagian id="pin-ub"/.test(src);
+      const simpulSumber = baca("src", "app", "pimpinan", "[simpul]", "page.tsx");
+      c.expect(pagarPimpinan(simpulSumber), "Pimpinan's section is not held by UMPAN_BALIK_TERBUKA");
+      c.expect(!pagarPimpinan(simpulSumber.replace("{UMPAN_BALIK_TERBUKA ? (", "{true ? (")), "plant not caught: Pimpinan's feedback section with its guard removed still reads as held");
       const halaman = [["belajar", "umpan-balik", "[siklus]"], ["mengajar", "[kelas]", "umpan-balik"], ["pimpinan", "[simpul]", "umpan-balik"],
         ["pimpinan", "[simpul]", "umpan-balik", "[siklus]"], ["pimpinan", "[simpul]", "umpan-balik", "kelas", "[kelas]"]];
       const tanpa = halaman.filter((h) => !/export default async function \w+\([\s\S]*?\) \{\n {2}\/\/ Z D-6[^\n]*\n {2}if \(!UMPAN_BALIK_TERBUKA\) notFound\(\);/.test(baca("src", "app", ...h, "page.tsx")));

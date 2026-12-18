@@ -7,6 +7,7 @@ import NilaiLaporan from "@/components/bukti/NilaiLaporan";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 import { isi } from "@/lib/isi";
+import { pesertaKelas } from "@/lib/peserta-kelas";
 
 /**
  * CONTOH LAPORAN 2-guru / 2b (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov): THE CLASS REPORT AS ONE COMPOSITION.
@@ -128,8 +129,11 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
     && topik?.status === "ok" && Array.isArray(topik.value) && topik.value.length > 0;
   // KESETIAAN #9: the participants are B's population line; no second «Peserta» tile repeats it
   const adaPopulasi = Boolean(pita?.population);
+  // S2b (Z-UX's S2B-Q2, spec row 4): a leader's class view draws no class count of any kind, so the class's own Murid card (class.participants) is not drawn for a leader
+  // (nobody, one learner and too few read alike); the educator of the class keeps it. The school's own total is a whole-school card, never this one.
+  const kartuPeserta = (e: Envelope) => pesertaKelas(e);
   const lain = sisa.filter((e) => !(e === paham && dalamKalimat)
-    && !(adaPopulasi && (e.metric_id === "class.participants" || e.label_key === "metrik.peserta.label")));
+    && !(adaPopulasi && kartuPeserta(e)) && !(untuk === "staff" && kartuPeserta(e)));
   // …and the participants figure is that line: it keeps its labelled place there (the template's entries stay countable)
   const peserta = adaPopulasi ? sisa.find((e) => e.metric_id === "class.participants" || e.label_key === "metrik.peserta.label") : undefined;
   const entriPeserta = peserta && ["ok", "below_minimum", "deprecated"].includes(peserta.status) ? labelMetrik(peserta, untuk, locale) : undefined;
@@ -139,6 +143,11 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   // 2b (KESETIAAN #11): every figure still waits for evidence — one lead says how far; each figure says it once
   const komposisi = [topik, pita, naik, keliru].filter((e): e is Envelope => Boolean(e));
   const tertahan = (e: Envelope) => e.status === "below_minimum";
+  // S2b (spec row 4, U05; Pete, Daisy, Sharon's build condition): a LEADER reading a class (the reader's relation to the class, decided by the page, never by
+  // the dari=pimpinan parameter) is told one neutral phrase for every withheld figure, with no count of learners and no reason, so that «nobody sat»,
+  // «one learner sat», «a moved learner» and «a small class» render byte-identically. The educator of the class keeps her progress line.
+  const pemimpin = untuk === "staff";
+  const tertahanOrang = (e: Envelope) => tertahan(e) && e.withheld?.reason !== "definitions" && e.withheld?.reason !== "not_applicable";
   const semuaTertahan = komposisi.length > 0 && komposisi.every(tertahan) && [...lain].every((e) => e.status !== "ok");
   const pop = pita?.population as { placed?: number; assessed?: number } | undefined;
   const perlu = komposisi.map((e) => e.needed).find((x): x is number => typeof x === "number");
@@ -147,7 +156,10 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
 
   // the absence in a figure's place: what it is, how far, what makes it appear (P14; 2b) — one line when the lead says the rest
   // AR-D3: a figure withheld because a chapter stands on more than one test draws that one line and nothing else about it
-  const tiada = (e: Envelope) => e.withheld?.reason === "definitions" ? (
+  const frasa = s("laporan.belum_dapat_disimpulkan");
+  const tiada = (e: Envelope) => pemimpin && tertahanOrang(e) ? (
+    <p className="pin-lk-arti" data-lk-tiada="" data-belum-dapat="">{frasa}</p>
+  ) : e.withheld?.reason === "definitions" ? (
     <p className="pin-lk-arti" data-lk-tiada="" data-banyak-tes="">{s("laporan.kelas.banyak_tes")}</p>
   ) : semuaTertahan ? (
     <p className="pin-lk-arti" data-lk-tiada="">{[s(e.statement_key ?? "laporan.metrik.tidak_dikenal"), kalimatJumlah(e, locale, untuk, jenis),
@@ -255,21 +267,26 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   // (60% is the band boundary readers judge by) stays readable at any target and any width
   const centang = [0, 0.2, 0.4, 0.6, 0.8, 1];
 
+  // the readiness population («N sudah mengerjakan») is the withheld figure's own count: a leader is not told it while the figure is withheld
+  const adaTertahan = pemimpin && (komposisi.some(tertahanOrang)
+    || baris.some((b) => angkaBoleh(b) === null && !banyakTes(b)) || babBab.some((b) => b.withheld !== "definitions" && b.mean_mastery == null));
+
   return (
     <div className="pin-lk">
+      {adaTertahan ? <p className="pin-meta" data-blok-kalimat="">{s("laporan.belum_dapat_disimpulkan.blok")}</p> : null}
       {semuaTertahan ? (
         <section className="pin-lk-bagian" data-lk="tertahan" aria-labelledby="lk-tertahan">
           {kepala(hLead, s("laporan.komposisi.tertahan_judul"), "lk-tertahan")}
           <div className="pin-lk-inti">
             <p className="pin-lk-kalimat" data-lk-kalimat="">{isi(s("laporan.komposisi.tertahan"), { kelas: namaKelas })}</p>
-            {leadJauh && typeof perlu === "number" ? (
+            {!pemimpin && leadJauh && typeof perlu === "number" ? (
               <p className="pin-lk-kalimat-sub">{isi(s("laporan.komposisi.tertahan_sub"), {
                 n: format.number(Number(pop?.assessed), locale),
                 m: format.number(Number(pop?.placed), locale),
                 perlu: format.number(perlu, locale),
               })}</p>
             ) : null}
-            {pita ? <PopulasiKelas populasi={pita.population} locale={locale} entri={entriPeserta} /> : null}
+            {pita && !(pemimpin && tertahan(pita)) ? <PopulasiKelas populasi={pita.population} locale={locale} entri={entriPeserta} /> : null}
           </div>
         </section>
       ) : null}
@@ -312,7 +329,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                       return (
                         <li key={b.objective_id ?? b.code ?? i} data-tertahan="" data-ditahan="">
                           <span className="pin-lk-nama">{namaTopik(b)}{b.title ? <small className="pin-lk-pernyataan">{b.competency}</small> : null}</span>
-                          <span className="pin-lk-nilai">—</span>
+                          <span className="pin-lk-nilai">{pemimpin ? frasa : "—"}</span>
                         </li>
                       );
                     }
@@ -321,7 +338,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                       return (
                         <li key={b.objective_id ?? b.code ?? i} data-tertahan="">
                           <span className="pin-lk-nama">{namaTopik(b)}{b.title ? <small className="pin-lk-pernyataan">{b.competency}</small> : null}</span>
-                          <span className="pin-lk-nilai">{isi(s("laporan.bab.belum"), {
+                          <span className="pin-lk-nilai">{pemimpin ? frasa : isi(s("laporan.bab.belum"), {
                             n: format.number(Number(b.learners ?? 0), locale),
                             m: format.number(Number(b.needed ?? 0), locale),
                           })}</span>
@@ -359,7 +376,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
         <section className="pin-lk-bagian" data-lk="pita" data-lk-entri={labelMetrik(pita, untuk, locale)}>
           {kepala(hPita, labelMetrik(pita, untuk, locale))}
           {pita.meaning_key && !semuaTertahan ? <p className="pin-lk-arti">{s(pita.meaning_key)}</p> : null}
-          {semuaTertahan ? null : <PopulasiKelas populasi={pita.population} locale={locale} entri={entriPeserta} />}
+          {semuaTertahan || (pemimpin && tertahan(pita)) ? null : <PopulasiKelas populasi={pita.population} locale={locale} entri={entriPeserta} />}
           {pita.status === "ok" && dinilai > 0 ? (
             <div className="pin-lk-pita">
               <p className="pin-lk-arti">{isi(s("kesiapan.pita.judul"), { n: format.number(dinilai, locale) })}</p>
@@ -406,7 +423,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                         {b.withheld === "definitions"
                           ? s("laporan.bab.banyak_tes")
                           : v === null
-                          ? isi(s("laporan.bab.belum"), {
+                          ? pemimpin ? frasa : isi(s("laporan.bab.belum"), {
                             n: format.number(Number(b.learners ?? 0), locale),
                             m: format.number(Number(b.needed ?? 0), locale),
                           })
@@ -495,7 +512,8 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
             ? <p className="pin-lk-arti" data-lk-keliru-belum="">{s(keliru.withheld?.reason === "patterns" && typeof keliru.withheld.count === "number" && keliru.withheld.count > 0
                 ? "laporan.komposisi.keliru_belum" : "laporan.komposisi.keliru_kosong")}</p> : null) : tiada(keliru)}
           {/* owner approval (9 Nov): a pattern seen in fewer learners than the class minimum is no class pattern; said, never counted */}
-          {keliru.status === "ok" && keliru.withheld?.reason === "patterns" && typeof keliru.withheld.count === "number" && typeof keliru.withheld.needed === "number" ? (
+          {/* S2b (Bob's sweep): a leader is told no count of patterns and no «fewer than» minimum; the educator keeps her line */}
+          {!pemimpin && keliru.status === "ok" && keliru.withheld?.reason === "patterns" && typeof keliru.withheld.count === "number" && typeof keliru.withheld.needed === "number" ? (
             <p className="pin-lk-arti" data-lk-keliru-tertahan="">{isi(s("laporan.komposisi.keliru_tertahan"), {
               n: format.number(keliru.withheld.count, locale),
               m: format.number(keliru.withheld.needed, locale),
