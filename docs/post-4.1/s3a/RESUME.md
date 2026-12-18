@@ -25,3 +25,8 @@ Waiting for **Sharon's FINAL on the S3a spec**. The spec of record is `docs/post
 ## Open
 - Sharon's FINAL on the spec head; Daisy's words for the headline states and the primary rule.
 - LATER (not S3a): R11 session strip wrapping; «di sekolah ini» wording for the absent school total; ~19 streamed route tests lacking `tersusun`.
+
+## Added at the pause (13:1xZ)
+- Daisy's S3a words (arrived by message, scheduled 13:20Z): `lane-daisy-k1-prep` @ `c2b659896`, `S3A-KATA.md` and `alat/ars3a-harapan.json` (11 keys: 9 new `mengajar.kelas.kepala.*`, `mengajar.bukti.intro` and `tur.pg.6.isi` changed). Put them in exactly; PL class draws NO headline; 0-student guard «Kelas ini belum punya murid.»; tests at 1, 5, 25 in both languages. The primary action is never repeated as a quiet link.
+- Docker had already stopped itself when I tried to stop the stack; nothing is running. No scheduled message of mine is armed (the ones listed belong to others).
+- Open: S3a waits for Sharon's FINAL on the spec head. S2b KB PR #136 is Pete's. Nothing else is mine.
