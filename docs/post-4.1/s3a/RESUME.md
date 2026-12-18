@@ -1,6 +1,6 @@
 # S3a · Second Eye resume note (WIP, not a candidate)
 
-Written 18 Dec 2026, 13:0xZ. Branch `ar79/s3a-blok`, cut from main `c55a937a8` (S2b merged, pinned 66bb8022). No S3a code exists yet.
+Written 18 Dec 2026, 13:0xZ; paused at the owner's pause (Bob, 14:00Z / 21:00 WIB). Scratch walk script: `docs/post-4.1/s3a/scratch/s3a-walk.test.ts.txt`. Local stack stopped cleanly; restart with `bash scripts/dev/siap.sh` in `/home/user/d2`. No scheduled message is armed. Branch `ar79/s3a-blok`, cut from main `c55a937a8` (S2b merged, pinned 66bb8022). No S3a code exists yet.
 
 ## Where I stopped
 Waiting for **Sharon's FINAL on the S3a spec**. The spec of record is `docs/post-4.1/S3A-SPEC.md` on `claude/s3a-spec` @ `2a0f306b7` (Pete). Build to that head once Sharon says FINAL. No build before it.
