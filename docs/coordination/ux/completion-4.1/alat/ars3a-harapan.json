@@ -1,0 +1,49 @@
+{
+ "sumber": "S3a words first (Daisy, 18 Dec 2026, from main c55a937a8; spec S3A-SPEC at 4119ab36f). Headline sentences of the teacher's class page per state; professional-learning class draws none; EN agreement-free (number after its label); the two teacher-side texts say the one phrase and the own-class progress line.",
+ "kunci": {
+  "mengajar.kelas.kepala.tanpa_penugasan": [
+   "Belum ada asesmen yang ditugaskan di kelas ini.",
+   "No assessment has been assigned to this class yet."
+  ],
+  "mengajar.kelas.kepala.dijadwalkan": [
+   "Asesmen sudah dijadwalkan; dibuka {tanggal}.",
+   "An assessment is scheduled; it opens {tanggal}."
+  ],
+  "mengajar.kelas.kepala.dibuka.tak_seorang": [
+   "Asesmen sedang dibuka; belum ada murid yang mengumpulkan.",
+   "An assessment is open; no student has submitted yet."
+  ],
+  "mengajar.kelas.kepala.dibuka.sebagian": [
+   "Asesmen sedang dibuka. Belum mengumpulkan: {n} dari {m} murid.",
+   "An assessment is open. Students who have not submitted: {n} of {m}."
+  ],
+  "mengajar.kelas.kepala.dibuka.semua": [
+   "Asesmen sedang dibuka; semua murid sudah mengumpulkan.",
+   "An assessment is open; every student has submitted."
+  ],
+  "mengajar.kelas.kepala.ditutup": [
+   "Asesmen sudah ditutup. Yang mengumpulkan: {n} dari {m} murid.",
+   "The assessment is closed. Students who submitted: {n} of {m}."
+  ],
+  "mengajar.kelas.kepala.tutup": [
+   "Ditutup {tanggal}.",
+   "Closes {tanggal}."
+  ],
+  "mengajar.kelas.kepala.lainnya": [
+   "Asesmen lain yang sedang dibuka: {k}.",
+   "Other open assessments: {k}."
+  ],
+  "mengajar.kelas.kepala.tanpa_murid": [
+   "Kelas ini belum punya murid.",
+   "This class has no students yet."
+  ],
+  "mengajar.bukti.intro": [
+   "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun. Untuk kelas Anda, PINTAR menunjukkan berapa murid yang sudah ada dan berapa yang diperlukan.",
+   "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet. For your class, PINTAR shows how many students there are so far and how many are needed."
+  ],
+  "tur.pg.6.isi": [
+   "PINTAR baru menyimpulkan bila buktinya cukup. «Belum dapat disimpulkan» adalah keadaan biasa — artinya belum, bukan buruk. Di kelas Anda, PINTAR juga menunjukkan berapa murid yang sudah ada dan berapa yang diperlukan.",
+   "PINTAR only draws a conclusion when there is enough evidence. «Not enough evidence to say yet» is a normal state — it means not yet, not bad. In your class, PINTAR also shows how many students there are so far and how many are needed."
+  ]
+ }
+}
