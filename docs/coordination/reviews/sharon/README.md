@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-18 | **PR #126 (batch 3: roadmap direction, four files): confidentiality PASS** @ 09c3e90dd (one commit on f643386cd; blobs identical to bob-41-master-plan 2b1fde2e2; restricted markers already in place; CI 50181416005 success 00:01:55Z 19/19) | PASS | 09c3e90dd | `PR126-ROADMAP-DIRECTION-CONFIDENTIALITY-09c3e90d.md` |
 | 2026-12-17 | **D2 (PR #120) read @ 93792083d: NOT FINAL**, one BLOCKER D2-J1 (journeys run 50177179598 failure 23:30:01Z: B4-W8 in audit/admin-ujung.mjs reads `.pin-num` in the row; not swept); tests and plants otherwise hold; two NOTEs | NOT FINAL | 93792083d | `D2-READ-r1-93792083.md` |
 | 2026-12-17 | **PR #119 (status statements replaced by a pointer, second set, rebuilt on main 18cdd644b; replaces #118): confidentiality PASS** @ e44ba7568 (one commit; 22 files, blobs identical to the reviewed 12e7f9143; CI 50163183431 success 22:24:09Z 19/19) | PASS | e44ba7568 | `PR119-STATUS-POINTER-SECOND-SET-REBUILT-CONFIDENTIALITY-e44ba756.md` |
 | 2026-12-17 | **D1 (PR #116, design blocks, row-link fix): content FINAL, confidentiality PASS** @ 2bde2ad36 (CI 50151083974 success 21:14:06Z 19/19, 1893 passed; journeys 50152286501 success 21:15:35Z, D1B 28 checks 0 red, D1P 6 of 6 red; no blocker, two NOTEs, one LATER) | FINAL | 2bde2ad36 | `D1-FINAL-2bde2ad3.md` |
