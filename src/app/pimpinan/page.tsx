@@ -10,8 +10,7 @@ import BarisTautan from "@/components/blok/BarisTautan";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import KepalaCetak from "@/components/laporan/KepalaCetak";
 import Kosong from "@/components/Kosong";
-import Ikon from "@/components/Ikon";
-import { t, format, type HleEvent } from "@/lib/hle";
+import { t, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as pim from "@/lib/pimpinan";
 import { berstruktur, nilaiMetrik } from "@/lib/nilai-metrik";
@@ -25,6 +24,7 @@ import KartuKeputusan from "@/components/pimpinan/KartuKeputusan";
 import RingkasKesiapan, { adaKesiapan } from "@/components/pimpinan/RingkasKesiapan";
 import { BarisLingkup, BelumDapat, KartuKetiadaan, tertahanBelumCukup } from "@/components/bukti";
 import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
+import KelasBukti from "@/components/pimpinan/KelasBukti";
 import BarisHasil from "@/components/BarisHasil";
 import TandaTautan from "@/components/TandaTautan";
 import { lingkupAwal } from "@/components/pimpinan/lingkup";
@@ -274,47 +274,7 @@ export default async function Pimpinan({
             {perKelas.length === 0 ? (
               <Kosong jenis="belum" kalimat={s("pimpinan.kelas.kosong")} />
             ) : (
-              perKelas.map(({ kelas, bukti: bk, murid }) => {
-                // Daisy (9 Nov): «Ada angka» means a performance figure is shown. «Peserta» is a headcount, so a class whose
-                // only «ok» is that count has evidence but no figure yet, which is what the grid beside it says too
-                const ada = bk.filter((e) => e.status === "ok" && e.metric_id !== "class.participants");
-                return (
-                  <details key={kelas.id} className="pin-kelas-bukti">
-                    <summary>
-                      <span className="pin-kelas-nama">{kelas.nama}</span>
-                      <span className="pin-kelas-tanda">
-                        {/* S2b (Pete, row 4): zero sittings and below the minimum are the same cell for a leader: the phrase alone */}
-                        {s(bk.length === 0 ? "laporan.metrik.bukan_untuk_anda" : ada.length > 0 ? "pimpinan.kelas.ada" : "laporan.belum_dapat_disimpulkan")}
-                      </span>
-                      <Ikon nama="chevron-down" kelas="pin-chevron" />
-                    </summary>
-                    {bk.length > 0 ? (
-                      <div className="pin-kelas-isi">
-                        {/* HOD-J05: «Peserta» read against the class it counts in */}
-                        {murid !== null ? (
-                          <p className="pin-mm">{s("pimpinan.kelas.murid")} · <span className="pin-num">{format.number(murid, locale)}</span></p>
-                        ) : null}
-                        {ada.length > 0 ? (
-                          <div className="pin-grid2">
-                            {ada.map((e, i) => (
-                              <AngkaTerkelola key={e.metric_id ?? `angka-${i}`} entry={e} value={nilaiMetrik(e.metric_id, e.value, locale)}
-                    rincian={berstruktur(e.value) ? <NilaiLaporan entry={e} locale={locale} persona="staff" /> : undefined} locale={locale} />
-                            ))}
-                          </div>
-                        ) : null}
-                        {/* S2b: a leader's class view carries no count, the Dekan's included: the phrase alone, said once for the block */}
-                        <BelumDapat entries={bk} locale={locale} persona="staff" />
-                        {bk.filter((e) => e.status !== "ok" && !tertahanBelumCukup(e)).map((e, i) => (
-                          <KartuKetiadaan key={e.metric_id ?? `absen-${i}`} entry={e} locale={locale} persona="staff" />
-                        ))}
-                        <Link className="pin-btn pin-quiet" href={`/edukator/ringkasan?kelas=${encodeURIComponent(kelas.id)}&dari=pimpinan`}>
-                          {s("pimpinan.laporan.kelas")}
-                        </Link>
-                      </div>
-                    ) : null}
-                  </details>
-                );
-              })
+              perKelas.map(({ kelas, bukti: bk }) => <KelasBukti key={kelas.id} kelas={kelas} bk={bk} locale={locale} />)
             )}
           </Bagian>
         ) : null}

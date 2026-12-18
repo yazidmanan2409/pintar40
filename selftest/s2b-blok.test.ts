@@ -728,6 +728,31 @@ export const s2bBlokTests: SelfTest[] = [
     },
   },
   {
+    id: "S2B-U14", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // S2B-J6 (Bob's ruling, Sharon): /pimpinan «Per kelas» shows no roster size: classes of 1, 2 and 30 learners give the same leader cell
+      const KB = "src/components/pimpinan/KelasBukti.tsx";
+      const render = muat(repoRoot, {}, KB);
+      const bk = [{ status: "below_minimum", readiness: "INSUFFICIENT_EVIDENCE", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", have: 3, needed: 5 }];
+      const sel = (murid: number, bahasa: string) => render({ kelas: { id: "k1", nama: "Kelas 5A" }, bk, locale: bahasa, murid }, "");
+      for (const bahasa of ["id", "en"]) {
+        const [a, b, d] = [1, 2, 30].map((n) => sel(n, bahasa));
+        c.expect(a === b && b === d, `a class's cell differs by its roster size (1, 2, 30) (${bahasa})`);
+        c.expect(!/(Murid di kelas ini sekarang|Students in this class now)/.test(a!), `the cell still says the class's size (${bahasa})`);
+      }
+      // plant: a cell that draws the size it is given is red
+      const lama = muat(repoRoot, { primitif: (src) => {
+        const y = src.replace("{ kelas, bk, locale }: { kelas: { id: string; nama: string }; bk: readonly Envelope[]; locale: Locale }", "{ kelas, bk, locale, murid }: { kelas: { id: string; nama: string }; bk: readonly Envelope[]; locale: Locale; murid?: number }")
+          .replace('<div className="pin-kelas-isi">', '<div className="pin-kelas-isi"><p>Murid di kelas ini sekarang · {murid}</p>');
+        if (y === src) throw new Error("PLANT_MISSED: the cell was not found");
+        return y;
+      } }, KB);
+      c.expect(lama({ kelas: { id: "k1", nama: "Kelas 5A" }, bk, locale: "id", murid: 1 }, "") !== lama({ kelas: { id: "k1", nama: "Kelas 5A" }, bk, locale: "id", murid: 30 }, ""), "plant not caught: a cell drawing the roster size reads the same for 1 and 30");
+      return c.verdict("renders the real class cell of /pimpinan «Per kelas» (the rendered markup of src/components/pimpinan/KelasBukti.tsx, compiled and run in a child process) for classes of 1, 2 and 30 learners, ID and EN: the three cells are byte-identical and none says the class's size (a roster size next to a withheld result tells the cause); plant: a cell that draws the size it is given is red");
+    },
+  },
+  {
     id: "S2B-U06", requires: [],
     run: async ({ repoRoot }) => {
       const c = new Checks();

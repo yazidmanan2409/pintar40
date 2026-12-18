@@ -10150,6 +10150,11 @@
       "proves": "AR-79 S2b (Z-UX's S2B-Q2 on the class node page), selftest/s2b-blok.test.ts renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line, the educator's keeps it; and executes the one authority src/lib/peserta-kelas.ts (the leader's evidence read leaves the class participants figure out, nobody, one learner and too few alike, the school's own Murid total kept) and reads src/lib/pimpinan.ts: both reads route through it; plants: the line drawn again and either read routed round the authority are each red."
     },
     {
+      "id": "S2B-U14",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob's ruling, Sharon's S2B-J6), selftest/s2b-blok.test.ts renders the real class cell of /pimpinan «Per kelas» (the rendered markup of src/components/pimpinan/KelasBukti.tsx, compiled and run in a child process) for classes of 1, 2 and 30 learners, ID and EN: the three cells are byte-identical and none says the class's size (a roster size next to a withheld result tells the cause); plant: a cell that draws the size it is given is red."
+    },
+    {
       "id": "S2B-U06",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."

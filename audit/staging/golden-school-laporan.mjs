@@ -416,9 +416,10 @@ async function kelasDiPimpinan(p, nama) {
   await panel.locator("summary").click();
   await shot(p, nama);
   const teks = norm(await panel.innerText());
+  // RESTATED (S2b, Bob's ruling, Sharon's S2B-J6): old: the class panel says «Murid di kelas ini sekarang · N»; new: it says NO roster size (next to a withheld result it would tell the cause)
   const n = teks.match(/Murid di kelas ini sekarang · (\d+)/)?.[1];
-  if (Number(n) !== S.peserta) throw new Error(`«Murid di kelas ini sekarang» ${n}, expected ${S.peserta}`);
-  out.push(`«${KELAS}»: ${n} students now`);
+  if (n !== undefined) throw new Error(`the class panel still says the class's size («Murid di kelas ini sekarang» ${n})`);
+  out.push(`«${KELAS}»: no roster size in the leader's panel`);
   const figs = await angka(panel);
   // S2b (Q2, spec row 4): a leader's class view carries no class Murid card; the roster line above is the headcount of enrolment, not a result
   if (figs.some((f) => f.label === "Peserta")) throw new Error("the class panel draws a class Murid card (Peserta) for a leader");
