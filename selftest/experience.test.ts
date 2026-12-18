@@ -11038,10 +11038,12 @@ export const experienceTests: SelfTest[] = [
         "a refusal can reach Pimpinan's figures, so a figure there no longer means the reader may read it");
       c.expect(/const bacaSekolah = bukti\.some\(\(e\) => e\.metric_id\?\.startsWith\("institution\."\)\);/.test(pimpinan)
         // RESTATED FOR H9 (Daisy, C1): each link also says where the report was opened from (`dari`), so its way back is named
-        && /\{bacaSekolah \? \(\s*<Link className="pin-btn" href=\{`\/dekan\/ringkasan\?simpul=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\s*\{s\("pimpinan\.laporan\.sekolah"\)\}/.test(pimpinan),
+        // RESTATED, S2b (spec row 6): the destination is a row-link (old «<Link className="pin-btn" href=…>{s(…)}», new «<BarisTautan href=…>{s(…)}</BarisTautan>» in a list item); same condition, same address, same words
+        && /\{bacaSekolah \? \(\s*<li>\s*<BarisTautan href=\{`\/dekan\/ringkasan\?simpul=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\{s\("pimpinan\.laporan\.sekolah"\)\}/.test(pimpinan),
         "Pimpinan does not link the school summary exactly where the reader may read a school figure");
       c.expect(/const bacaKelas = diKelas && bukti\.some\(\(e\) => e\.metric_id\?\.startsWith\("class\."\)\);/.test(pimpinan)
-        && /\{bacaKelas \? \(\s*<Link className="pin-btn" href=\{`\/edukator\/ringkasan\?kelas=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\s*\{s\("pimpinan\.laporan\.kelas"\)\}/.test(pimpinan),
+        // RESTATED, S2b (spec row 6): as above, the class summary destination is a row-link
+        && /\{bacaKelas \? \(\s*<li>\s*<BarisTautan href=\{`\/edukator\/ringkasan\?kelas=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\{s\("pimpinan\.laporan\.kelas"\)\}/.test(pimpinan),
         "Pimpinan, standing at a class the reader may read, does not link that class's summary");
       {
         // inside a class's disclosure only when it has figures the reader may read

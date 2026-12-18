@@ -208,6 +208,23 @@ export function periksaSeksi(nama: string, src: string): string[] {
 }
 const HALAMAN_SEKSI = ["src/app/pendataan/page.tsx", "src/app/pimpinan/page.tsx"];
 
+// S2B-U03 (spec row 2): the callers of NilaiLaporan print no learner count of their own, and NilaiLaporan prints one only after its early
+// return for a leader's withheld row, so a count never stands beside a withheld figure.
+export function periksaSapuan(nilai: string, pemanggil: Record<string, string>): string[] {
+  const m: string[] = [];
+  const kode = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  const n = kode(nilai);
+  const ret = n.search(/persona === "staff" && \(tertahanTujuan \|\| tertahanAngkatan\)/);
+  const first = n.search(/\bjumlah\(/);
+  if (ret < 0) m.push("page: S2B-U03: NilaiLaporan has no early return for a leader's withheld row");
+  else if (first >= 0 && first < ret) m.push("page: S2B-U03: NilaiLaporan prints a learner count before the leader's withheld-row return");
+  for (const [f, src] of Object.entries(pemanggil)) {
+    if (/\bjumlah\(/.test(kode(src)) && /<NilaiLaporan\b/.test(kode(src))) m.push(`page: S2B-U03: ${f} draws NilaiLaporan and prints a learner count of its own`);
+  }
+  return m;
+}
+const PEMANGGIL_NILAI = ["src/components/pimpinan/AngkaTerkelola.tsx", "src/components/laporan/KomposisiSekolah.tsx", "src/components/laporan/KomposisiKelas.tsx", "src/app/pimpinan/page.tsx", "src/app/pimpinan/[simpul]/page.tsx"];
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -344,6 +361,21 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "the blue surface back", periksaKesiapan(css.replace(/(\.pin-kesiapan \{[^}]*background:\s*)var\(--surface-1\)/, "$1var(--status-info-soft)"), ringkas, mapel, sekolah), /blue/);
       tolak(c, "the note drawn twice in one component", periksaKesiapan(css, ringkas + 'pimpinan.kesiapan.catatan', mapel, sekolah), /exactly once/);
       return c.verdict("reads experience.css and the readiness components: «Kesiapan bukti» is on a neutral surface, never the blue «info» ground (blue stays a reviewer's note), its figure is set larger, and its note (pimpinan.kesiapan.catatan) is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red");
+    },
+  },
+  {
+    id: "S2B-U03", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const nilai = baca(repoRoot, "src/components/bukti/NilaiLaporan.tsx");
+      const pem = Object.fromEntries(PEMANGGIL_NILAI.map((f) => [f, baca(repoRoot, f)]));
+      const nyata = periksaSapuan(nilai, pem);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      c.expect(Object.values(pem).some((x) => /<NilaiLaporan\b/.test(x)), "no caller of NilaiLaporan was found (the sweep reads nothing)");
+      tolak(c, "a count printed before the withheld return", periksaSapuan('const a = jumlah(x);\n' + nilai, pem), /before the leader's withheld-row return/);
+      tolak(c, "no early return", periksaSapuan(nilai.replace('persona === "staff" && (tertahanTujuan || tertahanAngkatan)', "false"), pem), /no early return/);
+      tolak(c, "a caller printing its own count", periksaSapuan(nilai, { "x.tsx": "<NilaiLaporan />{jumlah(e.learners)}" }), /prints a learner count of its own/);
+      return c.verdict("reads the source of NilaiLaporan and of every page and component that draws it (Pimpinan, its branch page, the class and school reports, the managed figures): a caller prints no learner count of its own, and NilaiLaporan prints one only after its early return for a leader's withheld row, so no count stands beside a withheld figure; plants: a count printed before that return, no early return, and a caller printing its own count are each red");
     },
   },
   {
