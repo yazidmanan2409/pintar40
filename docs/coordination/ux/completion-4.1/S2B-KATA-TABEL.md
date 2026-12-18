@@ -42,7 +42,8 @@ Page rules: a withheld objective row reads «{tujuan}. Belum dapat disimpulkan.�
 ## C. Retired in S2b (no replacement unless stated)
 
 - `laporan.sekolah.ranah_tertahan.murid.satu`, `.murid.banyak`, `.kelas.satu`, `.kelas.banyak`, `.pindah.satu`, `.pindah.banyak`, and the `ranah_tertahan_semua` variants of those three (`.murid.*`, `.kelas.*`, `.pindah.*`): the block sentence above replaces them.
-- `laporan.sekolah.angkatan_belum.murid`, `.pindah`, `.kelas` (the Dekan's cohort rows; also remove from the HleEvent union): a withheld cohort row reads «{nama}. Belum dapat disimpulkan.» | «{nama}. Not enough evidence to say yet.» from `laporan.belum_dapat_disimpulkan` for every cause (18 Dec, confirmed). S2b retires 15 keys in all.
+- `laporan.sekolah.angkatan_belum.murid`, `.pindah`, `.kelas` (the Dekan's cohort rows; also remove from the HleEvent union): a withheld cohort row reads «{nama}. Belum dapat disimpulkan.» | «{nama}. Not enough evidence to say yet.» from `laporan.belum_dapat_disimpulkan` for every cause (18 Dec, confirmed). Also retired (unused after the withheld rows read the phrase alone): `laporan.sekolah.mapel_belum_ada`, `laporan.sekolah.mapel_belum_cukup`, `laporan.kisi.belum`, `pimpinan.kelas.bukti_saja`, `pimpinan.kelas.belum`. S2b retires 20 keys in all (12 ranah_tertahan, 3 angkatan_belum, 5 above).
+- Join rule for every withheld row built from a name: `sambungFrasa(name, phrase)`: trim, one space if the name ends in . ! ? or …, otherwise «. ».
 - `laporan.sekolah.ranah_tertahan_semua` (changed, count-free): ID «Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.» | EN «There are results for learning objectives, but none can be shown yet.»
 - Stay unchanged: `laporan.sekolah.ranah_tertahan.uji.satu/.banyak` and `ranah_tertahan_semua.uji.satu/.banyak` (a different state: more than one test).
 
