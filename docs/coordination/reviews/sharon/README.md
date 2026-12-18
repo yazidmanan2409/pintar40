@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-18 | **Unit 19 (PR #127, who may start a sitting; tests only): content FINAL, confidentiality PASS** @ 46512f5ed (CI 50197831510 success 01:55:15Z 19/19, 1907 passed 0 failed, U19-K00..K04 and the four plants PASS; journeys 50198290670 success 01:40:45Z; preflight:rpc exit 0 as the builder's reading; no defect in the shipped function, empty supabase diff; no blocker) | FINAL | 46512f5ed | `UNIT19-FINAL-46512f5e.md` |
 | 2026-12-18 | **PR #129 (KB refresh with the D2 update, rebuilt on main 298e23c03; replaces #124/#128): confidentiality PASS** @ aa79ada53 (one commit; five KB files; no restricted detail; one NOTE: «appears to be» for the A2A-C716 reading; CI 50196891010 success 01:38:57Z 19/19) | PASS | aa79ada53 | `PR129-KB-REFRESH-WITH-D2-CONFIDENTIALITY-aa79ada5.md` |
 | 2026-12-18 | **S2b specification: FINAL on the spec** @ b155d73d9 (one line more than d42a479ff: the plants of S2B-U08, the NOTE I asked for) | FINAL (spec) | b155d73d9 | `S2B-SPEC-READ-b155d73d.md` |
 | 2026-12-18 | **S2b specification: FINAL on the spec** @ d42a479ff (builder's amendments read: no cap; both row kinds; six callers; the reader's relation to the class as the switch, stricter form when unsure; one build condition on the dari=pimpinan case) | FINAL (spec) | d42a479ff | `S2B-SPEC-READ-d42a479f.md` |
