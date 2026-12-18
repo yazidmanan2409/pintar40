@@ -10102,7 +10102,7 @@
     {
       "id": "S2B-J02",
       "runner": "app",
-      "proves": "AR-79 S2b (Sharon's S2B-J5/J6, Bob's real-route test), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department: the class page /pimpinan/<id> of a class with nobody and of a class with one enrolled learner (two synthetic classes made by the test) are the same page text apart from the class name, and neither draws a class Murid card, a roster size or a participants count (the learner has no sitting in this fixture: the figure itself is proven by the component renders)."
+      "proves": "AR-79 S2b (Sharon's S2B-J5/J6, Bob's real-route test), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department: the class page /pimpinan/<id> of a class with nobody and of a class with one enrolled learner (two synthetic classes made by the test) are the same page text apart from the class name, and neither draws a class Murid card, a roster size or a participants count (the one-learner class has a completed official sitting made by the test, so its participants figure is ok: «Murid 1» on the old page)."
     },
     {
       "id": "S2B-U03",
@@ -10117,7 +10117,7 @@
     {
       "id": "S2B-U10",
       "runner": "static",
-      "proves": "AR-79 S2b (spec row 4, Pete's ruling on Z-UX's S2B-Q1), selftest/s2b-blok.test.ts renders the real topic grid (the rendered markup of src/components/laporan/KisiTopik.tsx, compiled and run in a child process) for a withheld class where 0, 1 and 3 learners sat, ID and EN: the three renderings are byte-identical, hold no number and say the phrase alone; and reads the source file src/app/pimpinan/page.tsx: the per-class section does not tell zero sittings from below the minimum for a leader."
+      "proves": "AR-79 S2b (spec row 4, Pete's ruling on Z-UX's S2B-Q1), selftest/s2b-blok.test.ts renders the real topic grid (the rendered markup of src/components/laporan/KisiTopik.tsx, compiled and run in a child process) for a withheld class where 0, 1 and 3 learners sat, ID and EN: the three renderings are byte-identical, hold no number and say the phrase alone; and reads the source file src/components/pimpinan/KelasBukti.tsx: the per-class cell does not tell zero sittings from below the minimum for a leader."
     },
     {
       "id": "S2B-U11",

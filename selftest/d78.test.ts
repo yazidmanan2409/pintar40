@@ -191,7 +191,8 @@ export const d78Tests: SelfTest[] = [
       c.expect(/const wajib = review\.filter\(\(r\) => r\.is_safety_critical\)\.length;/.test(hasil)
         && /wajib === 0 \? "tidak_ada" : "ok"/.test(hasil) && /review\.length === 0 \? null/.test(hasil) && /hasil\.safety\.tidak_ada/.test(hasil),
         "the chapter result can say «Semua soal penting sudah dijawab dengan tepat» over a check with no required question, or over unread items");
-      const pim = kode(baca(ctx.repoRoot, "src/app/pimpinan/page.tsx"));
+      // RESTATED, S2b: the class cell is drawn by KelasBukti (old: inline in the page)
+      const pim = kode(baca(ctx.repoRoot, "src/components/pimpinan/KelasBukti.tsx"));
       c.expect(/const ada = bk\.filter\(\(e\) => e\.status === "ok" && e\.metric_id !== "class\.participants"\);/.test(pim) && /laporan\.belum_dapat_disimpulkan/.test(pim), // RESTATED, S2b (Pete, row 4): old «pimpinan.kelas.bukti_saja» («Sudah ada yang mengerjakan; angkanya belum dapat ditampilkan»), new the phrase alone: a class with only its headcount is not «Ada angka» and says what zero sittings says
         "Pimpinan says «Ada angka» for a class whose only figure is its headcount");
       const css = baca(ctx.repoRoot, "src/app/experience.css");

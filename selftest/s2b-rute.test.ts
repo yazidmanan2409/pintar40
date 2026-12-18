@@ -94,8 +94,6 @@ export const s2bRuteTests: SelfTest[] = [
       const c = new Checks();
       // S2B-J5/J6 on the REAL route (Bob): as the head of department, /pimpinan/<a class with nobody> and /pimpinan/<a class with one enrolled learner> are the same page apart from the
       // class name, and neither draws a class Murid card, a roster size or a participants count. The two classes are made here (synthetic; org_nodes cannot be deleted so a rerun reuses them).
-      // LIMIT, said plainly: a class with ONE learner who has SAT needs a whole sitting; this fixture enrols the learner and has no sitting, so it proves the roster and the Murid card, and the
-      // component renders (S2B-U05d, U05f, U14) prove the figure itself.
       const inst = psql("select id from public.institutions where name = 'Sekolah Sintetis Siklus'");
       const A = "Kelas Uji Kosong (S2B-J02)", B = "Kelas Uji Satu (S2B-J02)";
       if (!c.expect(/^[0-9a-f-]{36}$/.test(inst), `the fixture school is missing: ${inst}`)) return c.verdict("");
@@ -114,6 +112,24 @@ export const s2bRuteTests: SelfTest[] = [
       psql(`insert into public.memberships (enrollment_id, node_id, academic_period_id)
         select e.id, ${lit(b)}, e.academic_period_id from public.enrollments e where e.institution_id = ${lit(inst)} and e.status = 'ACTIVE'
           and not exists (select 1 from public.memberships m where m.node_id = ${lit(b)}) order by e.created_at limit 1`);
+      // ...and that learner has a COMPLETED, OFFICIAL sitting in B (so the class's participants figure is ok, «Murid 1», not withheld): a session made by the test (created, started, submitted, finalized
+      // through the status steps the database enforces), then an evidence-class override to OFFICIAL, because the synthetic school's own evidence is SYNTHETIC. Once; sessions cannot be deleted.
+      psql(`do $$ declare sid uuid; enr uuid; per uuid; pers uuid; rel uuid; def uuid; ver int; ket uuid; begin
+        if exists (select 1 from public.assessment_sessions where class_node_id = ${lit(b)}) then return; end if;
+        select e.id, e.person_id, e.academic_period_id into enr, pers, per from public.enrollments e join public.memberships m on m.enrollment_id = e.id and m.node_id = ${lit(b)} limit 1;
+        select r.id into rel from public.plp_releases r where r.institution_id = ${lit(inst)} order by created_at limit 1;
+        select d.id, d.version into def, ver from public.assessment_definitions d where d.institution_id = ${lit(inst)} order by created_at limit 1;
+        select a.person_id into ket from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = ${lit(KADEP.identitas)};
+        insert into public.assessment_sessions (person_id, institution_id, enrollment_id, academic_period_id, class_node_id, plp_release_id, assessment_definition_id, assessment_definition_version,
+          engine_version, scoring_policy_version, evidence_channel, evidence_class, mode, status)
+        values (pers, ${lit(inst)}, enr, per, ${lit(b)}, rel, def, ver, 'pintar-engine/2', 'pintar-scoring/2', 'ONLINE', 'OFFICIAL', 'POST_TEST', 'CREATED') returning id into sid;
+        update public.assessment_sessions set status = 'IN_PROGRESS', started_at = now() where id = sid;
+        update public.assessment_sessions set status = 'SUBMITTED', submitted_at = now() where id = sid;
+        update public.assessment_sessions set status = 'FINALIZED', finalized_at = now() where id = sid;
+        insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+        select sid, ${lit(inst)}, s.evidence_class, 'OFFICIAL', 'S2B-J02 fixture: a completed sitting in the synthetic class', ket from public.assessment_sessions s where s.id = sid and s.evidence_class <> 'OFFICIAL';
+      end $$;`);
+      c.expect(psql(`select count(*) from public.official_sessions where class_node_id = ${lit(b)}`) !== "0", "the one-learner class has no completed official sitting (the fixture did not take)");
       const kadep0 = await masuk(ctx.appUrl!, KADEP, `MENGELOLA:${inst}`);
       if (!c.expect(typeof kadep0 !== "string", String(kadep0))) return c.verdict("");
       const kadep = kadep0 as Komputer;

@@ -409,7 +409,8 @@ export const retroTests: SelfTest[] = [
           "the outcome's main group's names with what PINTAR recorded, under its count; every exception is always shown"],
         // Daisy (435a2856, §1.1): what has ended, below the working list; nothing in it can be acted on
         "src/app/mengajar/[kelas]/page.tsx": "the class's ended and withdrawn assignments with when and why, under the working list; none can be acted on",
-        "src/app/pimpinan/page.tsx": "one class's evidence, a drill-down under the node's figures",
+        // RESTATED, S2b: the class cell moved from the page into KelasBukti (the disclosure is the same, its declaration moves with it)
+        "src/components/pimpinan/KelasBukti.tsx": "one class's evidence, a drill-down under the node's figures",
         // AR-C row 2 (Daisy's ARC-KATA §4; L-43, L-55): «Kesempatan sebelumnya (n)» folds a learner's earlier attempts under
         // the result in force, which stays shown in full with its «Minta membaca lagi»; nothing folded can be acted on
         "src/app/mengajar/[kelas]/murid/[orang]/page.tsx": "a learner's earlier Mastery Check attempts, under the result in force, which stays shown in full; none can be acted on",

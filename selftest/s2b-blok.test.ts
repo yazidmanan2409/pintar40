@@ -534,7 +534,7 @@ export const s2bBlokTests: SelfTest[] = [
         c.expect(/(Belum dapat disimpulkan\.|Not enough evidence to say yet\.)/.test(t), `the withheld class is not said as the phrase (${bahasa}): «${t.slice(0, 200)}»`);
       }
       // the per-class section of /pimpinan: zero sittings and below-threshold are the same cell for a leader (Pete's application of row 4)
-      const hal = baca(repoRoot, "src/app/pimpinan/page.tsx").replace(/\/\*[\s\S]*?\*\//g, "");
+      const hal = baca(repoRoot, "src/components/pimpinan/KelasBukti.tsx").replace(/\/\*[\s\S]*?\*\//g, "");
       c.expect(!/pimpinan\.kelas\.bukti_saja|pimpinan\.kelas\.belum\b/.test(hal) && /pimpinan\.kelas\.ada/.test(hal) && /laporan\.belum_dapat_disimpulkan/.test(hal),
         "the per-class section still tells «nobody sat» from «below the minimum» (pimpinan.kelas.belum / bukti_saja), or does not say the phrase");
       return c.verdict("renders the real topic grid (src/components/laporan/KisiTopik.tsx, compiled and run in a child process) for a withheld class where 0, 1 and 3 learners sat, ID and EN: the three renderings are byte-identical, hold no number, and say the phrase alone; and reads the source of /pimpinan: the «Per kelas» section does not tell zero sittings from below the minimum (the two retired status keys are not drawn), it says the phrase");
