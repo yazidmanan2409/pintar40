@@ -112,8 +112,8 @@
     },
     "db-zr1-gates": {
       "suite": "selftest.run_r1()",
-      "control_green": 3,
-      "what": "R-1 (Z-READINESS, 4.1 closure): a learner who has left, been transferred or rolled over can neither start, resume, answer nor submit by address, and the sitting ends with the enrolment"
+      "control_green": 8,
+      "what": "R-1 (Z-READINESS, 4.1 closure): a learner who has left, been transferred or rolled over can neither start, resume, answer nor submit by address, and the sitting ends with the enrolment; and (Unit 19) the start refuses another class's assignment, another school's and a suspended learner's own by the database's own words, writing no sitting"
     }
   },
   "plants": [
@@ -1286,6 +1286,30 @@
       "gate": "db-d2r-gates",
       "expect_red": "D2R-H07",
       "expect_detail": "after an integrity override, the read gives lulus false"
+    },
+    {
+      "name": "u19-1",
+      "gate": "db-zr1-gates",
+      "expect_red": "U19-K01",
+      "expect_detail": "NO_ACTIVE_MEMBERSHIP"
+    },
+    {
+      "name": "u19-2",
+      "gate": "db-zr1-gates",
+      "expect_red": "U19-K02",
+      "expect_detail": "NO_ACTIVE_ENROLMENT"
+    },
+    {
+      "name": "u19-3",
+      "gate": "db-zr1-gates",
+      "expect_red": "U19-K03",
+      "expect_detail": "PERSON_SUSPENDED"
+    },
+    {
+      "name": "u19-4",
+      "gate": "db-zr1-gates",
+      "expect_red": "U19-K04",
+      "expect_detail": "sitting(s) exist for the learner on the refused assignment"
     }
   ]
 }
