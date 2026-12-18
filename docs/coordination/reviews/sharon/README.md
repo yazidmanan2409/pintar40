@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-18 | **S2b specification: FINAL on the spec** @ 1da936e19 (row 3 gains the school summary's cohort lines: the angkatan_belum.* keys retired, the phrase alone, U05(b) and U08 extended; row 5 the full set). The BUILD (PR #133 @ f78ce5740) has BLOCKER S2B-J2 until the code follows | FINAL (spec) | 1da936e19 | `S2B-SPEC-READ-1da936e1.md` |
 | 2026-12-18 | **PR #131 (unit 19 KB update, rebuilt to my wording; replaces #130): confidentiality PASS** @ dd0a66e27 (one commit on main 5afa9f54c; five KB files; my outcome sentence verbatim; no fixture names, plant text or triggers-off detail; CI 50217559095 success 04:19:30Z 19/19) | PASS | dd0a66e27 | `PR131-UNIT19-KB-UPDATE-CONFIDENTIALITY-dd0a66e2.md` |
 | 2026-12-18 | **Unit 19 (PR #127) FINAL carried to 02065f25f** (plain merge of main 4af3a2bd; nothing outside docs/ differs from 46512f5ed; test files and floors byte-identical; CI 50209916067 success 03:12:24Z 19/19, 1907 passed 0 failed) | FINAL | 02065f25f | `UNIT19-CARRY-02065f25.md` |
 | 2026-12-18 | **Unit 19 (PR #127, who may start a sitting; tests only): content FINAL, confidentiality PASS** @ 46512f5ed (CI 50197831510 success 01:55:15Z 19/19, 1907 passed 0 failed, U19-K00..K04 and the four plants PASS; journeys 50198290670 success 01:40:45Z; preflight:rpc exit 0 as the builder's reading; no defect in the shipped function, empty supabase diff; no blocker) | FINAL | 46512f5ed | `UNIT19-FINAL-46512f5e.md` |
