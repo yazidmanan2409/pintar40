@@ -6174,8 +6174,9 @@ export const experienceTests: SelfTest[] = [
         "the readiness section took a warning ground");
       const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
       const blok = css.slice(css.indexOf(".pin-kesiapan {"));
-      c.expect(/status-info-soft/.test(blok.slice(0, 200)),
-        "the readiness ground is no longer the quiet one");
+      // RESTATED, S2b (R6; Pete's spec row 7, Daisy): old, the quiet ground was the blue «info» one (/status-info-soft/); new, a NEUTRAL surface (blue stays a reviewer's note): still no warning ground
+      c.expect(/surface-1/.test(blok.slice(0, 200)) && !/status-info|status-attention|status-blocked/.test(blok.slice(0, 200)),
+        "the readiness ground is no longer the quiet, neutral one");
 
       // 7. NO ZERO STANDS IN FOR A WITHHELD FIGURE anywhere on the surface.
       for (const f of walk(join(repoRoot, "src", "app", "pimpinan"))
