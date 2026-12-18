@@ -291,6 +291,13 @@ export function periksaSapuanImpor(berkas: Record<string, string>): string[] {
       if (KELUARGA_TERTAHAN.test(ln) && !/pemimpin/.test(jendela)) m.push(`source: S2B-U12: ${f}:${i + 1}: a leader-facing file draws a withheld-state count or cause key outside a persona gate`);
       if (/\b(kalimatJumlah|kalimatDilindungi|kalimatJumlahOrang)\(/.test(ln) && !/institution\.participants|pemimpin/.test(jendela)) m.push(`source: S2B-U12: ${f}:${i + 1}: a leader-facing file calls a count sentence outside the school's own Murid total or a persona gate`);
     });
+    // why U12 first missed the class node page (Z-UX's S2B-Q2): the class Murid card is an ELIGIBLE figure (status ok, «Murid 1») and the «N murid di kelas ini · N sudah mengerjakan …» line is the readiness
+    // population: neither is a withheld-state key, so the key families never saw them. Two structural rules close it: (c) a leader file that draws the managed figures (AngkaTerkelola) must leave the class
+    // participants figure out; (d) the class population line (PopulasiKelas) is drawn only under a persona gate.
+    if (/import[^;]*\bAngkaTerkelola\b/.test(k) && !/class\.participants/.test(k)) m.push(`source: S2B-U12: ${f}: a leader-facing file draws the managed figures but never leaves the class participants figure (the Murid card) out`);
+    baris.forEach((ln, i) => {
+      if (/<PopulasiKelas\b/.test(ln) && !/pemimpin|persona !== "staff"/.test(baris.slice(Math.max(0, i - 6), i + 1).join("\n"))) m.push(`source: S2B-U12: ${f}:${i + 1}: the class population line is drawn with no persona gate`);
+    });
   }
   return m;
 }
@@ -589,6 +596,8 @@ export const s2bBlokTests: SelfTest[] = [
       c.expect(s0.length === 0, s0.join("; "));
       tolak(c, "a withheld count key in a leader file", periksaSapuanImpor({ "src/app/pimpinan/baru/page.tsx": 'import { KisiTopik } from "@/components/laporan/KisiTopik";\nconst x = s("ketiadaan.jumlah.murid");' }), /withheld-state count or cause key/);
       tolak(c, "a count sentence in a leader file", periksaSapuanImpor({ "src/app/dekan/baru/page.tsx": 'import { KartuKetiadaan } from "@/components/bukti";\nconst x = kalimatJumlah(e, locale, "staff");' }), /count sentence/);
+      tolak(c, "a leader page drawing the managed figures with no class participants exclusion", periksaSapuanImpor({ "src/app/pimpinan/baru/page.tsx": 'import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";\nconst angka = bukti.filter((e) => e.status === "ok");' }), /never leaves the class participants figure/);
+      tolak(c, "the class population line with no persona gate", periksaSapuanImpor({ "src/components/bukti/Baru.tsx": 'import { NilaiLaporan } from "@/components/bukti";\nconst x = 1;\n<PopulasiKelas populasi={p} locale={l} />' }), /no persona gate/);
       c.expect(periksaSapuanImpor({ "src/app/mengajar/[kelas]/baru/page.tsx": 'import { KartuKetiadaan } from "@/components/bukti";\nconst x = s("ketiadaan.jumlah.murid");' }).length === 0, "the educator-only allowlist does not hold the educator's own page");
       // (a) the leader-facing set, read as source: no cause or count key
       for (const f of LAPORAN_PEMIMPIN) { const h = periksaKunciTertahan(f, baca(repoRoot, f)); c.expect(h.length === 0, h.join("; ")); }
