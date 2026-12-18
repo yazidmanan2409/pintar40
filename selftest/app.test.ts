@@ -2834,8 +2834,8 @@ export const appTests: SelfTest[] = [
       }
       return c.verdict(
         "Alpha's school administrator finds one school summary linked at the school's own INSTITUTION node and a summary for " +
-        "each active class at a CLASS node of that school; both open on the school's report, and one with no figure yet says " +
-        "what will make one appear. A head of department and a dean get Pimpinan's class-by-class section, each class " +
+        "each active class at a CLASS node of that school; both open on the school's report; the school summary with no figure yet says " +
+        "what will make one appear, and the class report read by a staff reader says the phrase alone with no such line (S2b). A head of department and a dean get Pimpinan's class-by-class section, each class " +
         "summarised as having figures, none yet, or not theirs; from Pimpinan the dean opens the school summary, which is " +
         "linked exactly when a school figure is theirs, and each readable class opens its own summary, never a page of refusals",
       );
