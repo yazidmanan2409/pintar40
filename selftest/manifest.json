@@ -10140,6 +10140,11 @@
       "proves": "AR-79 S2b (Bob; Z-UX: the focus ring of the session strip's buttons was clipped), selftest/s2b-blok.test.ts reads the file src/app/experience.css: the session strip's name (.pin-sesi-ket), which clips its overflow to truncate a long name, holds room inside the clip for the 2 px focus ring of the button it contains (padding of one space step with an equal negative margin, so nothing moves); plant: the room removed is red."
     },
     {
+      "id": "S2B-U05e",
+      "runner": "static",
+      "proves": "AR-79 S2b (Bob's ruling on DAISY-07-LAPORAN-02), selftest/s2b-blok.test.ts: the checker behind the restated DAISY-07-LAPORAN-02 (the rendered markup of the class report read by a staff reader, in selftest/app.test.ts): the leader's page says the phrase alone for a figure not yet shown and no line saying what will make a figure appear; plants: a page with that line, a page with the 2b lead and a page without the phrase are each red."
+    },
+    {
       "id": "S2B-U06",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."

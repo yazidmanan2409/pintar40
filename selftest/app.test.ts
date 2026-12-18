@@ -6,6 +6,7 @@
  * evidence forwarded from the CI workflow's own jobs.
  */
 import { pilihKonteksCookie, pintuDi, tersusun } from "./konteks-uji";
+import { periksaKelasPemimpin } from "./s2b-blok.test";
 import { tanpaIsiMateri } from "./isi-materi";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -2766,7 +2767,15 @@ export const appTests: SelfTest[] = [
         if (teks.includes(t("laporan.tak_ada_angka", "staff"))) {
           // a figure's own «Angka ini muncul setelah …», or the class report's 2b lead (KESETIAAN #11), which says it once for all
           const lead = new RegExp(t("laporan.komposisi.tertahan_sub" as HleEvent, "staff").replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(n|m|perlu)\}/g, "[0-9.]+"));
-          c.expect(muncul.some((m) => teks.includes(m)) || lead.test(teks), `${jalan} has no figure yet and does not say what will make one appear`);
+          // RESTATED, S2b (Bob's ruling; owner's rule: a leader's withheld figure is the phrase alone, the three states byte-identical). OLD: every report with no figure yet says what will make one appear
+          // (an «Angka ini muncul setelah …» line or the 2b lead). NEW: that holds for the school summary; the CLASS report read by this staff reader says the phrase alone and NO such line (it would tell
+          // nobody-sat from some-sat); the educator's own class report keeps the line (S2B-U05). WHY: R-priv-1 / row 4.
+          if (jalan.startsWith("/edukator/ringkasan")) {
+            const salah = periksaKelasPemimpin(jalan, teks, muncul, lead, t("laporan.belum_dapat_disimpulkan" as HleEvent, "staff"), true);
+            c.expect(salah.length === 0, salah.join("; "));
+          } else {
+            c.expect(muncul.some((m) => teks.includes(m)) || lead.test(teks), `${jalan} has no figure yet and does not say what will make one appear`);
+          }
         }
       }
       for (const [peran, orang] of [["HEAD_OF_DEPARTMENT", PERSONA.alphaHod], ["DEAN", PERSONA.dean]] as const) {

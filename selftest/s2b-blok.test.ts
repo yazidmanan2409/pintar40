@@ -295,6 +295,15 @@ export function periksaSapuanImpor(berkas: Record<string, string>): string[] {
   return m;
 }
 
+// DAISY-07-LAPORAN-02, restated (Bob's ruling): the class report read by a staff reader says the phrase alone for a figure not yet shown, and no «what will make a figure appear» line (the line would
+// tell nobody-sat from some-sat); only the educator's own class report keeps that line.
+export function periksaKelasPemimpin(jalan: string, teks: string, muncul: readonly string[], lead: RegExp, frasa: string, adaTakAdaAngka: boolean): string[] {
+  const m: string[] = [];
+  if (muncul.some((x) => teks.includes(x)) || lead.test(teks)) m.push(`page: S2B-U05e: ${jalan}: a leader's class report says what will make a figure appear (it tells the states apart)`);
+  if (adaTakAdaAngka && !teks.includes(frasa)) m.push(`page: S2B-U05e: ${jalan}: a leader's class report with no figure yet does not say the phrase`);
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -641,6 +650,20 @@ export const s2bBlokTests: SelfTest[] = [
       c.expect(nyata.length === 0, nyata.join("; "));
       tolak(c, "the room for the ring removed", periksaCincin(css.replace(/(\n\.pin-sesi-ket \{[^}]*?)\s*padding:[^;]*;/, "$1")), /focus ring/);
       return c.verdict("reads the file src/app/experience.css: the session strip's name (.pin-sesi-ket), which clips its overflow to truncate a long name, holds room inside the clip for the 2 px focus ring of the button it contains (padding of one space step with an equal negative margin, so nothing moves); plant: the room removed is red");
+    },
+  },
+  {
+    id: "S2B-U05e", requires: [],
+    run: async () => {
+      const c = new Checks();
+      const muncul = ["Angka ini muncul setelah murid menyelesaikan asesmen pertamanya."];
+      const lead = /Sudah ada hasil untuk [0-9.]+ topik/;
+      const frasa = "Belum dapat disimpulkan.";
+      c.expect(periksaKelasPemimpin("x", `Murid ${frasa}`, muncul, lead, frasa, true).length === 0, "the checker flags a leader's class report that holds the phrase alone");
+      tolak(c, "a leader page with the «will appear» line", periksaKelasPemimpin("x", `Murid ${frasa} ${muncul[0]}`, muncul, lead, frasa, true), /says what will make a figure appear/);
+      tolak(c, "a leader page with the 2b lead", periksaKelasPemimpin("x", `${frasa} Sudah ada hasil untuk 1 topik, tetapi`, muncul, lead, frasa, true), /says what will make a figure appear/);
+      tolak(c, "a leader page without the phrase", periksaKelasPemimpin("x", "Murid belum ada", muncul, lead, frasa, true), /does not say the phrase/);
+      return c.verdict("the checker behind the restated DAISY-07-LAPORAN-02 (the rendered markup of the class report read by a staff reader, in selftest/app.test.ts): the leader's page says the phrase alone for a figure not yet shown and no line saying what will make a figure appear; plants: a page with that line, a page with the 2b lead and a page without the phrase are each red");
     },
   },
   {
