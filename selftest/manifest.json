@@ -5998,7 +5998,7 @@
     {
       "id": "LAPORAN-SEKOLAH-02",
       "runner": "static",
-      "proves": "KESETIAAN #18, selftest/b5a.test.ts, rendered src/components/laporan/KomposisiSekolah.tsx and the source of the page and lib: «Kesiapan bukti» per subject says «n dari m kelas cukup untuk ditafsirkan» over every class the subject is assigned to, and the classes not yet by how far («belum ada»; «sudah ada, belum cukup (4 dari 5 murid)»), lettered and named; an unread answer falls back to the readiness by figure; Ringkasan Sekolah asks kesiapan_kelas_per_mapel for its node."
+      "proves": "KESETIAAN #18, selftest/b5a.test.ts, rendered src/components/laporan/KomposisiSekolah.tsx and the source of the page and lib: «Kesiapan bukti» per subject says «n dari m kelas cukup untuk ditafsirkan» over every class the subject is assigned to, and the classes not yet named with the phrase alone (S2b: «Kelas 7E. Belum dapat disimpulkan.», no count, none and some alike)), lettered and named; an unread answer falls back to the readiness by figure; Ringkasan Sekolah asks kesiapan_kelas_per_mapel for its node."
     },
     {
       "id": "AKTIVASI-KECUALI-01",
