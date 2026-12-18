@@ -335,7 +335,7 @@ await step("P7", "what waits on the school's Konfigurasi (UX-33); stuck sends on
   await shot(A, "menunggu");
   if (nImpor + nAkun > 0) {
     harus(rec, ada, `«Yang menunggu» is shown (${nImpor} import(s), ${nAkun} person(s) waiting)`);
-    if (ada && nAkun > 0) harus(rec, (await blok.locator('[data-menunggu-jenis="akun"] a[href="/aktivasi"]').count()) === 1, "the account count opens Aktivasi");
+    if (ada && nAkun > 0) harus(rec, (await blok.locator('[data-menunggu-jenis="akun"] a.pin-baris-tautan-tautan[href="/aktivasi"]').count()) === 1, "the account count opens Aktivasi");
   } else {
     rec.catatan.push(`nothing waits for an import or an account (Studio counts may still show): block ${ada ? "shown" : "not shown"}`);
   }

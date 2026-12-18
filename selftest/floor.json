@@ -2,14 +2,14 @@
   "floor": {
     "app": 138,
     "db": 536,
-    "static": 1224
+    "static": 1233
   },
   "other": {
     "plants": 199,
     "redcase": 36,
     "selftest-db": 187,
-    "browser-checks": 6,
-    "browser-plants": 6
+    "browser-checks": 7,
+    "browser-plants": 7
   },
   "removed": []
 }

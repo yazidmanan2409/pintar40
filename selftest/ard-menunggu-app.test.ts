@@ -5,7 +5,7 @@
  *            (menunggu.guru.ulang never existed in the table; mengajar.layak.kosong and pimpinan.menunggu.nihil are retired,
  *            the empty line is menunggu.kosong alone).
  *   ARD-A02  src/lib/menunggu.ts, executed: the reading is parsed defensively (an unknown kind, a zero or a non-number is
- *            dropped), the sentence fills {n} and says «1 student» in English, the empty line is claimed only for a reading
+ *            dropped), the sentence fills {n} and, in English, says the number after its label («Students asking to continue: 1»), the empty line is claimed only for a reading
  *            that succeeded and held nothing (a failed reading says nothing, never «nothing waits»), the kinds a surface
  *            draws are filtered by kind, the sum counts every kind. Plant: a parser that keeps a zero row.
  *   ARD-A03  the block, rendered: the heading element is exactly «Menunggu Anda»; the hook data-menunggu-anda; each row
@@ -53,12 +53,13 @@ const kata = (k: string, locale: "id" | "en", persona: "learner" | "educator" | 
 const PERSIS: Record<string, [string, string]> = {
   "menunggu.judul": ["Menunggu Anda", "Waiting for you"],
   "menunggu.kosong": ["Tidak ada yang menunggu keputusan Anda.", "Nothing is waiting on your decision."],
-  "menunggu.guru.lepas": ["{n} pengerjaan ditahan, menunggu keputusan Anda", "{n} held sittings waiting for your decision"],
-  "menunggu.guru.lanjut": ["{n} murid meminta izin melanjutkan", "{n} students asking to continue"],
-  "menunggu.pimpinan.keputusan": ["{n} keputusan pimpinan menunggu Anda", "{n} management decisions waiting for you"],
-  "menunggu.pimpinan.ulang": ["{n} permintaan kesempatan tambahan menunggu persetujuan Anda", "{n} requests for an extra attempt waiting for your approval"],
-  "menunggu.koreksi": ["{n} perbaikan kunci menunggu konfirmasi Anda", "{n} key corrections waiting for your confirmation"],
-  "menunggu.integritas": ["{n} catatan integritas menunggu tinjauan Anda", "{n} integrity notes waiting for your review"],
+  "menunggu.guru.lepas": ["{n} pengerjaan ditahan, menunggu keputusan Anda", "Held sittings waiting for your decision: {n}"],
+  "menunggu.guru.lanjut": ["{n} murid meminta izin melanjutkan", "Students asking to continue: {n}"],
+  // RESTATED, D2 (Daisy, 17 Dec, BLOK-DAISY §G): the English reads agreement-free, the number after its label. Old: «{n} management decisions waiting for you». The Indonesian is unchanged.
+  "menunggu.pimpinan.keputusan": ["{n} keputusan pimpinan menunggu Anda", "Management decisions waiting for you: {n}"],
+  "menunggu.pimpinan.ulang": ["{n} permintaan kesempatan tambahan menunggu persetujuan Anda", "Requests for an extra attempt waiting for your approval: {n}"],
+  "menunggu.koreksi": ["{n} perbaikan kunci menunggu konfirmasi Anda", "Key corrections waiting for your confirmation: {n}"],
+  "menunggu.integritas": ["{n} catatan integritas menunggu tinjauan Anda", "Integrity notes waiting for your review: {n}"],
   "studio.state.explain.ACTION_REQUIRED": ["Langkah berikutnya, «{langkah}», menunggu Anda.", "The next step, «{langkah}», is waiting for you."],
   "mengajar.berjalan.dibuka": ["dibuka {tanggal}", "opened {tanggal}"],
   "mengajar.berjalan.ditutup": ["jadwal ditutup {tanggal}", "the schedule closes {tanggal}"],
@@ -121,11 +122,12 @@ export const ardMenungguAppTests: SelfTest[] = [
       const s = (k: string) => kata(k, "id");
       c.expect(kalimat({ jenis: "lanjut", n: 2, tertua: null, lingkup: null }, s, "id") === "2 murid meminta izin melanjutkan", "the sentence fills {n}");
       const e = (k: string) => kata(k, "en");
-      c.expect(kalimat({ jenis: "lanjut", n: 1, tertua: null, lingkup: null }, e, "en") === "1 student asking to continue", "English counts its noun: «1 student»");
-      c.expect(kalimat({ jenis: "koreksi", n: 1, tertua: null, lingkup: null }, e, "en") === "1 key correction waiting for your confirmation", "«1 key correction»");
-      c.expect(kalimat({ jenis: "integritas", n: 1, tertua: null, lingkup: null }, e, "en") === "1 integrity note waiting for your review", "«1 integrity note»");
-      c.expect(kalimat({ jenis: "lepas", n: 1, tertua: null, lingkup: null }, e, "en") === "1 held sitting waiting for your decision", "«1 held sitting»");
-      c.expect(kalimat({ jenis: "ulang", n: 1, tertua: null, lingkup: null }, e, "en") === "1 request for an extra attempt waiting for your approval", "«1 request»");
+      c.expect(kalimat({ jenis: "lanjut", n: 1, tertua: null, lingkup: null }, e, "en") === "Students asking to continue: 1", "English reads label then number: «Students asking to continue: 1»");
+      // RESTATED, D2 (Daisy 21:53Z): the English of the six existing row keys reads agreement-free. Old: «1 key correction waiting for your confirmation», «1 integrity note waiting for your review», «1 held sitting waiting for your decision», «1 request for an extra attempt waiting for your approval». New: label, colon, number.
+      c.expect(kalimat({ jenis: "koreksi", n: 1, tertua: null, lingkup: null }, e, "en") === "Key corrections waiting for your confirmation: 1", "«Key corrections …: 1»");
+      c.expect(kalimat({ jenis: "integritas", n: 1, tertua: null, lingkup: null }, e, "en") === "Integrity notes waiting for your review: 1", "«Integrity notes …: 1»");
+      c.expect(kalimat({ jenis: "lepas", n: 1, tertua: null, lingkup: null }, e, "en") === "Held sittings waiting for your decision: 1", "«Held sittings …: 1»");
+      c.expect(kalimat({ jenis: "ulang", n: 1, tertua: null, lingkup: null }, e, "en") === "Requests for an extra attempt waiting for your approval: 1", "«Requests …: 1»");
       c.expect(garisKosong([]) === true && garisKosong(null) === false, "the empty line is claimed for a reading that held nothing, never for one that failed");
       c.expect(garisKosong(baris) === false, "and never while anything waits");
       c.expect(garisKosong(baris, ["koreksi"]) === true && garisKosong(baris, ["lanjut"]) === false, "a surface that draws some kinds is empty when those are");
@@ -175,7 +177,7 @@ export const ardMenungguAppTests: SelfTest[] = [
         c.expect(/data-menunggu-jenis="lanjut"[^>]*data-n="2"|data-n="2"[^>]*data-menunggu-jenis="lanjut"/.test(id) && id.includes("2 murid meminta izin melanjutkan"), "the lanjut row: kind, n and the words say 2");
         c.expect(/data-menunggu-jenis="ulang"[^>]*data-n="1"|data-n="1"[^>]*data-menunggu-jenis="ulang"/.test(id) && id.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"), "the ulang row: 1");
         c.expect(!id.includes("SD Rahasia Lingkup") && !id.includes("2026-12-01") && !/tertua|lingkup/i.test(id), "the oldest-wait and the school label are never drawn");
-        c.expect(/<h2[^>]*>Waiting for you<\/h2>/.test(en) && en.includes("1 key correction waiting for your confirmation"), "English: heading and «1 key correction»");
+        c.expect(/<h2[^>]*>Waiting for you<\/h2>/.test(en) && en.includes("Key corrections waiting for your confirmation: 1"), "English: heading and «Key corrections waiting for your confirmation: 1»");
         c.expect(!/data-menunggu-anda/.test(r.kosong) && teks(r.kosong).includes("Tidak ada yang menunggu keputusan Anda.") && !/hari ini/.test(r.kosong), "an empty reading: no block, exactly the empty line (no «hari ini»)");
         c.expect(r.gagal === "", `a failed reading draws nothing at all, not «nothing waits»: ${r.gagal}`);
         c.expect(r.saring.includes("data-menunggu-jenis=\"koreksi\"") && !r.saring.includes("data-menunggu-jenis=\"lanjut\""), "a surface that names its kinds draws those only");
@@ -209,7 +211,8 @@ export const ardMenungguAppTests: SelfTest[] = [
       }
       c.expect(!hal.mengajar.includes("mengajar.layak.kosong"), "/mengajar: the card's own empty line is retired");
       c.expect(!hal.pimpinan.includes("pimpinan.menunggu.nihil") && !hal.pimpinan.includes('data-menunggu-jenis="kesempatan"'), "/pimpinan: no separate «nihil» and no separate kesempatan line");
-      c.expect(/jumlah\(\s*tungguAnda/.test(hal.pimpinan), "/pimpinan: the count line is the reading's sum");
+      // RESTATED, D2-W1 (Pete, Daisy; Z-UX): old: «/pimpinan: the count line is the reading's sum». The card is the headline, so the page draws no second count sentence above it (it printed the same sentence twice and called every kind a decision). New: no sum, no count line.
+      c.expect(!/jumlah\(/.test(hal.pimpinan) && !/menunggu\.pimpinan\.keputusan/.test(hal.pimpinan), "/pimpinan: no count line above the card (the card is the headline)");
       c.expect(!/antre\.length\s*===\s*1[\s\S]{0,40}pimpinan\.menunggu\.satu/.test(hal.pimpinan), "/pimpinan: the count line is not decided from its own queue's length");
       c.expect(/tak_ada_tugas/.test(hal.studio) && /garisKosong\(/.test(hal.studio), "Studio home: the empty line is guarded by the reading (garisKosong)");
       c.expect(/garisKosong\(/.test(hal.tinjau) && /antre\.length\s*===\s*0/.test(hal.tinjau), "/studio/tinjau: «Tidak ada yang menunggu tinjauan Anda» only when no correction waits (the reading) and none is listed");
@@ -341,9 +344,10 @@ export const ardMenungguAppTests: SelfTest[] = [
       const src = sumber(repoRoot, "src/app/pimpinan/page.tsx");
       const bare = (src.match(/jumlah\(tungguAnda\)/g) ?? []).length;
       c.expect(bare === 0, `/pimpinan sums every kind in ${bare} place(s): the headline and the block must read the same kinds`);
-      c.expect((src.match(/jumlah\(tungguAnda, JENIS_PIMPINAN\)/g) ?? []).length >= 1, "/pimpinan's headline does not sum JENIS_PIMPINAN");
+      // RESTATED, D2-W1: old: «/pimpinan's headline sums JENIS_PIMPINAN» (at least one place). New: the page sums nowhere (no headline); the block still draws JENIS_PIMPINAN.
+      c.expect((src.match(/jumlah\(/g) ?? []).length === 0, "/pimpinan still sums a count above the card (D2-W1: the card is the headline)");
       c.expect(/<MenungguAnda\b[^>]*jenis=\{JENIS_PIMPINAN\}/.test(src), "/pimpinan's block does not draw JENIS_PIMPINAN");
-      return c.verdict("the /pimpinan headline and its block read one list of kinds: a held sitting or a continue request never raises the headline above the lines drawn");
+      return c.verdict("the /pimpinan block draws one list of kinds (a held sitting or a continue request never appears), and since D2-W1 the page carries no second count above it");
     },
   },
   {
@@ -494,22 +498,24 @@ export const ardMenungguAppTests: SelfTest[] = [
       if (c.expect(anak.status === 0, `the block could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
         const li = (jenis: string) => (r.tertaut.match(new RegExp(`<li[^>]*data-menunggu-jenis="${jenis}"[^>]*>[\\s\\S]*?</li>`)) ?? [""])[0];
         const lanjut = li("lanjut"), ulang = li("ulang");
-        c.expect(/^<li[^>]*><a [^>]*href="\/mengajar#berjalan"[^>]*><span class="pin-menunggu-kata">2 murid meminta izin melanjutkan<\/span><\/a><\/li>$/.test(lanjut),
-          `a row with a route is one link whose text is the row's sentence and nothing else: ${lanjut}`);
+        // RESTATED, D2: the row is D1's row-link (BarisTautan). Old: <a><span class="pin-menunggu-kata">sentence</span></a>. New: the same one link whose
+        // text is the sentence, plus the row-link's own two hidden marks (the chevron svg and TandaTautan's dot, both aria-hidden). Why: D2 makes the card's rows the one primitive.
+        c.expect(/^<li[^>]*><a class="pin-baris-tautan pin-baris-tautan-tautan" href="\/mengajar#berjalan"><span class="pin-baris-tautan-isi">2 murid meminta izin melanjutkan<\/span><svg [^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span aria-hidden="true" class="pin-tanda-tautan"><\/span><\/a><\/li>$/.test(lanjut),
+          `a row with a route is one link whose text is the row's sentence and nothing else visible to a reader (the chevron and the dot are hidden): ${lanjut}`);
         c.expect((lanjut.match(/<a\b/g) ?? []).length === 1, "a row is one link, not a sentence and a second link");
-        c.expect(/class="[^"]*\bpin-menunggu-tautan\b/.test(lanjut), "the linked row carries the class that draws the chevron and the 44 px target");
-        c.expect(!/<a\b/.test(ulang) && !/pin-menunggu-tautan/.test(ulang) && ulang.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"),
+        c.expect(/class="[^"]*\bpin-baris-tautan-tautan\b/.test(lanjut), "the linked row carries the row-link's class (the chevron and the 44 px target)");
+        c.expect(!/<a\b/.test(ulang) && !/pin-baris-tautan-tautan/.test(ulang) && !/<svg/.test(ulang) && ulang.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"),
           `a row that cannot be opened is plain text with no link look: ${ulang}`);
         c.expect(!/>Buka<|siklus\.buka/i.test(r.tertaut), "no bare «Buka» stands in for the sentence");
       }
+      // RESTATED, D2: the stylesheet of the row is D1's (src/app/globals.css, .pin-baris-tautan, tokens only; D1-U02 and D1-T01 hold its sizes and contrast); the card adds
+      // its hairline and the underlined sentence in experience.css. Old: a.pin-menunggu-tautan in experience.css (44 px, a «›» content with no alternative text, .pin-menunggu-kata underlined).
       const css = kode(readFileSync(join(repoRoot, "src/app/experience.css"), "utf8"));
-      const aturan = (css.match(/(?:^|\})\s*a\.pin-menunggu-tautan\s*\{[^}]*\}/m) ?? [""])[0];
-      c.expect(/min-height:\s*44px/.test(aturan), "the linked row is at least 44 px tall (a.pin-menunggu-tautan)");
-      c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["'][›>]/.test(css), "the chevron is drawn at the end of the row (a.pin-menunggu-tautan::after)");
-      // Daisy 02:59Z/03:00Z: the glyph is not read out (empty alternative text), the sentence is underlined so the row is not a link
-      // by colour alone (WCAG 1.4.1), and the anchor leaves the heading clear of the sticky header
-      c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["']›["']\s*\/\s*["']["']/.test(css), "the chevron has no alternative text (content: \"›\" / \"\"), so a screen reader announces it");
-      c.expect(/\.pin-menunggu-kata\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
+      const dasar = kode(readFileSync(join(repoRoot, "src/app/globals.css"), "utf8"));
+      c.expect(/\.pin-baris-tautan\s*\{[^}]*min-height:\s*var\(--control-md\)/.test(dasar) && /--control-md:\s*44px/.test(dasar), "the linked row is at least 44 px tall (.pin-baris-tautan, min-height var(--control-md) = 44px)");
+      c.expect(/aria-hidden="true"/.test(r.tertaut ?? "") && (/<svg[^>]*aria-hidden="true"/.test(r.tertaut ?? "")), "the chevron is a drawn mark hidden from assistive technology (svg aria-hidden), so a screen reader does not announce it");
+      // Daisy 02:59Z/03:00Z: the sentence is underlined so the row is not a link by colour alone (WCAG 1.4.1), and the anchor leaves the heading clear of the sticky header
+      c.expect(/\[data-menunggu-anda\]\s*\.pin-baris-tautan-tautan\s*\.pin-baris-tautan-isi\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
       c.expect(/#berjalan\s*\{[^}]*scroll-margin-top/.test(css), "#berjalan has no scroll-margin-top: the heading lands under the sticky header");
       // Z-UX 05:26Z (red on 608d9389): at 320 px the sticky header wraps to two lines and is taller than the one-line margin, so the
       // heading landed 11 px under it. #berjalan carries the same pair of rules as .pin-koleksi: the bar plus a gap below 1024 px
@@ -529,10 +535,10 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(/\.pin-list\s*\{[^}]*overflow:\s*hidden/.test(css), "premise: .pin-list still clips, which is why the ring must be drawn inside the row");
       c.expect(/\.pin-row:focus-visible\s*\{[^}]*outline:\s*var\(--border-focus\)\s+solid\s+var\(--pintar-primary\)[^}]*outline-offset:\s*-2px/.test(css),
         ".pin-row has no focus-visible rule drawn inside the row (outline-offset -2px): the ring is clipped to a hairline by .pin-list");
-      c.expect(/a\.pin-menunggu-tautan:focus-visible\s*\{[^}]*outline/.test(css), "the focus ring shows on the linked row (a.pin-menunggu-tautan:focus-visible)");
-      c.expect(/a\.pin-menunggu-tautan\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css) || /a\.pin-menunggu-tautan\s*\{[^}]*min-width:\s*0/.test(css), "the linked row wraps rather than overflows at 320 px");
-      // plant: a chevron drawn by a second element beside the sentence would make two things to tab to or read
-      c.expect(!/<svg|<img/.test(r.tertaut ?? ""), "plant: a drawn icon inside the row");
+      c.expect(/\.pin-baris-tautan-tautan:focus-visible\s*\{[^}]*outline-offset/.test(dasar), "the focus ring shows on the linked row, drawn inside it (.pin-baris-tautan-tautan:focus-visible)");
+      c.expect(/\.pin-baris-tautan-isi\s*\{[^}]*overflow-wrap:\s*anywhere/.test(dasar) && /\.pin-baris-tautan-isi\s*\{[^}]*min-width:\s*0/.test(dasar), "the linked row wraps rather than overflows at 320 px");
+      // plant (restated): the only drawn mark in a linked row is its ONE chevron; a second icon beside the sentence would make two things to read
+      c.expect((((r.tertaut ?? "").match(/<svg/g) ?? []).length) === 1, "plant: a second drawn icon inside the card");
       return c.verdict("the linked row rendered: one link, the sentence as its text, a chevron and a 44 px target in the stylesheet, a visible focus ring; a row with no route is plain text");
     },
   },
@@ -653,7 +659,7 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(/margin-bottom:\s*var\(--space-7\)/.test(blok), `the block has the one gap after it (the class page's block touched the stat row): ${blok}`);
       c.expect(/\.pin-studio-halaman\s*>\s*\[data-menunggu-anda\]\s*\{[^}]*margin-bottom:\s*0/.test(css), "inside the Studio's own spaced column the block adds no second gap");
       const pim = sumber(repoRoot, "src/app/pimpinan/page.tsx");
-      c.expect(/<MenungguAnda\b[^>]*\btanpaJudul\b/.test(pim.replace(/\s+/g, " ")), "/pimpinan draws the block without its label (the count line above already says «menunggu Anda»)");
+      c.expect(/<MenungguAnda\b[^>]*\btanpaJudul\b/.test(pim.replace(/\s+/g, " ")), "/pimpinan draws the block without its label (the section's own heading above it already says «menunggu Anda»)");
       c.expect(/tertib\.length\s*>\s*0\s*\?\s*\(?\s*<p className="pin-mm">\{s\("pimpinan\.memutuskan"\)\}<\/p>/.test(pim),
         "«PINTAR mengusulkan, manusia memutuskan.» is not guarded by the decision cards being drawn (it stood under a retake request and a key correction)");
       const tin = sumber(repoRoot, "src/app/studio/tinjau/page.tsx");

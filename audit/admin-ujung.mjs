@@ -348,10 +348,12 @@ await step("B4-W8", "alpha's admin sees «Yang menunggu» on Konfigurasi with a 
   const blok = A.locator("[data-menunggu]");
   await blok.waitFor({ timeout: SLOW });
   await shot(A, rec, "menunggu");
-  const akun = blok.locator('[data-menunggu-jenis="akun"] a');
-  harus(rec, (await akun.count()) === 1 && Number(norm(await akun.locator(".pin-num").innerText())) >= 1, "a count of people waiting for an account is shown");
+  // D2: the row is the decision card's row-link (the one link of the row; its count is the row's data-n, the sentence says the same number)
+  const baris = blok.locator('[data-menunggu-jenis="akun"]');
+  const akun = baris.locator("a.pin-baris-tautan-tautan");
+  const total = Number(await baris.getAttribute("data-n"));
+  harus(rec, (await akun.count()) === 1 && total >= 1 && norm(await akun.innerText()).includes(String(total)), "a count of people waiting for an account is shown");
   // D-195(2), CONTOH LAPORAN 7-admin: under the count, each reason with its remedy, and the reasons add up to it
-  const total = Number(norm(await akun.locator(".pin-num").innerText()));
   const alasan = await blok.locator('[data-menunggu-jenis="akun"] [data-alasan]').evaluateAll((li) => li.map((x) => ({ k: x.getAttribute("data-alasan"), n: Number((x.querySelector(".pin-num")?.textContent ?? "").replace(/\D/g, "")) })));
   harus(rec, alasan.length >= 1 && alasan.every((x) => x.k === "kartu" || x.k === "email") && alasan.reduce((a, x) => a + x.n, 0) === total,
     `the reasons under the count add up to it (${total}: ${alasan.map((x) => `${x.k} ${x.n}`).join(", ") || "none"})`);
