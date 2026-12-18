@@ -11,7 +11,7 @@ import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import RingkasKesiapan from "@/components/pimpinan/RingkasKesiapan";
 import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
-import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
+import { BarisLingkup, BelumDapat, KartuKetiadaan, tertahanBelumCukup } from "@/components/bukti";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { supabaseServer } from "@/lib/supabase/server";
 import { isi } from "@/lib/isi";
@@ -108,7 +108,9 @@ export default async function SimpulPimpinan({
                   ))}
                 </div>
               ) : null}
-              {absen.map((e, i) => (
+              {/* S2b (spec row 3): withheld for too few: one neutral sentence for the block, each figure its name and the one phrase, no count */}
+              <BelumDapat entries={absen.filter((e) => e.metric_id !== "institution.participants")} locale={locale} persona="staff" />
+              {absen.filter((e) => e.metric_id === "institution.participants" || !tertahanBelumCukup(e)).map((e, i) => (
                 <KartuKetiadaan
                   key={e.metric_id ?? `absen-${i}`}
                   entry={e}

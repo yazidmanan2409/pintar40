@@ -110,6 +110,44 @@ export function periksaTertahan(html: string, jenis: "kompetensi" | "angkatan"):
   return m;
 }
 
+const BELUM = "src/components/bukti/BelumDapat.tsx";
+const BLOK_ID = "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.";
+const BLOK_EN = "Figures are not shown here so that the result of a smaller part cannot be worked out from them.";
+/** the leader's figures withheld for too few: three of them, each with its own counts (which must never be drawn) */
+const KURANG = [
+  { status: "below_minimum", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", have: 3, needed: 5 },
+  { status: "below_minimum", metric_id: "class.participants", label_key: "metrik.peserta.label", have: 1, needed: 5 },
+  { status: "below_minimum", metric_id: "class.topic_mastery", label_key: "metrik.topik.label", have: 4, needed: 5 },
+];
+
+export function periksaBlok(html: string, bahasa: "id" | "en", n: number): string[] {
+  const m: string[] = [];
+  const kalimat = bahasa === "id" ? BLOK_ID : BLOK_EN;
+  const teks = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  if (n === 0) { if (html !== "") m.push("block: S2B-U04: no withheld figure draws something"); return m; }
+  if (teks.split(kalimat).length !== 2) m.push(`block: S2B-U04: the block sentence is not drawn exactly once (${bahasa})`);
+  if (!/data-blok-kalimat/.test(html)) m.push("block: S2B-U04: the sentence lacks its hook (data-blok-kalimat)");
+  const li = html.match(/<li\b[\s\S]*?<\/li>/g) ?? [];
+  if (li.length !== n) m.push(`block: S2B-U04: ${li.length} rows for ${n} withheld figures`);
+  if (html.indexOf("data-blok-kalimat") > html.indexOf("<li")) m.push("block: S2B-U04: the sentence does not come directly after the heading, before the rows");
+  const frasa = bahasa === "id" ? "Belum dapat disimpulkan." : "Not enough evidence to say yet.";
+  for (const x of li) { const t = x.replace(/<[^>]+>/g, "").trim(); if (!t.endsWith(`. ${frasa}`) || /\d/.test(t) || !/data-belum-dapat/.test(x)) m.push(`block: S2B-U04: a row is not «{name}. ${frasa}» with no digit and its hook: «${t}»`); }
+  if (/\d/.test(teks)) m.push(`block: S2B-U04: a digit is drawn in the block: «${teks.slice(0, 160)}»`);
+  if (/pindah|moved|kelas|class|murid|student/i.test(kalimat) !== false) m.push("block: S2B-U04: the sentence names a cause, a class or a learner");
+  return m;
+}
+
+const HALAMAN_PEMIMPIN = ["src/app/pimpinan/page.tsx", "src/app/pimpinan/[simpul]/page.tsx"];
+
+/** every leader page draws its withheld-for-too-few figures through the one block and leaves the other absence cards as cards */
+export function periksaHalaman(nama: string, src: string): string[] {
+  const m: string[] = [];
+  if (!/<BelumDapat\b/.test(src)) m.push(`page: S2B-U04b: ${nama} does not draw its withheld figures through BelumDapat`);
+  if (!/!tertahanBelumCukup\(e\)/.test(src)) m.push(`page: S2B-U04b: ${nama} still draws a «not enough yet» card beside the block (the sentence would repeat)`);
+  if (/\.map\(\(e, i\) => \(\s*<KartuKetiadaan/.test(src.replace(/\s+/g, " ").replace(/\{absen\.filter[^}]*\}\)/g, "")) && !/tertahanBelumCukup/.test(src)) m.push(`page: S2B-U04b: ${nama} draws every absence as a card`);
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -168,6 +206,36 @@ export const s2bBlokTests: SelfTest[] = [
       const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/bukti/').replace('persona === "staff" && (tertahanTujuan', 'false && (tertahanTujuan'); if (!y.includes("false && (tertahanTujuan")) throw new Error("PLANT_MISSED: the leader's withheld branch was not found"); return y; } }, NILAI);
       tolak(c, "a withheld row printing its count again", periksaTertahan(lama({ entry: campur("kompetensi"), locale: "id", persona: "staff", tempat }, ""), "kompetensi"), /reads|digit|hooks/);
       return c.verdict("renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader reader with one objective with a figure and one withheld, and one cohort row with a figure and one withheld: each withheld row reads exactly «{name}. Belum dapat disimpulkan.» with no digit and carries its hooks (data-baris-tujuan, data-belum-dapat), the row with a figure keeps it; the educator's own row keeps her learners; plant: the withheld row printing its count again is red");
+    },
+  },
+  {
+    id: "S2B-U04", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const render = muat(repoRoot, {}, BELUM);
+      for (const bahasa of ["id", "en"] as const) {
+        const h = periksaBlok(render({ entries: KURANG, locale: bahasa, persona: "staff" }, ""), bahasa, 3);
+        c.expect(h.length === 0, h.join("; "));
+      }
+      c.expect(periksaBlok(render({ entries: [], locale: "id", persona: "staff" }, ""), "id", 0).length === 0, "an empty list draws something (none withheld, none drawn)");
+      const lain = [{ status: "not_permitted", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label" }, { status: "below_minimum", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", withheld: { reason: "definitions" } }];
+      c.expect(render({ entries: lain, locale: "id", persona: "staff" }, "") === "", "a refusal or a «more than one test» figure was drawn by the block (they keep their own cards)");
+      const sertaTiap = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/bukti/').replace("{s(\"laporan.belum_dapat_disimpulkan.blok\")}", "{s(\"laporan.belum_dapat_disimpulkan.blok\")}{s(\"laporan.belum_dapat_disimpulkan.blok\")}"); if (y === src.replaceAll('from "./', 'from "@/components/bukti/')) throw new Error("PLANT_MISSED: the block sentence was not found"); return y; } }, BELUM);
+      tolak(c, "the sentence drawn twice", periksaBlok(sertaTiap({ entries: KURANG, locale: "id", persona: "staff" }, ""), "id", 3), /not drawn exactly once/);
+      return c.verdict("renders the real block (src/components/bukti/BelumDapat.tsx, compiled and run in a child process) for three withheld figures in Indonesian and English: the one block sentence is drawn exactly once, with its hook, directly before the rows; each row is «{figure}. Belum dapat disimpulkan.» with no digit and its hook; no list draws nothing; a refusal and a «more than one test» figure are left to their own cards; plant: the sentence drawn twice is red");
+    },
+  },
+  {
+    id: "S2B-U04b", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      for (const h of HALAMAN_PEMIMPIN) {
+        const src = baca(repoRoot, h);
+        const nyata = periksaHalaman(h, src);
+        c.expect(nyata.length === 0, nyata.join("; "));
+        tolak(c, `${h} back to one card per absence`, periksaHalaman(h, src.replaceAll("<BelumDapat", "<Div").replaceAll("!tertahanBelumCukup(e)", "true")), /does not draw|still draws/);
+      }
+      return c.verdict("reads the source of the leader's pages (/pimpinan, which draws the school's figures and each class's, and /pimpinan/[simpul]): their figures withheld for too few go through the one block (BelumDapat), the other absence cards stay cards and none of the «not enough yet» cards is drawn beside the block; plants: each page back to one card per absence is red");
     },
   },
 ];

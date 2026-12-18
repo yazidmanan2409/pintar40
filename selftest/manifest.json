@@ -10038,6 +10038,16 @@
       "id": "S2B-U02",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md rows 2 and U02), selftest/s2b-blok.test.ts renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader reader: a withheld objective row and a withheld cohort row each read exactly the name and Belum dapat disimpulkan. with no digit, carry their hooks (data-baris-tujuan, data-belum-dapat), the rows with a figure keep it, the educator's own row keeps her learners; plant: a withheld row printing its count again is red."
+    },
+    {
+      "id": "S2B-U04",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md rows 3 and U04), selftest/s2b-blok.test.ts renders the real block (src/components/bukti/BelumDapat.tsx, compiled and run in a child process) for three withheld figures in Indonesian and English: Daisy's one block sentence is drawn exactly once, with its hook, directly before the rows; each row is the figure's name and Belum dapat disimpulkan. with no digit and its hook; no figure draws nothing; a refusal and a more-than-one-test figure are left to their own cards; plant: the sentence drawn twice is red."
+    },
+    {
+      "id": "S2B-U04b",
+      "runner": "static",
+      "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 3), selftest/s2b-blok.test.ts reads the source of the leader's pages (/pimpinan, which draws the school's figures and each class's, and /pimpinan/[simpul]): their figures withheld for too few go through the one block (BelumDapat), the other absence cards stay cards and none of the not-enough-yet cards is drawn beside the block; plants: each page back to one card per absence is red."
     }
   ]
 }

@@ -183,8 +183,9 @@ export const b5aTests: SelfTest[] = [
         const src = kode(baca(ctx.repoRoot, f));
         const i = src.indexOf('aria-labelledby="pin-bukti"');
         const sek = src.slice(i, src.indexOf("</section>", i));
+        // RESTATED, S2b (spec row 3): the cards after the figures are now the one block for figures withheld for too few, then the remaining cards (old pattern «{absen.map((e, i) => (<KartuKetiadaan»)
         c.expect(i > 0 && /<div className="pin-bukti-tumpuk">\s*\{angka\.length > 0 \? \(\s*<div className="pin-grid2">/.test(sek)
-          && /<\/div>\s*\) : null\}\s*\{absen\.map\(\(e, i\) => \(\s*<KartuKetiadaan/.test(sek), `${f}: the figures and the absence cards touch`);
+          && /<\/div>\s*\) : null\}\s*<BelumDapat\b[\s\S]*?\/>\s*\{absen\.filter\([\s\S]*?\)\.map\(\(e, i\) => \(\s*<KartuKetiadaan/.test(sek), `${f}: the figures and the absence cards touch`);
       }
       return c.verdict("the class and school figures keep Terminology v1's approved words, «Peserta» (ruling 8) and «Kenaikan», in both " +
         "languages; rendered, the report pages' absence sentence carries no «(0/5)» and " +

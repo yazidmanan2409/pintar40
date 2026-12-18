@@ -22,7 +22,7 @@ import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import KartuKeputusan from "@/components/pimpinan/KartuKeputusan";
 import RingkasKesiapan, { adaKesiapan } from "@/components/pimpinan/RingkasKesiapan";
-import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
+import { BarisLingkup, BelumDapat, KartuKetiadaan, tertahanBelumCukup } from "@/components/bukti";
 import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
 import BarisHasil from "@/components/BarisHasil";
 import TandaTautan from "@/components/TandaTautan";
@@ -244,7 +244,10 @@ export default async function Pimpinan({
               {/* An absent figure keeps its own sentence — the evaluator's, not
                   a variant map's — so NOT_YET_EVALUABLE and INSUFFICIENT_EVIDENCE
                   read as the two different facts WP3 separated them into. */}
-              {absen.map((e, i) => (
+              {/* S2b (spec row 3): the leader's figures withheld for too few say so ONCE, in one neutral sentence, each as its name and the one phrase, with
+                  no count; the school's own Murid total keeps its own card and its «Sekarang N murid; perlu M.»; every other absence keeps its own card */}
+              <BelumDapat entries={absen.filter((e) => e.metric_id !== "institution.participants")} locale={locale} persona="staff" />
+              {absen.filter((e) => e.metric_id === "institution.participants" || !tertahanBelumCukup(e)).map((e, i) => (
                 <KartuKetiadaan
                   key={e.metric_id ?? `absen-${i}`}
                   entry={e}
@@ -303,7 +306,9 @@ export default async function Pimpinan({
                             ))}
                           </div>
                         ) : null}
-                        {bk.filter((e) => e.status !== "ok").map((e, i) => (
+                        {/* S2b: a leader's class view carries no count, the Dekan's included: the phrase alone, said once for the block */}
+                        <BelumDapat entries={bk} locale={locale} persona="staff" />
+                        {bk.filter((e) => e.status !== "ok" && !tertahanBelumCukup(e)).map((e, i) => (
                           <KartuKetiadaan key={e.metric_id ?? `absen-${i}`} entry={e} locale={locale} persona="staff" />
                         ))}
                         <Link className="pin-btn pin-quiet" href={`/edukator/ringkasan?kelas=${encodeURIComponent(kelas.id)}&dari=pimpinan`}>
