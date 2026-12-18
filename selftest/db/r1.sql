@@ -190,12 +190,13 @@ begin
       v_other_name := null; v_beta_name := null;
 
       if v_case = 'U19-K01' then
-        select n.id, n.name into v_other, v_other_name from public.org_nodes n
-         where n.institution_id = f.inst and n.kind = 'CLASS' and n.id <> v_own
-           and not exists (select 1 from public.memberships m join public.org_nodes o on o.id = m.node_id
-                            where m.enrollment_id = v_enrol and m.valid_to is null and (o.id = n.id or n.id = any (o.jalur)))
-         order by n.created_at, n.id limit 1;
-        if v_other is null then raise exception 'the fixture has no second class of the same school'; end if;
+        -- a class of the same school the learner is not in, made here inside the rolled-back block (a fresh seed has one class
+        -- in this school; relying on a second one left by other tests made this case red on a fresh database, CI 18 Dec)
+        v_other_name := 'U19 kelas lain';
+        insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id)
+        select n.institution_id, n.parent_id, 'CLASS', v_other_name, n.academic_period_id
+          from public.org_nodes n where n.id = v_own
+        returning org_nodes.id into v_other;
         update public.assessment_assignments x set node_id = v_other where x.id = v_aa;
         v_want := 'cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)';
       elsif v_case = 'U19-K02' then
