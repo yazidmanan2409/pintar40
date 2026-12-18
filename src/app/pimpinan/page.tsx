@@ -7,7 +7,6 @@ import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
 import Bagian from "@/components/blok/Bagian";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
-import { JudulBagian } from "@/components/laporan/tata";
 import KepalaCetak from "@/components/laporan/KepalaCetak";
 import Kosong from "@/components/Kosong";
 import Ikon from "@/components/Ikon";
@@ -134,7 +133,6 @@ export default async function Pimpinan({
   // KESETIAAN #4 (G-02): every section of the page lettered A… in reading order, the letter read aloud
   let nHuruf = 0;
   const huruf = () => "ABCDEFGHIJ"[nHuruf++] ?? "";
-  const judulBagian = (id: string, judul: string) => <JudulBagian huruf={huruf()} judul={judul} id={id} locale={locale} />;
 
   return (
     <>
