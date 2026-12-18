@@ -1008,7 +1008,9 @@ export const b5aTests: SelfTest[] = [
         // RESTATED, S2b (row 5): old heading «<h2 class="pin-lk-h" id="pin-kesiapan">», new D1's Bagian heading «<h2 id="pin-kesiapan" tabindex="-1" class="pin-bagian-judul">»; the same section, the same words
         c.expect(/data-lk="kesiapan"[\s\S]*?<h2 id="pin-kesiapan"[^>]*class="pin-bagian-judul"[^>]*>[\s\S]*?Kesiapan bukti/.test(isi), "«Kesiapan bukti» is not a section of the school report");
         const t2 = teks(belum);
-        c.expect(!/data-lk-kalimat/.test(belum) && (t2.match(/Sekarang 4 murid; perlu 10\./g) ?? []).length >= 3, `the not-yet school report does not keep each figure's place: ${t2.slice(0, 200)}`);
+        // RESTATED, S2b (Bob's enforcement sweep of the owner's rule; flagged to Bob): old «the count line «Sekarang 4 murid; perlu 10.» stands in at least three figures' places», new «each not-yet figure keeps its place as the
+        // phrase alone, and the count line stands ONLY at the school's own Murid total (exactly once)»: the property (no figure vanishes, none is an empty section) is kept; the count beside a withheld figure other than the Murid total is what the owner's rule removes
+        c.expect(!/data-lk-kalimat/.test(belum) && (t2.match(/Sekarang 4 murid; perlu 10\./g) ?? []).length === 1 && (t2.match(/Belum dapat disimpulkan\./g) ?? []).length >= 2, `the not-yet school report does not keep each figure's place: ${t2.slice(0, 200)}`);
       }
       c.expect(/<KomposisiSekolah entries=\{entries\}/.test(kode(baca(ctx.repoRoot, "src/app/dekan/ringkasan/page.tsx"))), "Ringkasan Sekolah does not draw the composition");
       return c.verdict("renders KomposisiSekolah (CONTOH LAPORAN 4-dekan): the lead names the domains below 60%; the dot plot high to low with PINTAR's zones named once above (R4-01), " +

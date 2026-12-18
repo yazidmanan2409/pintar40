@@ -77,8 +77,13 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
   const huruf = () => HURUF[n++] ?? "";
 
   // AR-D3: a school figure withheld because a chapter stands on more than one test draws that one line and nothing else about it
+  // S2b (Bob's enforcement sweep, the owner's rule): every other withheld school figure is the phrase alone, with no count of learners and no cause; the school's own
+  // Murid total (institution.participants) is the one figure that keeps its «how far» line
+  const tertahanOrang = (e: Envelope) => e.status === "below_minimum" && e.metric_id !== "institution.participants" && e.withheld?.reason !== "definitions" && e.withheld?.reason !== "not_applicable";
   const tiada = (e: Envelope) => e.withheld?.reason === "definitions" ? (
     <p className="pin-lk-arti" data-banyak-tes="">{s("laporan.sekolah.banyak_tes")}</p>
+  ) : tertahanOrang(e) ? (
+    <p className="pin-lk-arti" data-lk-tiada="" data-belum-dapat="">{s("laporan.belum_dapat_disimpulkan")}</p>
   ) : (
     <>
       <p className="pin-lk-arti">{s(e.statement_key ?? "laporan.metrik.tidak_dikenal")}</p>

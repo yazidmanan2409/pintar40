@@ -58,9 +58,14 @@ export default async function RingkasanKelas({
   // E-A3-1: the class's kind decides who the «how far» line names (murid or peserta), read with the reader's own access
   let jenis: JenisAnggota = "LEARNER";
   let sekolah: string | undefined;
+  // S2b (spec row 9): a class id that is present but empty is a wrong id like any other, not «no class chosen»
+  if (kelas === "") return <HalamanPenolakan locale={await currentLocale()} persona="staff" messageKey="laporan.ditolak" backHref={asal.ke} />;
   if (kelas) {
     const { data: tempat } = await supabase.from("org_nodes").select("institution_id, member_kind").eq("id", kelas).limit(1);
     sekolah = (tempat?.[0] as { institution_id?: string } | undefined)?.institution_id;
+    // S2b (S2B-J01, spec row 9): a class this reader cannot see at all (another school's, one that does not exist, a malformed id) gets the very page a class of the same
+    // school outside their scope gets (the refusal below), so the two cannot be told apart by what the page says
+    if (!tempat || tempat.length === 0) return <HalamanPenolakan locale={await currentLocale()} persona="staff" messageKey="laporan.ditolak" backHref={asal.ke} />;
     await tawarkanSekolahLain(sekolah);
     jenis = jenisAnggota((tempat?.[0] as { member_kind?: string } | undefined)?.member_kind);
   }

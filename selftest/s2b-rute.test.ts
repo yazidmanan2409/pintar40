@@ -52,11 +52,25 @@ export const s2bRuteTests: SelfTest[] = [
       const kelasDari = (sekolah: string) => psql(`select n.id from public.org_nodes n join public.institutions i on i.id = n.institution_id where i.name = ${lit(sekolah)} and n.kind = 'CLASS' order by n.created_at, n.id limit 1`);
       const alpha = kelasDari("Sekolah Sintetis Alpha"), beta = kelasDari("Sekolah Sintetis Beta");
       if (!c.expect(/^[0-9a-f-]{36}$/.test(inst) && /^[0-9a-f-]{36}$/.test(alpha) && /^[0-9a-f-]{36}$/.test(beta), `the fixture lacks a school or a class: ${inst} ${alpha} ${beta}`)) return c.verdict("");
+      // the same-school class OUTSIDE the head of department's scope (Sharon's NOTE; Bob): she heads Matematika, so a class under another department of the same school is
+      // not hers. Synthetic rows made here, once (no migration, nothing under supabase/): org_nodes cannot be deleted (org_nodes_no_delete), so they stay in the throwaway test database and a rerun reuses them.
+      const TANDA = "Kelas Uji Luar Lingkup (S2B-J01)";
+      if (psql(`select count(*) from public.org_nodes where name = ${lit(TANDA)} and institution_id = ${lit(inst)}`) === "0") psql(`do $$ declare fak uuid; dep uuid; prog uuid; coh uuid; cls uuid; per uuid; begin
+        select id into fak from public.org_nodes where institution_id = ${lit(inst)} and kind = 'FACULTY' order by created_at limit 1;
+        select id into per from public.academic_periods where institution_id = ${lit(inst)} order by starts_on limit 1;
+        insert into public.org_nodes (institution_id, parent_id, kind, name) values (${lit(inst)}, fak, 'DEPARTMENT', 'Bahasa (uji S2B-J01)') returning id into dep;
+        insert into public.org_nodes (institution_id, parent_id, kind, name) values (${lit(inst)}, dep, 'PROGRAMME', 'SD Bahasa (uji)') returning id into prog;
+        insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (${lit(inst)}, prog, 'COHORT', 'Kelas 5 Bahasa (uji)', per) returning id into coh;
+        insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (${lit(inst)}, coh, 'CLASS', ${lit(TANDA)}, per) returning id into cls;
+        insert into public.classes (node_id, subject, status) values (cls, 'Bahasa', 'ACTIVE');
+      end $$;`);
+      const luar = psql(`select id from public.org_nodes where name = ${lit(TANDA)} and institution_id = ${lit(inst)} limit 1`);
+      if (!c.expect(/^[0-9a-f-]{36}$/.test(luar), `the out-of-scope class was not created: ${luar}`)) return c.verdict("");
       const hilang = `a2b5f000-0000-4000-8000-${randomBytes(6).toString("hex")}`;
       const kadep0 = await masuk(ctx.appUrl!, KADEP, `MENGELOLA:${inst}`);
       if (!c.expect(typeof kadep0 !== "string", String(kadep0))) return c.verdict("");
       const kadep = kadep0 as Komputer;
-      const jenis: Array<[string, string]> = [["another school's class (alpha)", alpha], ["another school's class (beta)", beta], ["a class that does not exist", hilang], ["a malformed id", "bukan-uuid"], ["an empty id", ""]];
+      const jenis: Array<[string, string]> = [["a class of the same school outside her scope", luar], ["another school's class (alpha)", alpha], ["another school's class (beta)", beta], ["a class that does not exist", hilang], ["a malformed id", "bukan-uuid"], ["an empty id", ""]];
       for (let i = 0; i < 2; i++) {
         const hasil: Array<[string, Jawaban]> = [];
         for (const [nama, id] of jenis.filter(([, x]) => !(i === 1 && x === ""))) hasil.push([nama, await ambil(kadep, RUTE(id)[i]!, id)]);
@@ -71,7 +85,7 @@ export const s2bRuteTests: SelfTest[] = [
         const hasil = periksaSama("x", [["a", j(200, "p")], ["b", lain]]);
         c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${nama} (got: ${hasil.join(" | ") || "nothing"})`);
       }
-      return c.verdict("in the running app, as the Siklus head of department, on both routes (/edukator/ringkasan?kelas=<id>, the class report entry the leader's class card links to, and /pimpinan/<id>): another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page");
+      return c.verdict("in the running app, as the Siklus head of department, on both routes (/edukator/ringkasan?kelas=<id>, the class report entry the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (made here, synthetic), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page");
     },
   },
 ];

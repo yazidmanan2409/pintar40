@@ -74,7 +74,7 @@ const HARAPAN_B: Array<[string, string, string]> = [
   ["laporan.sekolah.ranah_tertahan_semua", "Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", "There are results for learning objectives, but none can be shown yet."],
 ];
 /** section C: the school summary's cause lines the block sentence replaces (the .uji.* family stays) */
-const PENSIUN_C: string[] = ["laporan.sekolah.mapel_belum_ada", "laporan.sekolah.mapel_belum_cukup", "laporan.sekolah.angkatan_belum.murid", "laporan.sekolah.angkatan_belum.pindah", "laporan.sekolah.angkatan_belum.kelas", "laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
+const PENSIUN_C: string[] = ["pimpinan.kelas.bukti_saja", "pimpinan.kelas.belum", "laporan.kisi.belum", "laporan.sekolah.mapel_belum_ada", "laporan.sekolah.mapel_belum_cukup", "laporan.sekolah.angkatan_belum.murid", "laporan.sekolah.angkatan_belum.pindah", "laporan.sekolah.angkatan_belum.kelas", "laporan.sekolah.ranah_tertahan.murid.satu", "laporan.sekolah.ranah_tertahan.murid.banyak", "laporan.sekolah.ranah_tertahan.kelas.satu", "laporan.sekolah.ranah_tertahan.kelas.banyak", "laporan.sekolah.ranah_tertahan.pindah.satu", "laporan.sekolah.ranah_tertahan.pindah.banyak", "laporan.sekolah.ranah_tertahan_semua.murid.satu", "laporan.sekolah.ranah_tertahan_semua.murid.banyak", "laporan.sekolah.ranah_tertahan_semua.kelas.satu", "laporan.sekolah.ranah_tertahan_semua.kelas.banyak", "laporan.sekolah.ranah_tertahan_semua.pindah.satu", "laporan.sekolah.ranah_tertahan_semua.pindah.banyak"];
 
 export function periksaKataB(hle: string): string[] {
   const m: string[] = [];
@@ -228,6 +228,30 @@ export function periksaSapuan(nilai: string, pemanggil: Record<string, string>):
   return m;
 }
 const PEMANGGIL_NILAI = ["src/components/pimpinan/AngkaTerkelola.tsx", "src/components/laporan/KomposisiSekolah.tsx", "src/components/laporan/KomposisiKelas.tsx", "src/app/pimpinan/page.tsx", "src/app/pimpinan/[simpul]/page.tsx"];
+
+// S2B-U12 (Bob's enforcement sweep of the owner's rule): on a leader-facing surface a withheld figure shows the phrase alone: no learner count, no cause
+// (moved, small class, fewer than, a protected part), no participants figure. The one allowed count is the school's own Murid total (institution.participants).
+export function periksaBersih(nama: string, html: string): string[] {
+  const m: string[] = [];
+  const t = html.replace(/<[^>]+>/g, " ").replace(/&#?\w+;/g, "'").replace(/\s+/g, " ");
+  if (/\b\d+\s*(murid|peserta|students|participants)\b/i.test(t) || /\b(Sekarang|So far)\b[^.]*\d/.test(t) || /\b(perlu|needed)\s*\d/i.test(t)) m.push(`render: S2B-U12: ${nama}: a withheld figure sits beside a learner count: «${t.slice(0, 160)}»`);
+  if (/kurang dari|fewer than|pindah kelas|moved class|terlalu sedikit|too few students|dilindungi|a protected/i.test(t)) m.push(`render: S2B-U12: ${nama}: a withheld figure names a cause: «${t.slice(0, 160)}»`);
+  return m;
+}
+export const LAPORAN_PEMIMPIN = [
+  "src/components/laporan/KomposisiSekolah.tsx", "src/components/laporan/KisiTopik.tsx", "src/components/laporan/KomposisiKelas.tsx", "src/components/bukti/BelumDapat.tsx",
+  "src/components/bukti/NilaiLaporan.tsx", "src/components/pimpinan/KesiapanMapel.tsx", "src/components/pimpinan/RingkasKesiapan.tsx", "src/components/pimpinan/AngkaTerkelola.tsx",
+  "src/app/pimpinan/page.tsx", "src/app/pimpinan/[simpul]/page.tsx", "src/app/dekan/ringkasan/page.tsx", "src/app/edukator/ringkasan/page.tsx",
+];
+// a leader-facing file never draws a cause or count key for a withheld figure; the retired keys and the count sentences are named once here
+export function periksaKunciTertahan(nama: string, src: string): string[] {
+  const kode = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+  const m: string[] = [];
+  for (const k of ["ranah_tertahan.murid", "ranah_tertahan.kelas", "ranah_tertahan.pindah", "angkatan_belum", "mapel_belum", "pimpinan.kelas.bukti_saja", "pimpinan.kelas.belum", "ketiadaan.dilindungi", "laporan.kisi.belum\""]) {
+    if (kode.includes(k)) m.push(`source: S2B-U12: ${nama} draws the cause or count key «${k}»`);
+  }
+  return m;
+}
 
 export const s2bBlokTests: SelfTest[] = [
   {
@@ -488,6 +512,44 @@ export const s2bBlokTests: SelfTest[] = [
       c.expect(p0(cetak, 0) !== p0(cetak, 2) || /\d/.test((p0(cetak, 2).match(/<small>[\s\S]*?<\/small>/g) ?? []).join("").replace(/<[^>]+>/g, "")), "plant not caught: a line printing the count");
       c.expect(p0(beda, 0) !== p0(beda, 2), "plant not caught: a line telling none from some");
       return c.verdict("renders the real readiness per subject (src/components/pimpinan/KesiapanMapel.tsx, compiled and run in a child process) for a class below its minimum where 0, 2 and 4 learners sat, ID and EN: the rendered markup is byte-identical, the line reads «{class}. Belum dapat disimpulkan.» with no digit, and the whole-school «n of m classes» line stays; plants: a line printing the count, and a line that tells none from some, are each red");
+    },
+  },
+  {
+    id: "S2B-U12", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // (a) the leader-facing set, read as source: no cause or count key
+      for (const f of LAPORAN_PEMIMPIN) { const h = periksaKunciTertahan(f, baca(repoRoot, f)); c.expect(h.length === 0, h.join("; ")); }
+      // (b) the school summary (Dekan), rendered with every kind of withheld figure: the phrase alone, beside no count and no cause
+      const SEK = "src/components/laporan/KomposisiSekolah.tsx";
+      const render = muat(repoRoot, {}, SEK);
+      const kurang = (metric: string, label: string, ekstra: Record<string, unknown> = {}) => ({ status: "below_minimum", readiness: "INSUFFICIENT_EVIDENCE", metric_id: metric, label_key: label, have: 3, needed: 5, ...ekstra });
+      const lain = [
+        kurang("institution.net_gain", "metrik.kenaikan_institusi.label"), kurang("institution.safety_gate_pass_rate", "metrik.gerbang_institusi.label", { not_applicable: 2 }),
+        kurang("institution.verified_credentials", "metrik.sertifikat_institusi.label"), kurang("institution.competency_outcomes", "metrik.kompetensi.label"),
+        kurang("institution.cohort_comparison", "metrik.perbandingan_kohort.label"),
+        kurang("institution.net_gain", "metrik.kenaikan_institusi.label", { withheld: { reason: "subgroup", needed: 5 } }),
+      ];
+      for (const bahasa of ["id", "en"] as const) {
+        const h = periksaBersih(`the school summary (${bahasa})`, render({ entries: lain, locale: bahasa, tempat: {} }, ""));
+        c.expect(h.length === 0, h.join("; "));
+      }
+      // (c) the class report read by a leader, with a recurring-misconception figure whose patterns are withheld for being seen in few learners: no «fewer than» and no count of patterns
+      const kelasR = muat(repoRoot, {}, "src/components/laporan/KomposisiKelas.tsx");
+      const keliru = { status: "ok", metric_id: "class.misconceptions", label_key: "metrik.miskonsepsi.label", value: [], withheld: { reason: "patterns", count: 2, needed: 5 } };
+      for (const bahasa of ["id", "en"] as const) {
+        const h = periksaBersih(`the class report read by a leader (${bahasa})`, kelasR({ entries: [...kelasTertahan(1, "learners"), keliru], perBab: null, locale: bahasa, persona: "staff", jenis: "LEARNER", namaKelas: "5C", buktiHref: null, target: 0.7, titik: null, awalAkhir: null }, ""));
+        c.expect(h.length === 0, h.join("; "));
+      }
+      // the school's own Murid total keeps its count (the one allowed count)
+      const murid = render({ entries: [kurang("institution.participants", "metrik.peserta_institusi.label", { have: 4, needed: 10 })], locale: "id", tempat: {} }, "").replace(/<[^>]+>/g, " ");
+      c.expect(/Sekarang 4 murid; perlu 10/.test(murid), `the school's own Murid total lost its count: «${murid.replace(/\s+/g, " ").slice(0, 160)}»`);
+      // plants: a count beside a withheld figure, a cause, a retired key
+      tolak(c, "a count beside a withheld figure", periksaBersih("x", "<p>Kenaikan</p><p>Sekarang 3 murid; perlu 5.</p>"), /learner count/);
+      tolak(c, "a cause beside a withheld figure", periksaBersih("x", "<p>Kenaikan: belum ditampilkan, kurang dari 5 murid</p>"), /names a cause|learner count/);
+      tolak(c, "a moved-learner cause", periksaBersih("x", "<p>ada murid yang pindah kelas lalu mengerjakan</p>"), /names a cause/);
+      tolak(c, "a retired cause key", periksaKunciTertahan("x", 's("laporan.sekolah.angkatan_belum.pindah")'), /cause or count key/);
+      return c.verdict("sweeps the leader-facing reporting set (the school summary, the topic grid, the class report, the withheld block, the objectives list, the readiness components, the managed figures, and the Pimpinan, branch, Dekan and class-report entries): read as source, none draws a cause or count key for a withheld figure; and the real school summary (the rendered markup of src/components/laporan/KomposisiSekolah.tsx, compiled and run in a child process) rendered with every kind of withheld school figure, ID and EN, shows the phrase alone beside no learner count and no cause, while the school's own Murid total keeps its count; plants: a count, a cause, a moved-learner cause and a retired key are each red");
     },
   },
   {
