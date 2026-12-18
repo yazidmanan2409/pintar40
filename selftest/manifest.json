@@ -10145,6 +10145,11 @@
       "proves": "AR-79 S2b (Bob's ruling on DAISY-07-LAPORAN-02), selftest/s2b-blok.test.ts: the checker behind the restated DAISY-07-LAPORAN-02 (the rendered markup of the class report read by a staff reader, in selftest/app.test.ts): the leader's page says the phrase alone for a figure not yet shown and no line saying what will make a figure appear; plants: a page with that line, a page with the 2b lead and a page without the phrase are each red."
     },
     {
+      "id": "S2B-U05f",
+      "runner": "static",
+      "proves": "AR-79 S2b (Z-UX's S2B-Q2 on the class node page), selftest/s2b-blok.test.ts renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line, the educator's keeps it; and reads the source file src/app/pimpinan/[simpul]/page.tsx: the class node page leaves the class participants figure (the Murid card) out; plants: the line drawn again and the filter removed are each red."
+    },
+    {
       "id": "S2B-U06",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."

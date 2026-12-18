@@ -420,7 +420,9 @@ async function kelasDiPimpinan(p, nama) {
   if (Number(n) !== S.peserta) throw new Error(`«Murid di kelas ini sekarang» ${n}, expected ${S.peserta}`);
   out.push(`«${KELAS}»: ${n} students now`);
   const figs = await angka(panel);
-  out.push(harus(figs, "Peserta", { nilai: ANGKA.format(S.peserta) }));
+  // S2b (Q2, spec row 4): a leader's class view carries no class Murid card; the roster line above is the headcount of enrolment, not a result
+  if (figs.some((f) => f.label === "Peserta")) throw new Error("the class panel draws a class Murid card (Peserta) for a leader");
+  out.push("no class Murid card");
   out.push(harus(figs, "Pemahaman", { nilai: persen(S.paham) }));
   out.push(harus(figs, "Kenaikan", { nilai: poin(S.naik) }));
   out.push(harus(figs, PITA, { tingkat: S.tingkat, pita: true, belum: S.belum }));
@@ -487,7 +489,9 @@ await step("L4", "GS-17 the school admin: signs in → Konfigurasi → «Laporan
   await klikTautan(p, `/edukator/ringkasan?kelas=${S.kelas}&dari=konfigurasi`);
   const kls = await angka(p.locator("main"));
   await shot(p, "l4-admin-kelas");
-  out.push(`«${KELAS}» summary: ${[harus(kls, "Peserta", { nilai: ANGKA.format(S.peserta) }),
+  // S2b (Q2, spec row 4): the school admin reads the class summary as a leader: no class Murid card
+  if (kls.some((f) => f.label === "Peserta")) throw new Error("the class summary draws a class Murid card (Peserta) for a leader");
+  out.push(`«${KELAS}» summary (no class Murid card): ${[
     ...Object.values(KELAS_ANGKA()).map(([label, h]) => harus(kls, label, { nilai: h.nilai, tingkat: h.tingkat, pita: h.pita, belum: h.belum }))].join(", ")}`);
   out.push(await ditolak(p, "/pimpinan"));
   out.push(await tanpaAngka(p, `/edukator/ringkasan?kelas=${S.kelasLain}`));

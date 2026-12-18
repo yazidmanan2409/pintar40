@@ -69,8 +69,9 @@ export default async function SimpulPimpinan({
     supabaseServer().then((d) => d.rpc("kunci_soal_ringkas", { p_node: node.id })).then((r) => (r.error ? null : (r.data as { dilaporkan: number; diputuskan: number } | null))),
   ]);
 
-  const angka = bukti.filter((e) => e.status === "ok");
-  const absen = bukti.filter((e) => e.status !== "ok");
+  // S2b (Z-UX's S2B-Q2): a leader's class node page draws no class Murid card (class.participants): nobody, one learner and too few read alike; the school total is a whole-school card
+  const angka = bukti.filter((e) => e.status === "ok").filter((e) => e.metric_id !== "class.participants");
+  const absen = bukti.filter((e) => e.status !== "ok").filter((e) => e.metric_id !== "class.participants");
   // The node itself comes back from its own subtree; it is where the reader
   // already is, not somewhere to go. W11: nor are the hidden Jenjang and Reguler.
   const lain = pim.bagianDiBawah(node.id, bawah);

@@ -105,7 +105,8 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
       </dl>
       {pita ? <p className="pin-meta">{s("kesiapan.catatan")}</p> : null}
       {/* CR-81 (D-123(3)): the class's population, apart from the bands */}
-      <PopulasiKelas populasi={entry.population} locale={locale} />
+      {/* S2b (Z-UX's S2B-Q2): a leader is told no class count of any kind, so the population line is the educator's own */}
+      {persona !== "staff" ? <PopulasiKelas populasi={entry.population} locale={locale} /> : null}
       </>
     );
   }

@@ -304,6 +304,14 @@ export function periksaKelasPemimpin(jalan: string, teks: string, muncul: readon
   return m;
 }
 
+// S2B-Q2 (the class node page /pimpinan/<class>, Z-UX): a leader's class node page draws no class Murid card and no «N murid di kelas ini · N sudah mengerjakan …» line.
+export function periksaSimpulKelas(sumber: string): string[] {
+  const k = sumber.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+  const m: string[] = [];
+  if (!/filter\(\(e\) => e\.metric_id !== "class\.participants"\)/.test(k)) m.push("page: S2B-U05f: the class node page does not leave the class participants figure (the Murid card) out of what it draws");
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -664,6 +672,30 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "a leader page with the 2b lead", periksaKelasPemimpin("x", `${frasa} Sudah ada hasil untuk 1 topik, tetapi`, muncul, lead, frasa, true), /says what will make a figure appear/);
       tolak(c, "a leader page without the phrase", periksaKelasPemimpin("x", "Murid belum ada", muncul, lead, frasa, true), /does not say the phrase/);
       return c.verdict("the checker behind the restated DAISY-07-LAPORAN-02 (the rendered markup of the class report read by a staff reader, in selftest/app.test.ts): the leader's page says the phrase alone for a figure not yet shown and no line saying what will make a figure appear; plants: a page with that line, a page with the 2b lead and a page without the phrase are each red");
+    },
+  },
+  {
+    id: "S2B-U05f", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // (a) the objectives/readiness figure's class population line («N murid di kelas ini · N sudah mengerjakan …») is not drawn for a leader; the educator keeps it
+      const pita = { status: "ok", metric_id: "class.readiness_distribution", label_key: "metrik.kesiapan.label", value: { butuh_pendampingan: 1, perlu_review: 2, siap_sertifikasi: 2 }, population: { placed: 5, assessed: 5, not_yet: 0 } };
+      const render = muat(repoRoot, {}, NILAI);
+      for (const bahasa of ["id", "en"]) {
+        const staf = render({ entry: pita, locale: bahasa, persona: "staff", tempat: {} }, "").replace(/<[^>]+>/g, " ");
+        const guru = render({ entry: pita, locale: bahasa, persona: "educator", tempat: {} }, "").replace(/<[^>]+>/g, " ");
+        c.expect(!/\b5\b[^.]*(di kelas ini|in this class)/.test(staf), `a leader's readiness figure still draws the class population line (${bahasa}): «${staf.replace(/\s+/g, " ").slice(0, 200)}»`);
+        c.expect(/\b5\b[^.]*(di kelas ini|in this class)/.test(guru), `the educator lost her class population line (${bahasa}): «${guru.replace(/\s+/g, " ").slice(0, 200)}»`);
+      }
+      const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/bukti/').replace(/\{persona !== "staff" \? <PopulasiKelas[\s\S]*?\/> : null\}/, '<PopulasiKelas populasi={entry.population} locale={locale} />'); if (y === src.replaceAll('from "./', 'from "@/components/bukti/')) throw new Error("PLANT_MISSED: the guarded population line was not found"); return y; } }, NILAI);
+      const tanam = lama({ entry: pita, locale: "id", persona: "staff", tempat: {} }, "").replace(/<[^>]+>/g, " ");
+      c.expect(/\b5\b[^.]*di kelas ini/.test(tanam), "plant not caught: the population line drawn again for a leader reads the same");
+      // (b) the class node page leaves the class participants figure out
+      const hal = baca(repoRoot, "src/app/pimpinan/[simpul]/page.tsx");
+      const nyata = periksaSimpulKelas(hal);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      tolak(c, "the filter removed", periksaSimpulKelas(hal.replaceAll('e.metric_id !== "class.participants"', "true")), /Murid card/);
+      return c.verdict("renders the real objectives and readiness figure (the rendered markup of src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader and for the educator: the leader's draws no class population line («N murid di kelas ini · N sudah mengerjakan …»), the educator's keeps it; and reads the source file src/app/pimpinan/[simpul]/page.tsx: the class node page leaves the class participants figure (the Murid card) out; plants: the line drawn again and the filter removed are each red");
     },
   },
   {
