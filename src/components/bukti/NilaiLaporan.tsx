@@ -38,11 +38,24 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
     return (
       <ul className="pin-lap-baris">
         {(v as Baris[]).map((row, i) => {
+          // S2b (spec rows 2 and 3; Pete, Daisy, Sharon): a leader reads a withheld row as its name and one neutral phrase, with NO count of learners
+          // and no bar (a figure that is not shown must not be inferable from how many sat it); the educator's own class report keeps its progress line
+          const tertahanTujuan = typeof row.competency === "string" && angkaBoleh(row) === null && !banyakTes(row);
+          const tertahanAngkatan = (typeof row.cohort_node_id === "string" || (row as { recorded?: boolean }).recorded === false)
+            && (typeof row.mean_mastery !== "number" || row.withheld != null);
+          const nama = typeof row.cohort_node_id === "string" ? tempat[row.cohort_node_id] ?? "—" : typeof row.competency === "string" ? row.competency : s("laporan.sekolah.angkatan_tak_tercatat");
+          if (persona === "staff" && (tertahanTujuan || tertahanAngkatan)) {
+            return (
+              <li key={i} data-baris-tujuan="" data-belum-dapat="">
+                <span>{`${nama}. ${s("laporan.belum_dapat_disimpulkan")}`}</span>
+              </li>
+            );
+          }
           // D5: a row of sittings that recorded no Angkatan is named so; D6: a withheld mean reads «—», never 0
           if (typeof row.cohort_node_id === "string" || (row as { recorded?: boolean }).recorded === false) {
             return (
-              <li key={i}>
-                <span>{typeof row.cohort_node_id === "string" ? tempat[row.cohort_node_id] ?? "—" : s("laporan.sekolah.angkatan_tak_tercatat")}</span>
+              <li key={i} data-baris-tujuan="">
+                <span>{nama}</span>
                 <span className="pin-num">{[persen(row.mean_mastery), jumlah(row.learners)].filter(Boolean).join(" · ")}</span>
               </li>
             );
@@ -51,7 +64,7 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
             // AR-D2: a figure only where nothing is withheld; more than one test behind it reads as such, never «—»
             // (the word for «not enough data»); any other withholding word draws no figure
             return (
-              <li key={i} data-banyak-tes={banyakTes(row) ? "" : undefined}>
+              <li key={i} data-banyak-tes={banyakTes(row) ? "" : undefined} data-baris-tujuan="">
                 <span>{row.competency}</span>
                 <span className="pin-num">{banyakTes(row)
                   ? s("kisi.tes.banyak")

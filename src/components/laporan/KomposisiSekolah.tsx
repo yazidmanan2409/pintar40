@@ -122,7 +122,6 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
 
   const domain: Domain[] = komp?.status === "ok" && Array.isArray(komp.value) ? (komp.value as Domain[]) : [];
   // A5 (owner, 9 Nov): each withheld objective is counted under the reason its own row gives
-  const minimumDomain = Number(domain.find((d) => typeof d.needed === "number")?.needed ?? 0);
   // Sharon (e8a5efb9): a third reason, a learner who moved class and re-sat; anything else unnamed counts as too few
   // AR-D2 (Sharon's catch, 04:16Z): 'definitions' (more than one test) is counted EXPLICITLY under its own reason, never in
   // the «too few» bucket; the calculator decides it last ('learners', then 'class'/'moved', then 'definitions')

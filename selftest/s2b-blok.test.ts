@@ -89,6 +89,27 @@ export function periksaKataB(hle: string): string[] {
   return m;
 }
 
+const PHRASE_ID = "Belum dapat disimpulkan.";
+
+/** a mixed list: one objective with a figure, one withheld (too few learners), one cohort row with a figure and one cohort row withheld */
+const campur = (jenis: "kompetensi" | "angkatan") => jenis === "kompetensi"
+  ? { status: "ok", metric_id: "school.mastery_by_domain", value: [{ competency: "Pecahan senilai", mean_score: 0.7, learners: 30, withheld: null }, { competency: "Desimal", mean_score: null, learners: 4, needed: 10, withheld: "learners" }] }
+  : { status: "ok", metric_id: "school.mastery_by_cohort", value: [{ cohort_node_id: "k1", mean_mastery: 0.7, learners: 30 }, { cohort_node_id: "k2", mean_mastery: null, learners: 3, withheld: "learners" }] };
+
+export function periksaTertahan(html: string, jenis: "kompetensi" | "angkatan"): string[] {
+  const m: string[] = [];
+  const li = (html.match(/<li\b[\s\S]*?<\/li>/g) ?? []);
+  const nama = jenis === "kompetensi" ? "Desimal" : "Angkatan Dua";
+  const tertahan = li.find((x) => x.includes(nama)) ?? "";
+  const teks = tertahan.replace(/<[^>]+>/g, "").trim();
+  if (teks !== `${nama}. ${PHRASE_ID}`) m.push(`row: S2B-U02: the withheld ${jenis} row reads «${teks}», not «${nama}. ${PHRASE_ID}»`);
+  if (/\d/.test(teks)) m.push(`row: S2B-U02: the withheld ${jenis} row carries a digit: «${teks}»`);
+  if (!/data-belum-dapat/.test(tertahan) || !/data-baris-tujuan/.test(tertahan)) m.push(`row: S2B-U02: the withheld ${jenis} row lacks its hooks (data-baris-tujuan, data-belum-dapat)`);
+  const ada = li.find((x) => x.includes(jenis === "kompetensi" ? "Pecahan senilai" : "Angkatan Satu")) ?? "";
+  if (!/70\s?%/.test(ada) || /data-belum-dapat/.test(ada)) m.push(`row: S2B-U02: the row with a figure lost its figure or is marked withheld: «${ada.replace(/<[^>]+>/g, " ").trim()}»`);
+  return m;
+}
+
 export const s2bBlokTests: SelfTest[] = [
   {
     id: "S2B-U01", requires: [],
@@ -129,6 +150,24 @@ export const s2bBlokTests: SelfTest[] = [
       tolak(c, "the uji family dropped", periksaKataB(hle.replaceAll('"laporan.sekolah.ranah_tertahan.uji.satu"', '"x.uji.satu"')), /must stay/);
       tolak(c, "the block sentence naming a cause", periksaKataB(hle.replace("agar hasil bagian yang lebih kecil", "karena murid pindah, agar hasil bagian yang lebih kecil")), /laporan\.belum_dapat_disimpulkan\.blok/);
       return c.verdict("reads the dictionary source (src/lib/hle.ts): Daisy's design-block keys (the phrase «Belum dapat disimpulkan.», the one block sentence, the neutral readiness note, the bab line, the school total label, the educator-only count line, the count-free «semua» line) each exactly her Indonesian and English; the retired school-summary cause lines (murid, kelas, pindah, with their «semua» variants) are gone from the source and the .uji.* family stays; plants: a retired line back, the uji family dropped and a block sentence naming a cause are each red");
+    },
+  },
+  {
+    id: "S2B-U02", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const tempat = { k1: "Angkatan Satu", k2: "Angkatan Dua" };
+      const render = muat(repoRoot, {}, NILAI);
+      for (const jenis of ["kompetensi", "angkatan"] as const) {
+        const h = periksaTertahan(render({ entry: campur(jenis), locale: "id", persona: "staff", tempat }, ""), jenis);
+        c.expect(h.length === 0, h.join("; "));
+      }
+      // the educator's own class report keeps its progress line (Pete's spec row 2): the same row still carries its learners for an educator
+      const guru = render({ entry: campur("kompetensi"), locale: "id", persona: "educator", tempat }, "").replace(/<[^>]+>/g, " ");
+      c.expect(/\b4 murid/.test(guru), `the educator's own row lost her progress line: «${guru.trim().slice(0, 200)}»`);
+      const lama = muat(repoRoot, { primitif: (src) => { const y = src.replaceAll('from "./', 'from "@/components/bukti/').replace('persona === "staff" && (tertahanTujuan', 'false && (tertahanTujuan'); if (!y.includes("false && (tertahanTujuan")) throw new Error("PLANT_MISSED: the leader's withheld branch was not found"); return y; } }, NILAI);
+      tolak(c, "a withheld row printing its count again", periksaTertahan(lama({ entry: campur("kompetensi"), locale: "id", persona: "staff", tempat }, ""), "kompetensi"), /reads|digit|hooks/);
+      return c.verdict("renders the real list (src/components/bukti/NilaiLaporan.tsx, compiled and run in a child process) for a leader reader with one objective with a figure and one withheld, and one cohort row with a figure and one withheld: each withheld row reads exactly «{name}. Belum dapat disimpulkan.» with no digit and carries its hooks (data-baris-tujuan, data-belum-dapat), the row with a figure keeps it; the educator's own row keeps her learners; plant: the withheld row printing its count again is red");
     },
   },
 ];

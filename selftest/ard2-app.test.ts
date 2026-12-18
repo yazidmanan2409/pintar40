@@ -222,9 +222,11 @@ process.stdout.write(renderToStaticMarkup(h(K, { ...p, entries: [JSON.parse(proc
 process.stdout.write(JSON.stringify(JSON.parse(process.env.E).map((entry) => renderToStaticMarkup(h(K, { entry, locale: 'id', persona: 'staff' })))));`, { E: j([sekolah, kelas]) });
       if (c.expect(r.ok, `NilaiLaporan could not be rendered: ${r.err}`)) {
         for (const [nama, html] of [["the school envelope", JSON.parse(r.out)[0]], ["the class envelope", JSON.parse(r.out)[1]]] as const) {
-          const campuran = (html.match(/<li data-banyak-tes="">[\s\S]*?<\/li>/) ?? [""])[0];
+          // RESTATED, S2b: the row now also carries data-baris-tujuan (Z-UX's hook); old pattern «<li data-banyak-tes="">», new «<li data-banyak-tes=""[^>]*>»
+          const campuran = (html.match(/<li data-banyak-tes=""[^>]*>[\s\S]*?<\/li>/) ?? [""])[0];
           c.expect(teks(campuran) === "Pecahan campuran Lebih dari satu tes", `${nama}: the mixed row reads «${teks(campuran)}», not «Lebih dari satu tes»`);
-          c.expect(/Desimal <\/span>|Desimal\s*—/.test(teks(html)) || teks(html).includes("Desimal — 4"), `${nama}: the below-minimum row lost its dash: «${teks(html)}»`);
+          // RESTATED, S2b (Pete's spec row 2): a leader (persona staff, as rendered here) reads a below-minimum row as its name and the one phrase, never a dash with its learners. Old: «Desimal — 4» (a dash and the count)
+          c.expect(teks(html).includes("Desimal. Belum dapat disimpulkan.") && !/Desimal\s*—/.test(teks(html)), `${nama}: the below-minimum row is not the name and the one phrase: «${teks(html)}»`);
           c.expect(/Pecahan senilai (70|80)%/.test(teks(html)), `${nama}: the normal row lost its figure`);
         }
       }
