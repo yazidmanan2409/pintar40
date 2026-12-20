@@ -39,3 +39,10 @@ Teacher with classes in each state of §2 (and a PD class); a leader without the
 
 ## 6 · Out (named so nobody walks them)
 R11 (session-strip truncation), R12 (suggestion/«Lewati»), learner and certificate pages (S3b), everything else (S4).
+
+## 7 · Amendments after Second Eye's answer (21 Dec 22:19Z; spec head 21fbf1690)
+- **Twelve routes, not ten:** the Mengajar index (home), the class page, bukti, langkah, murid/[orang], siapa, siapkan, soal, uji-cepat, **uji-cepat/hasil**, ulang, umpan-balik. Every check of §3 runs on all twelve; the three-reader check (S3A-U05) runs on all twelve, ID and EN.
+- **S3A-U11 (certifying result pages):** on a certifying (POST_TEST) fixture every result page (murid/[orang], uji-cepat/hasil, siapa, bukti, soal and ulang where they show a result) shows counts only, no per-question or per-objective verdict (ruling 74, O-7); I read the pages, not only the tests. Needs a POST_TEST fixture with submissions.
+- Hooks promised: `data-kepala`, `data-aksi-utama`, `data-aksi-tenang`, `data-pita` kept, `data-tally`. U05/U10 tables go in the PR body, shown red on main first. Journeys that read the teacher pages are listed by Second Eye (selftests a1-layar, arc-c2, arc-c5b-r5de, arc-l166, b5a, b6c, experience; audit b5-ujung, b6-cetak, b8-jalan, c12, e1-navigasi, e4b1-siapkan, e4d-penerima, e7-laporan, journey, l134-layar, laporan-jalan, rb-ujung, siap-jalan, studio-ujung; audit/staging golden-*): I read the classification in the PR.
+- Reader fixture (Second Eye's stack): school «Sekolah Sintetis Siklus», siklus-guru (EDUCATOR on the cycle class), siklus-kaprodi (head of department, no educator grant); both roles = an EDUCATOR role_assignment for the kaprodi on that class (app.seed_intent=synthetic); a leader in Mengelola asking /mengajar/<id> gets 307 to /?untuk=MENGAJAR&alasan=lain&lanjut=<route>. DST case: a throwaway school in a zone with DST (Indonesian zones have none).
+- **Candidate:** a fresh branch from main (name and sha at the pre-freeze checkpoint) with the build recipe (siap.sh, supabase db reset, synthetic env, npm run build, start on 3999).
