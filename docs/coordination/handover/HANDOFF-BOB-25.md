@@ -178,7 +178,7 @@ Staging builds `main` only (D-062(a)), so the staging send happens after the mer
 
 ## QUESTIONS
 1. **The limit values** (1/min per address and kind, 6/hour per address, 200/hour globally) are my proposal. The gate should confirm them or give others. A change is one migration row.
-2. **Security notices to `admin_gt@`** count against the per-address limit like any other email. BOB-28 sends them only at thresholds, so 6 an hour should not bind. If you want them exempt, it is one scope row.
+2. **Security notices to the platform security mailbox** count against the per-address limit like any other email. BOB-28 sends them only at thresholds, so 6 an hour should not bind. If you want them exempt, it is one scope row.
 
 ## READY
 Yes.
