@@ -18,6 +18,8 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { jam, kataZona } from "@/lib/tanggal";
 
 import { isi } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/uji-cepat/hasil");
 
 export const dynamic = "force-dynamic";
@@ -131,14 +133,13 @@ export default async function HasilUjiCepat({
 
         {/* E-C2-3: offered only where the per-question page answers (adaBuktiSoal; a PD class's is refused) */}
         {adaBuktiSoal(ctx.ini.jenis) ? (
-          <div className="pin-actions">
-            <Link className="pin-btn" href={`/mengajar/${id}/soal?penugasan=${tugas.id}`}>{s("mengajar.bukti.per_soal")}</Link>
-          </div>
+          <ul className="pin-list pin-aksi-tenang">
+            <li><BarisTautan href={`/mengajar/${id}/soal?penugasan=${tugas.id}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
+          </ul>
         ) : null}
 
         {/* ONE STEP BELOW: each learner, alphabetical, a list and not a ranking */}
-        <section className="pin-sec" aria-labelledby="pin-cepat-rincian">
-          <h2 id="pin-cepat-rincian" className="pin-cepat-rincian-judul">{s("mengajar.cepat.hasil.rincian")}</h2>
+        <Bagian id="pin-cepat-rincian" tingkat={2} className="pin-sec" judul={<>{s("mengajar.cepat.hasil.rincian")}</>}>
           <p className="pin-sub">{s("mengajar.cepat.hasil.rincian.arti")}</p>
           <Koleksi
             id="pin-cepat-murid"
@@ -172,7 +173,7 @@ export default async function HasilUjiCepat({
             locale={locale}
             untuk="educator"
           />
-        </section>
+        </Bagian>
 
         <KakiPintar />
       </main>

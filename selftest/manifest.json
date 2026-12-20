@@ -10145,6 +10145,16 @@
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md rows 1 and 2, U02, U03 and U06), selftest/s3a-kelas.test.ts, in the running app, on the rendered teacher's class page (ID and EN, the streamed page): the headline sentence is the first thing under the title, before the waiting list and the class switcher, for an open assessment (nobody has submitted; a close date; another open one), a closed one, a scheduled one (the date on the school's clock) and none assigned, and none for a professional-learning class; at most one bar, hidden from assistive technology and with no role; exactly one primary action (Bukti when an assessment is open or closed with submissions, Siapkan otherwise) and every other destination as a quiet row-link under today's conditions, none repeated; and the leader's class report (dari=pimpinan) carries no headline, no primary and no quiet link of the teacher's page; plants: a role on the bar, a bar that is read aloud, two bars, two primaries, a lost quiet link, the primary repeated, the headline after the waiting list, and a headline for a class that must have none are each red."
     },
     {
+      "id": "S3A-U04",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 3 and U04), selftest/s3a-blok.test.ts reads the source files of the pages under /mengajar (the home and eight class pages; the bukti page is words only): none builds a section by hand (div.pin-sec or section.pin-sec), a whole-row link by hand (Link.pin-row) or a row of buttons that are links to places (div.pin-actions); the home and the class page draw Bagian and the class page draws BarisTautan; langkah and soal have nothing for the primitives and are held to the same; plants: a hand-built section, a hand-built row-link and the button row are each red."
+    },
+    {
+      "id": "S3A-U08",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 4 and U08), selftest/s3a-blok.test.ts reads the source file src/app/experience.css and src/components/laporan/KomposisiKelas.tsx: the lowest band (data-pita penguatan), whose fill is #86B3A9 on white (about 2.3 to 1), gets one rule giving an ink outline of the selected-border width drawn inside its box, reaching the bar, its legend swatch and its dots in the one class report the teacher and the leader both read; plants: the rule removed (the fill alone), an outline that is not ink, one drawn outside the box, and a drawing of the band without the hook are each red."
+    },
+    {
       "id": "S2B-J01",
       "runner": "app",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."

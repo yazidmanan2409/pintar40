@@ -20,6 +20,8 @@ import AlasanNonaktif from "@/components/AlasanNonaktif";
 import { batasPelajaran } from "@/lib/batas-ketuntasan";
 import { supabaseServer } from "@/lib/supabase/server";
 import { judulHalaman } from "@/lib/judul-halaman";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/siapkan");
 
@@ -177,7 +179,7 @@ export default async function Siapkan({
                     <AlasanNonaktif id={`siap-alasan-${r.id}`}>{s(kunciKodePenugasan(tahan))}</AlasanNonaktif>
                   </div>
                 ) : (
-                  <Link key={r.id} className="pin-row" href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}>{isi}</Link>
+                  <BarisTautan key={r.id} href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}>{isi}</BarisTautan>
                 );
               })}
             </div>
@@ -267,8 +269,7 @@ export default async function Siapkan({
           <input type="hidden" name="terbitan" value={dipilih.id} />
           <input type="hidden" name="kursus" value={dipilih.courseId} />
 
-          <div className="pin-sec">
-            <h2>{s("mengajar.siap.jendela")}</h2>
+          <Bagian id="pin-jendela" tingkat={2} className="pin-sec" judul={s("mengajar.siap.jendela")}>
             <p className="pin-sub">{s("mengajar.siap.jendela.arti")}</p>
             <dl className="pin-facts">
               <div>
@@ -289,10 +290,9 @@ export default async function Siapkan({
                 </dd>
               </div>
             </dl>
-          </div>
+          </Bagian>
 
-          <div className="pin-sec">
-            <h2>{s("mengajar.siap.tinjau")}</h2>
+          <Bagian id="pin-tinjau" tingkat={2} className="pin-sec" judul={s("mengajar.siap.tinjau")}>
             <div className="pin-commit">
               {/* Batch 3 closure (Daisy, J5Jendela and J1Terbit step 6): who it is for is part of the review, «Disediakan
                   untuk Kelas 5A · 31 murid terdaftar hari ini», not a third column of the window */}
@@ -332,7 +332,7 @@ export default async function Siapkan({
               {/* W3.11 (J1 part two): what changed for whom, the window in words, and the way on beside it */}
               {sudah ? <BarisHasil nada="ok">{s("mengajar.sedia.ok")} {jendelaKata}.</BarisHasil> : null}
             </div>
-          </div>
+          </Bagian>
         </form>
 
         <KakiPintar />

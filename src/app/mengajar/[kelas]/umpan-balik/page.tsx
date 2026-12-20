@@ -11,6 +11,7 @@ import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import HasilKelas from "@/components/umpanbalik/HasilKelas";
 import { judulHalaman } from "@/lib/judul-halaman";
+import Bagian from "@/components/blok/Bagian";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/umpan-balik");
 
@@ -90,14 +91,13 @@ export default async function UmpanBalikKelas({
           siklus.map((c, i) => {
             const kunci = keadaanKunci(c.keadaan);
             return (
-              <section key={c.id} className="pin-sec" aria-labelledby={`pin-ub-${c.id}`}>
-                <h2 id={`pin-ub-${c.id}`}>{s("umpanbalik.hasil.judul")}</h2>
+              <Bagian key={c.id} id={`pin-ub-${c.id}`} tingkat={2} className="pin-sec" judul={s("umpanbalik.hasil.judul")}>
                 {/* The state as a sentence. The enum never reaches the page,
                     and a value this release does not know renders nothing at
                     all rather than its own identifier. */}
                 {kunci ? <p className="pin-meta">{s(kunci)}</p> : null}
                 <HasilKelas hasil={hasil[i]} locale={locale} persona="educator" />
-              </section>
+              </Bagian>
             );
           })
         )}
