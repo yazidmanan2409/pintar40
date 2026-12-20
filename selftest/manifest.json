@@ -10095,6 +10095,21 @@
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 7 and U07), selftest/s2b-blok.test.ts reads the file src/app/experience.css and the source of the readiness components: Kesiapan bukti is on a neutral surface, never the blue info ground (blue stays a reviewer's note), its figure is set larger, and its note is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red."
     },
     {
+      "id": "S3A-U07a",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 6 and U07), selftest/s3a-tangkap.test.ts, committed before the class page is touched: the function waktuSekolah in the source file src/lib/pemeliharaan-kontrak.ts reads a typed 07.30 on a school's clock in WIB, WITA and WIT (00:30Z, 23:30Z and 22:30Z of the day before), a missing or unkept zone as WIB, and a value that is not a date and a time as no instant; and the source file src/app/mengajar/pengerjaan-aksi.ts's ubahJadwalAksi keeps its rules (UUID guards, the school's own zone, the opening sent as none when unreadable, a typed but unreadable closing refused as WINDOW_INVALID on the field sampai before the database function is asked, the refusal code through kodePengerjaanDariGalat with the typed values given back, the success return to ?jadwal_diubah=ok#materi); plants: six rewrites that each change one rule are each red."
+    },
+    {
+      "id": "S3A-U05s",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md U05), selftest/s3a-rute.test.ts reads the source file of each of the eleven class pages under src/app/mengajar/[kelas]: every page opens with the educator guard (ajar.kelas) before it reads any data (a class id read, a school read, the waiting list); plants: a read placed before the guard, the guard removed, and each wrong answer the route test could be given (a leader served the educator's page, another text, other headers, a count or cause, a server error, the both-roles reader refused or given another main content) are each red."
+    },
+    {
+      "id": "S3A-U05",
+      "runner": "app",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md U05), selftest/s3a-rute.test.ts, in the running app, in a school of its own with a class, learners and open assessments, on the twelve pages under /mengajar (the home and eleven class pages) in ID and EN, reading the streamed rendered page: (i) the class's educator gets 200 and the page names the class; (ii) a head of department of the same school with no educator grant, asking in the Mengelola context, gets the answer for a nonexistent id (same status, same headers, same page text apart from the typed id, no figure or cause); (iii) the same person given the educator grant gets the educator's page (the same main content) in the Mengajar context, and in the Mengelola context the answer of (ii)."
+    },
+    {
       "id": "S2B-J01",
       "runner": "app",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."

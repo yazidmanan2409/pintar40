@@ -42,6 +42,7 @@ import { m1FormTests } from "./m1-form.test";
 import { b0LayarTests } from "./b0-layar.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { s2bRuteTests } from "./s2b-rute.test";
+import { s3aRuteTests } from "./s3a-rute.test";
 import { a3LayarAppTests } from "./a3-layar.test";
 import { c3wZAppTests } from "./c3w-z.test";
 import { zUxAppTests } from "./z-ux.test";
@@ -3642,6 +3643,7 @@ export const appTests: SelfTest[] = [
   ...m1FormTests,
   ...b0LayarTests.filter((x) => x.id !== "B0-K02"),
   ...s2bRuteTests,
+  ...s3aRuteTests.filter((x) => x.id !== "S3A-U05s"),
   ...a1LayarTests.filter((x) => !["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
   ...a3LayarAppTests,
   ...c3wZAppTests,
