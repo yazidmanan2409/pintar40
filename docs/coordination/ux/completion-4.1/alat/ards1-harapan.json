@@ -1,0 +1,13 @@
+{
+ "sumber": "DS-1 words first (Daisy, 20 Dec 2026, from main 150fe59c): the school-wide Murid card in the no-sitting state names the school, so a class-page reader cannot take it for a class count. New keys used ONLY for the school-wide figure; the class and educator keys (laporan.metrik.belum_ada_bukti, ketiadaan.jumlah.murid) stay unchanged. laporan.muncul.penilaian stays as is. Post-4.1.",
+ "kunci": {
+  "laporan.metrik.belum_ada_bukti.sekolah": [
+   "Belum ada bukti di sekolah ini yang memenuhi syarat untuk angka ini.",
+   "No qualifying evidence at this school for this figure yet."
+  ],
+  "ketiadaan.jumlah.murid.sekolah": [
+   "Sekarang {have} murid di sekolah ini; perlu {needed}.",
+   "Students at this school so far: {have}; needed: {needed}."
+  ]
+ }
+}
