@@ -51,7 +51,9 @@ export const b5cTests: SelfTest[] = [
       const c = new Checks();
       const hal = kode(baca(ctx.repoRoot, "src/app/mengajar/[kelas]/murid/[orang]/page.tsx"));
       c.expect(/ajar\.tujuanBelum\(id, orang\)/.test(hal), "the learner page does not ask which objectives the learner has not yet reached");
-      const bagian = /<section className="pin-sec" aria-labelledby="pin-murid-tujuan">[\s\S]*?<\/section>/.exec(hal)?.[0] ?? "";
+      // RESTATED, S3a: old: the section was found as <section className="pin-sec" aria-labelledby="pin-murid-tujuan">…</section>; new: it is D1's Bagian with the same id
+      // (<Bagian id="pin-murid-tujuan" …>…</Bagian>); why: S3a draws the teacher's sections through the one section primitive. What the section holds is asserted exactly as before.
+      const bagian = /<Bagian id="pin-murid-tujuan"[\s\S]*?<\/Bagian>/.exec(hal)?.[0] ?? "";
       // RESTATED (AR-C row 2, Daisy's «R2-B settled»): the meaning is tujuan_arti, or tujuan_arti_dihitung where the latest
       // sitting does not count (ARC-C212)
       c.expect(/s\("mengajar\.murid1\.tujuan"\)/.test(bagian) && /"mengajar\.murid1\.tujuan_arti"\)/.test(bagian)
@@ -121,11 +123,13 @@ export const b5cTests: SelfTest[] = [
       c.expect(/ajar\s*\.menungguKelas\(id, buka, fakta\.murid\.length, new Set\(tugas\.filter\(ajar\.masihBerlaku\)\.map\(\(x\) => x\.releaseId\)\), terbit\)/.test(langkah)
         && /kataMenunggu\(m, s, locale\)/.test(langkah) && !/mengajar\.langkah\.f1"|mengajar\.langkah\.f4"/.test(langkah),
         "«Yang bisa Anda lakukan sekarang» decides its waiting acts by itself rather than through menungguKelas");
+      // RESTATED, S3a: old: a class row and a «Sedang berjalan» row were <Link className="pin-row" href=…>; new: each is D1's row-link, <BarisTautan href=…> (the whole row one link,
+      // 44 px, its path encoded); why: S3a draws the teacher's lists of destinations through the one row-link primitive. Where each row opens, and what it says, is asserted as before.
       const beranda = kode(baca(ctx.repoRoot, "src/app/mengajar/page.tsx"));
       c.expect(/ajar\.menungguBeranda\(konteks\.kelas, buka, ringkas\)/.test(beranda)
-        && /const tunggu = \(menunggu\[k\.id\] \?\? \[\]\)\.filter\(\(m\) => m\.key !== "f1"\);[\s\S]*?<Link key=\{k\.id\} className="pin-row" href=\{`\/mengajar\/\$\{k\.id\}`\}>[\s\S]*?tunggu\.map\(\(m\) => \([\s\S]*?kataMenunggu\(m, s, locale, kataAnggota\("mengajar\.bukti\.murid", k\.jenis\)\)\.judul/.test(beranda),
+        && /const tunggu = \(menunggu\[k\.id\] \?\? \[\]\)\.filter\(\(m\) => m\.key !== "f1"\);[\s\S]*?<BarisTautan key=\{k\.id\} href=\{`\/mengajar\/\$\{encodeURIComponent\(k\.id\)\}`\}>[\s\S]*?tunggu\.map\(\(m\) => \([\s\S]*?kataMenunggu\(m, s, locale, kataAnggota\("mengajar\.bukti\.murid", k\.jenis\)\)\.judul/.test(beranda),
         "the home does not show each class's waiting work in its row (AR-D M4: the f1 act is each running row's, not the card's)");
-      c.expect(/buka\.map\(\(b\) => \([\s\S]*?<Link key=\{b\.id\} className="pin-row" href=\{`\/mengajar\/\$\{b\.nodeId\}\/siapa\?penugasan=\$\{b\.id\}`\}>/.test(beranda)
+      c.expect(/buka\.map\(\(b\) => \([\s\S]*?<BarisTautan key=\{b\.id\} href=\{`\/mengajar\/\$\{encodeURIComponent\(b\.nodeId\)\}\/siapa\?penugasan=\$\{encodeURIComponent\(b\.id\)\}`\}>/.test(beranda)
         && !/<div key=\{b\.id\} className="pin-row">/.test(beranda), "a «Sedang berjalan» row does not open");
       const ajar = kode(baca(ctx.repoRoot, "src/lib/pengajar.ts"));
       const fn = /export async function menungguBeranda\([\s\S]*?\n\}/.exec(ajar)?.[0] ?? "";

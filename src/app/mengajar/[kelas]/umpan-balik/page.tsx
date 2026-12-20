@@ -91,7 +91,7 @@ export default async function UmpanBalikKelas({
           siklus.map((c, i) => {
             const kunci = keadaanKunci(c.keadaan);
             return (
-              <Bagian key={c.id} id={`pin-ub-${c.id}`} tingkat={2} className="pin-sec" judul={s("umpanbalik.hasil.judul")}>
+              <Bagian key={c.id} id={`pin-ub-${c.id}`} tingkat={2} judul={s("umpanbalik.hasil.judul")}>
                 {/* The state as a sentence. The enum never reaches the page,
                     and a value this release does not know renders nothing at
                     all rather than its own identifier. */}

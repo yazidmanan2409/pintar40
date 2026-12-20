@@ -134,12 +134,12 @@ export default async function HasilUjiCepat({
         {/* E-C2-3: offered only where the per-question page answers (adaBuktiSoal; a PD class's is refused) */}
         {adaBuktiSoal(ctx.ini.jenis) ? (
           <ul className="pin-list pin-aksi-tenang">
-            <li><BarisTautan href={`/mengajar/${id}/soal?penugasan=${tugas.id}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/soal?penugasan=${encodeURIComponent(tugas.id)}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
           </ul>
         ) : null}
 
         {/* ONE STEP BELOW: each learner, alphabetical, a list and not a ranking */}
-        <Bagian id="pin-cepat-rincian" tingkat={2} className="pin-sec" judul={<>{s("mengajar.cepat.hasil.rincian")}</>}>
+        <Bagian id="pin-cepat-rincian" tingkat={2} judul={<>{s("mengajar.cepat.hasil.rincian")}</>}>
           <p className="pin-sub">{s("mengajar.cepat.hasil.rincian.arti")}</p>
           <Koleksi
             id="pin-cepat-murid"

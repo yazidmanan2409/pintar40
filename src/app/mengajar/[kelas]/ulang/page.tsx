@@ -167,7 +167,7 @@ export default async function UlangKelas({
         </form>
         )}
 
-        <Bagian id="pin-ulang-riwayat" tingkat={2} className="pin-sec" judul={<>{s("mengajar.ulang.riwayat")}</>}>
+        <Bagian id="pin-ulang-riwayat" tingkat={2} judul={<>{s("mengajar.ulang.riwayat")}</>}>
           {bahan.permintaan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.ulang.riwayat_kosong")} />
           ) : (

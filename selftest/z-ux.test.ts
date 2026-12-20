@@ -159,7 +159,9 @@ export const zUxStaticTests: SelfTest[] = [
       // (Z-N15-01 renders it), never a crash and never «nothing to study again»
       c.expect(/ulang: ulang\[i\] === null \? null : ulang\[i\]\.map\(/.test(ajar), "perluPenguatan does not keep a failed tujuanBelum read as null");
       const hal = buang(readFileSync(join(repoRoot, "src", "app", "mengajar", "[kelas]", "murid", "[orang]", "page.tsx"), "utf8"));
-      const bagian = /<section className="pin-sec" aria-labelledby="pin-murid-tujuan">[\s\S]*?<\/section>/.exec(hal)?.[0] ?? "";
+      // RESTATED, S3a: old: the section was found as <section className="pin-sec" aria-labelledby="pin-murid-tujuan">…</section>; new: it is D1's Bagian with the same id
+      // (<Bagian id="pin-murid-tujuan" …>…</Bagian>); why: S3a draws the teacher's sections through the one section primitive. What the section holds is asserted exactly as before.
+      const bagian = /<Bagian id="pin-murid-tujuan"[\s\S]*?<\/Bagian>/.exec(hal)?.[0] ?? "";
       c.expect(bagian !== "", "the objectives section was not found");
       c.expect(/belum === null \?[\s\S]*?mengajar\.murid1\.tujuan_gagal/.test(bagian), "a failed read is not said as a failure (mengajar.murid1.tujuan_gagal)");
       c.expect(/!adaUji \?[\s\S]*?mengajar\.murid1\.tujuan_belum_uji/.test(bagian), "«no Uji Penguasaan yet» is not its own state (mengajar.murid1.tujuan_belum_uji)");

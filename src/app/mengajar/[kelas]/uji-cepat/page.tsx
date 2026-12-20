@@ -163,14 +163,14 @@ export default async function UjiCepat({
           </dl>
           <p className="pin-catatan">{s("mengajar.cepat.hidup.catatan")}</p>
           <ul className="pin-list pin-aksi-tenang">
-            <li><BarisTautan href={`/mengajar/${id}/siapa?penugasan=${hidup.id}`}>{s("mengajar.cepat.hidup.siapa")}</BarisTautan></li>
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/siapa?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.cepat.hidup.siapa")}</BarisTautan></li>
             {/* W2.4 (D-120 Q8): once something is handed in, the score, the class first */}
             {hidup.mengumpulkan > 0 ? (
-              <li><BarisTautan href={`/mengajar/${id}/uji-cepat/hasil?penugasan=${hidup.id}`}>{s("mengajar.cepat.hasil.lihat")}</BarisTautan></li>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/uji-cepat/hasil?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.cepat.hasil.lihat")}</BarisTautan></li>
             ) : null}
             {/* M5: once something is handed in, the questions the class found hard; E-C2-3: only where that page answers */}
             {hidup.mengumpulkan > 0 && adaBuktiSoal(ctx.ini.jenis) ? (
-              <li><BarisTautan href={`/mengajar/${id}/soal?penugasan=${hidup.id}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/soal?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
             ) : null}
           </ul>
           <KakiPintar />
@@ -243,7 +243,7 @@ export default async function UjiCepat({
               )}
             </ol>
           </div>
-          <Bagian id="pin-cepat-dipilih" tingkat={2} className="pin-sec" judul={<>{s("mengajar.cepat.tinjau.soal")}</>}>
+          <Bagian id="pin-cepat-dipilih" tingkat={2} judul={<>{s("mengajar.cepat.tinjau.soal")}</>}>
             <ol className="pin-soal-kelas pin-cepat-dipilih">
               {dipilih.map((x, i) => (
                 <li key={x.id} className="pin-soal-baris" data-butir={x.id}>
@@ -328,7 +328,7 @@ export default async function UjiCepat({
               </div>
             </div>
 
-            <Bagian id="pin-cepat-pilih" tingkat={2} className="pin-sec" judul={<>{s("mengajar.cepat.pilih")}</>}>
+            <Bagian id="pin-cepat-pilih" tingkat={2} judul={<>{s("mengajar.cepat.pilih")}</>}>
               <p className="pin-sub">{s("mengajar.cepat.pilih.arti")}</p>
               {soalGagal ? (
                 <BarisHasil nada="gagal">{s("mengajar.cepat.soal.gagal")}</BarisHasil>

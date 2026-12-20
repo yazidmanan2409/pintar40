@@ -178,7 +178,7 @@ export default async function BerandaPengajar({
                 {s("mengajar.aksi.siapkan")} {satu.kursus} {s("mengajar.untuk")} {satu.kelasNama}
               </Link>
               <ul className="pin-list pin-aksi-tenang">
-                <li><BarisTautan href={`/mengajar/${satu.kelasId}`}>{s("mengajar.aksi.lihat")} {satu.kelasNama}</BarisTautan></li>
+                <li><BarisTautan href={`/mengajar/${encodeURIComponent(satu.kelasId)}`}>{s("mengajar.aksi.lihat")} {satu.kelasNama}</BarisTautan></li>
               </ul>
             </div>
           </div>
@@ -193,13 +193,13 @@ export default async function BerandaPengajar({
                 {s("mengajar.siap.eyebrow")}
               </Link>
               <ul className="pin-list pin-aksi-tenang">
-                <li><BarisTautan href={`/mengajar/${baru.kelasId}`}>{s("mengajar.aksi.lihat")} {baru.kelasNama}</BarisTautan></li>
+                <li><BarisTautan href={`/mengajar/${encodeURIComponent(baru.kelasId)}`}>{s("mengajar.aksi.lihat")} {baru.kelasNama}</BarisTautan></li>
               </ul>
             </div>
           </div>
         ) : null}
 
-        <Bagian id="pin-kelas" tingkat={2} className="pin-sec" dataAttr={{ "data-tur": "kelas" }} judul={s("mengajar.kelas.judul")}>
+        <Bagian id="pin-kelas" tingkat={2} dataAttr={{ "data-tur": "kelas" }} judul={s("mengajar.kelas.judul")}>
           <p className="pin-sub">{s("mengajar.kelas.sub")}</p>
           {konteks.kelas.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.kelas.kosong")} />
@@ -216,7 +216,7 @@ export default async function BerandaPengajar({
                 // a second mention here; the class card keeps the other act that waits on the class (material it may be given)
                 const tunggu = (menunggu[k.id] ?? []).filter((m) => m.key !== "f1");
                 return (
-                  <BarisTautan key={k.id} href={`/mengajar/${k.id}`}>
+                  <BarisTautan key={k.id} href={`/mengajar/${encodeURIComponent(k.id)}`}>
                     <span className="pin-title">{k.nama}</span>
                     <span className="pin-rowmeta">
                       {meta.map((m, i) => (
@@ -238,7 +238,7 @@ export default async function BerandaPengajar({
           )}
         </Bagian>
 
-        <Bagian id="berjalan" tingkat={2} className="pin-sec" dataAttr={{ "data-tur": "berjalan" }} judul={s("mengajar.berjalan.judul")}>
+        <Bagian id="berjalan" tingkat={2} dataAttr={{ "data-tur": "berjalan" }} judul={s("mengajar.berjalan.judul")}>
           {buka.length === 0 && tertahan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.berjalan.kosong")} />
           ) : (
@@ -247,7 +247,7 @@ export default async function BerandaPengajar({
                   the same row with the held wording «Siapa» uses */}
               {berjalanUrut.map(({ b, ditahan }) => (
                 // UX-37: a running assessment opens who has submitted it, as «Lihat bukti» and /langkah lead there
-                <BarisTautan key={b.id} href={`/mengajar/${b.nodeId}/siapa?penugasan=${b.id}`}>
+                <BarisTautan key={b.id} href={`/mengajar/${encodeURIComponent(b.nodeId)}/siapa?penugasan=${encodeURIComponent(b.id)}`}>
                   <span className="pin-title">
                     {judulAsesmen(b, locale, zonaDari(sekolahKelas.get(b.nodeId)))} · {nama.get(b.nodeId) ?? ""}
                   </span>

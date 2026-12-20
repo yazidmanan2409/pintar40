@@ -200,7 +200,7 @@ export default async function Siapa({
         ) : null}
 
         {/* W3.5 (Daisy, J2Kelas): one Table, each learner once with their state, filtered by state, never ranked */}
-        <Bagian id="pin-siapa-daftar" tingkat={2} className="pin-sec" dataAttr={{"data-siapa-jumlah": `${sudah.length}/${sedang.length}/${belum.length}`}} judul={<>{s(kataAnggota("mengajar.bukti.murid", ctx.ini.jenis))}</>}>
+        <Bagian id="pin-siapa-daftar" tingkat={2} dataAttr={{"data-siapa-jumlah": `${sudah.length}/${sedang.length}/${belum.length}`}} judul={<>{s(kataAnggota("mengajar.bukti.murid", ctx.ini.jenis))}</>}>
           {kunciHasil && untuk ? (
             <BarisHasil nada="ok" id="pin-siapa-hasil">
               {isi(s(kunciHasil), { nama: untuk.nama, n: menitHasil, waktu: sp.hasil === "diizinkan"

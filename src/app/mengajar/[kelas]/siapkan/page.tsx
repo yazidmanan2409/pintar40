@@ -179,7 +179,7 @@ export default async function Siapkan({
                     <AlasanNonaktif id={`siap-alasan-${r.id}`}>{s(kunciKodePenugasan(tahan))}</AlasanNonaktif>
                   </div>
                 ) : (
-                  <BarisTautan key={r.id} href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}>{isi}</BarisTautan>
+                  <BarisTautan key={r.id} href={`/mengajar/${encodeURIComponent(id)}/siapkan?terbitan=${encodeURIComponent(r.id)}`}>{isi}</BarisTautan>
                 );
               })}
             </div>
@@ -269,7 +269,7 @@ export default async function Siapkan({
           <input type="hidden" name="terbitan" value={dipilih.id} />
           <input type="hidden" name="kursus" value={dipilih.courseId} />
 
-          <Bagian id="pin-jendela" tingkat={2} className="pin-sec" judul={s("mengajar.siap.jendela")}>
+          <Bagian id="pin-jendela" tingkat={2} judul={s("mengajar.siap.jendela")}>
             <p className="pin-sub">{s("mengajar.siap.jendela.arti")}</p>
             <dl className="pin-facts">
               <div>
@@ -292,7 +292,7 @@ export default async function Siapkan({
             </dl>
           </Bagian>
 
-          <Bagian id="pin-tinjau" tingkat={2} className="pin-sec" judul={s("mengajar.siap.tinjau")}>
+          <Bagian id="pin-tinjau" tingkat={2} judul={s("mengajar.siap.tinjau")}>
             <div className="pin-commit">
               {/* Batch 3 closure (Daisy, J5Jendela and J1Terbit step 6): who it is for is part of the review, «Disediakan
                   untuk Kelas 5A · 31 murid terdaftar hari ini», not a third column of the window */}

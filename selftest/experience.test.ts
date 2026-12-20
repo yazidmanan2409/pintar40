@@ -4811,7 +4811,9 @@ export const experienceTests: SelfTest[] = [
       ].filter((f) => /\.tsx$/.test(f));
       for (const f of surfaces) {
         const src = readFileSync(f, "utf8");
-        for (const m of src.matchAll(/data-tur="([a-z]+)"/g)) anchorAda.add(m[1]);
+        // RESTATED, S3a: old: an anchor was an attribute data-tur="x"; new: also the Bagian primitive's dataAttr {"data-tur": "x"}; why: the home's two sections (kelas, berjalan) are Bagian now,
+        // and the tour's step must still point at an anchor a real surface carries.
+        for (const m of src.matchAll(/data-tur"?(?:=|:\s*)"([a-z]+)"/g)) anchorAda.add(m[1]);
         const i = src.indexOf("kosong={");
         if (i < 0) continue;
         let depth = 0, j = i + "kosong=".length;

@@ -182,9 +182,9 @@ export default async function Kelas({
             <Link className="pin-btn pin-primary" href={`/mengajar/${id}/siapkan`} data-aksi-utama="siapkan">{s("mengajar.aksi.siapkan")}</Link>
           )}
           <ul className="pin-list pin-aksi-tenang">
-            {utama === "bukti" ? <li><BarisTautan href={`/mengajar/${id}/siapkan`} dataAttr={{ "data-aksi-tenang": "siapkan" }}>{s("mengajar.aksi.siapkan")}</BarisTautan></li> : null}
-            <li><BarisTautan href={`/mengajar/${id}/uji-cepat`} dataAttr={{ "data-aksi-tenang": "uji-cepat" }}>{s("mengajar.aksi.uji_cepat")}</BarisTautan></li>
-            {utama === "siapkan" ? <li><BarisTautan href={`/mengajar/${id}/bukti`} dataAttr={{ "data-aksi-tenang": "bukti" }}>{s("mengajar.aksi.bukti")}</BarisTautan></li> : null}
+            {utama === "bukti" ? <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/siapkan`} dataAttr={{ "data-aksi-tenang": "siapkan" }}>{s("mengajar.aksi.siapkan")}</BarisTautan></li> : null}
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/uji-cepat`} dataAttr={{ "data-aksi-tenang": "uji-cepat" }}>{s("mengajar.aksi.uji_cepat")}</BarisTautan></li>
+            {utama === "siapkan" ? <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/bukti`} dataAttr={{ "data-aksi-tenang": "bukti" }}>{s("mengajar.aksi.bukti")}</BarisTautan></li> : null}
             {/* Readiness A2 (Daisy, 8 Nov): the teacher's own Ringkasan Kelas (CONTOH LAPORAN 2-guru) is reached from the class */}
             {ctx.ini.jenis !== "PARTICIPANT" ? (
               <li><BarisTautan href={`/edukator/ringkasan?kelas=${encodeURIComponent(id)}&dari=kelas`} dataAttr={{ "data-aksi-tenang": "ringkasan" }}>{s("laporan.kelas.judul")}</BarisTautan></li>
@@ -193,12 +193,12 @@ export default async function Kelas({
             {ctx.ini.jenis === "PARTICIPANT" ? (
               <li><BarisTautan href={alamatCatatan(id)} dataAttr={{ "data-aksi-tenang": "catatan" }}>{s("mengajar.kelas.catatan_pengembangan")}</BarisTautan></li>
             ) : null}
-            <li><BarisTautan href={`/mengajar/${id}/langkah`} dataAttr={{ "data-aksi-tenang": "langkah" }}>{s("mengajar.aksi.langkah")}</BarisTautan></li>
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/langkah`} dataAttr={{ "data-aksi-tenang": "langkah" }}>{s("mengajar.aksi.langkah")}</BarisTautan></li>
             {/* WP7C. The class's own feedback, beside the class's own evidence: a reading rather than an act, which is what `bukti` is too. Always offered,
                 because whether a round has been held is a fact the subject of one is entitled to, and the page behind it says plainly when there has not been one.
                 Z D-6: dark while the round is (UMPAN_BALIK_TERBUKA) */}
             {UMPAN_BALIK_TERBUKA ? (
-              <li><BarisTautan href={`/mengajar/${id}/umpan-balik`} dataAttr={{ "data-aksi-tenang": "umpan-balik" }}>{s("umpanbalik.guru.judul")}</BarisTautan></li>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/umpan-balik`} dataAttr={{ "data-aksi-tenang": "umpan-balik" }}>{s("umpanbalik.guru.judul")}</BarisTautan></li>
             ) : null}
           </ul>
         </div>
@@ -281,7 +281,7 @@ export default async function Kelas({
               {terbit
                 .filter((r) => !punya.has(r.id))
                 .map((r) => (
-                  <BarisTautan key={r.id} href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}>
+                  <BarisTautan key={r.id} href={`/mengajar/${encodeURIComponent(id)}/siapkan?terbitan=${encodeURIComponent(r.id)}`}>
                     <span className="pin-title">{judulMateri(r.kursus)}</span>
                     {/* DAISY-26 (UX-20): the date says which release; its version number means nothing to a teacher */}
                     <span className="pin-rowmeta">

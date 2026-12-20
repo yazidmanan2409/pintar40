@@ -546,7 +546,9 @@ export const bob43Tests: SelfTest[] = [
       }
       const kelas = baca("src", "app", "mengajar", "[kelas]", "page.tsx");
       c.expect(/kataAnggota\("mengajar\.fakta\.murid", ctx\.ini\.jenis\)/.test(kelas) && /kataAnggota\("mengajar\.murid\.judul", ctx\.ini\.jenis\)/.test(kelas)
-        && /ctx\.ini\.jenis === "PARTICIPANT" \? \(\s*<Link className="pin-btn" href=\{alamatCatatan\(id\)\}>/.test(kelas),
+        // RESTATED, S3a: old: the record link was <Link className="pin-btn" href={alamatCatatan(id)}>; new: a quiet row-link, <li><BarisTautan href={alamatCatatan(id)} …>; why: the class page has one
+        // primary action and its other destinations are D1's row-links (S3a row 2). The link is still offered only to a professional-learning class, to the same place.
+        && /ctx\.ini\.jenis === "PARTICIPANT" \? \(\s*<li><BarisTautan href=\{alamatCatatan\(id\)\}/.test(kelas),
         "the class page does not name its people by their kind, or does not lead the facilitator to the record");
       c.expect(/kataAnggota\("mengajar\.bukti\.murid", k\.jenis\)/.test(baca("src", "app", "mengajar", "page.tsx")), "the home's class cards still say «murid» for participants");
       c.expect(/kataAnggota\("mengajar\.bukti\.murid", jenis\)/.test(baca("src", "components", "bukti", "KeadaanHariIni.tsx"))
