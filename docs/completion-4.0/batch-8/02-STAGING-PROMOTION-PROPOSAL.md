@@ -137,7 +137,7 @@ the Mailpit sink:
 
 **What it changes on staging:**
 - The Golden School and test schools use `goldenschool+…@pintarselalu.com`, `…-admin@pintarselalu.com` and
-  `admin_gt@pintarselalu.com`, which stay allowed. These are PINTAR's own mailboxes, not third parties.
+  the platform security mailbox, which stay allowed. These are PINTAR's own mailboxes, not third parties.
 - Staging is at origin `https://staging.pintarselalu.com`, so the hold applies there.
 - **Held from now on:** the load-test staff at `example.co`, which is a real domain, not a reserved one. Their walks
   sign in by generated link and send nothing.
