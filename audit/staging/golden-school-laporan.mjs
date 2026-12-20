@@ -338,7 +338,7 @@ await step("L1", "GS-17 the teacher: signs in → Mengajar → «Kelas 5A» → 
   const out = [];
   const di = await masukSurel(guru, mail("guru"));
   if (di !== "/mengajar") throw new Error(`landed on ${di}, not /mengajar`);
-  const baris = guru.locator(`a.pin-row[href="/mengajar/${S.kelas}"]`);
+  const baris = guru.locator(`a.pin-baris-tautan[href="/mengajar/${S.kelas}"]`);
   await baris.waitFor({ timeout: SLOW });
   out.push(`Mengajar lists «${norm(await baris.innerText()).slice(0, 60)}»`);
   await klikTautan(guru, `/mengajar/${S.kelas}`);
@@ -655,7 +655,7 @@ await step("U1", "GS-20 (J2.9, J2.20) the class computer: her lesson locks after
   // lesson is unread, and the holder has read them all)
   const bukaPelajaran = async () => {
     await buka(p, `/belajar/${S.tugas}`);
-    await p.locator(`a.pin-row[href^="/belajar/${S.tugas}/pelajaran/"]`).first().click();
+    await p.locator(`a.pin-baris-tautan[href^="/belajar/${S.tugas}/pelajaran/"]`).first().click();
     await p.waitForURL((u) => u.pathname.includes("/pelajaran/"), { timeout: SLOW });
     await p.locator("p.pin-lpos").first().waitFor({ timeout: SLOW });
     await p.waitForLoadState("networkidle");

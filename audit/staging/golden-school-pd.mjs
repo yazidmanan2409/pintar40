@@ -526,7 +526,7 @@ await step("D12", `the facilitator gives the PD package to «${PD.kelas}» on Si
   await buka(F, `/mengajar/${C.kelas}/siapkan`);
   const daftar = norm(await F.locator("main").innerText().catch(() => ""));
   harus(rec, !/Matematika Kelas 5/.test(daftar), "the PD Kelas's Siapkan does not offer the academic chapter");
-  const baris = F.locator(`a.pin-row[href^="/mengajar/${C.kelas}/siapkan?terbitan="]`).filter({ hasText: "Pengembangan Profesi" }).first();
+  const baris = F.locator(`a.pin-baris-tautan[href^="/mengajar/${C.kelas}/siapkan?terbitan="]`).filter({ hasText: "Pengembangan Profesi" }).first();
   if (!harus(rec, (await baris.count()) > 0, "Siapkan offers the PD package")) { rec.catatan.push(daftar.slice(0, 240)); return; }
   await baris.click();
   await F.waitForURL((u) => u.searchParams.has("terbitan"), { timeout: SLOW });

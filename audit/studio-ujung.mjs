@@ -490,7 +490,7 @@ await step("U10", "the Guru gives the chapter to her class on Siapkan («✓ Dis
   await g.locator(`main a.pin-btn[href="/mengajar/${KELAS}"]`).first().click();
   await g.waitForURL((u) => u.pathname === `/mengajar/${KELAS}`, { timeout: SLOW });
   await g.waitForLoadState("networkidle");
-  const materi = g.locator(".pin-sec", { has: g.getByRole("heading", { name: "Materi untuk kelas ini" }) }).locator(".pin-row").filter({ hasText: JUDUL });
+  const materi = g.locator("section.pin-bagian", { has: g.getByRole("heading", { name: "Materi untuk kelas ini" }) }).locator(".pin-row").filter({ hasText: JUDUL });
   await materi.first().scrollIntoViewIfNeeded().catch(() => {});
   await shot(g, rec, "kelas-tersedia");
   const barisMateri = norm(await materi.first().innerText().catch(() => ""));

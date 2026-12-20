@@ -1229,7 +1229,7 @@ await step("S17b", "before the pass mark is set the teacher reads «Batas ketunt
   await magicSignIn(t, people.guru.email);
   await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
   await tutupTur(t);
-  const row = t.locator("a.pin-row").filter({ hasText: "Matematika Kelas 5" }).first();
+  const row = t.locator("a.pin-baris-tautan").filter({ hasText: "Matematika Kelas 5" }).first();
   if (!(await row.count())) { rec.verdict = "FAIL"; await tc.close(); return `Siapkan does not offer Bab 1; page: ${(await bodyText(t)).slice(0, 260)}`; }
   await row.click();
   await t.waitForLoadState("networkidle");
@@ -1294,7 +1294,7 @@ await step("S18", "the teacher assigns the published Bab 1 to Kelas 1A (Siapkan 
   await magicSignIn(t, people.guru.email);
   await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
   rec.shots.push(await shot(t, "siapkan-pilih"));
-  const row = t.locator("a.pin-row").filter({ hasText: "Matematika Kelas 5" }).first();
+  const row = t.locator("a.pin-baris-tautan").filter({ hasText: "Matematika Kelas 5" }).first();
   if (!(await row.count())) { rec.verdict = "FAIL"; return `Siapkan does not offer Bab 1; page: ${(await bodyText(t)).slice(0, 260)}`; }
   await row.click();
   await t.waitForLoadState("networkidle");
@@ -4330,7 +4330,7 @@ await step("S26d", "two chapters: Gita, part-way through Bab 1, finds her home c
   if (!/Layak dikerjakan lebih dulu/.test(layakTeks) || !/Bab 2/.test(layakTeks) || layakKe < 1) rec.verdict = "FAIL";
   await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
   await tutupTur(t);
-  const row = t.locator("a.pin-row").filter({ hasText: "Bab 2" }).first();
+  const row = t.locator("a.pin-baris-tautan").filter({ hasText: "Bab 2" }).first();
   if (!(await row.count())) { rec.verdict = "FAIL"; await tc.close(); notes.push(`Siapkan does not offer Bab 2: ${(await bodyText(t)).slice(0, 200)}`); return notes.join("; "); }
   const asal = norm(await row.locator(".pin-asal").first().innerText().catch(() => ""));
   if (asal !== "Materi sekolah") rec.verdict = "FAIL";
@@ -4677,7 +4677,7 @@ await step("S26f", "a correction by the screens: from a published course's page 
     await magicSignIn(t, people.guru2.email);
     await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
     await tutupTur(t);
-    const baris = t.locator("a.pin-row").filter({ hasText: "Pecahan untuk Kelas 4" });
+    const baris = t.locator("a.pin-baris-tautan").filter({ hasText: "Pecahan untuk Kelas 4" });
     const n = await baris.count();
     const href = n ? await baris.first().getAttribute("href") : "";
     rec.shots.push(await shot(t, "m10-siapkan"));
@@ -4814,7 +4814,7 @@ await step("S27h", "a head of department assigns and runs an Uji Cepat within th
     // S26d2), and Kelas 1A's own Uji Cepat from S26e is still running, so the head first gives Bab 1 to Eka's Kelas
     await h.goto(`${APP}/mengajar/${satuB}/siapkan`, { waitUntil: "networkidle" });
     await tutupTur(h);
-    const barisBab1 = h.locator("a.pin-row").filter({ hasText: "Matematika Kelas 5" }).filter({ hasText: "Bab 1:" }).first();
+    const barisBab1 = h.locator("a.pin-baris-tautan").filter({ hasText: "Matematika Kelas 5" }).filter({ hasText: "Bab 1:" }).first();
     if (!(await barisBab1.count())) { rec.verdict = "FAIL"; notes.push(`Siapkan does not offer Bab 1: ${(await bodyText(h)).slice(0, 200)}`); return notes.join("; "); }
     await barisBab1.click();
     const sediakan = h.locator('form:has(input[name="terbitan"]) button[type="submit"]').first();
