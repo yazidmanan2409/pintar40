@@ -10125,6 +10125,26 @@
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md U11, ruling 74 O-7), selftest/s3a-sertifikasi.test.ts, in the running app, on a certifying (Uji Penguasaan) fixture with two learners' finished sittings, the teacher's rendered pages bukti, siapa, soal, ulang, uji-cepat/hasil and the two learners' own records (murid/<learner>), ID and EN, the streamed page: only the soal page draws a per-question verdict of a certifying sitting (how many answered rightly, each option, the key, the names of those who did not): the finding for Bob, held as it is, and no other page does; plants: a per-question verdict line is flagged and a count line is not."
     },
     {
+      "id": "S3A-U01",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 1 and U01), selftest/s3a-kepala.test.ts runs the function in the source file src/lib/kepala-kelas.ts that gives the headline of the teacher's class page, from the reading the page already holds (the class headcount, its assessment assignments in effective state, the professional-learning flag): none assigned, scheduled (the earliest date, on the school's clock), open with nobody, some (n of m from the first open assessment with someone outstanding), all, closed (the latest), no students (Kelas ini belum punya murid in place of the open and closed sentences), the close date only when scheduled, other open assessments only when more than one, and no headline at all for a professional-learning class; read in ID and EN at counts 1, 5 and 25; plants: a wrong count, a headline for a professional-learning class, every student has submitted for no students, a close date nobody scheduled, and the wrong assessment are each red."
+    },
+    {
+      "id": "S3A-U03",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 2 and U03), selftest/s3a-kepala.test.ts runs the function aksiUtama in the source file src/lib/kepala-kelas.ts: the one primary action of the class page, Bukti when an assessment is open or closed with submissions, Siapkan when nothing is assigned, nothing is open, only a scheduled one exists, or the class is a professional-learning class; plants: Siapkan always (today), Bukti for a professional-learning class, and Bukti for a closed assessment nobody submitted are each red."
+    },
+    {
+      "id": "S3A-U09",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 7 and U09), selftest/s3a-kepala.test.ts reads Daisy's eleven keys for S3a (nine headline sentences and the two teacher texts mengajar.bukti.intro and tur.pg.6.isi) through the dictionary in the source file src/lib/hle.ts, ID and EN, exactly as her table alat/ars3a-harapan.json has them; the two changed texts say the one phrase and no retired wording."
+    },
+    {
+      "id": "S3A-U02",
+      "runner": "app",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md rows 1 and 2, U02, U03 and U06), selftest/s3a-kelas.test.ts, in the running app, on the rendered teacher's class page (ID and EN, the streamed page): the headline sentence is the first thing under the title, before the waiting list and the class switcher, for an open assessment (nobody has submitted; a close date; another open one), a closed one, a scheduled one (the date on the school's clock) and none assigned, and none for a professional-learning class; at most one bar, hidden from assistive technology and with no role; exactly one primary action (Bukti when an assessment is open or closed with submissions, Siapkan otherwise) and every other destination as a quiet row-link under today's conditions, none repeated; and the leader's class report (dari=pimpinan) carries no headline, no primary and no quiet link of the teacher's page; plants: a role on the bar, a bar that is read aloud, two bars, two primaries, a lost quiet link, the primary repeated, the headline after the waiting list, and a headline for a class that must have none are each red."
+    },
+    {
       "id": "S2B-J01",
       "runner": "app",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."

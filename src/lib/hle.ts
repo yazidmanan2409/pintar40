@@ -2575,6 +2575,15 @@ export type HleEvent =
   | "mengajar.fakta.berubah"
   | "mengajar.aksi.uji_cepat"
   | "mengajar.aksi.bukti"
+  | "mengajar.kelas.kepala.tanpa_penugasan"
+  | "mengajar.kelas.kepala.dijadwalkan"
+  | "mengajar.kelas.kepala.dibuka.tak_seorang"
+  | "mengajar.kelas.kepala.dibuka.sebagian"
+  | "mengajar.kelas.kepala.dibuka.semua"
+  | "mengajar.kelas.kepala.ditutup"
+  | "mengajar.kelas.kepala.tutup"
+  | "mengajar.kelas.kepala.lainnya"
+  | "mengajar.kelas.kepala.tanpa_murid"
   | "mengajar.aksi.langkah"
   | "mengajar.materi.judul"
   | "mengajar.materi.sub"
@@ -7678,7 +7687,7 @@ const table: Table = {
   "tur.pg.5.judul": { default: "Menyediakan materi", en: "Making material available" },
   "tur.pg.5.isi": { default: "Bab yang sudah diterbitkan sekolah tidak otomatis sampai ke murid. Tinjau yang akan diterima murid, lalu sediakan untuk kelas yang dipilih.", en: "A chapter the school has published does not reach students by itself. Review what students will receive, then make it available to the selected class." },
   "tur.pg.6.judul": { default: "Apa yang sudah bisa disimpulkan", en: "What can be concluded" },
-  "tur.pg.6.isi": { default: "PINTAR baru menyimpulkan bila buktinya cukup. «Belum cukup bukti» adalah keadaan biasa — artinya belum, bukan buruk.", en: "PINTAR only draws a conclusion when there is enough evidence. «Not yet enough evidence» is a normal state — it means not yet, not bad." },
+  "tur.pg.6.isi": { default: "PINTAR baru menyimpulkan bila buktinya cukup. «Belum dapat disimpulkan» adalah keadaan biasa — artinya belum, bukan buruk. Di kelas Anda, PINTAR juga menunjukkan berapa murid yang sudah ada dan berapa yang diperlukan.", en: "PINTAR only draws a conclusion when there is enough evidence. «Not enough evidence to say yet» is a normal state — it means not yet, not bad. In your class, PINTAR also shows how many students there are so far and how many are needed." },
   "tur.pg.7.judul": { default: "Bantuan", en: "Help" },
   "tur.pg.7.isi": { default: "Tur ini bisa dibuka lagi dari sini, termasuk langsung ke satu langkah. Untuk pertanyaan lain, hubungi bagian layanan sekolah.", en: "You can reopen this tour from here, or go straight to one step. For anything else, contact your school's support." },
 
@@ -8247,6 +8256,15 @@ const table: Table = {
   "mengajar.fakta.berubah": { default: "Perubahan terakhir", en: "Last changed" },
   "mengajar.aksi.uji_cepat": { default: "Uji Cepat", en: "Quick Assessment" },
   "mengajar.aksi.bukti": { default: "Lihat bukti", en: "See evidence" },
+  "mengajar.kelas.kepala.tanpa_penugasan": { default: "Belum ada asesmen yang ditugaskan di kelas ini.", en: "No assessment has been assigned to this class yet." },
+  "mengajar.kelas.kepala.dijadwalkan": { default: "Asesmen sudah dijadwalkan; dibuka {tanggal}.", en: "An assessment is scheduled; it opens {tanggal}." },
+  "mengajar.kelas.kepala.dibuka.tak_seorang": { default: "Asesmen sedang dibuka; belum ada murid yang mengumpulkan.", en: "An assessment is open; no student has submitted yet." },
+  "mengajar.kelas.kepala.dibuka.sebagian": { default: "Asesmen sedang dibuka. Belum mengumpulkan: {n} dari {m} murid.", en: "An assessment is open. Students who have not submitted: {n} of {m}." },
+  "mengajar.kelas.kepala.dibuka.semua": { default: "Asesmen sedang dibuka; semua murid sudah mengumpulkan.", en: "An assessment is open; every student has submitted." },
+  "mengajar.kelas.kepala.ditutup": { default: "Asesmen sudah ditutup. Yang mengumpulkan: {n} dari {m} murid.", en: "The assessment is closed. Students who submitted: {n} of {m}." },
+  "mengajar.kelas.kepala.tutup": { default: "Ditutup {tanggal}.", en: "Closes {tanggal}." },
+  "mengajar.kelas.kepala.lainnya": { default: "Asesmen lain yang sedang dibuka: {k}.", en: "Other open assessments: {k}." },
+  "mengajar.kelas.kepala.tanpa_murid": { default: "Kelas ini belum punya murid.", en: "This class has no students yet." },
   "mengajar.aksi.langkah": { default: "Langkah berikutnya", en: "What next" },
   "mengajar.materi.judul": { default: "Materi untuk kelas ini", en: "Material for this class" },
   "mengajar.materi.sub": { default: "Urutan mengikuti kurikulum sekolah. Menyediakan materi tidak sama dengan menerbitkannya; penerbitan dilakukan sekolah.", en: "Order follows the school's curriculum. Making material available is not the same as publishing it; the school publishes." },
@@ -8459,7 +8477,7 @@ const table: Table = {
   "mengajar.cepat.atau": { default: "atau", en: "or" },
   "mengajar.bukti.eyebrow": { default: "Bukti", en: "Evidence" },
   "mengajar.bukti.judul": { default: "Apa yang sudah bisa disimpulkan", en: "What can be concluded so far" },
-  "mengajar.bukti.intro": { default: "PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum.", en: "PINTAR only concludes when the official evidence is enough. Not yet enough does not mean bad — it means not yet." },
+  "mengajar.bukti.intro": { default: "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun. Untuk kelas Anda, PINTAR menunjukkan berapa murid yang sudah ada dan berapa yang diperlukan.", en: "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet. For your class, PINTAR shows how many students there are so far and how many are needed." },
   "mengajar.bukti.keadaan": { default: "Keadaan hari ini", en: "Where things stand today" },
   "mengajar.bukti.kumpul": { default: "Mengumpulkan", en: "Submitted" },
   "mengajar.bukti.jendela": { default: "Jendela", en: "Window" },

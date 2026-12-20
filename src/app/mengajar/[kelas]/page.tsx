@@ -28,6 +28,9 @@ import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
 import { isi, tanpaCelah } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
+import { kepalaKelas, aksiUtama, teksKepala, kemajuanKepala } from "@/lib/kepala-kelas";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]");
 
@@ -79,10 +82,11 @@ export default async function Kelas({
     );
   }
 
-  const [fakta, tugas, buka, terbit, riwayat, zona, tungguAnda, tempat] = await Promise.all([
+  const [fakta, tugas, semuaAsesmen, terbit, riwayat, zona, tungguAnda, tempat] = await Promise.all([
     ajar.faktaKelas(id),
     ajar.penugasan(id),
-    ajar.berjalan([id]),
+    // S3a: the headline also speaks of a closed and of a scheduled assessment (an existing read with its effective states asked for; the sections below keep the open ones)
+    ajar.berjalan([id], ["OPEN", "CLOSED", "SCHEDULED"]),
     ajar.terbitan(ctx.ini.institusi, id),
     ajar.riwayatPenugasan(id),
     supabaseServer().then((c) => zonaSekolah(c, ctx.ini.institusi)),
@@ -90,6 +94,12 @@ export default async function Kelas({
     menungguSaya(),
     tempatSaya(),
   ]);
+  const buka = semuaAsesmen.filter((b) => b.keadaan === "OPEN");
+  const pd = ctx.ini.jenis === "PARTICIPANT";
+  // S3a (R1): the headline and the one primary action come from the readings already held; the page decides nothing of its own
+  const kepala = kepalaKelas({ pd, murid: fakta.murid.length, tugas: semuaAsesmen });
+  const kemajuan = kepala.length > 0 ? kemajuanKepala({ pd, murid: fakta.murid.length, tugas: semuaAsesmen }) : null;
+  const utama = aksiUtama({ pd, tugas: semuaAsesmen });
   // W3.5 (Daisy, J2Kelas): the roster searched and paged (alphabetical, 50 a page, the total kept)
   const rosterHalaman = susunKoleksi(fakta.murid, { nama: (m) => m.nama, kueri: kueriDiminta(sp.cari), halaman: halamanKoleksi(sp.hal), ukuran: 50 });
 
@@ -129,6 +139,14 @@ export default async function Kelas({
         <div className="pin-head">
           <p className="pin-eyebrow">{s("mengajar.melihat")}</p>
           <h1 className="pin-h1">{ctx.ini.nama}</h1>
+          {/* S3a (R1), block 02: ONE sentence about the state of the class, directly under the title, before everything else; a professional-learning class has none.
+              The bar is decoration (the sentence carries every number), so it is hidden from assistive technology and has no role. */}
+          {kepala.length > 0 ? (
+            <div className="pin-kepala-blok">
+              <p className="pin-kepala" data-kepala="">{teksKepala(kepala, locale, zona)}</p>
+              {kemajuan !== null ? <div className="pin-kepala-bar" data-tally="" aria-hidden="true"><span style={{ width: `${Math.round(kemajuan * 100)}%` }} /></div> : null}
+            </div>
+          ) : null}
           <p className="pin-intro">{s("mengajar.kelas.intro")}</p>
         </div>
 
@@ -156,46 +174,36 @@ export default async function Kelas({
           </div>
         </dl>
 
-        <div className="pin-actions">
-          <Link className="pin-btn pin-primary" href={`/mengajar/${id}/siapkan`}>
-            {s("mengajar.siap.eyebrow")}
-          </Link>
-          <Link className="pin-btn" href={`/mengajar/${id}/uji-cepat`}>
-            {s("mengajar.aksi.uji_cepat")}
-          </Link>
-          <Link className="pin-btn" href={`/mengajar/${id}/bukti`}>
-            {s("mengajar.aksi.bukti")}
-          </Link>
-          {/* Readiness A2 (Daisy, 8 Nov): the teacher's own Ringkasan Kelas (CONTOH LAPORAN 2-guru) is reached from the class */}
-          {ctx.ini.jenis !== "PARTICIPANT" ? (
-            <Link className="pin-btn" href={`/edukator/ringkasan?kelas=${encodeURIComponent(id)}&dari=kelas`}>
-              {s("laporan.kelas.judul")}
-            </Link>
-          ) : null}
-          {/* DAISY-34 (D-070(a)): a professional-learning Kelas's record, for its facilitator; the database decides again */}
-          {ctx.ini.jenis === "PARTICIPANT" ? (
-            <Link className="pin-btn" href={alamatCatatan(id)}>
-              {s("mengajar.kelas.catatan_pengembangan")}
-            </Link>
-          ) : null}
-          <Link className="pin-btn" href={`/mengajar/${id}/langkah`}>
-            {s("mengajar.aksi.langkah")}
-          </Link>
-          {/* WP7C. The class's own feedback, beside the class's own evidence:
-              a reading rather than an act, which is what `bukti` is too. Always
-              offered, because whether a round has been held is a fact the
-              subject of one is entitled to, and the page behind it says plainly
-              when there has not been one. */}
-          {/* Z D-6: dark while the round is (UMPAN_BALIK_TERBUKA) */}
-          {UMPAN_BALIK_TERBUKA ? (
-            <Link className="pin-btn" href={`/mengajar/${id}/umpan-balik`}>
-              {s("umpanbalik.guru.judul")}
-            </Link>
-          ) : null}
+        {/* S3a (R1): ONE primary action, chosen by the state of the class (aksiUtama), and the rest as quiet row-links to the same places under the same conditions as before */}
+        <div className="pin-aksi-kelas">
+          {utama === "bukti" ? (
+            <Link className="pin-btn pin-primary" href={`/mengajar/${id}/bukti`} data-aksi-utama="bukti">{s("mengajar.aksi.bukti")}</Link>
+          ) : (
+            <Link className="pin-btn pin-primary" href={`/mengajar/${id}/siapkan`} data-aksi-utama="siapkan">{s("mengajar.aksi.siapkan")}</Link>
+          )}
+          <ul className="pin-list pin-aksi-tenang">
+            {utama === "bukti" ? <li><BarisTautan href={`/mengajar/${id}/siapkan`} dataAttr={{ "data-aksi-tenang": "siapkan" }}>{s("mengajar.aksi.siapkan")}</BarisTautan></li> : null}
+            <li><BarisTautan href={`/mengajar/${id}/uji-cepat`} dataAttr={{ "data-aksi-tenang": "uji-cepat" }}>{s("mengajar.aksi.uji_cepat")}</BarisTautan></li>
+            {utama === "siapkan" ? <li><BarisTautan href={`/mengajar/${id}/bukti`} dataAttr={{ "data-aksi-tenang": "bukti" }}>{s("mengajar.aksi.bukti")}</BarisTautan></li> : null}
+            {/* Readiness A2 (Daisy, 8 Nov): the teacher's own Ringkasan Kelas (CONTOH LAPORAN 2-guru) is reached from the class */}
+            {ctx.ini.jenis !== "PARTICIPANT" ? (
+              <li><BarisTautan href={`/edukator/ringkasan?kelas=${encodeURIComponent(id)}&dari=kelas`} dataAttr={{ "data-aksi-tenang": "ringkasan" }}>{s("laporan.kelas.judul")}</BarisTautan></li>
+            ) : null}
+            {/* DAISY-34 (D-070(a)): a professional-learning Kelas's record, for its facilitator; the database decides again */}
+            {ctx.ini.jenis === "PARTICIPANT" ? (
+              <li><BarisTautan href={alamatCatatan(id)} dataAttr={{ "data-aksi-tenang": "catatan" }}>{s("mengajar.kelas.catatan_pengembangan")}</BarisTautan></li>
+            ) : null}
+            <li><BarisTautan href={`/mengajar/${id}/langkah`} dataAttr={{ "data-aksi-tenang": "langkah" }}>{s("mengajar.aksi.langkah")}</BarisTautan></li>
+            {/* WP7C. The class's own feedback, beside the class's own evidence: a reading rather than an act, which is what `bukti` is too. Always offered,
+                because whether a round has been held is a fact the subject of one is entitled to, and the page behind it says plainly when there has not been one.
+                Z D-6: dark while the round is (UMPAN_BALIK_TERBUKA) */}
+            {UMPAN_BALIK_TERBUKA ? (
+              <li><BarisTautan href={`/mengajar/${id}/umpan-balik`} dataAttr={{ "data-aksi-tenang": "umpan-balik" }}>{s("umpanbalik.guru.judul")}</BarisTautan></li>
+            ) : null}
+          </ul>
         </div>
 
-        <div className="pin-sec">
-          <h2>{s("mengajar.berjalan.kelas")}</h2>
+        <Bagian id="pin-berjalan" tingkat={2} judul={s("mengajar.berjalan.kelas")}>
           {buka.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.berjalan.kosong")} />
           ) : (
@@ -217,10 +225,9 @@ export default async function Kelas({
               ))}
             </div>
           )}
-        </div>
+        </Bagian>
 
-        <div className="pin-sec" id="materi">
-          <h2>{s("mengajar.materi.judul")}</h2>
+        <Bagian id="materi" tingkat={2} judul={s("mengajar.materi.judul")}>
           <p className="pin-sub">{s("mengajar.materi.sub")}</p>
           {/* DAISY-18: "Sediakan" lands here, beside the material it made available */}
           {sedia === "ok" ? <BarisHasil nada="ok">{s("mengajar.sedia.ok")}</BarisHasil> : null}
@@ -274,11 +281,7 @@ export default async function Kelas({
               {terbit
                 .filter((r) => !punya.has(r.id))
                 .map((r) => (
-                  <Link
-                    key={r.id}
-                    className="pin-row"
-                    href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}
-                  >
+                  <BarisTautan key={r.id} href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}>
                     <span className="pin-title">{judulMateri(r.kursus)}</span>
                     {/* DAISY-26 (UX-20): the date says which release; its version number means nothing to a teacher */}
                     <span className="pin-rowmeta">
@@ -289,7 +292,7 @@ export default async function Kelas({
                       ) : null}
                     </span>
                     <span className="pin-pill pin-info">{s("mengajar.status.siap")}</span>
-                  </Link>
+                  </BarisTautan>
                 ))}
             </div>
           )}
@@ -319,7 +322,7 @@ export default async function Kelas({
               <p className="pin-sub">{s("mengajar.materi.hasil_murid")}</p>
             </details>
           ) : null}
-        </div>
+        </Bagian>
 
         {dijadwal ? <UbahJadwal kelasId={id} kelasNama={ctx.ini.nama} tugas={dijadwal} zona={zona} locale={locale} /> : null}
 
@@ -327,8 +330,7 @@ export default async function Kelas({
           <AkhiriPenugasan kelasId={id} tugas={diakhiri} pratinjau={pratinjau} kode={kodePenugasanDari(sp.kode)} locale={locale} />
         ) : null}
 
-        <div className="pin-sec">
-          <h2>{s(kataAnggota("mengajar.murid.judul", ctx.ini.jenis))}</h2>
+        <Bagian id="pin-murid" tingkat={2} judul={s(kataAnggota("mengajar.murid.judul", ctx.ini.jenis))}>
           <p className="pin-sub">
             {format.number(fakta.murid.length, locale)} {s(kataAnggota("mengajar.fakta.murid", ctx.ini.jenis)).toLowerCase()}.{" "}
             {s("mengajar.murid.sub")}
@@ -356,7 +358,7 @@ export default async function Kelas({
               untuk="educator"
             />
           )}
-        </div>
+        </Bagian>
 
         <KakiPintar />
       </main>

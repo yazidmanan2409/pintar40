@@ -817,10 +817,22 @@ export async function berjalan(
   keadaan: string[] = ["OPEN"],
 ): Promise<Berjalan[]> {
   if (nodeIds.length === 0) return [];
-  const tersimpan = keadaan.includes("CLOSED") ? [...new Set([...keadaan, "OPEN"])] : keadaan;
-  const { buka, sesi, anggota } = await bacaTugas(nodeIds, tersimpan);
+  const { buka, sesi, anggota } = await bacaTugas(nodeIds, keadaanTersimpan(keadaan));
   if (buka.length === 0) return [];
   return pilihBerjalan(buka, sesi, keadaan, Date.now(), anggota);
+}
+
+/**
+ * S3a: the STORED states a read of effective states must ask the database for. CLOSED is an OPEN assignment whose window has passed (BOB-42), and SCHEDULED is a
+ * stored SCHEDULED row or an OPEN one whose window has not opened (W16), so each also reads the stored OPEN rows and `pilihBerjalan` tells them apart afterwards.
+ */
+export function keadaanTersimpan(keadaan: readonly string[]): string[] {
+  const out = new Set<string>();
+  for (const k of keadaan) {
+    out.add(k);
+    if (k === "CLOSED" || k === "SCHEDULED") out.add("OPEN");
+  }
+  return [...out];
 }
 
 /** Sharon's C2 (05:15Z): asesmen_ringkas answers EMPTY for a whole call above 500 ids, so a reader with more running assessments than that would see blank titles with no error. The ids are asked in pieces of at most this size. */
