@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-20 | S3a spec @ 2a0f306b7 | NOT FINAL (BLOCKERS S3A-S1 to S5: inventory table, guard test on every page, certifying-result list and test, R9 note, U06) | [S3A-SPEC-READ-2a0f306b.md](S3A-SPEC-READ-2a0f306b.md) |
 | 2026-12-18 | PR #136 S2b KB update @ c084e3f7 | confidentiality **PASS** (ci 50297557905 success 13:25:13Z 19/19) | [PR136-S2B-KB-UPDATE-CONFIDENTIALITY-c084e3f7.md](PR136-S2B-KB-UPDATE-CONFIDENTIALITY-c084e3f7.md) |
 | 2026-12-18 | PR #135 S2b KB update @ 6938aeb8 | content clean; NOT A PASS: base moved (#133 merged 12:37:44Z, main c55a937a8); ci 50290656415 failure 12:42:45Z (floor) | [PR135-S2B-KB-UPDATE-READ-6938aeb8.md](PR135-S2B-KB-UPDATE-READ-6938aeb8.md) |
 | 2026-12-18 | S2b build #133 @ 66bb8022 | **FINAL** (ci 50280647308 success 11:49:56Z 19/19, 1930 passed 0 failed; journeys 50281110741 success 11:35:20Z) | [S2B-BUILD-FINAL-66bb8022.md](S2B-BUILD-FINAL-66bb8022.md) |
