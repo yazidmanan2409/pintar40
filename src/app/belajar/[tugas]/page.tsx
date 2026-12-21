@@ -9,6 +9,8 @@ import { posisi, putusan, statusKey, artiKey, barisLangkah, kalimatKesempatan, t
 import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 import JejakSiklus from "@/components/siklus/JejakSiklus";
 import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
 import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
@@ -156,19 +158,17 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
         {/* AR-C row 5 (C-5, L-59): two recommendation blocks, each from its own sitting and named by its source (Daisy §8);
             beside a certifying Uji Penguasaan result the Pemetaan Awal block shows no KUAT card */}
         {adaSaranAwal || adaSaranUji ? (
-          <section className="pin-sec" data-peta-bab="">
-            <h2>{s("siklus.peta_anda")}</h2>
+          <Bagian id="pin-peta-bab" tingkat={2} judul={s("siklus.peta_anda")} dataAttr={{ "data-peta-bab": "" }}>
             <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} />
             <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} />
-          </section>
+          </Bagian>
         ) : null}
 
         {lessons.length > 0 ? (
-          <section className="pin-sec">
-            <h2>{s("lesson.title")}</h2>
+          <Bagian id="pin-pelajaran" tingkat={2} judul={s("lesson.title")}>
             <div className="pin-list">
               {lessons.map((l) => (
-                <Link className="pin-row" key={l.lesson_id} href={`/belajar/${tugas}/pelajaran/${l.lesson_id}`}>
+                <BarisTautan key={l.lesson_id} href={`/belajar/${encodeURIComponent(tugas)}/pelajaran/${encodeURIComponent(l.lesson_id)}`} dataAttr={{ "data-baris-susun": "" }}>
                   <span className="pin-eyebrow">{l.modul}</span>
                   <span className="pin-title">{l.judul}</span>
                   <span className="pin-rowmeta">
@@ -176,10 +176,10 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
                       {s(lessonRead(l) ? "siklus.di.hasil" : "cycle.open")}
                     </span>
                   </span>
-                </Link>
+                </BarisTautan>
               ))}
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         <KakiPintar />
