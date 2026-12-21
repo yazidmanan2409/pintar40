@@ -36,7 +36,7 @@ export function periksaBlok(nama: string, src: string): string[] {
     const blok = k.slice(x.index!, i);
     if (/<Link\b[^>]*pin-btn/.test(blok) && !/TombolKirim|type="submit"|<button\b/.test(blok)) m.push(`source: S3A-U04: ${nama}: a list of destinations is built as a button row (div.pin-actions of links), not as BarisTautan row-links under one primary`);
   }
-  if (/<section className="pin-sec"/.test(k)) m.push(`source: S3A-U04: ${nama}: a section is built by hand (section.pin-sec), not through Bagian`);
+  if (/<section\b[^>]*className="pin-sec"/.test(k)) m.push(`source: S3A-U04: ${nama}: a section is built by hand (section.pin-sec), not through Bagian`);
   if (!/from "@\/components\/blok\/Bagian"/.test(k) && /<Bagian\b/.test(k)) m.push(`source: S3A-U04: ${nama}: Bagian is drawn but not imported from the one primitive`);
   return m;
 }
