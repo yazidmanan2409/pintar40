@@ -682,7 +682,10 @@ export const ardMenungguAppTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const pg = sumber(repoRoot, "src/app/mengajar/page.tsx");
-      const a = pg.indexOf('data-tur="kelas"'), b = pg.indexOf('data-tur="berjalan"');
+      // RESTATED, S3a: old: the two sections carried data-tur="kelas" and data-tur="berjalan" as attributes; new: they are Bagian sections that pass them as dataAttr ("data-tur": "kelas");
+      // why: S3a draws the home's sections through the one section primitive, which hands the hook to its <section>. The class card and the running list are read between the same two anchors.
+      const iTur = (n: string) => pg.search(new RegExp(`data-tur"?(?:=|:\\s*)"${n}"`));
+      const a = iTur("kelas"), b = iTur("berjalan");
       const kartu = a >= 0 && b > a ? pg.slice(a, b) : "";
       const baris = b > a ? pg.slice(b) : "";
       c.expect(kartu.length > 0 && baris.length > 0, "the class card's and the running list's source could not be located");

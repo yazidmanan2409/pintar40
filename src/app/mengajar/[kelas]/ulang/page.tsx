@@ -17,6 +17,7 @@ import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 
 import { isi } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/ulang");
 
 export const dynamic = "force-dynamic";
@@ -166,8 +167,7 @@ export default async function UlangKelas({
         </form>
         )}
 
-        <section className="pin-sec" aria-labelledby="pin-ulang-riwayat">
-          <h2 id="pin-ulang-riwayat">{s("mengajar.ulang.riwayat")}</h2>
+        <Bagian id="pin-ulang-riwayat" tingkat={2} judul={<>{s("mengajar.ulang.riwayat")}</>}>
           {bahan.permintaan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.ulang.riwayat_kosong")} />
           ) : (
@@ -182,7 +182,7 @@ export default async function UlangKelas({
               ))}
             </dl>
           )}
-        </section>
+        </Bagian>
 
         <KakiPintar />
       </main>

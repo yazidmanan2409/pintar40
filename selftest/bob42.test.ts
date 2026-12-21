@@ -168,7 +168,11 @@ export const bob42Tests: SelfTest[] = [
       const src = tanpaKomentar(readFileSync(join(repoRoot, "src", "lib", "pengajar.ts"), "utf8"));
       const badan = src.slice(src.indexOf("export async function berjalan("), src.indexOf("export async function siapa("));
       c.expect(/return pilihBerjalan\(buka, (?:rows<BarisSesiAsesmen>\(sesi\)|sesi), keadaan, Date\.now\(\)(?:, anggota)?\)/.test(badan)
-        && /keadaan\.includes\("CLOSED"\) \? \[\.\.\.new Set\(\[\.\.\.keadaan, "OPEN"\]\)\] : keadaan/.test(badan),
+        // RESTATED, S3a: old: berjalan asked for the stored OPEN rows itself when CLOSED was asked for (keadaan.includes("CLOSED") ? [...new Set([...keadaan, "OPEN"])] : keadaan); new: it asks
+        // keadaanTersimpan(keadaan), which does that for CLOSED and, for SCHEDULED (a stored SCHEDULED row or an OPEN one whose window has not opened), asks for SCHEDULED and OPEN; why: the class page's
+        // headline speaks of a closed and a scheduled assessment. The rule for CLOSED is executed below, unchanged in what it returns.
+        && /bacaTugas\(nodeIds, keadaanTersimpan\(keadaan\)\)/.test(badan)
+        && (() => { const kt = (mod as unknown as { keadaanTersimpan?: (k: string[]) => string[] } | null)?.keadaanTersimpan; return typeof kt === "function" && JSON.stringify(kt(["OPEN"])) === '["OPEN"]' && kt(["CLOSED"]).includes("OPEN") && kt(["CLOSED"]).includes("CLOSED") && kt(["OPEN", "CLOSED"]).length === 2 && kt(["SCHEDULED"]).includes("OPEN") && kt(["SCHEDULED"]).includes("SCHEDULED"); })(),
         "berjalan does not choose through pilihBerjalan with the real clock, or does not read OPEN rows when CLOSED is asked for");
       const halaman = tanpaKomentar(readFileSync(join(repoRoot, "src", "app", "mengajar", "[kelas]", "uji-cepat", "page.tsx"), "utf8"));
       c.expect(/ajar\.berjalan\(\[id\]\)/.test(halaman) && /const hidup = buka\.find\(\(b\) => b\.adHoc\) \?\? null;/.test(halaman),

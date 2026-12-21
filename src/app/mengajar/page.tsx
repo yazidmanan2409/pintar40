@@ -26,6 +26,8 @@ import { labelTanggal } from "@/lib/berjalan-tampil";
 import { supabaseServer } from "@/lib/supabase/server";
 
 import { isi } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 export const generateMetadata = judulHalaman("/mengajar");
 
 export const dynamic = "force-dynamic";
@@ -168,16 +170,16 @@ export default async function BerandaPengajar({
               {satu.kursus} {s("mengajar.layak.terbit")} {satu.kelasNama}
             </h2>
             <p className="pin-sub">{s("mengajar.layak.sebab")}</p>
-            <div className="pin-actions">
+            <div className="pin-aksi-kelas">
               <Link
                 className="pin-btn pin-primary"
                 href={`/mengajar/${satu.kelasId}/siapkan?terbitan=${satu.terbitanId}`}
               >
                 {s("mengajar.aksi.siapkan")} {satu.kursus} {s("mengajar.untuk")} {satu.kelasNama}
               </Link>
-              <Link className="pin-btn" href={`/mengajar/${satu.kelasId}`}>
-                {s("mengajar.aksi.lihat")} {satu.kelasNama}
-              </Link>
+              <ul className="pin-list pin-aksi-tenang">
+                <li><BarisTautan href={`/mengajar/${encodeURIComponent(satu.kelasId)}`}>{s("mengajar.aksi.lihat")} {satu.kelasNama}</BarisTautan></li>
+              </ul>
             </div>
           </div>
         ) : baru ? (
@@ -186,19 +188,18 @@ export default async function BerandaPengajar({
             <h2>
               {s("mengajar.layak.kelas_baru")} {baru.kelasNama}
             </h2>
-            <div className="pin-actions">
+            <div className="pin-aksi-kelas">
               <Link className="pin-btn pin-primary" href={`/mengajar/${baru.kelasId}/siapkan`}>
                 {s("mengajar.siap.eyebrow")}
               </Link>
-              <Link className="pin-btn" href={`/mengajar/${baru.kelasId}`}>
-                {s("mengajar.aksi.lihat")} {baru.kelasNama}
-              </Link>
+              <ul className="pin-list pin-aksi-tenang">
+                <li><BarisTautan href={`/mengajar/${encodeURIComponent(baru.kelasId)}`}>{s("mengajar.aksi.lihat")} {baru.kelasNama}</BarisTautan></li>
+              </ul>
             </div>
           </div>
         ) : null}
 
-        <div className="pin-sec" data-tur="kelas">
-          <h2>{s("mengajar.kelas.judul")}</h2>
+        <Bagian id="pin-kelas" tingkat={2} dataAttr={{ "data-tur": "kelas" }} judul={s("mengajar.kelas.judul")}>
           <p className="pin-sub">{s("mengajar.kelas.sub")}</p>
           {konteks.kelas.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.kelas.kosong")} />
@@ -215,7 +216,7 @@ export default async function BerandaPengajar({
                 // a second mention here; the class card keeps the other act that waits on the class (material it may be given)
                 const tunggu = (menunggu[k.id] ?? []).filter((m) => m.key !== "f1");
                 return (
-                  <Link key={k.id} className="pin-row" href={`/mengajar/${k.id}`}>
+                  <BarisTautan key={k.id} href={`/mengajar/${encodeURIComponent(k.id)}`}>
                     <span className="pin-title">{k.nama}</span>
                     <span className="pin-rowmeta">
                       {meta.map((m, i) => (
@@ -230,15 +231,14 @@ export default async function BerandaPengajar({
                         ))}
                       </span>
                     ) : null}
-                  </Link>
+                  </BarisTautan>
                 );
               })}
             </div>
           )}
-        </div>
+        </Bagian>
 
-        <div className="pin-sec" data-tur="berjalan" id="berjalan">
-          <h2>{s("mengajar.berjalan.judul")}</h2>
+        <Bagian id="berjalan" tingkat={2} dataAttr={{ "data-tur": "berjalan" }} judul={s("mengajar.berjalan.judul")}>
           {buka.length === 0 && tertahan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.berjalan.kosong")} />
           ) : (
@@ -247,7 +247,7 @@ export default async function BerandaPengajar({
                   the same row with the held wording «Siapa» uses */}
               {berjalanUrut.map(({ b, ditahan }) => (
                 // UX-37: a running assessment opens who has submitted it, as «Lihat bukti» and /langkah lead there
-                <Link key={b.id} className="pin-row" href={`/mengajar/${b.nodeId}/siapa?penugasan=${b.id}`}>
+                <BarisTautan key={b.id} href={`/mengajar/${encodeURIComponent(b.nodeId)}/siapa?penugasan=${encodeURIComponent(b.id)}`}>
                   <span className="pin-title">
                     {judulAsesmen(b, locale, zonaDari(sekolahKelas.get(b.nodeId)))} · {nama.get(b.nodeId) ?? ""}
                   </span>
@@ -277,11 +277,11 @@ export default async function BerandaPengajar({
                   {ditahan
                     ? <span className="pin-pill pin-attention">{s("atur.meta.ditahan_menunggu")}</span>
                     : <span className="pin-pill pin-neutral">{s("mengajar.status.berjalan")}</span>}
-                </Link>
+                </BarisTautan>
               ))}
             </div>
           )}
-        </div>
+        </Bagian>
 
         <KakiPintar />
       </main>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t, format, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as ajar from "@/lib/pengajar";
-import { adaBuktiSoal } from "@/lib/mengajar";
+import { adaBuktiSoal, kataAnggota } from "@/lib/mengajar";
 import { actionText, omissionText } from "../../../_intel";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -130,7 +130,7 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
         <div className="pin-head">
           <p className="pin-eyebrow">{s("mengajar.bukti.eyebrow")} · {ctx.ini.nama}</p>
           <h1 className="pin-h1">{s("mengajar.bukti.judul")}</h1>
-          <p className="pin-intro">{s("mengajar.bukti.intro")}</p>
+          <p className="pin-intro">{s(kataAnggota("mengajar.bukti.intro", ctx.ini.jenis))}</p>
         </div>
 
         <div className="pin-sec">

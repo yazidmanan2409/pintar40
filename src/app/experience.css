@@ -3496,7 +3496,6 @@ select:not([multiple]):not([size]) {
 /* A2 K4: the class figure's base is read with the figure, at body size in ink-1 (the shared meta line stays elsewhere) */
 .pin-cepat-kelas .pin-mm { font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--ink-1); }
 /* A2 K6: «Rincian nilai» is the page's section heading, not the section eyebrow */
-.pin-sec > h2.pin-cepat-rincian-judul { font-size: var(--t-section); line-height: var(--t-section-lh); letter-spacing: var(--t-section-ls); text-transform: none; color: var(--ink-1); }
 .pin-cepat-tanpa { color: var(--ink-3); }
 
 /* ───────────────────────────── W1.14 / W3.18 · Studio's pages on the v3 primitives (Batch 3; Daisy, 08-migration:
@@ -3865,6 +3864,9 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-pita-batang span:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .pin-lk-pita-batang span:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .pin-lk [data-pita="penguatan"] { background: var(--lk-pita-penguatan); color: var(--ink-1); }
+/* S3a (R9): the lowest band is #86B3A9 on white, about 2.3 : 1, so its fill alone does not carry the 3 : 1 a graphic needs: it gets an ink OUTLINE of the selected-border width, drawn INSIDE its box (so
+   nothing clips it). One rule for the bar and its legend swatch, on the teacher's class report and on the leader's (the same component); the bar stays aria-hidden and every number stays in the legend. */
+.pin-lk [data-pita="penguatan"] { outline: var(--border-selected) solid var(--ink-1); outline-offset: calc(-1 * var(--border-selected)); }
 .pin-lk [data-pita="berkembang"] { background: var(--lk-pita-berkembang); }
 .pin-lk [data-pita="mantap"] { background: var(--lk-pita-mantap); }
 .pin-lk-pita-ket { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-2); }
@@ -4217,3 +4219,14 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 /* AR-A (L-108; Daisy §5): «Cabut sertifikat» opens the panel's first section, set apart from the facts above as
    «Terbitkan ulang» is from it (.pin-ganti) */
 .pin-panel-bagian { margin-top: var(--space-5); border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }
+
+
+/* S3a (R1), block 02 on the teacher's class page: the headline sentence and at most one decorative bar under it */
+.pin-kepala-blok { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.pin-kepala { margin: 0; font-size: var(--type-body); line-height: var(--t-body-lh); color: var(--ink-1); font-weight: var(--weight-strong); }
+.pin-kepala-bar { height: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); overflow: hidden; }
+.pin-kepala-bar span { display: block; height: 100%; background: var(--pintar-primary); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* the one primary action and the quiet row-links under it */
+.pin-aksi-kelas { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+.pin-aksi-kelas > .pin-primary { justify-self: start; }
+.pin-aksi-tenang { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }

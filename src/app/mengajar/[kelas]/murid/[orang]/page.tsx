@@ -13,6 +13,7 @@ import { TeksBaris } from "@/components/teks/Teks";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { adaBuktiSoal } from "@/lib/mengajar";
 import { isi } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/murid/[orang]");
 
@@ -144,8 +145,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
           <p className="pin-intro">{s("mengajar.murid1.catatan")}</p>
         </div>
 
-        <section className="pin-sec" aria-labelledby="pin-murid-tugas">
-          <h2 id="pin-murid-tugas">{s("mengajar.murid1.tugas")}</h2>
+        <Bagian id="pin-murid-tugas" tingkat={2} judul={<>{s("mengajar.murid1.tugas")}</>}>
           {catatan.tugas.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.murid1.tugas_kosong")} />
           ) : (
@@ -164,10 +164,9 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
               ))}
             </dl>
           )}
-        </section>
+        </Bagian>
 
-        <section className="pin-sec" aria-labelledby="pin-murid-hasil">
-          <h2 id="pin-murid-hasil">{s("mengajar.murid1.hasil")}</h2>
+        <Bagian id="pin-murid-hasil" tingkat={2} judul={<>{s("mengajar.murid1.hasil")}</>}>
           <p className="pin-sub">{s("mengajar.murid1.hasil_arti")}</p>
           {catatan.hasil.status !== "ok" && !hanyaTakTerhitung ? (
             <KartuKetiadaan entry={catatan.hasil} locale={locale} persona="educator" />
@@ -221,12 +220,11 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
               ))}
             </dl>
           )}
-        </section>
+        </Bagian>
 
         {/* W2.18 (J5.13): the objectives by their statement (the learner's result's own rows, DAISY-29), no figure
             and no item; «belum» is what to work on next, never a failure (X.5) */}
-        <section className="pin-sec" aria-labelledby="pin-murid-tujuan">
-          <h2 id="pin-murid-tujuan">{s("mengajar.murid1.tujuan")}</h2>
+        <Bagian id="pin-murid-tujuan" tingkat={2} judul={<>{s("mengajar.murid1.tujuan")}</>}>
           {/* AR-C row 2 (Daisy's «R2-B settled»): the lead names the counted sittings when the latest does not count */}
           <p className="pin-sub">{s(sumber === "YANG_DIHITUNG" ? "mengajar.murid1.tujuan_arti_dihitung" : "mengajar.murid1.tujuan_arti")}</p>
           {/* K-03: a failed read is said as one, and no Uji Penguasaan yet is its own state, before «none below target» */}
@@ -254,7 +252,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
           {catatan.ujiTerakhirTidakDihitung ? (
             <p className="pin-meta" data-tidak-dihitung-lanjut="">{s("mengajar.murid1.tidak_dihitung.lanjut")}</p>
           ) : null}
-        </section>
+        </Bagian>
 
         <KakiPintar />
       </main>

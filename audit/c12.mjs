@@ -279,7 +279,7 @@ rollback;`], { encoding: "utf8" }).trim().split("\n").filter((l) => l && !/^(BEG
         notes.push(`the PD Kelas's Siapkan offers the academic Bab 1: ${/Matematika Kelas 5/.test(daftar)}`);
         if (/Matematika Kelas 5/.test(daftar)) rec.verdict = "FAIL";
       }
-      const row = f.locator("a.pin-row").filter({ hasText: i === 0 ? "Bab 1: Merencanakan" : "Bab 2: Umpan Balik" }).first();
+      const row = f.locator("a.pin-baris-tautan").filter({ hasText: i === 0 ? "Bab 1: Merencanakan" : "Bab 2: Umpan Balik" }).first();
       if (!(await row.count())) { rec.verdict = "FAIL"; notes.push(`Siapkan does not offer PD Bab ${i + 1}: ${daftar.slice(0, 240)}`); return notes.join("; "); }
       await row.click();
       await f.waitForLoadState("networkidle");

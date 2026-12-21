@@ -467,7 +467,7 @@ await step("U10", "the Guru gives the chapter to her class on Siapkan («✓ Dis
   await pilihPintu(g, "MENGAJAR");
   await g.goto(`${APP}/mengajar/${KELAS}/siapkan`, { waitUntil: "networkidle" });
   await tutupTur(g);
-  const row = g.locator("a.pin-row").filter({ hasText: "disusun guru" }).first();
+  const row = g.locator("a.pin-baris-tautan").filter({ hasText: "disusun guru" }).first();
   if (!harus(rec, (await row.count()) > 0, "Siapkan offers the chapter")) return;
   await row.click();
   await g.waitForLoadState("networkidle");
@@ -490,7 +490,7 @@ await step("U10", "the Guru gives the chapter to her class on Siapkan («✓ Dis
   await g.locator(`main a.pin-btn[href="/mengajar/${KELAS}"]`).first().click();
   await g.waitForURL((u) => u.pathname === `/mengajar/${KELAS}`, { timeout: SLOW });
   await g.waitForLoadState("networkidle");
-  const materi = g.locator(".pin-sec", { has: g.getByRole("heading", { name: "Materi untuk kelas ini" }) }).locator(".pin-row").filter({ hasText: JUDUL });
+  const materi = g.locator("section.pin-bagian", { has: g.getByRole("heading", { name: "Materi untuk kelas ini" }) }).locator(".pin-row").filter({ hasText: JUDUL });
   await materi.first().scrollIntoViewIfNeeded().catch(() => {});
   await shot(g, rec, "kelas-tersedia");
   const barisMateri = norm(await materi.first().innerText().catch(() => ""));

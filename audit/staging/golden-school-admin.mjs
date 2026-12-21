@@ -657,13 +657,13 @@ await step("A11", `GS-11 (J5.4): Mengajar → «${KELAS}» → «Siapkan» → t
   if (tugasKelas() !== "0") { rec.verdict = "NOTE"; return `«${KELAS}» already has the chapter`; }
   const jejak = [];
   // by clicking: the class from Mengajar, «Siapkan» from the class, the chapter from Siapkan's list
-  await G.locator(`a.pin-row[href="/mengajar/${kl}"]`).first().click();
+  await G.locator(`a.pin-baris-tautan[href="/mengajar/${kl}"]`).first().click();
   await G.waitForURL((u) => u.pathname === `/mengajar/${kl}`, { timeout: SLOW });
   await G.waitForLoadState("networkidle");
   await closeTour(G);
   await klikTautan(G, `/mengajar/${kl}/siapkan`);
   await shot(G, "a11-siapkan-pilih");
-  const baris = G.locator(`a.pin-row[href^="/mengajar/${kl}/siapkan?terbitan="]`).filter({ hasText: "Matematika Kelas 5" }).first();
+  const baris = G.locator(`a.pin-baris-tautan[href^="/mengajar/${kl}/siapkan?terbitan="]`).filter({ hasText: "Matematika Kelas 5" }).first();
   if (!(await baris.count())) {
     rec.verdict = "FAIL";
     return `Siapkan does not offer the chapter: "${norm(await G.locator("main").innerText().catch(() => "")).slice(0, 260)}"`;

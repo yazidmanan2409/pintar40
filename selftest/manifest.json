@@ -10095,6 +10095,86 @@
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 7 and U07), selftest/s2b-blok.test.ts reads the file src/app/experience.css and the source of the readiness components: Kesiapan bukti is on a neutral surface, never the blue info ground (blue stays a reviewer's note), its figure is set larger, and its note is drawn exactly once by each component, which are alternatives on the school summary and never both on a page; plants: the blue surface back and the note drawn twice are each red."
     },
     {
+      "id": "S3A-U07a",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 6 and U07), selftest/s3a-tangkap.test.ts, committed before the class page is touched: the function waktuSekolah in the source file src/lib/pemeliharaan-kontrak.ts reads a typed 07.30 on a school's clock in WIB, WITA and WIT (00:30Z, 23:30Z and 22:30Z of the day before), a missing or unkept zone as WIB, and a value that is not a date and a time as no instant; and the source file src/app/mengajar/pengerjaan-aksi.ts's ubahJadwalAksi keeps its rules (UUID guards, the school's own zone, the opening sent as none when unreadable, a typed but unreadable closing refused as WINDOW_INVALID on the field sampai before the database function is asked, the refusal code through kodePengerjaanDariGalat with the typed values given back, the success return to ?jadwal_diubah=ok#materi); plants: six rewrites that each change one rule are each red."
+    },
+    {
+      "id": "S3A-U05s",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md U05), selftest/s3a-rute.test.ts reads the source file of each of the eleven class pages under src/app/mengajar/[kelas]: every page opens with the educator guard (ajar.kelas) before it reads any data (a class id read, a school read, the waiting list); plants: a read placed before the guard, the guard removed, and each wrong answer the route test could be given (a leader served the educator's page, another text, other headers, a count or cause, a server error, the both-roles reader refused or given another main content) are each red."
+    },
+    {
+      "id": "S3A-U05",
+      "runner": "app",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md U05), selftest/s3a-rute.test.ts, in the running app, in a school of its own with a class, learners and open assessments, on the twelve pages under /mengajar (the home and eleven class pages) in ID and EN, reading the streamed rendered page: (i) the class's educator gets 200 and the page names the class; (ii) a head of department of the same school with no educator grant, asking in the Mengelola context, gets the answer for a nonexistent id (same status, same headers, same page text apart from the typed id, no figure or cause); (iii) the same person given the educator grant gets the educator's page (the same main content) in the Mengajar context, and in the Mengelola context the answer of (ii)."
+    },
+    {
+      "id": "S3A-U10",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md section 0 and U10), selftest/s3a-sapu.test.ts runs S2B-U12's sweep by import and by call over the source files under src/app and src/components with the educator-only allowlist switched off: the held result is exactly four hits, all in the source file src/app/mengajar/[kelas]/bukti/page.tsx (the educator's own withheld lines and class population line, behind the educator guard), nothing in the other pages of /mengajar, a component or a leader page; every class page under /mengajar opens with the educator guard; plants: a withheld count key on another educator page, a count sentence in a leader page, and a hit lost from the bukti page are each red."
+    },
+    {
+      "id": "S3A-U07b",
+      "runner": "app",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 6 (2) and U07), selftest/s3a-kelas.test.ts, in the running app, on the rendered class page /mengajar/<class> (ID and EN, the streamed page) with one lesson assignment in each state: ACTIVE and open (the Akhiri and Ubah jadwal links, the state word Tersedia, each link opening its own panel), scheduled (both links, the word Dijadwalkan, never Tersedia), ended and withdrawn (no act left on the row; one row in the closed disclosure with its own data-materi-jenis), and ACTIVE in a professional-learning class (Akhiri yes, Ubah jadwal never, and a jadwal request opens no panel); captured before the page is rewritten, so that the rewrite must keep every one."
+    },
+    {
+      "id": "S3A-U11",
+      "runner": "app",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md U11, ruling 74 O-7), selftest/s3a-sertifikasi.test.ts, in the running app, on a certifying (Uji Penguasaan) fixture with two learners' finished sittings, the teacher's rendered pages bukti, siapa, soal, ulang, uji-cepat/hasil and the two learners' own records (murid/<learner>), ID and EN, the streamed page: only the soal page draws a per-question verdict of a certifying sitting (how many answered rightly, each option, the key, the names of those who did not): the finding for Bob, held as it is, and no other page does; plants: a per-question verdict line is flagged and a count line is not."
+    },
+    {
+      "id": "S3A-U01",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 1 and U01), selftest/s3a-kepala.test.ts runs the function in the source file src/lib/kepala-kelas.ts that gives the headline of the teacher's class page, from the reading the page already holds (the class headcount, its assessment assignments in effective state, the professional-learning flag): none assigned, scheduled (the earliest date, on the school's clock), open with nobody, some (n of m from the first open assessment with someone outstanding), all, closed (the latest), no students (Kelas ini belum punya murid in place of the open and closed sentences), the close date only when scheduled, other open assessments only when more than one, and no headline at all for a professional-learning class; read in ID and EN at counts 1, 5 and 25; plants: a wrong count, a headline for a professional-learning class, every student has submitted for no students, a close date nobody scheduled, and the wrong assessment are each red."
+    },
+    {
+      "id": "S3A-U03",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 2 and U03), selftest/s3a-kepala.test.ts runs the function aksiUtama in the source file src/lib/kepala-kelas.ts: the one primary action of the class page, Bukti when an assessment is open or closed with submissions, Siapkan when nothing is assigned, nothing is open, only a scheduled one exists, or the class is a professional-learning class; plants: Siapkan always (today), Bukti for a professional-learning class, and Bukti for a closed assessment nobody submitted are each red."
+    },
+    {
+      "id": "S3A-U09",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 7 and U09), selftest/s3a-kepala.test.ts reads Daisy's twelve keys for S3a (nine headline sentences, the two teacher texts mengajar.bukti.intro and tur.pg.6.isi, and the participant form of the intro, mengajar.bukti.intro_peserta, which the page takes for a professional-learning class) through the dictionary in the source file src/lib/hle.ts, ID and EN, exactly as her table alat/ars3a-harapan.json has them; the two changed texts say the one phrase and no retired wording."
+    },
+    {
+      "id": "S3A-U02",
+      "runner": "app",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md rows 1 and 2, U02, U03 and U06), selftest/s3a-kelas.test.ts, in the running app, on the rendered teacher's class page (ID and EN, the streamed page): the headline sentence is the first thing under the title, before the waiting list and the class switcher, for an open assessment (nobody has submitted; a close date; another open one), a closed one, a scheduled one (the date on the school's clock) and none assigned, and none for a professional-learning class; at most one bar, hidden from assistive technology and with no role; exactly one primary action (Bukti when an assessment is open or closed with submissions, Siapkan otherwise) and every other destination as a quiet row-link under today's conditions, none repeated; and the leader's class report (dari=pimpinan) carries no headline, no primary and no quiet link of the teacher's page; plants: a role on the bar, a bar that is read aloud, two bars, two primaries, a lost quiet link, the primary repeated, the headline after the waiting list, and a headline for a class that must have none are each red."
+    },
+    {
+      "id": "S3A-U04",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 3 and U04), selftest/s3a-blok.test.ts reads the source files of the pages under /mengajar (the home and eight class pages; the bukti page is words only): none builds a section by hand (div.pin-sec or section.pin-sec), a whole-row link by hand (Link.pin-row) or a row of buttons that are links to places (div.pin-actions); the home and the class page draw Bagian and the class page draws BarisTautan; langkah and soal have nothing for the primitives and are held to the same; plants: a hand-built section, a hand-built row-link and the button row are each red."
+    },
+    {
+      "id": "S3A-U08",
+      "runner": "static",
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 4 and U08), selftest/s3a-blok.test.ts reads the source file src/app/experience.css and src/components/laporan/KomposisiKelas.tsx: the lowest band (data-pita penguatan), whose fill is #86B3A9 on white (about 2.3 to 1), gets one rule giving an ink outline of the selected-border width drawn inside its box, reaching the bar, its legend swatch and its dots in the one class report the teacher and the leader both read; plants: the rule removed (the fill alone), an outline that is not ink, one drawn outside the box, and a drawing of the band without the hook are each red."
+    },
+    {
+      "id": "S3A-U12",
+      "runner": "static",
+      "proves": "AR-79 S3a (Bob's condition on the restated R3-A2-01), selftest/s3a-blok.test.ts reads the source file src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx and renders the real section primitive (src/components/blok/Bagian.tsx, compiled and run in a child process) with the very props the page passes for Rincian nilai: an h2 of class pin-bagian-judul, which is the class src/app/globals.css sizes as a section heading in ink-1 and does not set as an eyebrow, so the check of the primitive's rule guards this page; plants: a level-3 section and a heading that lost its class are each red."
+    },
+    {
+      "id": "S3A-U13",
+      "runner": "app",
+      "proves": "AR-79 S3a (the journeys' finding RB1-C2 on the frozen sha), selftest/s3a-pd.test.ts, in the running app, on a professional-learning class (ID and EN, the streamed rendered page): the class page, Lihat bukti and Langkah berikutnya say peserta and participants and never murid and students; plants: the learner noun is flagged and the participant noun is not."
+    },
+    {
+      "id": "S3A-U14",
+      "runner": "static",
+      "proves": "AR-79 S3a (the journeys' finding U10 on the frozen sha), selftest/s3a-pd.test.ts reads the source file of the Siapkan page and renders the real row-link primitive (src/components/blok/BarisTautan.tsx, compiled and run in a child process) with the very address the page builds for an offered release: an anchor of class pin-baris-tautan to the Siapkan address with the terbitan parameter that carries the row's text, so the product still offers the chapter with the same control and words; the held row is unchanged; plant: a row with no route draws no anchor."
+    },
+    {
+      "id": "S3A-U15",
+      "runner": "static",
+      "proves": "AR-79 S3a (Sharon's S3A-J1, Bob), selftest/s3a-pd.test.ts reads the source file of every audit script under audit: each line that uses a class S3a removed from the teacher's pages (pin-row, pin-sec, pin-btn, pin-facts, pin-actions) is listed with the page it reads and why S3a does not touch it, so a selector left on a removed class cannot stay unnoticed; plants: the two Siapkan selectors the journeys tripped on (a.pin-row in studio-ujung.mjs and in golden-school-studio.mjs) and a new selector are each red."
+    },
+    {
       "id": "S2B-J01",
       "runner": "app",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."

@@ -55,7 +55,9 @@ export const zD6Tests: SelfTest[] = [
       c.expect(/export const UMPAN_BALIK_TERBUKA = false;/.test(baca("src", "lib", "umpanbalik-kontrak.ts")), "UMPAN_BALIK_TERBUKA is not false");
       const belajar = baca("src", "app", "belajar", "page.tsx");
       c.expect(/const umpanBalik = UMPAN_BALIK_TERBUKA \? \(\(await ub\.siklusSaya\(\)\) \?\? \[\]\) : \[\];/.test(belajar), "Belajar still reads the learner's rounds while dark");
-      c.expect(/\{UMPAN_BALIK_TERBUKA \? \(\s*<Link className="pin-btn" href=\{`\/mengajar\/\$\{id\}\/umpan-balik`\}>/.test(baca("src", "app", "mengajar", "[kelas]", "page.tsx")),
+      // RESTATED, S3a: old: the class page's link was <Link className="pin-btn" href={`/mengajar/${id}/umpan-balik`}>; new: a quiet row-link, <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/umpan-balik`}>;
+      // why: the class page has one primary action and its other destinations are D1's row-links (S3a row 2). The link is still held by UMPAN_BALIK_TERBUKA, to the same place.
+      c.expect(/\{UMPAN_BALIK_TERBUKA \? \(\s*<li><BarisTautan href=\{`\/mengajar\/\$\{encodeURIComponent\(id\)\}\/umpan-balik`\}/.test(baca("src", "app", "mengajar", "[kelas]", "page.tsx")),
         "the class page's link is not held by UMPAN_BALIK_TERBUKA");
       // RESTATED, S2b (row 5: the section is D1's Bagian). Old: «{UMPAN_BALIK_TERBUKA ? (<section className="pin-sec" aria-labelledby="pin-ub">». New: «{UMPAN_BALIK_TERBUKA ? (<Bagian id="pin-ub" …». Same strength: the
       // section is drawn only when the flag is true; a plant that removes the guard is red.

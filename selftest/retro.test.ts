@@ -314,7 +314,9 @@ export const retroTests: SelfTest[] = [
       for (const f of [...tsx(join(repoRoot, "src", "app")), ...tsx(join(repoRoot, "src", "components"))]) {
         const rel = f.slice(repoRoot.length + 1).replace(/\\/g, "/");
         const src = readFileSync(f, "utf8");
-        for (const m of src.matchAll(/href=\{`\/mengajar\/\$\{[a-z]+\}\/soal\?/g)) {
+        // RESTATED, S3a: old: every link was href={`/mengajar/${id}/soal?…`}; new: the id may be wrapped in encodeURIComponent (a row-link's path encodes each part, D1-S03); why: S3a draws these
+        // destinations through BarisTautan. Each of the links is still found and still held to the page's own rule (adaBuktiSoal).
+        for (const m of src.matchAll(/href=\{`\/mengajar\/\$\{(?:encodeURIComponent\()?[a-z]+\)?\}\/soal\?/g)) {
           n++;
           const sebelum = src.slice(Math.max(0, m.index! - 260), m.index!);
           c.expect(/adaBuktiSoal\([^)]*\)|perSoal\b/.test(sebelum) && (!/perSoal\b/.test(sebelum) || /const perSoal = adaBuktiSoal\(/.test(src)),
@@ -510,9 +512,13 @@ export const retroTests: SelfTest[] = [
        */
       const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
       c.expect(/\.pin-cepat-kelas \.pin-mm \{ font-size: var\(--t-body\); line-height: var\(--t-body-lh\); color: var\(--ink-1\); \}/.test(css), "the class figure's base is not at body size in ink-1 (A2 K4)");
-      c.expect(/\.pin-sec > h2\.pin-cepat-rincian-judul \{[^}]*font-size: var\(--t-section\);[^}]*text-transform: none;[^}]*color: var\(--ink-1\);/.test(css), "«Rincian nilai» is still drawn as an eyebrow (A2 K6)");
+      // RESTATED, S3a: old: «Rincian nilai» was an h2 with its own class, restyled by .pin-sec > h2.pin-cepat-rincian-judul out of the eyebrow; new: it is the title of a Bagian (an h2 in the
+      // primitive's own .pin-bagian-judul, section size, ink-1, no uppercase), so the page's own rule is gone; why: S3a draws the section through the one section primitive. The A2 K6 intent
+      // (a section heading, not the eyebrow) is asserted on the primitive's rule.
+      const globals = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
+      c.expect(/\n\.pin-bagian-judul \{[^}]*font-size: var\(--type-section\);[^}]*color: var\(--ink-1\);/.test(globals) && !/\n\.pin-bagian-judul \{[^}]*text-transform: uppercase/.test(globals), "«Rincian nilai» is still drawn as an eyebrow (A2 K6)");
       const hal = readFileSync(join(repoRoot, "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx"), "utf8");
-      c.expect(/<h2 id="pin-cepat-rincian" className="pin-cepat-rincian-judul">\{s\("mengajar\.cepat\.hasil\.rincian"\)\}<\/h2>/.test(hal), "«Rincian nilai» is not the section heading A2 K6 names");
+      c.expect(/<Bagian id="pin-cepat-rincian" tingkat=\{2\}[^>]*judul=\{<>\{s\("mengajar\.cepat\.hasil\.rincian"\)\}<\/>\}>/.test(hal), "«Rincian nilai» is not the section heading A2 K6 names");
       const iFig = hal.indexOf('className="pin-mv pin-num"'), iBase = hal.indexOf('"mengajar.cepat.hasil.dasar"', iFig);
       c.expect(iFig > 0 && iBase > iFig && hal.slice(iFig, iBase).split("<span").length <= 3, "the base is not directly under the figure");
       return c.verdict("reads the stylesheet src/app/experience.css and the source of src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx: the class figure's base sits directly under it at body size in ink-1, and «Rincian nilai» is the section's h2 in t-section, as A2 K4 and K6 were accepted");

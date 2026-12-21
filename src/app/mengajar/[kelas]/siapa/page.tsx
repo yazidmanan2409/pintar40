@@ -24,6 +24,7 @@ import type { BarisKoleksi } from "@/components/koleksi/Koleksi";
 import { supabaseServer } from "@/lib/supabase/server";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { judulAsesmen } from "@/lib/judul-asesmen";
+import Bagian from "@/components/blok/Bagian";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/siapa");
 
@@ -199,8 +200,7 @@ export default async function Siapa({
         ) : null}
 
         {/* W3.5 (Daisy, J2Kelas): one Table, each learner once with their state, filtered by state, never ranked */}
-        <section className="pin-sec" aria-labelledby="pin-siapa-daftar" data-siapa-jumlah={`${sudah.length}/${sedang.length}/${belum.length}`}>
-          <h2 id="pin-siapa-daftar">{s(kataAnggota("mengajar.bukti.murid", ctx.ini.jenis))}</h2>
+        <Bagian id="pin-siapa-daftar" tingkat={2} dataAttr={{"data-siapa-jumlah": `${sudah.length}/${sedang.length}/${belum.length}`}} judul={<>{s(kataAnggota("mengajar.bukti.murid", ctx.ini.jenis))}</>}>
           {kunciHasil && untuk ? (
             <BarisHasil nada="ok" id="pin-siapa-hasil">
               {isi(s(kunciHasil), { nama: untuk.nama, n: menitHasil, waktu: sp.hasil === "diizinkan"
@@ -240,7 +240,7 @@ export default async function Siapa({
             locale={locale}
             untuk="educator"
           />
-        </section>
+        </Bagian>
 
         {dipilih ? (
           <AturPengerjaan kelasId={id} kelasNama={ctx.ini.nama} penugasan={tugasId} baris={dipilih} instrumen={namaInstrumen} sertifikat={modeIni === "POST_TEST"}

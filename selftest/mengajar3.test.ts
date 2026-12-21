@@ -124,7 +124,9 @@ export const mengajar3Tests: SelfTest[] = [
 
       // 4. the way there
       const cepat = kode(ada(...CEPAT));
-      const ke = (cepat.match(/\/uji-cepat\/hasil\?penugasan=\$\{(hidup|terakhir)\.id\}/g) ?? []).length;
+      // RESTATED, S3a: old: the path ended \$\{hidup.id} or \$\{terakhir.id}; new: either may be wrapped in encodeURIComponent (a row-link's path encodes each part, D1-S03); why: S3a draws the running
+      // Uji Cepat's destinations through BarisTautan. Both the running and the last Uji Cepat still lead to the score (two links).
+      const ke = (cepat.match(/\/uji-cepat\/hasil\?penugasan=\$\{(?:encodeURIComponent\()?(hidup|terakhir)\.id\)?\}/g) ?? []).length;
       c.expect(ke === 2, `the Uji Cepat page does not lead to the score from the running and the last Uji Cepat (${ke})`);
       const judul = ada("src", "lib", "judul-halaman.ts");
       c.expect(/"\/mengajar\/\[kelas\]\/uji-cepat\/hasil": \{ kunci: "mengajar\.cepat\.hasil\.judul", untuk: "educator" \},/.test(judul),

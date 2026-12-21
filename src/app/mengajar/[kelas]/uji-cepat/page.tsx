@@ -20,6 +20,8 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { judulAsesmen } from "@/lib/judul-asesmen";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/uji-cepat");
 
@@ -160,23 +162,17 @@ export default async function UjiCepat({
             ) : null}
           </dl>
           <p className="pin-catatan">{s("mengajar.cepat.hidup.catatan")}</p>
-          <div className="pin-actions">
-            <Link className="pin-btn" href={`/mengajar/${id}/siapa?penugasan=${hidup.id}`}>
-              {s("mengajar.cepat.hidup.siapa")}
-            </Link>
+          <ul className="pin-list pin-aksi-tenang">
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/siapa?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.cepat.hidup.siapa")}</BarisTautan></li>
             {/* W2.4 (D-120 Q8): once something is handed in, the score, the class first */}
             {hidup.mengumpulkan > 0 ? (
-              <Link className="pin-btn" href={`/mengajar/${id}/uji-cepat/hasil?penugasan=${hidup.id}`}>
-                {s("mengajar.cepat.hasil.lihat")}
-              </Link>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/uji-cepat/hasil?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.cepat.hasil.lihat")}</BarisTautan></li>
             ) : null}
             {/* M5: once something is handed in, the questions the class found hard; E-C2-3: only where that page answers */}
             {hidup.mengumpulkan > 0 && adaBuktiSoal(ctx.ini.jenis) ? (
-              <Link className="pin-btn" href={`/mengajar/${id}/soal?penugasan=${hidup.id}`}>
-                {s("mengajar.bukti.per_soal")}
-              </Link>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/soal?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
             ) : null}
-          </div>
+          </ul>
           <KakiPintar />
         </main>
       </>
@@ -247,8 +243,7 @@ export default async function UjiCepat({
               )}
             </ol>
           </div>
-          <section className="pin-sec" aria-labelledby="pin-cepat-dipilih">
-            <h2 id="pin-cepat-dipilih">{s("mengajar.cepat.tinjau.soal")}</h2>
+          <Bagian id="pin-cepat-dipilih" tingkat={2} judul={<>{s("mengajar.cepat.tinjau.soal")}</>}>
             <ol className="pin-soal-kelas pin-cepat-dipilih">
               {dipilih.map((x, i) => (
                 <li key={x.id} className="pin-soal-baris" data-butir={x.id}>
@@ -257,7 +252,7 @@ export default async function UjiCepat({
                 </li>
               ))}
             </ol>
-          </section>
+          </Bagian>
           <div className="pin-commit">
             <p className="pin-akibat">{s("mengajar.cepat.akibat")}</p>
             {batasKosong ? <AlasanNonaktif id="cepat-batas">{s("mengajar.cepat.tolak.ketuntasan")}</AlasanNonaktif> : null}
@@ -333,8 +328,7 @@ export default async function UjiCepat({
               </div>
             </div>
 
-            <section className="pin-sec" aria-labelledby="pin-cepat-pilih">
-              <h2 id="pin-cepat-pilih">{s("mengajar.cepat.pilih")}</h2>
+            <Bagian id="pin-cepat-pilih" tingkat={2} judul={<>{s("mengajar.cepat.pilih")}</>}>
               <p className="pin-sub">{s("mengajar.cepat.pilih.arti")}</p>
               {soalGagal ? (
                 <BarisHasil nada="gagal">{s("mengajar.cepat.soal.gagal")}</BarisHasil>
@@ -361,7 +355,7 @@ export default async function UjiCepat({
               )}
               {/* DAISY-26 (UX-32): the range, as what the teacher may choose */}
               <p className="pin-hint">{butir.length > 0 ? `${n(butir.length)} ${s("mengajar.cepat.dipilih")} · ` : ""}{rentang}</p>
-            </section>
+            </Bagian>
 
             <div className="pin-isian">
               <span className="pin-label">{s("mengajar.cepat.jendela")}</span>
