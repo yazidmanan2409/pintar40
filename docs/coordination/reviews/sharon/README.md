@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3a build #140 @ ea255814 | NOT FINAL (ci 50712414918 success 19/19; journeys 50717260144 failure 03:26:06Z; BLOCKERS S3A-J1 journey selector, S3A-J2 PD words) | [S3A-BUILD-READ-ea255814.md](S3A-BUILD-READ-ea255814.md) |
 | 2026-12-21 | PR #142 plan of record (rebuilt #108 + one section) @ 3604c85c | confidentiality **PASS** (ci 50712464539 success 02:55:14Z 19/19) | [PR142-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-3604c85c.md](PR142-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-3604c85c.md) |
 | 2026-12-21 | PR #141 Daisy's records batch 6 (rebuilt) @ b611b244 | confidentiality **PASS** (ci 50705960688 success 01:58:38Z 19/19; 9 blobs identical to #102 @ da545f1f4) | [PR141-DAISY-RECORDS-BATCH-6-REBUILT-CONFIDENTIALITY-b611b244.md](PR141-DAISY-RECORDS-BATCH-6-REBUILT-CONFIDENTIALITY-b611b244.md) |
 | 2026-12-21 | S3a build #140 pre-freeze @ d1da250a | no blocker; condition: red plant per restated test in the PR | [S3A-PREFREEZE-READ-d1da250a.md](S3A-PREFREEZE-READ-d1da250a.md) |
