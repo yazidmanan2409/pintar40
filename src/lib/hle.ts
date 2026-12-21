@@ -8256,7 +8256,7 @@ const table: Table = {
   "mengajar.fakta.berubah": { default: "Perubahan terakhir", en: "Last changed" },
   "mengajar.aksi.uji_cepat": { default: "Uji Cepat", en: "Quick Assessment" },
   "mengajar.aksi.bukti": { default: "Lihat bukti", en: "See evidence" },
-  "mengajar.kelas.kepala.tanpa_penugasan": { default: "Belum ada asesmen yang ditugaskan di kelas ini.", en: "No assessment has been assigned to this class yet." },
+  "mengajar.kelas.kepala.tanpa_penugasan": { default: "Belum ada asesmen di kelas ini.", en: "This class has no assessment yet." },
   "mengajar.kelas.kepala.dijadwalkan": { default: "Asesmen sudah dijadwalkan; dibuka {tanggal}.", en: "An assessment is scheduled; it opens {tanggal}." },
   "mengajar.kelas.kepala.dibuka.tak_seorang": { default: "Asesmen sedang dibuka; belum ada murid yang mengumpulkan.", en: "An assessment is open; no student has submitted yet." },
   "mengajar.kelas.kepala.dibuka.sebagian": { default: "Asesmen sedang dibuka. Belum mengumpulkan: {n} dari {m} murid.", en: "An assessment is open. Students who have not submitted: {n} of {m}." },

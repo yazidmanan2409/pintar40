@@ -15,8 +15,8 @@ const tolak = (c: Checks, kata: string, hasil: string[], kunci: RegExp) => c.exp
 export const HARAPAN: Array<[string, string, string]> = [
  [
   "mengajar.kelas.kepala.tanpa_penugasan",
-  "Belum ada asesmen yang ditugaskan di kelas ini.",
-  "No assessment has been assigned to this class yet."
+  "Belum ada asesmen di kelas ini.",
+  "This class has no assessment yet."
  ],
  [
   "mengajar.kelas.kepala.dijadwalkan",

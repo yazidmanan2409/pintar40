@@ -342,15 +342,11 @@ aturanTests.push({
  * where the school places STAFF (a teacher placed in a Kelas, the school assigning a teacher to a scope): a different act.
  */
 export const PENEMPATAN_STAF = new Set(["config.struktur.galat.masih_ada_staf", "config.struktur.intro", "tur.pg.2.kosong", "mengajar.kelas.intro"]);
-// RESTATED, S3a (Daisy's S3A-KATA, c2b659896): old: «tugaskan» only where the school places STAFF; new: also in the one sentence that says no ASSESSMENT has been assigned
-// to a class (mengajar.kelas.kepala.tanpa_penugasan). Why: an assessment is assigned (a penugasan asesmen, the database's own noun) while material is «disediakan»; the
-// sentence is about the assessment, not about giving a package, so the one verb for a package is unchanged. Listed in the PR and flagged to Daisy and Sharon.
-export const PENUGASAN_ASESMEN = new Set(["mengajar.kelas.kepala.tanpa_penugasan"]);
 export function kataTugaskan(hle: string): string[] {
   const out: string[] = [];
   for (const m of hle.matchAll(/^\s*"([a-z0-9_.]+)": \{ default: "([^"]*)"/gm)) {
     // the verb in its forms: tugaskan, ditugaskan, menugaskan(nya) (Indonesian drops the t after «me-»)
-    if (/\b(?:di)?tugaskan\b|\bmenugaskan(?:nya)?\b/i.test(m[2]) && !PENEMPATAN_STAF.has(m[1]) && !PENUGASAN_ASESMEN.has(m[1])) out.push(m[1]);
+    if (/\b(?:di)?tugaskan\b|\bmenugaskan(?:nya)?\b/i.test(m[2]) && !PENEMPATAN_STAF.has(m[1])) out.push(m[1]);
   }
   for (const m of hle.matchAll(/\b[A-Z]+: \{ id: "([^"]*)"/g)) if (/\bditugaskan\b/i.test(m[1])) out.push(`(stage variant) ${m[1].slice(0, 40)}`);
   return out;
@@ -362,7 +358,6 @@ aturanTests.push({
     const hle = readFileSync(join(ctx.repoRoot, "src", "lib", "hle.ts"), "utf8");
     const salah = kataTugaskan(hle);
     c.expect(salah.length === 0, `«ditugaskan / menugaskan» names giving a package to a class in: ${salah.join(", ")}`);
-    for (const k of PENUGASAN_ASESMEN) c.expect(new RegExp(`"${k.replace(/\./g, "\\.")}": \\{ default: "[^"]*(?:tugaskan|menugaskan)`).test(hle), `${k} is declared as an assessment assignment but no longer says it: remove its line`);
     for (const k of PENEMPATAN_STAF) c.expect(new RegExp(`"${k.replace(/\./g, "\\.")}": \\{ default: "[^"]*(?:tugaskan|menugaskan)`).test(hle), `${k} is declared as staff placement but no longer says it: remove its line`);
     c.expect(kataTugaskan(`  "x.ditanam": { default: "Belum ada materi yang ditugaskan untuk Anda.", en: "x" },`).length === 1
       && kataTugaskan(`  "x.ditanam": { default: "Guru dapat menugaskannya ke kelas.", en: "x" },`).length === 1, "a planted «ditugaskan» or «menugaskannya» is not caught");

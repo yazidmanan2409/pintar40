@@ -186,8 +186,8 @@ export const s3aKelasTests: SelfTest[] = [
         const { UMPAN_BALIK_TERBUKA } = await import("../src/lib/umpanbalik-kontrak");
         const tenang = (utama: string, tambah: string[] = []) => tanpaPb([...biasa.filter((x) => x !== utama), ...tambah, ...(UMPAN_BALIK_TERBUKA ? ["umpan-balik"] : [])]);
         for (const bahasa of ["id", "en"] as const) {
-          const kata = { id: { dibuka: /^Asesmen sedang dibuka; belum ada murid yang mengumpulkan\. Ditutup \S+, \d+ \S+ \d{4}\. Asesmen lain yang sedang dibuka: 1\.$/, tutup: /^Asesmen sudah ditutup\. Yang mengumpulkan: 0 dari \d+ murid\.$/, tanpa: /^Belum ada asesmen yang ditugaskan di kelas ini\.$/, jadwal: /^Asesmen sudah dijadwalkan; dibuka \S+, \d+ \S+ \d{4}\.$/ },
-            en: { dibuka: /^An assessment is open; no student has submitted yet\. Closes \S+, \d+ \S+ \d{4}\. Other open assessments: 1\.$/, tutup: /^The assessment is closed\. Students who submitted: 0 of \d+\.$/, tanpa: /^No assessment has been assigned to this class yet\.$/, jadwal: /^An assessment is scheduled; it opens \S+, \d+ \S+ \d{4}\.$/ } }[bahasa];
+          const kata = { id: { dibuka: /^Asesmen sedang dibuka; belum ada murid yang mengumpulkan\. Ditutup \S+, \d+ \S+ \d{4}\. Asesmen lain yang sedang dibuka: 1\.$/, tutup: /^Asesmen sudah ditutup\. Yang mengumpulkan: 0 dari \d+ murid\.$/, tanpa: /^Belum ada asesmen di kelas ini\.$/, jadwal: /^Asesmen sudah dijadwalkan; dibuka \S+, \d+ \S+ \d{4}\.$/ },
+            en: { dibuka: /^An assessment is open; no student has submitted yet\. Closes \S+, \d+ \S+ \d{4}\. Other open assessments: 1\.$/, tutup: /^The assessment is closed\. Students who submitted: 0 of \d+\.$/, tanpa: /^This class has no assessment yet\.$/, jadwal: /^An assessment is scheduled; it opens \S+, \d+ \S+ \d{4}\.$/ } }[bahasa];
           const baca = async (jalan: string) => bacaAksi((await lihat(guru, jalan, bahasa)).html);
           // open, nobody has submitted, two open in the class: the primary is «Bukti»
           aa("status = 'OPEN', opens_at = now() - interval '1 day', closes_at = now() + interval '30 days'");
