@@ -474,11 +474,11 @@ export const bob43Tests: SelfTest[] = [
           // S3b, an honest restatement (Bob 21 Dec; Sharon flagged): OLD: every entry's learner form says murid/learner and its participant form says
           // peserta/participant. NEW: the same for the entries that say murid; the entries that send a learner to «guru» or promise an extra attempt (the
           // result lines, owner decision 11:50Z) must say guru/teacher in the learner form and must say neither murid/student/learner nor «guru»/«teacher» in the
-          // participant form. WHY: those lines have no «murid» to turn into «peserta»; the participant form says the true thing (facilitator, or no promise).
+          // participant form. Sharon's condition: the participant form must be non-empty and differ from the learner form. WHY: those lines have no «murid» to turn into «peserta»; the participant form says the true thing (facilitator, or no promise).
           const katakan = /murid|learner|student/i.test(a);
           const ok = katakan
             ? /peserta|participant/i.test(b) && !/murid|student|learner/i.test(b)
-            : /guru|teacher/i.test(a) && !/murid|student|learner/i.test(b) && !/\bguru\b|\bteacher\b/i.test(b);
+            : /guru|teacher/i.test(a) && b.trim().length > 0 && b.trim() !== a.trim() && !/murid|student|learner/i.test(b) && !/\bguru\b|\bteacher\b/i.test(b);
           c.expect(ok, `(${locale}) ${murid} «${a}» / ${peserta} «${b}»: the participant word must say «peserta» and never «murid» (a «guru» line must not keep the teacher)`);
         }
       }
