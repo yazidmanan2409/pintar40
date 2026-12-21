@@ -330,7 +330,10 @@ export const araTests: SelfTest[] = [
           `L-106: after a reissue «Lihat sertifikat» (${lihat}) opens the replaced certificate, not ${pengganti.certificate_number}`);
         // the list's row opens the chain's end too (Daisy §6)
         const daftarBaru = tersusun(await halaman(`/belajar/sertifikat`));
-        const pintuDaftar = /<a [^>]*class="pin-row"[^>]*href="([^"]+)"/.exec(daftarBaru)?.[1] ?? /<a [^>]*href="([^"]+)"[^>]*class="pin-row"/.exec(daftarBaru)?.[1] ?? "";
+        // S3b, an honest restatement (selector only): the list's row is now D1's row-link (BarisTautan, a.pin-baris-tautan), no longer a hand-built a.pin-row;
+        // OLD: the row's link is found by class="pin-row"; NEW: by class="pin-baris-tautan"; WHY: S3B-U06 moves the certificate list's rows onto the primitive.
+        // The assertion is unchanged: the row opens the chain's end, not the replaced certificate (a row with no link, or one opening the old certificate, still fails).
+        const pintuDaftar = /<a [^>]*class="pin-baris-tautan[ "][^>]*href="([^"]+)"/.exec(daftarBaru)?.[1] ?? /<a [^>]*href="([^"]+)"[^>]*class="pin-baris-tautan[ "]/.exec(daftarBaru)?.[1] ?? "";
         const dariDaftar = pintuDaftar ? teks(await halaman(pintuDaftar.replace(asal, "").replace(/&amp;/g, "&"))) : "";
         c.expect(dariDaftar.includes(pengganti.certificate_number) && !dariDaftar.includes(kata("sertifikat.digantikan.buka", "id")),
           `L-106: after a reissue the list's row (${pintuDaftar}) does not open the new certificate`);
