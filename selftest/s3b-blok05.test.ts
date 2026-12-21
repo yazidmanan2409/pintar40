@@ -55,7 +55,7 @@ export function periksaSyarat(nama: string, h: string, persen: boolean | null, g
     const belumArti = kata(arti, locale, stage);
     if (ok && isiBaris.includes(belumArti)) m.push(`block: S3B-U01: ${nama}: a met ${n} condition carries the unmet line`);
     if (!ok && !isiBaris.includes(belumArti)) m.push(`block: S3B-U01: ${nama}: the unmet ${n} line is not present by default`);
-    if (/<details|aria-expanded|hidden/.test(baris2)) m.push(`block: S3B-U01: ${nama}: the ${n} row folds its line away`);
+    if (/<details|aria-expanded|\shidden(?![-\w])/.test(baris2)) m.push(`block: S3B-U01: ${nama}: the ${n} row folds its line away`);
   }
   const belum = baris.filter(([, ok]) => ok === false).length;
   const dua = baris.every(([, ok]) => ok !== null);
@@ -63,6 +63,37 @@ export function periksaSyarat(nama: string, h: string, persen: boolean | null, g
   const harap = dua && belum === 1 ? satu : dua && belum === 2 ? duaK : "";
   for (const x of [satu, duaK]) if (T.includes(x) && x !== harap) m.push(`block: S3B-U01: ${nama}: the aggregate sentence «${x}» is said where it is not true`);
   if (harap && !T.includes(harap)) m.push(`block: S3B-U01: ${nama}: the aggregate sentence «${harap}» is missing`);
+  return m;
+}
+
+
+/** U03: the unmet mark of block 05 and its stylesheet */
+export function periksaTanda(belum: string, met: string, css: string): string[] {
+  const m: string[] = [];
+  if (!/data-tanda="belum"/.test(belum) || !/data-tanda="terpenuhi"/.test(met)) m.push("block: S3B-U03: the mark does not say which state it is (data-tanda)");
+  if (/pin-attention|pin-warn|pin-amber|triangle-alert|circle-alert|>!</.test(belum) || /[!！]/.test(terlihat(belum))) m.push("block: S3B-U03: the unmet mark is amber, an alert icon or a «!»");
+  const tanda = [...belum.matchAll(/<span[^>]*data-tanda="belum"[^>]*>/g)].map((x) => x[0]);
+  if (tanda.length !== 2 || !tanda.every((x) => /aria-hidden="true"/.test(x))) m.push("block: S3B-U03: the unmet marks are not hidden from assistive technology (the words carry the meaning)");
+  if (/<button|<a |tabindex|role="button"/i.test(belum)) m.push("block: S3B-U03: a row is interactive: it would need a 44 px target");
+  const aturan = /\.pin-syarat-tanda\[data-tanda="belum"\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+  if (!/border:\s*2px solid var\(--ink-1\)/.test(aturan) || /amber|warn|attention/i.test(aturan)) m.push(`block: S3B-U03: the unmet mark has no ink ring in the stylesheet («${aturan.trim().slice(0, 100)}»)`);
+  const paksa = /@media \(forced-colors: active\)\s*\{[\s\S]*?\.pin-syarat-tanda[\s\S]*?\}/.exec(css)?.[0] ?? "";
+  if (!/\.pin-syarat-tanda/.test(paksa) || !/(border|outline)[^;]*(CanvasText|ButtonText)/.test(paksa)) m.push("block: S3B-U03: the mark has no rule for forced colours (it would vanish)");
+  if (!/\.pin-syarat-isi\s*\{[^}]*(min-width:\s*0|overflow-wrap:\s*anywhere)/.test(css)) m.push("block: S3B-U03: the rows do not wrap at 320 (no min-width: 0 or overflow-wrap)");
+  return m;
+}
+/** U04: the tally of block 02 */
+export function periksaTally(nama: string, x: string, k: { benar: number; total: number; percobaanKe: number; locale: "id" | "en" }): string[] {
+  const m: string[] = [];
+  const T = terlihat(x);
+  const kalimat = kata("hasil.tepat_dari", k.locale).replace("{n}", String(k.benar)).replace("{m}", String(k.total));
+  const ib = x.indexOf("data-tally-batang"), ik = x.indexOf(kalimat.split(" ")[0]!);
+  if (ib >= 0 && ik >= 0 && ib < ik) m.push(`block: S3B-U04: (${nama}) the tally sentence is not first: the bar comes before it`);
+  if (!T.startsWith(kalimat)) m.push(`block: S3B-U04: (${nama}) the tally sentence is not first: «${T.slice(0, 80)}» against «${kalimat}»`);
+  if (!T.includes(kata("hasil.tepat_dari.catatan", k.locale).replace("{n}", String(k.percobaanKe)))) m.push(`block: S3B-U04: (${nama}) the attempt line is missing`);
+  const bar = [...x.matchAll(/<(?:div|span|progress)[^>]*data-tally-batang[^>]*>/g)].map((b) => b[0]);
+  if (bar.length > 1 || !bar.every((b) => /aria-hidden="true"/.test(b) && !/role=/.test(b))) m.push(`block: S3B-U04: (${nama}) the bar is not one decorative element (aria-hidden, no role): ${bar.join(" ")}`);
+  if (/role="(progressbar|meter|img|list)"|<progress|<meter|<ul|<li/.test(x)) m.push(`block: S3B-U04: (${nama}) a role, a meter or a row of boxes is drawn`);
   return m;
 }
 
@@ -89,7 +120,7 @@ export const s3bBlok05Tests: SelfTest[] = [
       const ok = (h as string[])[3]!;
       tolak(c, "the title changes when unmet", periksaSyarat("x", ok.replace(kata("hasil.syarat.gerbang", "id"), "Soal penting belum dijawab"), false, false, "id"), /title is not the same/);
       tolak(c, "a state word missing", periksaSyarat("x", ok.replaceAll(kata("hasil.syarat.belum", "id"), ""), false, false, "id"), /state is not said in words/);
-      tolak(c, "the unmet line folded away", periksaSyarat("x", ok.replace(/<li /, "<li hidden "), false, false, "id"), /folds its line away|not present by default/);
+      tolak(c, "the unmet line folded away", periksaSyarat("x", ok.replace('class="pin-syarat-arti"', 'class="pin-syarat-arti" hidden=""'), false, false, "id"), /folds its line away|not present by default/);
       tolak(c, "the aggregate said when both are unmet but only one is true", periksaSyarat("x", ok, false, true, "id"), /said where it is not true|missing/);
       tolak(c, "an unread gate drawn", periksaSyarat("x", ok, false, null, "id"), /unread and still drawn/);
       return c.verdict("block 05 «Syarat lulus» rendered from src/components/blok/SyaratLulus.tsx in ID and EN and for a primary-school reader, in six states (both met, the percentage unmet, the gate unmet, both unmet, the gate unread with the percentage unmet and met): one row per condition that is read, its title the same words met or not, its state said in words, the unmet line present by default and never folded, the aggregate sentence true («Satu dari dua syarat belum terpenuhi.» for one, «Dua syarat belum terpenuhi.» for both, nothing when one is unread), an unread gate not drawn and nothing claimed; plants: a changed title, a missing state word, a folded line, a wrong aggregate and an unread gate drawn are each red");
@@ -130,19 +161,17 @@ export const s3bBlok05Tests: SelfTest[] = [
       const h = render(repoRoot, SYARAT, [{ persen: false, gerbang: false, locale: "id" }, { persen: true, gerbang: true, locale: "id" }]);
       if (!c.expect(Array.isArray(h), String(h))) return c.verdict("");
       const [belum, met] = h as string[];
-      c.expect(/data-tanda="belum"/.test(belum!) && /data-tanda="terpenuhi"/.test(met!), "the mark does not say which state it is (data-tanda)");
-      c.expect(!/pin-attention|pin-warn|pin-amber|triangle-alert|circle-alert|>!</.test(belum!) && !/[!！]/.test(terlihat(belum!)), "the unmet mark is amber, an alert icon or a «!»");
-      const tanda = [...belum!.matchAll(/<span[^>]*data-tanda="belum"[^>]*>/g)].map((x) => x[0]);
-      c.expect(tanda.length === 2 && tanda.every((x) => /aria-hidden="true"/.test(x)), "the unmet marks are not hidden from assistive technology (the words carry the meaning)");
-      c.expect(!/<button|<a |tabindex|role="button"/i.test(belum!), "a row is interactive: it would need a 44 px target");
-      // the stylesheet: the ring is an ink ring (2px, --ink-1), the box is not amber, forced colours keeps a border, and the rows wrap
-      const aturan = /\.pin-syarat-tanda\[data-tanda="belum"\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
-      c.expect(/border:\s*2px solid var\(--ink-1\)/.test(aturan) && !/amber|warn|attention/i.test(aturan), `the unmet mark has no ink ring in the stylesheet («${aturan.trim().slice(0, 100)}»)`);
-      const paksa = /@media \(forced-colors: active\)\s*\{[\s\S]*?\.pin-syarat-tanda[\s\S]*?\}/.exec(css)?.[0] ?? "";
-      c.expect(/\.pin-syarat-tanda/.test(paksa) && /(border|outline)[^;]*(CanvasText|ButtonText)/.test(paksa), "the mark has no rule for forced colours (it would vanish)");
-      c.expect(/\.pin-syarat\b[^{]*\{[^}]*(min-width:\s*0|overflow-wrap:\s*anywhere)/.test(css) || /\.pin-syarat-isi\b[^{]*\{[^}]*(min-width:\s*0|overflow-wrap:\s*anywhere)/.test(css), "the rows do not wrap at 320 (no min-width: 0 or overflow-wrap)");
-      tolak(c, "an amber mark", /pin-attention/.test('<span class="pin-attention" data-tanda="belum">') ? ["amber"] : [], /amber/);
-      return c.verdict("the unmet condition's mark is an ink ring (a 2px border in --ink-1), never amber, never an alert icon or a «!», hidden from assistive technology (the words carry the state), kept in forced colours by its own rule, and its rows wrap at 320; a row is not interactive, so no 44 px target is owed");
+      const salah = periksaTanda(belum!, met!, css);
+      c.expect(salah.length === 0, salah.join(" | "));
+      tolak(c, "an amber mark", periksaTanda(belum!.replace('class="pin-syarat-tanda"', 'class="pin-syarat-tanda pin-attention"'), met!, css), /amber|alert/);
+      tolak(c, "an alert icon in the mark", periksaTanda(belum!.replace('data-tanda="belum" aria-hidden="true"></span>', 'data-tanda="belum" aria-hidden="true"><svg class="triangle-alert"></svg></span>'), met!, css), /amber|alert/);
+      tolak(c, "a «!» said", periksaTanda(belum!.replace("</li>", "!</li>"), met!, css), /amber|alert|«!»/);
+      tolak(c, "a mark not hidden from assistive technology", periksaTanda(belum!.replaceAll(' aria-hidden="true"', ""), met!, css), /not hidden from assistive technology/);
+      tolak(c, "a button in a row", periksaTanda(belum!.replace("<li ", "<li tabindex=\"0\" "), met!, css), /interactive/);
+      tolak(c, "the ring removed from the stylesheet", periksaTanda(belum!, met!, css.replace(/(\.pin-syarat-tanda\[data-tanda="belum"\]\s*\{)([^}]*)\}/, "$1 background: var(--surface-0); }")), /no ink ring/);
+      tolak(c, "the forced-colours rule removed", periksaTanda(belum!, met!, css.replace(/@media \(forced-colors: active\)\s*\{\s*\.pin-syarat-tanda \{[^}]*\}\s*\.pin-syarat-tanda\[data-tanda="terpenuhi"\] \{[^}]*\}\s*\}/, "")), /forced colours/);
+      tolak(c, "no wrapping", periksaTanda(belum!, met!, css.replace(/\.pin-syarat-isi \{[^}]*\}/, ".pin-syarat-isi { flex: 1 1 auto; }")), /wrap at 320/);
+      return c.verdict("the unmet condition's mark is an ink ring (a 2px border in --ink-1), never amber, never an alert icon or a «!», hidden from assistive technology (the words carry the state), kept in forced colours by its own rule, and its rows wrap at 320; a row is not interactive, so no 44 px target is owed; plants: an amber class, an alert icon, a «!», a mark not hidden, an interactive row, the ring removed, the forced-colours rule removed and the wrapping removed are each red");
     },
   },
   {
@@ -155,18 +184,15 @@ export const s3bBlok05Tests: SelfTest[] = [
       const kasus = (["id", "en"] as const).flatMap((locale) => [1, 5, 25].map((m) => ({ benar: Math.min(m, 3), total: m, percobaanKe: 2, locale })));
       const h = render(repoRoot, TALLY, kasus);
       if (!c.expect(Array.isArray(h), String(h))) return c.verdict("");
-      (h as string[]).forEach((x, i) => {
-        const k = kasus[i]!;
-        const T = terlihat(x);
-        const kalimat = kata("hasil.tepat_dari", k.locale).replace("{n}", String(k.benar)).replace("{m}", String(k.total));
-        c.expect(T.startsWith(kalimat), `(${k.locale}, ${k.total}) the tally sentence is not first: «${T.slice(0, 80)}» against «${kalimat}»`);
-        c.expect(T.includes(kata("hasil.tepat_dari.catatan", k.locale).replace("{n}", "2")), `(${k.locale}, ${k.total}) the attempt line is missing`);
-        const bar = [...x.matchAll(/<(?:div|span|progress)[^>]*data-tally-batang[^>]*>/g)].map((m) => m[0]);
-        c.expect(bar.length <= 1 && bar.every((b) => /aria-hidden="true"/.test(b) && !/role=/.test(b)), `(${k.locale}, ${k.total}) the bar is not one decorative element (aria-hidden, no role): ${bar.join(" ")}`);
-        c.expect(!/role="(progressbar|meter|img|list)"|<progress|<meter|<ul|<li/.test(x), `(${k.locale}, ${k.total}) a role, a meter or a row of boxes is drawn`);
-      });
-      tolak(c, "a role on the bar", /data-tally-batang[^>]*role=/.test('<div data-tally-batang aria-hidden="true" role="progressbar">') ? ["role on the bar"] : [], /role on the bar/);
-      return c.verdict("block 02's tally on the learner's result page, rendered from src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25 questions: the sentence «{n} dari {m} soal dijawab tepat.» comes first, then the attempt line, at most one decorative bar (aria-hidden, no role) and no row of boxes, no meter, no progress role; counts only, never which question");
+      (h as string[]).forEach((x, i) => { for (const g of periksaTally(`${kasus[i]!.locale}, ${kasus[i]!.total}`, x, kasus[i]!)) c.expect(false, g); });
+      const x0 = (h as string[])[1]!, k0 = kasus[1]!;
+      tolak(c, "a role on the bar", periksaTally("x", x0.replace('aria-hidden="true"', 'role="progressbar"'), k0), /one decorative element|role/);
+      tolak(c, "the bar read aloud (not hidden)", periksaTally("x", x0.replace(' aria-hidden="true"', ""), k0), /one decorative element/);
+      tolak(c, "two bars", periksaTally("x", x0 + x0.match(/<div[^>]*data-tally-batang[^>]*>[\s\S]*?<\/div>/)![0], k0), /one decorative element/);
+      tolak(c, "a row of boxes", periksaTally("x", x0 + "<ul><li>1</li></ul>", k0), /role, a meter or a row of boxes/);
+      tolak(c, "the bar before the sentence", periksaTally("x", x0.replace(/^(<div[^>]*>)(<p[^>]*>[\s\S]*?<\/p>)(<div[^>]*data-tally-batang[\s\S]*?<\/div>)/, "$1$3$2"), k0), /sentence is not first/);
+      tolak(c, "the attempt line dropped", periksaTally("x", x0.replace(/<p[^>]*data-percobaan-ke[\s\S]*?<\/p>/, ""), k0), /attempt line is missing/);
+      return c.verdict("block 02's tally on the learner's result page, rendered from src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25 questions: the sentence «{n} dari {m} soal dijawab tepat.» comes first, then the attempt line, at most one decorative bar (aria-hidden, no role) and no row of boxes, no meter, no progress role; counts only, never which question; plants: a role on the bar, the bar not hidden, two bars, a row of boxes, the bar before the sentence and the attempt line dropped are each red");
     },
   },
 ];

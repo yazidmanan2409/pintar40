@@ -408,6 +408,21 @@ export function alasanBelum(o: Pick<Outcome, "lulus" | "diagnostik" | "gerbang_k
 }
 
 /**
+ * S3b · BLOCK 05, THE TWO PASS CONDITIONS OF A CERTIFYING RESULT, READ FROM THE SEALED RESULT AND NOTHING ELSE (spec S3B-U01/U02; Sharon, ruling 74 / O-7).
+ * `persen`: the mastery percentage meets the target; `gerbang`: every important (must-be-right) question was answered correctly. Each is yes, no, or null (not read: the component then draws
+ * nothing for it and claims nothing). The gate is a BOOLEAN: how many important questions were missed, and which, are never read here. A pass is both met; a not-pass names its reason through
+ * alasanBelum (the one authority: GERBANG = the percentage meets the mark and the gate was missed; DI_BAWAH = the percentage is below the mark, the gate then being what the result says of it).
+ */
+export function syaratLulus(o: Pick<Outcome, "lulus" | "diagnostik" | "gerbang_keselamatan" | "penguasaan" | "ambang" | "keadaan"> | null | undefined): { persen: boolean | null; gerbang: boolean | null } {
+  const k = ketuntasan(o);
+  if (!o || k === null) return { persen: null, gerbang: null };
+  if (k === "TERCAPAI") return { persen: true, gerbang: true };
+  const alasan = alasanBelum(o);
+  if (alasan === "GERBANG") return { persen: true, gerbang: false };
+  return { persen: false, gerbang: typeof o.gerbang_keselamatan === "boolean" ? o.gerbang_keselamatan : null };
+}
+
+/**
  * M3: below target, PINTAR points at what to review. The objectives whose own mastery is under the sealed mark, lowest
  * first, each with its name and the lesson the reading map ties it to. Pure; nothing is invented: an objective the map
  * does not name keeps its code and no lesson.

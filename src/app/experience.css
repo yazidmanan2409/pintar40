@@ -4235,3 +4235,27 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-aksi-kelas { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
 .pin-aksi-kelas > .pin-primary { justify-self: start; }
 .pin-aksi-tenang { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+
+/* S3b · block 05 (src/components/blok/SyaratLulus.tsx): a row per pass condition, a mark at the left (decoration; the words carry the state). Met: a filled primary circle with a white check. Unmet:
+   an ink ring (2px, --ink-1), no fill, no amber, no «!»: on a learner's result a warning sign reads as an alarm. The rows are not interactive; they wrap (min-width: 0) down to 320. */
+.pin-syarat { display: grid; gap: var(--space-2); }
+.pin-syarat-ringkas { margin: 0; font-weight: var(--weight-strong); }
+.pin-syarat-daftar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.pin-syarat-baris { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--surface-0); min-width: 0; }
+.pin-syarat-tanda { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--space-5); height: var(--space-5); border-radius: 50%; box-sizing: border-box; }
+.pin-syarat-tanda[data-tanda="terpenuhi"] { background: var(--pintar-primary); color: var(--surface-0); }
+.pin-syarat-tanda[data-tanda="belum"] { background: var(--surface-0); border: 2px solid var(--ink-1); }
+.pin-syarat-tanda .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
+.pin-syarat-isi { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.pin-syarat-judul { font-weight: var(--weight-strong); }
+@media (forced-colors: active) {
+  .pin-syarat-tanda { border: 2px solid CanvasText; forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  .pin-syarat-tanda[data-tanda="terpenuhi"] { background: CanvasText; color: Canvas; }
+}
+/* S3b · block 02 (src/components/blok/TallyTepat.tsx): the sentence, one decorative bar, the attempt line */
+.pin-tally { display: grid; gap: var(--space-1); }
+.pin-tally-kalimat { margin: 0; }
+.pin-tally-batang { height: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); overflow: hidden; }
+.pin-tally-batang > span { display: block; height: 100%; background: var(--pintar-primary); }
+.pin-tally-catatan { margin: 0; }
+@media (forced-colors: active) { .pin-tally-batang { border: 1px solid CanvasText; } .pin-tally-batang > span { background: CanvasText; } }
