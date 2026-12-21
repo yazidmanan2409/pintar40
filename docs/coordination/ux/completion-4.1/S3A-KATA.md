@@ -45,3 +45,6 @@ Pre-check on each candidate sha (SAMA/BEDA against `alat/ars3a-harapan.json`); f
 
 ## 6. Professional-learning class: «peserta» (RB1-C2, 21 Dec)
 A professional-learning class (`jenis PARTICIPANT`) says «peserta», never «murid». The nine headline keys are never drawn for it (the code returns no headline for `pd`), so they need no variant. `mengajar.bukti.intro` is drawn on its bukti page too, so it gets a variant: `mengajar.bukti.intro_peserta` (ID: …berapa peserta yang sudah ada dan berapa yang diperlukan.; EN: …how many participants there are so far and how many are needed.), drawn when `jenis === PARTICIPANT`. `tur.pg.6.isi` is the educator tour, not a class page, and stays «murid». The progress line for such a class is the existing `ketiadaan.jumlah.peserta`.
+
+## 7. Professional-learning participants on learner pages (PD-1, 21 Dec; post-4.1 or S3b by Pete's spec)
+Measured by the builder on main d608b567: a participant (a teacher enrolled in a PD class) is sent to «guru», who is no one. Participant forms say «fasilitator» (existing product term). 8 keys in `alat/arpd1-harapan.json`, drawn only when the reader is a participant; the existing keys stay for everyone else. Related older strings still saying «murid» on a PD class (teacher pages): `mengajar.kelas.intro` and the waiting act «Lihat murid yang belum mengumpulkan»: words to follow when queued.

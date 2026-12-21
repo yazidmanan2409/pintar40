@@ -1,0 +1,37 @@
+{
+ "sumber": "PD-1 words first (Daisy, 21 Dec 2026, main d608b567): a professional-learning participant is a teacher; the learner-page lines that send a learner to «guru» point at no one. Participant forms say «fasilitator» (the term the product already uses: pengembangan.siapa_melihat, pengembangan.ditolak). Drawn only for a participant (jenis PARTICIPANT); every other reader keeps the existing key unchanged. Register «Anda» (an adult; never an SD «kamu» row). Key names follow the builder's _peserta convention.",
+ "kunci": {
+  "cycle.pemetaan.belum_ada_peserta": [
+   "Pemetaan Awal untuk pelajaran ini belum disiapkan. Tanyakan kepada fasilitator.",
+   "The Initial Mapping for this lesson is not ready yet. Ask the facilitator."
+  ],
+  "cycle.penguasaan.belum_ada_peserta": [
+   "Uji Penguasaan untuk pelajaran ini belum disiapkan. Tanyakan kepada fasilitator.",
+   "The Mastery Check for this lesson is not ready yet. Ask the facilitator."
+  ],
+  "tolak.arti_peserta": [
+   "Jika ini keliru, tanyakan kepada fasilitator Anda.",
+   "If you think this is a mistake, ask your facilitator."
+  ],
+  "hasil.ulang_boleh_peserta": [
+   "Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada fasilitator Anda apakah kesempatan tambahan dapat diajukan.",
+   "This Mastery Check can't be taken again yet. Ask your facilitator whether an extra attempt can be requested."
+  ],
+  "siklus.habis.belum_isi_peserta": [
+   "Tanyakan kepada fasilitator Anda apakah kesempatan tambahan dapat diajukan.",
+   "Ask your facilitator whether an extra attempt can be requested."
+  ],
+  "hasil.target.belum_arti_peserta": [
+   "Bab ini sudah selesai dikerjakan, tetapi penguasaannya masih di bawah target. Pelajari lagi bagian di bawah ini, lalu tanyakan kepada fasilitator langkah berikutnya.",
+   "This chapter is finished, but its mastery is still below the target. Review the parts below, then ask the facilitator what comes next."
+  ],
+  "hasilbelajar.berikutnya_baca_lagi_peserta": [
+   "Baca lagi bagian yang ditandai «baca lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.",
+   "Read again the parts marked «read again» ({daftar}), then ask your facilitator for the next step."
+  ],
+  "hasilbelajar.berikutnya_ulang_peserta": [
+   "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.",
+   "Study again the parts marked «study again» ({daftar}), then ask your facilitator for the next step."
+  ]
+ }
+}
