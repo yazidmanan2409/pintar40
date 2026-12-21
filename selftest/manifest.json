@@ -10157,7 +10157,7 @@
     {
       "id": "S3B-U12",
       "runner": "app",
-      "proves": "S3b · the professional-learning participant's assessment journey (selftest/s3b-peserta.test.ts), through the running app and the product's own functions: a Guru placed by enrol_for_professional_learning sits the Pemetaan Awal and the Uji Penguasaan and uses the one attempt, every way to an extra attempt is refused for the school's admin and for the facilitator, and the learner pages read in the participant's forms in ID and EN"
+      "proves": "S3b · the professional-learning participant's assessment journey (selftest/s3b-peserta.test.ts), through the running app, the rendered page and the product's own functions: a Guru placed by enrol_for_professional_learning sits the Pemetaan Awal and the Uji Penguasaan and uses the one attempt, every way to an extra attempt is refused for the school's admin and for the facilitator, and the learner pages read in the participant's forms in ID and EN"
     },
     {
       "id": "S3B-U05",
