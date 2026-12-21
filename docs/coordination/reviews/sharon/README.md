@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3a build #140 @ 4cf698d1 | **FINAL** (ci 50727718699 success 05:14:17Z 19/19; journeys 50729434155 success 05:15:39Z) | [S3A-BUILD-FINAL-4cf698d1.md](S3A-BUILD-FINAL-4cf698d1.md) |
 | 2026-12-21 | S3b spec amendment @ 9c52a184 | spec content **FINAL** carries (measured reader answers; audience cells still the builder's condition) | [S3B-SPEC-FINAL-c6d6a23d.md](S3B-SPEC-FINAL-c6d6a23d.md) |
 | 2026-12-21 | S3b spec @ c6d6a23d | **FINAL** (spec content; condition: builder fills the guard and audience cells of 0a, I read them once) | [S3B-SPEC-FINAL-c6d6a23d.md](S3B-SPEC-FINAL-c6d6a23d.md) |
 | 2026-12-21 | S3b spec @ c514f679 | NOT FINAL (S3B-S1 PD audience; S2 exact reader answers); O-2 LATER; forms field review passes with conditions | [S3B-SPEC-READ-c514f679.md](S3B-SPEC-READ-c514f679.md) |
