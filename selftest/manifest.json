@@ -10155,6 +10155,11 @@
       "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
     },
     {
+      "id": "S3B-U07b",
+      "runner": "app",
+      "proves": "S3b · the typed reason of a certificate act is not left in the tab (selftest/s3b-simpan.test.ts), in a real browser through the running app and the rendered page as the school's admin: after a revoke pressed to success and after a reissue pressed to success the tab holds no pintar:isian: entry, and after a refused reissue the typed reason is back in its field once and a reload does not bring it back again"
+    },
+    {
       "id": "S3B-U12",
       "runner": "app",
       "proves": "S3b · the professional-learning participant's assessment journey (selftest/s3b-peserta.test.ts), through the running app, the rendered page and the product's own functions: a Guru placed by enrol_for_professional_learning sits the Pemetaan Awal and the Uji Penguasaan and uses the one attempt, every way to an extra attempt is refused for the school's admin and for the facilitator, and the learner pages read in the participant's forms in ID and EN"
