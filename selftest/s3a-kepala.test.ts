@@ -67,6 +67,11 @@ export const HARAPAN: Array<[string, string, string]> = [
   "tur.pg.6.isi",
   "PINTAR baru menyimpulkan bila buktinya cukup. «Belum dapat disimpulkan» adalah keadaan biasa — artinya belum, bukan buruk. Di kelas Anda, PINTAR juga menunjukkan berapa murid yang sudah ada dan berapa yang diperlukan.",
   "PINTAR only draws a conclusion when there is enough evidence. «Not enough evidence to say yet» is a normal state — it means not yet, not bad. In your class, PINTAR also shows how many students there are so far and how many are needed."
+ ],
+ [
+  "mengajar.bukti.intro_peserta",
+  "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun. Untuk kelas Anda, PINTAR menunjukkan berapa peserta yang sudah ada dan berapa yang diperlukan.",
+  "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet. For your class, PINTAR shows how many participants there are so far and how many are needed."
  ]
 ];
 
@@ -176,14 +181,18 @@ export const s3aKepalaTests: SelfTest[] = [
         c.expect(tt(k, "educator", { locale: "id" }) === id, `${k} (ID) is «${tt(k, "educator", { locale: "id" })}», Daisy's is «${id}»`);
         c.expect(tt(k, "educator", { locale: "en" }) === en, `${k} (EN) is «${tt(k, "educator", { locale: "en" })}», Daisy's is «${en}»`);
       }
-      c.expect(HARAPAN.length === 11 && HARAPAN.filter(([k]) => k.startsWith("mengajar.kelas.kepala.")).length === 9, "Daisy's table is not nine new keys and two changed");
+      c.expect(HARAPAN.length === 12 && HARAPAN.filter(([k]) => k.startsWith("mengajar.kelas.kepala.")).length === 9 && HARAPAN.some(([k]) => k === "mengajar.bukti.intro_peserta"), "Daisy's table is not nine headline keys, two changed texts and the participant form of the intro");
       // the two changed texts say the phrase and the own-class progress line, and no retired wording
-      for (const k of ["mengajar.bukti.intro", "tur.pg.6.isi"]) for (const bahasa of ["id", "en"] as const) {
+      for (const bahasa of ["id", "en"] as const) {
+        const lm = tt("mengajar.bukti.intro", "educator", { locale: bahasa }), pe = tt("mengajar.bukti.intro_peserta", "educator", { locale: bahasa });
+        c.expect(bahasa === "id" ? /\bmurid\b/.test(lm) && /\bpeserta\b/.test(pe) && !/\bmurid\b/.test(pe) : /\bstudents\b/.test(lm) && /\bparticipants\b/.test(pe) && !/\bstudents\b/.test(pe), `the learner and participant forms of the intro (${bahasa}) do not name their own people: «${lm.slice(-70)}» / «${pe.slice(-70)}»`);
+      }
+      for (const k of ["mengajar.bukti.intro", "mengajar.bukti.intro_peserta", "tur.pg.6.isi"]) for (const bahasa of ["id", "en"] as const) {
         const x = tt(k, "educator", { locale: bahasa });
         c.expect(/Belum dapat disimpulkan|Not enough evidence to say yet/.test(x), `${k} (${bahasa}) does not say the one phrase`);
         c.expect(!/Belum cukup bukti|Not yet enough evidence|bukti resminya cukup|official evidence is enough/.test(x), `${k} (${bahasa}) keeps the retired wording`);
       }
-      return c.verdict("Daisy's eleven keys for S3a (nine headline sentences and the two teacher texts), ID and EN, exactly as her table has them (alat/ars3a-harapan.json, lane-daisy-k1-prep c2b659896), read through the dictionary the page uses; the two changed texts say the one phrase and no retired wording");
+      return c.verdict("Daisy's twelve keys for S3a (nine headline sentences, the two teacher texts and the participant form of the intro), ID and EN, exactly as her table has them (alat/ars3a-harapan.json, lane-daisy-k1-prep c2b659896), read through the dictionary the page uses; the two changed texts say the one phrase and no retired wording");
     },
   },
 ];

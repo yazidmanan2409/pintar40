@@ -10137,7 +10137,7 @@
     {
       "id": "S3A-U09",
       "runner": "static",
-      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 7 and U09), selftest/s3a-kepala.test.ts reads Daisy's eleven keys for S3a (nine headline sentences and the two teacher texts mengajar.bukti.intro and tur.pg.6.isi) through the dictionary in the source file src/lib/hle.ts, ID and EN, exactly as her table alat/ars3a-harapan.json has them; the two changed texts say the one phrase and no retired wording."
+      "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 7 and U09), selftest/s3a-kepala.test.ts reads Daisy's twelve keys for S3a (nine headline sentences, the two teacher texts mengajar.bukti.intro and tur.pg.6.isi, and the participant form of the intro, mengajar.bukti.intro_peserta, which the page takes for a professional-learning class) through the dictionary in the source file src/lib/hle.ts, ID and EN, exactly as her table alat/ars3a-harapan.json has them; the two changed texts say the one phrase and no retired wording."
     },
     {
       "id": "S3A-U02",
@@ -10168,6 +10168,11 @@
       "id": "S3A-U14",
       "runner": "static",
       "proves": "AR-79 S3a (the journeys' finding U10 on the frozen sha), selftest/s3a-pd.test.ts reads the source file of the Siapkan page and renders the real row-link primitive (src/components/blok/BarisTautan.tsx, compiled and run in a child process) with the very address the page builds for an offered release: an anchor of class pin-baris-tautan to the Siapkan address with the terbitan parameter that carries the row's text, so the product still offers the chapter with the same control and words; the held row is unchanged; plant: a row with no route draws no anchor."
+    },
+    {
+      "id": "S3A-U15",
+      "runner": "static",
+      "proves": "AR-79 S3a (Sharon's S3A-J1, Bob), selftest/s3a-pd.test.ts reads every audit script under audit: each line that uses a class S3a removed from the teacher's pages (pin-row, pin-sec, pin-btn, pin-facts, pin-actions) is listed with the page it reads and why S3a does not touch it, so a selector left on a removed class cannot stay unnoticed; plants: the two Siapkan selectors the journeys tripped on (a.pin-row in studio-ujung.mjs and in golden-school-studio.mjs) and a new selector are each red."
     },
     {
       "id": "S2B-J01",

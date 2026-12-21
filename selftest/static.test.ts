@@ -2542,7 +2542,7 @@ export const staticTests: SelfTest[] = [
   ...s3aSapuTests,
   ...s3aKepalaTests,
   ...s3aBlokTests,
-  ...s3aPdTests.filter((x) => x.id === "S3A-U14"),
+  ...s3aPdTests.filter((x) => x.id === "S3A-U14" || x.id === "S3A-U15"),
   ...s3aRuteTests.filter((x) => x.id === "S3A-U05s"),
   ...s2aAlamatTests,
   ...s2aKataTests,

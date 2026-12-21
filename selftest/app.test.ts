@@ -3648,7 +3648,7 @@ export const appTests: SelfTest[] = [
   ...s2bRuteTests,
   ...s3aRuteTests.filter((x) => x.id !== "S3A-U05s"),
   ...s3aKelasTests,
-  ...s3aPdTests.filter((x) => x.id !== "S3A-U14"),
+  ...s3aPdTests.filter((x) => x.id === "S3A-U13"),
   ...s3aSertifikasiTests,
   ...a1LayarTests.filter((x) => !["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
   ...a3LayarAppTests,

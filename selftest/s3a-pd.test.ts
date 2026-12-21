@@ -7,7 +7,7 @@
  *            (the journeys U10 read the old a.pin-row; the product offered the chapter all along: this shows it from the rendered page)
  */
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { muat as muatPrimitif } from "./d1-primitif.test";
 import { Checks, type SelfTest } from "./lib";
@@ -25,6 +25,42 @@ export function periksaPeserta(halaman: string, teksHalaman: string, bahasa: "id
   const bersih = teksHalaman.replace(/Murid dan peserta[^\n.]*/g, "").replace(/Students and participants[^\n.]*/g, "");
   const m = (bahasa === "id" ? /\bmurid\b/i : /\bstudents?\b/i).exec(bersih);
   return m ? [`page: S3A-U13: ${halaman} (${bahasa}): a professional-learning class's page says «${m[0]}»: «${bersih.slice(Math.max(0, m.index - 60), m.index + 60)}»`] : [];
+}
+
+/**
+ * S3A-U15 (Sharon's S3A-J1, Bob): a class S3a REMOVED from a teacher page (pin-row on an offered release, pin-sec, pin-btn, pin-facts, pin-actions) must not stay in an audit selector unnoticed.
+ * Every line under audit/ that uses one of them is listed here with the page it reads and why it is untouched by S3a; a line that is not listed fails. (On ea255814 the two Siapkan selectors,
+ * studio-ujung.mjs and golden-school-studio.mjs, used a.pin-row and were in no list: red; they now read a.pin-baris-tautan.)
+ */
+export const KELAS_DIHAPUS = /\b(pin-row|pin-sec|pin-btn|pin-facts|pin-actions)\b/;
+export const BUKAN_HALAMAN_S3A: Array<[string, string, string]> = [
+  ["audit/b8-jalan.mjs", 'button.pin-btn:not(.pin-quiet)', "the help panel's button, not a page of /mengajar"],
+  ["audit/e4b1-siapkan.mjs", ".pin-row[data-tertahan", "a HELD row on Siapkan: still a div.pin-row (S3a converts only the offered, linked rows)"],
+  ["audit/journey.mjs", 'main .pin-sec").nth(1)', "«Lihat bukti» (bukti is words only in S3a: its sections stay div.pin-sec)"],
+  ["audit/journey.mjs", ".pin-lanjut a.pin-btn.pin-primary", "the learner's home /belajar (S3b)"],
+  ["audit/journey.mjs", 'a.pin-btn").count()', "the learner's home /belajar (S3b)"],
+  ["audit/journey.mjs", 'a.pin-btn[href^="/belajar/', "the learner's home /belajar (S3b)"],
+  ["audit/journey.mjs", 'querySelector("a.pin-btn")', "the learner's task cards on /belajar (S3b)"],
+  ["audit/staging/golden-school-laporan.mjs", "(.pin-facts dt)", "a comment about the stylesheet"],
+  ["audit/staging/golden-school-laporan.mjs", 'dl.pin-facts > div', "the facts list inside the teacher's one-learner section: the section is a Bagian with the same aria-labelledby, the list is unchanged"],
+  ["audit/staging/golden-school-studio.mjs", '#paket a.pin-row', "the Studio's package list"],
+  ["audit/staging/golden-school-studio.mjs", 'main a.pin-btn[href="/mengajar/', "the Studio's «way on» card link to the class, not a class page"],
+  ["audit/staging/golden-school-studio.mjs", '.locator(".pin-row")', "the kept lesson rows of the class page (div.pin-row, unchanged) inside the Bagian «Materi untuk kelas ini»"],
+  ["audit/staging/journey.mjs", 'a.pin-row .pin-pill', "the learner's lesson page /belajar/[tugas] (S3b)"],
+  ["audit/studio-ujung.mjs", '#paket a.pin-row', "the Studio's package list"],
+  ["audit/studio-ujung.mjs", 'main a.pin-btn[href="/mengajar/', "the Studio's «way on» card link to the class, not a class page"],
+  ["audit/studio-ujung.mjs", '.locator(".pin-row")', "the kept lesson rows of the class page (div.pin-row, unchanged) inside the Bagian «Materi untuk kelas ini»"],
+];
+export function periksaSelektorAudit(berkas: Record<string, string>): string[] {
+  const m: string[] = [];
+  for (const [f, src] of Object.entries(berkas)) {
+    src.split("\n").forEach((ln, i) => {
+      if (!KELAS_DIHAPUS.test(ln)) return;
+      if (!BUKAN_HALAMAN_S3A.some(([berkas2, potong]) => berkas2 === f && ln.includes(potong))) m.push(`audit: S3A-U15: ${f}:${i + 1} uses a class S3a removed from the teacher's pages and is not listed as a page S3a does not touch: ${ln.trim().slice(0, 120)}`);
+    });
+  }
+  for (const [f, potong] of BUKAN_HALAMAN_S3A.map(([a, b]) => [a, b] as const)) if (berkas[f] !== undefined && !berkas[f]!.includes(potong)) m.push(`audit: S3A-U15: the list names «${potong}» in ${f}, which is no longer there (remove the line)`);
+  return m;
 }
 
 export const s3aPdTests: SelfTest[] = [
@@ -76,6 +112,28 @@ export const s3aPdTests: SelfTest[] = [
       // plant: a row with no route draws no anchor (a page that lost its address would offer nothing)
       c.expect(!/<a\b/.test(render({ href: null }, "<span>x</span>")), "plant not caught: a row with no route still draws an anchor");
       return c.verdict("reads the source file of the Siapkan page and renders the real row-link primitive (src/components/blok/BarisTautan.tsx, compiled and run in a child process) with the very address the page builds for an offered release: an anchor of class pin-baris-tautan to /mengajar/<class>/siapkan?terbitan=<release> that carries the row's text, so the product still offers the chapter with the same control and words; what the journeys (U10) read was the old class pin-row; the held row is unchanged; plant: a row with no route draws no anchor");
+    },
+  },
+  {
+    id: "S3A-U15", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const berkas: Record<string, string> = {};
+      const jalan = (d: string) => { for (const e of readdirSync(join(repoRoot, d), { withFileTypes: true })) { const r = `${d}/${e.name}`; if (e.isDirectory()) jalan(r); else if (/\.mjs$/.test(e.name)) berkas[r] = readFileSync(join(repoRoot, r), "utf8"); } };
+      jalan("audit");
+      c.expect(Object.keys(berkas).length > 20, `the sweep read only ${Object.keys(berkas).length} audit files`);
+      const salah = periksaSelektorAudit(berkas);
+      c.expect(salah.length === 0, salah.join(" | "));
+      // plants: the two selectors the journeys tripped on (they must be red), and a new one
+      const studio = berkas["audit/studio-ujung.mjs"]!;
+      const tanam1 = periksaSelektorAudit({ ...berkas, "audit/studio-ujung.mjs": studio.replace('g.locator("a.pin-baris-tautan").filter({ hasText: "disusun guru" })', 'g.locator("a.pin-row").filter({ hasText: "disusun guru" })') });
+      c.expect(tanam1.length > 0 && /studio-ujung\.mjs:\d+ uses a class S3a removed/.test(tanam1.join(" ")), `plant not caught: a.pin-row on Siapkan in studio-ujung.mjs (${tanam1.join(" | ") || "nothing"})`);
+      const gs = berkas["audit/staging/golden-school-studio.mjs"]!;
+      const tanam2 = periksaSelektorAudit({ ...berkas, "audit/staging/golden-school-studio.mjs": gs.replace('G.locator("a.pin-baris-tautan").filter({ hasText: JUDUL })', 'G.locator("a.pin-row").filter({ hasText: JUDUL })') });
+      c.expect(tanam2.length > 0, "plant not caught: a.pin-row on Siapkan in golden-school-studio.mjs");
+      const tanam3 = periksaSelektorAudit({ ...berkas, "audit/baru.mjs": 'await page.locator(".pin-actions a.pin-btn").click();' });
+      c.expect(tanam3.length > 0, "plant not caught: a new audit selector with a removed class");
+      return c.verdict("reads every audit/**/*.mjs: each line that uses a class S3a removed from the teacher's pages (pin-row, pin-sec, pin-btn, pin-facts, pin-actions) is listed with the page it reads and why S3a does not touch it, so a selector left on a removed class cannot stay unnoticed; plants: the two Siapkan selectors the journeys tripped on (a.pin-row in studio-ujung.mjs and golden-school-studio.mjs) and a new selector are each red");
     },
   },
 ];
