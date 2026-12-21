@@ -12318,7 +12318,9 @@ export const experienceTests: SelfTest[] = [
         c.expect(judul.includes(t("posttest.title", "learner", { locale })) && arti !== TANPA_SALINAN && arti !== judul,
           `(${locale}) the ready section reads "${judul}" / "${arti}"`);
       }
-      c.expect(/<h2>\{s\("siklus\.siap\.judul"\)\}<\/h2>/.test(beranda) && /s\("siklus\.siap\.arti"\)/.test(beranda)
+      // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the ready section's title is <h2>{s("siklus.siap.judul")}</h2>; NEW: it is the title of the Bagian that draws the h2
+      // (<Bagian id="pin-siap" … judul={s("siklus.siap.judul")}>). WHY: the home's sections are drawn through Bagian (S3B-U06). The assertion is unchanged: the ready section is headed, explained and buttoned.
+      c.expect(/<Bagian id="pin-siap" tingkat=\{2\} judul=\{s\("siklus\.siap\.judul"\)\}>/.test(beranda) && /s\("siklus\.siap\.arti"\)/.test(beranda)
         && /\{s\(labelTujuan\("PENGUASAAN"\)\)\}/.test(beranda),
         "the learning home's ready section is not headed, explained and buttoned as the ready list");
       const kunciBeranda = [...new Set([...beranda.matchAll(/s\("([a-z0-9_.]+)"\)/g)].map((m) => m[1]))];

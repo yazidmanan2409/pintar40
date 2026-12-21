@@ -13,6 +13,7 @@ import * as engine from "@/lib/assessment-engine";
 import { barisHabisBeranda, posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import Tur from "@/components/tur/Tur";
 import { PARAM_BANTUAN } from "@/components/tur/TombolBantuan";
 import { bolehTampilOtomatis, varianBelajar, TUR_BELAJAR } from "@/lib/tur";
@@ -350,17 +351,15 @@ export default async function Belajar({
           />
         ) : tugas.length > 0 && !menunggu ? (
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */
-          <section className="pin-sec" id="pin-habis" aria-labelledby="pin-habis-judul">
-            <h2 id="pin-habis-judul">{s("siklus.habis.judul")}</h2>
+          <Bagian id="pin-habis-judul" tingkat={2} judul={s("siklus.habis.judul")} dataAttr={{ "data-beranda-habis": "" }}>
             <div className="pin-tugas">
               <span className="pin-tstatus">{s(barisHabisBeranda(capaian.values()) as HleEvent)}</span>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         {diminta.length > 0 ? (
-          <section className="pin-sec" id="pin-diminta" aria-labelledby="pin-diminta-judul">
-            <h2 id="pin-diminta-judul">{s("siklus.diminta.judul")}</h2>
+          <Bagian id="pin-diminta-judul" tingkat={2} judul={s("siklus.diminta.judul")} dataAttr={{ "data-beranda-diminta": "" }}>
             {diminta.map((r) => (
               <div className="pin-perhatian" key={r.request_id} data-permintaan={r.request_id}>
                 <Ikon nama="triangle-alert" kelas="pin-perhatian-ikon" />
@@ -381,12 +380,11 @@ export default async function Belajar({
                 </ul>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {perhatian.length > 0 ? (
-          <section className="pin-sec">
-            <h2>{s("siklus.siap.judul")}</h2>
+          <Bagian id="pin-siap" tingkat={2} judul={s("siklus.siap.judul")}>
             {perhatian.map((k) => (
               <div className="pin-perhatian" key={k.tugas.learning_assignment_id}>
                 <Ikon nama="triangle-alert" kelas="pin-perhatian-ikon" />
@@ -399,7 +397,7 @@ export default async function Belajar({
                 </div>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* THE TOUR'S FIRST TARGET. The anchor is on the section rather than
@@ -407,8 +405,7 @@ export default async function Belajar({
             work here or the empty line — which is what lets step 1 keep its
             place in an empty page without anything being invented to point at
             (§J-1, §J-2). */}
-        <section className="pin-sec" data-tur="daftar">
-          <h2>{s("siklus.milik_anda")}</h2>
+        <Bagian id="pin-milik" tingkat={2} judul={s("siklus.milik_anda")} dataAttr={{ "data-tur": "daftar" }}>
           {tugas.length === 0 ? (
             konteks.mengajar ? (
               // NOT AN ERROR, NOT A REFUSAL, NOT A SETUP STEP. Nobody has
@@ -441,15 +438,14 @@ export default async function Belajar({
               />
             ))
           )}
-        </section>
+        </Bagian>
 
         {/* WP7C. Absent when nobody has been asked, like every other section
             here that has nothing to say — and it says which class and which
             educator, whether this learner has already sent theirs, and the one
             thing to do about it. Nothing else fits in those four facts. */}
         {umpanBalik.length > 0 ? (
-          <section className="pin-sec" aria-labelledby="pin-ub-saya">
-            <h2 id="pin-ub-saya">{s("umpanbalik.murid.judul")}</h2>
+          <Bagian id="pin-ub-saya" tingkat={2} judul={s("umpanbalik.murid.judul")}>
             <p className="pin-mm">{s("umpanbalik.murid.ajakan")}</p>
             {umpanBalik.map((u) => (
               <div className="pin-tugas" key={u.id}>
@@ -468,14 +464,13 @@ export default async function Belajar({
                 </div>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* Q-12. Absent when there is nothing open, like every other section
             here that has nothing to say. */}
         {terbuka.length + berjalan.length > 0 ? (
-          <section className="pin-sec">
-            <h2>{s("siklus.terbuka")}</h2>
+          <Bagian id="pin-terbuka" tingkat={2} judul={s("siklus.terbuka")}>
             {berjalan.map((a) => (
               <div className="pin-tugas" key={a.assessment_assignment_id} data-berjalan-lewat="">
                 <span className="pin-ttitle">{judulAsesmen({ judul: a.title, mode: a.mode, dibuka: a.opens_at }, locale, zonaDari(a.node_id))}</span>
@@ -501,18 +496,17 @@ export default async function Belajar({
                 </div>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* D-195(1), CONTOH LAPORAN 1-murid: every chapter's result on one page, once a chapter has one */}
         {adaHasil ? (
-          <section className="pin-sec" data-hasil-belajar="">
-            <h2>{s("hasilbelajar.judul")}</h2>
+          <Bagian id="pin-hasil-belajar" tingkat={2} judul={s("hasilbelajar.judul")} dataAttr={{ "data-hasil-belajar": "" }}>
             <p className="pin-mm">{s("hasilbelajar.buka_arti")}</p>
             <div className="pin-actions">
               <Link className="pin-btn" href="/belajar/hasil">{s("hasilbelajar.buka")}</Link>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         {/* THEIR CERTIFICATES, THROUGH THE ONE CERTIFICATE ARCHITECTURE.
@@ -523,13 +517,12 @@ export default async function Belajar({
             same rules — there is no second certificate surface, and no second
             kind of certificate for it to show. */}
         {konteks.mengajar ? (
-          <section className="pin-sec">
-            <h2>{s("nav.sertifikat")}</h2>
+          <Bagian id="pin-sertifikat-beranda" tingkat={2} judul={s("nav.sertifikat")}>
             <p className="pin-mm">{s("pembelajaran.sertifikat_arti")}</p>
             <div className="pin-actions">
               <Link className="pin-btn" href="/belajar/sertifikat">{s("siklus.buka")}</Link>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         <KakiPintar />
