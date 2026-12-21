@@ -10135,6 +10135,16 @@
       "proves": "S3b · block 02's tally on the learner's result page (docs/post-4.1/S3B-SPEC.md S3B-U04), selftest/s3b-blok05.test.ts renders the source file src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25: the sentence first, at most one decorative bar (aria-hidden, no role), no row of boxes, counts only"
     },
     {
+      "id": "S3B-U07",
+      "runner": "static",
+      "proves": "S3b · the two certificate forms on the shared form wrapper (docs/post-4.1/S3B-SPEC.md row 9, S3B-U07; Sharon's ruling S3B-FORMS-DESIGN-RULING), selftest/s3b-bentuk.test.ts reads the source files of FormCabut, FormTerbitUlang, the certificate action, the replacement route and the Konfigurasi page and renders the two form components: on FormAksi and TeksAksi, the URL action used only by FormTerbitUlang, the same method, target, fields and limits, no field in an address, a refusal by the field, no submit in the first state, a closed field map in the redirect, SimpanIsian for each form whenever the panel is drawn; plants are each red"
+    },
+    {
+      "id": "S3B-U07o",
+      "runner": "app",
+      "proves": "S3b · the replacement route's same-origin check stays (docs/post-4.1/S3B-SPEC.md S3B-U07; Sharon's condition 1), selftest/s3b-bentuk.test.ts through the running app: a post to /api/sertifikat/ganti from a foreign origin is refused with a 303 to the panel, never a success, and the typed reason is not in the address"
+    },
+    {
       "id": "S3B-U05s",
       "runner": "static",
       "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
