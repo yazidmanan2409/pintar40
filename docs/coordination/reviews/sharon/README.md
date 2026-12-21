@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3b delta read @ d08ea53a2 | **No BLOCKER** by reading; page same as f144415c5; condition 2 shown by the builder's press; FINAL needs CI and journeys on this sha | [S3B-DELTA-READ-d08ea53a.md](S3B-DELTA-READ-d08ea53a.md) |
 | 2026-12-21 | S3b delta read @ f144415c5 | Not a PASS or FINAL: key by result **accepted** on the builder's browser measurement (my fresh-key amendment withdrawn); one press owed (refused revoke shows the reason back), then CI and journeys | [S3B-DELTA-READ-f144415c.md](S3B-DELTA-READ-f144415c.md) |
 | 2026-12-21 | S3b delta read @ 007a835b3 | Not a PASS or FINAL: the blocker fix is not in yet; **my key ruling missed the repeated refusal** (amended); add a second-refusal restore check; red-first run still owed | [S3B-DELTA-READ-007a835b.md](S3B-DELTA-READ-007a835b.md) |
 | 2026-12-21 | Unit spec: a refused «Mulai» is said, never an error page | **Spec** (not walked): the screen asks `may_start_assessment` for the reason; closed list; suspended never named; no migration; size S; one stated limit (LATER); accepted by the Chief Architect, subject to the builder's challenge | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
