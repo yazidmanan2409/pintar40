@@ -40,7 +40,7 @@ export const j613Tests: SelfTest[] = [
       const habis = /\) : tugas\.length > 0 && !menunggu \? \(([\s\S]*?)\) : null\}/.exec(src)?.[1] ?? "";
       // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the honest-end section carries id="pin-habis" (and the request section id="pin-diminta") on the section; NEW: the id of each Bagian is its heading's,
       // pin-habis-judul and pin-diminta-judul (the ids the headings already had). WHY: the home's sections are drawn through Bagian (S3B-U06). The assertions are unchanged: the honest end says the heading and the line, and stands after the next-step panel and before the request.
-      c.expect(/id="pin-habis-judul"/.test(habis) && /s\("siklus\.habis\.judul"\)/.test(habis) && /s\(barisHabisBeranda\(capaian\.values\(\)\) as HleEvent\)/.test(habis),
+      c.expect(/id="pin-habis-judul"/.test(habis) && /s\("siklus\.habis\.judul"\)/.test(habis) && /s\(barisHabisBeranda\(capaian\.values\(\), jenisBeranda\) as HleEvent\)/.test(habis), // S3b (owner decision 21 Dec): the call also takes the member kind (a participant is not told to ask for an extra attempt); same assertion: the home says the honest end through barisHabisBeranda
         "with every chapter finished and nothing waiting, the home does not say «Tidak ada lagi yang menunggu» where the next step would stand");
       c.expect(src.indexOf('id="pin-habis-judul"') > src.indexOf("<PanelLanjut") && src.indexOf('id="pin-habis-judul"') < src.indexOf('id="pin-diminta-judul"'),
         "the honest end does not stand in the next step's place");

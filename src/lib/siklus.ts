@@ -20,6 +20,7 @@
  */
 import type { CycleState } from "@/lib/assessment-engine";
 import type { AssignmentEntry, LessonEntry, Outcome } from "@/lib/assessment-engine/types";
+import { kataAnggota, type JenisAnggota } from "@/lib/mengajar";
 
 import { isi } from "@/lib/isi";
 /** The five steps of one learning cycle, in the order they happen. */
@@ -556,13 +557,14 @@ export function habisBoleh(adaSesuatu: boolean, target: Putusan | null | undefin
 export function belumLulus(target: Putusan | null | undefined): boolean {
   return target === "BELUM" || target === "BELUM_CAPAI";
 }
-/** The honest end on `/lanjut`: its heading and line. A chapter not passed says it cannot be taken again yet; every other keeps the old words. */
-export function kataHabis(target: Putusan | null | undefined): { judul: string; isi: string } {
-  return belumLulus(target) ? { judul: "siklus.habis.belum_judul", isi: "siklus.habis.belum_isi" } : { judul: "siklus.habis.judul", isi: "siklus.habis.isi" };
+/** The honest end on `/lanjut`: its heading and line. A chapter not passed says it cannot be taken again yet; every other keeps the old words. S3b (owner decision 21 Dec): for a professional-learning participant the line
+ *  says that no extra attempt is on offer and asks no one (the participant key, through kataAnggota); the heading and every other state are the same for both. */
+export function kataHabis(target: Putusan | null | undefined, jenis: JenisAnggota = "LEARNER"): { judul: string; isi: string } {
+  return belumLulus(target) ? { judul: "siklus.habis.belum_judul", isi: kataAnggota("siklus.habis.belum_isi", jenis) } : { judul: "siklus.habis.judul", isi: "siklus.habis.isi" };
 }
-/** The honest end on the home: the line (the heading stays): the chapters' results are below when any is not passed. */
-export function barisHabisBeranda(capaian: Iterable<Putusan | null | undefined>): string {
-  for (const c of capaian) if (belumLulus(c)) return "siklus.habis.belum_beranda";
+/** The honest end on the home: the line (the heading stays): the chapters' results are below when any is not passed. The participant form is the same switch (S3b). */
+export function barisHabisBeranda(capaian: Iterable<Putusan | null | undefined>, jenis: JenisAnggota = "LEARNER"): string {
+  for (const c of capaian) if (belumLulus(c)) return kataAnggota("siklus.habis.belum_beranda", jenis);
   return "siklus.habis.isi";
 }
 

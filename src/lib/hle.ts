@@ -956,6 +956,8 @@ export type HleEvent =
   | "hasilbelajar.berikutnya_baca_lagi_peserta"
   | "hasilbelajar.berikutnya_ulang_peserta"
   | "hasil.target.belum_gerbang_peserta"
+  | "siklus.habis.belum_isi_peserta"
+  | "siklus.habis.belum_beranda_peserta"
   | "sertifikat.tanggal"
   | "sertifikat.periksa.judul"
   | "sertifikat.periksa.arti"
@@ -5135,6 +5137,8 @@ const table: Table = {
   "hasilbelajar.berikutnya_baca_lagi_peserta": { default: "Baca lagi bagian yang ditandai «baca lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.", en: "Read again the parts marked «read again» ({daftar}), then ask your facilitator for the next step." },
   "hasilbelajar.berikutnya_ulang_peserta": { default: "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.", en: "Study again the parts marked «study again» ({daftar}), then ask your facilitator for the next step." },
   "hasil.target.belum_gerbang_peserta": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada fasilitator Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your facilitator about the next step." },
+  "siklus.habis.belum_isi_peserta": { default: "Belum ada kesempatan tambahan untuk Uji Penguasaan ini.", en: "There is no extra attempt for this Mastery Check yet." },
+  "siklus.habis.belum_beranda_peserta": { default: "Hasil tiap bab tertulis di bawah. Belum ada kesempatan tambahan untuk Uji Penguasaan.", en: "Each chapter's result is shown below. There is no extra attempt for the Mastery Check yet." },
   "sertifikat.tanggal": { default: "Tanggal terbit", en: "Issue date" },
   "sertifikat.periksa.judul": { default: "Periksa keaslian", en: "Check it is genuine" },
   "sertifikat.periksa.arti": { default: "Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang.", en: "Scan this code or open the link. That page shows whether this certificate was genuinely issued and what its status is now." },

@@ -10,7 +10,8 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { barisHabisBeranda, posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import type { JenisAnggota } from "@/lib/mengajar";
+import { barisHabisBeranda, belumLulus, posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Bagian from "@/components/blok/Bagian";
@@ -169,6 +170,9 @@ export default async function Belajar({
   const baru = await engine.newResults(db).catch(() => new Set<string>());
   for (const k of kandidat) k.hasilBaru = k.posisi.selesai && baru.has(k.tugas.learning_assignment_id);
   // AR-C row 5b, Daisy R5-D: a finished chapter not counted leads when nothing else does (never «nothing waiting» beside it)
+  // S3b (owner decision 21 Dec): the home's honest end tells a PARTICIPANT that no extra attempt is on offer, and asks no one: the participant form is drawn when every chapter not passed is a professional-learning one
+  const belumIds = [...capaian].filter(([, p]) => belumLulus(p)).map(([id]) => id);
+  const jenisBeranda: JenisAnggota = belumIds.length > 0 && (await Promise.all(belumIds.map((id) => engine.isProfessionalLearning(db, id).catch(() => null)))).every((x) => x === true) ? "PARTICIPANT" : "LEARNER";
   const { utama, sisa, tanpaPutusan } = utamaDenganTanpaPutusan(peringkat(kandidat), (k) => capaian.get(k.tugas.learning_assignment_id));
   // Daisy (bcecb425, B3): the way to Hasil Belajar stays once every lesson has closed. Its results are read from the
   // learner's history (the closed lessons), asked only when no assigned lesson has one
@@ -353,7 +357,7 @@ export default async function Belajar({
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */
           <Bagian id="pin-habis-judul" tingkat={2} judul={s("siklus.habis.judul")} dataAttr={{ "data-beranda-habis": "" }}>
             <div className="pin-tugas">
-              <span className="pin-tstatus">{s(barisHabisBeranda(capaian.values()) as HleEvent)}</span>
+              <span className="pin-tstatus">{s(barisHabisBeranda(capaian.values(), jenisBeranda) as HleEvent)}</span>
             </div>
           </Bagian>
         ) : null}
