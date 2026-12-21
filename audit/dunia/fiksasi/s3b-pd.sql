@@ -10,6 +10,8 @@
 --   Its questions are tagged items.cycle_role as the product's import tags them, so the Pemetaan Awal draws only PRE_TEST ones and
 --   the Uji Penguasaan only POST_TEST ones: no overlap. The course is INSERTED with learning_context PROFESSIONAL_DEVELOPMENT
 --   (dunia.bab's optional spec.konteks; the context freezes with the course, INV-04, and nothing is dropped or bypassed). Nothing else is direct: no assignment, enrolment, role, node or sitting.
+-- AUTHORING SIMPLIFICATION (Sharon's caveat): no product function creates a PD-context course that I could find (there is no
+--   public.create_course), so the course row is inserted with its context, as selftest/bob43.test.ts does; a course is not a person-state.
 -- WHAT IS A PRODUCT FUNCTION, as siklus-admin (set local role authenticated, jwt claims as PostgREST sets them): set_school_pass_mark,
 --   create_bagian, create_tingkat, create_kelas, grant_role (siklus-guru EDUCATOR on the class), enrol_for_professional_learning
 --   (siklus-kaprodi, an existing staff person), assign_release (the published chapter to the class).
