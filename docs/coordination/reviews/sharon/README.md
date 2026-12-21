@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | Start refusal and the error page (D2 sweep reading) | by reading: a stale or raced «Mulai» for any non-maintenance INV-27 reason ends in an error page; gap against L-166, Low; fix shape given | [START-REFUSAL-500-READING.md](START-REFUSAL-500-READING.md) |
 | 2026-12-21 | «Mulai» 500 on a non-maintenance start refusal | provisional ruling: not S3b's; not a breach on this evidence; fix shape if a designed refusal (code+detail, one handler) | [START-REFUSAL-500-RULING.md](START-REFUSAL-500-RULING.md) |
 | 2026-12-21 | S3b build #148 pre-freeze @ 574f42bf | no blocker; condition: BOB43-K01 must require a non-empty participant form | [S3B-PREFREEZE-READ-574f42bf.md](S3B-PREFREEZE-READ-574f42bf.md) |
 | 2026-12-21 | S3b row 9: certificate forms on the shared wrapper | design ruling YES with five conditions (native post and origin check kept; closed field map; SimpanIsian cleared on success; server-side limits; two-step confirm) | [S3B-FORMS-DESIGN-RULING.md](S3B-FORMS-DESIGN-RULING.md) |
