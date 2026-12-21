@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Unit spec: a refused «Mulai» is said, never an error page | **Spec** (not walked): the screen asks `may_start_assessment` for the reason; closed list; suspended never named; no migration; size S; one stated limit (LATER) | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
 | 2026-12-21 | «Mulai» error page: verdict against approved 4.1 criteria | **BREACH** (Low): AR-E «a refusal at press time is shown by name»; fix before closure; intermittent A2B-SP2 kept apart, cause unknown | [START-REFUSAL-500-VERDICT.md](START-REFUSAL-500-VERDICT.md) |
 | 2026-12-21 | S3b condition 3 (certificate forms) and the shared component | BLOCKER for S3b stands; fix on the two mounts (key by result) with a browser-level proof; the other callers LATER (Low) | [S3B-KEPT-ENTRY-RULING.md](S3B-KEPT-ENTRY-RULING.md) |
 | 2026-12-21 | Start refusal and the error page (D2 sweep reading) | by reading: a stale or raced «Mulai» for any non-maintenance INV-27 reason ends in an error page; gap against L-166, Low; fix shape given | [START-REFUSAL-500-READING.md](START-REFUSAL-500-READING.md) |
