@@ -10130,6 +10130,11 @@
       "proves": "S3b · block 05's unmet mark is neutral: an ink ring, no amber, no alert mark, kept in forced colours, rows that wrap at 320 (docs/post-4.1/S3B-SPEC.md S3B-U03), selftest/s3b-blok05.test.ts renders the source file src/components/blok/SyaratLulus.tsx and reads the stylesheet rules"
     },
     {
+      "id": "S3B-U04p",
+      "runner": "static",
+      "proves": "S3b · the source stylesheet src/app/experience.css declares the condition's mark and the tally's bar with its fill to print with their colours (print-color-adjust: exact), as S3a's bar does; each declaration removed turns the check red"
+    },
+    {
       "id": "S3B-U04",
       "runner": "static",
       "proves": "S3b · block 02's tally on the learner's result page (docs/post-4.1/S3B-SPEC.md S3B-U04), selftest/s3b-blok05.test.ts renders the source file src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25: the sentence first, at most one decorative bar (aria-hidden, no role), no row of boxes, counts only"
@@ -10153,11 +10158,6 @@
       "id": "S3B-U05s",
       "runner": "static",
       "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
-    },
-    {
-      "id": "S3B-U07b",
-      "runner": "app",
-      "proves": "S3b · the typed reason of a certificate act is not left in the tab (selftest/s3b-simpan.test.ts), in a real browser through the running app and the rendered page as the school's admin: after a revoke pressed to success and after a reissue pressed to success the tab holds no pintar:isian: entry, and after a refused reissue the typed reason is back in its field once and a reload does not bring it back again"
     },
     {
       "id": "S3B-U12",

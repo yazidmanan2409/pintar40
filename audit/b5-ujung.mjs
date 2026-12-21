@@ -7,6 +7,9 @@
 //          number, opens «Cabut», writes the reason; «Lanjutkan» commits nothing; the in-page confirmation starts on
 //          «Batal»; «Cabut sertifikat <no>» revokes it: REVOKED with the reason, certificate.revoked audited, the row
 //          says «Dicabut», the public check (verify_certificate) says DICABUT
+//   B5-W1b S3b: the typed reason of a certificate act is not left in the tab (sessionStorage, «pintar:isian:»): none after a revoke, after a reissue,
+//          after a refused revoke twice in a row (the same address both times) or after a second revoke in the same tab; a refused reissue brings the
+//          typed reason back once, not after a reload. A source check cannot see this: the storage is read after the press
 //   B5-W2  W2.7 (CR-75, CR-77): alpha's admin, on Tinjauan Integritas, sees a sitting named by its learner with each
 //          observation its own form; records «Tidak ada…» on one (the other still waits) and refers the other with a
 //          note; alpha's dean decides it on /pimpinan; the admin then reads, under «Sudah ditinjau», the case's steps,
@@ -72,6 +75,12 @@ async function step(id, judul, fn) {
   console.log(`${rec.verdict.padEnd(5)} ${id} ${judul}\n      ${rec.catatan.join("\n      ")}`);
 }
 const harus = (rec, ok, kata) => { rec.catatan.push(`${ok ? "ok" : "!!"} ${kata}`); if (!ok) rec.verdict = "FAIL"; return ok; };
+// S3b: what SimpanIsian keeps for one press is gone once the page has answered. Read from the browser's own storage, waited for, then read once more
+const ISIAN = "pintar:isian:";
+async function isianTersisa(page) {
+  await page.waitForFunction((awalan) => !Object.keys(window.sessionStorage).some((k) => k.startsWith(awalan)), ISIAN, { timeout: 5000 }).catch(() => {});
+  return page.evaluate((awalan) => Object.keys(window.sessionStorage).filter((k) => k.startsWith(awalan)), ISIAN);
+}
 async function shot(page, rec, nama) {
   const f = `${String(langkah.length + 1).padStart(2, "0")}-${nama}.png`;
   await page.screenshot({ path: join(OUT, f), fullPage: true }).catch(() => null);
@@ -236,6 +245,8 @@ await step("B5-W1", "W2.5: the platform admin revokes a certificate on «Sertifi
   await S.getByRole("button", { name: `Cabut sertifikat ${nomor}` }).click();
   await S.getByText(`Sertifikat ${nomor} sudah dicabut`).first().waitFor({ timeout: SLOW });
   await shot(S, rec, "sertifikat-dicabut");
+  const tersisa = await isianTersisa(S);
+  harus(rec, tersisa.length === 0, `after the revoke the tab holds no typed reason${tersisa.length ? ` — ${tersisa.join(", ")}` : ""}`);
   harus(rec, sql(`select status || '|' || revoked_reason from public.certificates where id = '${sertifikat}'`) === `REVOKED|${alasan}`, "the certificate is REVOKED with the reason");
   harus(rec, sql(`select count(*) from public.audit_log where id > ${sejak} and action = 'certificate.revoked' and target_id = '${sertifikat}' and summary->>'reason' = '${esc(alasan)}'`) === "1",
     "certificate.revoked is audited with the reason");
@@ -253,6 +264,90 @@ await step("B5-W1", "W2.5: the platform admin revokes a certificate on «Sertifi
   await buka(S, `/konfigurasi/sertifikat?cari=${encodeURIComponent(nomor)}`);
   harus(rec, /Dicabut/.test(norm(await S.locator("#pin-sertifikat").textContent())), "the list says «Dicabut»");
   await aksesibel(rec, S, "/konfigurasi/sertifikat");
+});
+
+// ── B5-W1b S3b: the typed reason is not left in the tab (its own three certificates: one sitting each, copied from the eligible one as the database holds it)
+const salinSertifikat = () => {
+  const asal = sql(`select session_id from public.certificates where id = '${sertifikat}'`);
+  const sesiBaru = sql(`do $$ declare v uuid := gen_random_uuid(); kolom text; begin
+      select string_agg(quote_ident(column_name), ', ' order by ordinal_position) into kolom from information_schema.columns
+       where table_schema = 'public' and table_name = 'assessment_sessions' and column_name not in ('id', 'status', 'attempt_request_id') and is_generated = 'NEVER';
+      execute format('insert into public.assessment_sessions (id, status, %s) select %L, ''CREATED'', %s from public.assessment_sessions where id = %L', kolom, v, kolom, '${asal}');
+      update public.assessment_sessions set status = 'IN_PROGRESS' where id = v;
+      update public.assessment_sessions set status = 'SUBMITTED' where id = v;
+      update public.assessment_sessions set status = 'FINALIZED' where id = v;
+      select string_agg(quote_ident(column_name), ', ' order by ordinal_position) into kolom from information_schema.columns
+       where table_schema = 'public' and table_name = 'assessment_results' and column_name not in ('id', 'session_id') and is_generated = 'NEVER';
+      execute format('insert into public.assessment_results (id, session_id, %s) select gen_random_uuid(), %L, %s from public.assessment_results where session_id = %L', kolom, v, kolom, '${asal}');
+      perform set_config('b5.sesi', v::text, false);
+    end $$; select current_setting('b5.sesi')`).split("\n").pop();
+  const siapBaru = sql(`select x.certificate_id || '|' || x.canonical_payload::text from public.certificate_prepare('${sesiBaru}'::uuid, 1::smallint) x`);
+  const idBaru = siapBaru.slice(0, siapBaru.indexOf("|"));
+  const tandaBaru = createHmac("sha256", KUNCI_V1).update(JSON.stringify(kanonik(JSON.parse(siapBaru.slice(siapBaru.indexOf("|") + 1))))).digest("hex");
+  sql(`select public.certificate_seal('${idBaru}'::uuid, 1::smallint, '${tandaBaru}')`);
+  return { id: idBaru, nomor: sql(`select certificate_number from public.certificates where id = '${idBaru}'`) };
+};
+// one press of «Cabut»: the reason, the confirmation, and the server's answer to it
+const tekanCabut = async (page, c, alasan) => {
+  await page.locator("#cabut-alasan").fill(alasan);
+  await page.getByRole("button", { name: "Lanjutkan" }).click();
+  await page.locator("[data-konfirmasi-cabut]").waitFor({ timeout: SLOW });
+  await Promise.all([page.waitForResponse((r) => r.request().method() === "POST", { timeout: SLOW }), page.getByRole("button", { name: `Cabut sertifikat ${c.nomor}` }).click()]);
+  await page.locator("[data-konfirmasi-cabut]").waitFor({ state: "detached", timeout: SLOW }).catch(() => {});
+  await page.waitForLoadState("networkidle");
+};
+const bersihIsian = async (rec, page, kapan) => {
+  const t = await isianTersisa(page);
+  harus(rec, t.length === 0, `${kapan}: the tab holds no typed reason${t.length ? ` — ${t.join(", ")}` : ""}`);
+};
+await step("B5-W1b", "S3b: the typed reason of a certificate act is not left in the tab", async (rec) => {
+  if (!harus(rec, Boolean(sertifikat), "an issued certificate's sitting exists to copy")) return;
+  const P = salinSertifikat(), Q = salinSertifikat(), R = salinSertifikat();
+  await buka(S, `/konfigurasi/sertifikat?pilih=${Q.id}`);
+  // refused (spaces only; the server says the reason is required), then the SAME refusal again: the address does not change
+  await tekanCabut(S, Q, "   ");
+  harus(rec, /kode=ALASAN_WAJIB/.test(S.url()), "a reason of spaces is refused (ALASAN_WAJIB)");
+  await bersihIsian(rec, S, "after a refused revoke");
+  const alamatPertama = S.url();
+  await tekanCabut(S, Q, "   ");
+  harus(rec, S.url() === alamatPertama, "the second refusal keeps the same address");
+  await bersihIsian(rec, S, "after the same refusal a second time");
+  await tekanCabut(S, Q, `Alasan pertama (uji ${TAG})`);
+  harus(rec, sql(`select status from public.certificates where id = '${Q.id}'`) === "REVOKED", "the first certificate is revoked");
+  await bersihIsian(rec, S, "after the revoke");
+  // a second certificate in the same tab, reached through the list's own link (no full load)
+  await S.locator(`a[data-cabut-sertifikat="${R.id}"]`).first().click();
+  await S.locator(`#cabut[data-sertifikat="${R.id}"]`).waitFor({ timeout: SLOW });
+  await tekanCabut(S, R, `Alasan kedua (uji ${TAG})`);
+  harus(rec, sql(`select status from public.certificates where id = '${R.id}'`) === "REVOKED", "the second certificate is revoked in the same tab");
+  await bersihIsian(rec, S, "after a second revoke in the same tab");
+  // the replacement: the record differs from the certificate (the holder's name corrected), a refusal, then success
+  const pemegang = sql(`select person_id from public.certificates where id = '${P.id}'`);
+  const namaLama = sql(`select display_name from public.persons where id = '${pemegang}'`);
+  sql(`update public.persons set display_name = display_name || ' (uji ${TAG})' where id = '${pemegang}'`);
+  try {
+    await buka(S, `/konfigurasi/sertifikat?pilih=${P.id}`);
+    const isian = S.locator(`#ganti-${P.id} textarea[name="alasan"]`);
+    if (!harus(rec, (await isian.count()) === 1, "the replacement form is drawn (the record differs)")) return;
+    await isian.fill("pendek");
+    await S.locator(`#ganti-${P.id} button[type="submit"]`).click();
+    await S.waitForURL(/hasil=gagal/, { timeout: SLOW });
+    await S.waitForLoadState("networkidle");
+    await S.waitForFunction((pilih) => document.querySelector(pilih)?.value === "pendek", `#ganti-${P.id} textarea[name="alasan"]`, { timeout: 5000 }).catch(() => {});
+    harus(rec, (await isian.inputValue()) === "pendek", "a refused replacement brings the typed reason back");
+    await bersihIsian(rec, S, "after a refused replacement");
+    await S.reload({ waitUntil: "networkidle" });
+    harus(rec, (await isian.inputValue()) === "", "a reload does not bring it back again");
+    await isian.fill(`Nama pemegang diperbaiki (uji ${TAG})`);
+    await S.locator(`#ganti-${P.id} button[type="submit"]`).click();
+    await S.waitForURL(/hasil=ok/, { timeout: SLOW });
+    await S.waitForLoadState("networkidle");
+    harus(rec, sql(`select status from public.certificates where id = '${P.id}'`) === "SUPERSEDED", "the certificate is replaced");
+    await bersihIsian(rec, S, "after the replacement");
+    await shot(S, rec, "sertifikat-diganti");
+  } finally {
+    sql(`update public.persons set display_name = '${esc(namaLama)}' where id = '${pemegang}'`);
+  }
 });
 
 // ── B5-W2 integrity review

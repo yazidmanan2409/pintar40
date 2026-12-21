@@ -98,6 +98,16 @@ export function periksaTally(nama: string, x: string, k: { benar: number; total:
   return m;
 }
 
+/** S3b (Z-UX's walk of 381459fb6): the mark's fill and the tally's bar print as drawn (as S3a's bar does), so a met condition is not a white check on white paper */
+export function periksaCetak(css: string): string[] {
+  const m: string[] = [];
+  const tanda = /\n\.pin-syarat-tanda \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  const batang = /\n\.pin-tally-batang, \.pin-tally-batang > span \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  if (!/(^|[;{\s])print-color-adjust:\s*exact/.test(tanda)) m.push("block: S3B-U04p: the met mark's fill may drop on paper (no print-color-adjust: exact on .pin-syarat-tanda)");
+  if (!/(^|[;{\s])print-color-adjust:\s*exact/.test(batang)) m.push("block: S3B-U04p: the tally bar's fill may drop on paper (no print-color-adjust: exact on the bar and its fill)");
+  return m;
+}
+
 export const s3bBlok05Tests: SelfTest[] = [
   {
     id: "S3B-U01", requires: [],
@@ -195,6 +205,17 @@ export const s3bBlok05Tests: SelfTest[] = [
       tolak(c, "the bar before the sentence", periksaTally("x", x0.replace(/^(<div[^>]*>)(<p[^>]*>[\s\S]*?<\/p>)(<div[^>]*data-tally-batang[\s\S]*?<\/div>)/, "$1$3$2"), k0), /sentence is not first/);
       tolak(c, "the attempt line dropped", periksaTally("x", x0.replace(/<p[^>]*data-percobaan-ke[\s\S]*?<\/p>/, ""), k0), /attempt line is missing/);
       return c.verdict("block 02's tally on the learner's result page, rendered from src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25 questions: the sentence «{n} dari {m} soal dijawab tepat.» comes first, then the attempt line, at most one decorative bar (aria-hidden, no role) and no row of boxes, no meter, no progress role; counts only, never which question; plants: a role on the bar, the bar not hidden, two bars, a row of boxes, the bar before the sentence and the attempt line dropped are each red");
+    },
+  },
+  {
+    id: "S3B-U04p", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
+      for (const g of periksaCetak(css)) c.expect(false, g);
+      tolak(c, "the mark's declaration removed", periksaCetak(css.replace(/(\n\.pin-syarat-tanda \{[^}]*?)\s*-webkit-print-color-adjust: exact; print-color-adjust: exact;/, "$1")), /met mark/);
+      tolak(c, "the bar's declaration removed", periksaCetak(css.replace(/(\n\.pin-tally-batang, \.pin-tally-batang > span \{)[^}]*\}/, "$1 }")), /tally bar/);
+      return c.verdict("the source stylesheet, src/app/experience.css: the condition's mark and the tally's bar with its fill are declared to print with their colours (print-color-adjust: exact), so a met condition is not a white check on white paper; each declaration removed turns it red");
     },
   },
 ];
