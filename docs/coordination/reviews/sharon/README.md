@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | PR #138 settings inventory (rebuilt) @ 05629c2c | confidentiality **PASS** (ci 50693539977 success 23:59:35Z 19/19; one line differs from #110) | [PR138-SETTINGS-INVENTORY-REBUILT-CONFIDENTIALITY-05629c2c.md](PR138-SETTINGS-INVENTORY-REBUILT-CONFIDENTIALITY-05629c2c.md) |
 | 2026-12-20 | S3a spec @ 429e152e | **FINAL** (spec content) | [S3A-SPEC-FINAL-429e152e.md](S3A-SPEC-FINAL-429e152e.md) |
 | 2026-12-20 | PR #137 mailbox wording (rebuilt) @ 6a749bef | confidentiality **PASS** (ci 50686376814 success 22:59:04Z 19/19; blobs identical to #111 @ 061e038bb) | [PR137-MAILBOX-WORDING-REBUILT-CONFIDENTIALITY-6a749bef.md](PR137-MAILBOX-WORDING-REBUILT-CONFIDENTIALITY-6a749bef.md) |
 | 2026-12-20 | S3a spec @ 016691b0 | NOT FINAL (S2 guard test on every page; S3 certifying-result test; S4 R9; S5 U06; S6 inventory) | [S3A-SPEC-READ-016691b0.md](S3A-SPEC-READ-016691b0.md) |
