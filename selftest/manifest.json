@@ -10115,6 +10115,26 @@
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md section 0 and U10), selftest/s3a-sapu.test.ts runs S2B-U12's sweep by import and by call over the source files under src/app and src/components with the educator-only allowlist switched off: the held result is exactly four hits, all in the source file src/app/mengajar/[kelas]/bukti/page.tsx (the educator's own withheld lines and class population line, behind the educator guard), nothing in the other pages of /mengajar, a component or a leader page; every class page under /mengajar opens with the educator guard; plants: a withheld count key on another educator page, a count sentence in a leader page, and a hit lost from the bukti page are each red."
     },
     {
+      "id": "S3B-U01",
+      "runner": "static",
+      "proves": "S3b · block 05 «Syarat lulus» for each state (docs/post-4.1/S3B-SPEC.md S3B-U01), selftest/s3b-blok05.test.ts renders the source file src/components/blok/SyaratLulus.tsx in ID, EN and for a primary-school reader: the title the same met or not, the state in words, the unmet line open by default, the aggregate sentence true, an unread gate not drawn; plants are each red"
+    },
+    {
+      "id": "S3B-U02",
+      "runner": "static",
+      "proves": "S3b · the gate reaches block 05 as a boolean and the component has no input for a count or a question (docs/post-4.1/S3B-SPEC.md S3B-U02), selftest/s3b-blok05.test.ts reads the source file src/components/blok/SyaratLulus.tsx and renders it with a count and a list of questions handed to it: nothing of them is drawn"
+    },
+    {
+      "id": "S3B-U03",
+      "runner": "static",
+      "proves": "S3b · block 05's unmet mark is neutral: an ink ring, no amber, no alert mark, kept in forced colours, rows that wrap at 320 (docs/post-4.1/S3B-SPEC.md S3B-U03), selftest/s3b-blok05.test.ts renders the source file src/components/blok/SyaratLulus.tsx and reads the stylesheet rules"
+    },
+    {
+      "id": "S3B-U04",
+      "runner": "static",
+      "proves": "S3b · block 02's tally on the learner's result page (docs/post-4.1/S3B-SPEC.md S3B-U04), selftest/s3b-blok05.test.ts renders the source file src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25: the sentence first, at most one decorative bar (aria-hidden, no role), no row of boxes, counts only"
+    },
+    {
       "id": "S3B-U05s",
       "runner": "static",
       "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
