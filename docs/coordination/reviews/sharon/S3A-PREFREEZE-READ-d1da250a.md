@@ -8,3 +8,8 @@ Read 2026-12-21, git only, branch ar79/s3a-mengajar @ d1da250a719116eaff126afae4
 - NOTEs: PR body still describes the removed W214 exception and has an empty evidence section; `.pin-sec > h2.pin-cepat-rincian-judul` in experience.css is now dead; R3-A2-01 checks «no uppercase» where the old rule said «none».
 
 Verdict: pre-freeze read done; no BLOCKER found; freeze after the plant table.
+
+## Delta read at 9ca434f3 (2026-12-21, git only)
+- (a) S3A-U05 exclusion: one regex removes only the `<p class="pin-empty" data-menunggu-kosong…>…</p>` line (the reader's own waiting-list empty state); the switch and the MenungguAnda section were already out. Everything else of the educator view is still compared with the both-roles reader, and the leader without a grant is still compared with a nonexistent id. Narrow; the day-one ruling is not weakened.
+- (b) S3A-U12 meets the R3-A2-01 point: it takes the props from the page's own source, renders the real `Bagian` with them (h2 of class `pin-bagian-judul`), checks the stylesheet rule that class names (section size, ink-1, no uppercase), with two plants (a level-3 request, a heading without its class). The dead heading rule is removed.
+- Still open from me: the red plant per restated test in the PR (condition unchanged); then one frozen head with a complete ci run and journeys on that exact sha.
