@@ -295,9 +295,10 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                 ? <dd className="pin-pill pin-neutral">{s("verifikasi.status.DITINJAU")}</dd>
                 : <dd className={nada(dipilih.status)}>{keadaan(dipilih.status)}</dd>}</div>
             </dl>
-            {/* S3b (Sharon, condition 3): what was typed is kept for one press and read back once; mounted whenever the panel is drawn, so that after a success (the certificate no longer offers a form) the entry is read and removed */}
-            <SimpanIsian form={`cabut-${dipilih.id}`} ditolak={sp.hasil === "gagal" && !gantiKini} pemilik={pemilik} />
-            <SimpanIsian form={`ganti-${dipilih.id}`} ditolak={sp.hasil === "gagal" && gantiKini} pemilik={pemilik} />
+            {/* S3b (Sharon, condition 3): what was typed is kept for one press and read back once; mounted whenever the panel is drawn, so that after a success (the certificate no longer offers a form) the entry is read and removed.
+                The KEY holds the press's result (Sharon's ruling S3B-KEPT-ENTRY-RULING): a success only redraws the page, so without a new key nothing mounts again and the entry stayed in the tab */}
+            <SimpanIsian form={`cabut-${dipilih.id}`} key={`cabut-${dipilih.id}:${sp.hasil ?? ""}`} ditolak={sp.hasil === "gagal" && !gantiKini} pemilik={pemilik} />
+            <SimpanIsian form={`ganti-${dipilih.id}`} key={`ganti-${dipilih.id}:${sp.hasil ?? ""}`} ditolak={sp.hasil === "gagal" && gantiKini} pemilik={pemilik} />
             {dipilih.status === "ISSUED" ? (
               <>
                 <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} hasil={hasilCabut} />
