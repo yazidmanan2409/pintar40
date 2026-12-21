@@ -40,10 +40,12 @@ export const s3bPesertaTests: SelfTest[] = [{
       if (!c.expect(typeof p0 !== "string", String(p0))) return c.verdict("");
       const p = p0 as PesertaUji;
       out.push(`fixture ok: PD class ${p.pd}, assignment ${p.la}, pre ${p.pre}, post ${p.post}`);
-      // the facilitator: the cycle's teacher is given the educator role at the participants' Kelas (setup, not an act under test)
-      psql(`begin; select set_config('app.seed_intent', 'synthetic', true); insert into public.role_assignments (person_id, role, scope_node_id, institution_id, valid_from, valid_until)
-            select a.person_id, 'EDUCATOR', ${lit(p.pd)}, ${lit(d.inst)}, now() - interval '1 day', now() + interval '365 days'
-              from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = 'siklus-guru@synthetic.pintar.test'; commit;`);
+      // the facilitator: the cycle's teacher is given the educator role at the participants' Kelas by the product's own grant_role, as the school's admin
+      const pf = psql(`select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = 'siklus-guru@synthetic.pintar.test'`);
+      const gb = psql(`begin; select selftest.as_user(${lit(ADMIN_SIKLUS.identitas)});
+            select 'RA=' || public.grant_role(${lit(pf)}::uuid,
+                                              'EDUCATOR', ${lit(p.pd)}::uuid, now() + interval '30 days'); commit;`);
+      c.expect(/RA=[0-9a-f-]{36}/.test(gb), `the product's own grant_role did not give the facilitator the role at the participants' Kelas: ${gb.slice(0, 200)}`);
       const mulaiSesi = (aa: string, benar: boolean) => {
         const o = sebagai(p.uid, `do $m$ declare v uuid; r record; begin
             v := public.start_learning_session(${lit(aa)});
