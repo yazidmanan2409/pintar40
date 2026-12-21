@@ -10140,6 +10140,11 @@
       "proves": "S3b · the certificate list draws no number, link or QR and keeps its ten columns, and the places K1 keeps «Anda» still read «Anda» (docs/post-4.1/S3B-SPEC.md S3B-U08), selftest/s3b-kata.test.ts reads the source files src/app/belajar/sertifikat/page.tsx, src/lib/hle.ts and src/lib/sertifikat-kontrak.ts; plants are each red"
     },
     {
+      "id": "S3B-U09",
+      "runner": "static",
+      "proves": "S3b · Daisy's fifteen keys for block 05, the tally and the participant forms exist with her exact text in ID and EN (docs/post-4.1/S3B-SPEC.md S3B-U09), selftest/s3b-kunci.test.ts reads the copy table src/lib/hle.ts through the lookup: her four primary-school rows read as hers, the four certificate-list keys carry no primary-school row, the standard rows hold no murid, kelas or kamu; plants are each red"
+    },
+    {
       "id": "S3B-U10",
       "runner": "static",
       "proves": "S3b · the leader-surface check by call and by import and the day-one inventory (docs/post-4.1/S3B-SPEC.md section 0, 0a), selftest/s3b-sapu.test.ts, over the source files under src/app, src/components and src/lib: the sweep with the learner allowlist off finds no hit; the page files under src/app/belajar are exactly the thirteen of the inventory; each learner component has exactly its day-one importers; plants are each red"
