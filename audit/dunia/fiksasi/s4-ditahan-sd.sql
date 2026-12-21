@@ -1,0 +1,31 @@
+-- Ruling 79's audit world, fixture S4-ditahan-sd (Daisy S4-K1): a PRIMARY-SCHOOL learner's HELD sitting. A per-journey fixture, applied to the
+-- world already loaded (muat.sh --fiksasi s4-ditahan-sd), never part of the shared world. SYNTHETIC only.
+-- The learner is the seed's own 5S learner (supabase/seed/learning_cycle.sql, siklus-email). Every act is a product function as its actor:
+-- the learner opens the class's Pemetaan Awal and answers one question (dunia.duduk, p_berhenti 1); Admin PINTAR suspends the account
+-- (tangguhkan_akun: the open sitting is held) and lifts the suspension (aktifkan_kembali_akun). The sitting stays held for the teacher.
+do $$ begin perform set_config('app.seed_intent', 'synthetic', true); end $$;
+do $$
+declare p uuid; ua uuid; aa uuid; s uuid; r record;
+begin
+  perform dunia.jaga();
+  if dunia.ambil('s4.sesi_ditahan') is not null then raise notice 'already loaded, nothing done'; return; end if;
+  select a.person_id, u.id into p, ua from auth.users u join public.accounts a on a.auth_user_id = u.id where u.email = 'siklus-email@synthetic.pintar.test';
+  perform dunia.simpan('sd.murid', jsonb_build_object('email', 'siklus-email@synthetic.pintar.test', 'person', p, 'auth', ua)::text);
+  select x.id into aa from public.assessment_assignments x
+    join public.assessment_definitions d on d.id = x.assessment_definition_id
+    join public.org_nodes n on n.id = x.node_id
+    join public.institutions i on i.id = n.institution_id
+   where i.name = 'Sekolah Sintetis Siklus' and n.name = '5S' and d.title like 'Pemetaan Awal%' and x.status::text = 'OPEN' limit 1;
+  if aa is null then raise exception 'S4-ditahan-sd: no open Pemetaan Awal for 5S'; end if;
+  perform dunia.simpan('sd.penugasan', aa::text);
+  s := dunia.duduk('sd.murid', aa, '{}', 1);
+  perform dunia.sebagai('pintar.admin1');
+  perform public.tangguhkan_akun(p, 'ADMINISTRATIVE', 'Sintetis: penangguhan sementara (dunia audit S4).');
+  perform public.aktifkan_kembali_akun(p, 'Sintetis: penangguhan selesai (dunia audit S4).');
+  perform dunia.sebagai(null);
+  select status::text as st, frozen_at, unfrozen_at into r from public.assessment_sessions where id = s;
+  if r.st not in ('CREATED', 'IN_PROGRESS', 'PAUSED') or r.frozen_at is null or r.unfrozen_at is not null then
+    raise exception 'S4-ditahan-sd: the sitting is not open and held (status %, frozen %, unfrozen %)', r.st, r.frozen_at, r.unfrozen_at;
+  end if;
+  perform dunia.simpan('s4.sesi_ditahan', s::text);
+end $$;
