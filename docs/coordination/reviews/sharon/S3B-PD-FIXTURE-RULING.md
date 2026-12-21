@@ -1,0 +1,7 @@
+# S3b · the professional-learning participant fixture · ruling (21 Dec)
+
+Reading of main (migration 20261118100000, BOB-43 to BOB-47; 20270110100000; selftest bob43 and c12); I did not run the pages.
+
+- A real professional-learning participant is an EXISTING staff member (a Guru) placed in a professional-learning Kelas by the audited function `enrol_for_professional_learning(p_person, p_node)` (BOB-44, D-070(c)); the staff-role rule is enforced on memberships, so a direct insert meets it too. A school LEARNER can never be placed there (`place_learner` refuses a non-learner Kelas, D-069). Second Eye is right that a learner in a PD class is a state the product cannot create.
+- So the S3b PD-audience test (S3B-U12, and the filled 0a cells) is built on the state the product CAN create: a Guru enrolled through `enrol_for_professional_learning`, as the existing tests bob43 and c12 already do. **No committed test may place a person in a PD class with `session_replication_role = replica` or any bypass.** The walk of 05:08Z (replica fixture) is not evidence of a reachable state; its cells are re-measured on the legitimate fixture.
+- Pages: whichever of the 13 that fixture's participant can reach with content are the reachable set; a page it cannot reach (no state for it) is recorded «not reachable for a participant» with the reason, never forced by a bypass. The register is the default «Anda» (a Guru has no grade).
