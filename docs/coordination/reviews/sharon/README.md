@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | PR #142 plan of record (rebuilt #108 + one section) @ 3604c85c | confidentiality **PASS** (ci 50712464539 success 02:55:14Z 19/19) | [PR142-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-3604c85c.md](PR142-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-3604c85c.md) |
 | 2026-12-21 | PR #141 Daisy's records batch 6 (rebuilt) @ b611b244 | confidentiality **PASS** (ci 50705960688 success 01:58:38Z 19/19; 9 blobs identical to #102 @ da545f1f4) | [PR141-DAISY-RECORDS-BATCH-6-REBUILT-CONFIDENTIALITY-b611b244.md](PR141-DAISY-RECORDS-BATCH-6-REBUILT-CONFIDENTIALITY-b611b244.md) |
 | 2026-12-21 | S3a build #140 pre-freeze @ d1da250a | no blocker; condition: red plant per restated test in the PR | [S3A-PREFREEZE-READ-d1da250a.md](S3A-PREFREEZE-READ-d1da250a.md) |
 | 2026-12-21 | PR #139 handover packs (rebuilt) @ d6200750 | confidentiality **PASS** (ci 50699340516 success 01:02:32Z 19/19; 8 blobs identical to #104 @ 86d1870cf) | [PR139-HANDOVER-PACKS-REBUILT-CONFIDENTIALITY-d6200750.md](PR139-HANDOVER-PACKS-REBUILT-CONFIDENTIALITY-d6200750.md) |
