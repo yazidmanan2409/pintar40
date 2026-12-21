@@ -13,3 +13,10 @@ Unit @ sha: **ea255814c0511879407fab41a297b4fabb4357ef** (main 0f70da9d2, 0 behi
 
 ## Verdict
 Content **NOT FINAL** at ea255814: ci 19/19 success, journeys failure. A fix means a new head: fresh ci and journeys on that exact sha.
+
+## Delta read at 4cf698d1 (2026-12-21, git only; 17 ahead, 0 behind 0f70da9d2, no guarded path)
+- S3A-J1 closed: both selectors read `a.pin-baris-tautan`; S3A-U15 lists every `audit/**` line using a class S3a removed with the page it reads, and is red on the two Siapkan lines (plants for both and for a new line); S3A-U14 renders the real row-link for the offered release.
+- S3A-J2 closed: `kataAnggota("mengajar.bukti.intro", jenis)` on bukti and Langkah, the new `mengajar.bukti.intro_peserta` (ID and EN, both name their own people), the 12-key table; S3A-U13 renders a PD class ID and EN (bukti: no learner noun at all; class page and Langkah: S3a's own sentence).
+- Two older strings on a PD class («Daftar murid…» on the class page, «… 1 murid» on Langkah): not S3a's (hle.ts diff adds neither); **LATER** agreed (BOB-45 words; owner Daisy, small), on the post-4.1 list with its size; U13 states that it holds only S3a's sentence there.
+- NOTE (LATER, one key): `tur.pg.6.isi` says «berapa murid» in a tour step shown to every teacher, a PD facilitator included; a neutral noun fixes it.
+- No blocker. FINAL waits for the complete ci run and the journeys run on the frozen sha.
