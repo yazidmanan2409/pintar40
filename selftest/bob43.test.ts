@@ -471,8 +471,15 @@ export const bob43Tests: SelfTest[] = [
           `${murid} does not map to ${peserta} for a participant and stay itself for a learner`);
         for (const locale of LOCALES) {
           const a = t(murid as HleEvent, "educator", { locale }), b = t(peserta as HleEvent, "educator", { locale });
-          c.expect(/murid|learner|student/i.test(a) && /peserta|participant/i.test(b) && !/murid|student|learner/i.test(b),
-            `(${locale}) ${murid} «${a}» / ${peserta} «${b}»: the participant word must say «peserta» and never «murid»`);
+          // S3b, an honest restatement (Bob 21 Dec; Sharon flagged): OLD: every entry's learner form says murid/learner and its participant form says
+          // peserta/participant. NEW: the same for the entries that say murid; the entries that send a learner to «guru» or promise an extra attempt (the
+          // result lines, owner decision 11:50Z) must say guru/teacher in the learner form and must say neither murid/student/learner nor «guru»/«teacher» in the
+          // participant form. WHY: those lines have no «murid» to turn into «peserta»; the participant form says the true thing (facilitator, or no promise).
+          const katakan = /murid|learner|student/i.test(a);
+          const ok = katakan
+            ? /peserta|participant/i.test(b) && !/murid|student|learner/i.test(b)
+            : /guru|teacher/i.test(a) && !/murid|student|learner/i.test(b) && !/\bguru\b|\bteacher\b/i.test(b);
+          c.expect(ok, `(${locale}) ${murid} «${a}» / ${peserta} «${b}»: the participant word must say «peserta» and never «murid» (a «guru» line must not keep the teacher)`);
         }
       }
       c.expect(jumlahMurid(2, "id", "PARTICIPANT") === "2 peserta" && jumlahMurid(2, "id", "LEARNER") === "2 murid" && jumlahMurid(2, "id") === "2 murid",

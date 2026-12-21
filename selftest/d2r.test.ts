@@ -231,7 +231,10 @@ export const d2rTests: SelfTest[] = [
       c.expect(/!bersertifikasi\s*\?\s*\(?\s*<Bagian[^>]*judul=\{s\(`hasil\.delta\./.test(hasil.replace(/\s+/g, " ")),
         "the chapter result page draws the mastery comparison (hasil.delta) on a certifying result");
       // the component draws Daisy's order and none of the review's words
-      const urutan = ["hasil.lulus", "hasil.baca_lagi", "hasil.ulang_boleh", "hasil.dijawab_tepat", "hasil.tidak_ditampilkan"].map((k) => kom.indexOf(`"${k}`));
+      // S3b, an honest restatement (Bob 21 Dec): OLD: the counts are the key "hasil.dijawab_tepat" in the component; NEW: they are drawn by the TallyTepat block
+      // (it holds that key), so the order is read at the tag <TallyTepat. WHY: block 02 draws the counts (S3B-U03). The assertion is unchanged: decision,
+      // revisit, retake, counts, not shown, in that order.
+      const urutan = ["\"hasil.lulus", "\"hasil.baca_lagi", "\"hasil.ulang_boleh", "<TallyTepat", "\"hasil.tidak_ditampilkan"].map((k) => kom.indexOf(k));
       c.expect(urutan.every((i) => i >= 0) && urutan.every((i, n) => n === 0 || i > urutan[n - 1]), `HasilBersertifikasi does not draw Daisy's order (decision, revisit, retake, counts, not shown): ${urutan.join(",")}`);
       for (const k of ["hasil.review", "hasil.answer_right", "hasil.answer_notyet", "hasil.target.ulang", "hasil.target.tercapai", "PerTujuan", ".alasan", ".arah", "penguasaan)"]) {
         c.expect(!kom.includes(k), `HasilBersertifikasi draws «${k}»`);
@@ -580,7 +583,11 @@ export const d2rTests: SelfTest[] = [
     run: async (ctx) => {
       const c = new Checks();
       const kom = tanpaKomentar(baca(ctx.repoRoot, "src/components/siklus/HasilBersertifikasi.tsx"));
-      c.expect(/percobaan_ke/.test(kom) && /hasil\.percobaan_ke/.test(kom), "the certifying result does not show the attempt ordinal");
+      // S3b, an honest restatement (Bob 21 Dec): OLD: the component reads percobaan_ke and draws hasil.percobaan_ke; NEW: it passes outcome.percobaan_ke to
+      // TallyTepat, which draws the ordinal (hasil.tepat_dari.catatan). WHY: block 02 draws the ordinal (S3B-U03). The assertion is unchanged: the certifying
+      // result shows the attempt ordinal from session_outcome's percobaan_ke.
+      const tally = tanpaKomentar(baca(ctx.repoRoot, "src/components/blok/TallyTepat.tsx"));
+      c.expect(/percobaanKe=\{[^}]*outcome\.percobaan_ke/.test(kom) && /hasil\.tepat_dari\.catatan/.test(tally) && /percobaanKe/.test(tally), "the certifying result does not show the attempt ordinal");
       return c.verdict("the certifying result shows the attempt ordinal from session_outcome's percobaan_ke");
     },
   },

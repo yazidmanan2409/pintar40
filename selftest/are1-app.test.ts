@@ -127,11 +127,14 @@ export const are1AppTests: SelfTest[] = [
     run: async (ctx) => {
       const c = new Checks();
       const lanjut = baca(ctx.repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx");
-      c.expect(lanjut.includes("s(kataHabis(target).judul as HleEvent)") && lanjut.includes("s(kataHabis(target).isi as HleEvent)") && !/s\("siklus\.habis\.(judul|isi)"\)/.test(lanjut),
+      // S3b, an honest restatement (Bob 21 Dec): OLD: kataHabis(target) / barisHabisBeranda(capaian.values()); NEW: the same call with the kind of member
+      // (kataHabis(target, jenis) / barisHabisBeranda(capaian.values(), jenisBeranda)). WHY: a participant reads the participant form of the honest end
+      // (owner decision 11:50Z). The assertion is unchanged: the end is drawn through the verdict rules alone, never fixed words.
+      c.expect(lanjut.includes("s(kataHabis(target, jenis).judul as HleEvent)") && lanjut.includes("s(kataHabis(target, jenis).isi as HleEvent)") && !/s\("siklus\.habis\.(judul|isi)"\)/.test(lanjut),
         "/lanjut does not draw the honest end through kataHabis(target) alone");
       c.expect(/habisBoleh\(adaSesuatu, target\) \? \(/.test(lanjut), "/lanjut's honest end is no longer drawn only under habisBoleh(adaSesuatu, target)");
       const beranda = baca(ctx.repoRoot, "src/app/belajar/page.tsx");
-      c.expect(beranda.includes("barisHabisBeranda(capaian.values())") && /target=\{capaian\.get\(utama\.tugas\.learning_assignment_id\) \?\? null\}/.test(beranda),
+      c.expect(beranda.includes("barisHabisBeranda(capaian.values(), jenisBeranda)") && /target=\{capaian\.get\(utama\.tugas\.learning_assignment_id\) \?\? null\}/.test(beranda),
         "the home does not draw its honest-end line over every chapter's verdict, or does not hand the panel the verdict");
       c.expect(beranda.includes('s("siklus.habis.judul")'), "the home's honest-end heading changed");
       return c.verdict("the pages' source draws the honest end through the verdict rules, and the home hands the panel its verdict");

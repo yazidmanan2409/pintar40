@@ -13,7 +13,7 @@ import KakiPintar from "@/components/KakiPintar";
 import Bagian from "@/components/blok/Bagian";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, syaratLulus, putusan, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
@@ -21,6 +21,8 @@ import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
 import { kesempatanSaya, pengerjaanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
 import { isi } from "@/lib/isi";
+import SyaratLulus from "@/components/blok/SyaratLulus";
+import { kataAnggota } from "@/lib/mengajar";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
 
@@ -182,7 +184,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} stage={stage} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
+          <HasilBersertifikasi jenis={pengembangan === true ? "PARTICIPANT" : "LEARNER"} outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} stage={stage} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
         ) : (
           <>
         {/* The result, and what it is out of. */}
@@ -230,7 +232,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : target === "BELUM" ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum" id="ulang">
             <Ikon nama="triangle-alert" />
-            <p data-alasan={alasan === "GERBANG" ? "gerbang" : "di-bawah"}><strong>{s("hasil.target.belum")}</strong> {s(alasan === "GERBANG" ? "hasil.target.belum_gerbang" : "hasil.target.belum_arti")}</p>
+            <p data-alasan={alasan === "GERBANG" ? "gerbang" : "di-bawah"}><strong>{s("hasil.target.belum")}</strong> {s(kataAnggota(alasan === "GERBANG" ? "hasil.target.belum_gerbang" : "hasil.target.belum_arti", pengembangan === true ? "PARTICIPANT" : "LEARNER"))}</p>
+            <SyaratLulus persen={syaratLulus(outcome).persen} gerbang={syaratLulus(outcome).gerbang} locale={locale} stage={stage} />
             {ulang.length > 0 ? (
               <>
                 <p className="pin-ulang-judul">{s("hasil.target.ulang")}</p>
