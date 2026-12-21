@@ -1,0 +1,29 @@
+{
+ "sumber": "Stale «Mulai» refusal words first (Daisy, 22 Dec 2026, main a10b84ae9; Sharon's START-REFUSAL-500-VERDICT at 7a580dd5d). New keys only; reused keys are listed in ARMULAI-KATA.md. DRAFT until Sharon agrees the list of reasons.",
+ "kunci": {
+  "mulai.tolak.jadwal": [
+   "Asesmen ini tidak sedang dibuka.",
+   "This assessment is not open now."
+  ],
+  "mulai.tolak.tidak_terdaftar": [
+   "Anda tidak lagi terdaftar untuk asesmen ini.",
+   "You are no longer registered for this assessment."
+  ],
+  "mulai.tolak.materi_ditarik": [
+   "Materi ini sudah ditarik, jadi asesmen ini tidak dapat dimulai.",
+   "This material has been withdrawn, so this assessment can't be started."
+  ],
+  "mulai.tolak.kesempatan_habis": [
+   "Kesempatan untuk asesmen ini sudah terpakai semua.",
+   "All attempts for this assessment have been used."
+  ],
+  "mulai.tolak.lain": [
+   "Asesmen ini tidak dapat dimulai sekarang.",
+   "This assessment can't be started now."
+  ],
+  "tolak.arti_peserta": [
+   "Jika ini keliru, tanyakan kepada fasilitator Anda.",
+   "If you think this is a mistake, ask your facilitator."
+  ]
+ }
+}

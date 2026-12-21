@@ -1,0 +1,13 @@
+{
+ "sumber": "Stale «Mulai» refusal, SD rows (id-SD, «kamu»; EN unchanged)",
+ "kunci": {
+  "mulai.tolak.tidak_terdaftar": [
+   "Kamu tidak lagi terdaftar untuk asesmen ini.",
+   "You are no longer registered for this assessment."
+  ],
+  "tolak.arti": [
+   "Jika ini keliru, tanyakan kepada gurumu.",
+   "If you think this is a mistake, ask your teacher."
+  ]
+ }
+}
