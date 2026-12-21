@@ -2,8 +2,8 @@
  "sumber": "S3a words first (Daisy, 18 Dec 2026, from main c55a937a8; spec S3A-SPEC at 4119ab36f). Headline sentences of the teacher's class page per state; professional-learning class draws none; EN agreement-free (number after its label); the two teacher-side texts say the one phrase and the own-class progress line.",
  "kunci": {
   "mengajar.kelas.kepala.tanpa_penugasan": [
-   "Belum ada asesmen yang ditugaskan di kelas ini.",
-   "No assessment has been assigned to this class yet."
+   "Belum ada asesmen di kelas ini.",
+   "There is no assessment in this class yet."
   ],
   "mengajar.kelas.kepala.dijadwalkan": [
    "Asesmen sudah dijadwalkan; dibuka {tanggal}.",
