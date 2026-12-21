@@ -226,7 +226,9 @@ export const d2rTests: SelfTest[] = [
       c.expect(/outcome\.bersertifikasi/.test(hasil) && /<HasilBersertifikasi\b/.test(hasil), "the chapter result page does not branch on the certifying result to HasilBersertifikasi");
       c.expect(/bersertifikasi\s*\?\s*Promise\.resolve\([^)]*\)\s*:\s*engine\.review\(/.test(hasil.replace(/\s+/g, " ")), "the chapter result page asks for the review of a certifying result");
       // Daisy's §3 order has no mastery figure: the Pemetaan Awal → Uji Penguasaan comparison is not drawn on a certifying result
-      c.expect(/!bersertifikasi\s*\?\s*\(?\s*<section[^>]*>\s*<h2>\{s\(`hasil\.delta\./.test(hasil.replace(/\s+/g, " ")),
+      // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the guard is followed by <section><h2>{s(`hasil.delta.`; NEW: by the Bagian that carries that title (judul={s(`hasil.delta.`).
+      // WHY: the section is drawn through Bagian (S3B-U06), which draws the h2. The assertion is unchanged: the comparison is drawn only when the result is not certifying.
+      c.expect(/!bersertifikasi\s*\?\s*\(?\s*<Bagian[^>]*judul=\{s\(`hasil\.delta\./.test(hasil.replace(/\s+/g, " ")),
         "the chapter result page draws the mastery comparison (hasil.delta) on a certifying result");
       // the component draws Daisy's order and none of the review's words
       const urutan = ["hasil.lulus", "hasil.baca_lagi", "hasil.ulang_boleh", "hasil.dijawab_tepat", "hasil.tidak_ditampilkan"].map((k) => kom.indexOf(`"${k}`));

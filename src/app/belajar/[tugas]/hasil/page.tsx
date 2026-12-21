@@ -10,6 +10,7 @@ import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
 import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
@@ -272,8 +273,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         {/* The evidence: the items themselves. A wrong safety-critical item is
             pinned open — it is the one thing on this page a learner must not
             have to go looking for. */}
-        <section className="pin-sec">
-          <h2>{s("hasil.review")}</h2>
+        <Bagian id="pin-hasil-tinjau" tingkat={2} judul={s("hasil.review")}>
           {kunciBerbeda ? (
             <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">
               {isi(s("hasil.review.kunci_terkini"), {
@@ -312,7 +312,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
               </details>
             ))}
           </div>
-        </section>
+        </Bagian>
 
           </>
         )}
@@ -322,8 +322,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             comparison nobody made. D2-R (R-h, Daisy's §3 order): a certifying result shows no mastery figure, so the
             comparison is not drawn on it. */}
         {!bersertifikasi ? (
-        <section className="pin-sec">
-          <h2>{s(`hasil.delta.${delta.status}` as HleEvent)}</h2>
+        <Bagian id="pin-hasil-delta" tingkat={2} judul={s(`hasil.delta.${delta.status}` as HleEvent)}>
           {delta.status === "LENGKAP" ? (
             <div className="pin-metric">
               <span className="pin-mv pin-num">
@@ -332,17 +331,16 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
               <span className="pin-mm">{s("siklus.delta_arti")}</span>
             </div>
           ) : null}
-        </section>
+        </Bagian>
         ) : null}
 
         {/* D-195(4), CONTOH LAPORAN 5-peserta: a professional-learning result is the educator's own record, and the page
             says exactly who else sees it, as the database decides (D-069(b),(c)); a chapter's result says nothing here */}
         {pengembangan === true ? (
-          <section className="pin-sec" data-pd-siapa="">
-            <h2>{s("pengembangan.tentang")}</h2>
+          <Bagian id="pin-hasil-pd" tingkat={2} judul={s("pengembangan.tentang")} dataAttr={{ "data-pd-siapa": "" }}>
             <p>{s("pengembangan.arti")}</p>
             <p>{s("pengembangan.siapa_melihat")}</p>
-          </section>
+          </Bagian>
         ) : null}
 
         <div className="pin-actions">

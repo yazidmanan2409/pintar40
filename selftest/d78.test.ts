@@ -370,7 +370,9 @@ export const d78Tests: SelfTest[] = [
       // O-B3 (owner, 9 Nov): the per-question review and the reading map grade by the corrected key, and say so beside
       // themselves, with the sealed figure, and never that the sealed result or the certificate changed
       c.expect(/const kunciBerbeda = hitungan\.tersegel && \(benarKini !== hitungan\.benar \|\| review\.length !== hitungan\.total\);/.test(hasil)
-        && /<h2>\{s\("hasil\.review"\)\}<\/h2>\s*\{kunciBerbeda \? \(\s*<p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">/.test(hasil),
+        // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the banner follows <h2>{s("hasil.review")}</h2>; NEW: it follows the Bagian that carries that title (judul={s("hasil.review")}).
+        // WHY: the review section is drawn through Bagian (S3B-U06), which draws the h2. The assertion is unchanged: the banner is the review section's first child, beside the review.
+        && /<Bagian id="pin-hasil-tinjau" tingkat=\{2\} judul=\{s\("hasil\.review"\)\}>\s*\{kunciBerbeda \? \(\s*<p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">/.test(hasil),
         "the per-question review does not say, beside itself, that it uses the corrected key where it differs from the sealed count");
       const peta = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/peta/page.tsx"));
       // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
