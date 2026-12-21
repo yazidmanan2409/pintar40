@@ -4242,7 +4242,7 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-syarat-ringkas { margin: 0; font-weight: var(--weight-strong); }
 .pin-syarat-daftar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .pin-syarat-baris { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--surface-0); min-width: 0; }
-.pin-syarat-tanda { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--space-5); height: var(--space-5); border-radius: 50%; box-sizing: border-box; }
+.pin-syarat-tanda { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--space-5); height: var(--space-5); border-radius: 50%; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pin-syarat-tanda[data-tanda="terpenuhi"] { background: var(--pintar-primary); color: var(--surface-0); }
 .pin-syarat-tanda[data-tanda="belum"] { background: var(--surface-0); border: 2px solid var(--ink-1); }
 .pin-syarat-tanda .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
@@ -4257,5 +4257,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-tally-kalimat { margin: 0; }
 .pin-tally-batang { height: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); overflow: hidden; }
 .pin-tally-batang > span { display: block; height: 100%; background: var(--pintar-primary); width: calc(100% * min(var(--benar, 0), max(var(--total, 1), 1)) / max(var(--total, 1), 1)); }
+.pin-tally-batang, .pin-tally-batang > span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pin-tally-catatan { margin: 0; }
 @media (forced-colors: active) { .pin-tally-batang { border: 1px solid CanvasText; } .pin-tally-batang > span { background: CanvasText; } }
