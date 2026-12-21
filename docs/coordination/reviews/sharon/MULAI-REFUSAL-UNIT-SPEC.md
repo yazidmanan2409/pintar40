@@ -30,7 +30,7 @@ The refusal screen is the existing `HalamanPenolakan`: the line, «tolak.arti»,
 ## The closed list
 | Reason from `may_start_assessment` | What the learner is told |
 |---|---|
-| OUTSIDE_WINDOW, ASSIGNMENT_CLOSED, ASSIGNMENT_DRAFT, ASSIGNMENT_SCHEDULED | not open now (Daisy may split «closed» from «not open») |
+| OUTSIDE_WINDOW, ASSIGNMENT_CLOSED, ~~ASSIGNMENT_DRAFT,~~ ASSIGNMENT_SCHEDULED | not open now (Daisy may split «closed» from «not open») |
 | RELEASE_WITHDRAWN | the material was withdrawn |
 | ATTEMPT_LIMIT_REACHED | no attempt left |
 | PRE_TEST_NOT_FINALIZED | finish the Pemetaan Awal first |
@@ -38,11 +38,13 @@ The refusal screen is the existing `HalamanPenolakan`: the line, «tolak.arti»,
 | PASSED_IN_FORCE | unchanged: the page it returns to (SudahLulus) |
 | MAINTENANCE_PLACE, MAINTENANCE_NO_NEW_START | unchanged |
 | **PERSON_SUSPENDED, NO_PERSON** | **never named** (rulings 17, 98): the default line |
-| UNKNOWN_ASSIGNMENT, and any reason added later | the default line (standalone: not found, for UNKNOWN_ASSIGNMENT) |
+| UNKNOWN_ASSIGNMENT, ASSIGNMENT_DRAFT, and any reason added later | the default line (standalone: not found, for UNKNOWN_ASSIGNMENT) |
 
-The default line is the one that exists today (`auth.not_yet`). New words only for the named rows: **Daisy**, ID and EN, every register that can see them.
+~~The default line is the one that exists today (`auth.not_yet`).~~ The default line on this screen is Daisy's `mulai.tolak.lain` («Asesmen ini tidak dapat dimulai sekarang.»). New words only for the named rows: **Daisy**, ID and EN, every register that can see them.
 
 Where a page's own wrapper draws or redirects before `PermukaanAsesmen` (for example Uji Penguasaan without a finished Pemetaan Awal goes to the lesson page; a learner with no current assignment gets the default refusal), that stands. The test records what is drawn; no wrapper is changed to force a line.
+
+**Words agreed (21 Dec, with Daisy):** `docs/coordination/ux/completion-4.1/ARMULAI-KATA.md` @ 94441d335, with one change: `mulai.tolak.kesempatan_habis` for **every** assessment. The mode is not known where the refusal is said (the standalone screen passes `PENGUASAAN` for a quick assessment), and «belum dapat dikerjakan lagi» hints at a further attempt a participant is not promised.
 
 ## Stated limit (not in this unit)
 Some refusals are not `may_start_assessment`'s: a quick assessment whose material was withdrawn or is no longer shared, exposed content (PR050), a session that is not the controlling one (PR170). They stay on the error page with its reference code. The first is one the database offers and then refuses; closing it belongs in `may_start_assessment`, which is a migration and changes when «Mulai» is offered. **LATER**, size S, post-4.1 list, one line; owner: the Chief Architect to place.
