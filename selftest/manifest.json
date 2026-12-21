@@ -10125,6 +10125,11 @@
       "proves": "S3b · the readers on the thirteen learner pages (docs/post-4.1/S3B-SPEC.md S3B-U05 and 0a), selftest/s3b-rute.test.ts, through the running app, the rendered page in ID and EN with the streamed content resolved: the learner, a teacher with no enrolment (307 to the chooser, identical to a nonexistent id), a head of department (his own pages; the not-found answer of a nonexistent id), a Guru enrolled as a participant by the product function in both contexts, and another person's chapter"
     },
     {
+      "id": "S3B-U11",
+      "runner": "app",
+      "proves": "S3b · a certifying sitting is shown in counts only on the learner result pages (docs/post-4.1/S3B-SPEC.md S3B-U11, ruling 74 / O-7), selftest/s3b-sertifikasi.test.ts, through the running app: the rendered learner pages of the chapter result, the results list, the chapter page, the next step, the map and the certificate in ID and EN show no per-question and no per-objective verdict line"
+    },
+    {
       "id": "S3B-U10",
       "runner": "static",
       "proves": "S3b · the leader-surface check by call and by import and the day-one inventory (docs/post-4.1/S3B-SPEC.md section 0, 0a), selftest/s3b-sapu.test.ts, over the source files under src/app, src/components and src/lib: the sweep with the learner allowlist off finds no hit; the page files under src/app/belajar are exactly the thirteen of the inventory; each learner component has exactly its day-one importers; plants are each red"
