@@ -1,0 +1,65 @@
+{
+ "sumber": "S3b words first (Daisy, 21 Dec 2026; spec S3B-SPEC, content final): block 05 (two pass conditions with a text status), the block 02 tally and attempt line, and the participant forms that Bob ruled into S3b. Standard rows are the adult/secondary register «Anda» and carry no murid/kelas/kamu, so the professional-learning participant reads the same rows; the primary-school (SD) rows are in ars3b-sd-harapan.json.",
+ "kunci": {
+  "hasil.syarat.persen": [
+   "Persentase penguasaan memenuhi target",
+   "Mastery percentage meets the target"
+  ],
+  "hasil.syarat.gerbang": [
+   "Soal penting dijawab tepat",
+   "Important questions answered correctly"
+  ],
+  "hasil.syarat.terpenuhi": [
+   "Terpenuhi.",
+   "Met."
+  ],
+  "hasil.syarat.belum": [
+   "Belum terpenuhi.",
+   "Not met yet."
+  ],
+  "hasil.syarat.persen_belum_arti": [
+   "Persentase penguasaan Anda masih di bawah target.",
+   "Your mastery percentage is still below the target."
+  ],
+  "hasil.syarat.gerbang_belum_arti": [
+   "Masih ada soal penting yang belum Anda jawab dengan tepat.",
+   "An important question has not been answered correctly yet."
+  ],
+  "hasil.syarat.satu_belum": [
+   "Satu dari dua syarat belum terpenuhi.",
+   "One of the two conditions is not met yet."
+  ],
+  "hasil.syarat.dua_belum": [
+   "Dua syarat belum terpenuhi.",
+   "Neither condition is met yet."
+  ],
+  "hasil.tepat_dari": [
+   "{n} dari {m} soal dijawab tepat.",
+   "Questions answered correctly: {n} of {m}."
+  ],
+  "hasil.tepat_dari.catatan": [
+   "Kesempatan ke-{n}. Ini jumlah keseluruhan, bukan hasil tiap soal.",
+   "Attempt {n}. This is the overall number, not the result of each question."
+  ],
+  "hasil.target.belum_arti_peserta": [
+   "Bab ini sudah selesai dikerjakan, tetapi penguasaannya masih di bawah target. Pelajari lagi bagian di bawah ini, lalu tanyakan kepada fasilitator langkah berikutnya.",
+   "This chapter is finished, but its mastery is still below the target. Review the parts below, then ask the facilitator what comes next."
+  ],
+  "hasil.ulang_boleh_peserta": [
+   "Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada fasilitator Anda apakah kesempatan tambahan dapat diajukan.",
+   "This Mastery Check can't be taken again yet. Ask your facilitator whether an extra attempt can be requested."
+  ],
+  "hasilbelajar.berikutnya_baca_lagi_peserta": [
+   "Baca lagi bagian yang ditandai «baca lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.",
+   "Read again the parts marked «read again» ({daftar}), then ask your facilitator for the next step."
+  ],
+  "hasilbelajar.berikutnya_ulang_peserta": [
+   "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.",
+   "Study again the parts marked «study again» ({daftar}), then ask your facilitator for the next step."
+  ],
+  "hasil.target.belum_gerbang_peserta": [
+   "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada fasilitator Anda langkah berikutnya.",
+   "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your facilitator about the next step."
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "sumber": "S3b SD rows (id-SD, «kamu»; EN unchanged) for the stageTable",
+ "kunci": {
+  "hasil.syarat.terpenuhi": [
+   "Sudah terpenuhi.",
+   "Met."
+  ],
+  "hasil.syarat.persen_belum_arti": [
+   "Persentase penguasaanmu masih di bawah target.",
+   "Your mastery percentage is still below the target."
+  ],
+  "hasil.syarat.gerbang_belum_arti": [
+   "Masih ada soal penting yang belum kamu jawab dengan tepat.",
+   "An important question has not been answered correctly yet."
+  ],
+  "hasil.tepat_dari.catatan": [
+   "Kesempatan ke-{n}. Ini jumlah semuanya, bukan hasil tiap soal.",
+   "Attempt {n}. This is the overall number, not the result of each question."
+  ]
+ },
+ "tanpa_baris_sd": [
+  "sertifikat.daftar.pengantar",
+  "sertifikat.daftar.kosong",
+  "sertifikat.daftar.terbit",
+  "sertifikat.daftar.selesai"
+ ]
+}
