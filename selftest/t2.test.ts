@@ -225,7 +225,9 @@ export const t2Tests: SelfTest[] = [
         "the Uji Cepat page does not show the chapter's questions to tick");
       c.expect(/tahap === "tinjau"/.test(hal) && /dipilih\.map\(/.test(hal) && /type="hidden" name="butir" value=\{butir\.join\(","\)\}/.test(hal),
         "the review does not list the ticked questions, or does not send them");
-      c.expect(/href=\{`\/mengajar\/\$\{id\}\/soal\?penugasan=\$\{hidup\.id\}`\}/.test(hal) && /mengajar\.bukti\.per_soal/.test(hal),
+      // RESTATED, S3a: old: the running Uji Cepat's «Lihat per soal» was <Link className="pin-btn" href={`/mengajar/${id}/soal?penugasan=${hidup.id}`}>; new: a row-link (BarisTautan), whose path
+      // encodes each part (encodeURIComponent, D1-S03); why: S3a draws a page's list of destinations through the one row-link primitive. The destination and the key are asserted as before.
+      c.expect(/href=\{`\/mengajar\/\$\{encodeURIComponent\(id\)\}\/soal\?penugasan=\$\{encodeURIComponent\(hidup\.id\)\}`\}/.test(hal) && /mengajar\.bukti\.per_soal/.test(hal),
         "the running Uji Cepat does not lead to the questions the class found hard (M5)");
       const aksi = buang(readFileSync(join(repoRoot, "src", "app", "mengajar", "actions.ts"), "utf8"));
       const fn = /export async function sediakanUjiCepat[\s\S]*?\n\}/.exec(aksi)?.[0] ?? "";

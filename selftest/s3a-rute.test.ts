@@ -48,7 +48,9 @@ export async function ambilHalaman(k: Komputer, path: string, locale: "id" | "en
     .replace(/Guru Siklus \(sintetis\)|Kaprodi Siklus \(sintetis\)/g, "<nama>").replace(/Masuk sebagai [A-Z]{2} <nama>|Signed in as [A-Z]{2} <nama>/g, "Masuk sebagai <nama>");
   const kepala = ["content-type", "cache-control", "location"].map((h) => `${h}=${mask(r.headers.get(h) ?? "")}`).join(";");
   const penuh = tersusun(body).replace(/<script\b[\s\S]*?<\/script>/g, "");
-  const isi = /<main\b[\s\S]*?<\/main>/.exec(penuh)?.[0] ?? penuh;
+  // the class switcher and the waiting list are the READER'S own (the classes they teach, what waits on them), so a person with one grant and a person with several differ there by design
+  const sendiri = (h: string) => h.replace(/<div class="pin-switch"[\s\S]*?<\/div>/g, "").replace(/<section class="pin-sec pin-noprint" data-menunggu-anda[\s\S]*?<\/section>/g, "");
+  const isi = /<main\b[\s\S]*?<\/main>/.exec(sendiri(penuh))?.[0] ?? sendiri(penuh);
   return { status: r.status, kepala, teks: mask(teks(penuh)).replace(/\s+/g, " ").trim(), isi: mask(teks(isi)).replace(/\s+/g, " ").trim() };
 }
 

@@ -314,7 +314,9 @@ export const retroTests: SelfTest[] = [
       for (const f of [...tsx(join(repoRoot, "src", "app")), ...tsx(join(repoRoot, "src", "components"))]) {
         const rel = f.slice(repoRoot.length + 1).replace(/\\/g, "/");
         const src = readFileSync(f, "utf8");
-        for (const m of src.matchAll(/href=\{`\/mengajar\/\$\{[a-z]+\}\/soal\?/g)) {
+        // RESTATED, S3a: old: every link was href={`/mengajar/${id}/soal?…`}; new: the id may be wrapped in encodeURIComponent (a row-link's path encodes each part, D1-S03); why: S3a draws these
+        // destinations through BarisTautan. Each of the links is still found and still held to the page's own rule (adaBuktiSoal).
+        for (const m of src.matchAll(/href=\{`\/mengajar\/\$\{(?:encodeURIComponent\()?[a-z]+\)?\}\/soal\?/g)) {
           n++;
           const sebelum = src.slice(Math.max(0, m.index! - 260), m.index!);
           c.expect(/adaBuktiSoal\([^)]*\)|perSoal\b/.test(sebelum) && (!/perSoal\b/.test(sebelum) || /const perSoal = adaBuktiSoal\(/.test(src)),
