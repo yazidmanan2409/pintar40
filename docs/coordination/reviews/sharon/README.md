@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3b row 9: certificate forms on the shared wrapper | design ruling YES with five conditions (native post and origin check kept; closed field map; SimpanIsian cleared on success; server-side limits; two-step confirm) | [S3B-FORMS-DESIGN-RULING.md](S3B-FORMS-DESIGN-RULING.md) |
 | 2026-12-21 | S3b build, test-only commits @ 409e75a0 | no blocker (fixture legitimate, no bypass; plants present); notes on the conversion list | [S3B-PRECONVERSION-READ-409e75a0.md](S3B-PRECONVERSION-READ-409e75a0.md) |
 | 2026-12-21 | S3b PD participant fixture | ruling: build on a Guru enrolled by enrol_for_professional_learning; no replica bypass in any committed test | [S3B-PD-FIXTURE-RULING.md](S3B-PD-FIXTURE-RULING.md) |
 | 2026-12-21 | PR #147 plan of record (rebuilt) @ 3d342f4c | confidentiality **PASS** (ci 50745976151 success 07:40:05Z 19/19; blob identical to #145 @ 9d4f9b32) | [PR147-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-3d342f4c.md](PR147-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-3d342f4c.md) |
