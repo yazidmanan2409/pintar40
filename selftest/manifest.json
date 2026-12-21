@@ -10145,6 +10145,11 @@
       "proves": "S3b · the replacement route's same-origin check stays (docs/post-4.1/S3B-SPEC.md S3B-U07; Sharon's condition 1), selftest/s3b-bentuk.test.ts through the running app: a post to /api/sertifikat/ganti from a foreign origin is refused with a 303 to the panel, never a success, and the typed reason is not in the address"
     },
     {
+      "id": "S3B-U14",
+      "runner": "static",
+      "proves": "S3b · the honest end of a chapter not passed says no extra attempt to a professional-learning participant (owner decision 21 Dec; Daisy's S3B-KATA §8), selftest/s3b-habis.test.ts calls the functions of the source file src/lib/siklus.ts and reads the source files of the next-step page and the home: the participant key for a participant, the existing key for everyone else, the answer handed in by both pages; plants are each red"
+    },
+    {
       "id": "S3B-U05s",
       "runner": "static",
       "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
