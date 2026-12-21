@@ -1,5 +1,6 @@
 // S1-r1 walk (Z-UX): sheet audit/79/S1-VERIFICATION-SHEET-DRAFT.md. AUDIT_S1_PART = terbuka | form | berbagi (shared device) | jalan (the author journey). AUDIT_S1_MODE=sebelum records only.
 import { appendFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
@@ -1572,14 +1573,16 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     if (!SERT) await sapuHasil("sinta", () => masuk(j, "w6.murid", tunggu));
     if (!SERT) await sapuHasil("pd", async () => { await masukEmail(j, KAPRODI, "pribadi"); await lewatiTur(j).catch(() => {}); });
     // the bar, probed: the two custom properties set on the live element (a PROBE, not a result): full, half, empty, and a count above the total
-    if (!SERT) { await keluar(j).catch(() => {}); await masuk(j, "w5.murid", tunggu);
+    { await keluar(j).catch(() => {}); await masuk(j, "w5.murid", tunggu);
     await j.langkah("S3B-PROBE", "bar probe: --benar/--total set on the live element", async ({ foto, data }) => {
       await ke("/belajar"); await j.page.waitForTimeout(600); const t = (await tugasDari())[0]; data("tugas", { t: t ?? null, url: j.page.url() }); if (t) await ke(t + "/hasil");
+      data("sehat", await j.page.evaluate(() => ({ url: location.pathname, batang: document.querySelectorAll("[data-tally-batang]").length, hitungan: document.querySelectorAll("[data-hitungan]").length, teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(0, 300) })));
       const r = await j.page.evaluate(() => { const sp = document.querySelector("[data-tally-batang] > span"), tr = document.querySelector("[data-tally-batang]"); if (!sp || !tr) return null; const out = []; for (const [b, tt] of [[2, 2], [1, 2], [0, 5], [7, 5], [3, 0]]) { sp.style.setProperty("--benar", String(b)); sp.style.setProperty("--total", String(tt)); out.push({ benar: b, total: tt, rasio: Math.round((sp.getBoundingClientRect().width / tr.getBoundingClientRect().width) * 1000) / 1000 }); } return out; });
       data("probe", r); const ok = !!r && r[0].rasio === 1 && r[1].rasio === 0.5 && r[2].rasio === 0 && r[3].rasio <= 1; P.nyatakan("S3B-PROBE", "bar by custom properties: 2/2, 1/2, 0/5, 7/5 (PROBE on the live element)", ok, { probe: r });
     }); }
     // Sharon's one line: a revoke or reissue pressed to success on /konfigurasi/sertifikat, then sessionStorage holds no «pintar:isian:» key
-    if (SERT) { await keluar(j).catch(() => {}); await masuk(j, "smp.admin", tunggu);
+    if (SERT) { try { execFileSync("node", [join(dirname(fileURLToPath(import.meta.url)), "..", "dunia", "terbitkan.mjs")], { stdio: "pipe", encoding: "utf8", env: process.env }); } catch (e) { console.error("terbitkan.mjs failed: " + String(e.stdout ?? "").slice(-200) + String(e.stderr ?? e.message).slice(-200)); }
+    await keluar(j).catch(() => {}); await masuk(j, "w14.admin", tunggu);
     await j.langkah("S3B-SERTIFIKAT", "revoke pressed to success; no pintar:isian: key left", async ({ foto, data }) => {
       const kunci = () => j.page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith("pintar:isian:")));
       await ke("/konfigurasi/sertifikat"); const sebelum = await j.page.evaluate(() => ({ url: location.pathname + location.search, h1: document.querySelector("h1")?.textContent?.trim(), cabut: document.querySelectorAll("form[id^='cabut-']").length, ganti: document.querySelectorAll("form[id^='ganti-'], form[id^='terbit']").length, teks: (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").slice(0, 400), tautan: [...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).filter((h) => /sertifikat/.test(h)).slice(0, 6) }));
