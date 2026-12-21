@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3a build #140 pre-freeze @ d1da250a | no blocker; condition: red plant per restated test in the PR | [S3A-PREFREEZE-READ-d1da250a.md](S3A-PREFREEZE-READ-d1da250a.md) |
 | 2026-12-21 | PR #139 handover packs (rebuilt) @ d6200750 | confidentiality **PASS** (ci 50699340516 success 01:02:32Z 19/19; 8 blobs identical to #104 @ 86d1870cf) | [PR139-HANDOVER-PACKS-REBUILT-CONFIDENTIALITY-d6200750.md](PR139-HANDOVER-PACKS-REBUILT-CONFIDENTIALITY-d6200750.md) |
 | 2026-12-21 | S3a spec amendment @ 865b5eba | spec content **FINAL** (zones line) | [S3A-SPEC-AMENDMENT-865b5eba.md](S3A-SPEC-AMENDMENT-865b5eba.md) |
 | 2026-12-21 | Teacher per-question page on certifying sitting | reading for the owner: keep, LATER | [S3A-CERTIFYING-QUESTION-READ-NOTE.md](S3A-CERTIFYING-QUESTION-READ-NOTE.md) |
