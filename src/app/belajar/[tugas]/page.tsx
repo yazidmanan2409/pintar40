@@ -159,8 +159,8 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
             beside a certifying Uji Penguasaan result the Pemetaan Awal block shows no KUAT card */}
         {adaSaranAwal || adaSaranUji ? (
           <Bagian id="pin-peta-bab" tingkat={2} judul={s("siklus.peta_anda")} dataAttr={{ "data-peta-bab": "" }}>
-            <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} />
-            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} />
+            <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} tingkat={3} />
+            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} tingkat={3} />
           </Bagian>
         ) : null}
 

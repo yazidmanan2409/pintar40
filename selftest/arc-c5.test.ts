@@ -136,7 +136,10 @@ export const arcC5Tests: SelfTest[] = [
       }
       let hb = "";
       try { hb = kode(readFileSync(join(repoRoot, "src/components/siklus/HasilBersertifikasi.tsx"), "utf8")); } catch { /* */ }
-      c.expect(/data-saran="penguasaan"/.test(hb) && /judulSaranPenguasaan\(outcome\.percobaan_ke, locale\)/.test(hb),
+      // S3b, an honest restatement (markup only; Bob 21 Dec, Z-UX's yes): OLD: the block carries the attribute data-saran="penguasaan" written on a section; NEW: the same attribute is passed to the Bagian
+      // that draws the section (dataAttr {"data-saran": "penguasaan"}), and the eyebrow text (judulSaranPenguasaan) is now the Bagian's heading. WHY: S3B-U06 (the four headingless blocks take Bagian).
+      // The assertion is unchanged: the result page's «Baca lagi» block is the Uji Penguasaan's own and carries the «Saran dari Uji Penguasaan, Kesempatan ke-{n}» text.
+      c.expect(/"data-saran": "penguasaan"/.test(hb) && /judulSaranPenguasaan\(outcome\.percobaan_ke, locale\)/.test(hb),
         "the result page's «Baca lagi» block has no «Saran dari Uji Penguasaan, Kesempatan ke-{n}» eyebrow");
       return c.verdict("the eyebrows are Daisy's §8 words; {n} is the shown sitting's outcome.percobaan_ke, never post_percobaan_ke, and nothing is said without one; the result page's «Baca lagi» block carries the same eyebrow");
     },

@@ -1,3 +1,4 @@
+import Bagian from "@/components/blok/Bagian";
 import Link from "next/link";
 import Ikon from "@/components/Ikon";
 import { TeksBaris } from "@/components/teks/Teks";
@@ -78,9 +79,8 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
 
       {/* 2. What to read again: advice, never a verdict on mastery (74b). */}
       {baca.length > 0 ? (
-        <section className="pin-sec" data-baca-lagi="" data-saran="penguasaan">
-          {saran ? <p className="pin-eyebrow">{saran}</p> : null}
-          <p className="pin-ulang-judul">{s("hasil.baca_lagi")}</p>
+        <Bagian id="pin-saran-baca-lagi" tingkat={2} judul={saran ?? s("hasil.baca_lagi")} dataAttr={{ "data-baca-lagi": "", "data-saran": "penguasaan" }}>
+          {saran ? <p className="pin-ulang-judul">{s("hasil.baca_lagi")}</p> : null}
           <ul className="pin-ulang">
             {baca.map((b) => (
               <li key={b.kode} data-baca-kode={b.kode}>
@@ -90,7 +90,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
             ))}
           </ul>
           <p className="pin-meta">{s("hasil.baca_lagi_arti")}</p>
-        </section>
+        </Bagian>
       ) : null}
 
       {/* 3. The retake, under the school's rules. */}
