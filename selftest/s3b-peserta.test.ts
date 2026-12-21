@@ -102,7 +102,6 @@ export const s3bPesertaTests: SelfTest[] = [{
         for (const path of ["/belajar", `/belajar/${p.la}/lanjut`, `/belajar/${p.la}/hasil`, `/belajar/${p.la}/pemetaan`, `/belajar/${p.la}/penguasaan`, `/belajar/${p.la}/peta`, `/belajar/${p.la}/sertifikat`, `/belajar/asesmen/${p.post}`, pel].filter(Boolean)) {
           for (const en of [false, true]) {
             const x = await ambil(path!, en);
-            const t = bersih(x.h);
             const utama = /<main\b[\s\S]*<\/main>/.exec(tersusun(rapi(x.h)))?.[0] ?? ""; const tu = bersih(utama);
             const kunci: Array<[string, string]> = path === `/belajar/${p.la}/lanjut` ? [["siklus.habis.belum_isi_peserta", "siklus.habis.belum_isi"]] : path === `/belajar/${p.la}/hasil` ? [["hasil.ulang_boleh_peserta", "hasil.ulang_boleh"]] : [];
             const loc = en ? "en" : "id";
