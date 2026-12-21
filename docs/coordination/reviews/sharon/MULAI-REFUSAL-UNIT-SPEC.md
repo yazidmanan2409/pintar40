@@ -1,5 +1,14 @@
 # Unit spec: a refused «Mulai» is said, never an error page
 
+**The owner approves this fix before closure, with three conditions** (relayed by the Chief Architect, 21 Dec 23:02Z), verbatim:
+> «Keep it separate from S3b. Test the actual refusal behaviour, rather than merely checking that an error-handling component exists. Do not turn it into another application-wide button audit before closure.»
+
+So:
+- **Its own unit, branch and PR.** Nothing of it goes on S3b's branch.
+- **Scope is «Mulai» only.** No survey of other buttons; anything noticed elsewhere goes to the post-4.1 list in one line.
+- **Each test makes the database refuse a real press, through the real route, and reads what the learner sees.** No source check counts as proof.
+- **The intermittent A2B-SP2 failure stays a separate, unresolved item:** «Correctly handling the refusals does not establish what caused that particular failure». The unit's PR and the closure record never say this fixed it.
+
 21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
 
@@ -36,7 +45,7 @@ The default line is the one that exists today (`auth.not_yet`). New words only f
 Where a page's own wrapper draws or redirects before `PermukaanAsesmen` (for example Uji Penguasaan without a finished Pemetaan Awal goes to the lesson page; a learner with no current assignment gets the default refusal), that stands. The test records what is drawn; no wrapper is changed to force a line.
 
 ## Stated limit (not in this unit)
-Some refusals are not `may_start_assessment`'s: a quick assessment whose material was withdrawn or is no longer shared, exposed content (PR050), a session that is not the controlling one (PR170). They stay on the error page with its reference code. The first is one the database offers and then refuses; closing it belongs in `may_start_assessment`, which is a migration and changes when «Mulai» is offered. **LATER**, size S, owner: the Chief Architect to place.
+Some refusals are not `may_start_assessment`'s: a quick assessment whose material was withdrawn or is no longer shared, exposed content (PR050), a session that is not the controlling one (PR170). They stay on the error page with its reference code. The first is one the database offers and then refuses; closing it belongs in `may_start_assessment`, which is a migration and changes when «Mulai» is offered. **LATER**, size S, post-4.1 list, one line; owner: the Chief Architect to place.
 
 ## Out
 No migration. No other button. No change to when «Mulai» is offered. No change to `pesanTertutup`.
@@ -44,8 +53,11 @@ No migration. No other button. No change to when «Mulai» is offered. No change
 ## Tests, red first
 Each case: draw the page, change the state, press the drawn form through the real route without script (as A2B-SP2 does), then assert: no 500, the expected line, **no new session row**.
 - One press per named row: not open (both the Pemetaan route and the standalone screen), withdrawn, attempt limit, Pemetaan Awal not finished, no longer assigned.
-- PERSON_SUSPENDED: no 500, and nothing on the screen names suspension or closure (whatever the auth layer draws first).
-- The mapping alone: PERSON_SUSPENDED, NO_PERSON, UNKNOWN_ASSIGNMENT and an invented code all give the default.
+- ~~PERSON_SUSPENDED: no 500, and nothing on the screen names suspension or closure (whatever the auth layer draws first).~~
+- PERSON_SUSPENDED: the test adds only the suspension row, so the drawn page's session is still live and the press reaches the refusal; the screen shows the default line and nothing names suspension or closure. If something intercepts first, the test records what the learner sees and the builder says so (a plant that cannot turn red is not one).
+- ~~The mapping alone: PERSON_SUSPENDED, NO_PERSON, UNKNOWN_ASSIGNMENT and an invented code all give the default.~~ (A function call is not the learner's screen.)
+- An unknown reason: for this one case the test database's `may_start_assessment` answers a reason that is not on the list (restored in `finally` from `pg_get_functiondef`); press, and read the default line. If the suite's shared database makes that unsafe, the builder says so before choosing another way.
+- An unknown assignment: the drawn form posted with an id no assignment has; the default refusal or «not found», never a 500.
 - Other failures still throw: a content fault `may_start_assessment` does not know (a bank with too few items) still reaches the error page.
 - Plants: remove the P0001 branch (presses red); name PERSON_SUSPENDED (red); redirect on every P0001 without asking `mayStart` (the content-fault case red).
 
