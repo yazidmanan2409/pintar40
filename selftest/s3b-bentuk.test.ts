@@ -78,7 +78,7 @@ export function periksaPengalihan(nama: string, src: string): string[] {
   const m: string[] = [];
   if (!/\bBIDANG\b|\bbidangDariKode\b/.test(k)) m.push(`source: S3B-U07: ${nama}: the field name in the redirect does not come from a closed map`);
   if (/\.set\("alasan"|\.set\('alasan'|alasan=\$\{|\+\s*alasan\b/.test(k)) m.push(`source: S3B-U07: ${nama}: the typed reason is put in the redirect`);
-  if (/q\.set\("bidang",\s*(?!BIDANG|bidang\b)/.test(k)) m.push(`source: S3B-U07: ${nama}: the field name in the redirect is not from the closed map`);
+  if (/q\.set\("bidang",\s*(?!BIDANG|bidang\b|\s)/.test(k)) m.push(`source: S3B-U07: ${nama}: the field name in the redirect is not from the closed map`);
   return m;
 }
 /** SimpanIsian is mounted for each form whenever the panel is drawn, not only while a form is on offer */

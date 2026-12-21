@@ -17,9 +17,13 @@ import { sekolahSertifikat } from "@/lib/sertifikat-sekolah";
  */
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** S3b (Sharon, condition 2): the redirect carries the CODE and, where the code is about one field, that field's NAME from this closed map: never a request value, never what was typed */
+const BIDANG: Partial<Record<KodeCabut, string>> = { ALASAN_WAJIB: "alasan" };
+
 function kembali(id: string, hasil: "ok" | "gagal", kode?: KodeCabut): never {
   const q = new URLSearchParams({ pilih: id, hasil });
   if (kode) q.set("kode", kode);
+  if (kode && BIDANG[kode]) q.set("bidang", BIDANG[kode]!);
   redirect(`/konfigurasi/sertifikat?${q.toString()}#cabut`);
 }
 

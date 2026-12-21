@@ -23,7 +23,8 @@ import AlasanNonaktif from "@/components/AlasanNonaktif";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import { putuskanTinjauanAksi } from "@/app/studio/soal-actions";
 import { kodeKoreksiDariGalat, kunciKodeKoreksi, KODE_KOREKSI, type KodeKoreksi } from "@/lib/soal-kontrak";
-import { isSystemAdmin } from "@/lib/auth";
+import { isSystemAdmin, currentViewer } from "@/lib/auth";
+import SimpanIsian from "@/components/SimpanIsian";
 import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/konfigurasi/sertifikat");
@@ -34,7 +35,7 @@ type Sertifikat = {
   course_title: string; issued_at: string; status: KeadaanSertifikat; revoked_at: string | null; revoked_reason: string | null;
   total: number;
 };
-type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string; sertifikat?: string };
+type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; bidang?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string; sertifikat?: string };
 type Ditinjau = { tinjauan: string; sertifikat: string; nomor: string; nama: string; paket: string | null; dibuka_pada: string;
   sebelum: number | null; sesudah: number | null; target: number | null; boleh_putuskan: boolean;
   /** whether the result in force still passes (the database's sertifikat_hasil_lulus); absent from an older read */
@@ -138,7 +139,12 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
   const nada = (k: KeadaanSertifikat) => (k === "ISSUED" ? "pin-pill pin-ok" : k === "REVOKED" ? "pin-pill pin-blocked" : "pin-pill pin-neutral");
   const kode: KodeCabut = KODE_CABUT.includes(sp.kode as KodeCabut) ? (sp.kode as KodeCabut) : "LAYANAN_TIDAK_TERSEDIA";
   const kodeGanti: KodeGanti = KODE_GANTI.includes(sp.kode as KodeGanti) ? (sp.kode as KodeGanti) : "LAYANAN_TIDAK_TERSEDIA";
-  const hasil = dipilih && (sp.hasil === "ok" || sp.hasil === "gagal")
+  // S3b: a refusal about the REASON is said by its field (closed: the only field name the address may carry is «alasan», and only with a refusal); every other answer is the panel's line as before
+  const olehBidang = sp.hasil === "gagal" && sp.bidang === "alasan" && sp.kode !== "CONTEXT_OTHER_PLACE";
+  const hasilCabut = dipilih && olehBidang && !gantiKini ? { bidang: "alasan", kalimat: s(`sertifikat.cabut.gagal.${kode}` as HleEvent) } : null;
+  const hasilGanti = dipilih && olehBidang && gantiKini ? { bidang: "alasan", kalimat: s(`sertifikat.ganti.gagal.${kodeGanti.toLowerCase()}` as HleEvent) } : null;
+  const pemilik = (await currentViewer())?.personId ?? "";
+  const hasil = dipilih && (sp.hasil === "ok" || sp.hasil === "gagal") && !(olehBidang && (hasilCabut || hasilGanti))
     ? <BarisHasil nada={sp.hasil === "ok" ? "ok" : "gagal"}>
         {gantiKini && sp.kode !== "CONTEXT_OTHER_PLACE"
           ? (sp.hasil === "ok"
@@ -289,10 +295,13 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                 ? <dd className="pin-pill pin-neutral">{s("verifikasi.status.DITINJAU")}</dd>
                 : <dd className={nada(dipilih.status)}>{keadaan(dipilih.status)}</dd>}</div>
             </dl>
+            {/* S3b (Sharon, condition 3): what was typed is kept for one press and read back once; mounted whenever the panel is drawn, so that after a success (the certificate no longer offers a form) the entry is read and removed */}
+            <SimpanIsian form={`cabut-${dipilih.id}`} ditolak={sp.hasil === "gagal" && !gantiKini} pemilik={pemilik} />
+            <SimpanIsian form={`ganti-${dipilih.id}`} ditolak={sp.hasil === "gagal" && gantiKini} pemilik={pemilik} />
             {dipilih.status === "ISSUED" ? (
               <>
-                <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} />
-                {ganti ? <FormTerbitUlang locale={locale} id={dipilih.id} pratinjau={ganti} /> : null}
+                <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} hasil={hasilCabut} />
+                {ganti ? <FormTerbitUlang locale={locale} id={dipilih.id} pratinjau={ganti} hasil={hasilGanti} /> : null}
               </>
             ) : digantikan && ganti?.pengganti ? (
               <p className="pin-meta" data-digantikan-oleh={ganti.pengganti.id}>

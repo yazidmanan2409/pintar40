@@ -51,8 +51,9 @@ function useB() {
   };
 }
 
-export default function FormAksi({ aksi, awalan, hasil = null, id, className, data, ariaLabel, ariaLabelledby, children }: {
-  aksi: (fd: FormData) => Promise<void>;
+export default function FormAksi({ aksi: aksiAsal, awalan, hasil = null, id, className, data, ariaLabel, ariaLabelledby, children }: {
+  /** a server action, or (S3b, one user: the certificate replacement) a RELATIVE /api/ address posted to NATIVELY (method post, no client fetch): the route keeps its own same-origin check */
+  aksi: ((fd: FormData) => Promise<void>) | { url: string };
   /** the prefix of this form's field and line ids (idBidang / idGalat) */
   awalan: string;
   hasil?: HasilForm;
@@ -65,6 +66,9 @@ export default function FormAksi({ aksi, awalan, hasil = null, id, className, da
   ariaLabelledby?: string;
   children: ReactNode;
 }) {
+  // the server action as it is, or (the URL variant) the relative address of a NATIVE post
+  const fungsi = typeof aksiAsal === "function";
+  const aksi = typeof aksiAsal === "function" ? aksiAsal : aksiAsal.url;
   const [diubah, setDiubah] = useState<string[]>([]);
   const dataAttr = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
   // focus goes to the field the refusal is about, once, when the page has drawn it
@@ -76,9 +80,7 @@ export default function FormAksi({ aksi, awalan, hasil = null, id, className, da
   }, []);
   return (
     <Konteks.Provider value={{ hasil, awalan, diubah, ubah: (n) => setDiubah((d) => (d.includes(n) ? d : [...d, n])) }}>
-      <form id={id} action={aksi} noValidate className={className} aria-label={ariaLabel} aria-labelledby={ariaLabelledby} {...dataAttr}>
-        {children}
-      </form>
+      <form id={id} action={aksi} method={fungsi ? undefined : "post"} noValidate className={className} aria-label={ariaLabel} aria-labelledby={ariaLabelledby} {...dataAttr}>{children}</form>
     </Konteks.Provider>
   );
 }
@@ -91,16 +93,18 @@ function Garis({ nama }: { nama: string }) {
 }
 
 /** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */
-export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional, autoFocus, describedBy, autoComplete, placeholder }: {
+export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional, autoFocus, describedBy, autoComplete, placeholder, readOnly }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; textarea?: boolean; rows?: number; maxLength?: number; minLength?: number;
   required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
   inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string;
   /** a form opened in place takes the focus on its first field (a refusal's focus goes to the field it is about) */
-  autoFocus?: boolean; describedBy?: string; autoComplete?: string; placeholder?: string
+  autoFocus?: boolean; describedBy?: string; autoComplete?: string; placeholder?: string;
+  /** S3b: the reason is read-only while its confirmation is asked (the old FormCabut did the same) */
+  readOnly?: boolean
 }) {
   const { b, awalan } = useB();
   const sifat = b.sifat(nama, ...(hint ? [hint.id] : []), ...(describedBy ? [describedBy] : []));
-  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, autoFocus, autoComplete, placeholder, ...sifat };
+  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, autoFocus, autoComplete, placeholder, readOnly, ...sifat };
   return (
     <>
       <label className={kelasLabel}>
