@@ -72,7 +72,7 @@ export const BERKAS_BELAJAR = [
 ];
 
 /** (ii) a teacher: the one answer of 0a */
-export function periksaGuru(rute: string, nama: string, a: Awaited<ReturnType<typeof ambilHalaman>>, tiada: Awaited<ReturnType<typeof ambilHalaman>>, ketik: string): string[] {
+export function periksaGuru(rute: string, nama: string, a: Awaited<ReturnType<typeof ambilHalaman>>, tiada: Awaited<ReturnType<typeof ambilHalaman>>): string[] {
   const m: string[] = [];
   if (a.status !== 307) m.push(`route: S3B-U05: ${rute}: ${nama}: answers ${a.status}, the answer of 0a is 307`);
   const lokasi = /location=([^;]*)/.exec(a.kepala)?.[1] ?? "";
@@ -100,10 +100,10 @@ export const s3bRuteTests: SelfTest[] = [
       tolak(c, "no stop for a test that is not the person's", periksaPintuBelajar(a, sa.replace("if (!ini && !sesi) notFound()", "if (false) notFound()")), /no «not mine, not found» stop/);
       // plants on the route checker: each wrong answer a teacher could be given is red
       const J = (o: Partial<Awaited<ReturnType<typeof ambilHalaman>>> = {}) => ({ status: 307, kepala: "content-type=;cache-control=private;location=/?untuk=BELAJAR&alasan=lain&lanjut=%2Fbelajar%2F<id>", teks: "Belajar · PINTAR", isi: "Belajar · PINTAR", ...o });
-      c.expect(periksaGuru("/x", "ok", J(), J(), "/belajar/{t}").length === 0, "the same answer is flagged");
-      tolak(c, "a teacher served another person's page (200)", periksaGuru("/x", "g", J({ status: 200, teks: "Hasil belajar Murid A1 Belum 80%" }), J(), "/belajar/{t}"), /answers 200/);
-      tolak(c, "a teacher sent somewhere other than the chooser", periksaGuru("/x", "g", J({ kepala: "content-type=;cache-control=private;location=/mengajar" }), J({ kepala: "content-type=;cache-control=private;location=/mengajar" }), "/belajar/{t}"), /not to the chooser for Belajar/);
-      tolak(c, "a real id answered differently from a nonexistent one", periksaGuru("/x", "g", J({ kepala: "content-type=;cache-control=private;location=/?untuk=BELAJAR&alasan=lain&lanjut=%2Fbelajar%2Fnyata" }), J(), "/belajar/{t}"), /other headers than a nonexistent id/);
+      c.expect(periksaGuru("/x", "ok", J(), J()).length === 0, "the same answer is flagged");
+      tolak(c, "a teacher served another person's page (200)", periksaGuru("/x", "g", J({ status: 200, teks: "Hasil belajar Murid A1 Belum 80%" }), J()), /answers 200/);
+      tolak(c, "a teacher sent somewhere other than the chooser", periksaGuru("/x", "g", J({ kepala: "content-type=;cache-control=private;location=/mengajar" }), J({ kepala: "content-type=;cache-control=private;location=/mengajar" })), /not to the chooser for Belajar/);
+      tolak(c, "a real id answered differently from a nonexistent one", periksaGuru("/x", "g", J({ kepala: "content-type=;cache-control=private;location=/?untuk=BELAJAR&alasan=lain&lanjut=%2Fbelajar%2Fnyata" }), J()), /other headers than a nonexistent id/);
       return c.verdict("reads the source of the thirteen learner pages under src/app/belajar and the three wrong answers a teacher could be given: each keeps its own door in source order (an id page asks its chapter guard tugasSaya before any engine read; a page without an id asks the viewer before any read; the cycle's feedback page stops on its flag first; the test page stops on «not mine»); plants: a read before the chapter guard, no chapter guard, a certificate read before the viewer guard, no viewer guard, the dark feedback page not stopped on its flag, and a missing stop on the test page are each red");
     },
   },
@@ -150,7 +150,7 @@ export const s3bRuteTests: SelfTest[] = [
             // (ii) a teacher with no enrolment, Mengajar context: the one answer of 0a
             const g = await ambilHalaman(guru, nyata, bahasa, topeng);
             const gt = await ambilHalaman(guru, tiadaR, bahasa, topeng);
-            for (const x of periksaGuru(`${nama} (${bahasa})`, "(ii) a teacher", g, gt, t)) c.expect(false, x);
+            for (const x of periksaGuru(`${nama} (${bahasa})`, "(ii) a teacher", g, gt)) c.expect(false, x);
             // (ii) a head of department, Mengelola context: his own pages with his own data, and on an id page the answer of a nonexistent id
             const k = await ambilHalaman(kadep, nyata, bahasa, topeng);
             if (id) { const kt = await ambilHalaman(kadep, tiadaR, bahasa, topeng); for (const x of periksaSamaDenganTiada(`${nama} (${bahasa})`, "(ii) a head of department", k, kt)) c.expect(false, x); }
@@ -158,7 +158,7 @@ export const s3bRuteTests: SelfTest[] = [
             // (iii) a person who holds both roles: the teacher's answer in the Mengajar context, the learner's page in the Belajar context
             const pm = await ambilHalaman(pdMengajar, id ? rute(t, tugasPd, p.pelajaran, d.pre) : nyata, bahasa, topeng);
             const pmt = await ambilHalaman(pdMengajar, tiadaR, bahasa, topeng);
-            for (const x of periksaGuru(`${nama} (${bahasa})`, "(iii) both roles, Mengajar context", pm, pmt, t)) c.expect(false, x);
+            for (const x of periksaGuru(`${nama} (${bahasa})`, "(iii) both roles, Mengajar context", pm, pmt)) c.expect(false, x);
             if (!id) { const pb = await ambilHalaman(pdBelajar, nyata, bahasa, topeng); c.expect(pb.status === 200, `route: S3B-U05: ${nama} (${bahasa}): (iii) both roles, Belajar context: answers ${pb.status}, not 200`); }
             // (iv) another person's chapter asked by a learner who does not hold it: the answer for a nonexistent id
             if (id) {
