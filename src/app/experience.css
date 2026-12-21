@@ -4256,6 +4256,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-tally { display: grid; gap: var(--space-1); }
 .pin-tally-kalimat { margin: 0; }
 .pin-tally-batang { height: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); overflow: hidden; }
-.pin-tally-batang > span { display: block; height: 100%; background: var(--pintar-primary); }
+.pin-tally-batang > span { display: block; height: 100%; background: var(--pintar-primary); width: calc(100% * min(var(--benar, 0), max(var(--total, 1), 1)) / max(var(--total, 1), 1)); }
 .pin-tally-catatan { margin: 0; }
 @media (forced-colors: active) { .pin-tally-batang { border: 1px solid CanvasText; } .pin-tally-batang > span { background: CanvasText; } }

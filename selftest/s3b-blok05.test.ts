@@ -93,6 +93,7 @@ export function periksaTally(nama: string, x: string, k: { benar: number; total:
   if (!T.includes(kata("hasil.tepat_dari.catatan", k.locale).replace("{n}", String(k.percobaanKe)))) m.push(`block: S3B-U04: (${nama}) the attempt line is missing`);
   const bar = [...x.matchAll(/<(?:div|span|progress)[^>]*data-tally-batang[^>]*>/g)].map((b) => b[0]);
   if (bar.length > 1 || !bar.every((b) => /aria-hidden="true"/.test(b) && !/role=/.test(b))) m.push(`block: S3B-U04: (${nama}) the bar is not one decorative element (aria-hidden, no role): ${bar.join(" ")}`);
+  if (/\d+(\.\d+)?\s?%/.test(x)) m.push(`block: S3B-U04: (${nama}) a percentage is written into the tally's markup (ruling 74: counts only; the bar carries the two counts and the stylesheet divides)`);
   if (/role="(progressbar|meter|img|list)"|<progress|<meter|<ul|<li/.test(x)) m.push(`block: S3B-U04: (${nama}) a role, a meter or a row of boxes is drawn`);
   return m;
 }
@@ -186,6 +187,7 @@ export const s3bBlok05Tests: SelfTest[] = [
       if (!c.expect(Array.isArray(h), String(h))) return c.verdict("");
       (h as string[]).forEach((x, i) => { for (const g of periksaTally(`${kasus[i]!.locale}, ${kasus[i]!.total}`, x, kasus[i]!)) c.expect(false, g); });
       const x0 = (h as string[])[1]!, k0 = kasus[1]!;
+      tolak(c, "a percentage written into the bar", periksaTally("x", x0.replace('<span style=', '<span data-w="100%" style='), k0), /percentage/);
       tolak(c, "a role on the bar", periksaTally("x", x0.replace('aria-hidden="true"', 'role="progressbar"'), k0), /one decorative element|role/);
       tolak(c, "the bar read aloud (not hidden)", periksaTally("x", x0.replace(' aria-hidden="true"', ""), k0), /one decorative element/);
       tolak(c, "two bars", periksaTally("x", x0 + x0.match(/<div[^>]*data-tally-batang[^>]*>[\s\S]*?<\/div>/)![0], k0), /one decorative element/);
