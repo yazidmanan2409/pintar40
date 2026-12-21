@@ -42,12 +42,33 @@ export function periksaBlokBelajar(nama: string, src: string): string[] {
   return m;
 }
 
+
+/** Pete's condition (1), Design Rules v1 R4: an h3 is valid only inside a Bagian that is itself an h2, and a result page's h2 sits directly under its h1: the two recommendation blocks take level 3 inside «Peta Anda» (an h2 Bagian) and level 2 where they stand under the page's h1 */
+export function periksaTingkatSaran(namaHalaman: string, src: string, harap: 2 | 3): string[] {
+  const k = kode(src);
+  const m: string[] = [];
+  const panggilan = [...k.matchAll(/<Blok(?:Pemetaan|Penguasaan)\b[^>]*?\btingkat=\{(\d)\}/g)];
+  if (panggilan.length !== 2) m.push(`source: S3B-U06: ${namaHalaman}: the two recommendation blocks are not both given their heading level (${panggilan.length} found)`);
+  for (const x of panggilan) if (Number(x[1]) !== harap) m.push(`source: S3B-U06: ${namaHalaman}: a recommendation block is level ${x[1]}, expected ${harap}`);
+  if (harap === 3) {
+    const induk = /<Bagian id="pin-peta-bab" tingkat=\{2\}/.exec(k);
+    const pertama = k.search(/<Blok(?:Pemetaan|Penguasaan)\b/);
+    if (!induk || pertama < induk.index) m.push(`source: S3B-U06: ${namaHalaman}: a level-3 block does not stand inside an h2 Bagian («Peta Anda»)`);
+  }
+  return m;
+}
+
 export const s3bBlokTests: SelfTest[] = [
   {
     id: "S3B-U06", requires: [],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       for (const f of [...KONVERSI, ...TANPA_UBAHAN]) { const g = periksaBlokBelajar(f, baca(repoRoot, f)); c.expect(g.length === 0, g.join(" | ")); }
+      const tg = baca(repoRoot, "src/app/belajar/[tugas]/page.tsx"), pt = baca(repoRoot, "src/app/belajar/[tugas]/peta/page.tsx");
+      for (const g of [...periksaTingkatSaran("[tugas]", tg, 3), ...periksaTingkatSaran("[tugas]/peta", pt, 2)]) c.expect(false, g);
+      tolak(c, "a level-3 block directly under the h1 (outside «Peta Anda»)", periksaTingkatSaran("x", tg.replace(/<Bagian id="pin-peta-bab" tingkat=\{2\}/, '<Bagian id="pin-peta-bab" tingkat={3}'), 3), /does not stand inside an h2 Bagian/);
+      tolak(c, "a level-2 block inside «Peta Anda» (a skipped level the other way)", periksaTingkatSaran("x", tg.replaceAll("tingkat={3} />", "tingkat={2} />"), 3), /is level 2, expected 3/);
+      tolak(c, "a block left without its level", periksaTingkatSaran("x", pt.replace(/ tingkat=\{2\} \/>/, " />"), 2), /not both given their heading level/);
       // plants, on a page that holds none today (the «no change» certificate page) and on a clean synthetic source
       const bersih = 'import { Bagian } from "@/components/blok/Bagian";\nexport default function P() { return <Bagian id="a" judul="x">y</Bagian>; }';
       c.expect(periksaBlokBelajar("x", bersih).length === 0, "a clean page is flagged");
