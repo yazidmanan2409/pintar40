@@ -63,12 +63,13 @@ Each case: draw the page, change the state, press the drawn form through the rea
 - ~~The mapping alone: PERSON_SUSPENDED, NO_PERSON, UNKNOWN_ASSIGNMENT and an invented code all give the default.~~ (A function call is not the learner's screen.)
 - ~~An unknown reason: for this one case the test database's `may_start_assessment` answers a reason that is not on the list (restored in `finally` from `pg_get_functiondef`); press, and read the default line. If the suite's shared database makes that unsafe, the builder says so before choosing another way.~~
 - An unknown reason (**the only accepted exception to «fixtures only through product functions»**, the Chief Architect, 21 Dec 23:11Z: no product function can produce a reason that does not exist yet). The test database's `may_start_assessment` answers a reason off the list; press, read the default line. It shares the database with every other test, so:
+  - **the same case also answers PERSON_SUSPENDED** and reads the default line: «a suspended person is never named» is a rule we rely on, so its check must be able to fail, and the product-function case cannot (the sign-in layer may answer first). Both cases are kept. Inside the one exception (the Chief Architect, 21 Dec 23:23Z);
   - this case runs **last** in its file;
   - it **refuses to start** if the function is already not the original (compared with the migrated definition the builder names, not with one read as the case starts);
   - after restoring, it **reads the definition back and fails** unless it is identical to the original.
 - The other cases change state through product functions. Where a state has none (I have not checked each), the builder says so before using SQL.
 - An unknown assignment: the drawn form posted with an id no assignment has; the default refusal or «not found», never a 500.
 - Other failures still throw: a content fault `may_start_assessment` does not know (a bank with too few items) still reaches the error page.
-- Plants: remove the P0001 branch (presses red); ~~name PERSON_SUSPENDED (red)~~ (no permitted press reaches it; that it is off the list is checked in review); redirect on every P0001 without asking `mayStart` (the content-fault case red).
+- Plants: remove the P0001 branch (presses red); ~~name PERSON_SUSPENDED (red): no permitted press reaches it; that it is off the list is checked in review~~ name PERSON_SUSPENDED (the last case turns red); redirect on every P0001 without asking `mayStart` (the content-fault case red).
 
 Manifest and floor updated. Full DB-up suite before freeze. Size S.
