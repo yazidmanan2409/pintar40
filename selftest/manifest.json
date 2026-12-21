@@ -10130,6 +10130,11 @@
       "proves": "S3b · a certifying sitting is shown in counts only on the learner result pages (docs/post-4.1/S3B-SPEC.md S3B-U11, ruling 74 / O-7), selftest/s3b-sertifikasi.test.ts, through the running app: the rendered learner pages of the chapter result, the results list, the chapter page, the next step, the map and the certificate in ID and EN show no per-question and no per-objective verdict line"
     },
     {
+      "id": "S3B-U06",
+      "runner": "static",
+      "proves": "S3b · the learner pages draw their sections through Bagian and their lists of destinations through BarisTautan (docs/post-4.1/S3B-SPEC.md row 5, S3B-U06), selftest/s3b-blok.test.ts reads the source files of the converted learner pages and components and of the pages named «no change»: no section built by hand (pin-sec), no whole-row link built by hand (Link.pin-row); plants are each red"
+    },
+    {
       "id": "S3B-U08",
       "runner": "static",
       "proves": "S3b · the certificate list draws no number, link or QR and keeps its ten columns, and the places K1 keeps «Anda» still read «Anda» (docs/post-4.1/S3B-SPEC.md S3B-U08), selftest/s3b-kata.test.ts reads the source files src/app/belajar/sertifikat/page.tsx, src/lib/hle.ts and src/lib/sertifikat-kontrak.ts; plants are each red"
