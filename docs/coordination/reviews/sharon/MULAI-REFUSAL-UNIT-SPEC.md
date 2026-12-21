@@ -1,6 +1,6 @@
 # Unit spec: a refused «Mulai» is said, never an error page
 
-22 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
+21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
 
 **Criterion:** AR-E Authority (`AUDIT-79-AR79-PLAN.md`): «a refusal at press time is shown by name (DAISY-18)».
