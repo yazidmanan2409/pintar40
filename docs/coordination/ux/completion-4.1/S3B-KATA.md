@@ -36,3 +36,6 @@ By my read of main, `/belajar/sertifikat` draws the dated meta line (`pin-num` h
 
 ## 6. Freeze
 Pre-check on each candidate sha (SAMA/BEDA against both files); final pin after Z-UX's walk of that sha: every state of block 05 in ID, EN and the primary-school variant, the tally at 1, 5, 25, a PD participant with no «murid»/«kamu», the certificate list in «Anda».
+
+## 7. Hold on the extra-attempt promise for a participant (21 Dec, Second Eye's reading of the database)
+The sittings code refuses every manage-a-sitting act on a professional-learning sitting and no extra-attempt approval path was found for it, so «Tanyakan kepada fasilitator Anda apakah kesempatan tambahan dapat diajukan» may promise something absent. Until the path is walked (S3B-U12 fixture), `hasil.ulang_boleh_peserta` says only what is true: ID «Uji Penguasaan ini belum dapat dikerjakan lagi.» | EN «This Mastery Check can't be taken again yet.» (no second sentence). `siklus.habis.belum_isi_peserta` is WITHDRAWN (post-4.1 unit): a participant draws no line there until the path is proved. If the walk proves a path, the full sentence comes back.
