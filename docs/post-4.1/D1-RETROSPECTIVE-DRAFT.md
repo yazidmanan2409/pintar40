@@ -60,6 +60,21 @@ One row per defect class, naming the layer that missed it. From the records so f
 
 Walker-side misses (Z-UX, not product): a part's fixtures missing from the fixture map once; a row check that looked only at buttons. Not walked on S3a, named so «unwalked» does not read as «fine»: Siapkan's row-link end state (the only release is refused in the walker's world), uji-cepat/hasil (no quick-test fixture), the lowest-band outline rendered (the rule is in the stylesheet only). Open from Z-UX, LATER: on a refused Siapkan row the title, «Materi sekolah», date and reason text overlap at 1280 px.
 
+### 2b. Words changed after first acceptance (Daisy's own records, 21 Dec)
+
+| Unit | What changed | Cause | Avoidable | Mechanism | Status | Owner |
+|---|---|---|---|---|---|---|
+| K1 | The primary-school rule went through revisions; a later proposal (a programme name as a basis) was withdrawn by the owner on 17 Dec | An audience and evidence case not settled before the rule | Partly | Rules carry their evidence case before they are accepted; the register rules are now tests (K1-G01, K1-W01) | DONE | Daisy |
+| S1 | An English count was written with a plural noun in front of the number | Found by Z-UX's walk | Yes | The number-after-its-label rule, applied everywhere | DONE (rule) | Daisy |
+| S2a | An English confirmation sentence: the typed phrase stays Indonesian under English | Found by the language-pair walk | Yes | The language-pair walk; the typed token marked as Indonesian | DONE | Daisy, Z-UX |
+| Design blocks | The withheld-reason wording changed four times (per-row line, block sentence, a draft withdrawn, plural form) | Crossed rulings between three people and drafts naming a cause | Yes | The owner's «one neutral sentence» rule; the ruling log (TO DO, row 14) | DONE (rule); TO DO (log) | Pete |
+| D2 | Six English rows and one key kept as before; the leader's lede repeated the card row | An ambiguous instruction to the builder; an earlier ruling plus the specification; found by Z-UX's walk | Yes | Instructions to the builder name the rows and the decision | DONE (practice) | Daisy, Pete |
+| S2b | The retirement list grew from 12 to 21 keys; double full stop when a name ends in a full stop | The first table did not enumerate keys that become unused once a row reads the phrase alone; the join rule was silent | Yes | The retirement list is produced from the sweep by call; one sweep of rendered sentences for double full stops | TO DO (sweep script) | Daisy, Z-UX |
+| S3a | «ditugaskan» tripped W214 | A repository rule that was not in the writer's own banned-word scan (20 rules from the selftest list; W214 is a repo test) | Yes | The writer's scan is generated from every word rule in the repository, W214 included | TO DO | Daisy |
+| S3a | «murid» on a professional-learning class (RB1-C2) | The writer checked the keys she wrote, not every key a changed key shares a page with; no check for «names learners on a shared page» | Yes | S3A-U13, S3B-U12 and the audience dimension in every specification | DONE | Daisy, Second Eye |
+
+Shared causes (Daisy's reading): rules found late (W214, the participant audience, withheld rows); rulings arriving in pieces; checks that ran on the keys written, not on every key sharing a page. Not changed after acceptance: E1 to E7b, W1, F1, H1, M1 (two keys in the first round), S2a's 23 words, D1.
+
 ## 3. Baseline of time, repeated verification, rework, infrastructure delay and resource use
 
 Not yet gathered. Only what the records support, with unknowns marked unknown. Facts requested from each teammate (below).
