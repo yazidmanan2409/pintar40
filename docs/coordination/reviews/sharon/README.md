@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | PR #145 plan of record @ 9d4f9b32; PR #146 S3a KB update @ e9351bff | confidentiality **PASS** both (ci 50737344140 success 06:32:01Z; ci 50737346667 success 06:25:21Z; both 19/19) | [PR145-PR146-PLAN-OF-RECORD-AND-S3A-KB-CONFIDENTIALITY.md](PR145-PR146-PLAN-OF-RECORD-AND-S3A-KB-CONFIDENTIALITY.md) |
 | 2026-12-21 | PR #143 plan of record (rebuilt after S3a) @ c012bb98 | confidentiality **PASS** (ci 50735531526 success 06:14:43Z 19/19; blob identical to #142 @ 3604c85c) | [PR143-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-c012bb98.md](PR143-PLAN-OF-RECORD-REBUILT-CONFIDENTIALITY-c012bb98.md) |
 | 2026-12-21 | S3a build #140 @ 4cf698d1 | **FINAL** (ci 50727718699 success 05:14:17Z 19/19; journeys 50729434155 success 05:15:39Z) | [S3A-BUILD-FINAL-4cf698d1.md](S3A-BUILD-FINAL-4cf698d1.md) |
 | 2026-12-21 | S3b spec amendment @ 9c52a184 | spec content **FINAL** carries (measured reader answers; audience cells still the builder's condition) | [S3B-SPEC-FINAL-c6d6a23d.md](S3B-SPEC-FINAL-c6d6a23d.md) |
