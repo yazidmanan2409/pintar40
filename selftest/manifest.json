@@ -10115,6 +10115,11 @@
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md section 0 and U10), selftest/s3a-sapu.test.ts runs S2B-U12's sweep by import and by call over the source files under src/app and src/components with the educator-only allowlist switched off: the held result is exactly four hits, all in the source file src/app/mengajar/[kelas]/bukti/page.tsx (the educator's own withheld lines and class population line, behind the educator guard), nothing in the other pages of /mengajar, a component or a leader page; every class page under /mengajar opens with the educator guard; plants: a withheld count key on another educator page, a count sentence in a leader page, and a hit lost from the bukti page are each red."
     },
     {
+      "id": "S3B-U10",
+      "runner": "static",
+      "proves": "S3b · the leader-surface check by call and by import and the day-one inventory (docs/post-4.1/S3B-SPEC.md section 0, 0a), selftest/s3b-sapu.test.ts, over the source files under src/app, src/components and src/lib: the sweep with the learner allowlist off finds no hit; the page files under src/app/belajar are exactly the thirteen of the inventory; each learner component has exactly its day-one importers; plants are each red"
+    },
+    {
       "id": "S3A-U07b",
       "runner": "app",
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 6 (2) and U07), selftest/s3a-kelas.test.ts, in the running app, on the rendered class page /mengajar/<class> (ID and EN, the streamed page) with one lesson assignment in each state: ACTIVE and open (the Akhiri and Ubah jadwal links, the state word Tersedia, each link opening its own panel), scheduled (both links, the word Dijadwalkan, never Tersedia), ended and withdrawn (no act left on the row; one row in the closed disclosure with its own data-materi-jenis), and ACTIVE in a professional-learning class (Akhiri yes, Ubah jadwal never, and a jadwal request opens no panel); captured before the page is rewritten, so that the rewrite must keep every one."

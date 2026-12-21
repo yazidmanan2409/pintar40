@@ -262,6 +262,7 @@ import { s2bBlokTests } from "./s2b-blok.test";
 import { s3aTangkapTests } from "./s3a-tangkap.test";
 import { s3aRuteTests } from "./s3a-rute.test";
 import { s3aSapuTests } from "./s3a-sapu.test";
+import { s3bSapuTests } from "./s3b-sapu.test";
 import { s3aKepalaTests } from "./s3a-kepala.test";
 import { s3aBlokTests } from "./s3a-blok.test";
 import { s3aPdTests } from "./s3a-pd.test";
@@ -2540,6 +2541,7 @@ export const staticTests: SelfTest[] = [
   ...s2bBlokTests,
   ...s3aTangkapTests,
   ...s3aSapuTests,
+  ...s3bSapuTests,
   ...s3aKepalaTests,
   ...s3aBlokTests,
   ...s3aPdTests.filter((x) => x.id === "S3A-U14" || x.id === "S3A-U15"),
