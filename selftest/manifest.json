@@ -10172,7 +10172,7 @@
     {
       "id": "S3A-U15",
       "runner": "static",
-      "proves": "AR-79 S3a (Sharon's S3A-J1, Bob), selftest/s3a-pd.test.ts reads every audit script under audit: each line that uses a class S3a removed from the teacher's pages (pin-row, pin-sec, pin-btn, pin-facts, pin-actions) is listed with the page it reads and why S3a does not touch it, so a selector left on a removed class cannot stay unnoticed; plants: the two Siapkan selectors the journeys tripped on (a.pin-row in studio-ujung.mjs and in golden-school-studio.mjs) and a new selector are each red."
+      "proves": "AR-79 S3a (Sharon's S3A-J1, Bob), selftest/s3a-pd.test.ts reads the source file of every audit script under audit: each line that uses a class S3a removed from the teacher's pages (pin-row, pin-sec, pin-btn, pin-facts, pin-actions) is listed with the page it reads and why S3a does not touch it, so a selector left on a removed class cannot stay unnoticed; plants: the two Siapkan selectors the journeys tripped on (a.pin-row in studio-ujung.mjs and in golden-school-studio.mjs) and a new selector are each red."
     },
     {
       "id": "S2B-J01",
