@@ -91,6 +91,8 @@ export const KATA_PESERTA = {
   "mengajar.siap.terdaftar": "mengajar.siap.terdaftar_peserta",
   "mengajar.siapa.kosong": "mengajar.siapa.kosong_peserta",
   "mengajar.bukti.siapa": "mengajar.bukti.siapa_peserta",
+  // S3a: the one sentence of «Lihat bukti» and «Langkah berikutnya» that counts the class's people (the journeys' RB1-C2: a participant is never called «murid»)
+  "mengajar.bukti.intro": "mengajar.bukti.intro_peserta",
 } as const satisfies Record<string, HleEvent>;
 
 /**

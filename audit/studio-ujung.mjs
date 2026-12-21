@@ -467,7 +467,7 @@ await step("U10", "the Guru gives the chapter to her class on Siapkan («✓ Dis
   await pilihPintu(g, "MENGAJAR");
   await g.goto(`${APP}/mengajar/${KELAS}/siapkan`, { waitUntil: "networkidle" });
   await tutupTur(g);
-  const row = g.locator("a.pin-row").filter({ hasText: "disusun guru" }).first();
+  const row = g.locator("a.pin-baris-tautan").filter({ hasText: "disusun guru" }).first();
   if (!harus(rec, (await row.count()) > 0, "Siapkan offers the chapter")) return;
   await row.click();
   await g.waitForLoadState("networkidle");

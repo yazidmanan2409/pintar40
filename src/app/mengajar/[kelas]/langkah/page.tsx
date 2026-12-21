@@ -2,6 +2,7 @@ import Link from "next/link";
 import { t, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as ajar from "@/lib/pengajar";
+import { kataAnggota } from "@/lib/mengajar";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
@@ -73,7 +74,7 @@ export default async function Langkah({ params }: { params: Promise<{ kelas: str
   kartu.push({
     key: "fb",
     judul: s("mengajar.aksi.bukti"),
-    sebab: s("mengajar.bukti.intro"),
+    sebab: s(kataAnggota("mengajar.bukti.intro", ctx.ini.jenis)),
     href: `/mengajar/${id}/bukti`,
     utama: false,
   });

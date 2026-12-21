@@ -369,7 +369,7 @@ await step("T10", `the Guru gives it to «${KELAS}» on Siapkan («✓ Disediaka
   await closeTour(G);
   await G.goto(`${APP}/mengajar/${S.kelas}/siapkan`, { waitUntil: "networkidle", timeout: SLOW });
   await closeTour(G);
-  const row = G.locator("a.pin-row").filter({ hasText: JUDUL }).first();
+  const row = G.locator("a.pin-baris-tautan").filter({ hasText: JUDUL }).first();
   if (!harus(rec, (await row.count()) > 0, "Siapkan offers the chapter")) return;
   await row.click();
   await G.waitForLoadState("networkidle");

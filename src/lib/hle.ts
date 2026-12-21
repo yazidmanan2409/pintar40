@@ -2743,6 +2743,7 @@ export type HleEvent =
   | "mengajar.bukti.eyebrow"
   | "mengajar.bukti.judul"
   | "mengajar.bukti.intro"
+  | "mengajar.bukti.intro_peserta"
   | "mengajar.bukti.keadaan"
   | "mengajar.bukti.kumpul"
   | "mengajar.bukti.jendela"
@@ -8478,6 +8479,7 @@ const table: Table = {
   "mengajar.bukti.eyebrow": { default: "Bukti", en: "Evidence" },
   "mengajar.bukti.judul": { default: "Apa yang sudah bisa disimpulkan", en: "What can be concluded so far" },
   "mengajar.bukti.intro": { default: "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun. Untuk kelas Anda, PINTAR menunjukkan berapa murid yang sudah ada dan berapa yang diperlukan.", en: "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet. For your class, PINTAR shows how many students there are so far and how many are needed." },
+  "mengajar.bukti.intro_peserta": { default: "Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun. Untuk kelas Anda, PINTAR menunjukkan berapa peserta yang sudah ada dan berapa yang diperlukan.", en: "Not enough evidence to say yet is not a poor result. It means PINTAR may not conclude anything yet. For your class, PINTAR shows how many participants there are so far and how many are needed." },
   "mengajar.bukti.keadaan": { default: "Keadaan hari ini", en: "Where things stand today" },
   "mengajar.bukti.kumpul": { default: "Mengumpulkan", en: "Submitted" },
   "mengajar.bukti.jendela": { default: "Jendela", en: "Window" },

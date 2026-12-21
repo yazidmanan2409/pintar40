@@ -10160,6 +10160,16 @@
       "proves": "AR-79 S3a (Bob's condition on the restated R3-A2-01), selftest/s3a-blok.test.ts reads the source file src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx and renders the real section primitive (src/components/blok/Bagian.tsx, compiled and run in a child process) with the very props the page passes for Rincian nilai: an h2 of class pin-bagian-judul, which is the class src/app/globals.css sizes as a section heading in ink-1 and does not set as an eyebrow, so the check of the primitive's rule guards this page; plants: a level-3 section and a heading that lost its class are each red."
     },
     {
+      "id": "S3A-U13",
+      "runner": "app",
+      "proves": "AR-79 S3a (the journeys' finding RB1-C2 on the frozen sha), selftest/s3a-pd.test.ts, in the running app, on a professional-learning class (ID and EN, the streamed rendered page): the class page, Lihat bukti and Langkah berikutnya say peserta and participants and never murid and students; plants: the learner noun is flagged and the participant noun is not."
+    },
+    {
+      "id": "S3A-U14",
+      "runner": "static",
+      "proves": "AR-79 S3a (the journeys' finding U10 on the frozen sha), selftest/s3a-pd.test.ts reads the source file of the Siapkan page and renders the real row-link primitive (src/components/blok/BarisTautan.tsx, compiled and run in a child process) with the very address the page builds for an offered release: an anchor of class pin-baris-tautan to the Siapkan address with the terbitan parameter that carries the row's text, so the product still offers the chapter with the same control and words; the held row is unchanged; plant: a row with no route draws no anchor."
+    },
+    {
       "id": "S2B-J01",
       "runner": "app",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 9 and J01), selftest/s2b-rute.test.ts, in the running app as the Siklus head of department, on both routes (the class report entry /edukator/ringkasan?kelas=<id>, which the leader's class card links to, and /pimpinan/<id>): a class of the SAME school outside her scope (a synthetic class under another department, created by the test), another school's class (two schools), a class that does not exist, a malformed id and an empty id give the same status code (never a server error), the same page text and the same headers that name the page."
