@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3b delta read @ f144415c5 | Not a PASS or FINAL: key on the two mounts answers the success case (by reading); the repeated refusal on the revoke form is unsettled; add a restore check there; journeys run owed | [S3B-DELTA-READ-f144415c.md](S3B-DELTA-READ-f144415c.md) |
 | 2026-12-21 | S3b delta read @ 007a835b3 | Not a PASS or FINAL: the blocker fix is not in yet; **my key ruling missed the repeated refusal** (amended); add a second-refusal restore check; red-first run still owed | [S3B-DELTA-READ-007a835b.md](S3B-DELTA-READ-007a835b.md) |
 | 2026-12-21 | Unit spec: a refused «Mulai» is said, never an error page | **Spec** (not walked): the screen asks `may_start_assessment` for the reason; closed list; suspended never named; no migration; size S; one stated limit (LATER); accepted by the Chief Architect, subject to the builder's challenge | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
 | 2026-12-21 | «Mulai» error page: verdict against approved 4.1 criteria | **BREACH** (Low): AR-E «a refusal at press time is shown by name»; fix before closure; intermittent A2B-SP2 kept apart, cause unknown | [START-REFUSAL-500-VERDICT.md](START-REFUSAL-500-VERDICT.md) |
