@@ -8,7 +8,7 @@ One plain paragraph directly under the title; no role, no live region; the bar o
 
 | State (the reading) | Key | ID | EN |
 |---|---|---|---|
-| none assigned | `mengajar.kelas.kepala.tanpa_penugasan` | Belum ada asesmen di kelas ini. | There is no assessment in this class yet. |
+| none assigned | `mengajar.kelas.kepala.tanpa_penugasan` | Belum ada asesmen di kelas ini. | This class has no assessment yet. |
 | assigned, not yet open | `...dijadwalkan` ({tanggal}) | Asesmen sudah dijadwalkan; dibuka {tanggal}. | An assessment is scheduled; it opens {tanggal}. |
 | open, nobody submitted (submitted = 0, students > 0) | `...dibuka.tak_seorang` | Asesmen sedang dibuka; belum ada murid yang mengumpulkan. | An assessment is open; no student has submitted yet. |
 | open, some (0 < submitted < students) | `...dibuka.sebagian` ({n} not submitted = `f1.belum`, {m} students) | Asesmen sedang dibuka. Belum mengumpulkan: {n} dari {m} murid. | An assessment is open. Students who have not submitted: {n} of {m}. |

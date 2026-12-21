@@ -3,7 +3,7 @@
  "kunci": {
   "mengajar.kelas.kepala.tanpa_penugasan": [
    "Belum ada asesmen di kelas ini.",
-   "There is no assessment in this class yet."
+   "This class has no assessment yet."
   ],
   "mengajar.kelas.kepala.dijadwalkan": [
    "Asesmen sudah dijadwalkan; dibuka {tanggal}.",
