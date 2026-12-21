@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
+import { muat } from "./d1-primitif.test";
 
 const baca = (root: string, rel: string) => readFileSync(join(root, rel), "utf8");
 const tolak = (c: Checks, kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
@@ -55,6 +56,31 @@ export function periksaCincinPita(css: string, komposisi: string): string[] {
 }
 
 export const s3aBlokTests: SelfTest[] = [
+  {
+    // Bob's condition on R3-A2-01 (restated): the check of the primitive's CSS must guard THIS page, not the primitive in isolation
+    id: "S3A-U12", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const hal = baca(repoRoot, "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx"), globals = baca(repoRoot, "src/app/globals.css");
+      // the page passes «Rincian nilai» as the title of a level-2 Bagian with the id the anchors use
+      const props = /<Bagian id="(pin-cepat-rincian)" tingkat=\{(\d)\}[^>]*judul=\{<>\{s\("mengajar\.cepat\.hasil\.rincian"\)\}<\/>\}>/.exec(hal);
+      if (!c.expect(props !== null, "the Uji Cepat result page does not draw «Rincian nilai» as the title of a Bagian")) return c.verdict("");
+      // the REAL primitive, compiled and rendered in a child process with exactly those props: an h2 carrying the id and the class the stylesheet's rule names
+      const render = muat(repoRoot, {}, "src/components/blok/Bagian.tsx");
+      const html = render({ id: props![1]!, tingkat: Number(props![2]), judul: "Rincian nilai" }, "");
+      const kelasJudul = /<h2 id="pin-cepat-rincian"[^>]*class="([^"]*)"[^>]*>Rincian nilai<\/h2>/.exec(html)?.[1] ?? /<h2[^>]*class="([^"]*)"[^>]*id="pin-cepat-rincian"[^>]*>Rincian nilai<\/h2>/.exec(html)?.[1] ?? "";
+      c.expect(/\bpin-bagian-judul\b/.test(kelasJudul), `the page's «Rincian nilai» renders as «${html.slice(0, 160)}», not an h2 of class pin-bagian-judul`);
+      // and that class is the one the stylesheet sizes as a section heading and does not set as an eyebrow
+      const aturan = /\n\.pin-bagian-judul \{([^}]*)\}/.exec(globals)?.[1] ?? "";
+      c.expect(/font-size: var\(--type-section\)/.test(aturan) && /color: var\(--ink-1\)/.test(aturan) && !/text-transform: uppercase/.test(aturan), `.pin-bagian-judul is not a section heading: ${aturan}`);
+      // plants: the page asks for a level-3 section (an h3), and a primitive whose heading lost its class
+      const h3 = render({ id: "pin-cepat-rincian", tingkat: 3, judul: "Rincian nilai" }, "");
+      c.expect(!/<h2/.test(h3), "plant not caught: a level-3 section still renders an h2");
+      const tanpaKelas = muat(repoRoot, { primitif: (src) => { const y = src.replace('className="pin-bagian-judul"', ""); if (y === src) throw new Error("PLANT_MISSED"); return y; } }, "src/components/blok/Bagian.tsx")({ id: "pin-cepat-rincian", tingkat: 2, judul: "Rincian nilai" }, "");
+      c.expect(!/\bpin-bagian-judul\b/.test(tanpaKelas), "plant not caught: the heading without its class still carries it");
+      return c.verdict("the real section primitive (src/components/blok/Bagian.tsx, compiled and run in a child process) rendered with the very props the Uji Cepat result page passes for «Rincian nilai» (the id pin-cepat-rincian, level 2) gives an h2 of class pin-bagian-judul, and that class is the one src/app/globals.css sizes as a section heading in ink-1 and does not set as an eyebrow: so R3-A2-01's check of the primitive's rule guards this page; plants: a level-3 section and a heading that lost its class are each red");
+    },
+  },
   {
     id: "S3A-U04", requires: [],
     run: async ({ repoRoot }) => {

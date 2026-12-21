@@ -3496,7 +3496,6 @@ select:not([multiple]):not([size]) {
 /* A2 K4: the class figure's base is read with the figure, at body size in ink-1 (the shared meta line stays elsewhere) */
 .pin-cepat-kelas .pin-mm { font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--ink-1); }
 /* A2 K6: «Rincian nilai» is the page's section heading, not the section eyebrow */
-.pin-sec > h2.pin-cepat-rincian-judul { font-size: var(--t-section); line-height: var(--t-section-lh); letter-spacing: var(--t-section-ls); text-transform: none; color: var(--ink-1); }
 .pin-cepat-tanpa { color: var(--ink-3); }
 
 /* ───────────────────────────── W1.14 / W3.18 · Studio's pages on the v3 primitives (Batch 3; Daisy, 08-migration:
