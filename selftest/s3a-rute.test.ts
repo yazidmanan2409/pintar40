@@ -49,7 +49,7 @@ export async function ambilHalaman(k: Komputer, path: string, locale: "id" | "en
   const kepala = ["content-type", "cache-control", "location"].map((h) => `${h}=${mask(r.headers.get(h) ?? "")}`).join(";");
   const penuh = tersusun(body).replace(/<script\b[\s\S]*?<\/script>/g, "");
   // the class switcher and the waiting list are the READER'S own (the classes they teach, what waits on them), so a person with one grant and a person with several differ there by design
-  const sendiri = (h: string) => h.replace(/<div class="pin-switch"[\s\S]*?<\/div>/g, "").replace(/<section class="pin-sec pin-noprint" data-menunggu-anda[\s\S]*?<\/section>/g, "");
+  const sendiri = (h: string) => h.replace(/<div class="pin-switch"[\s\S]*?<\/div>/g, "").replace(/<section class="pin-sec pin-noprint" data-menunggu-anda[\s\S]*?<\/section>/g, "").replace(/<p class="pin-empty" data-menunggu-kosong[^>]*>[\s\S]*?<\/p>/g, "");
   const isi = /<main\b[\s\S]*?<\/main>/.exec(sendiri(penuh))?.[0] ?? sendiri(penuh);
   return { status: r.status, kepala, teks: mask(teks(penuh)).replace(/\s+/g, " ").trim(), isi: mask(teks(isi)).replace(/\s+/g, " ").trim() };
 }
@@ -72,7 +72,7 @@ export function periksaPengajar(rute: string, nama: string, a: Jawaban, ref: Jaw
   if (perluNama && !a.isi.includes(namaKelas)) m.push(`route: S3A-U05: ${rute}: ${nama}: the page does not name the class`);
   if (ref && a.isi !== ref.isi) {
     let i = 0; while (i < a.isi.length && a.isi[i] === ref.isi[i]) i++;
-    m.push(`route: S3A-U05: ${rute}: ${nama}: another main content than the class's educator gets, from character ${i}: «${a.isi.slice(Math.max(0, i - 30), i + 80)}» against «${ref.isi.slice(Math.max(0, i - 30), i + 80)}»`);
+    m.push(`route: S3A-U05: ${rute}: ${nama}: another main content than the class's educator gets, from character ${i}: «${a.isi.slice(Math.max(0, i - 120), i + 260)}» against «${ref.isi.slice(Math.max(0, i - 120), i + 260)}»`);
   }
   return m;
 }
