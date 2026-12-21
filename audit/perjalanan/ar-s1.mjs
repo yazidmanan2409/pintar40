@@ -1574,7 +1574,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     // the bar, probed: the two custom properties set on the live element (a PROBE, not a result): full, half, empty, and a count above the total
     if (!SERT) { await keluar(j).catch(() => {}); await masuk(j, "w5.murid", tunggu);
     await j.langkah("S3B-PROBE", "bar probe: --benar/--total set on the live element", async ({ foto, data }) => {
-      await ke("/belajar"); const t = (await tugasDari())[0]; if (t) await ke(t + "/hasil");
+      await ke("/belajar"); await j.page.waitForTimeout(600); const t = (await tugasDari())[0]; data("tugas", { t: t ?? null, url: j.page.url() }); if (t) await ke(t + "/hasil");
       const r = await j.page.evaluate(() => { const sp = document.querySelector("[data-tally-batang] > span"), tr = document.querySelector("[data-tally-batang]"); if (!sp || !tr) return null; const out = []; for (const [b, tt] of [[2, 2], [1, 2], [0, 5], [7, 5], [3, 0]]) { sp.style.setProperty("--benar", String(b)); sp.style.setProperty("--total", String(tt)); out.push({ benar: b, total: tt, rasio: Math.round((sp.getBoundingClientRect().width / tr.getBoundingClientRect().width) * 1000) / 1000 }); } return out; });
       data("probe", r); const ok = !!r && r[0].rasio === 1 && r[1].rasio === 0.5 && r[2].rasio === 0 && r[3].rasio <= 1; P.nyatakan("S3B-PROBE", "bar by custom properties: 2/2, 1/2, 0/5, 7/5 (PROBE on the live element)", ok, { probe: r });
     }); }

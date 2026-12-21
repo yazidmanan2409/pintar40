@@ -61,7 +61,7 @@ begin
     'sekolah', 's3b.sekolah', 'kelas', null, 'tanpa_kelas', true, 'ta', 's3b.ta',
     'penulis', 's3b.guru', 'peninjau', 's3b.kaprodi', 'admin', 's3b.admin',
     'mapel', 'Matematika', 'jenjang', 'SD', 'tingkat', 'Pengembangan Guru', 'judul', 'Pola Bilangan PD',
-    'batas', 60, 'batas_alasan', 'Batas ketuntasan sekolah (dunia audit S3b)', 'batas_percobaan', 2,
+    'batas', 60, 'batas_alasan', 'Batas ketuntasan sekolah (dunia audit S3b)', 'batas_percobaan', 1,
     'pelajaran', jsonb_build_array(jsonb_build_object('judul', 'Pola yang bertambah tetap',
       'ringkas', 'Setiap suku bertambah dengan beda yang sama.', 'isi', E'## Beda yang sama\n\nPada 3, 6, 9, 12, bedanya 3.')),
     'salah_konsep', jsonb_build_array(jsonb_build_array('PD3B-KELIRU', 'Beda salah dihitung', 'Beda dihitung dari satu suku saja.',
