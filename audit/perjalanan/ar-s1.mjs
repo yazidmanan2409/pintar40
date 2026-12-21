@@ -1415,6 +1415,87 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       P.nyatakan("S2BM-BACA-LAYAR", "a lettered section announces «Bagian A» / «Section A»; readiness neutral and its sentence once; focus rings whole; no running animation under reduced motion", nyaring && kesiapan !== null && kesiapan.bg !== kesiapan.info_soft_token && kesiapan.kalimat_ganda.length === 0 && bocor.length === 0 && gerak.animasi === 0 && !(cincinSesi && cincinSesi.dipotong), { nyaring, huruf: huruf.slice(0, 5), kesiapan, ring_bocor: bocor.slice(0, 5), gerak, snap0: (snap[0] ?? "").slice(0, 300) });
     });
   }
+  if (BAGIAN === "s3a") {
+    // S3a walk: the teacher pages as the educator of every class state, then the readers (leader without grant, both roles), then the leader's class report
+    const GURU = { email: "siklus-guru@synthetic.pintar.test", password: "Sintetis-SiklusGuru-11!" };
+    const KADEP = { email: "siklus-kaprodi@synthetic.pintar.test", password: "Sintetis-SiklusKaprodi-22!" };
+    const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
+    const D3 = dunia();
+    const id3 = (k) => String(D3[k] ?? "").replace(/"/g, "");
+    const kelasSemua = baca("select n.id||'|'||n.name from public.org_nodes n join public.classes c on c.node_id = n.id join public.institutions i on i.id = n.institution_id where i.name = 'Sekolah Sintetis Siklus' order by n.name").split("\n").filter(Boolean).map((l) => l.split("|"));
+    const NAMA = new Map(kelasSemua.map(([a, b]) => [a, b]));
+    const KEADAAN = [["tanpa_tugas", "s3a.tanpa_tugas"], ["dijadwalkan", "s3a.dijadwalkan"], ["dibuka_belum", "s3a.dibuka_belum"], ["dibuka_semua", "s3a.dibuka_semua"], ["ditutup", "s3a.ditutup"], ["kosong", "s3a.kosong"], ["dua_peran", "s3a.dua_peran"]].map(([n, k]) => [n, id3(k)]).filter(([, v]) => v);
+    for (const [id, nama] of kelasSemua) if (!nama.startsWith("S3a ") && !KEADAAN.some(([, v]) => v === id)) KEADAAN.push([/profes|PD|pengembangan/i.test(nama) ? "pd" : "siklus_" + nama.replace(/\W+/g, "_").slice(0, 16), id]);
+    const ukur3 = async (alamat, bagianFoto) => {
+      await ke(alamat); await j.page.waitForTimeout(700);
+      const r = await j.page.evaluate(() => {
+        const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim();
+        const main = document.querySelector("main");
+        const posisi = (sel) => { const e = document.querySelector(sel); if (!e) return null; const all = [...document.querySelectorAll("main *")]; return all.indexOf(e); };
+        const kepala = [...document.querySelectorAll("[data-kepala]")];
+        const sKepala = kepala[0] ? [...document.querySelectorAll("main *")].indexOf(kepala[0]) : null;
+        const sMenunggu = posisi("[data-menunggu-anda]"); const sPemilih = posisi("[data-pemilih-kelas], .pin-pemilih-kelas, form[aria-label*='kelas' i]");
+        const baris = [...document.querySelectorAll("main a.pin-baris-tautan")].map((a) => { const sv = [...a.querySelectorAll("svg")].filter((v) => v.getBoundingClientRect().width > 0); const cv = sv[sv.length - 1]; return { teks: rapi(a.textContent).slice(0, 60), href: a.getAttribute("href"), h: Math.round(a.getBoundingClientRect().height), kanan: cv ? Math.round((a.getBoundingClientRect().right - cv.getBoundingClientRect().right) * 10) / 10 : null, aria: cv ? (cv.getAttribute("aria-hidden") ?? cv.closest("[aria-hidden]")?.getAttribute("aria-hidden")) : null, tenang: a.hasAttribute("data-aksi-tenang") ? a.getAttribute("data-aksi-tenang") : null }; });
+        const tally = [...document.querySelectorAll("[data-tally]")].map((e) => ({ aria_hidden: e.getAttribute("aria-hidden") ?? e.closest("[aria-hidden]")?.getAttribute("aria-hidden"), role: e.getAttribute("role") }));
+        const annot = document.querySelectorAll("[data-design-review],[data-review],[data-annot],[class*='design-review'],[class*='annot'],[class^='catatan'],[class*=' catatan']").length + [...document.querySelectorAll(".tag")].filter((e) => /^\s*Baru\s*$/i.test(e.textContent ?? "")).length;
+        return { url: location.pathname + location.search, h1: rapi(document.querySelector("h1")?.textContent), kepala: kepala.map((e) => rapi(e.textContent)), kepala_n: kepala.length, urutan: { kepala: sKepala, menunggu: sMenunggu, pemilih: sPemilih }, aksi_utama: [...document.querySelectorAll("[data-aksi-utama]")].map((e) => ({ v: e.getAttribute("data-aksi-utama"), teks: rapi(e.textContent).slice(0, 40), href: e.getAttribute("href") })), aksi_tenang: [...document.querySelectorAll("[data-aksi-tenang]")].map((e) => ({ v: e.getAttribute("data-aksi-tenang"), teks: rapi(e.textContent).slice(0, 40), href: e.getAttribute("href") })), tombol_pin_btn: document.querySelectorAll("main .pin-btn, main a.pin-btn").length, tally, progress: document.querySelectorAll("[role=progressbar],progress").length, bagian: [...document.querySelectorAll("section.pin-bagian")].map((sec) => { const h = sec.querySelector("h2,h3"); return (h?.tagName ?? "-") + ":" + rapi(h?.textContent).slice(0, 40); }), baris, annotasi: annot, h_scroll: document.documentElement.scrollWidth > window.innerWidth, pita: [...document.querySelectorAll("[data-pita]")].map((e) => ({ p: e.getAttribute("data-pita"), garis: getComputedStyle(e).outlineStyle + " " + getComputedStyle(e).outlineWidth + " | " + getComputedStyle(e).boxShadow.slice(0, 40) })), teks: rapi(main?.innerText).slice(0, 1400), judul_aksi_lama: rapi([...document.querySelectorAll("main .pin-btn")].map((b) => b.textContent).join(" | ")).slice(0, 200) };
+      });
+      if (bagianFoto) await bagianFoto(r);
+      await j.page.emulateMedia({ media: "print" }); await j.page.waitForTimeout(150);
+      r.cetak_kepala = await j.page.evaluate(() => [...document.querySelectorAll("[data-kepala]")].filter((e) => e.getBoundingClientRect().height > 0).length);
+      await j.page.emulateMedia({ media: "screen" });
+      return r;
+    };
+    await keluar(j).catch(() => {}); await masukEmail(j, GURU, "pribadi"); await lewatiTur(j).catch(() => {});
+    await j.langkah("S3A-RUMAH", "the Mengajar home as the educator", async ({ foto, data }) => { const r = await ukur3("/mengajar"); data("rumah", r); await foto("s3a-rumah"); P.nyatakan("S3A-RUMAH", "home drawn (sections " + r.bagian.length + ", row-links " + r.baris.length + ")", r.bagian.length > 0 && !r.h_scroll && r.annotasi === 0, { bagian: r.bagian, baris: r.baris.length, h_scroll: r.h_scroll }); });
+    for (const [kead, idk] of KEADAAN) {
+      await j.langkah("S3A-KELAS-" + kead, "the class page as the educator, state " + kead + " (" + (NAMA.get(idk) ?? "") + ")", async ({ foto, data }) => {
+        if (kead === "dua_peran") { P.nyatakan("S3A-KELAS-" + kead, "walked as the both-roles reader below", true, {}); return; }
+        const r = await ukur3("/mengajar/" + idk); data("kelas", r); await foto("s3a-" + kead);
+        const utama = r.aksi_utama.length, urutanOk = r.urutan.kepala !== null && (r.urutan.menunggu === null || r.urutan.menunggu < 0 || r.urutan.kepala < r.urutan.menunggu) && (r.urutan.pemilih === null || r.urutan.pemilih < 0 || r.urutan.kepala < r.urutan.pemilih);
+        const sebabKosong = kead === "pd" ? r.kepala_n === 0 : r.kepala_n === 1;
+        P.nyatakan("S3A-KELAS-" + kead, "headline once and first (" + r.kepala_n + "), one primary (" + utama + "), tally aria-hidden, no overflow, no annotation", sebabKosong && (kead === "pd" || urutanOk) && utama === 1 && r.tally.every((t) => t.aria_hidden === "true" && !t.role) && r.progress === 0 && !r.h_scroll && r.annotasi === 0 && r.baris.every((b) => b.h >= 44 && b.aria === "true"), { kepala: r.kepala, utama: r.aksi_utama, tenang: r.aksi_tenang.map((x) => x.v), tally: r.tally, urutan: r.urutan, baris_pendek: r.baris.filter((b) => b.h < 44).map((b) => b.teks), pita: r.pita.slice(0, 3), lama: r.judul_aksi_lama });
+      });
+    }
+    const subhalaman = ["siapkan", "uji-cepat", "uji-cepat/hasil", "siapa", "ulang", "umpan-balik", "langkah", "soal", "bukti"];
+    const klsPatokan = KEADAAN.find(([k]) => k.startsWith("siklus_"))?.[1] ?? KEADAAN[0][1];
+    for (const [kead, idk] of [["siklus", klsPatokan], ["dibuka_semua", id3("s3a.dibuka_semua")], ["kosong", id3("s3a.kosong")]].filter(([, v]) => v)) {
+      await j.langkah("S3A-SUB-" + kead, "the sub-pages as the educator of " + kead, async ({ data }) => {
+        const out = [];
+        for (const sub of subhalaman) { const r = await ukur3("/mengajar/" + idk + "/" + sub); out.push({ sub, url: r.url, h1: r.h1, bagian: r.bagian, baris: r.baris.map((b) => ({ h: b.h, kanan: b.kanan, aria: b.aria })), pin_btn: r.tombol_pin_btn, annotasi: r.annotasi, h_scroll: r.h_scroll, teks: r.teks.slice(0, 500) }); }
+        await ke("/mengajar/" + idk + "/siapa"); const orang = await j.page.evaluate(() => [...document.querySelectorAll("a[href*='/murid/']")].map((a) => a.getAttribute("href"))[0] ?? null);
+        if (orang) { const r = await ukur3(orang); out.push({ sub: "murid", url: r.url, h1: r.h1, bagian: r.bagian, baris: r.baris.length, pin_btn: r.tombol_pin_btn, annotasi: r.annotasi, h_scroll: r.h_scroll, teks: r.teks.slice(0, 500) }); }
+        data("sub", out);
+        P.nyatakan("S3A-SUB-" + kead, "twelve-route pages drawn, no overflow, no annotation, row-links 44 px", out.every((o) => !o.h_scroll && o.annotasi === 0 && (Array.isArray(o.baris) ? o.baris.every((b) => b.h >= 44 && b.aria === "true") : true)), { halaman: out.map((o) => ({ sub: o.sub, h1: o.h1, bagian: o.bagian?.length, scroll: o.h_scroll })) });
+      });
+    }
+    // readers
+    const tanpaId = (t) => t.replace(UUID, "<id>");
+    const dapat = async (alamat) => { const r = await j.page.context().request.get(APP + alamat, { maxRedirects: 0 }); const b = await r.text(); const lokasi = r.headers()["location"] ?? null; return { status: r.status(), lokasi: lokasi ? tanpaId(lokasi) : null, badan: tanpaId(b).replace(/<script[\s\S]*?<\/script>/g, "").replace(/\s+/g, " ").slice(0, 600) }; };
+    await keluar(j).catch(() => {}); await masukEmail(j, KADEP, "pribadi"); await lewatiTur(j).catch(() => {});
+    await j.langkah("S3A-PEMBACA-KADEP", "a head of department WITHOUT the educator grant asks for a class page and its bukti: the answer equals the answer for a nonexistent id", async ({ data }) => {
+      const kelas = klsPatokan; const tiada = "00000000-0000-4000-8000-000000000001"; const hasil = {};
+      for (const sub of ["", "/bukti"]) { hasil["kelas" + sub] = await dapat("/mengajar/" + kelas + sub); hasil["tiada" + sub] = await dapat("/mengajar/" + tiada + sub); }
+      data("hasil", hasil);
+      const sama = (a, b) => a.status === b.status && a.lokasi === b.lokasi && a.badan === b.badan;
+      P.nyatakan("S3A-PEMBACA-KADEP", "no-grant leader: class and nonexistent id give the same answer on the class page and on bukti", sama(hasil["kelas"], hasil["tiada"]) && sama(hasil["kelas/bukti"], hasil["tiada/bukti"]), { status: Object.fromEntries(Object.entries(hasil).map(([k, v]) => [k, v.status + " " + (v.lokasi ?? "")])) });
+    });
+    await j.langkah("S3A-PEMBACA-DUA", "a holder of both roles on S3a Dua peran: Mengelola context gives the 307 to the Mengajar chooser; Mengajar context gives the educator view", async ({ foto, data }) => {
+      const kelas = id3("s3a.dua_peran"); const mengelola = await dapat("/mengajar/" + kelas); const bukti = await dapat("/mengajar/" + kelas + "/bukti");
+      data("mengelola", mengelola); data("mengelola_bukti", bukti);
+      await ke("/?untuk=MENGAJAR&alasan=lain&lanjut=" + encodeURIComponent("/mengajar/" + kelas)); await j.page.waitForTimeout(800);
+      const sesudah = await j.page.evaluate(() => ({ url: location.pathname + location.search, h1: (document.querySelector("h1")?.textContent ?? "").trim(), kepala: document.querySelectorAll("[data-kepala]").length }));
+      data("setelah_pilih", sesudah); await foto("s3a-dua-peran");
+      const r = await ukur3("/mengajar/" + kelas).catch(() => null); data("mengajar_konteks", r ? { url: r.url, h1: r.h1, kepala: r.kepala_n } : null);
+      P.nyatakan("S3A-PEMBACA-DUA", "Mengelola context: 307 to the Mengajar chooser, no data; then the page is walked", mengelola.status === 307 && /untuk=MENGAJAR/.test(mengelola.lokasi ?? "") && bukti.status === 307, { mengelola: mengelola.status + " " + mengelola.lokasi, bukti: bukti.status, setelah_pilih: sesudah, mengajar_konteks: r ? { url: r.url, kepala: r.kepala_n, h1: r.h1 } : null });
+    });
+    await j.langkah("S3A-LAPORAN-PEMIMPIN", "the leader's class report through dari=pimpinan keeps the phrase alone: no headline, primary, quiet link or tally of the teacher's page", async ({ data }) => {
+      const out = [];
+      for (const [kead, idk] of [["siklus", klsPatokan], ["dibuka_semua", id3("s3a.dibuka_semua")]].filter(([, v]) => v)) { const r = await ukur3("/edukator/ringkasan?kelas=" + idk + "&dari=pimpinan"); out.push({ kead, url: r.url, h1: r.h1, kepala: r.kepala_n, utama: r.aksi_utama.length, tenang: r.aksi_tenang.length, tally: r.tally.length, pita: r.pita.slice(0, 3), teks: r.teks.slice(0, 400) }); }
+      data("laporan", out);
+      P.nyatakan("S3A-LAPORAN-PEMIMPIN", "leader's class report has no teacher blocks", out.length > 0 && out.every((o) => o.kepala === 0 && o.utama === 0 && o.tenang === 0 && o.tally === 0), { laporan: out.map((o) => ({ kead: o.kead, kepala: o.kepala, utama: o.utama, tenang: o.tenang, tally: o.tally, pita: o.pita })) });
+    });
+  }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };
     const kk = (n) => { const v = D[n]; const o = typeof v === "string" ? JSON.parse(v) : (v ?? {}); return o.kursus; };
