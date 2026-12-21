@@ -1,0 +1,3 @@
+# S3a specification · one-line amendment · FINAL carries to 865b5eba
+
+Unit @ sha: docs/post-4.1/S3A-SPEC.md on claude/s3a-spec @ 865b5eba3712906cf76034b64c28f1d060c6da31, one commit on my FINAL 429e152e, one line (row 6 / U07: school zones). Checked against main: the school's zone is database-checked to Asia/Jakarta, Asia/Makassar and Asia/Jayapura (migration 20270112195000, check constraint) and `zonaSah` reads anything else as Jakarta, so «all three zones plus one outside value» is the right capture and no daylight-saving fixture school can exist. Verdict: spec content **FINAL** at 865b5eba (the earlier FINAL lapsed by the head move and is re-given on this one line).

@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-21 | S3a spec amendment @ 865b5eba | spec content **FINAL** (zones line) | [S3A-SPEC-AMENDMENT-865b5eba.md](S3A-SPEC-AMENDMENT-865b5eba.md) |
+| 2026-12-21 | Teacher per-question page on certifying sitting | reading for the owner: keep, LATER | [S3A-CERTIFYING-QUESTION-READ-NOTE.md](S3A-CERTIFYING-QUESTION-READ-NOTE.md) |
 | 2026-12-21 | PR #138 settings inventory (rebuilt) @ 05629c2c | confidentiality **PASS** (ci 50693539977 success 23:59:35Z 19/19; one line differs from #110) | [PR138-SETTINGS-INVENTORY-REBUILT-CONFIDENTIALITY-05629c2c.md](PR138-SETTINGS-INVENTORY-REBUILT-CONFIDENTIALITY-05629c2c.md) |
 | 2026-12-20 | S3a spec @ 429e152e | **FINAL** (spec content) | [S3A-SPEC-FINAL-429e152e.md](S3A-SPEC-FINAL-429e152e.md) |
 | 2026-12-20 | PR #137 mailbox wording (rebuilt) @ 6a749bef | confidentiality **PASS** (ci 50686376814 success 22:59:04Z 19/19; blobs identical to #111 @ 061e038bb) | [PR137-MAILBOX-WORDING-REBUILT-CONFIDENTIALITY-6a749bef.md](PR137-MAILBOX-WORDING-REBUILT-CONFIDENTIALITY-6a749bef.md) |
