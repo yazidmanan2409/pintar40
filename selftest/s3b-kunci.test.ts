@@ -39,7 +39,7 @@ export function periksaKunciS3b(ambil: (k: string, locale: "id" | "en", tahap?: 
   for (const [k, id, en] of HARAPAN_S3B) {
     if (ambil(k, "id") !== id) m.push(`keys: S3B-U09: ${k} (ID) is «${ambil(k, "id")}», Daisy's is «${id}»`);
     if (ambil(k, "en") !== en) m.push(`keys: S3B-U09: ${k} (EN) is «${ambil(k, "en")}», Daisy's is «${en}»`);
-    if (/\bmurid\b|\bkelas\b|\bkamu\b|\bstudents?\b|\bclass\b/i.test(`${id} ${en}`) && !k.endsWith("_peserta")) m.push(`keys: S3B-U09: ${k}: a standard row names «murid», «kelas» or «kamu»`);
+    if (/\bmurid\b|\bkelas\b|\bkamu\b|\bstudents?\b|\bclass\b/i.test(`${ambil(k, "id")} ${ambil(k, "en")}`) && !k.endsWith("_peserta")) m.push(`keys: S3B-U09: ${k}: a standard row names «murid», «kelas» or «kamu»`);
   }
   for (const [k, id, en] of HARAPAN_SD_S3B) {
     if (ambil(k, "id", "SD") !== id) m.push(`keys: S3B-U09: ${k} (ID, primary school) is «${ambil(k, "id", "SD")}», Daisy's is «${id}»`);
