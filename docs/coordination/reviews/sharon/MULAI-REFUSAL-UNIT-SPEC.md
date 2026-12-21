@@ -47,6 +47,8 @@ Where a page's own wrapper draws or redirects before `PermukaanAsesmen` (for exa
 ## Stated limit (not in this unit)
 Some refusals are not `may_start_assessment`'s: a quick assessment whose material was withdrawn or is no longer shared, exposed content (PR050), a session that is not the controlling one (PR170). They stay on the error page with its reference code. The first is one the database offers and then refuses; closing it belongs in `may_start_assessment`, which is a migration and changes when «Mulai» is offered. **LATER**, size S, post-4.1 list, one line; owner: the Chief Architect to place.
 
+**Placed by the Chief Architect (21 Dec 23:10Z): LATER, size S.** It stays part of the same criterion, so **the unit's PR and the closure record say plainly that the breach is closed for every reason `may_start_assessment` gives, and NOT for the three refusals it does not give** (withdrawn or unshared material in a quick assessment, exposed content, a non-controlling session). The intermittent A2B-SP2 failure is not explained or closed by this unit.
+
 ## Out
 No migration. No other button. No change to when «Mulai» is offered. No change to `pesanTertutup`.
 
