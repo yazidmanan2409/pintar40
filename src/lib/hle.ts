@@ -953,8 +953,6 @@ export type HleEvent =
   | "hasil.tepat_dari.catatan"
   | "hasil.target.belum_arti_peserta"
   | "hasil.ulang_boleh_peserta"
-  | "hasilbelajar.berikutnya_baca_lagi_peserta"
-  | "hasilbelajar.berikutnya_ulang_peserta"
   | "hasil.target.belum_gerbang_peserta"
   | "siklus.habis.belum_isi_peserta"
   | "siklus.habis.belum_beranda_peserta"
@@ -5134,8 +5132,6 @@ const table: Table = {
   "hasil.tepat_dari.catatan": { default: "Kesempatan ke-{n}. Ini jumlah keseluruhan, bukan hasil tiap soal.", en: "Attempt {n}. This is the overall number, not the result of each question." },
   "hasil.target.belum_arti_peserta": { default: "Bab ini sudah selesai dikerjakan, tetapi penguasaannya masih di bawah target. Pelajari lagi bagian di bawah ini, lalu tanyakan kepada fasilitator langkah berikutnya.", en: "This chapter is finished, but its mastery is still below the target. Review the parts below, then ask the facilitator what comes next." },
   "hasil.ulang_boleh_peserta": { default: "Uji Penguasaan ini belum dapat dikerjakan lagi.", en: "This Mastery Check can't be taken again yet." },
-  "hasilbelajar.berikutnya_baca_lagi_peserta": { default: "Baca lagi bagian yang ditandai «baca lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.", en: "Read again the parts marked «read again» ({daftar}), then ask your facilitator for the next step." },
-  "hasilbelajar.berikutnya_ulang_peserta": { default: "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.", en: "Study again the parts marked «study again» ({daftar}), then ask your facilitator for the next step." },
   "hasil.target.belum_gerbang_peserta": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada fasilitator Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your facilitator about the next step." },
   "siklus.habis.belum_isi_peserta": { default: "Belum ada kesempatan tambahan untuk Uji Penguasaan ini.", en: "There is no extra attempt for this Mastery Check yet." },
   "siklus.habis.belum_beranda_peserta": { default: "Hasil tiap bab tertulis di bawah. Belum ada kesempatan tambahan untuk Uji Penguasaan.", en: "Each chapter's result is shown below. There is no extra attempt for the Mastery Check yet." },
