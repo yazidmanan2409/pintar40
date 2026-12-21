@@ -48,8 +48,10 @@ begin
   values (inst, 'Bahan Ajar Sintetis Dunia Audit — ' || (spec ->> 'judul'), 'PINTAR (sintetis)', null,
           'Konten dunia audit ruling 79. Bukan terbitan nyata.') returning id into src;
   insert into public.source_versions (source_id, institution_id, version_label) values (src, inst, 'dunia-1') returning id into srcv;
-  insert into public.courses (institution_id, subject, stage, grade_label, title, author_person_id)
-  values (inst, spec ->> 'mapel', spec ->> 'jenjang', spec ->> 'tingkat', spec ->> 'judul', p_penulis) returning id into kursus;
+  -- spec.konteks (optional, default ACADEMIC): the course's learning_context is given at INSERT, as the product's own tests do (it freezes with the course)
+  insert into public.courses (institution_id, subject, stage, grade_label, title, author_person_id, learning_context)
+  values (inst, spec ->> 'mapel', spec ->> 'jenjang', spec ->> 'tingkat', spec ->> 'judul', p_penulis,
+          coalesce(spec ->> 'konteks', 'ACADEMIC')::public.learning_context) returning id into kursus;
   insert into public.modules (course_id, institution_id, ordinal, title, author_person_id)
   values (kursus, inst, 1, spec ->> 'judul', p_penulis) returning id into modul;
 

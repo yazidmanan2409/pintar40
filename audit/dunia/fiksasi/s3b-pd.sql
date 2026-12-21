@@ -8,8 +8,8 @@
 --   Bilangan PD»: its course, module, lesson, objectives, misconception, ITEMS and OPTIONS, the two assessment definitions; the
 --   approval, freeze and publish as the reviewer (siklus-kaprodi) and school admin (siklus-admin), the author being siklus-guru.
 --   Its questions are tagged items.cycle_role as the product's import tags them, so the Pemetaan Awal draws only PRE_TEST ones and
---   the Uji Penguasaan only POST_TEST ones: no overlap. The course is made PROFESSIONAL_DEVELOPMENT (its context is fixed once frozen)
---   by a trigger that exists only while the chapter is built, inside this one transaction. Nothing else is direct: no assignment, enrolment, role, node or sitting.
+--   the Uji Penguasaan only POST_TEST ones: no overlap. The course is INSERTED with learning_context PROFESSIONAL_DEVELOPMENT
+--   (dunia.bab's optional spec.konteks; the context freezes with the course, INV-04, and nothing is dropped or bypassed). Nothing else is direct: no assignment, enrolment, role, node or sitting.
 -- WHAT IS A PRODUCT FUNCTION, as siklus-admin (set local role authenticated, jwt claims as PostgREST sets them): set_school_pass_mark,
 --   create_bagian, create_tingkat, create_kelas, grant_role (siklus-guru EDUCATOR on the class), enrol_for_professional_learning
 --   (siklus-kaprodi, an existing staff person), assign_release (the published chapter to the class).
@@ -77,16 +77,9 @@ begin
       pg_temp.s3b_soal('POST_TEST', 'PD3B-1', 0.6, 'Beda pola 3, 11, 19, 27 adalah?', 'Kurangkan dua suku berurutan.', 'Suku kedua dikurangi suku pertama.', 1, array['8 ok', '9 ok', '7 ok', '6 ok']),
       pg_temp.s3b_soal('POST_TEST', 'PD3B-2', 0.7, 'Suku berikutnya dari 2, 9, 16 adalah?', 'Tambahkan bedanya.', 'Cari bedanya dahulu.', 3, array['24 ok', '25 ok', '23 ok', '22 ok'])),
     'simpan', 's3b.pd.bab');
-  -- the chapter is professional-learning material (BOB-43: material is given only to a place of its own learning_context), and a
-  -- course's context is fixed once it is frozen; dunia.bab makes ACADEMIC courses, so while it builds this one chapter a trigger
-  -- sets the context as the course is inserted, as create_course(.., 'PROFESSIONAL_DEVELOPMENT') would. Dropped again below.
-  create function dunia.s3b_kursus_pd() returns trigger language plpgsql as $f$
-  begin new.learning_context := 'PROFESSIONAL_DEVELOPMENT'; return new; end $f$;
-  create trigger s3b_kursus_pd before insert on public.courses for each row
-    when (new.title = 'Pola Bilangan PD') execute function dunia.s3b_kursus_pd();
-  c := dunia.bab(spec);
-  drop trigger s3b_kursus_pd on public.courses;
-  drop function dunia.s3b_kursus_pd();
+  -- the chapter is professional-learning material (BOB-43: material is given only to a place of its own learning_context): spec.konteks
+  -- makes dunia.bab insert the course with learning_context PROFESSIONAL_DEVELOPMENT, as the bob43 tests do. No trigger, nothing dropped.
+  c := dunia.bab(spec || jsonb_build_object('konteks', 'PROFESSIONAL_DEVELOPMENT'));
   rel := (c ->> 'rilis')::uuid; kursus := (c ->> 'kursus')::uuid;
 
   -- B. everything below is a product function, called as siklus-admin as PostgREST would (role authenticated, the token's claims)
