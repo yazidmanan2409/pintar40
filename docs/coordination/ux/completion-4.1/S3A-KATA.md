@@ -42,3 +42,6 @@ The tally `hasil.tepat_dari` and attempt line `hasil.tepat_dari.catatan` are the
 
 ## 5. Freeze
 Pre-check on each candidate sha (SAMA/BEDA against `alat/ars3a-harapan.json`); final pin after Z-UX's walk: every state in ID and EN at counts 1, 5 and 25, the PD class with no headline, a class with 0 students, a class with two open assessments, a leader reader of the same class report seeing none of it.
+
+## 6. Professional-learning class: «peserta» (RB1-C2, 21 Dec)
+A professional-learning class (`jenis PARTICIPANT`) says «peserta», never «murid». The nine headline keys are never drawn for it (the code returns no headline for `pd`), so they need no variant. `mengajar.bukti.intro` is drawn on its bukti page too, so it gets a variant: `mengajar.bukti.intro.peserta` (ID: …berapa peserta yang sudah ada dan berapa yang diperlukan.; EN: …how many participants there are so far and how many are needed.), drawn when `jenis === PARTICIPANT`. `tur.pg.6.isi` is the educator tour, not a class page, and stays «murid». The progress line for such a class is the existing `ketiadaan.jumlah.peserta`.
