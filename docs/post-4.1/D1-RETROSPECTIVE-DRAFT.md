@@ -77,7 +77,33 @@ Shared causes (Daisy's reading): rules found late (W214, the participant audienc
 
 ## 3. Baseline of time, repeated verification, rework, infrastructure delay and resource use
 
-Not yet gathered. Only what the records support, with unknowns marked unknown. Facts requested from each teammate (below).
+Only what the records support. **Wall-clock from a pull request's opening to its merge, not effort**: it includes waiting for reviews and for other units. From the API (pull request created and merged times, commit and file counts), 14 to 21 Dec 2026:
+
+| Unit | PR | Opened to merged (h, wall-clock) | Commits | Files | Lines added / removed |
+|---|---|---|---|---|---|
+| P1 | #81 | 1.7 | 1 | 8 | +403 / -7 |
+| W1 | #82 | 1.8 | 48 | 113 | +1665 / -523 |
+| F1 | #84 | 1.0 | 10 | 16 | +1519 / -25 |
+| H1 | #86 | 18.3 | 12 | 28 | +845 / -37 |
+| K1 | #88 | 1.5 | 24 | 38 | +1409 / -146 |
+| M1 | #89 | 1.1 | 6 | 13 | +559 / -21 |
+| CI-T1 | #90 | 1.2 | 2 | 1 | +1 / -1 |
+| CI-T2 | #91 | 0.9 | 4 | 14 | +500 / -38 |
+| S1 | #93 | 4.8 | 28 | 63 | +2110 / -316 |
+| L1 | #94 | 2.6 | 8 | 17 | +312 / -39 |
+| CI-T3 | #95 | 0.9 | 1 | 2 | +3 / -3 |
+| S2a | #105 | 4.3 | 39 | 61 | +1891 / -557 |
+| L2 | #107 | 6.6 | 4 | 9 | +313 / -14 |
+| guard unit | #109 | 7.4 | 10 | 16 | +825 / -6 |
+| D1 | #116 | 2.6 | 11 | 17 | +1208 / -16 |
+| D2 | #120 | 2.6 | 10 | 21 | +476 / -138 |
+| unit 19 | #127 | 3.4 | 5 | 9 | +233 / -5 |
+| S2b | #133 | 7.1 | 33 | 39 | +1523 / -293 |
+| S3a | #140 | 4.9 | 17 | 45 | +1474 / -158 |
+
+Reading, with limits: the median is about 4 hours, the longest is H1 at about 18 hours (it spanned a night and a long verification), and S2b (7 hours, 33 commits) and S3a (5 hours, 17 commits) are the two units built under the working agreement of 19 Dec. The commit count is a rough measure of rework within a unit (W1 had 48, S2a 39, S2b 33, S1 28, K1 24). Not measured: effort hours, review time per reviewer, test-suite minutes per run.
+
+**Repeated verification and infrastructure, as recorded:** a main CI run was cancelled by the selftest job's 30-minute limit at the K1 and M1 merges (tests ran, no re-run), and CI-T1 raised the limit to 45 minutes; a proof-reuse gate stopped all CI on one upstream error (14 Dec); a registry refusal hit every job before any test ran (17 Dec, classified before any re-run); a database concurrency test (A2A-L03) failed once in H1's first S2 run and not again; S3a's journeys ran twice (one real red, then green, no re-run used); the docs queue was rebuilt about nine times across 20 and 21 Dec because main moved (row 24). Not known: counts of full-suite reruns per unit, hours lost to environment resets, runner minutes. Unknowns stay unknown: they are not estimated here.
 
 ## 4. Practices to retain
 
