@@ -44,6 +44,7 @@ import { a1LayarTests } from "./a1-layar.test";
 import { s3bRuteTests } from "./s3b-rute.test";
 import { s3bSertifikasiTests } from "./s3b-sertifikasi.test";
 import { s3bBentukTests } from "./s3b-bentuk.test";
+import { s3bPesertaTests } from "./s3b-peserta.test";
 import { s2bRuteTests } from "./s2b-rute.test";
 import { s3aRuteTests } from "./s3a-rute.test";
 import { s3aKelasTests } from "./s3a-kelas.test";
@@ -3656,6 +3657,7 @@ export const appTests: SelfTest[] = [
   ...s3bRuteTests.filter((x) => x.id === "S3B-U05"),
   ...s3bSertifikasiTests,
   ...s3bBentukTests.filter((x) => x.id === "S3B-U07o"),
+  ...s3bPesertaTests,
   ...a1LayarTests.filter((x) => !["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
   ...a3LayarAppTests,
   ...c3wZAppTests,

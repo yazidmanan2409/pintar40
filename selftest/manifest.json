@@ -10155,6 +10155,11 @@
       "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
     },
     {
+      "id": "S3B-U12",
+      "runner": "app",
+      "proves": "S3b · the professional-learning participant's assessment journey (selftest/s3b-peserta.test.ts), through the running app and the product's own functions: a Guru placed by enrol_for_professional_learning sits the Pemetaan Awal and the Uji Penguasaan and uses the one attempt, every way to an extra attempt is refused for the school's admin and for the facilitator, and the learner pages read in the participant's forms in ID and EN"
+    },
+    {
       "id": "S3B-U05",
       "runner": "app",
       "proves": "S3b · the readers on the thirteen learner pages (docs/post-4.1/S3B-SPEC.md S3B-U05 and 0a), selftest/s3b-rute.test.ts, through the running app, the rendered page in ID and EN with the streamed content resolved: the learner, a teacher with no enrolment (307 to the chooser, identical to a nonexistent id), a head of department (his own pages; the not-found answer of a nonexistent id), a Guru enrolled as a participant by the product function in both contexts, and another person's chapter"
