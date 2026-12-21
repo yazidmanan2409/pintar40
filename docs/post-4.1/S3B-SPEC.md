@@ -15,25 +15,27 @@ What I read on main (the builder confirms or corrects):
 
 ## 0a. The inventory: every page, figure, key and state in scope
 
-From the builder's day-one check (Second Eye, main `0f70da9d2`; thirteen learner pages, one administrator page, one public page). States are those a page can take; «too few» is not one on a learner page.
+From the builder's day-one check (Second Eye, main `0f70da9d2`; thirteen learner pages, one administrator page, one public page). **Common door of `src/app/belajar/**`:** `layout.tsx` = `konteksHalaman` (the working-context guard, the learner purpose; a session in another context gets the chooser 307, never a silent switch), then each page as the signed-in person over row-level security (own rows only). «Too few» is not a state on a learner page. **Block:** 05 = explains a result; 02 = shows progress.
 
-| # | Page | Shared components | States | Shows a result of which sitting kind | Readers |
+| # | Page | Guard on the page | Shared components | Block | Figures and states |
 |---|---|---|---|---|---|
-| 1 | `/belajar` (home) | `KartuTugas`, `PanelLanjut` | none assigned; a task in each cycle step; «sekali lagi» retake; umpan-balik invitation; sync lines; tour | none | learner |
-| 2 | `/belajar/[tugas]` (cycle page) | `KartuTugas`, `PanelLanjut`, `JejakSiklus` | by cycle step | none | learner |
-| 3 | `/belajar/[tugas]/peta` | | RESMI or not; empty | none | learner |
-| 4 | `/belajar/[tugas]/pemetaan` | | as read | none | learner |
-| 5 | `/belajar/[tugas]/pelajaran/[pelajaran]` | | as read | none | learner |
-| 6 | `/belajar/[tugas]/lanjut` | `PanelLanjut`, `BlokSaran` | as read | none | learner |
-| 7 | `/belajar/[tugas]/penguasaan` | `SudahLulus` | already passed; or a refusal | certifying (entry) | learner |
-| 8 | `/belajar/[tugas]/hasil` | `HasilBersertifikasi`, `HasilTanpaPutusan`, `PerTujuan` | counts only on a certifying sitting; TIDAK_DIHITUNG vs no official result; the safety gate ok / missed / tidak_ada / null; a retake open; recalculated after sealing | **certifying: where ruling 74 / O-7 bites (learner-facing)** | learner |
-| 9 | `/belajar/hasil` («Hasil belajar saya») | `KomposisiMurid` | chapter rows BERJALAN, DITUTUP_AWAL, SELESAI; a certifying row draws no figure (H-1); no decision; withdrawn lesson kept; none yet | certifying rows: no figure | learner |
-| 10 | `/belajar/[tugas]/sertifikat` | `KartuSertifikat`, `LembarA4`, `CetakKeadaan`, `KodeVerifikasi` | DISIAPKAN, ISSUED, SUPERSEDED, REVOKED, none; print sheet | certificate | learner |
-| 11 | `/belajar/sertifikat` (list) | `KartuSertifikat` | ISSUED / REVOKED / SUPERSEDED; empty | certificate | learner |
-| 12 | `/belajar/asesmen/[penugasan]` | (test player entry) | as read | none | learner |
-| 13 | `/belajar/umpan-balik/[siklus]` | | submitted; refusal | none | learner |
-| 14 | `/konfigurasi/sertifikat` | admin list, `FormCabut` (with its reason codes), `FormTerbitUlang` | ISSUED / REVOKED / SUPERSEDED; filters; empty | certificate | school administrator |
-| 15 | `/verifikasi/[token]` | `KodeVerifikasi` | valid; revoked; superseded; not found | certificate | public |
+| 1 | `/belajar` (home) | no viewer: redirect to sign-in | `KartuTugas`, `PanelLanjut` (`JejakSiklus`), `Tur`, `TombolBantuan`, `Kosong` | 02 | none assigned (`Kosong`); a task per cycle step; retake «sekali lagi»; umpan-balik invitation; sync lines |
+| 2 | `/belajar/[tugas]` (cycle page) | by the state read | `JejakSiklus`, `BlokSaran` | 02 | the cycle steps and where the learner is |
+| 3 | `/peta` | not found unless the pre-test is in force | `BlokSaran`, `Kosong` | 02 | the map of the lesson by step; RESMI or not; empty |
+| 4 | `/pemetaan` | refusal when no state or none yet; redirect to `/peta` once finalized unless a retake | none beyond the shell | none | entry to the test; no figure |
+| 5 | `/pelajaran/[pelajaran]` | not found if no lesson | `Teks` | 02 | the lesson's step; no figure |
+| 6 | `/lanjut` | not found unless the post-test is in force | none | 02 | what to read again; the target |
+| 7 | `/penguasaan` | refusal when no state; redirect to the cycle page until finalized; redirect to `/hasil` when passed | `SudahLulus` | none | entry to the certifying test; figure: the target |
+| 8 | `/[tugas]/hasil` | not found unless the post-test is in force and an outcome exists | `HasilBersertifikasi`, `HasilTanpaPutusan`, `PerTujuan`, `Teks`, `Ikon` | **05 and 02 (the tally)** | percent, correct of total (the sealed result's own, never re-graded), the sealed target, the target banner; the safety gate ok / missed / tidak_ada / null (null = unread, claims nothing). States: result present (certifying: **counts only, ruling 74 / O-7**; non-certifying: with `PerTujuan`); absent (not found); no verdict (`TIDAK_DIHITUNG` or no official result, with the attempt number); verdict «belum»; gate missed; a retake open (earlier result shown); recalculated after sealing; withdrawn lesson kept |
+| 9 | `/belajar/hasil` | no viewer: redirect | `KomposisiMurid` (its only caller), `AksiLaporan`, `Kosong` | **05 and 02** | lead sentence; rows per chapter: BERJALAN, DITUTUP_AWAL (pre-test only, no target), SELESAI; a certifying row draws NO figure or track (H-1); no decision; withdrawn kept; start, end and target markers and the legend; none yet |
+| 10 | `/[tugas]/sertifikat` | no viewer: redirect; refusal when not the learner's or none | `KartuSertifikat`, `LembarA4`, `SalinTautan`, `AksiCetak`, `CetakKeadaan`, `SegarkanKeadaan`, `KodeVerifikasi` | 05 | why it was issued; states: DISIAPKAN (being prepared; refreshes), ISSUED, DIGANTIKAN, DICABUT, none; the certificate number and verification code are on this page |
+| 11 | `/belajar/sertifikat` (list) | no viewer: redirect | `asalSertifikat`, `Kosong` | 05 | ISSUED / REVOKED / SUPERSEDED; empty. **O-2 (a number per learner row) and O-3 (the unlabelled number, `pin-num`) apply here** |
+| 12 | `/belajar/asesmen/[penugasan]` | not found unless a sitting or assignment of the person | none | none | the test player's entry |
+| 13 | `/belajar/umpan-balik/[siklus]` | not found while the feedback window flag is off (**dark today, not walked**); redirect; refusal | `LembarUmpanBalik` | none | submitted; refusal |
+| 14 | `/konfigurasi/sertifikat` | `konteksHalaman`, then the refusal `sertifikat.kelola.ditolak` for a non-administrator | `NavKonfigurasi`, `Koleksi`, `FormCabut`, `FormTerbitUlang`, `KonfirmasiBahaya`, `AlasanNonaktif` | none | ISSUED / REVOKED / SUPERSEDED with number and code; filters; empty; the forms are the ones moved to S3b |
+| 15 | `/verifikasi/[token]` | public, no guard | `CangkangPengalaman` | none | valid; revoked; superseded; not found; the fact lines; twelve `verifikasi.*` keys |
+
+**Classification:** block 05 (explains a result): pages 8, 9, 10 (and 11 for O-2 and O-3). Block 02 (shows progress): 1, 2, 3, 5, 6, 8 (the tally) and 9. Entries with no figure: 4, 7, 12. Dark: 13.
 
 The learner pages' hand-built structure and the existing tests that read their markup are listed by the builder with the sweep (section 3, journeys). The table is the output of the call and import sweep, and S3B-U10 asserts it: a page, component, figure or key the sweep finds that the table lacks fails the test.
 
@@ -90,4 +92,4 @@ Ruling 74 / O-7: counts only, no per-question or per-objective verdict on a cert
 
 ## 7. Open points for the builder's read
 
-(a) How a non-learner reader is answered on each learner page (the chooser 307 or an empty own page). (b) Which pages explain a result and so draw block 05, and where the gate boolean comes from today. (c) Where progress is shown and block 02 fits without a new read. (d) Whether `/verifikasi/[token]` changes at all (see row 9). (e) The shared components the S3b pages import that other readers' pages also draw, for section 0a.
+(a) How a non-learner reader is answered on each learner page (the chooser 307 or an empty own page); page 13 is dark today, so its test runs with the flag on in a fixture only. (b) Which pages explain a result and so draw block 05, and where the gate boolean comes from today. (c) Where progress is shown and block 02 fits without a new read. (d) Whether `/verifikasi/[token]` changes at all (see row 9). (e) The shared components the S3b pages import that other readers' pages also draw, for section 0a.
