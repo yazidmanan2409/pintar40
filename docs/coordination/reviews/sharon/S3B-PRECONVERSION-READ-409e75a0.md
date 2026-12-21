@@ -1,0 +1,7 @@
+# S3b build · read of the test-only commits at 409e75a0 (before the conversion)
+
+Branch ar79/s3b-belajar @ 409e75a017fe6a8e1e7091689dd4bbbcb13bc938 (git only; no CI, no journeys: nothing here is a FINAL). Nine test files only: no product file, no supabase, .github or .claude change.
+
+- The fixture (`selftest/s3b-dunia.ts`) places a Guru in a professional-learning Kelas through `public.enrol_for_professional_learning`; no `session_replication_role` or other bypass appears anywhere in the added lines (my fixture ruling holds).
+- U05s (each page's door before its reads, with plants), U05 (teacher, head of department, both roles in both contexts, another person's chapter; ID and EN; streamed content), U08 (the list draws no number, link or QR; ten columns; plants), U10 (sweep by call and import, learner allowlist off, with the page inventory and importers), U11 (certifying sitting: counts only; at least six result pages must answer with content, so the walk cannot read too little): all describe main and carry plants. No blocker.
+- Notes for the conversion list: (a) the two certificate forms on `/konfigurasi/sertifikat` (spec row 9, U07) and block 05's new component and the tally are not in the proposed U06 list; include them; (b) main has moved (a10b84ae9): merge it before the freeze, 0 behind; (c) the certificate list row as `BarisTautan` is fine if its link target carries no number or token and U08 stays green.
