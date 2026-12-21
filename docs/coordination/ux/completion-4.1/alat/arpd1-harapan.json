@@ -28,6 +28,14 @@
   "hasilbelajar.berikutnya_ulang_peserta": [
    "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada fasilitator langkah berikutnya.",
    "Study again the parts marked «study again» ({daftar}), then ask your facilitator for the next step."
+  ],
+  "siklus.habis.belum_isi_peserta": [
+   "Belum ada kesempatan tambahan untuk Uji Penguasaan ini.",
+   "There is no extra attempt for this Mastery Check yet."
+  ],
+  "siklus.habis.belum_beranda_peserta": [
+   "Hasil tiap bab tertulis di bawah. Belum ada kesempatan tambahan untuk Uji Penguasaan.",
+   "Each chapter's result is shown below. There is no extra attempt for the Mastery Check yet."
   ]
  }
 }

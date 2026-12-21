@@ -60,6 +60,14 @@
   "hasil.target.belum_gerbang_peserta": [
    "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada fasilitator Anda langkah berikutnya.",
    "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your facilitator about the next step."
+  ],
+  "siklus.habis.belum_isi_peserta": [
+   "Belum ada kesempatan tambahan untuk Uji Penguasaan ini.",
+   "There is no extra attempt for this Mastery Check yet."
+  ],
+  "siklus.habis.belum_beranda_peserta": [
+   "Hasil tiap bab tertulis di bawah. Belum ada kesempatan tambahan untuk Uji Penguasaan.",
+   "Each chapter's result is shown below. There is no extra attempt for the Mastery Check yet."
   ]
  }
 }
