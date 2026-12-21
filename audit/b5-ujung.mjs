@@ -8,8 +8,8 @@
 //          «Batal»; «Cabut sertifikat <no>» revokes it: REVOKED with the reason, certificate.revoked audited, the row
 //          says «Dicabut», the public check (verify_certificate) says DICABUT
 //   B5-W1b S3b: the typed reason of a certificate act is not left in the tab (sessionStorage, «pintar:isian:»): none after a revoke, after a reissue,
-//          after a refused revoke twice in a row (the same address both times) or after a second revoke in the same tab; a refused reissue brings the
-//          typed reason back once, not after a reload. A source check cannot see this: the storage is read after the press
+//          after a refused revoke twice in a row (the same address both times) or after a second revoke in the same tab; a refused act brings the text
+//          typed THAT time back, the second refusal its own text; a refused reissue's text does not come back after a reload. A source check cannot see this: the storage is read after the press
 //   B5-W2  W2.7 (CR-75, CR-77): alpha's admin, on Tinjauan Integritas, sees a sitting named by its learner with each
 //          observation its own form; records «Tidak ada…» on one (the other still waits) and refers the other with a
 //          note; alpha's dean decides it on /pimpinan; the admin then reads, under «Sudah ditinjau», the case's steps,
@@ -296,6 +296,10 @@ const tekanCabut = async (page, c, alasan) => {
   await page.locator("[data-konfirmasi-cabut]").waitFor({ state: "detached", timeout: SLOW }).catch(() => {});
   await page.waitForLoadState("networkidle");
 };
+const kembali = async (pilih, teks) => {
+  await S.waitForFunction(([p, t]) => document.querySelector(p)?.value === t, [pilih, teks], { timeout: 5000 }).catch(() => {});
+  return S.locator(pilih).inputValue().catch(() => "(no field)");
+};
 const bersihIsian = async (rec, page, kapan) => {
   const t = await isianTersisa(page);
   harus(rec, t.length === 0, `${kapan}: the tab holds no typed reason${t.length ? ` — ${t.join(", ")}` : ""}`);
@@ -307,11 +311,13 @@ await step("B5-W1b", "S3b: the typed reason of a certificate act is not left in 
   // refused (spaces only; the server says the reason is required), then the SAME refusal again: the address does not change
   await tekanCabut(S, Q, "   ");
   harus(rec, /kode=ALASAN_WAJIB/.test(S.url()), "a reason of spaces is refused (ALASAN_WAJIB)");
+  harus(rec, (await kembali("#cabut-alasan", "   ")) === "   ", "a refused revoke brings the typed text back");
   await bersihIsian(rec, S, "after a refused revoke");
   const alamatPertama = S.url();
-  await tekanCabut(S, Q, "   ");
+  await tekanCabut(S, Q, "      ");
   harus(rec, S.url() === alamatPertama, "the second refusal keeps the same address");
-  await bersihIsian(rec, S, "after the same refusal a second time");
+  harus(rec, (await kembali("#cabut-alasan", "      ")) === "      ", "the second refusal brings the SECOND text back");
+  await bersihIsian(rec, S, "after a second refusal with the same address");
   await tekanCabut(S, Q, `Alasan pertama (uji ${TAG})`);
   harus(rec, sql(`select status from public.certificates where id = '${Q.id}'`) === "REVOKED", "the first certificate is revoked");
   await bersihIsian(rec, S, "after the revoke");
@@ -338,6 +344,11 @@ await step("B5-W1b", "S3b: the typed reason of a certificate act is not left in 
     await bersihIsian(rec, S, "after a refused replacement");
     await S.reload({ waitUntil: "networkidle" });
     harus(rec, (await isian.inputValue()) === "", "a reload does not bring it back again");
+    await isian.fill("singkat");
+    await Promise.all([S.waitForEvent("load", { timeout: SLOW }), S.locator(`#ganti-${P.id} button[type="submit"]`).click()]);
+    await S.waitForLoadState("networkidle");
+    harus(rec, (await kembali(`#ganti-${P.id} textarea[name="alasan"]`, "singkat")) === "singkat", "a replacement refused a second time brings the SECOND text back");
+    await bersihIsian(rec, S, "after the second refused replacement");
     await isian.fill(`Nama pemegang diperbaiki (uji ${TAG})`);
     await S.locator(`#ganti-${P.id} button[type="submit"]`).click();
     await S.waitForURL(/hasil=ok/, { timeout: SLOW });

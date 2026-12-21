@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { format, t, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
@@ -143,6 +144,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
   const olehBidang = sp.hasil === "gagal" && sp.bidang === "alasan" && sp.kode !== "CONTEXT_OTHER_PLACE";
   const hasilCabut = dipilih && olehBidang && !gantiKini ? { bidang: "alasan", kalimat: s(`sertifikat.cabut.gagal.${kode}` as HleEvent) } : null;
   const hasilGanti = dipilih && olehBidang && gantiKini ? { bidang: "alasan", kalimat: s(`sertifikat.ganti.gagal.${kodeGanti.toLowerCase()}` as HleEvent) } : null;
+  const gambar = randomUUID();
   const pemilik = (await currentViewer())?.personId ?? "";
   const hasil = dipilih && (sp.hasil === "ok" || sp.hasil === "gagal") && !(olehBidang && (hasilCabut || hasilGanti))
     ? <BarisHasil nada={sp.hasil === "ok" ? "ok" : "gagal"}>
@@ -296,9 +298,10 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                 : <dd className={nada(dipilih.status)}>{keadaan(dipilih.status)}</dd>}</div>
             </dl>
             {/* S3b (Sharon, condition 3): what was typed is kept for one press and read back once; mounted whenever the panel is drawn, so that after a success (the certificate no longer offers a form) the entry is read and removed.
-                The KEY holds the press's result (Sharon's ruling S3B-KEPT-ENTRY-RULING): a success only redraws the page, so without a new key nothing mounts again and the entry stayed in the tab */}
-            <SimpanIsian form={`cabut-${dipilih.id}`} key={`cabut-${dipilih.id}:${sp.hasil ?? ""}`} ditolak={sp.hasil === "gagal" && !gantiKini} pemilik={pemilik} />
-            <SimpanIsian form={`ganti-${dipilih.id}`} key={`ganti-${dipilih.id}:${sp.hasil ?? ""}`} ditolak={sp.hasil === "gagal" && gantiKini} pemilik={pemilik} />
+                The KEY is new on every server render (`gambar`; Sharon's ruling S3B-KEPT-ENTRY-RULING as revised by her delta read): every answer mounts it again, whatever the result and the address are. A success only redraws the
+                page, so without a new key nothing mounted again and the entry stayed in the tab */}
+            <SimpanIsian form={`cabut-${dipilih.id}`} key={`cabut-${gambar}`} ditolak={sp.hasil === "gagal" && !gantiKini} pemilik={pemilik} />
+            <SimpanIsian form={`ganti-${dipilih.id}`} key={`ganti-${gambar}`} ditolak={sp.hasil === "gagal" && gantiKini} pemilik={pemilik} />
             {dipilih.status === "ISSUED" ? (
               <>
                 <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} hasil={hasilCabut} />
