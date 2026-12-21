@@ -56,11 +56,17 @@ No migration. No other button. No change to when «Mulai» is offered. No change
 Each case: draw the page, change the state, press the drawn form through the real route without script (as A2B-SP2 does), then assert: no 500, the expected line, **no new session row**.
 - One press per named row: not open (both the Pemetaan route and the standalone screen), withdrawn, attempt limit, Pemetaan Awal not finished, no longer assigned.
 - ~~PERSON_SUSPENDED: no 500, and nothing on the screen names suspension or closure (whatever the auth layer draws first).~~
-- PERSON_SUSPENDED: the test adds only the suspension row, so the drawn page's session is still live and the press reaches the refusal; the screen shows the default line and nothing names suspension or closure. If something intercepts first, the test records what the learner sees and the builder says so (a plant that cannot turn red is not one).
+- ~~PERSON_SUSPENDED: the test adds only the suspension row, so the drawn page's session is still live and the press reaches the refusal; the screen shows the default line and nothing names suspension or closure. If something intercepts first, the test records what the learner sees and the builder says so (a plant that cannot turn red is not one).~~
+- PERSON_SUSPENDED: suspend through the product's own function, press the page drawn before, and read what the learner sees: no 500, nothing names suspension or closure. Its session ends with the suspension, so the press may never reach the refusal; this case proves what is seen, not the list.
 - ~~The mapping alone: PERSON_SUSPENDED, NO_PERSON, UNKNOWN_ASSIGNMENT and an invented code all give the default.~~ (A function call is not the learner's screen.)
-- An unknown reason: for this one case the test database's `may_start_assessment` answers a reason that is not on the list (restored in `finally` from `pg_get_functiondef`); press, and read the default line. If the suite's shared database makes that unsafe, the builder says so before choosing another way.
+- ~~An unknown reason: for this one case the test database's `may_start_assessment` answers a reason that is not on the list (restored in `finally` from `pg_get_functiondef`); press, and read the default line. If the suite's shared database makes that unsafe, the builder says so before choosing another way.~~
+- An unknown reason (**the only accepted exception to «fixtures only through product functions»**, the Chief Architect, 21 Dec 23:11Z: no product function can produce a reason that does not exist yet). The test database's `may_start_assessment` answers a reason off the list; press, read the default line. It shares the database with every other test, so:
+  - this case runs **last** in its file;
+  - it **refuses to start** if the function is already not the original (compared with the migrated definition the builder names, not with one read as the case starts);
+  - after restoring, it **reads the definition back and fails** unless it is identical to the original.
+- The other cases change state through product functions. Where a state has none (I have not checked each), the builder says so before using SQL.
 - An unknown assignment: the drawn form posted with an id no assignment has; the default refusal or «not found», never a 500.
 - Other failures still throw: a content fault `may_start_assessment` does not know (a bank with too few items) still reaches the error page.
-- Plants: remove the P0001 branch (presses red); name PERSON_SUSPENDED (red); redirect on every P0001 without asking `mayStart` (the content-fault case red).
+- Plants: remove the P0001 branch (presses red); ~~name PERSON_SUSPENDED (red)~~ (no permitted press reaches it; that it is off the list is checked in review); redirect on every P0001 without asking `mayStart` (the content-fault case red).
 
 Manifest and floor updated. Full DB-up suite before freeze. Size S.
