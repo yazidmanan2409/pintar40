@@ -11,6 +11,7 @@ import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kataHab
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { kesempatanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 
@@ -188,12 +189,11 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         ) : habisBoleh(adaSesuatu, target) ? (
           /* THE HONEST END. This state is designed, not an empty page. AR-C row 5b, Daisy R5-D: never beside a sitting
              the record does not count; its notice above is the whole page then */
-          <section className="pin-sec">
-            <h2>{s(kataHabis(target).judul as HleEvent)}</h2>
+          <Bagian id="pin-lanjut-habis" tingkat={2} judul={s(kataHabis(target).judul as HleEvent)}>
             <div className="pin-tugas">
               <span className="pin-tstatus">{s(kataHabis(target).isi as HleEvent)}</span>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         <KakiPintar />

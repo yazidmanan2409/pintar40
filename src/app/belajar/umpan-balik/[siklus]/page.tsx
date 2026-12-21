@@ -8,6 +8,7 @@ import { currentViewer } from "@/lib/auth";
 import * as ub from "@/lib/umpanbalik";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import { peranSaya } from "@/lib/tur-negara";
 import { personaPembelajaran } from "@/lib/pembelajaran";
@@ -87,11 +88,10 @@ export default async function BeriUmpanBalik({
             already answered is uneventful rather than an opportunity to answer
             it twice. */}
         {kuesioner.already_answered ? (
-          <section className="pin-sec" aria-labelledby="pin-ub-usai">
-            <h2 id="pin-ub-usai">{s("umpanbalik.selesai.judul")}</h2>
+          <Bagian id="pin-ub-usai" tingkat={2} judul={s("umpanbalik.selesai.judul")}>
             <p className="pin-msg pin-msg-note" role="status">{s("umpanbalik.kirim.sudah")}</p>
             <p className="pin-lede">{s("umpanbalik.selesai.arti")}</p>
-          </section>
+          </Bagian>
         ) : (
           <LembarUmpanBalik
             kuesioner={kuesioner}
