@@ -4,6 +4,8 @@ Sharon, 22 December. Read on `main` @ `b6a7f2a90`. Own unit, after the pre-run c
 
 **Owner, 22 December (relayed by Bob):** «Approved, fix before closure and accept the remaining limitation». **No migration, no grant, no proxy change, nothing in scoring, late-sync or recovery.** Words are Daisy's.
 
+**The owner's conditions, 22 December, verbatim (relayed by Bob); they bind:** «Approved as a separate, bounded fix before 4.1 closes. The remaining limitation is accepted for 4.1, provided PINTAR communicates it truthfully and never silently represents unsent answers as successfully saved. Test actual session termination, genuine internet disruption, same-device recovery, expiry and continuation on another device. Verify the database records against what the learner sees. No changes to scoring, assessment duration, certification rules or database architecture.» «No wider scope expansion.»
+
 **Accepted limit, a stated limit of I-R1:** held answers are lost if the sitting ends before the learner is back, or if the learner goes on from another device.
 
 ## 1. How it knows
@@ -38,12 +40,39 @@ Sharon, 22 December. Read on `main` @ `b6a7f2a90`. Own unit, after the pre-run c
 | Locked (423), maintenance (503) | unchanged; **LATER** (they read as «offline», which is the wrong cause) |
 | Sitting ended by a teacher or the deadline, held, continued elsewhere | existing notices, unchanged |
 
-## 5. Done when (red first)
+## ~~5. Done when (red first)~~ (replaced by §6, same day)
 
-1. Unit: the classifier, every status above; a plant that treats a thrown request as ended goes red.
-2. Route: 401 without a session, 204 with one.
-3. Journeys, session ended from elsewhere mid Uji Penguasaan, then «Simpan jawaban ini»: panel, right {n}, no question, no «Sedang luring»; a letter key adds nothing; entries still on the device. Red on `main`.
-4. The same on a class card: the panel, not a reload to the sign-in page. Red on `main`.
-5. Journeys, network cut: the offline line, no panel; restored, the answers arrive.
-6. Time runs out with the session ended: no «sedang dikirim».
-7. Z-UX walks: own device, class card, SD, ID and EN, at phone width.
+1. ~~Unit: the classifier, every status above; a plant that treats a thrown request as ended goes red.~~
+2. ~~Route: 401 without a session, 204 with one.~~
+3. ~~Journeys, session ended from elsewhere mid Uji Penguasaan, then «Simpan jawaban ini»: panel, right {n}, no question, no «Sedang luring»; a letter key adds nothing; entries still on the device. Red on `main`.~~
+4. ~~The same on a class card: the panel, not a reload to the sign-in page. Red on `main`.~~
+5. ~~Journeys, network cut: the offline line, no panel; restored, the answers arrive.~~
+6. ~~Time runs out with the session ended: no «sedang dikirim».~~
+7. ~~Z-UX walks: own device, class card, SD, ID and EN, at phone width.~~
+
+## 5a. After the sitting is over («never silently»)
+
+Where the panel cannot reach: the sitting expired while the learner was signed out, or was handed in from another device, and this browser still holds entries.
+
+- One client component in `src/app/belajar/layout.tsx`, so it covers the home, the result page and the screen with nothing to continue. No player needs to be mounted.
+- It looks for outbox keys. Only if there are any, it asks the existing `keadaanSesi` (`pengerjaan_saya`: the caller's own sitting only). Status `SUBMITTED`, `EXPIRED`, `FINALIZED` or `TERMINATED`: one line naming the number of questions. Still open, or not the caller's: nothing. No new read, no migration, no grant.
+- **Meaning of the line:** PINTAR never confirmed receiving {n} answers from this device. Not «not received»: an acknowledgement can be lost after the server has stored the answer.
+- The same line counts an entry the server refuses because the sitting is over (`PR002`, which today drops it). Such an entry is not removed unsaid.
+- The line stays while the entries do; no dismiss button in this unit.
+- Another person on the same browser sees nothing.
+
+## 6. Done when (red first)
+
+Every journey compares what the screen says with `public.responses`.
+
+1. **Session termination**, mid Uji Penguasaan, then «Simpan jawaban ini»: panel, right {n}, no question, no «Sedang luring», a letter key adds nothing; no row for the held questions; entries still on the device. Again on a class card: the panel, not a reload to sign-in. Red on `main`.
+2. **Real internet disruption:** the offline line, «on this device», no panel; no rows while cut; restored, the rows arrive and «Tersimpan» follows them.
+3. **Same-device recovery:** sign in, permit, open: the held answers are rows, and the screen's count of answered questions equals them.
+4. **Expiry while signed out**, back on the same browser: the §5a line with {n}; rows for the earlier answers only. Red on `main`.
+5. **Continued and handed in on another device**, first browser opened again: the result page with the §5a line; rows are the other device's. Red on `main`.
+6. Time runs out on the open page with the session ended: panel, no «sedang dikirim».
+7. Another learner signs in on that browser: no line.
+8. Unit: the classifier, every status in §1; a plant that treats a thrown request as ended goes red. Route: 401 without a session, 204 with one.
+9. Z-UX walks: own device, class card, SD, ID and EN, at phone width.
+
+**Limit, to be stated:** the teacher is told nothing; the server never learns of answers that stayed on a device.
