@@ -106,7 +106,7 @@ const namaDari = (v: unknown): string | null => {
   const o = (Array.isArray(v) ? v[0] : v) as { display_name?: unknown } | null | undefined;
   return typeof o?.display_name === "string" ? o.display_name : null;
 };
-const tautanTempat = "text-ink-2 underline underline-offset-4 hover:text-ink-1";
+const tautanTempat = "pin-sendiri text-ink-2 underline underline-offset-4 hover:text-ink-1";
 
 const card = "rounded-[var(--radius-2)] border border-line-1 bg-surface-1 p-4";
 const field = "pin-input"; // D-138 step 4d/4f: the v3 Field (44 px, the 3:1 outline), not a Tailwind look-alike

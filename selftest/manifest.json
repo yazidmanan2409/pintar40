@@ -10373,6 +10373,36 @@
       "id": "S4H-A01",
       "runner": "static",
       "proves": "C-72: selftest/s4-halaman.test.ts reads every source page under src that hands parts to the row link (BarisTautan) and the source stylesheets: each part (title, eyebrow, meta line, source line, the job's two lines) has its own line by the shared rule, and a status badge follows such a line, for every page, so a row's parts no longer run together on screen or in its accessible name; plants: the title's own line removed and stacking only where a page asks are each red."
+    },
+    {
+      "id": "S4H-B01",
+      "runner": "static",
+      "proves": "Source (stylesheets and pages): Footer links, table names, unit links, the back link, short row actions, disclosures, Studio text links and standalone links are 44 px targets by one rule each; the send button is a button; a list row's focus ring is inside it (DC-05 to DC-08, DC-28)"
+    },
+    {
+      "id": "S4H-B02",
+      "runner": "static",
+      "proves": "Source (stylesheets): The skip link clears the header; report notes are 12 px; forced colours keep the chosen option and finished steps; bars and band lines print; the status tick is silent; a step not yet reached reaches 3 to 1 (DC-09, DC-11, DC-13 to DC-15, DC-32, DC-34)"
+    },
+    {
+      "id": "S4H-B03",
+      "runner": "static",
+      "proves": "Copy table and source: The evidence footer names its link; English counts read right at 0, 1 and many; the chapter card says «Langkah berikutnya» (DC-04, DC-12, DC-35)"
+    },
+    {
+      "id": "S4H-B04",
+      "runner": "static",
+      "proves": "Source (stylesheets and pages): Every place that draws or asks for the warm colour is named; notes to read again and a certificate row are not warm; a new warm use is red (DC-16)"
+    },
+    {
+      "id": "S4H-B05",
+      "runner": "static",
+      "proves": "Rendered HTML: The ID card's facts are ordinary text beneath it, heard once, in the page's language (DC-10)"
+    },
+    {
+      "id": "S4H-B06",
+      "runner": "static",
+      "proves": "Source (pages and stylesheets): The class page opens with its action; report headings are one heading with the letter above; a focused Studio tab comes wholly into view (DC-17, DC-18, DC-29)"
     }
   ]
 }

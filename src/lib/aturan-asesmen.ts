@@ -1,4 +1,4 @@
-import type { HleEvent } from "@/lib/hle";
+import { format, type HleEvent } from "@/lib/hle";
 
 /**
  * W1.3 (Batch 3; RV-14, DG-28/29 residue): AN ASSESSMENT RULE'S LIMITS, IN WORDS. Pure: Aturan Asesmen draws its limits
@@ -48,7 +48,8 @@ export function perMode(batas: readonly BatasMode[], nilai: (b: BatasMode) => st
 /** The limits line for one mode: its questions, its send grace and its attempts, in words. */
 export function batasDalamKata(b: BatasMode, s: Kata): string {
   const bagian = [
-    `${antara(b.item_count_min, b.item_count_max, s)} ${s("studio.definisi.unit.soal")}`,
+    // DC-12: «1 question» (the singular rule touches English nouns only, so the Indonesian line is unchanged)
+    format.tunggal(`${antara(b.item_count_min, b.item_count_max, s)} ${s("studio.definisi.unit.soal")}`, "en"),
     `${s("studio.definisi.unit.tenggang")} ${lamaDalamKata(b.late_sync_grace_max, s)}`,
   ];
   if (b.attempt_limit_max) bagian.push(`${s("studio.definisi.unit.percobaan")} ${b.attempt_limit_max}`);
@@ -60,7 +61,7 @@ export function petunjukAturan(batas: readonly BatasMode[], s: Kata, namaMode: (
   const kalimat = (awal: HleEvent, batasan: string | null) => (batasan ? `${s(awal)} ${batasan}.` : null);
   return {
     jumlah: kalimat("studio.definisi.petunjuk.jumlah",
-      perMode(batas, (b) => `${antara(b.item_count_min, b.item_count_max, s)} ${s("studio.definisi.unit.soal")}`, namaMode)),
+      perMode(batas, (b) => format.tunggal(`${antara(b.item_count_min, b.item_count_max, s)} ${s("studio.definisi.unit.soal")}`, "en"), namaMode)),
     keselamatan: s("studio.definisi.petunjuk.keselamatan"),
     ragu: kalimat("studio.definisi.petunjuk.ragu",
       perMode(batas, (b) => (b.hesitation_window_min !== null && b.hesitation_window_max !== null

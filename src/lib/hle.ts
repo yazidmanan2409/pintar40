@@ -3717,7 +3717,7 @@ const table: Table = {
   "studio.soal.alasan_ditarik": { default: "Alasan pilihan {x} ditarik karena kuncinya diperbaiki. Tuliskan alasan yang baru.", en: "The explanation for option {x} was withdrawn when the key was corrected. Write a new one." },
   "studio.soal.kosong": { default: "Paket ini belum berisi soal.", en: "This package has no questions yet." },
   // A1 (D-166(b)): the question review, one lesson at a time (Daisy's T table; presentation, pending copy approval)
-  "studio.soal.ringkas": { default: "{soal} soal dalam {pelajaran} pelajaran", en: "{soal} questions in {pelajaran} lessons" },
+  "studio.soal.ringkas": { default: "{soal} soal dalam {pelajaran} pelajaran", en: "Questions: {soal}. Lessons: {pelajaran}." },
   "studio.soal.pelajaran_label": { default: "Pelajaran", en: "Lesson" },
   "studio.soal.pelajaran_dari": { default: "Pelajaran {i} dari {n}", en: "Lesson {i} of {n}" },
   "studio.soal.posisi": { default: "Soal {i} dari {n}", en: "Question {i} of {n}" },
@@ -5637,7 +5637,7 @@ const table: Table = {
   "hasilbelajar.semua_capai": { default: "Semua bab yang selesai sudah lulus atau mencapai target.", en: "Every finished chapter has passed or reached its target." },
   "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah lulus atau mencapai target.", en: "{n} of {m} finished chapters have passed or reached their target." },
   "hasilbelajar.belum_ditentukan": { default: "{k} bab yang selesai belum dapat ditentukan.", en: "{k} finished chapters can't be decided yet." },
-  "hasilbelajar.selesai": { default: "{n} bab sudah selesai.", en: "{n} chapters are finished." },
+  "hasilbelajar.selesai": { default: "{n} bab sudah selesai.", en: "Chapters finished: {n}." },
   "hasilbelajar.ulang": { default: "Pelajari lagi: {daftar}.", en: "Study again: {daftar}." },
   "hasilbelajar.ulang_banyak": { default: "Ada {n} bagian untuk dipelajari lagi; semuanya ditandai «pelajari lagi» di bagian B.", en: "There are {n} parts to study again; each is marked «study again» in section B." },
   // Daisy's D2R-KATA §11: a certifying row, passed or not, advises reading again in «baca lagi»'s own words
@@ -7786,7 +7786,7 @@ const table: Table = {
   "laporan.tampilan.summary": { default: "Ringkasan", en: "Summary" },
   "studio.definisi.unit.soal": { default: "soal", en: "questions" },
   "studio.definisi.unit.tenggang": { default: "tenggang kirim paling lama", en: "send grace at most" },
-  "studio.definisi.unit.detik": { default: "detik", en: "seconds" },
+  "studio.definisi.unit.detik": { default: "detik", en: "sec" },
   "studio.definisi.unit.percobaan": { default: "kesempatan paling banyak", en: "attempts at most" },
   "studio.definisi.f.judul": { default: "Nama aturan", en: "Rule name" },
   "studio.definisi.f.mode": { default: "Jenis asesmen", en: "Assessment type" },
@@ -7803,7 +7803,7 @@ const table: Table = {
   "studio.definisi.acak.ITEMS_AND_OPTIONS": { default: "Urutan soal dan pilihan jawaban diacak", en: "Questions and answer choices shuffled" },
   // W1.3 (Batch 3; RV-14, DG-28/29): each field says what it is for and its limit, in words; a time in minutes
   "studio.definisi.wajib": { default: "Semua isian wajib diisi, kecuali yang bertanda (opsional).", en: "Every field is required except those marked (optional)." },
-  "studio.definisi.unit.menit": { default: "menit", en: "minutes" },
+  "studio.definisi.unit.menit": { default: "menit", en: "min" },
   "studio.definisi.kata.antara": { default: "antara", en: "between" },
   "studio.definisi.kata.dan": { default: "dan", en: "and" },
   "studio.definisi.f.tenggang_menit": { default: "Tenggang kirim (menit)", en: "Late-submission grace (minutes)" },
@@ -8539,7 +8539,7 @@ const table: Table = {
   "mengajar.bukti.kali": { default: "kali", en: "times" },
   "mengajar.bukti.kosong": { default: "Belum ada asesmen yang berjalan atau selesai di kelas ini, jadi belum ada keadaan untuk dilaporkan.", en: "No assessment is open or finished in this class yet, so there is nothing to report on." },
   "mengajar.bukti.simpulan": { default: "Kesimpulan", en: "Conclusions" },
-  "mengajar.bukti.kaki": { default: "Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal».", en: "Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «Lihat per soal»." },
+  "mengajar.bukti.kaki": { default: "Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal».", en: "Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «See question by question»." },
   "mengajar.langkah.eyebrow": { default: "Langkah berikutnya", en: "What next" },
   "mengajar.langkah.judul": { default: "Yang bisa Anda lakukan sekarang", en: "What you can do now" },
   "mengajar.langkah.intro": { default: "Diurutkan dari yang paling masuk akal hari ini, berdasarkan apa yang PINTAR tahu tentang kelas ini.", en: "Ordered by what makes most sense today, from what PINTAR knows about this class." },
@@ -8942,7 +8942,7 @@ export const format = {
    */
   tunggal(teks: string, locale: Locale = "id"): string {
     if (locale !== "en") return teks;
-    return teks.replace(/(^|[^\d.,])1 ((?:(?:key|integrity|held|leadership) )?(?:student|learner|participant|topic|pair|sitting|objective|learning objective|request|correction|note|decision))s\b/g, "$11 $2");
+    return teks.replace(/(^|[^\d.,])1 ((?:(?:key|integrity|held|leadership) )?(?:student|learner|participant|topic|pair|sitting|objective|learning objective|request|correction|note|decision|question|chapter))s\b/g, "$11 $2");
   },
   /** A4: the noun beside a count, singular in English when the count is one («1 learner»); Indonesian unchanged. */
   satuan(count: number, kata: string, locale: Locale = "id"): string {

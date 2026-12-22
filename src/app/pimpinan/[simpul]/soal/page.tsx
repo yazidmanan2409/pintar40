@@ -171,7 +171,7 @@ export default async function SoalSimpul({
                           <label htmlFor={`lapor-catatan-${q.item_id}`}>{s("mengajar.kunci.lapor.catatan_arti")}</label>
                           <textarea id={`lapor-catatan-${q.item_id}`} name="catatan" className="pin-input" rows={3} maxLength={CATATAN_MAKS} />
                         </fieldset>
-                        <TombolKirim sibuk={s("tombol.memproses")}>{s("mengajar.kunci.lapor.kirim")}</TombolKirim>
+                        <TombolKirim sibuk={s("tombol.memproses")} className="pin-btn">{s("mengajar.kunci.lapor.kirim")}</TombolKirim>
                       </form>
                     ) : null}
                   </section>

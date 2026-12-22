@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { enumLabel } from "@/lib/hle";
+import { enumLabel, format } from "@/lib/hle";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
@@ -178,7 +178,7 @@ export default async function Definisi({ searchParams }: { searchParams: Search 
             return (
               <li key={d.id} className={card}>
                 <p className="pin-judul-baris">{d.title}</p>
-                <p className="pin-ket-3 pin-num">{enumLabel("mode", d.mode, locale)} · {d.item_count} {s("studio.definisi.unit.soal")}</p>
+                <p className="pin-ket-3 pin-num">{enumLabel("mode", d.mode, locale)} · {format.tunggal(`${d.item_count} ${s("studio.definisi.unit.soal")}`, locale)}</p>
                 {/* FD-9: where the rule stands, and its chapter's steps, which it moves through */}
                 <p className="pin-ket">
                   {s(d.status === "APPROVED" ? "studio.langkah.keadaan.selesai" : "studio.langkah.keadaan.nanti")}

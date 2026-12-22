@@ -1,4 +1,6 @@
 import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { tampilPintarId } from "@/lib/aktivasi-kontrak";
+import { urutKonteksKartu } from "@/lib/kartu-pintar";
 import KartuPintar from "@/components/kartu/KartuPintar";
 import type { DataKartu } from "./kontrak";
 
@@ -24,12 +26,23 @@ import type { DataKartu } from "./kontrak";
  * W3.20 (DAISY-24): the panel IS the PINTAR Digital Card now, front and back
  * (src/components/kartu/KartuPintar.tsx, the frozen design), with the one line
  * of what the ID means beneath it.
+ *
+ * DC-10: the card's own letters are smaller than 12 px on a phone (an accepted exception), so every fact on it is also
+ * ordinary text beneath it, in the card's order and the page's language. The card is then hidden from assistive
+ * technology, so each fact is heard once; on paper the card alone is printed.
  */
 export default function IdentitasSaya({ locale, kartu }: { locale: Locale; kartu: DataKartu }) {
   const s = (k: HleEvent) => t(k, "staff", { locale });
   return (
     <section className="pin-idn" aria-label={s("akun.id")}>
-      <KartuPintar locale={locale} kartu={kartu} />
+      <div aria-hidden="true"><KartuPintar locale={locale} kartu={kartu} /></div>
+      <ul className="pin-idn-fakta pin-noprint">
+        <li><strong>{kartu.nama}</strong></li>
+        <li>{tampilPintarId(kartu.pintarId)}</li>
+        {urutKonteksKartu(kartu.konteks).map((k, i) => <li key={i}>{[s(`role.${k.peran}` as HleEvent), k.institusi].filter(Boolean).join(" · ")}</li>)}
+        <li>{s("akun.kartu.petunjuk")}</li>
+        <li>pintarselalu.com</li>
+      </ul>
       <p className="pin-meta">{s("akun.id_arti")}</p>
     </section>
   );

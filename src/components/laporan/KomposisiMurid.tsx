@@ -103,7 +103,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner", stage
             const v = angka ? b.akhir : null;
             const kurang = b.tercapai === "BELUM";
             return (
-              <li key={b.tugas} data-bawah={kurang ? "" : undefined}>
+              <li key={b.tugas} data-bawah={kurang && !b.bersertifikasi ? "" : undefined}>
                 <span className="pin-lk-nama">{b.judul}</span>
                 {/* Daisy (13fd3347): a certifying row draws no figure (H-1), so no track either; an empty one reads as zero */}
                 <span className="pin-lk-jalur" aria-hidden="true" data-tanpa-jalur={angka ? undefined : ""}>
@@ -198,9 +198,9 @@ export default function KomposisiMurid({ bab, locale, persona = "learner", stage
           {ulangBelum.length > 0 ? <li>{isi(s("hasilbelajar.berikutnya_ulang"), { daftar: ulangBelum.map((b) => b.judul).join(", ") })}</li> : null}
           {bacaBelum.length > 0 ? <li>{isi(s("hasilbelajar.berikutnya_baca_lagi"), { daftar: bacaBelum.map((b) => b.judul).join(", ") })}</li> : null}
           {selesai.map((b) => (
-            <li key={b.tugas}><Link href={`/belajar/${b.tugas}/hasil`}>{isi(s("hasilbelajar.buka_bab"), { judul: b.judul })}</Link></li>
+            <li key={b.tugas}><Link className="pin-sendiri" href={`/belajar/${b.tugas}/hasil`}>{isi(s("hasilbelajar.buka_bab"), { judul: b.judul })}</Link></li>
           ))}
-          {capai > 0 ? <li><Link href="/belajar/sertifikat">{s("hasilbelajar.sertifikat")}</Link></li> : null}
+          {capai > 0 ? <li><Link className="pin-sendiri" href="/belajar/sertifikat">{s("hasilbelajar.sertifikat")}</Link></li> : null}
         </ul>
       </section>
     </div>

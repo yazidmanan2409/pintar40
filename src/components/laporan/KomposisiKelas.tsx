@@ -505,7 +505,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
           {keliru.status === "ok" && Array.isArray(keliru.value) && keliru.value.length > KELIRU_MAKS ? (
             <p className="pin-lk-arti" data-lk-keliru-lain="">
               {buktiHref
-                ? <a href={buktiHref}>{isi(s("laporan.komposisi.keliru_lainnya"), { n: format.number(keliru.value.length - KELIRU_MAKS, locale) })}</a>
+                ? <a className="pin-sendiri" href={buktiHref}>{isi(s("laporan.komposisi.keliru_lainnya"), { n: format.number(keliru.value.length - KELIRU_MAKS, locale) })}</a>
                 : isi(s("laporan.komposisi.keliru_lainnya"), { n: format.number(keliru.value.length - KELIRU_MAKS, locale) })}
             </p>
           ) : keliru.status === "ok" ? (Array.isArray(keliru.value) && keliru.value.length === 0
@@ -581,7 +581,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
         <ul className="pin-lk-langkah">
           <li>
             {buktiHref
-              ? <a href={buktiHref}>{isi(s("laporan.komposisi.berikutnya_bukti"), { kelas: namaKelas })}</a>
+              ? <a className="pin-sendiri" href={buktiHref}>{isi(s("laporan.komposisi.berikutnya_bukti"), { kelas: namaKelas })}</a>
               : isi(s("laporan.komposisi.berikutnya_bukti"), { kelas: namaKelas })}
           </li>
           {semuaTertahan && typeof perlu === "number"

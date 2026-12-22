@@ -234,7 +234,7 @@
 .pin-back {
   display: inline-flex; gap: var(--space-1) 6px; align-items: center; min-height: var(--control-md);
   font-size: var(--t-small); font-weight: var(--weight-strong);
-  text-decoration: none; margin-bottom: var(--space-5);
+  text-decoration: none; margin-bottom: var(--space-5); min-width: var(--control-md);
   background: none; border: 0; padding: 0; color: var(--pintar-primary);
 }
 
@@ -270,7 +270,7 @@
 /* H1 · H2: THE PILL IS DEFINED HERE, ONCE (its base, its five tones, the ✓ of success, the form that carries its own icon). Elsewhere only
    a component's own place for it (.pin-row, .pin-ganti-banding) may name .pin-pill: layout, never the pill itself. */
 /* Badge (components/Badge): success says ✓ where the others have the dot. */
-.pin-pill.pin-ok::before { content: "✓"; width: auto; height: auto; border-radius: 0; background: none; }
+.pin-pill.pin-ok::before { content: "✓"; content: "✓" / ""; width: auto; height: auto; border-radius: 0; background: none; }
 /* B1: a badge that carries its own icon (attention, «Menghentikan kelas») draws no dot as well */
 .pin-pill.pin-pill-ikon::before { display: none; }
 .pin-pill.pin-pill-ikon .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
@@ -679,19 +679,19 @@
 }
 .pin-kaki a {
   color: var(--ink-3);
-  text-decoration: none;
+  /* DC-05: a 44 px target; the hairline stays under the words, not at the foot of the target */
+  display: inline-flex; align-items: center; min-height: var(--control-md);
   /* The hairline, not its emphatic sibling: at rest these two links are the
      quietest thing on the page, and hover is where they become obviously
      clickable. A stronger resting rule pulled the eye to the least important
      line in the footer. */
-  border-bottom: 1px solid var(--line);
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
   overflow-wrap: anywhere;
-  transition: color var(--motion-fast), border-color var(--motion-fast);
+  transition: color var(--motion-fast), text-decoration-color var(--motion-fast);
 }
 .pin-kaki a:hover {
   color: var(--pintar-primary);
-  border-bottom-color: var(--pintar-primary);
-  text-decoration: none;
+  text-decoration-color: var(--pintar-primary);
 }
 
 /* ------------------------------------------------------------ evidence cards */
@@ -713,6 +713,7 @@
 .pin-rrow { display: grid; grid-template-columns: 1fr 40px; gap: var(--space-3); align-items: center; font-size: var(--type-meta); }
 .pin-rbar { grid-column: 1 / -1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
 .pin-rbar i { display: block; height: 100%; background: var(--ink-3); }
+.pin-rbar, .pin-rbar i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* «Keadaan hari ini» (DAISY-26, UX-06): one block per open test, each named. */
 .pin-keadaan { display: grid; gap: var(--space-5); }
@@ -887,12 +888,12 @@
 .pin-jstep { display: grid; justify-items: center; gap: 6px; flex: 1 1 0; min-width: 78px; position: relative; }
 .pin-jstep .pin-dot {
   width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid var(--line-strong); background: var(--surface-1); z-index: 1;
+  border: 2px solid var(--ink-3); background: var(--surface-1); z-index: 1;
 }
 .pin-jstep .pin-jname { font-size: var(--type-eyebrow); color: var(--ink-3); text-align: center; line-height: 1.3; }
 .pin-jstep::before {
   content: ""; position: absolute; top: 5px; left: -50%;
-  width: 100%; height: 2px; background: var(--line); z-index: 0;
+  width: 100%; height: 2px; background: var(--ink-3); z-index: 0;
 }
 .pin-jstep:first-child::before { display: none; }
 .pin-jstep.pin-done .pin-dot { background: var(--pintar-primary); border-color: var(--pintar-primary); }
@@ -1460,7 +1461,7 @@
      one. The same reasoning as the compact fact summary, and the same answer. */
   .pin-roster { grid-template-columns: 1fr; }
   /* Tabs keep one row on a phone and scroll inside it (v3 Tabs); the page never does. */
-  .pin-switch { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .pin-switch { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; scroll-padding-inline: var(--space-8); }
   .pin-switch a { flex: none; white-space: nowrap; }
   /* Z6: a phone's segmented control takes the row and wraps between whole options (it was three fixed columns, which a
      fourth option or a long one overflowed) */
@@ -1899,7 +1900,7 @@ html.pin-tuntun body { background: var(--pintar-primary-soft); }
 .pin-tautan {
   background: none; border: 0; padding: 0; font: inherit; font-weight: var(--weight-strong);
   color: var(--pintar-primary); text-decoration: underline; text-underline-offset: 3px;
-  cursor: pointer; min-height: 44px;
+  cursor: pointer; min-height: 44px; min-width: var(--control-md);
 }
 /* The same target as a link (DAISY-20: «Aktifkan akun», «Masuk ke PINTAR»):
    min-height does nothing on an inline box, so a link sat 18 px tall. */
@@ -3289,6 +3290,10 @@ input[type="file"]:disabled::file-selector-button { background: var(--surface-2)
 @media (prefers-reduced-motion: no-preference) { .pin-lewati { transition: transform var(--motion-fast) ease-out; } }
 /* the page's content takes focus from the link without drawing a ring around the whole page */
 #isi:focus { outline: none; }
+/* DC-09: the link lands the content clear of the header that stays on screen */
+#isi { scroll-margin-top: var(--space-4); }
+@media (max-width: 1023px) { #isi { scroll-margin-top: calc(var(--shell-bar) + var(--space-4)); } }
+@media (max-width: 360px) { #isi { scroll-margin-top: calc(var(--shell-bar) + var(--shell-bar)); } }
 
 /* ───────────────────────────── W3.3 · FileField (Batch 2; Daisy, components/FileField; closes RV-5)
    The native input lies transparent over «Pilih berkas», so the whole button is its target and the browser's own
@@ -3603,6 +3608,7 @@ select:not([multiple]):not([size]) {
 .pin-studio-angka { margin: 0; font-size: var(--t-stat); line-height: var(--t-stat-lh); letter-spacing: var(--t-stat-ls); font-variant-numeric: tabular-nums; color: var(--ink-1); }
 .pin-studio-hitungan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-1) * 55)), 1fr)); gap: var(--space-3); min-width: 0; }
 .pin-studio-tautan { color: var(--pintar-primary); text-decoration: underline; text-underline-offset: 3px; }
+a.pin-studio-tautan { display: inline-flex; align-items: center; min-height: var(--control-md); }
 .pin-studio-kunci { margin-left: var(--space-2); font-size: var(--t-small); line-height: var(--t-small-lh); font-weight: var(--weight-strong); color: var(--ink-1); }
 
 /* Batch 4 (D-152) · A CORRECTION OR A CONVERSION, ONE PERSON AT A TIME: a panel of fields (Daisy, TextField) in a column,
@@ -3831,8 +3837,9 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk { --lk-pita-penguatan: var(--pita-penguatan); --lk-pita-berkembang: var(--pita-berkembang); --lk-pita-mantap: var(--pita-mantap);
   --lk-isi: var(--line-control); --lk-bawah: var(--status-attention); --lk-alur: var(--surface-2);
   display: grid; gap: var(--space-8); }
-.pin-lk-h { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: var(--t-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); }
-.pin-lk-huruf { flex: none; display: inline-grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-md); background: var(--pintar-primary-soft); color: var(--pintar-primary); font-size: var(--t-body); line-height: var(--leading-none); font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* DC-18: the report heading is the one section heading, its letter in a ring above */
+.pin-lk-h { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0; font-size: var(--t-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); }
+.pin-lk-huruf { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-5); min-height: var(--space-5); padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); font-size: var(--type-eyebrow); line-height: var(--t-eyebrow-lh); font-weight: 600; }
 .pin-lk-inti { display: grid; gap: var(--space-5); padding: var(--space-6); background: var(--surface-1); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-lg); }
 .pin-lk-kalimat { margin: 0; font-size: var(--t-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); text-wrap: balance; max-width: var(--lk-kalimat); }
 .pin-lk-kalimat-sub { margin: calc(var(--space-3) * -1) 0 0; color: var(--ink-2); font-size: var(--t-body); line-height: var(--t-body-lh); max-width: var(--lk-arti); }
@@ -3857,7 +3864,8 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-nilai small { display: block; font-weight: 400; color: var(--ink-2); }
 /* AR-C row 2, Daisy ea178675: «Lulus · 6 dari 6 soal» breaks only after «·» */
 .pin-lk-hitung { white-space: nowrap; }
-.pin-lk-bawah { color: var(--status-attention); font-weight: 600; }
+/* DC-16: the warm colour means «di bawah target» only; a note to read again is said in its words */
+.pin-lk-bawah { color: var(--ink-1); font-weight: 600; }
 .pin-lk-skala { font-size: var(--t-eyebrow); line-height: var(--t-eyebrow-lh); color: var(--ink-3); }
 .pin-lk-skala-garis { position: relative; height: var(--t-eyebrow-lh); }
 .pin-lk-skala-garis span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -3906,7 +3914,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-kotak { display: inline-flex; gap: var(--border-selected); margin-right: var(--space-2); vertical-align: middle; }
 .pin-lk-kotak i { width: var(--space-2); height: var(--space-2); border-radius: var(--border-hairline); box-shadow: inset 0 0 0 var(--border-hairline) var(--ink-3); }
 .pin-lk-kotak i[data-isi] { background: var(--lk-isi); box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.pin-lk-daftar li[data-bawah] .pin-lk-kotak i[data-isi] { background: var(--lk-bawah); }
 /* KESETIAAN #6: the class's score line, one dot per learner in its band's step of teal; #7: the before → after pair */
 .pin-lk-strip { position: relative; border-bottom: var(--border-hairline) solid var(--line-strong); }
 .pin-lk-strip > i { position: absolute; width: var(--lk-titik); height: var(--lk-titik); margin-left: calc(var(--lk-titik) / -2); border-radius: var(--radius-pill); box-shadow: 0 0 0 var(--border-hairline) var(--surface-1); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -4235,6 +4242,7 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 /* the one primary action and the quiet row-links under it */
 .pin-aksi-kelas { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
 .pin-aksi-kelas > .pin-primary { justify-self: start; }
+.pin-aksi-kelas + .pin-facts { margin-bottom: var(--space-4); } /* DC-17: the class facts follow the actions and keep their distance from the first section */
 .pin-aksi-tenang { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 
 /* S3b · block 05 (src/components/blok/SyaratLulus.tsx): a row per pass condition, a mark at the left (decoration; the words carry the state). Met: a filled primary circle with a white check. Unmet:
@@ -4261,3 +4269,28 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-tally-batang, .pin-tally-batang > span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pin-tally-catatan { margin: 0; }
 @media (forced-colors: active) { .pin-tally-batang { border: 1px solid CanvasText; } .pin-tally-batang > span { background: CanvasText; } }
+
+/* ───────────────────────────── PINTAR 4.1 · THE DESIGN CHECK'S LAST CORRECTIONS */
+/* DC-07: a disclosure's line is a 44 px target */
+summary { min-height: var(--control-md); align-content: center; }
+/* DC-06: a name in a table and a unit in a list are 44 px targets; DC-28: a list clips, so a row's ring is drawn inside it */
+.pin-tabel-nama a, .pin-koleksi-tumpuk-judul a { display: inline-flex; align-items: center; min-height: var(--control-md); }
+:where(.pin-list > li > a:not([class])) { display: flex; align-items: center; min-height: var(--control-md); padding-inline: var(--space-4); }
+.pin-list a:focus-visible { outline-offset: -2px; }
+/* DC-08: a link that stands on its own line */
+a.pin-sendiri, .pin-keadaan-siapa a { display: inline-flex; align-items: center; min-height: var(--control-md); text-decoration: underline; text-underline-offset: 3px; }
+/* DC-10: the ID card's facts as ordinary text beneath it */
+.pin-idn-fakta { list-style: none; display: grid; gap: var(--space-1); margin: 0; padding: 0; overflow-wrap: anywhere; }
+/* DC-11: a report's small note is never under 12 px; a class that sets its own size keeps it */
+:where(.pin-lk) small { font-size: var(--t-eyebrow); line-height: var(--t-eyebrow-lh); }
+/* DC-15: the dots' track and the band lines are part of the figure on paper */
+.pin-lk-jalur::before, .pin-lk-zona { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* DC-13: with the system's colours forced, the chosen option and the finished steps are still told apart */
+@media (forced-colors: active) {
+  .pin-lang button[aria-pressed="true"], .pin-seg input:checked + span, .pin-seg-tautan a[aria-current="page"] span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .pin-jstep::before { forced-color-adjust: none; background: GrayText; }
+  .pin-jstep .pin-dot { forced-color-adjust: none; border-color: GrayText; background: Canvas; }
+  .pin-jstep.pin-done::before, .pin-jstep.pin-now::before { background: CanvasText; }
+  .pin-jstep.pin-done .pin-dot { border-color: CanvasText; background: CanvasText; }
+  .pin-jstep.pin-now .pin-dot { border-color: Highlight; background: Highlight; outline: 2px solid CanvasText; outline-offset: 2px; }
+}

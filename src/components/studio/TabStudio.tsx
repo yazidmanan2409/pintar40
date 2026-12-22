@@ -37,7 +37,8 @@ export default function TabStudio({ tab, label }: { tab: ReadonlyArray<readonly 
   }, [tab]);
 
   return (
-    <nav ref={baris} className="pin-switch" aria-label={label}>
+    // DC-29: a tab reached by keyboard comes wholly into view (the row's scroll padding clears the faded edge)
+    <nav ref={baris} className="pin-switch" aria-label={label} onFocus={(e) => e.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
       {tab.map(([href, text]) => (
         <Link key={href} href={href} aria-current={kini(href) ? "page" : undefined}>{text}<TandaTautan /></Link>
       ))}

@@ -124,7 +124,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
         <JejakSiklus posisi={p} locale={locale} />
 
         <section className="pin-lanjut">
-          <p className="pin-eyebrow">{s("siklus.sekarang")}</p>
+          <p className="pin-eyebrow">{s("siklus.panel.eyebrow")}</p>
           <h2>
             {s(statusKey(p) as HleEvent)}
             {p.langkah === "PELAJARAN" && p.pelajaranTotal > 0

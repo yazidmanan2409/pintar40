@@ -155,25 +155,6 @@ export default async function Kelas({
         {/* AR-D (L-45): what waits for this reader to decide, wherever it is; nothing → the one empty line */}
         <MenungguAnda baris={tungguAnda} locale={locale} persona="educator" tautan={rute(tempat)} />
 
-        <dl className="pin-facts">
-          <div>
-            <dt>{s("mengajar.fakta.mapel")}</dt>
-            <dd>{fakta.mapel ?? "—"}</dd>
-          </div>
-          <div>
-            <dt>{s(kataAnggota("mengajar.fakta.murid", ctx.ini.jenis))}</dt>
-            <dd className="pin-num">{format.number(fakta.murid.length, locale)}</dd>
-          </div>
-          <div>
-            <dt>{s("mengajar.fakta.materi")}</dt>
-            <dd>
-              {aktif.length > 0
-                ? format.number(aktif.length, locale)
-                : s("mengajar.fakta.materi.kosong")}
-            </dd>
-          </div>
-        </dl>
-
         {/* S3a (R1): ONE primary action, chosen by the state of the class (aksiUtama), and the rest as quiet row-links to the same places under the same conditions as before */}
         <div className="pin-aksi-kelas">
           {utama === "bukti" ? (
@@ -202,6 +183,25 @@ export default async function Kelas({
             ) : null}
           </ul>
         </div>
+
+        <dl className="pin-facts">
+          <div>
+            <dt>{s("mengajar.fakta.mapel")}</dt>
+            <dd>{fakta.mapel ?? "—"}</dd>
+          </div>
+          <div>
+            <dt>{s(kataAnggota("mengajar.fakta.murid", ctx.ini.jenis))}</dt>
+            <dd className="pin-num">{format.number(fakta.murid.length, locale)}</dd>
+          </div>
+          <div>
+            <dt>{s("mengajar.fakta.materi")}</dt>
+            <dd>
+              {aktif.length > 0
+                ? format.number(aktif.length, locale)
+                : s("mengajar.fakta.materi.kosong")}
+            </dd>
+          </div>
+        </dl>
 
         <Bagian id="pin-berjalan" tingkat={2} judul={s("mengajar.berjalan.kelas")}>
           {buka.length === 0 ? (

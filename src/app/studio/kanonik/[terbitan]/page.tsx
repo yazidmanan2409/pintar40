@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
+import { format } from "@/lib/hle";
 import { card, kataStudio } from "../../_lib";
 import Kosong from "@/components/Kosong";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -24,7 +25,8 @@ type Params = Promise<{ terbitan: string }>;
 export default async function KanonikTerbitan({ params }: { params: Params }) {
   const { terbitan } = await params;
   const supabase = await supabaseServer();
-  const s = kataStudio(await currentLocale());
+  const locale = await currentLocale();
+  const s = kataStudio(locale);
   const { data: outline } = await supabase.rpc("distributed_release_outline", { p_release: terbitan });
 
   const rows = (outline ?? []) as Array<{
@@ -51,7 +53,7 @@ export default async function KanonikTerbitan({ params }: { params: Params }) {
                 </Link>
                 {r.lesson_summary ? <p className="pin-ket">{r.lesson_summary}</p> : null}
                 <p className="pin-ket-3 pin-num">
-                  {r.objective_count} {s("studio.kanonik.unit.tujuan")} · {r.item_count} {s("studio.definisi.unit.soal")}
+                  {r.objective_count} {s("studio.kanonik.unit.tujuan")} · {format.tunggal(`${r.item_count} ${s("studio.definisi.unit.soal")}`, locale)}
                 </p>
               </>
             ) : null}
