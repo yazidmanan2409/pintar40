@@ -25,6 +25,13 @@ So:
 - D. Pemetaan / Uji Penguasaan where the screen redirects first (unfinished Pemetaan Awal, attempt already used): the learner lands on the product's own page, with no refusal line.
 A suspended person is never named by ruling; that is not a shortfall.
 
+## Two corrections while building (the Chief Architect, 22 Dec 04:51Z). Both only apply version 3; govern where the text differs.
+1. **Case B** contradicted rule 1. A departed learner who holds their own sitting on a standalone quick assessment reads the named line (as built). The accepted exception gets narrower, not wider.
+2. **Three sentences leave the closed list**, listed as not reached (rule 3). Read on main `49201880c`, not walked:
+   - «this assessment assignment is CLOSED …» and «the learning assignment is …»: ending or withdrawing closes the assessments and moves the learning assignment in one transaction, under rows the start locks first, so `may_start_assessment` answers (`ASSIGNMENT_CLOSED`) before either sentence; no client can write either table.
+   - «… cannot begin a new attempt»: `assign_release` takes only a published release; a published release can then only be superseded (still starts) or withdrawn (`may_start_assessment` answers `RELEASE_WITHDRAWN` first). I found **no product route**. One thing a reading cannot exclude: a row already in a database from before the publish rule. That is data, not a route.
+   - If one ever arose, the start is still refused and the learner sees the error page. The unit's PR says so in these words.
+
 ## ACCEPTED EXCEPTION to the named-refusal requirement for 4.1 (`AUDIT-79-AR79-PLAN.md` line 143)
 **Owner decision, 22 Dec** (relayed by the Chief Architect, 02:28Z), verbatim:
 > «Option A approved. Record this as an explicitly accepted exception to the named-refusal requirement for 4.1. Carry the more precise explanation forward for consideration during rationalisation. No additional scope. Proceed as planned.»
@@ -33,7 +40,7 @@ Option A: no migration; the reason is named only where it is safe to name it; ot
 
 **The cases it covers** (a refused «Mulai» that does not name its reason):
 - A. Standalone start screen, the learner holds no sitting of their own there (including closed, window ended, withdrawn): the neutral line.
-- B. The assignment has been ended or taken from the learner, either route: the neutral line.
+- B. ~~The assignment has been ended or taken from the learner, either route: the neutral line.~~ Ended or taken from the learner, **and no sitting of their own there shows it**: the neutral line. (A departed learner who holds their own sitting on a standalone quick assessment reads the **named** line, as rule 1 says. See the corrections of 04:51Z.)
 - D. Pemetaan Awal or Uji Penguasaan, where the screen already sends the learner on before any line could be drawn (unfinished Pemetaan Awal, attempt already used): the product's own page, no refusal line.
 
 ~~**Not covered by these words:** C, the three refusals `may_start_assessment` does not give. They keep the error page and remain the separate stated limit (LATER, post-4.1 list).~~
@@ -51,7 +58,7 @@ Option A: no migration; the reason is named only where it is safe to name it; ot
 8. The builder checks whether a learner whose only enrolment has ended reaches the screen at all. If the layout sends them on first, case B has no line there: say so, for the Chief Architect.
 
 ## C is in (the Chief Architect, 22 Dec 02:39Z). **Final for building.** Governs where the text above or below differs. Nothing further is added.
-1. **What counts as a refused start is one closed list.** In `pesanTertutup` (`src/lib/pemeliharaan-kontrak.ts`, the one place that reads the database's words) these sentence beginnings become one fixed token: «cannot start this assessment: », «this quick assessment is over material this school cannot use right now», «this assignment is over material that cannot begin a new attempt», «the learning assignment is », «this assessment assignment is CLOSED». `PASSED_IN_FORCE` keeps its own token, read first. ~~Plus one code with its detail: PR050 / `ASSIGN_EXPOSED_CONTENT`.~~ (Not reachable: see the rulings above.)
+1. **What counts as a refused start is one closed list.** In `pesanTertutup` (`src/lib/pemeliharaan-kontrak.ts`, the one place that reads the database's words) these sentence beginnings become one fixed token: «cannot start this assessment: », «this quick assessment is over material this school cannot use right now», ~~«this assignment is over material that cannot begin a new attempt», «the learning assignment is », «this assessment assignment is CLOSED»~~ (not reached: corrections of 04:51Z). `PASSED_IN_FORCE` keeps its own token, read first. ~~Plus one code with its detail: PR050 / `ASSIGN_EXPOSED_CONTENT`.~~ (Not reachable: see the rulings above.)
 2. **`mulaiAsesmen`:** after the existing handling, the token ~~or that code~~ → `redirect(kembali + ?mulai=ditolak)`. **It no longer asks `mayStart`** (the screen does). Anything else still throws.
 3. **After a refused press no screen draws «Mulai».** With the flag: the named line where `may_start_assessment` gives a named reason and the assignment is the learner's own (version 3); otherwise the neutral line, also where `may_start` answers OK. This widens version 3's «read only where there is nothing else to show». A forged flag only shows the neutral line.
 4. **Not reached, listed, no fixture:** PR170 (a non-controlling session: no product route to it at a press); PR050 (exposed content): **«not reachable by any product route, left as it is»** (the Chief Architect, 22 Dec 04:04Z); the PR lists it in the same words. The one replaced function stays the only exception.
