@@ -32,10 +32,15 @@ One incident is held until its correction is verified. Some further incidents co
 | S7 | A participant is never told «murid» on the pages that address them | `S3A-U13`, `S3B-U12` | planted fault (S3B-U12: PR #155 text) |
 | S8 | Every journey script using a removed style class is listed with its page | `S3A-U15` | seen red (reviewer’s build read of S3a) |
 | S9 | Word rules run over the whole dictionary | `ARC-K01`, `K1-W01` | each plants a forbidden wording and requires it caught |
-| S10 | The record is refused «complete» while it has gaps (O1) | `scripts/closure/periksa-catatan.mjs`; 16 planted tests | each refusal switched off in turn makes a test fail. Run by hand; not yet used at a closing |
-| S11 | A commit has every check and both journeys parts on that commit (O3, O4) | `scripts/closure/periksa-sha.mjs`; planted tests | same; on real commits it passed a complete one and refused a red one. Run by hand; not yet used at a freeze |
 | S12 | A new database function is revoked from everyone by default in the same migration | `F06-S01` | watched to fail three ways (commit `82a85e1cc`) |
 | S13 | An applied migration is never edited | CI upgrade-path job | seen red on the incident it records (`1bc2900e7`) |
+
+### Implemented, not yet verified: a reviewer has not been recorded as seeing them refuse
+
+| Id | Safeguard | Where | So far |
+|---|---|---|---|
+| S10 | The record is refused «complete» while it has gaps (O1) | `scripts/closure/periksa-catatan.mjs`; planted tests | the author switched each refusal off in turn and a test failed. Run by hand |
+| S11 | A commit has every check and both journeys parts on that commit (O3, O4) | `scripts/closure/periksa-sha.mjs`; planted tests | the same. Run by hand |
 
 ## 3 · Incidents
 
@@ -71,16 +76,16 @@ One incident is held until its correction is verified. Some further incidents co
 | 26 | Verification runs lost: two killed by time limits, one run with the database down (414 rows skipped); an earlier port check twice reported success without checking | builder’s account, 21 Dec (local runs) | a run could start and report without its preconditions | avoidable, repeated | S1 covers the preconditions; no time budget yet; O10 | OUTSTANDING |
 | 27 | A session-start test failed on some runs and passed on others: **UNRESOLVED** | PR #148; reviewer’s records | one way of failing reproduced and removed; CI’s own cause never captured | genuine, open | the test now prints the refusal; no safeguard | OUTSTANDING |
 | 28 | A draft treated as private sat on a public branch | read-through 22 Dec | a public branch is published at the push | avoidable, repeated (16) | rule only | OUTSTANDING |
-| 29 | CI red at four heads while local results were reported | run conclusions, 21 to 22 Dec | the run’s own conclusion not asked for | avoidable, repeated | S11 (O3, O4) built; run by hand, not yet used at a freeze | OUTSTANDING |
+| 29 | CI red at four heads while local results were reported | run conclusions, 21 to 22 Dec | the run’s own conclusion not asked for | avoidable, repeated | S11 (O3, O4) implemented, not yet verified | OUTSTANDING |
 | 30 | A check that read only source passed while the page did not hold the condition | reviewer’s ruling 21 Dec | a source test stood for the outcome | avoidable | that test now reads the running page; no general check | OUTSTANDING |
-| 31 | A final journeys run failed on a changed text: a second full round (57 minutes, about 160 runner-minutes) | runs 50950362257, 50957691191, 50957552218 | the journeys part not run before the freeze | avoidable, repeated (17, 21) | S11 (O3, O4) built; run by hand, not yet used at a freeze | OUTSTANDING |
-| 32 | Rows assigned to units were not closed and nobody noticed | reconciliation of 22 Dec | acceptance did not ask for rows by name | avoidable | S10 (O1) built; run by hand, not yet used at a closing | OUTSTANDING |
+| 31 | A final journeys run failed on a changed text: a second full round (57 minutes, about 160 runner-minutes) | runs 50950362257, 50957691191, 50957552218 | the journeys part not run before the freeze | avoidable, repeated (17, 21) | S11 (O3, O4) implemented, not yet verified | OUTSTANDING |
+| 32 | Rows assigned to units were not closed and nobody noticed | reconciliation of 22 Dec | acceptance did not ask for rows by name | avoidable | S10 (O1) implemented, not yet verified | OUTSTANDING |
 | 33 | 18 local failures from a missing setting, not the code | 22 Dec (local run) | a run started without a setting its tests need | avoidable, repeated (26) | S1 | VERIFIED |
 | 35 | Two approved design parts not built in their units | `04-FINAL-RECOMMENDATIONS.md` §4.3; S2b and S3a specifications | specifications did not carry every assigned line | avoidable, repeated | O1, O2 | OUTSTANDING |
 | 36 | A line a specification required was not built | S3b specification, scope row 8 | no test named the row | avoidable | O2 | OUTSTANDING |
-| 37 | A batch recorded complete with most listed findings still open (22 of 25 by code reading) | `MATRIX.md`; plan of record 14 Dec | units were counted; the plan gave some findings by number and others not, and nothing checked either | avoidable, repeated | S10 (O1) built; run by hand, not yet used at a closing | OUTSTANDING |
+| 37 | A batch recorded complete with most listed findings still open (22 of 25 by code reading) | `MATRIX.md`; plan of record 14 Dec | units were counted; the plan gave some findings by number and others not, and nothing checked either | avoidable, repeated | S10 (O1) implemented, not yet verified | OUTSTANDING |
 | 38 | A record said a shared card was built in three kinds; one was | D2 specification; reading of 22 Dec | records written from the specification, not the build | avoidable | O1 for closure claims; otherwise rule only | OUTSTANDING |
-| 39 | A unit passed with a required comparison never run | account of 22 Dec | the unit’s own list of required checks was not read for results | avoidable, repeated | S10 (O1) built; run by hand, not yet used at a closing | OUTSTANDING |
+| 39 | A unit passed with a required comparison never run | account of 22 Dec | the unit’s own list of required checks was not read for results | avoidable, repeated | S10 (O1) implemented, not yet verified | OUTSTANDING |
 | 40 | An approved binding narrowed by a ruling, never taken to the owner | reviewer’s own record, 22 Dec | a ruling inside a unit could change what was approved | avoidable, repeated | O5 | OUTSTANDING |
 | 41 | A reading that softened a finding was passed on unchecked; the walk was right | J9 walk record | a softening checked less than a finding | avoidable | rule only | OUTSTANDING |
 | 42 | Questions marked for the owner were never asked | `ARD3-SWEEP.md` | a question in a file is not a question asked | avoidable | O5 | OUTSTANDING |
@@ -135,10 +140,10 @@ Automated wherever one is possible.
 
 | Id | Measure | Form | Owner | State |
 |---|---|---|---|---|
-| O1 | A unit or batch cannot be recorded complete while a row or finding listed to it has no closing evidence by id | script over the ledger and matrix | record keeper, builder | built (S10), run by hand |
+| O1 | A unit or batch cannot be recorded complete while a row or finding listed to it has no closing evidence by id | script over the ledger and matrix | record keeper, builder | implemented (S10), not yet verified |
 | O2 | A specification scope row that no test names fails the run | test that reads the specification | builder | not built |
-| O3 | A push report carries the run’s own concluded result, or says it has not concluded | script that reads the API | coordinator, builder | built (S11), run by hand |
-| O4 | A freeze is refused unless both journeys parts concluded on that sha | freeze step that reads the API | coordinator | built (S11), run by hand |
+| O3 | A push report carries the run’s own concluded result, or says it has not concluded | script that reads the API | coordinator, builder | implemented (S11), not yet verified |
+| O4 | A freeze is refused unless both journeys parts concluded on that sha | freeze step that reads the API | coordinator | implemented (S11), not yet verified |
 | O5 | Closing is refused while a question for the owner has no answer, or a narrowing has no owner decision | a list the closing check reads | coordinator | not built |
 | O6 | A fixture cannot reach a state the product’s own functions cannot create | static test | builder, reviewer | not built |
 | O7 | Every database entry point has a refusal case (after 4.1 by approval) | inventory test | reviewer | not built |

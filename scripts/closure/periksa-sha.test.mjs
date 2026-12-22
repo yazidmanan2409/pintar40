@@ -45,3 +45,17 @@ test("parts green but the run itself not successful", () =>
 test("one part not concluded", () => assert.match(tolak({ runs: [jalan([A(), B({ status: "queued", conclusion: null })])] }), /part B: not concluded, queued/));
 test("one part red with a clean log", () => assert.match(tolak({ runs: [jalan([A({ conclusion: "failure" }), B()])] }), /part A: failure/));
 test("an error line in a green part", () => assert.match(tolak({ runs: [jalan([A({ log: log(SHA, ["Z 1/1 PASS", "Z ##[error]x"]) }), B()])] }), /part A logged an error/));
+
+// the one named exception (the Chief Architect, 22 Dec): the production watch, skipped by its own condition
+const WATCH = { name: "production, from outside, read only", workflow: ".github/workflows/production-watch.yml", conclusion: "skipped" };
+const dengan = (c) => { const catatan = []; const salah = nilai({ sha: SHA, checks: [cek(), cek(c)], runs: [jalan([A(), B()])], catatan }); return { salah: salah.join("\n"), catatan: catatan.join("\n") }; };
+
+test("the skipped production watch passes, and is printed", () => {
+  const r = dengan(WATCH);
+  assert.equal(r.salah, "");
+  assert.match(r.catatan, /not run: production watch is off/);
+});
+test("another skipped name still refuses", () => assert.match(dengan({ ...WATCH, name: "watch" }).salah, /watch.*skipped/));
+test("the watch name with a failure still refuses", () => assert.match(dengan({ ...WATCH, conclusion: "failure" }).salah, /read only.*failure/));
+test("the watch name from another workflow still refuses", () => assert.match(dengan({ ...WATCH, workflow: ".github/workflows/ci.yml" }).salah, /skipped/));
+test("the watch name still going still refuses", () => assert.match(dengan({ ...WATCH, status: "in_progress", conclusion: null }).salah, /in_progress/));

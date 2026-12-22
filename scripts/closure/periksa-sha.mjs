@@ -3,6 +3,8 @@
  * Says whether one commit has its evidence (retrospective measures O3 and O4): every check concluded and successful,
  * and both journeys parts concluded on THAT sha (RELEASE_SHA in the job log) with no FAIL and no BLOCKED. Reads the
  * API through `gh api`; writes nothing and starts nothing. What it cannot read, it refuses.
+ * One exception, and only that one (the Chief Architect, 22 Dec): the production watch, skipped by its own condition.
+ * It is printed each time, never passed over silently.
  *
  *   node scripts/closure/periksa-sha.mjs --sha <40 characters> [--repo owner/name]
  *   exit 0 evidence complete · 1 something is missing, named · 2 could not read
@@ -14,11 +16,17 @@ const semua = (teks, pola) => [...teks.matchAll(pola)].map((m) => m[1]);
 const shaDalam = (job) => [...new Set(semua(job.log ?? "", /RELEASE_SHA: ([0-9a-f]{40})/g))];
 const bagian = (run, huruf) => run.jobs.find((j) => j.name.startsWith(`${huruf} `));
 
+const PANTAU = { name: "production, from outside, read only", workflow: ".github/workflows/production-watch.yml" };
+const pantauDilewati = (c) => c.name === PANTAU.name && c.workflow === PANTAU.workflow && c.conclusion === "skipped";
+
 /** `runs` is newest first and may be lazy; only as many are read as it takes to reach this sha's run */
-export function nilai({ sha, checks, runs }) {
+export function nilai({ sha, checks, runs, catatan = [] }) {
   const salah = [];
   if (!checks.length) salah.push("no check exists for this sha");
-  for (const c of checks) if (c.status !== "completed" || c.conclusion !== "success") salah.push(`check «${c.name}»: ${c.status === "completed" ? c.conclusion : c.status}`);
+  for (const c of checks) {
+    if (pantauDilewati(c)) catatan.push(`not run: production watch is off (check «${c.name}», skipped; the one named exception)`);
+    else if (c.status !== "completed" || c.conclusion !== "success") salah.push(`check «${c.name}»: ${c.status === "completed" ? c.conclusion : c.status}`);
+  }
 
   let run = null;
   for (const r of runs) {
@@ -78,17 +86,25 @@ function* jalannya(repo, sejak) {
   }
 }
 
+function alurKerja(repo, c) {
+  if (c.name !== PANTAU.name || c.conclusion !== "skipped") return c;
+  const run = /\/actions\/runs\/(\d+)\//.exec(c.details_url ?? "")?.[1];
+  return { ...c, workflow: run ? json(`repos/${repo}/actions/runs/${run}`).path : undefined };
+}
+
 function utama(argv) {
   const arg = (n) => { const i = argv.indexOf(n); return i < 0 ? undefined : argv[i + 1]; };
   const sha = arg("--sha") ?? "";
   let salah;
+  const catatan = [];
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the full 40 characters");
     const repo = arg("--repo") ?? execFileSync("git", ["remote", "get-url", "origin"], { encoding: "utf8" }).trim().replace(/\.git$/, "").split(/[/:]/).slice(-2).join("/");
     const sejak = json(`repos/${repo}/commits/${sha}`).commit.committer.date;
-    salah = nilai({ sha, checks: halaman(`repos/${repo}/commits/${sha}/check-runs`, "check_runs"), runs: jalannya(repo, sejak) });
+    salah = nilai({ sha, checks: halaman(`repos/${repo}/commits/${sha}/check-runs`, "check_runs").map((c) => alurKerja(repo, c)), runs: jalannya(repo, sejak), catatan });
   } catch (e) { console.error(`COULD NOT READ: ${String(e.stderr || e.message).trim()}`); return 2; }
   const jam = new Date().toISOString().slice(0, 19) + "Z";
+  for (const c of catatan) console.log(c);
   if (!salah.length) { console.log(`EVIDENCE COMPLETE for ${sha}, read ${jam}: every check and both journeys parts.`); return 0; }
   console.log(`NOT COMPLETE for ${sha}, read ${jam}:\n${salah.map((s) => `  ${s}`).join("\n")}`);
   return 1;

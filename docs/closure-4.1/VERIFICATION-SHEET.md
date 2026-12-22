@@ -1,6 +1,6 @@
 # PINTAR 4.1 · verification sheet for the final version
 
-**Owner of this sheet:** Pete. **Directive:** `docs/closure-4.1/DIRECTIVE.md` (branch `claude/quirky-meitner-a04smj` at `591bc3e6d`). **Candidate sha:** not yet fixed. **Every row is UNVERIFIED** until the named reviewer gives a verdict on the final sha. A reviewer writes the status in the row and the evidence in `RECORD.md`.
+**Owner of this sheet:** Pete. **Directive:** `docs/closure-4.1/DIRECTIVE.md` (branch `claude/quirky-meitner-a04smj` at `591bc3e6d`). **Candidate sha:** not yet fixed. **Every row is UNVERIFIED** until the named reviewer gives a verdict on the final sha, except F15 and F18, which show the reviewer’s FAIL on `35fac7b16` until a new verdict. A reviewer writes the status in the row and the evidence in `RECORD.md`.
 
 **Database changes:** the nine are in the last section, after L. Their rows are `DB-1-B` to `DB-9-U` in `MATRIX.md`.
 
@@ -181,10 +181,10 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | F12 | Participation presentation | captures judged | R2 | E4 | UNVERIFIED |
 | F13 | Pass conditions and results | captures judged against K-sets | R2, R3 | E1 | UNVERIFIED |
 | F14 | Sufficient, insufficient, withheld | each state judged | R2 | E4 | UNVERIFIED |
-| F15 | Approved terminology | dictionary check on the sha, then captures | R1, R6 | — | UNVERIFIED |
+| F15 | Approved terminology | dictionary check on the sha, then captures | R1, R6 | — | FAIL |
 | F16 | Nothing hidden or overlapping | overlap measured and captures judged | R2 | E4 | UNVERIFIED |
 | F17 | Keyboard, labels, screen reader | keyboard path and accessibility tree per page | R2 | — | UNVERIFIED |
-| F18 | No promise PINTAR cannot keep | every instruction read against what it does | R6, R2 | — | UNVERIFIED |
+| F18 | No promise PINTAR cannot keep | every instruction read against what it does | R6, R2 | — | FAIL |
 | F19 | Every design exception accounted | exception rows with owner decisions | R6 | E2 | UNVERIFIED |
 | F20 | Final screens against Version 1 | the design table filled from R2 | R6 | E2 | UNVERIFIED |
 
