@@ -1723,12 +1723,12 @@ html.pin-tuntun body { background: var(--pintar-primary-soft); }
 
 /* -------------------------------------------------------------------- the tip
    NOT Guidance Mode (§O-5). The page is exactly as it was; this is one white
-   card under the control it is about. No focus is taken, any other interaction
+   card beside the control it is about. No focus is taken, any other interaction
    dismisses it, and there is no timeout anywhere. */
 .pin-tip {
   position: fixed; z-index: 41;
-  /* Just under the shell header, which is where the control it is about sits.
-     A wide screen replaces this with the measured position. */
+  /* Just under the shell header. A wide screen replaces this with the place
+     measured beside the control, wherever that stands. */
   top: 56px;
   width: var(--measure-guide-tip); max-width: calc(100% - var(--space-6));
   background: var(--surface-1);

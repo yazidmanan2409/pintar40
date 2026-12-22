@@ -10403,6 +10403,11 @@
       "id": "S4H-B06",
       "runner": "static",
       "proves": "Source (pages and stylesheets): The class page opens with its action; report headings are one heading with the letter above; a focused Studio tab comes wholly into view (DC-17, DC-18, DC-29)"
+    },
+    {
+      "id": "S4H-C01",
+      "runner": "static",
+      "proves": "Source executed: the tip's own placing code, run against measured places of «Bantuan», keeps the card wholly inside the window and off the control, for a teacher at 1024 and 1280 among them; a pupil's and a phone's are unchanged (DC-44)"
     }
   ]
 }

@@ -227,7 +227,6 @@ export const s4HalamanTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const en = (k: string) => t(k as HleEvent, "staff", { locale: "en" });
-      const id = (k: string) => t(k as HleEvent, "staff", { locale: "id" });
       // DC-04: the footer names the link as it reads
       c.expect(en("mengajar.bukti.kaki").includes(`«${en("mengajar.bukti.per_soal")}»`), `the evidence footer names a link that is not there: ${en("mengajar.bukti.kaki")}`);
       // DC-12: counts read right at 0, 1 and many
@@ -316,6 +315,62 @@ export const s4HalamanTests: SelfTest[] = [
       c.expect(/onFocus=\{[^}]*scrollIntoView\(\{ block: "nearest", inline: "nearest" \}\)/.test(tanpaKomentar(baca(repoRoot, "src/components/studio/TabStudio.tsx")))
         && ada(css, ".pin-switch", /scroll-padding-inline:\s*var\(--space-8\)/, /max-width/), "a focused tab can stay cut or faded at the strip's edge");
       return c.verdict("the class page opens with its action; the report headings are the one heading, letter in a ring above; a focused Studio tab is brought wholly into view");
+    },
+  },
+  {
+    id: "S4H-C01", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // the component's own placing code, run against the places «Bantuan» was measured at (window width, height; its box)
+      const KASUS: Array<[string, number, number, [number, number, number, number], boolean?]> = [
+        ["a teacher at 1024", 1024, 768, [14, 443, 58, 487]],
+        ["a teacher at 1280", 1280, 800, [12, 519, 116, 563]],
+        ["a teacher at 1440, near the foot", 1440, 700, [12, 640, 116, 684]],
+        ["a pupil, top right", 1280, 800, [1150, 8, 1250, 52]],
+        ["bottom right", 1024, 700, [900, 640, 1000, 684]],
+        ["just above the phone width, at the left", 561, 700, [240, 12, 290, 56]],
+        ["a control kept in a closed menu", 820, 700, [0, 0, 0, 0]],
+        ["a phone", 390, 844, [300, 8, 370, 52], true],
+      ];
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const React = (await import("react")).default;' +
+        '  let efek = [], kotak = [];' +
+        "  React.useState = (v) => [v, (x) => { if (typeof x !== 'boolean') kotak.push(x); }];" +
+        "  React.useEffect = (f) => { efek.push(f); };" +
+        '  const m = await import("file://" + process.cwd() + "/src/components/tur/TipSetelahTutup.tsx");' +
+        "  const K = m.default?.default ?? m.default;" +
+        "  const hasil = JSON.parse(process.env.KASUS).map(([nama, w, h, [kiri, atas, kanan, bawah], ponsel]) => {" +
+        "    efek = []; kotak = [];" +
+        "    globalThis.document = { querySelector: () => ({ getBoundingClientRect: () => ({ left: kiri, top: atas, right: kanan, bottom: bawah, width: kanan - kiri, height: bawah - atas }) }) };" +
+        "    globalThis.window = { innerWidth: w, innerHeight: h, matchMedia: () => ({ matches: !!ponsel }), addEventListener() {}, removeEventListener() {} };" +
+        '    K({ pesan: "tur.tip.mengerti", locale: "id", persona: "educator", onTutup() {} });' +
+        "    efek[0]();" +
+        "    return kotak.at(-1);" +
+        "  });" +
+        "  process.stdout.write(JSON.stringify(hasil));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"],
+      { cwd: repoRoot, encoding: "utf8", env: { ...process.env, KASUS: JSON.stringify(KASUS) } });
+      if (!c.expect(anak.status === 0, `the tip could not be run: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) return c.verdict("");
+      type Gaya = { top?: number | "auto"; bottom?: number; left?: number; right?: number; maxWidth?: string } | null;
+      const gayaTip = JSON.parse(anak.stdout) as Gaya[];
+      // the card is 300 px wide and was measured under 160 px tall; the stylesheet puts its top at 56 where no other is given
+      const kotakDari = (g: NonNullable<Gaya>, w: number, h: number) => {
+        const lebar = Math.min(300, w - Number(/100% - (\d+(?:\.\d+)?)px/.exec(g.maxWidth ?? "")?.[1] ?? 24));
+        const x = g.left ?? w - (g.right ?? Number.NaN) - lebar;
+        const y = typeof g.top === "number" ? g.top : g.bottom !== undefined ? h - g.bottom - 160 : 56;
+        return { x, y, kanan: x + lebar, bawah: y + 160, lebar };
+      };
+      KASUS.forEach(([nama, w, h, [, atas, , bawah], ponsel], i) => {
+        const g = gayaTip[i]!;
+        if (ponsel) { c.expect(g === null, `${nama}: the tip was given a place; the stylesheet places it on a phone`); return; }
+        const k = kotakDari(g!, w, h);
+        c.expect(k.x >= 8 && k.kanan <= w - 8 && k.y >= 8 && k.bawah <= h && k.lebar >= 240, `${nama}: the tip is not wholly inside the window (${JSON.stringify(k)} in ${w}×${h})`);
+        if (bawah > atas) c.expect(k.bawah <= atas || k.y >= bawah, `${nama}: the tip covers «Bantuan»`);
+      });
+      // unchanged where it was already right: a control at the top right keeps the card under it, right edges aligned
+      c.expect(gayaTip[3]?.top === 60 && gayaTip[3]?.right === 30, `a pupil's tip moved: ${JSON.stringify(gayaTip[3])}`);
+      return c.verdict("the tip after the tour lies wholly inside the window wherever «Bantuan» stands: left, right, top, near the foot, or in a closed menu; a pupil's and a phone's are as they were");
     },
   },
 ];

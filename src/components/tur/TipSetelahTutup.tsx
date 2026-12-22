@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
 
 /**
@@ -36,9 +36,9 @@ export default function TipSetelahTutup({
   // `ada` is whether there is a control to anchor to at all; `kotak` is where,
   // and is deliberately absent on a phone where the stylesheet places it.
   const [ada, setAda] = useState(false);
-  const [kotak, setKotak] = useState<{ top: number; right: number } | null>(null);
+  const [kotak, setKotak] = useState<CSSProperties | null>(null);
 
-  // Anchored under the control it is about. If that control is not on this
+  // Anchored beside the control it is about. If that control is not on this
   // page the tip is not drawn at all — a sentence pointing at nothing is worse
   // than silence, and the tour's own step already said where Help lives.
   useEffect(() => {
@@ -52,7 +52,21 @@ export default function TipSetelahTutup({
         return;
       }
       const r = el.getBoundingClientRect();
-      setKotak({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+      // A control kept in a closed menu has no box to stand beside: the card waits at the right, under the header.
+      if (r.width === 0) {
+        setKotak({ right: 8 });
+        return;
+      }
+      // DC-44: «Bantuan» stands top right for a pupil and at the foot of the left column for staff. The card opens from
+      // the edges the control is nearest, towards the middle, so it lies wholly inside the window wherever that is.
+      const kiri = r.left + r.width / 2 < window.innerWidth / 2;
+      const samping = Math.max(8, kiri ? r.left : window.innerWidth - r.right);
+      const atas = r.top + r.height / 2 <= window.innerHeight / 2;
+      setKotak({
+        ...(kiri ? { left: samping } : { right: samping }),
+        ...(atas ? { top: r.bottom + 8 } : { top: "auto", bottom: window.innerHeight - r.top + 8 }),
+        maxWidth: `calc(100% - ${samping + 8}px)`,
+      });
     }
     ukur();
     window.addEventListener("resize", ukur);
