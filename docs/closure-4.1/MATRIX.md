@@ -53,7 +53,7 @@ Spec: `docs/post-4.1/S3A-SPEC.md` at `865b5eba3`, written by Pete. Tests: `selft
 | S3a-06b | L-120: «Ubah jadwal»’s required reason is answered by PINTAR’s own line; S3a closes it after rewriting the page, tied to a before-and-after case | PoR (S3a: L-120); ledger L-120 | — | The form was converted in F1 | `selftest/f1-bentuk.test.ts`; **S3a neither names nor closes it** | UNVERIFIED | to verify on the final version |
 | S3a-07 | The scheduling rules captured before the rewrite and unchanged after | PoR (S3a scheduling) | Yes (6) | Yes | S3A-U07, walk C6 | UNVERIFIED | — |
 | S3a-08 | The lowest band reads at 3 : 1 on every drawing | FR R9 | Yes (4) | Yes | S3A-U08 | UNVERIFIED | — |
-| S3a-09 | The context switcher shows the full role and school | FR R11; placed in S3a by the Chief Architect, 17 Dec | Yes (5): left, named | No | — | EXCEPTION PROPOSED | **not built**, no owner decision (C-22) |
+| S3a-09 | The context switcher shows the full role and school | FR R11: «**Later**, with S3a’s chrome if it is cheap»; FR §4.3 lists R11 under S3a; placed in S3a by the Chief Architect, 17 Dec | Yes (5): left, named | No | — | ~~EXCEPTION PROPOSED~~ NOT APPLICABLE | one plain line to the owner, not a missed approval: the approval places it «Later», the placement of 17 Dec put it in S3a, and it was not built (C-22) |
 | S3a-10 | Sections through the one primitive; lists through the row link | FR R4, R5; §4.3 | Yes (3), the bukti page words only | Partly: bukti, soal, ulang keep older sections | S3A-U04 | UNVERIFIED | narrowed: left to the S4 sweep (see S4) |
 | S3a-11 | `/pengembangan/[simpul]` walked with head of department and Dekan | PoR 17 Dec 02:55Z; route list (S3a) | No | page unchanged | **no walk or test record found** | UNVERIFIED | evidence missing |
 | S3a-12 | Words: L-17, L-19, L-22, L-24, L-145 on these pages (L-120: S3a-06b) | AR-79 plan AR-G, AR-F | — | — | ledger reconciliation | UNVERIFIED | L-17, L-19, L-22, L-24 moved to S4 (owner 22 Dec) |
@@ -171,7 +171,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-19 | Possibly a paragraph of explanation before the teacher's evidence (to judge on screen). | — | T5 | to judge |
 | C-20 | A refused school-transfer request loses the typed reason. | S2a-01 | — | narrowed |
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
-| C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | exception proposed |
+| C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | ~~exception proposed~~ for the owner: placed «Later» by the approval |
 | C-50 | Possibly a refusal read out twice, and «Keluar» styled differently on a wide screen; neither was measured. | H1-02 | — | evidence missing |
 | C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. | H1-03 | — | evidence missing |
 
