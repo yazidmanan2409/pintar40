@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | A2B-SP2: likely cause, challenged | The theory holds by reading; **the S3b fixture's leftover survives even a passing run**, so the fix is in `adhocSql`; still unresolved until shown | [A2B-SP2-CAUSE-CHALLENGE.md](A2B-SP2-CAUSE-CHALLENGE.md) |
 | 2026-12-22 | S3b CI red at d08ea53a2 | **BLOCKER**: a debug write to a machine's path left in S3B-U12 (my miss; my «no BLOCKER» withdrawn); A2B-SP2 500 unexplained, a test-only capture proposed | [S3B-CI-RED-d08ea53a.md](S3B-CI-RED-d08ea53a.md) |
 | 2026-12-21 | S3b delta read @ d08ea53a2 | **No BLOCKER** by reading; page same as f144415c5; condition 2 shown by the builder's press; FINAL needs CI and journeys on this sha | [S3B-DELTA-READ-d08ea53a.md](S3B-DELTA-READ-d08ea53a.md) |
 | 2026-12-21 | S3b delta read @ f144415c5 | Not a PASS or FINAL: key by result **accepted** on the builder's browser measurement (my fresh-key amendment withdrawn); one press owed (refused revoke shows the reason back), then CI and journeys | [S3B-DELTA-READ-f144415c.md](S3B-DELTA-READ-f144415c.md) |
