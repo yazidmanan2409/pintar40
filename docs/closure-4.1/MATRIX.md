@@ -921,9 +921,9 @@ Read by Pete line by line; the earlier section below was sorted by a helper. Ent
 | RU-23 | «Cetak» prints only the certificate the page showed (ruling 110) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:281` | PRESENT `src/components/sertifikat/AksiCetak.tsx:36` | UNVERIFIED |
 | RU-24 | A non-score failure shows the count with no verdict word (ruling 112); an inherited review line and «Sertifikat ini berlaku» never show where they are untrue (113, 114) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:283-285` | NOT ESTABLISHED | UNVERIFIED |
 
-### Plan of record, December (lines 645 to 5,105)
+### Plan of record (all 5,105 lines)
 
-Read by Pete line by line on 22 Dec. Lines 1 to 644 are not yet read, so the source stays open. Entered here: owner decisions and approved changes of scope that ask something of the product or its verification, and that no row above states. Not entered: how the work was run, one-off authorisations, and conditions a batch closed before it merged. Ids begin «PoR-» so that they are not taken for the readiness register’s PR- items.
+Read by Pete line by line on 22 Dec. ~~Lines 1 to 644 are not yet read, so the source stays open.~~ Lines 1 to 644 (November) were read the same day, and gave PoR-22 and PoR-23. Already stated by rows, from those lines: a fresh credential after reinstatement (RU-22); «Cetak» prints only what is shown (RU-23); no verdict word where the score does not explain it (RU-24); «kamu» (K1); a screen’s rules enforced by the database (T-10). Entered here: owner decisions and approved changes of scope that ask something of the product or its verification, and that no row above states. Not entered: how the work was run, one-off authorisations, and conditions a batch closed before it merged. Ids begin «PoR-» so that they are not taken for the readiness register’s PR- items.
 
 Already stated by a row, so referenced and not entered twice: question counts exclude open sittings (D-02); the owner question on learner answers (D-05); the finding to be reassessed at closure (D-06); operating policies and the safeguarding contact (D-07); silent loss of tests (D-01); narrowed reading of learner answers, randomisation proofs, primary-school wording, page language, database messages kept out of logs, identifier scan (the unit rows P1, F1, K1, S2a, L1, L2, Guard unit); the design decisions of 17 Dec (S2b-04 to S2b-09, S2b-13, S3a-05, S3b-01, S3b-02, S3b-05); the fresh reader and the retrospective (verification sheet, sections J and K).
 
@@ -952,6 +952,8 @@ Placed after 4.1 by these entries, so not rows: the wider design refinement and 
 | PoR-19 | The production release note tells the owner that approved packages have no content-check run (57 on staging), and that approving one again needs the author’s re-check or a send-back | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:2695` | ABSENT from `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` (no row found by searching its text; no other release note looked at) | UNVERIFIED |
 | PoR-20 | Items carried to the owner’s list on 11 Dec are on the list of work after 4.1, or closed | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:3074`, `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:3124` | NOT ESTABLISHED | UNVERIFIED |
 | PoR-21 | The CI port fault CI-W54322 stays open until the diagnostic shows what holds the port and a correction is tied to it; later green runs do not close it | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:4668` | PRESENT as open in `docs/knowledge-base/F-dev-verification.md:83`; it is carried into the closure record | UNVERIFIED |
+| PoR-22 | Audit 79 ends with one consolidated closure report: findings and dispositions, causes and resolutions, CI-1 and CI-2, independent verification, what is outstanding, why earlier verification missed the significant findings, and lessons (ruling 99) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:270`; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:23` | ABSENT: no `docs/post-4.1/AUDIT-79-CLOSURE-REPORT.md` on main; it is due at closure | UNVERIFIED |
+| PoR-23 | Four reviewer’s notes placed into later units on 30 Nov: the readiness row’s «tempatkan di Pindah» shortens the section’s name; the learner’s bar takes three rows at 320; the import preview’s «Peran» block; a doubled search line | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:557`; `ARB-KATA.md:507` (branch `ux-1/daisy-experience`) | The words are unchanged `src/lib/hle.ts:5453`; the three layout notes NOT ESTABLISHED | UNVERIFIED |
 
 ## Approved sources
 
@@ -998,7 +1000,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/batches/c3w-1-HANDOFF.md` | 71 | «not a requirement source» | — | a record |
 | `docs/completion-4.1/batches/c3w-1-RESUME.md` | 4 | «not a requirement source» | — | a record |
 | `docs/completion-4.1/batches/c3w-1-layar/CATATAN.txt` | — | «not a requirement source» | — | a record |
-| `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | — | — | ~~in part; December decisions traced by a helper~~ lines 645 to 5105 read by Pete 22 Dec, 21 rows PoR-01 to PoR-21; lines 1 to 644 not yet |
+| `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | Pete | 22 Dec | ~~in part; December decisions traced by a helper~~ 23 rows, PoR-01 to PoR-23 |
 | `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | — | — | in part; criteria traced by a helper |
 | `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | — | — | in part; findings traced by helpers |
 | Unit specifications S2a, S2b, S3a, S3b, S4, D2, H1, W1, K1 | — | — | — | in part |
