@@ -100,10 +100,10 @@ Word for word, as relayed by the Chief Architect:
 
 - «Approve seven days as the professional-learning assessment deadline for 4.1. After 4.1, both the completion deadline and reassessment waiting period should become configurable by authorised school administrators, with defaults of seven and fourteen days respectively. Record this in the roadmap. Do not expand the current implementation scope.»
 
-**What it settles for 4.1:** the deadline is seven days. In the unit for a participant shut out of an assessment: once the one «Tidak dihitung» is used, the next sitting closes seven days after its start, or on the assignment’s own date if that is earlier.
+**What it settles for 4.1:** ~~the deadline is seven days.~~ «Apply the narrow seven-day deadline for 4.1.» (owner, 22 Dec): the seven days apply only to the attempt after the one «Tidak dihitung». In the unit for a participant shut out of an assessment: once the one «Tidak dihitung» is used, the next sitting closes seven days after its start, or on the assignment’s own date if that is earlier.
 
 **When nothing has been answered by the closing date** (owner, 22 Dec, word for word): «Agreed, score it as today when time runs out». The attempt is used and scored as any ending by time; there is no new state.
 
 **Reason:** none is recorded for the figure of seven days. The reason for the fourteen-day waiting period is in [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md) §6.
 
-**After 4.1, not built:** both periods configurable by authorised school administrators, with these defaults. Who counts as «authorised» and the limits of each range are not yet decided.
+**After 4.1:** ~~**not built:** both periods configurable by authorised school administrators, with these defaults.~~ **Refined the same day** (owner, 22 Dec): the broader institutional policy is for subsequent review after 4.1, «with seven and fourteen days as proposed defaults, balancing functionality and ease of use». Both periods configurable by authorised school administrators; the defaults are **PROPOSED, NOT BUILT**. Who counts as «authorised» and the limits of each range are not yet decided.
