@@ -158,6 +158,14 @@ The words in row 21 were not true in one case: a learner who started while there
 - ID: «Murid yang sudah mulai tetap memakai batas yang sudah ia punya; memajukan atau mengundur tanggal tutup tidak mengubahnya. Hanya murid yang mulai ketika belum ada batas sama sekali mengikuti tanggal tutup yang baru, dan saat itu jawabannya dinilai.»
 - EN: “Students who have already started keep the limit they already have; moving the closing date earlier or later does not change it. Only a student who started when there was no limit at all follows the new closing date, and their answers are scored then.”
 
+## L. The longer rows the word search missed
+
+The 1,123 came from a word search. The other rows of five words or more (1,027 once those followed earlier are taken out) are now read for meaning: `alat/kalimat-1027.md`. Rows of fewer than five words are not checked. One public row that misleads; others by message.
+
+| # | Sentence (ID), key | Untrue when | What the person does or wrongly believes; how often | Smallest true ID / EN | Class |
+|---|---|---|---|---|---|
+| 24 | «Beberapa soal, satu jendela pendek. Hasilnya menjadi bukti pembelajaran seperti asesmen lain.» `mengajar.langkah.f5w` | always: the class mastery and gain figures take the Pemetaan Awal and the Uji Penguasaan only, never a Uji Cepat | a teacher expects the class figures to move after a Uji Cepat; ordinary | «Beberapa soal, satu jendela pendek. Hasilnya tercatat, tetapi tidak masuk angka penguasaan kelas.» / “A few questions, one short window. The results are recorded, but they do not go into the class mastery figures.” | MISLEADS |
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
