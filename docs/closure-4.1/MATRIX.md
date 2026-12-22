@@ -319,6 +319,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-97 | ~~A wording approved for retirement is still read to screen-reader users: `mengajar.murid1.di_bawah_target` (`KisiTopik.tsx:87`, `KomposisiKelas.tsx:360`, `:432`)~~ **Not a finding** (Chief Architect, 22 Dec): the retirement was withdrawn by its own author. The words owner: keep the key in `KisiTopik.tsx` and `KomposisiKelas.tsx` for objective cells, and replace it only in `mengajar/[kelas]/ulang/page.tsx` (`docs/coordination/ux/completion-4.1/ARC-KATA.md:246-249` on `lane-daisy`); that page no longer has it on main | the words owner’s check, part (b) | — | ~~approved retirement not carried out~~ | ~~**not sorted** (the words owner left it for sorting); Chief Architect~~ closed as not a finding | NOT APPLICABLE |
 | C-98 | A person who types the address of a lesson preview they may not open reads that the package is empty, not a refusal (`src/app/studio/pratinjau/[pelajaran]/page.tsx:76` draws `studio.paket.kosong`). Reached by a typed address only. The existing refusal line was approved for this on 16 Dec (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:4640`) and not carried out | PoR-20 | — | approved correction not carried out | S4, the second builder’s second package (Chief Architect, 22 Dec) | UNVERIFIED |
 | C-99 | At a school outside Jakarta’s zone, five places show a time or date on Jakarta’s clock, because the date helper is called without the school’s zone: `src/app/belajar/hasil/page.tsx:52`, `src/components/keamanan/PemulihanPin.tsx:59` and `src/app/konfigurasi/catatan-masuk/page.tsx:135` (these three say «WIB»); `src/app/aktivasi/page.tsx:78` and `src/components/akun/MeninggalkanPintar.tsx:41` (a date only, which can be one day off near midnight). Read by Bob, not seen drawn | SR-05 | — | approved requirement not met | waiting for the owner; the Chief Architect recommends S4 | UNVERIFIED |
+| C-100 | The start page of an Uji Penguasaan does not say how many attempts there are. Z-UX saw no attempt count there (`b6a7f2a90`, E11; preparation, as relayed by the Chief Architect); by reading, `src/components/siklus/OrientasiAsesmen.tsx` draws the number of questions and the closing time, and no attempt line. Nearest source found: `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:241` counts «attempts» among «the conditions the learner is shown before starting», inside a check that words agree, not as a build line | — | — | source is a words check, not a build line; to decide | with the Chief Architect | UNVERIFIED |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -1160,7 +1161,7 @@ Its findings L-1 to L-160 are in `LEDGER-TABLE.md`. Entered here: what the plan 
 
 ### Unit specifications S2b, S3a, S3b, S4, D2, and the step maps of S2a, H1, W1, K1
 
-Entered: what a specification promises that no S2b, S3a, S3b, S4 or D2 row states. Every test id they name is in `selftest/manifest.json`, except the three annotation scans (`S2B-K01`, `S3A-K01`, `S3B-K01`), which the earlier scan `D1-A01`, `D1-A02` covers, and `S3A-U06`, asserted inside `selftest/s3a-kelas.test.ts`. Items the specifications put after 4.1 are not requirements of 4.1 and are not entered.
+Entered: what a specification promises that no S2b, S3a, S3b, S4 or D2 row states. Every test id they name is in `selftest/manifest.json`, except the three annotation scans (`S2B-K01`, `S3A-K01`, `S3B-K01`), which the earlier scan `D1-A01`, `D1-A02` covers, and `S3A-U06`, asserted inside `selftest/s3a-kelas.test.ts`. Items the specifications put after 4.1 are not requirements of 4.1 and ~~are not entered~~ are entered on the after-4.1 list below, not as rows.
 
 | Id | Requirement as approved | Source | What main shows | Status | Read by |
 |---|---|---|---|---|---|
@@ -1496,6 +1497,30 @@ Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `do
 - The tour card on a small phone (L-159). Reason: the owner’s decision of 22 Dec. Size S. Owner: Second Eye; look Z-UX (Chief Architect, 22 Dec).
 - **Four approved keys that are not in the product, proposed for after 4.1 and with the owner** (Chief Architect, 22 Dec): `laporan.metrik.belum_ada_bukti.sekolah`, `ketiadaan.jumlah.murid.sekolah`, `tolak.arti_peserta`, `menunggu.admin.perpindahan`. Without the third, a participant gets no second line on a refused start (`docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236`, part (c)).
 - Row 5b of the F-1 key correction, with F1-R2 (the distractor figure still marks the old key as the key): after 4.1, with the 4.5 question statistics. Reason: a decision already taken in `C1W-F1-CORRECTION.md`; by the Chief Architect’s text search no page in `src` reads that figure, so nobody meets it today. Condition: settled before any question-health page is drawn. Size M. Owner: Second Eye; read by Sharon (Chief Architect, 22 Dec).
+- The start page of an Uji Penguasaan says neither the pass mark nor that some questions must be right. Reason: no approved requirement to say either on that page was found (owner rulings, active governance, unit specifications, the certificate conditions specification; `D2-CERTIFICATE-CONDITIONS-SPEC.md:241` says «what counts» and does not define it). Size S. Owner: Second Eye; words Daisy (proposed).
+
+### From the unit specifications
+
+Where a specification gives no reason, size or owner: «struck in the approved specification, not material», S, Second Eye, words Daisy (the Chief Architect, 22 Dec). Files: `docs/post-4.1/S2B-SPEC.md`, `S3A-SPEC.md`, `S3B-SPEC.md`, `D2-DECISION-CARD-SPEC.md` (branches `claude/s2b-spec`, `s3a-spec`, `s3b-spec`, `d2-spec`), `S4-UNIT-SPEC.md` (branch `claude/gracious-lamport-0m1qjr`), `docs/post-4.1/k1/K1-STEP0-MAP.md` (branch `ar79/k1-records`).
+
+| Item | Source line | Reason | Size | Owner |
+|---|---|---|---|---|
+| The working-dot chevron shift | S2B §2; S3A §2; S3B §2 | struck in the approved specification, not material | S | Second Eye; words Daisy |
+| The three review-marker keys in the annotation scan, and the retired keys | S2B §2; S3A §2; S3B §2 | struck in the approved specification, not material | S | Second Eye; words Daisy |
+| «Perpindahan» (its key `menunggu.admin.perpindahan` is one of the four above) | S2B §2; S3A §2; S3B §2; D2 «Not in D2» | D2: no such row exists today | S | Second Eye; words Daisy |
+| The permission catalogue's class audience for leaders, reconciled | S2B §2 | struck in the approved specification, not material | S | Second Eye; words Daisy |
+| A calculation date on the leader pages | S2B §2; S3A §2; S3B §2; D2 «Not in D2» | S2B: no data source | S | Second Eye; words Daisy |
+| The evidence-derived suggestion and «Lewati» | S3A §2 (R12); D2 «Not in D2» | new data about a teacher's decisions, new behaviour: a 4.5 candidate | S (none given) | Second Eye; words Daisy |
+| Any record of what a reviewer opens | D2 «Not in D2» | new behaviour: a 4.5 candidate | S (none given) | Second Eye; words Daisy |
+| For a professional-learning participant, the held line on the chapter page names «Guru Anda», though the platform admin decides | S4 §B | S4: the home says so today | S | Daisy |
+| The pass-mark line at `src/app/konfigurasi/page.tsx:1087` | S4 §G, item 4 | struck in the approved specification, not material | S | Second Eye; words Daisy |
+| A later English wording for «Belum dapat disimpulkan» (L-97), checked for every context | S4 §I | the owner's suggestion, left to the after-4.1 review | S | the reviewer confirms; words Daisy |
+| A school-level field for «kamu» (K1 option A; also PoR, above) | K1 step map §9, item 1 | a new write path and a migration, beyond AR-79's correction scope | S (none given) | Second Eye; words Daisy |
+
+Not put on this list:
+- **The two maintenance lines** (`pemeliharaan.darurat.aman`, second sentence; `pemeliharaan.darurat.asesmen`): S4 put them after 4.1, and the owner later did not accept that («correct in 4.1», C-16). `pemeliharaan.darurat.aman` is **with the owner** (the words owner's row 8, as the Chief Architect reported it).
+- Accepted exceptions the specifications name are already rows: S4-10, C-11 (O-2), C-22 (R11).
+- The Siapkan overlap goes after 4.1 only if it needs markup or words (S4 §F; S4-08). The browser's own message on the e-mail and name forms is «note only» (S4 §E2), not put after 4.1.
 
 ## Before the first real school
 

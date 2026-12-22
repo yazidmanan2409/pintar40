@@ -161,6 +161,10 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | E19 | Account lifecycle | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 | E20 | The above on phone and desktop | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 
+**Preparation runs, not verdicts** (`claude/audit-79-world` `0ee7eb2d0`, `audit/79/tangkapan/b6a7f2a9/e/`; `b6a7f2a90`, Chromium, Indonesian, 1280 and 390). Both are owed again on the final version.
+- E10: every compared step matched; none left unjudged.
+- E11: no compared step differed; one step not judged (the teacher's view of an official result, which needs a school whose results count).
+
 ## F. Design Grammar Version 1
 
 **Verdict:** Z-UX for what is seen; Pete and Daisy lead.
