@@ -13,3 +13,10 @@ Table @ `9f6805e3833cdaa46ba155c147f4da9fa86e3cea` (one file added) and the D1 r
 ## L-85 (the AI allowance before a draft request): ruled
 
 **Not shown in 4.1.** No read gives a teacher the figure today, so showing it needs a new database function and grant; the refusal already says the limit is reached and what to do. Not refused in principle: post-4.1, the school's remaining figure and the person's own may be shown to someone who may draft, with no other person's figure and no cost. Size: one read and one line. The row is deferred by this ruling.
+
+## The open rows: what is more than words (05:23Z, for the Chief Architect; code reading on main `49201880c`)
+
+- **L-97: nothing false left, by reading.** The case it named (a row withheld for privacy, explained as «data belum cukup») was on the school figures; those read the phrase alone since S2b. The legend survives on the class topic grid, where «—» means below the minimum or no figure (`class.topic_mastery` withholds only for several tests, and that draws words). A walk confirms.
+- **Not words:** L-34 (one line of code: `/belajar/[tugas]/lanjut` joins subject and title itself), L-32 (a link), L-72 (the screen shows the choices). L-34 is in the proposed words-only part: it needs its own test.
+- **L-32 also has a words half** not in the table's row: the error page tells a learner «pengelola sekolah Anda». The page is shared by everyone, so one sentence must serve all.
+- The other rows are words.
