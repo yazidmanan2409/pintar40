@@ -1,6 +1,6 @@
 # PINTAR 4.1 · closure record (closure directive)
 
-**Owner of this record:** Pete. **Directive:** `docs/closure-4.1/DIRECTIVE.md` (branch `claude/quirky-meitner-a04smj` at `591bc3e6d`). **In progress:** sections F and G opened; the other sections follow. Section A’s detail is in `MATRIX.md`.
+**Owner of this record:** Pete. **Directive:** `docs/closure-4.1/DIRECTIVE.md` (branch `claude/quirky-meitner-a04smj` at `591bc3e6d`). **In progress:** sections F, G, J and K opened; the other sections follow. Section A’s detail is in `MATRIX.md`.
 
 **Status words:** VERIFIED PASS · FAIL · UNVERIFIED · EXCEPTION PROPOSED · EXCEPTION ACCEPTED · NOT APPLICABLE. Every row starts UNVERIFIED. A row passes only after someone other than the builder has seen it on the final version. No candidate version is fixed yet.
 
@@ -49,3 +49,40 @@
 | G14 | Directive G | Infrastructure failures are distinguished from product failures, with evidence supporting the classification. | — | — | — | — | — | — | UNVERIFIED |
 | G15 | Directive G | Test coverage is not misrepresented as requirements coverage. | — | — | — | — | — | — | UNVERIFIED |
 | G16 | Directive G | Previously approved verification exceptions remain applicable to the final version. | — | — | — | — | — | — | UNVERIFIED |
+
+## J. Knowledge base and human maintainability (lead: Pete; independent fresh reader)
+
+| Reference | Authority | Expected behaviour | Implementation | Verification method | Observed result | Evidence | Candidate SHA | Independent reviewer | Disposition |
+|---|---|---|---|---|---|---|---|---|---|
+| J01 | Directive J | Knowledge base accurately reflects the final candidate. | — | — | corrections found since the last update are drafted and not yet on main | `docs/knowledge-base/` on main | — | — | UNVERIFIED |
+| J02 | Directive J | Original owner decisions and subsequent amendments remain traceable. | — | — | — | — | — | — | UNVERIFIED |
+| J03 | Directive J | Superseded information is clearly identified. | — | — | — | — | — | — | UNVERIFIED |
+| J04 | Directive J | Known limitations are accurately described. | — | — | — | — | — | — | UNVERIFIED |
+| J05 | Directive J | Architectural authorities and critical responsibilities are discoverable. | — | — | — | — | — | — | UNVERIFIED |
+| J06 | Directive J | Development setup instructions remain usable. | — | — | — | — | — | — | UNVERIFIED |
+| J07 | Directive J | Test and verification instructions reflect actual operation. | — | — | — | — | — | — | UNVERIFIED |
+| J08 | Directive J | Deployment, migration and recovery instructions identify their prerequisites and authority boundaries. | — | — | — | — | — | — | UNVERIFIED |
+| J09 | Directive J | An independent fresh reader can locate authoritative requirements without conversational briefing. | — | — | no fresh-reader read has been made for this closure | — | — | — | UNVERIFIED |
+| J10 | Directive J | The fresh reader can identify how a requirement maps to implementation and verification. | — | — | — | — | — | — | UNVERIFIED |
+| J11 | Directive J | Outstanding work is clearly prioritised, with ownership and dependencies. | — | — | — | — | — | — | UNVERIFIED |
+| J12 | Directive J | Handbook drafts are preserved for subsequent continuation. | — | — | handbook work is paused until 4.1 is accepted | — | — | — | UNVERIFIED |
+| J13 | Directive J | Restricted information is retained in appropriate private records. | — | — | — | — | — | — | UNVERIFIED |
+| J14 | Directive J | No secret or restricted information is included in public handover artifacts. | — | — | — | — | — | — | UNVERIFIED |
+
+## K. Engineering retrospective (lead: Pete; contributions: all)
+
+| Reference | Authority | Expected behaviour | Implementation | Verification method | Observed result | Evidence | Candidate SHA | Independent reviewer | Disposition |
+|---|---|---|---|---|---|---|---|---|---|
+| K01 | Directive K | Cover the whole available development history, not merely recent 4.1 units. | — | — | a draft is in progress and does not yet cover the whole history | `D1-RETROSPECTIVE-DRAFT.md` (branch `claude/d1-retro`; later rows not yet pushed) | — | — | UNVERIFIED |
+| K02 | Directive K | Separate genuine technical discoveries from avoidable engineering mistakes. | — | — | — | — | — | — | UNVERIFIED |
+| K03 | Directive K | Identify repeated mistakes despite previously documented lessons. | — | — | — | — | — | — | UNVERIFIED |
+| K04 | Directive K | Identify false-green verification incidents. | — | — | — | — | — | — | UNVERIFIED |
+| K05 | Directive K | Identify failures of requirements traceability. | — | — | — | — | — | — | UNVERIFIED |
+| K06 | Directive K | Identify wasted reruns, interrupted execution and preventable infrastructure failures. | — | — | — | — | — | — | UNVERIFIED |
+| K07 | Directive K | Identify shared incorrect assumptions between implementers and reviewers. | — | — | — | — | — | — | UNVERIFIED |
+| K08 | Directive K | Distinguish root causes from symptoms and consequences. | — | — | — | — | — | — | UNVERIFIED |
+| K09 | Directive K | Quantify impacts only where supporting evidence exists. | — | — | — | — | — | — | UNVERIFIED |
+| K10 | Directive K | Identify the actual preventive safeguard for each material lesson. | — | — | — | — | — | — | UNVERIFIED |
+| K11 | Directive K | Identify whether the safeguard is implemented, verified or still outstanding. | — | — | — | — | — | — | UNVERIFIED |
+| K12 | Directive K | Explain why previously established safeguards failed where mistakes recurred. | — | — | — | — | — | — | UNVERIFIED |
+| K13 | Directive K | Assign an owner to outstanding corrective measures. | — | — | — | — | — | — | UNVERIFIED |
