@@ -116,7 +116,7 @@ Checked against main `49201880c` by script: all 90 keys exist, all 90 differ (re
 
 | Row | Pages | Audience | Keys | Red on the old code, beyond the expected-words check |
 |---|---|---|---|---|
-| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | 30 | a 320 px look at the grid's first column and the headings (Z-UX) |
+| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | 30 | a 320 px look at the grid's first column and the headings (Z-UX), on the pre-freeze walk (ruled 05:48Z) |
 | L-18 the unit with the pass mark | `/konfigurasi`, `/mengajar` refusals, `/belajar/[tugas]` not-ready lines | admin, teacher («materi»); learner («bab») | 11 | — |
 | L-19, L-24, L-25 names of modes, school, teacher | `/pimpinan`, report templates, tour menu, feedback, `/akun` refusal | staff; learner for L-25 | 2, 14, 1 | — |
 | L-22 a sitting is not a «sesi» | sitting controls, correction refusals, assessment start | teacher, admin, Studio staff, learner | 26 | «sesi» stays for sign-ins |
@@ -126,7 +126,7 @@ Checked against main `49201880c` by script: all 90 keys exist, all 90 differ (re
 | error page | every failed page | anyone | 1 (`galat.arti`) | — |
 
 **Two things that are not yet in S4, for the Chief Architect:**
-1. **`mengajar.bukti.bagian` and `tindakan.lihat_topik`** change a frozen term (D-068, D-157(a); UX-41 recorded open) and `B5C-BUKTI-K01` asserts it. Built only once the owner confirms that the 22 Dec approval answers UX-41; otherwise both keys and that test stay.
+1. ~~**`mengajar.bukti.bagian` and `tindakan.lihat_topik`** change a frozen term (D-068, D-157(a); UX-41 recorded open) and `B5C-BUKTI-K01` asserts it. Built only once the owner confirms that the 22 Dec approval answers UX-41; otherwise both keys and that test stay.~~ **Ruled (the Chief Architect, 22 Dec 05:48Z):** both keys **wait** until the owner brings Dr Gladys's answer. With none by the freeze, they stay and the closure record lists them as open with Dr Gladys; S4 does not wait. `audit/journey.mjs:2444` and `B5C-BUKTI-K01` change only together with them.
 2. **`konfigurasi/page.tsx:1087`** also joins title and subject by hand (Daisy). The ledger row is the learner's page; the approved change is one line. Not in S4 without the owner.
 
 **Acceptance (b):** Daisy's list of tests and journey scripts holding an old text is the starting list, not the proof. Each is changed exactly; the full database-up suite on the frozen commit and both journeys parts are.
