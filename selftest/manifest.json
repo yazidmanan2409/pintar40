@@ -10438,6 +10438,11 @@
       "id": "S4H-D04",
       "runner": "static",
       "proves": "reads the copy table and the source of the three places that say who published a chapter"
+    },
+    {
+      "id": "S4H-E01",
+      "runner": "static",
+      "proves": "reads the copy table and the rendered html of the grid's key: a dash says there is not enough evidence yet"
     }
   ]
 }

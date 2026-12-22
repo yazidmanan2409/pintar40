@@ -525,4 +525,21 @@ export const s4HalamanTests: SelfTest[] = [
       return c.verdict("the copy table and the source of the class page and «Siapkan»: a chapter PINTAR published says so in all three places, and the neighbouring sentences hold for both");
     },
   },
+  {
+    id: "S4H-E01", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // the grid's three keys end alike: a dash is «not enough evidence to say», the product's own phrase for it
+      for (const k of ["laporan.kisi.kunci", "laporan.kisi.tanpa_target", "laporan.kisi.kunci_sebagian"]) {
+        const id = t(k as HleEvent, "staff"), en = t(k as HleEvent, "staff", { locale: "en" });
+        c.expect(id.endsWith("Tanda — berarti belum dapat disimpulkan.") && en.endsWith("A dash means not enough evidence to say yet."), `${k} ends «${id.slice(-60)}» / «${en.slice(-60)}»`);
+      }
+      // drawn under the grid, for a grid whose targets can be read and for one where none can
+      const kolom = (target: number | null) => [{ id: "a", nama: "5A", target, topik: { status: "ok", metric_id: "class.topic_mastery", label_key: "metrik.topik.label", value: [{ objective_id: "p", competency: "Modus", mean_score: 0.8, learners: 25 }] } }];
+      for (const html of gambar(repoRoot, "src/components/laporan/KisiTopik.tsx", [{ kolom: kolom(0.7), locale: "id" }, { kolom: kolom(null), locale: "id" }])) {
+        c.expect(/data-kisi-kunci="laporan\.kisi\.(kunci|tanpa_target)"[^>]*>[^<]*Tanda — berarti belum dapat disimpulkan\.</.test(html), `the grid's key is not drawn with the sentence: ${(/data-kisi-kunci[^<]*<\/p>/.exec(html) ?? [html.slice(0, 200)])[0]}`);
+      }
+      return c.verdict("renders the grid's key: each of its three forms ends by saying that a dash is not enough evidence to say yet, in both languages");
+    },
+  },
 ];
