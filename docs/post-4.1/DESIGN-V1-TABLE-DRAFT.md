@@ -6,7 +6,7 @@
 
 | # | Pages · role and state | Class (proposed) | What is wrong | Line | Size | S4 or ended-session unit |
 |---|---|---|---|---|---|---|
-| T1 | Evidence pages (30–35, 40, 42–47) · staff, filled | **To the owner: correct what can be, except the rest** | No finding has a «Dasar:» line under it: what it rests on, how many, when counted. The block said at approval it was not built (F5); it was placed in S2b and S3a, and neither built it. | B13 | M: one shared line, Daisy's words | No |
+| T1 | Evidence pages (30–35, 40, 42–47) · staff, filled | Instrument and count: does not comply, correct in 4.1. Date where no server time is read: exception proposed | No finding has a «Dasar:» line under it: what it rests on, how many, when counted. The block said at approval it was not built (F5); it was placed in S2b and S3a, and neither built it. | B13 | M: one shared line, Daisy's words | No |
 | T2 | 31 `/mengajar/[kelas]` · Guru, assessment open or closed | **Exception proposed** | Participation is a sentence and one bar; the block draws one dot per learner at 1280. The S3a spec chose the bar; I found no owner approval of that in the repository. | B4 | none as an exception; M to draw dots | No |
 | T3 | 42 `/edukator/ringkasan` · any reader, whole class withheld | Does not comply, correct in 4.1 | The page says «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.» and not «Belum dapat disimpulkan.» | B7, B8, A1 | S: one component, Daisy's words | No |
 | T4 | 52 `/studio`, 55 `/studio/tinjau` · Studio, filled | Does not comply, correct in 4.1 | Rows that lead somewhere are whole-row links with no chevron, unlike the same kind of row elsewhere. | C7 | S: use the existing row link | No |
