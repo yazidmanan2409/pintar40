@@ -40,7 +40,7 @@ Things that go wrong are part of the design, not afterthoughts: a lost connectio
 
 ## 4 · How PINTAR treats evidence (what makes it different)
 
-- **It says when it cannot say.** A figure with too little evidence behind it is not shown as zero or guessed; PINTAR says «Belum dapat disimpulkan» and states what would make the figure appear. Three outcomes are never confused: *not passed* (known, not met), *cannot yet be decided* (not enough evidence) and *cannot be calculated* (excluded). See [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md).
+- **It says when it cannot say.** A figure with too little evidence behind it is not shown as zero or guessed; PINTAR says «Belum dapat disimpulkan» and, on the teacher’s own class, states what would make the figure appear. On a leader’s page (owner, 17 Dec; since S2b) a withheld row is the phrase alone, with one neutral sentence for the block: no reason per row, no count and no way to the figure. Three outcomes are never confused: *not passed* (known, not met), *cannot yet be decided* (not enough evidence) and *cannot be calculated* (excluded). See [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md).
 - **One verdict everywhere.** The learner, the teacher and the public certificate page must agree about the same result.
 - **Learners are compared only with their own earlier results.** No ranking, no cheering. Class dots and lists are positions and bands, never an order of merit.
 - **A certifying result shows no answer key and no per-question marks to the learner.** Feedback is qualitative first.
