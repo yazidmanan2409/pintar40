@@ -241,7 +241,7 @@ A batch was reported complete on the reviewer’s pass of the code, while its ow
 
 ~~We tested against the specification and never against the owner’s own rulings.~~ Our tests followed the specifications. Checking the specifications and tests against the owner’s own rulings was nobody’s step.
 
-**What now prevents it: OUTSTANDING.** For the closure of 4.1 only, the requirements record enters each ruling with its source line, and no row passes until someone other than the builder has seen it on the final version. That does not make the next unit’s tests follow the rulings; none of the enforced checks named in `CLAUDE.md` compares tests with rulings; and nothing has been seen to fail when this is broken.
+**What now prevents it: OUTSTANDING.** For the closure of 4.1 only, the requirements record enters each ruling with its source line, and no row passes until someone other than the builder has seen it on the final version. That does not make the next unit’s tests follow the rulings; none of the enforced checks named in `CLAUDE.md` compares tests with rulings; and nothing has been seen to fail when this is broken. A partial step since: §9, third cause.
 
 ## 9 · The builder’s own claims, by cause
 
@@ -251,6 +251,6 @@ The builder reported eleven claims of their own that said more than their eviden
 |---|---|---|---|
 | Said ready on targeted tests, while the full run had not run or had skipped tests | H1, S2a, unit 19, S2b, S3b, unit B step 1 | On `main`, CI’s `selftest` job runs the whole list strictly, and the required check needs every job: a failed or skipped test stops the **merge**, not the claim (`GU-T03`). The floors in the workflow (unit B) are meant to close this; they are not on `main` | UNVERIFIED until CI has shown it |
 | A merge dropped a check and nobody saw | S1 | `S1-M01` (a registered test with no entry, or a doubled key, fails) and the floor per runner (`GU-T01`); the floors in the workflow | UNVERIFIED: tests by name, not seen to fail by the reviewer; the workflow floors until CI has shown them |
-| Built to the specification, not to the ruling | S2b, S3a, D2, S3b | Nothing (§8) | OUTSTANDING |
+| Built to the specification, not to the ruling | S2b, S3a, D2, S3b | ~~Nothing (§8)~~ In part: the closure checker (`scripts/closure/periksa-catatan.mjs`) refuses a ruling or listed approval that leads to no requirement row, and a row that says met with no named test or capture; both refusals planted and seen. It shows that each has a row and a named proof, not that the proof is good: that stays with the reviewer. It does not find an approval nobody listed, and it runs only when somebody runs it, not in CI | ~~OUTSTANDING~~ implemented, not yet verified |
 
 The other claims (two counts in W1, a finding that was not one, a copy not delivered, and the unit A line) are in the matrix and under none of these three causes.

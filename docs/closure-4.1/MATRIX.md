@@ -1668,7 +1668,7 @@ A04 asks for a disposition for every ruling. Until now the matrix had rows only 
 | 53 | 110 | nothing of the product: an acceptance or closing record |
 | 54 | 111 | after 4.1: the rationalisation milestone |
 | 55 | 112 | rows ZR-08 (D-1), RU-09 to RU-12 (D-2), ZR-18 (D-6); D-3 is after 4.1; D-4, D-5, D-7 to D-9 are how the work is run |
-| 56 | 113 | its containment is lifted by ruling 88; the rest is how the work is run |
+| 56 | 113 | nothing of the product: its containment is lifted by ruling 88; the rest is how the work is run |
 | 57 | 114 | after 4.1: the adult pilot follows acceptance |
 | 58 | 115 | nothing of the product: how the work is run |
 | 59 | 116 | rows RU-09 to RU-12 |
@@ -1758,8 +1758,8 @@ A04 asks for a disposition for every ruling. Until now the matrix had rows only 
 | 7 Dec | 1074-1095 | The audit capture run on demand only | how the work is run |
 | 7 Dec | 1085 | Every non-zero count gives an understandable route to its decisions, where permissions allow | AQ-01 |
 | 7 Dec | 1083-1089 | Design observation, a hardening correction, two investigations | how the work is run |
-| 7 Dec | 1118 | Product questions of the design grammar | Design Rules Version 1 (line 5055) |
-| 7 Dec | 1137 | The school-grid finding looked at first | AR-D2 (line 1162) |
+| 7 Dec | 1118 | Product questions of the design grammar | replaced by Design Rules Version 1 (line 5055) |
+| 7 Dec | 1137 | The school-grid finding looked at first | replaced by AR-D2 (line 1162) |
 | 7 Dec | 1162 | AR-D2: different tests are never pooled into one figure | PoR-08 |
 | 7 Dec | 1181 | One count-only read of production | how the work is run |
 | 7 Dec | 1203-1216 | An old project is out of scope | how the work is run |

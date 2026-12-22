@@ -12,7 +12,7 @@ import { periksa, BUTIR } from "./periksa-catatan.mjs";
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition"];
-const catat = (id) => [id, "owner", "x", "file", "walk", "seen", "capture 1", SHA.slice(0, 9), "a reviewer", "VERIFIED PASS"];
+const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/c01/record.md`" : "capture 1", SHA.slice(0, 9), "a reviewer", "VERIFIED PASS"];
 
 /** a complete world; `ubah` edits the plain row arrays before they are written out */
 function dunia(ubah = () => {}) {
@@ -21,6 +21,10 @@ function dunia(ubah = () => {}) {
     record: [...BUTIR, "C-01"].map(catat),
     matrix: [["C-01", "a correction", "VERIFIED PASS"]],
     sumber: [["a source.md", "10", "a reader", "22 Dec"]],
+    rulings: ["| 1 | 1 Nov | one |", "| 2 | 2 Nov | two |", "| 2a | 2 Nov | two, part a |"],
+    a04: [["1", "5", "rows C-01"], ["2", "6", "nothing of the product: how the work is run"], ["2a", "7", "after 4.1: later"]],
+    a03: [["1 Dec", "100", "an approval", "C-01"], ["2 Dec", "200", "pace", "how the work is run"]],
+    tes: ["X1-T01"],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
     garis: [["L-1", "held", "a test"], ["L-2", "held", "a test"], ["L-3", "held", "a test"], ["P-151-1", "held", "a test"]],
   };
@@ -28,7 +32,10 @@ function dunia(ubah = () => {}) {
   return {
     sheet: tabel(["Id", "Checked", "Method", "Run", "Reuse", "Status"], d.sheet),
     record: tabel(KEPALA, d.record),
-    matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : ""),
+    matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : "")
+      + (d.a04 ? "\n\n" + tabel(["Ruling", "Line", "Where it is held"], d.a04) : "") + (d.a03 ? "\n\n" + tabel(["Date", "Plan of record lines", "Approval, in short", "Held by"], d.a03) : ""),
+    rulings: d.rulings.join("\n"),
+    tes: new Set(d.tes),
     ledger: d.temuan.join("\n"),
     garis: d.garis ? tabel(["Finding", "Where it stands", "What holds it, or the decision"], d.garis) : "",
   };
@@ -99,15 +106,15 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger })) if (v !== undefined) writeFileSync(join(dir, k), v);
-    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md")], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger, "rulings.md": w?.rulings, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json")], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
   // the reuse condition is asked of git, and what git cannot answer (this sha does not exist) does not hold
   assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture 1 (E4)"; })), 1);
   assert.equal(jalan(null), 2);
-  assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "" }), 2);
+  assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "", rulings: "", tes: new Set() }), 2);
 });
 test("a database change numbered ten or above is read", () => {
   assert.ok(jenis(dunia((d) => { d.matrix.push(["DB-10-B", "a tenth change", "UNVERIFIED"]); })).includes("not-final"));
@@ -139,4 +146,41 @@ test("a ledger line that says nothing is refused; a struck entry says nothing", 
 test("no table of ledger findings, or no ledger, is refused", () => {
   assert.deepEqual(jenis(dunia((d) => { d.garis = null; })), ["ledger-table"]);
   assert.deepEqual(jenis(dunia((d) => { d.temuan = []; })), ["ledger-table"]);
+});
+
+// every ruling and approval has a requirement row, and a row that says met names its proof (the Chief Architect, 22 Dec)
+const tolakan = (w) => periksa({ ...w, sha: SHA, reuse: () => false }).refusals;
+const dari = (w, kind) => tolakan(w).filter((r) => r.kind === kind).map((r) => r.id);
+
+test("planted: the row a ruling names is taken out: refused by name", () => {
+  const w = dunia((d) => { d.matrix = d.matrix.filter((r) => r[0] !== "C-01"); d.matrix.push(["C-02", "another", "VERIFIED PASS"]); });
+  assert.deepEqual(dari(w, "ruling-no-row"), ["ruling 1"]);
+  assert.deepEqual(dari(w, "approval-no-row"), ["approval 1 Dec, 100"]);
+});
+test("a ruling with no line at all is refused by name", () => {
+  assert.deepEqual(dari(dunia((d) => { d.a04 = d.a04.filter((r) => r[0] !== "2a"); }), "ruling-no-line"), ["ruling 2a"]);
+});
+test("a ruling line whose words are not a known disposition is refused", () => {
+  for (const x of ["", "—", "somewhere", "rows", "rows C-01, C-99", "rows C-01 to C-02", "rows ZZ-"])
+    assert.deepEqual(dari(dunia((d) => { d.a04[0][2] = x; }), "ruling-no-row"), ["ruling 1"], x);
+});
+test("a ruling line may name a family, a range, a unit, or add words after a semicolon", () => {
+  for (const x of ["rows C- (the plan it approves)", "rows C-01 to C-01", "rows C-01; the order is how the work is run", "C-01", "rows C-01 (D-1)", "verification sheet, section J"])
+    assert.deepEqual(dari(dunia((d) => { d.a04[0][2] = x; }), "ruling-no-row"), [], x);
+});
+test("the table of rulings, or of approvals, taken away is refused", () => {
+  assert.ok(jenis(dunia((d) => { d.a04 = null; })).includes("ruling-table"));
+  assert.ok(jenis(dunia((d) => { d.a03 = null; })).includes("ruling-table"));
+});
+test("planted: a row that says met and names no test or capture is refused by name", () => {
+  const w = dunia((d) => { baris(d.record, "C-01")[6] = "seen by a person"; });
+  assert.deepEqual(dari(w, "met-no-proof"), ["C-01"]);
+});
+test("a named test that does not exist is no proof; one that exists is", () => {
+  const dengan = (t) => dunia((d) => { baris(d.record, "C-01")[6] = "—"; baris(d.matrix, "C-01")[1] = `a correction, test \`${t}\``; });
+  assert.deepEqual(dari(dengan("X1-T99"), "met-no-proof"), ["C-01"]);
+  assert.deepEqual(dari(dengan("X1-T01"), "met-no-proof"), []);
+});
+test("a row that does not say met needs no proof yet", () => {
+  assert.deepEqual(dari(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; baris(d.record, "C-01")[6] = ""; }), "met-no-proof"), []);
 });

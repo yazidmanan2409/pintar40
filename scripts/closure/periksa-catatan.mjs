@@ -9,7 +9,12 @@
  *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--ledger <file>] [--all]
  *   exit 0 complete · 1 refused · 2 could not read
  *
- * It checks that the record is filled in and consistent. It cannot tell whether what is written is true.
+ * Every owner ruling has one line in the matrix's ruling table, and every listed approval one line in its table; a line
+ * names rows that are there, or says one of the known other dispositions. A requirement row that says VERIFIED PASS names
+ * a test that selftest/manifest.json holds, or a capture under audit/.
+ *
+ * It checks that the record is filled in and consistent. It cannot tell whether what is written is true: not whether a
+ * line's disposition is right, whether an approval is missing from the list, or whether a named proof proves the row.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -64,7 +69,40 @@ export const PAKAI_ULANG = ["E2", "E3", "E4"];
 const TEMUAN = /(?:\| |^### (?:~~)?)(L-\d+|P-\d+-\d+|P-API-\d+|T-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?: \([^|\n]*?\))?(?= \|| ·| \(|~~|$)/gm;
 export const temuanLedger = (teks) => [...new Set([...teks.matchAll(TEMUAN)].map((m) => m[1]))];
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse }) {
+/** what a ruling's or an approval's line may say instead of naming rows */
+const TANPA_BARIS = ["nothing of the product", "after 4.1", "how the work is run", "replaced ", "Status is held in the restricted repository"];
+
+/** why the line's last cell does not lead to a requirement, or "" when it does; what it cannot read, it refuses */
+function tanpaTuju(teks, M, S) {
+  const t = tanpaCoret(teks ?? "").trim();
+  if (TANPA_BARIS.some((a) => t.startsWith(a))) return "";
+  const bagian = /^verification sheet, sections? ([A-L])(?: to ([A-L]))?$/.exec(t);
+  if (bagian) return [...S.keys()].some((id) => id.startsWith(bagian[1])) ? "" : "no such section in the sheet";
+  // words after a semicolon or in brackets explain; they name nothing
+  const isi = t.replace(/\([^)]*\)/g, " ").split(";")[0].replace(/under «[^»]*»,|and the ledger table/g, " ").trim().replace(/^rows /, "");
+  const nama = isi.split(/,| and (?!the unit rows)/).map((x) => x.replace(/ and the unit rows$/, "").trim()).filter(Boolean);
+  if (!nama.length) return "it names no row";
+  for (const n of nama) {
+    const rentang = /^([A-Za-z0-9]+)-(\d+) to \1-(\d+)$/.exec(n), keluarga = /^(?:the )?([A-Za-z0-9]+)-(?: rows)?$|^the ([A-Za-z0-9]+) rows$/.exec(n);
+    if (keluarga) {
+      const awal = `${keluarga[1] ?? keluarga[2]}-`;
+      if (![...M.keys()].some((id) => id.startsWith(awal))) return `no row begins ${awal}`;
+    } else if (rentang) {
+      const [, awal, a, b] = rentang;
+      for (let i = Number(a); i <= Number(b); i++) {
+        const id = `${awal}-${String(i).padStart(a.length, "0")}`;
+        if (!M.has(id)) return `row ${id} is not in the matrix`;
+      }
+    } else if (!M.has(n)) return `row ${n} is not in the matrix`;
+  }
+  return "";
+}
+
+/** a test the manifest holds, or a capture under audit/; a word like «walked» is not a name */
+const adaBukti = (teks, tes) => /`audit\/[^`]+`/.test(teks) || [...teks.matchAll(/\btests? ((?:`[^`]+`(?:, | and )?)+)/g)]
+  .some((m) => [...m[1].matchAll(/`([^`]+)`/g)].some((x) => !tes || tes.has(x[1])));
+
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const S = kumpul(sheet), M = kumpul(matrix);
@@ -100,6 +138,26 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse }) {
       if (!r) tolak("ledger-missing", id, "a ledger finding has no line in the table");
       else if (kosong(r[1]) || kosong(r[2])) tolak("ledger-empty", id, "its line does not say where it stands and what holds it");
     }
+  }
+
+  // every ruling and every listed approval leads to a requirement row, or says why it has none
+  const nomor = [...(rulings ?? "").matchAll(/^\| *(\d+[a-z]?) *\|/gm)].map((m) => m[1]);
+  const t4 = tabel(matrix).find((t) => t.head[0] === "Ruling"), t3 = tabel(matrix).find((t) => t.head[0] === "Date" && t.head.includes("Held by"));
+  if (!nomor.length || !t4) tolak("ruling-table", "rulings", "the rulings or the matrix's table of them is missing");
+  if (!t3) tolak("ruling-table", "approvals", "the matrix's table of approvals is missing");
+  const baris4 = new Map((t4?.rows ?? []).map((r) => [r.sel[0], r.sel.at(-1)]));
+  for (const n of t4 ? nomor : []) {
+    if (!baris4.has(n)) { tolak("ruling-no-line", `ruling ${n}`, "a ruling has no line in the matrix's table"); continue; }
+    const sebab = tanpaTuju(baris4.get(n), M, S);
+    if (sebab) tolak("ruling-no-row", `ruling ${n}`, `a ruling leads to no requirement row (${sebab})`);
+  }
+  for (const r of t3?.rows ?? []) {
+    const sebab = tanpaTuju(r.sel.at(-1), M, S);
+    if (sebab) tolak("approval-no-row", `approval ${r.sel[0]}, ${r.sel[1]}`, `an approval leads to no requirement row (${sebab})`);
+  }
+  for (const [id, m] of M) {
+    if (m.statuses.has("VERIFIED PASS") && !adaBukti(m.teks + (R.get(id)?.teks ?? ""), tes))
+      tolak("met-no-proof", id, "a row says met and names no test or capture");
   }
 
   const perlu = new Set([...S.keys(), ...M.keys(), ...BUTIR]);
@@ -152,13 +210,14 @@ function masihBerlaku(sha) {
 function utama(argv) {
   const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
   const sha = arg("--sha", ""), dir = arg("--dir", "docs/closure-4.1");
-  let baca;
+  let baca, tes;
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
     const f = (n) => readFileSync(join(dir, n), "utf8");
-    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8") };
+    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
+    tes = new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id));
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
-  const { refusals, counts, ukuran } = periksa({ ...baca, sha, reuse: masihBerlaku(sha) });
+  const { refusals, counts, ukuran } = periksa({ ...baca, sha, tes, reuse: masihBerlaku(sha) });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   const kolom = ["VERIFIED PASS", "FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "NO STATUS"];
