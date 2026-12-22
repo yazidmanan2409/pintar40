@@ -1483,6 +1483,14 @@ Entered as written and as the Chief Architect relayed them; «I» is the row’s
 | SH-15 | (E) H1 review (15 Dec) «none left», S1-r1 FINAL (16 Dec) «no other reader exists» | text searches only | a reading of every reader | UNVERIFIED |
 | SH-16 | (F) As a rule, every unit verdict of those weeks | it judged the unit against its spec, checklist and my conditions, not against each finding listed to the unit; A and B are two where that left a finding open | the others have not been checked that way | UNVERIFIED |
 
+## The builder’s claims that were wider than their evidence (22 Dec, as the Chief Architect relayed them)
+
+| Id | Said | Evidence shows | Missing | Status |
+|---|---|---|---|---|
+| SE-01 | A unit under review was called proven on its head | its tests had not reached every state | Proof incomplete; under review | UNVERIFIED |
+| SE-02 | «S2b, S3a, D2, S3b built and green» | this record has S2b-14, S3a-05, S3a-06, S3b-01 and S3b-07 as FAIL (seen on main `b6a7f2a9`) and D2-04 as omitted: the tests followed each unit’s specification, not the rulings behind it | tests held against the rulings as well as the specification | FAIL |
+| SE-03 | The workflow floors were DONE | no single full green run on that head (1275 passed, 5 failed: 2 fixed and re-run alone, 3 need the database suites) | one full green run on the head, and a run on a real runner | UNVERIFIED |
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.

@@ -236,3 +236,9 @@ Red first; freeze, then verify once; merges pinned to a sha; planted faults; one
 A correction of an old claim is itself a claim, and is written from the data, not from the first report.
 
 A batch was reported complete on the reviewer’s pass of the code, while its own list of required scenarios was never held against the tests by number.
+
+## 8 · The main cause, in one sentence
+
+We tested against the specification and never against the owner’s own rulings.
+
+**What now prevents it: OUTSTANDING.** For the closure of 4.1 only, the requirements record enters each ruling with its source line, and no row passes until someone other than the builder has seen it on the final version. That does not make the next unit’s tests follow the rulings; none of the enforced checks named in `CLAUDE.md` compares tests with rulings; and nothing has been seen to fail when this is broken.
