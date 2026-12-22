@@ -27,7 +27,7 @@ The draft's own rule: a safeguard that is implemented **and** has been seen to f
 - No other cause was read as softer than its evidence.
 
 ## K01: the whole available development history
-**Not verified.** What was read is stated honestly, but it is not the whole. Not read: the CI runs that concluded failure (324) or cancelled (402) as a list (counts from the API, 12:55Z); commits on branches outside `main` (3,873, of which 489 are worded as repairs); any diff; about 480 of the 683 repair commits beyond their subject; pull request comments. Either read the failed runs and the branches, or restate the item as the merged history and say what is outside it.
+**Not verified.** What was read is stated honestly, but it is not the whole. Not read: the CI runs that concluded failure (324) or cancelled (402) as a list (counts from the API, 12:55Z); commits on branches outside `main` (~~3,873, of which 489 are worded as repairs~~, see the second read); any diff; about 480 of the 683 repair commits beyond their subject; pull request comments. Either read the failed runs and the branches, or restate the item as the merged history and say what is outside it.
 
 ## Matters left out for the reviewer
 Four may be told, in these words and no further:
@@ -37,3 +37,17 @@ Four may be told, in these words and no further:
 4. «Several hosted settings were assumed and found wrong one at a time.»
 
 Two stay held.
+
+## Second read: K01 at `4d6e0bbcb` (22 Dec)
+
+**My count was wrong.** It was taken in a shallow checkout, which holds only part of the history. On a complete copy of all 236 branches, commits outside `main` number 4,498 (4,470 without merges). The record keeper's 4,497 agrees; one commit has been added since.
+
+**Repair-worded commits.** The number depends on the words and on how they are matched, so the record should print the command beside it. I did not reproduce 625 exactly. The nearest is 632, from subjects with a word that begins with one of the fourteen words, merges left out, on a full bare clone:
+
+`git log --branches ^main --no-merges --format=%s | grep -icE "\b(revert|fix|repair|correct|wrong|broke|regression|missed|forgot|restore|undo|red|fail|defect)"`
+
+If another command gives 625 on a full clone, 625 stands with that command beside it.
+
+**K01: met**, with section 1 keeping its «Not read» paragraph. The whole span and each kind of source has been read at a stated depth. What stays unread (diffs, most commit bodies, review texts, most job logs) is said there. I checked the totals of failed runs, cancelled runs and comments; I did not re-read what the record keeper read.
+
+**Rows 70 to 75:** nothing in them that may not be public. One change elsewhere in the table was given to the coordinator.
