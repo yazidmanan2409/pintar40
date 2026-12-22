@@ -99,6 +99,15 @@ None of these needs more than a walk. Each route also has its test; the wizard's
 
 **D, «kelas lain»: no change.** Z-UX walked it on `49201880c`, ID and EN: true for a teacher of two classes and for a teacher who is also Kepala departemen. In the second case `/pimpinan` is refused too and the sentence does not say so. It claims no complete list: a note, not a change.
 
+### G · the owner's ruling of 22 Dec (relayed by the Chief Architect, 05:31Z). Rows come when Daisy's table does
+Verbatim: «Approved: the 12 fixes plus the error-page sentence go into S4. Apply terminology according to the audience and institutional context, not through indiscriminate replacement. The five remaining items move to after 4.1 as accepted exceptions. Verify affected journey assertions before freezing S4. No further additions to S4 without my approval. Any newly discovered material security, integrity or educational correctness issue must still be escalated.»
+
+- **In:** L-17, L-18, L-19, L-22, L-24, L-25, L-34 (a line of code, its own red test), L-49, L-65, L-92, L-93, L-100, and the error page's learner sentence (the words half of L-32).
+- **Accepted exceptions, after 4.1:** L-15, L-32 (the link), L-72, L-85, L-146.
+- **Acceptance (a):** each changed key names its audience and why the word is right there; a key left unchanged on purpose is listed with its reason.
+- **Acceptance (b):** before the freeze, every journey and unit assertion holding an old text is listed and changed exactly, and **both** journeys parts are green on the candidate.
+- **The S4 list is closed by the owner.** Anything else, a row Z-UX finds still there included, goes to the Chief Architect, who takes it to the owner.
+
 ### F · Siapkan overlap (only if style only)
 
 `/mengajar/[kelas]/siapkan`, teacher, a refused row at 1280: title, origin, date and reason overlap. In S4 only as a style rule on that row; red = Z-UX's overlap measurement on the old code.
