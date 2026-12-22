@@ -61,6 +61,10 @@ The proposed wording names no actor in 1 and 2 and no state anywhere, so no code
 
 `pengerjaan.pulih.belum_tersimpan` (the reply-lost case, as in row 8); `sync.sesi_ditutup`; akun.tinggal.fakta.cadangan (the period it states: not checked).
 
+## D. The group traced next: where a false sentence would cost somebody most
+
+**246** of the 1,123: **125** said to a learner about an answer, an attempt, a result or a certificate; **64** said before an act that cannot be undone; **57** about a person's data (each row counted once). The keys are in `alat/kalimat-kelompok.json`, chosen by reading the sentence, not yet its code. 18 have a verdict above, 3 are listed in C, **225 are still to trace**. The other **877** are UNVERIFIED and are not part of this round.
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
