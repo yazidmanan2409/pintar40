@@ -4,7 +4,7 @@ Pete, 22 Dec 2026, main 49201880c. A reconciliation, not a re-audit. Code was re
 Assignment sources: the AR-79 plan (AR-F, AR-G, AR-H rows, carried into units W1 to S3b by the 9 Dec restructure), the AR-F finding table (e61e360d), Daisy's single words record (branch lane-daisy-fgh-prep ac043f4e, docs/coordination/ux/completion-4.1/ARG-KATA.md).
 Outside this table: rows closed by AR-A to AR-E before P1; L-31 (assigned to S4); rows assigned to no unit.
 
-Counts: CLOSED 38, NOT CLOSED 18, NO EVIDENCE NAMED 11 (of 67 lines)
+Counts: CLOSED 38, NOT CLOSED 17, NO EVIDENCE NAMED 11, DEFERRED 1 (of 67 lines)
 
 | Row | Unit | Status | Closing evidence, or what is there now |
 |---|---|---|---|
@@ -29,18 +29,18 @@ Counts: CLOSED 38, NOT CLOSED 18, NO EVIDENCE NAMED 11 (of 67 lines)
 | L-23 | W1 | CLOSED | ARC-K01, rule peserta-di-halaman-pimpinan; W1 #82 1c3d6829 |
 | L-24 | S1 to S3a | NOT CLOSED | code: EN «educator» in 13 keys, «institution» in 4; ID «pendidik» in 2 (only the teacher-tour wording is deferred, 21 Dec) |
 | L-25 | W1 | NOT CLOSED | part: card, email and class-card words held by ARC-K01 (W1 #82 1c3d6829); one EN key still says «class teacher» |
-| L-32 | AR-G (no pass named) | NOT CLOSED | code: the error page shows the reference but no «Laporkan masalah» link |
-| L-34 | S3b | NOT CLOSED | code: /belajar/[tugas]/lanjut joins subject and title itself (l.166), so the subject repeats; other pages use namaBab |
+| L-32 | AR-G (no pass named) | NOT CLOSED | code: the error page shows the reference but no «Laporkan masalah» link; it also tells a learner «pengelola sekolah Anda» (docs/coordination/reviews/sharon/LEDGER-RECON-PUSH-OK.md, a6654d397) |
+| L-34 | S3b | NOT CLOSED | code: /belajar/[tugas]/lanjut joins subject and title itself (l.166), so the subject repeats; other pages use namaBab. Not a words change: needs its own test |
 | L-49 | S3b | NOT CLOSED | code: «dipelajari lagi» (siklus.target.lihat_ulang, hasilbelajar.buka_arti) beside «baca lagi» |
 | L-65 | S3b | NOT CLOSED | code: sync.offline still «Sedang luring» |
 | L-72 | S1 | NOT CLOSED | code: the key-correction page gives old and new key as letters only (the choices are listed above them) |
 | L-73 | S1 | NO EVIDENCE NAMED | a wording judgement («step 2 is wordy») |
-| L-85 | S1 | NOT CLOSED | code: no allowance shown before a draft request; Sharon's decision on showing it is not recorded |
+| L-85 | S1 | DEFERRED | ruled by Sharon 22 Dec: not shown in 4.1 (needs a new database read and grant; the refusal already says enough); post-4.1 the school's remaining figure and one's own may be shown to someone who may draft (docs/coordination/reviews/sharon/LEDGER-RECON-PUSH-OK.md, a6654d397) |
 | L-89 | W1 | CLOSED | ARC-K01, rules academic-year and tahun-ajaran-pendek; W1 #82 1c3d6829 |
 | L-92 | S2a | NOT CLOSED | code: config.empty «Belum ada.» on Sistem & Konfigurasi (konfigurasi/page.tsx:1897, 1901) |
 | L-93 | S2a | NOT CLOSED | code: config.laporan.tanpa_kelas still says «di atas» |
 | L-95 | S2a | NO EVIDENCE NAMED | the year-end screen was not re-walked |
-| L-97 | S2b | NO EVIDENCE NAMED | class rows now read the phrase alone (S2B-U10, selftest/s2b-blok); the grid legend still reads «Tanda — berarti data belum cukup», and whether a figure withheld for privacy shows «—» there is not established |
+| L-97 | S2b | NO EVIDENCE NAMED | class rows now read the phrase alone (S2B-U10, selftest/s2b-blok); the grid legend still reads «Tanda — berarti data belum cukup», and whether a figure withheld for privacy shows «—» there is not established. Sharon, by code reading: nothing false is left, the legend is only on the class topic grid where «—» means below the minimum or no figure; a walk confirms (docs/coordination/reviews/sharon/LEDGER-RECON-PUSH-OK.md, a6654d397) |
 | L-98 | S2b | NO EVIDENCE NAMED | the «dari 10» line was not found by reading |
 | L-100 | S2a | NOT CLOSED | code: maintenance «Batalkan» opens a confirmation whose other button is «Batal» |
 | L-135 | W1 | CLOSED | W1-L01/L02 (selftest/arc-lokal); W1 #82 1c3d6829 |
