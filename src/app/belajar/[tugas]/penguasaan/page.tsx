@@ -6,6 +6,8 @@ import { tahapSaya } from "@/lib/tahap-saya";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
 import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
+import TolakMulai from "../../_components/TolakMulai";
+import { BENDERA_TOLAK } from "@/lib/tolak-mulai";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import SudahLulus from "@/components/siklus/SudahLulus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
@@ -28,8 +30,9 @@ export const dynamic = "force-dynamic";
  * As with the mapping, arriving is no longer committing: the orientation is
  * shown first and the session begins on a press.
  */
-export default async function Penguasaan({ params }: { params: Promise<{ tugas: string }> }) {
+export default async function Penguasaan({ params, searchParams }: { params: Promise<{ tugas: string }>; searchParams: Promise<{ mulai?: string }> }) {
   const { tugas } = await params;
+  const ditolak = (await searchParams).mulai === BENDERA_TOLAK;
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
   const locale = await currentLocale();
   const stage = await tahapSaya(); // K1: this learner's register (SD, or none), handed to the components that speak to them
@@ -37,11 +40,15 @@ export default async function Penguasaan({ params }: { params: Promise<{ tugas: 
   // A test that is not there is never a 404 (BOB-04, D-008): it says so, and the way back is to the lesson. R-8 (X-2;
   // Daisy, X2-CATATAN-DESAIN.md): an assignment that is not the reader's answers «not found», as the assignment's own
   // page does, so «not yours» and «does not exist» are one answer; a failed read of their own stays the refusal page.
-  const mine = await tugasSaya(db, tugas);
+  // after a refused «Mulai», an assignment that is no longer in the reader's list reads the one neutral line, not «not found»
+  const daftar = await engine.myAssignments(db);
+  const tolakNetral = <TolakMulai milik={null} locale={locale} stage={stage} kembali={{ href: "/belajar", key: "siklus.beranda" }} />;
+  if (ditolak && !daftar.some((a) => a.learning_assignment_id === tugas)) return tolakNetral;
+  const mine = await tugasSaya(db, tugas, { daftar });
   const state = await engine.cycleState(db, tugas).catch(() => null);
   // W2.16 (DAISY-35 item 2): a refusal here speaks to the reader's own context (an educator reads as an educator)
   const persona = personaPembelajaran(await peranSaya());
-  if (!state) return <HalamanPenolakan locale={locale} stage={stage} persona={persona} />;
+  if (!state) return ditolak ? tolakNetral : <HalamanPenolakan locale={locale} stage={stage} persona={persona} />;
   if (!state.post_assignment) {
     // W2.12 (RV-7): nothing offers this any more (src/lib/siklus.ts tanpaPemetaan); reached by its address, it is
     // said inside the learner's shell, never as a dead end without one
@@ -82,6 +89,8 @@ export default async function Penguasaan({ params }: { params: Promise<{ tugas: 
       selesaiHref={`/belajar/${tugas}/hasil`}
       bab={{ jenis: "POST_TEST", judul: mine.title }}
       mode="PENGUASAAN"
+      ditolak={ditolak}
+      milik
     />
   );
 }

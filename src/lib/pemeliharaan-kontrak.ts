@@ -126,16 +126,27 @@ export function bacaStatusSaya(data: unknown): StatusSaya {
 /**
  * L2: THE DATABASE'S MESSAGES THE APP READS ON PURPOSE (the one list). An error's text can carry what a person typed, so the engine
  * (src/lib/assessment-engine/index.ts, call()) throws «<function> failed» for every message but these: the two PostgREST refusals of a
- * window (PT503) as they are, and any message that contains PASSED_IN_FORCE, as exactly that token. No other file reads a token out of prose.
+ * window (PT503) as they are, any message that contains PASSED_IN_FORCE, as exactly that token, and the start's own refusals
+ * (AWAL_TOLAK_MULAI, a closed list of sentence beginnings), as one token that carries no reason. No other file reads a token out of prose.
  */
 export const PESAN_DIHENTIKAN = "PINTAR_DIHENTIKAN";
 export const PESAN_PEMELIHARAAN = "PINTAR_PEMELIHARAAN";
 export const PESAN_LULUS = "PASSED_IN_FORCE";
+export const PESAN_MULAI_DITOLAK = "MULAI_DITOLAK";
+/** The sentences by which the start itself refuses (start_learning_session and open_assessment_session); a fault is none of these. */
+const AWAL_TOLAK_MULAI = [
+  "cannot start this assessment: ",
+  "this quick assessment is over material this school cannot use right now",
+  "this assignment is over material that cannot begin a new attempt",
+  "the learning assignment is ",
+  "this assessment assignment is CLOSED",
+] as const;
 /** the message an EngineError may carry: a contract token as it is, a pass in force as its token, anything else only the name of the function */
 export function pesanTertutup(fn: string, pesan: string | null | undefined): string {
   const p = typeof pesan === "string" ? pesan : "";
   if (p === PESAN_DIHENTIKAN || p === PESAN_PEMELIHARAAN) return p;
   if (new RegExp(`\\b${PESAN_LULUS}\\b`).test(p)) return PESAN_LULUS;
+  if (AWAL_TOLAK_MULAI.some((a) => p.startsWith(a))) return PESAN_MULAI_DITOLAK;
   return `${fn} failed`;
 }
 

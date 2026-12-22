@@ -10,7 +10,8 @@ import { tujuanInternal } from "@/lib/tujuan";
 import { supabaseServer } from "@/lib/supabase/server";
 import * as engine from "@/lib/assessment-engine";
 import type { LearnerAnswer } from "@/lib/assessment-engine";
-import { galatPemeliharaan, HALAMAN_PEMELIHARAAN, arahTolakMulai, PESAN_LULUS } from "@/lib/pemeliharaan-kontrak";
+import { galatPemeliharaan, HALAMAN_PEMELIHARAAN, arahTolakMulai, PESAN_LULUS, PESAN_MULAI_DITOLAK } from "@/lib/pemeliharaan-kontrak";
+import { arahDitolak } from "@/lib/tolak-mulai";
 import { kodePengerjaanDariGalat, type HasilPulih, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 async function db() {
@@ -214,6 +215,8 @@ export async function mulaiAsesmen(formData: FormData) {
     // AR-C, L-166 (Daisy 07:56Z (a)): a start refused because a pass is in force (a stale «Mulai») returns to the page,
     // which says so in its own words (SudahLulus), never an error
     if ((e as Error).message === PESAN_LULUS) redirect(kembali);
+    // a start the database refuses is said on the screen it was pressed from, never an error page; a fault still throws
+    if ((e as Error).message === PESAN_MULAI_DITOLAK || (err.code === "PR050" && err.detail === "ASSIGN_EXPOSED_CONTENT")) redirect(arahDitolak(kembali));
     throw e;
   }
   redirect(kembali);
