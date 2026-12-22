@@ -10418,6 +10418,11 @@
       "id": "S4H-B08",
       "runner": "static",
       "proves": "renders both heading parts and reads the source stylesheets' rules: a section's letter and a report's letter are one shared ring"
+    },
+    {
+      "id": "S4H-C02",
+      "runner": "static",
+      "proves": "executes the Help panel's own source placing code against measured rects of the control and reads the stylesheet's scroll rule"
     }
   ]
 }

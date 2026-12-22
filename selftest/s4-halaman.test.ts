@@ -467,4 +467,59 @@ export const s4HalamanTests: SelfTest[] = [
       return c.verdict("the letter of a section heading and of a report heading are drawn by one shared rule and declare the same look");
     },
   },
+  {
+    id: "S4H-C02", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      // the Help panel's own placing code, run against the places «Bantuan» was measured at (window width, height; its box)
+      const KASUS: Array<[string, number, number, [number, number, number, number], boolean?]> = [
+        ["a teacher at 1024", 1024, 768, [14, 443, 58, 487]],
+        ["a teacher at 1280", 1280, 800, [12, 519, 116, 563]],
+        ["a teacher at 1440, near the foot", 1440, 700, [12, 640, 116, 684]],
+        ["a pupil, top right", 1280, 800, [1150, 8, 1250, 52]],
+        ["a control kept in a closed menu", 820, 700, [0, 0, 0, 0]],
+        ["a phone", 390, 844, [300, 8, 370, 52], true],
+      ];
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const React = (await import("react")).default;' +
+        "  let efek = [], kotak = [];" +
+        "  React.useState = (v) => [v, (x) => kotak.push(x)];" +
+        "  React.useRef = () => ({ current: null });" +
+        "  React.useEffect = (f) => { efek.push(f); };" +
+        '  const m = await import("file://" + process.cwd() + "/src/components/tur/PanelBantuan.tsx");' +
+        "  const K = m.default?.default ?? m.default;" +
+        "  const hasil = JSON.parse(process.env.KASUS).map(([nama, w, h, [kiri, atas, kanan, bawah], ponsel]) => {" +
+        "    efek = []; kotak = [];" +
+        "    globalThis.document = { querySelector: () => ({ getBoundingClientRect: () => ({ left: kiri, top: atas, right: kanan, bottom: bawah, width: kanan - kiri, height: bawah - atas }) }) };" +
+        "    globalThis.window = { innerWidth: w, innerHeight: h, matchMedia: () => ({ matches: !!ponsel }), addEventListener() {}, removeEventListener() {} };" +
+        '    K({ tur: null, locale: "id", persona: "educator", pernah: false, onMulai() {}, onTutup() {} });' +
+        "    efek[0]();" +
+        "    return kotak.at(-1) ?? null;" +
+        "  });" +
+        "  process.stdout.write(JSON.stringify(hasil));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"],
+      { cwd: repoRoot, encoding: "utf8", env: { ...process.env, KASUS: JSON.stringify(KASUS) } });
+      if (!c.expect(anak.status === 0, `the panel could not be run: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) return c.verdict("");
+      type Gaya = { top?: number | "auto"; bottom?: number; left?: number; right?: number; maxWidth?: string; maxHeight?: number } | null;
+      const gayaPanel = JSON.parse(anak.stdout) as Gaya[];
+      const css = gaya(repoRoot);
+      // the panel is 380 px wide; at its worst its content is taller than any window here, so it is as tall as it is allowed to be and scrolls inside
+      KASUS.forEach(([nama, w, h, [, atas, , bawah], ponsel], i) => {
+        const g = gayaPanel[i]!;
+        if (ponsel) { c.expect(g === null, `${nama}: the panel was given a place; the stylesheet places it on a phone`); return; }
+        const lebar = Math.min(380, w - Number(/100% - (\d+(?:\.\d+)?)px/.exec(g!.maxWidth ?? "")?.[1] ?? 32));
+        const tinggi = Math.min(g!.maxHeight ?? h - 48, 2000);
+        const x = g!.left ?? w - (g!.right ?? Number.NaN) - lebar;
+        const y = typeof g!.top === "number" ? g!.top : g!.bottom !== undefined ? h - g!.bottom - tinggi : 40;
+        c.expect(x >= 8 && x + lebar <= w - 8 && y >= 8 && y + tinggi <= h && lebar >= 300 && tinggi >= 300, `${nama}: the panel is not wholly inside the window (x ${x}, y ${y}, ${lebar}×${tinggi} in ${w}×${h})`);
+        if (bawah > atas) c.expect(y + tinggi <= atas || y >= bawah, `${nama}: the panel covers «Bantuan»`);
+      });
+      // what does not fit is reached by scrolling inside the panel
+      c.expect(ada(css, ".pin-bantuan", /overflow:\s*auto/), "what does not fit in the panel cannot be scrolled to");
+      // unchanged where it was already right: a pupil's panel stands under the control, right edges aligned
+      c.expect(gayaPanel[3]?.top === 60 && gayaPanel[3]?.right === 30, `a pupil's panel moved: ${JSON.stringify(gayaPanel[3])}`);
+      return c.verdict("the Help panel lies wholly inside the window wherever «Bantuan» stands, and scrolls inside when it is taller than the room there; a pupil's place and the phone sheet are unchanged");
+    },
+  },
 ];
