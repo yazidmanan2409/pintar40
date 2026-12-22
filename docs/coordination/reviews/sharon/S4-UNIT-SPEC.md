@@ -194,3 +194,7 @@ Clean, quoted from Z-UX (`c3599f3a8`, ID and EN, 1280, main `08f36e34`): «Resul
 - Case-insensitive search of unit tests and journey scripts for every changed word and class name (`pin-sec`, `pin-lapor`, the old sentences).
 - Full suite with the database up, floor updated, pre-freeze checkpoint with me, one freeze.
 - No `supabase/`, no `.github/`, no new dependency. If any row turns out to need one, stop and say so.
+
+## Words of record, moved (22 December)
+
+Daisy `87e3d3e90`, `ARG-SISA-KATA.md`: ~~`5ed2966a0`~~. The only change is `sync.offline`, both registers, which the ended-session unit carries first (`SESSION-ENDED-UNIT-SPEC.md` §8).
