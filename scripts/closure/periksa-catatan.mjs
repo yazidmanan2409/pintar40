@@ -3,6 +3,7 @@
  * Refuses to call the closure record complete (retrospective measure O1), and counts the dashboard.
  * Reads VERIFICATION-SHEET.md (the directive's items), MATRIX.md (requirements and corrections) and RECORD.md (one
  * ten-field record per id). Writes nothing. What it cannot read, it refuses.
+ * MATRIX.md also lists the approved sources; one not read in full by a named reader, with a date, refuses.
  *
  *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--all]
  *   exit 0 complete · 1 refused · 2 could not read
@@ -72,6 +73,14 @@ export function periksa({ sheet, record, matrix, sha, reuse }) {
     });
   }
   for (const id of BUTIR) if (!S.has(id)) tolak("sheet-missing", id, "a directive item is not in the sheet");
+
+  // an approved source nobody has read in full may hold a requirement the matrix does not: no final GO while one is open
+  const sumber = tabel(matrix).find((t) => t.head[0] === "Source");
+  if (!sumber) tolak("source-table", "sources", "the matrix lists no approved sources");
+  for (const r of sumber?.rows ?? []) {
+    const k = (n) => r.sel[sumber.head.indexOf(n)];
+    if (kosong(k("Read in full by")) || kosong(k("Date"))) tolak("source-open", r.sel[0], "not read in full by a named reader on a date");
+  }
 
   const perlu = new Set([...S.keys(), ...M.keys(), ...BUTIR]);
   for (const id of perlu) {

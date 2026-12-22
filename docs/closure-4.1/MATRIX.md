@@ -651,6 +651,78 @@ Looked for in what was written and read; no new run.
 | PT-08 | Retrospective row 71: the runner watch red for use in 34 runs, for waste in 5 | 3 of the 39 logs read; the split is inferred from dates and the 2 Dec directive | the other 36 logs | UNVERIFIED |
 | PT-09 | Retrospective row 18: lesson VERIFIED | a planted fault is recorded for `S3B-U12`; no record found that `S3A-U13` was seen to fail | that record, or the lesson holds for `S3B-U12`’s page only | UNVERIFIED |
 
+## Requirements found by reading the approved sources line by line (from 22 Dec)
+
+Read by Pete against main `7ced3343c`. «Present» is a reading of the cited lines, not an observation, so every row is UNVERIFIED. Deferrals and governance lines that ask nothing of 4.1 are not entered.
+
+### Owner decisions of 11 November (all 93 lines)
+
+Not entered: §4 (deferred to 4.2), §5 (authority and boundaries), line 31, line 33, line 41.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| OD-01 | One complete walkthrough, no partial acceptance (O41-7 keeps the rest of O41-5) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:11` | NOT ESTABLISHED: owed on the final version | UNVERIFIED |
+| OD-02 | Single-writer protection for a sitting (O41-9) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:13` | PRESENT `supabase/migrations/20270121220000_a_sitting_has_one_writer.sql:6-17` | UNVERIFIED |
+| OD-03 | Assessment continuity and controlled recovery (O41-9) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:13` | PRESENT `supabase/migrations/20270121240000_a_sitting_is_recovered_on_another_session.sql:4-9`, `src/app/belajar/actions.ts:234` | UNVERIFIED |
+| OD-04 | A person authors and edits questions in the app (O41-10) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:14` | PRESENT `src/app/studio/soal-actions.ts:48`, `:76`, `:96` | UNVERIFIED |
+| OD-05 | Stable question identity and revision lineage (O41-10) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:14` | PRESENT `src/app/studio/actions.ts:299`; `src/app/studio/paket/[course]/page.tsx:260` (history); stability of identity across revisions NOT ESTABLISHED | UNVERIFIED |
+| OD-06 | Review of AI-drafted questions in the same workbench (O41-10) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:14` | PRESENT `src/app/studio/soal-actions.ts:119` | UNVERIFIED |
+| OD-07 | Withdrawing a release stops new sittings (O41-11) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:15` | PRESENT `src/app/studio/actions.ts:262`; `supabase/migrations/20270121220000_a_sitting_has_one_writer.sql:303-315` | UNVERIFIED |
+| OD-08 | A wrong key is corrected by the content’s owner with an independent second person’s confirmation (O41-11, O41-18) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:15, 27` | PRESENT `supabase/migrations/20270115110000_a_wrong_key_is_corrected_by_two_people_and_kept_on_the_record.sql:7-12`; `src/app/studio/soal-actions.ts:159`, `:179`, `:193` | UNVERIFIED |
+| OD-09 | Original answers, original scoring, corrected decisions and the authorisation history are kept (O41-11) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:15` | PRESENT, same migration `:537-565` (a new result beside the old) | UNVERIFIED |
+| OD-10 | Affected mastery decisions and certificates are addressed, never silently rewritten (O41-11, O41-19) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:15, 28` | PRESENT `src/app/studio/soal-actions.ts:215`; `src/app/konfigurasi/sertifikat/page.tsx:103` | UNVERIFIED |
+| OD-11 | Affected schools are notified of a platform content correction (O41-18) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:27` | PRESENT `src/app/konfigurasi/page.tsx:688`; that every affected school is told NOT ESTABLISHED | UNVERIFIED |
+| OD-12 | Verification never presents a disputed certificate as unquestionably valid (O41-19) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:28` | PRESENT `src/app/verifikasi/[token]/page.tsx:132` | UNVERIFIED |
+| OD-13 | No new assumption that obstructs one person holding roles at two schools (O41-12) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:16` | NOT ESTABLISHED | UNVERIFIED |
+| OD-14 | Accountability events in their own store, kept 12 months with a controlled purge; the audit trail stays append-only (O41-13) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:17` | PRESENT `supabase/migrations/20270116100000_a_sign_in_a_sign_out_and_a_print_are_kept_on_the_record_for_twelve_months.sql:376-396`; daily job `supabase/migrations/20270116110000_every_scheduled_job_is_declared_once_installed_by_one_installer_and_checked.sql:32` | UNVERIFIED |
+| OD-15 | The AI provider evaluation, within US$25, begun early (O41-14) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:18, 32` | NOT ESTABLISHED by this reading; the record of the evaluation is in a source not yet read | UNVERIFIED |
+| OD-16 | Another attempt at Uji Penguasaan: the teacher asks with a reason; an independent authorised approval grants it (O41-16) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:25` | PRESENT `src/app/mengajar/pengerjaan-aksi.ts:72`; `src/app/konfigurasi/kesempatan/actions.ts:30`; never the requester `supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql:319-320` | UNVERIFIED |
+| OD-17 | A suspended learner’s sitting is held with its answers and time; the teacher resumes or closes it; never silently, never with more time (O41-17) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:26` | PRESENT `supabase/migrations/20270114100000_a_sitting_is_managed_where_it_was_given.sql:29-34`, `:660`; `src/app/mengajar/pengerjaan-aksi.ts:80`, `:88` | UNVERIFIED |
+| OD-18 | An abandoned sitting ends at its effective deadline, is scored on the recorded answers and uses one attempt; originals and the closure reason are kept (O41-20) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:91` | PRESENT `supabase/migrations/20270114100000_a_sitting_is_managed_where_it_was_given.sql:18-25`, `:325`; scheduled `supabase/migrations/20270114110000_an_abandoned_sitting_is_closed_on_a_schedule.sql:6-9`; that pauses and extensions are respected NOT ESTABLISHED | UNVERIFIED |
+| OD-19 | A sitting without a deadline has a set closing rule, with no invented expiry (O41-20) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:91` | PRESENT `supabase/migrations/20270114100000_a_sitting_is_managed_where_it_was_given.sql:22-25` | UNVERIFIED |
+| OD-20 | The learner is told it ended because its deadline passed, not because it was handed in (O41-20) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:91` | PRESENT for its own deadline `src/lib/pengerjaan-kontrak.ts:260`; for a sitting closed by the assessment’s window this function says nothing: NOT ESTABLISHED | UNVERIFIED |
+| OD-21 | The teacher is told the same (O41-20) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:91` | ABSENT: a timed-out sitting reads as handed in (C-65) | UNVERIFIED |
+| OD-22 | After a correction the corrected result is current and marked corrected, to learner and teacher; the sealed one is preserved (O41-21) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:92` | PRESENT `src/app/belajar/[tugas]/hasil/page.tsx:204-208`; `src/app/mengajar/[kelas]/soal/page.tsx:138` | UNVERIFIED |
+| OD-23 | A further authorised correction may recalculate again, from the original answers, in one unbroken chain with one current result (O41-22) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:93` | PRESENT `supabase/migrations/20270115110000_a_wrong_key_is_corrected_by_two_people_and_kept_on_the_record.sql:537-565`; that concurrent corrections cannot make two current results NOT ESTABLISHED by this reading | UNVERIFIED |
+| OD-24 | Sitting control, pause and emergency controls (lane A) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:37` | PRESENT `src/app/mengajar/pengerjaan-aksi.ts:51-88`; `src/app/konfigurasi/page.tsx:630-631` | UNVERIFIED |
+| OD-25 | The last administrator cannot be locked out (lane B) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:38` | PRESENT `supabase/migrations/20270113170000_the_last_administrator_is_never_removed.sql:6-17` | UNVERIFIED |
+| OD-26 | A printed report can be identified (lane B, C6) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:38` | PRESENT for the print record `src/app/api/_akuntabilitas/catat.ts:181`; what each printed report itself carries NOT ESTABLISHED | UNVERIFIED |
+| OD-27 | Misconception annotations (lane C) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:39` | PRESENT `src/components/studio/SoalKerja.tsx:174-177` | UNVERIFIED |
+| OD-28 | AI-assisted question drafting, after its foundations (lane C) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:39` | PRESENT `src/app/api/draf-ai/route.ts:47` | UNVERIFIED |
+| OD-29 | Each batch’s completion page is written first, as operations and states, and reviewed before code (O41-15 rule 1) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:45` | PRESENT as pages in `docs/completion-4.1/batches/`; that each came first and was reviewed NOT ESTABLISHED | UNVERIFIED |
+| OD-30 | The engineer runs the rendered check before review: 1280, 390, 320; keyboard only; every disclosure; the reviewer’s path (rule 2) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:46` | NOT ESTABLISHED | UNVERIFIED |
+| OD-31 | A ruling arriving mid-batch goes to the next batch unless it blocks; one review, one correction pass; verification per batch (rules 3 to 5) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:47, 48, 49` | NOT ESTABLISHED | UNVERIFIED |
+| OD-32 | A demonstrated failure of security, authorisation, evidence integrity or an essential journey is resolved before closure (O41-15) | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:51` | NOT ESTABLISHED: the open FAIL rows of this matrix are to be judged against it | UNVERIFIED |
+| OD-33 | Each closed, verified batch is promoted to staging through the protected process | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md:53` | NOT ESTABLISHED | UNVERIFIED |
+
+## Approved sources
+
+A source without a reader and a date is not read, and the checker refuses a final GO while one is open.
+
+| Source | Lines | Read in full by | Date | Note |
+|---|---|---|---|---|
+| `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md` | 93 | Pete | 22 Dec | 33 rows, OD-01 to OD-33 |
+| `docs/completion-4.1/SCOPE-REGISTER.md` | 256 | — | — | |
+| `docs/completion-4.1/THE-PLAN-ADDENDUM-1.md` | 457 | — | — | |
+| `docs/completion-4.1/THE-PLAN.md` | 1967 | — | — | |
+| `docs/completion-4.1/EXECUTION-PLAN.md` | 82 | — | — | |
+| `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md` | 113 | — | — | |
+| `docs/completion-4.1/Z-READINESS.md` | 169 | — | — | |
+| `docs/completion-4.1/OWNER-RULINGS-4.1.md` | 315 | — | — | traced by a read-only helper |
+| `docs/completion-4.1/ACTIVE-GOVERNANCE.md` | 327 | — | — | in part |
+| `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | — | — | in part |
+| `docs/completion-4.1/batches/` (28 completion pages and notes) | 4021 | — | — | not opened for this matrix |
+| `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | — | — | in part; December decisions traced by a helper |
+| `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | — | — | in part; criteria traced by a helper |
+| `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | — | — | in part; findings traced by helpers |
+| Unit specifications S2a, S2b, S3a, S3b, S4, D2, H1, W1, K1 | — | — | — | in part |
+| Closure directive (`claude/quirky-meitner-a04smj` at `591bc3e6d`) | — | Pete | 22 Dec | its 183 items are the verification sheet |
+| Design Rules Version 1, README and block pages 02 to 05 | 288 | Pete | 22 Dec | on `claude/design-v1-status` |
+| Design Rules Version 1, block pages 00 and 01 | 84 | — | — | in part |
+| `docs/design/ux-elevate/04-FINAL-RECOMMENDATIONS.md` | 146 | — | — | in part |
+| `docs/design/ux-elevate/blok/ADOPTION-PLAN.md` | 57 | — | — | in part |
+| Other documents of `docs/completion-4.1/` that may carry approved requirements (corrections, `D2-CERTIFICATE-CONDITIONS-SPEC.md`, `STANDING-PRINCIPLE-ONE-SYSTEM.md`, later batch plans) | — | — | — | not yet listed one by one |
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.

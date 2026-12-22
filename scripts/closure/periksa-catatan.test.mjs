@@ -20,12 +20,13 @@ function dunia(ubah = () => {}) {
     sheet: BUTIR.map((id) => [id, "x", "walk", "R2", "—", "VERIFIED PASS"]),
     record: [...BUTIR, "C-01"].map(catat),
     matrix: [["C-01", "a correction", "VERIFIED PASS"]],
+    sumber: [["a source.md", "10", "a reader", "22 Dec"]],
   };
   ubah(d);
   return {
     sheet: tabel(["Id", "Checked", "Method", "Run", "Reuse", "Status"], d.sheet),
     record: tabel(KEPALA, d.record),
-    matrix: tabel(["Id", "What a person misses", "Status"], d.matrix),
+    matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : ""),
   };
 }
 const baris = (rows, id) => rows.find((r) => r[0] === id);
@@ -106,4 +107,14 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
 });
 test("a database change numbered ten or above is read", () => {
   assert.ok(jenis(dunia((d) => { d.matrix.push(["DB-10-B", "a tenth change", "UNVERIFIED"]); })).includes("not-final"));
+});
+test("a source nobody has read in full", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["another.md", "20", "—", "—"]); })), ["source-open"]);
+  assert.deepEqual(jenis(dunia((d) => { d.sumber[0][3] = ""; })), ["source-open"]);
+});
+test("a struck reader does not count", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.sumber[0][2] = "~~a reader~~"; })), ["source-open"]);
+});
+test("a matrix with no table of sources", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.sumber = null; })), ["source-table"]);
 });
