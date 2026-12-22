@@ -98,9 +98,9 @@ const tanpaSesiBaru = (c: Checks, nama: string, aa: string, sebelum: string) => 
 // ------------------------------------------------------------------ the states, made by the product's own functions
 const jadwal = (la: string, dari: string, sampai: string) => sebagaiEmail(ADMIN, `select public.ubah_jadwal_penugasan(${lit(la)}, now() ${dari}, now() ${sampai}, 'uji coba Mulai yang basi')`);
 /** An Uji Cepat opened to the class by its teacher; the assignment's id. */
-function ujiCepat(d: Dunia): string {
+function ujiCepat(d: Dunia, kelas = d.kelas): string {
   const modul = psql(`select x.module_id from public.assessment_assignments a join public.assessment_definitions x on x.id = a.assessment_definition_id where a.id = ${lit(d.pre)}`);
-  const o = sebagaiEmail(GURU.identitas, `select 'Q=' || (public.launch_quick_assessment(${lit(d.kelas)}::uuid, ${lit(modul)}::uuid, 3, 15))::text`);
+  const o = sebagaiEmail(GURU.identitas, `select 'Q=' || (public.launch_quick_assessment(${lit(kelas)}::uuid, ${lit(modul)}::uuid, 3, 15))::text`);
   return /Q=\([0-9a-f-]{36},([0-9a-f-]{36})\)/.exec(o)?.[1] ?? "";
 }
 /** The learner sits it elsewhere (another tab, another browser) and hands it in, through the product's own functions. */
@@ -108,8 +108,9 @@ function dudukDiTempatLain(uid: string, aa: string): void {
   const s = mulai(uid, aa, 3);
   sebagai(uid, `select public.finish_my_session(${lit(s)}, null)`);
 }
-/** NOT a product path: no product function closes an Uji Cepat before its minutes end (said to the Chief Architect and Sharon). */
-const tutupWaktuCepat = (aa: string) => psql(`begin; set local session_replication_role = replica; update public.assessment_assignments set opens_at = now() - interval '2 minutes', closes_at = now() - interval '1 minute' where id = ${lit(aa)}; commit;`);
+/** TIME PASSING, by one plain UPDATE (no replica role, no bypass): no product function closes an Uji Cepat before its minutes
+ *  end, so its closing time is moved into the past, on the test's own assignment only (the Chief Architect and Sharon, 22 Dec). */
+const tutupWaktuCepat = (aa: string) => psql(`update public.assessment_assignments set closes_at = opens_at + interval '1 millisecond' where id = ${lit(aa)}`);
 
 const bersama = async (ctx: Context, c: Checks, isi: (d: Dunia, murid: Komputer, tag: string) => Promise<void>) => {
   const tag = randomBytes(3).toString("hex");
@@ -249,8 +250,15 @@ export const mulaiTolakTests: SelfTest[] = [
         };
         const cepat = (id: string) => `/belajar/asesmen/${id}`;
         await sama(k, "learner, standalone (another school, not their class, their class's closed one)", cepat, [lain, d.pdAa, tutup]);
-        psql(`begin; set local session_replication_role = replica; update public.assessment_assignments set status = 'CLOSED' where id = ${lit(d.pdAa)}; commit;`);
-        await sama(k, "learner, standalone (closed, not their class)", cepat, [d.pdAa]);
+        // a second Kelas of the test's own that the learner is not in (the name bersihkan() removes), taught by the cycle's teacher
+        const kelasLain = psql(`insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id)
+          select institution_id, parent_id, 'CLASS', ${lit(`Kelas A1 lain ${tag}`)}, academic_period_id from public.org_nodes where id = ${lit(d.kelas)} returning id`).split("\n")[0];
+        const guru = psql(`select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = ${lit(GURU.identitas)}`);
+        sebagaiEmail(ADMIN, `select public.grant_role(${lit(guru)}::uuid, 'EDUCATOR', ${lit(kelasLain)}::uuid, now() + interval '30 days')`);
+        const tutupLain = ujiCepat(d, kelasLain);
+        if (!c.expect(tutupLain !== "", "no Uji Cepat could be launched to the other class")) return;
+        tutupWaktuCepat(tutupLain);
+        await sama(k, "learner, standalone (closed, not their class)", cepat, [tutupLain]);
         await sama(staf, "staff reader, standalone (the learner's own Uji Cepat)", cepat, [q]);
         await sama(k, "learner, Pemetaan Awal", (id) => `/belajar/${id}/pemetaan`, [laLain]);
         await sama(k, "learner, Uji Penguasaan", (id) => `/belajar/${id}/penguasaan`, [laLain]);

@@ -216,7 +216,7 @@ export async function mulaiAsesmen(formData: FormData) {
     // which says so in its own words (SudahLulus), never an error
     if ((e as Error).message === PESAN_LULUS) redirect(kembali);
     // a start the database refuses is said on the screen it was pressed from, never an error page; a fault still throws
-    if ((e as Error).message === PESAN_MULAI_DITOLAK || (err.code === "PR050" && err.detail === "ASSIGN_EXPOSED_CONTENT")) redirect(arahDitolak(kembali));
+    if ((e as Error).message === PESAN_MULAI_DITOLAK) redirect(arahDitolak(kembali));
     throw e;
   }
   redirect(kembali);
