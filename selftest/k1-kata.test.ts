@@ -93,7 +93,10 @@ export const k1KataTests: SelfTest[] = [
       // S3b, an honest restatement (Daisy's S3B-KATA.md; the count only): OLD: 58 of Daisy's K1 rows plus the shipped posttest.intro (59); NEW: and her four S3b rows (hasil.syarat.terpenuhi, hasil.syarat.persen_belum_arti,
       // hasil.syarat.gerbang_belum_arti, hasil.tepat_dari.catatan; their text is held by S3B-U09), 63. WHY: block 05 and the tally add four primary-school rows to the stage table. The assertion is unchanged: a stage row
       // exists only where the words were approved, no more and no fewer.
-      c.expect(sd.length === 58 + 1 + 4, `${sd.length} keys with an SD row; 58 of Daisy's, the shipped posttest.intro and her four S3b rows are expected`);
+      // Assessment page words, an honest restatement (the count only). OLD: `sd.length === 58 + 1 + 4` (63). NEW: 60. WHY: Daisy's final sentences for
+      // siklus.di.penguasaan_dikumpulkan_arti, sync.offline and sync.belum_terkirim carry no «Anda», so one sentence serves every level and their three
+      // primary-school rows are removed. The rule below is unchanged: a primary-school row differs from the general one and holds no «Anda».
+      c.expect(sd.length === 58 + 1 + 4 - 3, `${sd.length} keys with an SD row; 55 of Daisy's K1 rows, the shipped posttest.intro and her four S3b rows are expected`);
       for (const k of kunci) {
         for (const persona of ["public", "educator", "staff"] as const) for (const locale of ["id", "en"] as const) {
           c.expect(t(k, persona, { locale, stage: "SD" }) === t(k, persona, { locale }), `${persona} was given a stage row for ${k} (${locale})`);

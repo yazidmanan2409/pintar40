@@ -8718,9 +8718,6 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
   "siklus.milik_anda": {
     SD: { id: "Pembelajaranmu", en: "Your learning" },
   },
-  "siklus.di.penguasaan_dikumpulkan_arti": {
-    SD: { id: "Hasilnya sedang disiapkan.", en: "Its result is being prepared." },
-  },
   "siklus.di.penguasaan_berakhir_arti": {
     SD: { id: "Tanyakan langkah berikutnya kepada gurumu.", en: "Ask your teacher what comes next." },
   },
@@ -8810,12 +8807,6 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
   },
   "sync.waktu_ditambah": {
     SD: { id: "Waktumu ditambah {n} menit.", en: "You were given {n} more minutes." },
-  },
-  "sync.offline": {
-    SD: { id: "Tidak tersambung ke internet. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Biarkan halaman ini terbuka; PINTAR mencoba mengirimnya saat tersambung lagi.", en: "You are offline. Answers that may not be saved in PINTAR are still on this device. Keep this page open; PINTAR tries to send them once you are back on." },
-  },
-  "sync.belum_terkirim": {
-    SD: { id: "Asesmen ini belum pasti terkumpul. Coba lagi saat tersambung.", en: "This assessment may not be handed in yet. Try again once you are connected." },
   },
   "sync.diakhiri_sekolah": {
     SD: { id: "Asesmen ini sudah ditutup dan tidak dinilai. Jawaban yang sudah tersimpan tetap ada. Kalau ada pertanyaan, tanyakan kepada gurumu.", en: "This assessment has been closed and is not scored. The answers already saved are kept. If you have a question, ask your teacher." },

@@ -1677,7 +1677,9 @@ await step("S21", "five students take Bab 1's pre-test and post-test to plan; st
       if (j68) {
         const l = post.luring;
         // K1-r5: this learner's school is «SD Zayd Pintar Selalu» and her Tingkat «Kelas 1» (S7), so she is SD and reads the SD sentence, exactly (as at 3969; K1-J01)
-        const luringOk = !!l && /^Kamu sedang luring\. Jawabanmu disimpan dan dikirim saat tersambung lagi\.$/.test(l.tanda) && !l.ditutup && !l.disebutTersimpan && l.diPerangkat > 0 && l.tersimpanLagi && l.tandaHilang;
+        // Assessment page words, restated. OLD: «Kamu sedang luring. Jawabanmu disimpan dan dikirim saat tersambung lagi.». NEW: the one sentence every level
+        // reads (no «Anda» in it). WHY: the old one promised that an answer not yet received was saved.
+        const luringOk = !!l && /^Tidak tersambung ke internet\. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini\. Biarkan halaman ini terbuka; PINTAR mencoba mengirimnya saat tersambung lagi\.$/.test(l.tanda) && !l.ditutup && !l.disebutTersimpan && l.diPerangkat > 0 && l.tersimpanLagi && l.tandaHilang;
         if (!luringOk) rec.verdict = "FAIL";
         out.push(`J6.8 ${k.nama} offline at question 2: ${JSON.stringify(l)}${luringOk ? "" : " MISMATCH"}`);
       }
