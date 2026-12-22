@@ -1,0 +1,48 @@
+// The record of one E journey (closure directive, section E): start, role, each action with its expected and observed
+// result, captures, script and SHA. Every step says who made it: the product, the operator or a fixture.
+// A run on a SHA that is not the final candidate is preparation and carries no verdict.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { OUT, BAHASA } from "./bantu.mjs";
+
+export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
+  const dir = join(OUT, id, `${BAHASA}-${lebar}`);
+  mkdirSync(dir, { recursive: true });
+  const langkah = [];
+  let n = 0;
+  async function langkahnya({ oleh = "product", aksi, harap, teramati, cocok = null, p = null }) {
+    let tangkapan = "";
+    if (p) {
+      tangkapan = `${String(++n).padStart(2, "0")}.png`;
+      await p.screenshot({ path: join(dir, tangkapan), fullPage: true });
+    }
+    const halaman = p ? new URL(p.url()).pathname.replace(/[0-9a-f-]{36}/g, "<id>") : "";
+    const b = { oleh, aksi, harap, teramati: String(teramati), cocok, tangkapan, halaman };
+    langkah.push(b);
+    console.log(`${cocok === false ? "DIFFERS" : cocok ? "matches" : "  seen "} [${oleh}] ${aksi} :: ${b.teramati.slice(0, 500)}`);
+    tulis();
+  }
+  function tulis(berhenti = "") {
+    const sel = (s) => String(s).replace(/\|/g, "\\|").replace(/\s+/g, " ");
+    const beda = langkah.filter((l) => l.cocok === false).length;
+    const isi = [
+      `# ${id}: ${judul} (${BAHASA}, ${lebar} px)`,
+      "",
+      `- Start: ${mulai}`,
+      `- Roles: ${peran}`,
+      `- Expected end: ${akhir}`,
+      `- Script: audit/perjalanan/${skrip}`,
+      `- SHA: ${process.env.AUDIT_SHA ?? "not given"}`,
+      `- Verdict: none. Preparation run; the SHA is not the final candidate.`,
+      `- Steps that differ from what was expected: ${beda}`,
+      berhenti ? `- The walk stopped: ${sel(berhenti)}` : "",
+      "",
+      "| # | By | Action | Expected | Observed | Same? | Capture |",
+      "|---|---|---|---|---|---|---|",
+      ...langkah.map((l, i) => `| ${i + 1} | ${l.oleh} | ${sel(l.aksi)} | ${sel(l.harap)} | ${sel(l.teramati).slice(0, 600)} | ${l.cocok === null ? "" : l.cocok ? "yes" : "**no**"} | ${l.tangkapan} |`),
+      "",
+    ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+    writeFileSync(join(dir, "record.md"), isi);
+  }
+  return { langkah: langkahnya, tulis, dir };
+}
