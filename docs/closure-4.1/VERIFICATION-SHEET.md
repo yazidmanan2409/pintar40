@@ -347,7 +347,7 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | DB-10-B | C-74, the remainder | behaviour | R2, R3 | UNVERIFIED |
 | DB-10-M | C-74, the remainder | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
 | DB-10-U | C-74, the remainder | the undo with records made after the migration present | end of R3 | UNVERIFIED |
-| DB-10-C | C-74, the remainder | the privacy conditions, once given, demonstrated | R4 | UNVERIFIED |
+| DB-10-C | C-74, the remainder | the privacy conditions C1 to C8 demonstrated; the acceptance test is C8 | R4 | UNVERIFIED |
 
 ## Conditions on accepted exceptions
 
