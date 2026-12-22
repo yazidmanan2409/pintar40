@@ -2,7 +2,7 @@
 
 **Not the closure evidence yet.** This pass is a **code reading** of main `b6a7f2a90` (`src` unchanged at `35fac7b16`); no screen has been judged. Z-UX's screens confirm, change or remove each row, and only then can a page be called «Complies». **Nothing is built from it** before Bob has the whole table and the owner has seen it. Lines refer to `DESIGN-V1-CHECKLIST-DRAFT.md`; page numbers to `DESIGN-V1-INVENTORY-DRAFT.md`.
 
-**How a line is judged (Bob, 22 Dec):** what the person is **told** today against what the block **says**, not whether a component exists. Two components that look and read alike, or one card not yet shared by three kinds, are uniformity and no finding. «After 4.1» is not a class. **Judged against the checklist at `00d2524e6`.**
+**How a line is judged (Bob, 22 Dec):** what the person is **told** today against what the block **says**, not whether a component exists. Two components that look and read alike, or one card not yet shared by three kinds, are uniformity and no finding. «After 4.1» is not a class. **Judged against the checklist at `755b91210`.**
 
 ## A · Each rule of Version 1
 
@@ -15,7 +15,7 @@
 | 02 numbered square | Where one question is picked by number | I found no place in Studio where a question is picked by number | Not applicable (confirm on screen) | — |
 | 03 the one phrase | «Belum dapat disimpulkan.», then the distance where allowed | Leaders: yes. Teacher: **no** on the older withheld card and on the held class report | Does not comply | T3 |
 | 04 basis | What it rests on, how many, when counted | What it rests on and how many are told on the figures. When counted is told on the two report pages only | Does not comply in part | T1 |
-| 05 pass conditions | The conditions, and which are met | Learner: the block; «Target tercapai» is gone. Teacher: the verdict with the target, and «Soal penting belum tepat.» where that condition is unmet | Complies (confirm on screen) | — |
+| 05 pass conditions | The conditions, which are met, and the order of a result | Learner: the block; «Target tercapai» is gone. On a certifying result the counts come after what to read again and the retake (T6). Teacher: the verdict with the target, and «Soal penting belum tepat.» where that condition is unmet | Complies, except the order on a certifying result | T6 |
 | R1 class headline | One sentence, one main action | Built | Complies (C4 on screen) | — |
 | R2 withheld said once | One sentence for the block | Built on the leader pages | Complies (confirm on screen) | — |
 | R4 sections | Look and nest the same | The shared section on main pages; older markup on some | To judge on screen: a finding only where a person sees a difference. Account is S4's | — |
@@ -31,6 +31,7 @@
 | T3 | 33, 34 (Guru, a figure with too little evidence); 42 (whole class withheld) | Does not comply, correct in 4.1 | They say «Belum cukup data untuk menampilkan angka ini.» or «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.», without «Belum dapat disimpulkan.» | B7, B8, A1 | The approved phrase first, in the two components, from the existing key. S | No |
 | T4 | 52 `/studio`, 55 `/studio/tinjau` · filled | Does not comply, correct in 4.1 | Rows that lead somewhere have no chevron, unlike the same kind of row elsewhere. | C7 | Use the existing row link. S | No |
 | T5 | 34 bukti · Guru | **To judge on screen** | A paragraph about what a withheld result means stands at the top of the page. | B14 | Move to the foot. S | No |
+| T6 | 23 `/belajar/[tugas]/hasil` · Murid, a certifying result | **Exception proposed** | The block puts the count sentence before «what to do»; the page shows what to read again and the retake first, then the counts. The owner’s ruling 74b (23 Nov) makes counts secondary to that guidance; the block was approved later (17 Dec) and does not mention it. The learner is told everything the block asks. | B16 | None if excepted; moving the counts up is S | No |
 
 **On T1:** my first pass said the date had no source on leader pages and proposed an exception. That was wrong: the report pages take the server's time at reading, and the other pages can do the same with no new read. One line that truthfully covers a section counts for its figures. A basis stands under a shown figure only; nothing is added for a withheld one, and the leader pages go to Sharon's read first.
 
