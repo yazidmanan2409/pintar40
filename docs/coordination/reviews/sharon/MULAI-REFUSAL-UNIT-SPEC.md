@@ -57,6 +57,10 @@ Option A: no migration; the reason is named only where it is safe to name it; ot
 4. **Not reached, listed, no fixture:** PR170 (a non-controlling session: no product route to it at a press).
 5. **Tests:** a real press per case a product route reaches (quick material withdrawn; quick material no longer usable; exposed content), else listed as not reached with why. **A real fault still reaches the error page:** in the last replaced-function case, `may_start_assessment` raises an unrelated error. Plants: drop the token branch (presses red); give every P0001 the token (the real-fault case red).
 
+## Two rulings while building (22 Dec 03:58Z). Govern where the text below differs.
+1. **Standalone «not open»:** no product function closes a quick assessment early, so one plain `UPDATE` of `closes_at` on the test's own assignment is allowed: no replica role, no trigger bypass. If a trigger refuses it, say so.
+2. **PR050** has no product route that creates its state, so it is **listed as not reached**, and its branch is still proven by a press: in the last case, replace **the function that raises it** (`refuse_exposed_session`, not `may_start_assessment`, so the screen still works) to raise PR050 / `ASSIGN_EXPOSED_CONTENT`; press; the screen shows the neutral line instead of the button. Same safeguards: last in the file, refuses to start on an altered function, reads it back.
+
 21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
 
