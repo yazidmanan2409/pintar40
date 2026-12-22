@@ -355,3 +355,5 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 |---|---|---|---|---|
 | C87-1 | C-87, the thirty forms | each form’s action refuses a bad value by itself (Second Eye) | R1 | UNVERIFIED |
 | C87-2 | C-87, the thirty forms | the browser’s message is reachable by keyboard and read aloud (Z-UX). As found on `b6a7f2a90` (MATRIX, «C87-2»): 23 pass, 3 cannot be sent wrong, 4 not marked invalid; no screen reader run | R2 | UNVERIFIED |
+| DC10-1 | DC-10, the card’s letters | every fact on the ID card read in normal text beneath it, on a phone (Z-UX, final version) | R2 | UNVERIFIED |
+| DC33-1 | DC-33, typed arrows, 4.1 only | the links read, reached and used with the keyboard and by accessible name (Z-UX, final version) | R2 | UNVERIFIED |
