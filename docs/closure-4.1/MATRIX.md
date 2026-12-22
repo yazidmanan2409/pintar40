@@ -188,8 +188,8 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-04 | A teacher reads two other sentences for «not enough evidence», not the approved one. **Seen** (Z-UX): the page explains one phrase and the teacher’s cards use others. | S3a-05, D2-04 | T3 | omitted | correct in 4.1 |
 | C-05 | When an action is refused, the person has to type the reason or note again. **Seen** (Z-UX): ending an assignment or a sitting says why and empties the reason box; a refused key report lands on the home page, the note is gone and nothing says it was not sent. | S2b-14, S3a-06 | — | omitted | correct in 4.1 |
 | C-06 | An administrator whose same-name choice or «Nama ini benar» is refused is told nothing. | S2b-16 | — | narrowed | correct in 4.1 |
-| C-07 | Nothing on screen: the rule that governs what a leader may see is not written down. Writing it closes this; no owner decision. | S2b-13 | — | document | not named in the answer |
-| C-08 | Nothing on screen: the test that should hold a refused decision to one wording was never built (the reviewer confirms). | S2b-17 | — | evidence missing | not named in the answer |
+| C-07 | Nothing on screen: the rule that governs what a leader may see is not written down. Writing it closes this; no owner decision. Written in the knowledge-base draft; closes when it is on main. No decision needed (Chief Architect). | S2b-13 | — | document | not named in the answer |
+| C-08 | Nothing on screen: the test that should hold a refused decision to one wording was never built (the reviewer confirms). Verification, not a feature (Chief Architect): the missing test goes to Second Eye. UNVERIFIED until done. | S2b-17 | — | evidence missing | not named in the answer |
 | C-09 | A teacher sees one bar, not one dot per learner. | S3a-03 | T2 | exception proposed | exception accepted |
 | C-10 | On a recalculated certificate the learner reads two figures before being told it is still valid. **Seen** (Z-UX capture, read by Pete): two result figures come before «Sertifikat ini berlaku». | S3b-07 | — | omitted in the build | correct in 4.1 |
 | C-11 | Two certificates of one chapter differ only by their label in the learner's list. | S3b-08 | — | deferred, needs the owner | exception accepted |
@@ -230,6 +230,10 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
+## The other 131 ledger findings: UNVERIFIED, not closed
+
+They were counted as closed because a test, walk record or pull request names them. Naming is not holding (L-145 showed it). Until each is shown to be held by a test or capture, or given its own row, **all 131 stand as UNVERIFIED in the counts.** The re-reading is in progress.
+
 ## Audit 79 findings with nothing showing they were closed
 
 28 findings had no test, walk record or pull-request text naming them. Each was checked against main `35fac7b16` **by a read-only helper**; «checked by me» marks the ones Pete re-read. All are code readings. The batch holding most of them (AR-E) is recorded as complete («17/17», 14 Dec) with 25 findings listed to it; the rows below were not closed by those units.
@@ -241,7 +245,7 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 | C-23 | L-13 | A teacher is told a schedule cannot be changed, not why. |  | | sweep item S-06 (ledger; `SAPU-VERIFIED.md`); no journey capture found | nothing found | CONVENIENCE | correct in 4.1 |
 | C-24 | L-36, L-156 | The last platform administrator sees no «Lepaskan» and no reason why. | yes | | L-36: J12 step 6 (ledger); L-156: `AUDIT-79-TEMUAN-J12.md` line 89 | nothing found | CONVENIENCE | correct in 4.1 |
 | C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  | | `AUDIT-79-TEMUAN-J3.md` line 32 | ~~nothing found~~ EXCEPTION ACCEPTED (owner, 22 Dec) | CONVENIENCE | exception accepted |
-| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found | SHOULD | correct in 4.1 |
+| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. By reading: the database’s readiness rule (`assign_readiness`) does not include the pass mark, which is refused only at the press; and the class page’s «Siap» mark does not ask the rule at all. | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found | SHOULD | correct in 4.1 |
 | C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE | correct in 4.1 |
 | C-28 | L-94 | ~~The year-end promotion review does not mention an open transfer, and promoting strands it. By the reviewer’s reading, moving a class up keeps the enrolment; a transfer fails only where the enrolment ends, and is then refused by name. The J9 walk record (line 15) says the request can never be carried out after the promotion: to be walked again.~~ The year-end promotion review does not name a learner with an open transfer, and promoting makes that request impossible to carry out. The row in the list carries the tag «sedang pindah» and the bulk action leaves such learners out (by code); the final review says nothing. Read at `35fac7b16` by the Chief Architect: a move up or a repeat ends the old enrolment, and a transfer whose source enrolment is closed is refused. |  | | `AUDIT-79-TEMUAN-J9.md` line 15 | nothing found | SHOULD | correct in 4.1: «ensure promotion cannot silently invalidate an outstanding school transfer.» |
 | C-29 | L-96 | «Waiting for the other party» does not name the school. |  | | `AUDIT-79-TEMUAN-J9.md` line 22 | nothing found | CONVENIENCE | correct in 4.1 |
@@ -299,7 +303,7 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 
 | Id | Ruling | What a person misses today | Class |
 |---|---|---|---|
-| C-45 | 16a: a sixth whole journey (suspend, sign-in, reinstate, close, delete, never re-attach) | Nothing on screen; the legs are tested one by one, the journey was never walked whole. | omitted — owner, 22 Dec: not named in the answer |
+| C-45 | 16a: a sixth whole journey (suspend, sign-in, reinstate, close, delete, never re-attach) | Nothing on screen; the legs are tested one by one, the journey was never walked whole. Verification, not a feature (Chief Architect): the sixth journey is walked in one piece on the final version (Z-UX) and carried by a test where the legs have one. UNVERIFIED. | omitted — owner, 22 Dec: not named in the answer |
 | C-46 | 40: a school chooses its AI from the qualified options, with price, before activation | A school cannot choose; no provider has been qualified yet. | not built, needs the owner — owner, 22 Dec: deferred |
 | C-47 | 38, 39: AI as a paid add-on activated per school | Nobody can activate it on a screen; only directly in the database. | narrowed (arguable), needs the owner — owner, 22 Dec: deferred |
 | C-48 | 41: own-AI import with sample prompts, the outside AI recorded, a warning about learner data | An author is shown no prompts and no warning inside PINTAR, and the outside AI is not recorded. | narrowed, needs the owner — owner, 22 Dec: deferred; the warning about learner data is built now |
@@ -377,6 +381,20 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 | A-02 | C-30: a learner starting during a school window | UNVERIFIED |
 | A-03 | S2b-01: the before-and-after comparison, against S2b’s base | UNVERIFIED |
 
+**The other buttons drawn from a «may do / why not» read** (code read at `35fac7b16`, none pressed):
+
+| Button | The read | If the read fails | Cause named at the press |
+|---|---|---|---|
+| «Pindahkan», Studio package | `release_move_readiness` | drawn open | yes, by code |
+| «Pindahkan», receiving school’s library page | `release_move_options` | **the class’s move block is not drawn, and nothing is said** | no press is possible |
+| «Sediakan», Siapkan | `assign_readiness` (no pass mark in it) | drawn open | yes, the pass mark included |
+| «Laksanakan», transfer | `transfer_actions` | drawn open | yes for its own codes |
+| «Mulai» Uji Cepat | the school’s pass-mark check | drawn open | yes |
+| «Konfirmasi berlaku», certificate review | the review list | **the list is read as empty, and nothing is said** | named codes; an unknown error gets a general line with a reference |
+| «Terima», transfer | none | — | yes |
+
+**Who agreed the two words of 7 Dec:** Daisy, as words owner (`ARE3-KATA.md`; the plan of record has Daisy supply a unit’s keys before its build). The owner approved the execution plan that day; **no record found that the owner saw or agreed the words.** By reading, then, nothing the owner agreed is omitted.
+
 ## Deferred AI capabilities (C-46 to C-48), one by one (owner, 22 Dec)
 
 | # | Capability (ruling) | State | Does a screen or document present it as available? (code read, main `35fac7b16`) |
@@ -387,7 +405,7 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 | 4 | The outside AI used is recorded (41) | deferred | no screen found |
 | 5 | A warning about learner data for outside AI (41) | **to be built now** | only in the guide; the product’s own AI form and reviewer notes carry their own warnings |
 
-The AI draft button shows only where a provider option is marked qualified and the school is entitled; none is qualified. Not checked: the public website draft and handbook material outside main.
+The AI draft button shows only where a provider option is marked qualified and the school is entitled; none is qualified. Not checked: the public website draft and handbook material outside main. `galat.ai_hak_berakhir` says the administrator can ask, which is true, and the button that leads there is hidden today: no change (Chief Architect). Whoever builds activation reads this line.
 
 
 ## Still to reconcile
