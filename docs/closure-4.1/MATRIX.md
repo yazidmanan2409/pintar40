@@ -36,6 +36,27 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 
 **One further item on S2b is held back** until Sharon has read it.
 
-## S3a, S3b, S4
+## S3a · Mengajar and the teacher chrome (PR #140, head `4cf698d1`)
+
+Spec: `docs/post-4.1/S3A-SPEC.md` at `865b5eba3`, written by Pete. Tests: `selftest/s3a-*.test.ts`.
+
+| # | Requirement as approved | Authority | In spec | Built (code read) | Evidence | Status | Finding |
+|---|---|---|---|---|---|---|---|
+| S3a-01 | The class page opens with one headline sentence about the state of the class, setup facts under it | FR R1; PoR 17 Dec 06:00Z and placement entry | Yes (1) | Yes | S3A-U01, walk `ea255814` | UNVERIFIED | — |
+| S3a-02 | One primary action and quiet links; «Langkah berikutnya» is not a button label | FR R1 | Yes (2) | Yes | S3A-U03, walk | UNVERIFIED | — |
+| S3a-03 | Participation drawn as block 02: one dot per learner, a bar above 12 on a phone | FR R1, §4.3 S3a (F7); block 02 | As «a sentence and at most one bar» | Sentence and one bar | S3A-U02 | EXCEPTION PROPOSED (design table T2) | **narrowed**, no owner decision found |
+| S3a-04 | A basis under each shown figure: instrument, how many, when counted | Block 04; FR §4.3 S3a (F5) | Block named as governing; no row | In part: not «when» | design table T1 | UNVERIFIED | **omitted** |
+| S3a-05 | «Belum dapat disimpulkan.» for insufficient evidence on every teacher surface, the class report included | Owner 17 Dec 07:06Z; PoR 07:09Z (report keys in D2, the intro and tour in S3a) | The intro and the tour only (7) | No: the withheld figure card and the held class report use older wording | Z-UX saw it on `/edukator/ringkasan` | UNVERIFIED | **omitted** (table T3) |
+| S3a-06 | A refusal on a teacher's form keeps what was typed, said where the form is | AR-F authority; PoR 14 Dec 18:54Z (a page a later unit rewrites converts there) | UbahJadwal only (L-120) | No: ending an assignment or a sitting, and the other roster acts with a typed reason, lose the reason on a refusal | none; not in S4's list | UNVERIFIED | **omitted** |
+| S3a-07 | The scheduling rules captured before the rewrite and unchanged after | PoR (S3a scheduling) | Yes (6) | Yes | S3A-U07, walk C6 | UNVERIFIED | — |
+| S3a-08 | The lowest band reads at 3 : 1 on every drawing | FR R9 | Yes (4) | Yes | S3A-U08 | UNVERIFIED | — |
+| S3a-09 | The context switcher shows the full role and school | FR R11 («later, with S3a's chrome if cheap») | Yes (5): left, named | No | — | NOT APPLICABLE (placed later by the approved document) | — |
+| S3a-10 | Sections through the one primitive; lists through the row link | FR R4, R5; §4.3 | Yes (3), the bukti page words only | Partly: bukti, soal, ulang keep older sections | S3A-U04 | UNVERIFIED | narrowed: left to the S4 sweep (see S4) |
+| S3a-11 | `/pengembangan/[simpul]` walked with head of department and Dekan | PoR 17 Dec 02:55Z; route list (S3a) | No | page unchanged | **no walk or test record found** | UNVERIFIED | evidence missing |
+| S3a-12 | Words: L-17, L-19, L-22, L-24, L-145 on these pages; L-120 | AR-79 plan AR-G, AR-F | — | — | ledger reconciliation | UNVERIFIED | L-17, L-19, L-22, L-24 moved to S4 (owner 22 Dec) |
+| S3a-13 | No leader reads a teacher-only figure or count; the educator guard stays the door | S2b rulings carried | Yes (8 to 10) | Yes | S3A-U06, route tests, walk | UNVERIFIED | — |
+| S3a-14 | 320 px checks on the teacher chrome, both languages | PoR 9 Dec 22:20Z | Yes (§4) | — | walk `ea255814`, `daedc2f3`, `4cf698d1` | UNVERIFIED | — |
+
+## S3b, S4
 
 Next, in this order.
