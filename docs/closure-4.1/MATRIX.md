@@ -1492,6 +1492,137 @@ Entered as written and as the Chief Architect relayed them; «I» is the row’s
 | SE-02 | «S2b, S3a, D2, S3b built and green» | this record has S2b-14, S3a-05, S3a-06, S3b-01 and S3b-07 as FAIL (seen on main `b6a7f2a9`) and D2-04 as omitted: the tests followed each unit’s specification, not the rulings behind it | tests held against the rulings as well as the specification | FAIL |
 | SE-03 | The workflow floors were DONE | no single full green run on that head (1275 passed, 5 failed: 2 fixed and re-run alone, 3 need the database suites) | one full green run on the head, and a run on a real runner | UNVERIFIED |
 
+## A04: each owner ruling and where it is held (22 Dec)
+
+A04 asks for a disposition for every ruling. Until now the matrix had rows only for what a ruling asks of the product, so most rulings had no line of their own. This table gives each one a line. It says **where** a ruling is held, not that it is met: the named rows carry that. «Nothing of the product» is the record keeper’s reading of the ruling’s line in the file, for Bob and Sharon to check. The later answers have their own sections above.
+
+| Ruling | Line | Where it is held |
+|---|---:|---|
+| 1 | 26 | rows TP- (the plan the ruling approves) |
+| 2 | 27 | rows SI-01 to SI-07 |
+| 3 | 28 | rows SI-06 |
+| 4 | 29 | nothing of the product: how the work is run |
+| 5 | 30 | nothing of the product: how the work is run |
+| 6 | 31 | nothing of the product: how the work is run |
+| 7 | 32 | rows AD1- (the addendum the ruling approves) |
+| 8 | 33 | nothing of the product: how the work is run |
+| 9 | 34 | nothing of the product: how the work is run |
+| 10 | 40 | nothing of the product: an acceptance or closing record |
+| 11 | 41 | rows AD1-01 |
+| 12 | 42 | rows AD1-02; the order and the review route are how the work is run |
+| 13 | 43 | rows AD1-12, AD1-18 to AD1-20 |
+| 14 | 44 | nothing of the product: a one-off authorisation |
+| 15 | 45 | nothing of the product: how the work is run |
+| 16 | 46 | nothing of the product: how the work is run |
+| 16a | 48 | rows C-45 |
+| 17 | 54 | rows AD1-02 |
+| 18 | 55 | rows CP-08 |
+| 19 | 56 | rows AS-01 |
+| 20 | 57 | rows RU-01 |
+| 21 | 58 | rows AD1-05, LF-01, LF-02 |
+| 22 | 59 | rows AD1-05, LF-03 |
+| 23 | 60 | rows RU-02 |
+| 24 | 66 | rows GV-05, TP-02 |
+| 25 | 67 | rows AD1-09, BN-01, BN-04, BN-05 |
+| 26 | 68 | rows D-08 |
+| 27 | 74 | rows D-09, RU-03 |
+| 28 | 75 | rows RU-04 |
+| 29 | 76 | rows AD1-21 |
+| 30 | 77 | rows AD1-21 |
+| 31 | 83 | rows AD1-18 |
+| 32 | 84 | nothing of the product: an order between two batches; the class-scoped window is AD1-18 |
+| 33 | 85 | rows AD1-12 |
+| 34 | 91 | nothing of the product: provider evaluation; no product change |
+| 35 | 92 | nothing of the product: provider evaluation; no product change |
+| 36 | 93 | nothing of the product: provider evaluation; no product change |
+| 37 | 94 | rows AD1-22, AD1-26, TP-40 |
+| 38 | 95 | rows C-47, AD1-28 |
+| 39 | 96 | rows AD1-28, RU-05, TP-39, C-47 |
+| 40 | 97 | rows C-46, PZ-07 |
+| 41 | 98 | rows C-48, AD1-30 |
+| 42 | 99 | rows PZ-03, RU-06 |
+| 43 | 100 | nothing of the product: provider evaluation; no product change |
+| 44 | 101 | rows RU-07 |
+| 45 | 102 | nothing of the product: a one-off authorisation |
+| 46 | 103 | rows RU-08 |
+| 47 | 104 | nothing of the product: a one-off authorisation |
+| 48 | 105 | nothing of the product: provider evaluation; no product change |
+| 49 | 106 | nothing of the product: provider evaluation; no product change |
+| 50 | 107 | nothing of the product: provider evaluation; no product change |
+| 51 | 108 | nothing of the product: provider evaluation; no product change |
+| 52 | 109 | nothing of the product: provider evaluation; no product change |
+| 53 | 110 | nothing of the product: an acceptance or closing record |
+| 54 | 111 | after 4.1: the rationalisation milestone |
+| 55 | 112 | rows ZR-08 (D-1), RU-09 to RU-12 (D-2), ZR-18 (D-6); D-3 is after 4.1; D-4, D-5, D-7 to D-9 are how the work is run |
+| 56 | 113 | its containment is lifted by ruling 88; the rest is how the work is run |
+| 57 | 114 | after 4.1: the adult pilot follows acceptance |
+| 58 | 115 | nothing of the product: how the work is run |
+| 59 | 116 | rows RU-09 to RU-12 |
+| 60 | 117 | nothing of the product: a one-off authorisation |
+| 61 | 118 | nothing of the product: a one-off authorisation |
+| 62 | 119 | nothing of the product: a one-off authorisation |
+| 63 | 120 | nothing of the product: an acceptance or closing record |
+| 64 | 121 | nothing of the product: a one-off authorisation |
+| 65 | 122 | nothing of the product: how the work is run |
+| 66 | 123 | after 4.1: Guest mode, 4.5 |
+| 67 | 124 | after 4.1: Guest mode, 4.5 |
+| 68 | 125 | after 4.1: Guest mode, 4.5 |
+| 69 | 126 | after 4.1: compatibility policy |
+| 69a | 127 | after 4.1: browser policy |
+| 69b | 128 | nothing of the product: tests run on Chromium only; the final record says so |
+| 70 | 129 | nothing of the product: how the work is run |
+| 71 | 130 | rows OD-01, SR-01 |
+| 72 | 131 | rows SR-37 |
+| 73 | 132 | after 4.1: delivery in 4.5; PR-3 on the release list, needed before any real transfer |
+| 74 | 133 | rows RU-13, RU-14, S3b-04 |
+| 74a | 134 | rows RU-13, RU-14, S3b-04 |
+| 74b | 135 | rows C-49, S3b-04 |
+| 75 | 196 | rows ZR-12 |
+| 76 | 203 | rows ZR-12 |
+| 77 | 204 | rows ZR-11 |
+| 78 | 211 | rows C-89, RU-16 |
+| 79 | 219 | rows under «Audit 79 findings», PoR- and the ledger table (the ruling places the audit after 4.1; later rulings opened it) |
+| 80 | 239 | nothing of the product: an acceptance or closing record |
+| 81 | 240 | rows RU-17, RU-18 |
+| 82 | 251 | nothing of the product: how the work is run |
+| 83 | 252 | nothing of the product: the test environment; section H |
+| 84 | 253 | nothing of the product: the test environment; section H |
+| 85 | 254 | nothing of the product: provider preparation; no product change |
+| 86 | 255 | nothing of the product: the test environment; section H |
+| 87 | 256 | nothing of the product: a one-off authorisation |
+| 88 | 257 | nothing of the product: an acceptance or closing record; its release condition is on the release list (the step before the Z promotion) |
+| 89 | 258 | nothing of the product: how the work is run |
+| 90 | 259 | rows RG-02, RU-19 |
+| 90a | 260 | after 4.1: the support ticket system, 4.5 |
+| 90b | 261 | after 4.1: the direction for support, 4.5 |
+| 91 | 262 | rows RU-15 |
+| 92 | 263 | nothing of the product: a one-off authorisation |
+| 93 | 264 | nothing of the product: how the work is run |
+| 94 | 265 | nothing of the product: an acceptance or closing record |
+| 95 | 266 | nothing of the product: how the audit plan is made |
+| 96 | 267 | rows RU-20 |
+| 97 | 268 | rows RU-21 |
+| 98 | 269 | rows CP-08; PR-22 on the release list |
+| 99 | 270 | rows PoR-22, D-10 |
+| 100 | 271 | rows RU-22 |
+| 101 | 272 | nothing of the product: a one-off authorisation |
+| 102 | 273 | nothing of the product: a one-off authorisation |
+| 103 | 274 | nothing of the product: a one-off authorisation |
+| 104 | 275 | nothing of the product: a one-off authorisation |
+| 105 | 276 | nothing of the product: how the work is run |
+| 106 | 277 | nothing of the product: a test correction; section G |
+| 107 | 278 | nothing of the product: how the work is run |
+| 108 | 279 | nothing of the product: how the work is run |
+| 109 | 280 | nothing of the product: how the work is run |
+| 110 | 281 | rows RU-23 |
+| 111 | 282 | nothing of the product: how the work is run |
+| 112 | 283 | rows RU-24 |
+| 113 | 284 | rows RU-24 |
+| 114 | 285 | rows RU-24 |
+| 115 | 286 | nothing of the product: how the work is run |
+| 116 | 287 | nothing of the product: a one-off authorisation |
+| 117 | 288 | nothing of the product: how the work is run |
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.
