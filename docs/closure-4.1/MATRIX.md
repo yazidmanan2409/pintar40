@@ -504,7 +504,7 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 | DB-8-B | C-26 | behaviour | Sharon | UNVERIFIED |
 | DB-8-M | C-26 | the migration on existing records | Sharon | UNVERIFIED |
 | DB-8-U | C-26 | the undo with records made after the migration present | Sharon | UNVERIFIED |
-| DB-9-B | T-01 | behaviour | Sharon | UNVERIFIED |
+| DB-9-B | T-01 | behaviour: publishing (held with the reviewer) | Sharon | UNVERIFIED |
 | DB-9-M | T-01 | the migration on existing records | Sharon | UNVERIFIED |
 | DB-9-U | T-01 | the undo with records made after the migration present | Sharon | UNVERIFIED |
 
@@ -570,7 +570,7 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 
 | Ref | Requirement |
 |---|---|
-| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) |
+| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) (database item 9) |
 | T-02 | A draft added after the mark makes it stale |
 | T-03 | The PIN is never in the address, history or storage, or sent twice (only a walk script, not in CI) |
 | T-04 | A lapsed role keeps e-mail sign-in |

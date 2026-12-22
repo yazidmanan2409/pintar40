@@ -341,6 +341,6 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | DB-8-B | C-26 | behaviour | R2, R3 | UNVERIFIED |
 | DB-8-M | C-26 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
 | DB-8-U | C-26 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
-| DB-9-B | T-01 | behaviour | R2, R3 | UNVERIFIED |
+| DB-9-B | T-01 | behaviour: publishing (held with the reviewer) | R2, R3 | UNVERIFIED |
 | DB-9-M | T-01 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
 | DB-9-U | T-01 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
