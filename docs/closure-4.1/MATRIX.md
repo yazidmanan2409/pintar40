@@ -1449,10 +1449,10 @@ Z-UX’s lines, entered word for word; «I» is Z-UX.
 
 ## For the after-4.1 list (given by the Chief Architect, 22 Dec)
 
-Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5098`). ~~These two have none yet.~~ The first two below have none yet.
+Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5098`). ~~These two have none yet.~~ ~~The first two below have none yet.~~
 
-- A reset for PIN recovery asks no second question first.
-- A quality note already reviewed is raised again when the release is locked, and has to be reviewed a second time before publishing (Z-UX, `be317fb42` on `claude/audit-79-world`).
+- A reset for PIN recovery asks no second question first. Reason: not material; the page has one form and one button, and the act is the one the form is for, so it is not the C-30 kind (Enter doing something else), by a reading of `PemulihanPin.tsx`. Size S. Owner: Second Eye; words Daisy (Chief Architect, 22 Dec).
+- A quality note already reviewed is raised again when the release is locked, and has to be reviewed a second time before publishing (Z-UX, `be317fb42` on `claude/audit-79-world`). Reason: not material; it costs the reviewer a second look and publishes nothing wrong, since the refusal errs on the safe side. Cause by Z-UX’s reading: locking runs `run_mcq_quality` again and writes a fresh finding beside the reviewed one. Size S to M, a database change. Owner: Second Eye; read by Sharon, because a reviewed note may be carried over only if the question is unchanged (Chief Architect, 22 Dec).
 - «Mulai pelajaran» is shown after stopping in the middle of a lesson. Reason: wording only, the lesson opens at the saved page. Size S. Owner: Second Eye; words Daisy (Chief Architect, 22 Dec).
 - The tour card on a small phone (L-159). Reason: the owner’s decision of 22 Dec. Size S. Owner: Second Eye; look Z-UX (Chief Architect, 22 Dec).
 - **Four approved keys that are not in the product, proposed for after 4.1 and with the owner** (Chief Architect, 22 Dec): `laporan.metrik.belum_ada_bukti.sekolah`, `ketiadaan.jumlah.murid.sekolah`, `tolak.arti_peserta`, `menunggu.admin.perpindahan`. Without the third, a participant gets no second line on a refused start (`docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236`, part (c)).
@@ -1491,6 +1491,21 @@ Entered as written and as the Chief Architect relayed them; «I» is the row’s
 | SE-01 | A unit under review was called proven on its head | its tests had not reached every state | Proof incomplete; under review | UNVERIFIED |
 | SE-02 | «S2b, S3a, D2, S3b built and green» | this record has S2b-14, S3a-05, S3a-06, S3b-01 and S3b-07 as FAIL (seen on main `b6a7f2a9`) and D2-04 as omitted: the tests followed each unit’s specification, not the rulings behind it | tests held against the rulings as well as the specification | FAIL |
 | SE-03 | The workflow floors were DONE | no single full green run on that head (1275 passed, 5 failed: 2 fixed and re-run alone, 3 need the database suites) | one full green run on the head, and a run on a real runner | UNVERIFIED |
+
+## The coordinator’s claims that were wider than their evidence (22 Dec, as given)
+
+In the Chief Architect’s words; «I» is the Chief Architect.
+
+| Id | Said | Evidence shows | Missing | Status |
+|---|---|---|---|---|
+| BB-01 | S2b, S3a, D2, S3b and earlier A2a, A3 passed on to the owner as complete | I had not compared any of them with its list of approved items; this record has items of them open | a comparison by id before the word «complete» | FAIL |
+| BB-02 | the reconciliation called complete | sources were still unread; it was finished only on 22 Dec, 20:46Z | the list of sources with a reader and a date | UNVERIFIED (corrected; until the reviewer has looked) |
+| BB-03 | the owner’s 33 lines reported as dealt with | I had read only the beginnings of some of them | reading to the end | UNVERIFIED (corrected the same day) |
+| BB-04 | S4 estimated at 20 to 30 hours | the builder’s own estimate for a part of it was 23 to 34 | an estimate from the one who builds | UNVERIFIED (corrected) |
+| BB-05 | a class was said to move up by itself | it does not; an administrator does it | reading the code before the sentence | UNVERIFIED (corrected) |
+| BB-06 | continuing after an interruption described as one step | it is two | the walked journey | UNVERIFIED (corrected) |
+| BB-07 | a sentence to the owner about the handling of answers | proof incomplete; under review | under review | UNVERIFIED |
+| BB-08 | four approved or owed items had no place on any list of mine: O-322-1, the Audit 79 closure report, the production release note, T-LOCAL-ZERO | found while reading on 22 Dec | one list with ids | UNVERIFIED (entered now; none done) |
 
 ## A04: each owner ruling and where it is held (22 Dec)
 

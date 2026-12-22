@@ -239,6 +239,6 @@ A batch was reported complete on the reviewer’s pass of the code, while its ow
 
 ## 8 · The main cause, in one sentence
 
-We tested against the specification and never against the owner’s own rulings.
+~~We tested against the specification and never against the owner’s own rulings.~~ Our tests followed the specifications. Checking the specifications and tests against the owner’s own rulings was nobody’s step.
 
 **What now prevents it: OUTSTANDING.** For the closure of 4.1 only, the requirements record enters each ruling with its source line, and no row passes until someone other than the builder has seen it on the final version. That does not make the next unit’s tests follow the rulings; none of the enforced checks named in `CLAUDE.md` compares tests with rulings; and nothing has been seen to fail when this is broken.
