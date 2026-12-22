@@ -93,9 +93,27 @@ Her words are the words of record for this unit.
 
 - **The permission line** (`pengerjaan.berakhir.izin`): **placed** on the panel, Uji Penguasaan only (mode `POST_TEST`). It is true for every cause of the ending and names nobody.
 - **«Beri tahu yang memberikan asesmen ini.»** after the §5a line: **placed.** It promises nothing, and no screen of PINTAR's tells the teacher.
-- **The home line, PENDING THE OWNER'S WORD** (with the owner since 07:46Z, against «No wider scope expansion»): **cut** `siklus.di.penguasaan_dikumpulkan_arti` to its first sentence, both registers. «Anda tidak perlu melakukan apa pun» contradicts the line above. Words only; `selftest/arc-c3.test.ts:203` holds the old sentence and is restated.
+- **The home line**, ~~PENDING THE OWNER'S WORD~~ approved (§9): **cut** `siklus.di.penguasaan_dikumpulkan_arti` to its first sentence, both registers. «Anda tidak perlu melakukan apa pun» contradicts the line above. Words only; `selftest/arc-c3.test.ts:203` holds the old sentence and is restated.
 - **The closing button** (`e7e8f6a2f`): «Mengerti» / «Got it», the existing `tur.tip.mengerti`. No new key.
 
 - **Restating the home sentence's test** (Chief Architect): old and new assertion quoted, one red plant.
-- **The time-up line while offline, PENDING THE OWNER'S WORD.** `pengerjaan.waktu_habis_kirim` («Jawaban Anda sedang dikirim») is untrue with no network, at the moment answers may be lost; the owner's condition covers disruption and expiry. I withdraw «LATER»: **in this unit** if the owner agrees. Time up and offline: a line saying the answers that have not reached PINTAR are kept on this device, the offline note not drawn beside it, no word on whether they will count. Online is unchanged. Journey: offline at time-up never reads «sedang dikirim»; red on `main`. Words: Daisy.
+- ~~**The time-up line while offline, PENDING THE OWNER'S WORD.** `pengerjaan.waktu_habis_kirim` («Jawaban Anda sedang dikirim») is untrue with no network, at the moment answers may be lost; the owner's condition covers disruption and expiry. I withdraw «LATER»: **in this unit** if the owner agrees. Time up and offline: a line saying the answers that have not reached PINTAR are kept on this device, the offline note not drawn beside it, no word on whether they will count. Online is unchanged. Journey: offline at time-up never reads «sedang dikirim»; red on `main`. Words: Daisy.~~ Approved and widened in §9.
 - **«Beri tahu …» and a Latihan started alone:** it stays everywhere. By reading `main`, every sitting in this player opens from an assignment somebody gave (assignments are written only by the assigning and Uji Cepat functions); there is no learner-started Latihan.
+
+## 9. The owner's word, 07:56Z: three states
+
+**Verbatim (relayed by Bob); it binds:** «Approved. Correct both sentences as part of the ended-session fix. PINTAR must distinguish between answers received by the server, answers stored locally awaiting transmission, and answers that can no longer be submitted. Wording must reflect the actual state, particularly when an assessment expires. No changes to scoring, time limits or assessment rules.»
+
+| State | How the page knows | What says it |
+|---|---|---|
+| **Received** | The server acknowledged it; the entry is removed | «Tersimpan», «Sudah dijawab» (unchanged) |
+| **Held** (awaiting transmission) | An entry is in the outbox and the sitting is not known to be over | Network lost: `sync.offline`. Session ended: the panel's {n}. Being sent or stuck while online: `sync.pending`. Continued elsewhere: the existing panel. After sign-in, before the sitting is opened again: no line |
+| **Too late** (can no longer be submitted) | `keadaanSesi`: `SUBMITTED`, `FINALIZED` or `TERMINATED`; or `EXPIRED` with `di_sesi_ini` false (that session cannot write and an expired sitting is not recovered). Or the server refuses the entry as over (`PR002`) | The §5a line, **saying both:** these answers can no longer be sent, and PINTAR never confirmed receiving them. On a §5a page, or in the player when the refusal arrives there |
+| **Cannot be known** | Time up with no network; or `EXPIRED` with this session still the writer (the late window may be open, and the page is not told its length) | The words say it is not yet known, and claim neither. §5a shows only «never confirmed» |
+
+**Rulings on the other lines** (words only, both registers; Daisy):
+- `pengerjaan.waktu_habis_kirim`: **misstates** whenever nothing is in flight, online too (a refused send is not retried). One sentence for every case: time is up, some answers have not reached PINTAR, it is not yet known whether they can still be sent; keep the page open. `sync.offline` is **not drawn beside it** (it promises a send): one condition in the player.
+- `sync.belum_terkirim`: **misstates.** When the hand-in request itself fails, every answer has already been received and none is on the device, yet it says they are kept there. New meaning, true in every case: the hand-in is not confirmed; try again once connected. It claims nothing about where answers are.
+- `sync.pending` («Mengirim …»): **misstates** after a refused send, when nothing is retrying. New meaning: some answers have not reached PINTAR yet.
+
+**Tests added:** offline at time-up reads neither «sedang dikirim» nor «dikirim saat tersambung»; a hand-in whose request fails after every answer was received claims nothing about the device; a too-late line after a hand-in elsewhere says both things. Red on `main`. No scoring, time-limit or rule change.
