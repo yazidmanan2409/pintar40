@@ -403,6 +403,8 @@
   .pin-pending .pin-dots i { animation: pin-denyut var(--duration-pulse) var(--ease-standard) infinite; }
 }
 @keyframes pin-denyut { 50% { opacity: 0.35; } }
+/* a page with the player says its own lines; the after-sitting line stands aside there */
+body:has([data-pemain]) [data-sisa-jawaban] { display: none; }
 .pin-pending h2 { font-size: var(--type-subhead); letter-spacing: -0.01em; margin: 0; font-weight: var(--weight-strong); }
 .pin-pending p { font-size: var(--type-body); color: var(--ink-2); max-width: 56ch; margin: 0; }
 

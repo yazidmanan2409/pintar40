@@ -32,7 +32,7 @@ import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { PaperEntry, AssistanceState, AssistanceLevel } from "@/lib/assessment-engine";
 import { TeksBaris } from "@/components/teks/Teks";
-import { belumDisimpan, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type RingkasanJawaban } from "@/lib/kumpulkan";
+import { belumDisimpan, diterimaDariBacaan, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type RingkasanJawaban } from "@/lib/kumpulkan";
 import { PERISTIWA_BERAKHIR, sesiSudahBerakhir, statusSesi } from "@/lib/sesi-berakhir";
 import { bacaDaftar, bacaTerkirim, catatTerkirim, kunciDiganti, kunciDitolak, tambahDaftar, tulisNilai } from "@/lib/peti";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
@@ -351,15 +351,14 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     return n;
   }, [outboxMax, sessionId]);
 
-  // WHAT PINTAR HOLDS NOW, taken onto the page: numbering, what is counted (the only thing shown as saved) and what
-  // was stored too late. A choice not yet saved is never touched; a read older than the page's own sends is ignored
-  const samakan = useCallback((r: RingkasanJawaban) => {
-    const baru: Record<string, Answer> = {};
-    for (const [item, t] of Object.entries(r.tertinggi)) {
-      if (t.seq < (serverSeqs.current[item] ?? 0)) continue;
-      serverSeqs.current[item] = t.seq;
-      if (r.diterima[item]) baru[item] = r.diterima[item];
-    }
+  // WHAT PINTAR HOLDS NOW, taken onto the page: numbering, what is counted (the only thing shown as saved) and what was
+  // stored too late. Only forward (`diterimaDariBacaan`), and a choice not yet saved is never touched
+  const ackKe = useRef<Record<string, number>>({});
+  const bacaKe = useRef(0);
+  const bacaDipakai = useRef(0);
+  const samakan = useCallback((r: RingkasanJawaban, sejak: Record<string, number>) => {
+    const { diterima: baru, seqs } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);
+    Object.assign(serverSeqs.current, seqs);
     const lama = diterima.current;
     setDraft((d) => {
       const sisa = { ...d };
@@ -367,14 +366,20 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return sisa;
     });
     setAccepted((a) => ({ ...a, ...baru }));
-    setTerlambat(r.tidakDihitung);
+    // a row stored too late stays so: the list only grows
+    setTerlambat((t) => [...new Set([...t, ...r.tidakDihitung])]);
   }, []);
-  // asked when the tab is looked at again and beside the 45-second check: another device may have answered since
+  // asked when the tab is looked at again and beside the 45-second check: another device may have answered since. Of two
+  // reads under way, the one started later wins
   const selaraskan = useCallback(async () => {
     if (putusRef.current || lainRef.current || !actions.jawabanTersimpan) return;
+    const ke = ++bacaKe.current;
+    const sejak = { ...ackKe.current };
     try {
       const j = await actions.jawabanTersimpan(sessionId);
-      if (j.ok && !putusRef.current) samakan(j.ringkasan);
+      if (ke < bacaDipakai.current) return;
+      bacaDipakai.current = ke;
+      if (j.ok && !putusRef.current) samakan(j.ringkasan, sejak);
     } catch {
       void periksaBerakhir();
     }
@@ -404,7 +409,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
    * A HELD ANSWER IS SENT ONLY WHILE IT IS STILL THE LEARNER'S LATEST. One that is not leaves the queue, the question
    * keeps what PINTAR holds, and its number is said above the player until «Mengerti».
    */
-  const gantikan = useCallback((e: Entry, seqServer: number, ringkasan?: RingkasanJawaban) => {
+  const gantikan = useCallback((e: Entry, seqServer: number, ringkasan?: RingkasanJawaban, sejak: Record<string, number> = {}) => {
     const item = e.presentedItemId;
     dropEntry(sessionId, e);
     // the hand-in manifest carries what PINTAR holds, not the number this page had issued
@@ -417,7 +422,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return sisa;
     });
     setDiganti(tambahDaftar(kunciDiganti(sessionId), item));
-    if (ringkasan) samakan(ringkasan);
+    if (ringkasan) samakan(ringkasan, sejak);
   }, [samakan, sessionId]);
 
   /** PINTAR stored it after time was up and does not count it: never shown as saved, so the earlier answer stays. */
@@ -454,13 +459,14 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       if (milik === null) { void periksaBerakhir(); return "pending"; }
       if (actions.jawabanTersimpan) {
         let j: Awaited<ReturnType<NonNullable<typeof actions.jawabanTersimpan>>>;
+        const sejak = { ...ackKe.current };
         try { j = await actions.jawabanTersimpan(sessionId); } catch { return takSampai(); }
         // PR081 (a finished certifying sitting reads no answers) is not «nothing is held»: what this browser knows decides
         if (!j.ok && j.kode !== "PR081") { void periksaBerakhir(); return "pending"; }
         const server = j.ok ? j.ringkasan.tertinggi[item] : undefined;
         const terkirim = bacaTerkirim(sessionId, item);
         if (!masihTerbaru(cur, server, terkirim)) {
-          gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan : undefined);
+          gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan : undefined, sejak);
           return "diganti";
         }
       }
@@ -476,6 +482,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       if (r.ok) {
         dropEntry(sessionId, cur);
         catatTerkirim(sessionId, item, cur.clientSeq);
+        ackKe.current[item] = (ackKe.current[item] ?? 0) + 1;
         serverSeqs.current[item] = Math.max(serverSeqs.current[item] ?? 0, cur.clientSeq);
         if (r.outcome === "RECORDED+retained_unscored") { simpanTerlambat(item, cur.value); return "acked"; }
         // shown as the learner's answer only if nothing newer was taken since

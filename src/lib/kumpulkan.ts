@@ -101,3 +101,21 @@ export function ringkasJawaban(jawaban: BarisJawaban[], dihitung: BarisDihitung[
   }
   return { tertinggi, diterima, tidakDihitung: [...tidak] };
 }
+
+/**
+ * WHAT A READ OF PINTAR MAY PUT ON THE PAGE, and only forward. A question acknowledged while the read was under way
+ * (`sejak` and `kini`: the acknowledgements counted per question when it started and now), or of which this page knows
+ * PINTAR holds a higher number than the read found, is left as it is. Only a counted answer is ever offered as saved.
+ */
+export function diterimaDariBacaan(
+  r: RingkasanJawaban, seqHalaman: Record<string, number>, sejak: Record<string, number>, kini: Record<string, number>,
+): { diterima: Record<string, Answer>; seqs: Record<string, number> } {
+  const diterima: Record<string, Answer> = {};
+  const seqs: Record<string, number> = {};
+  for (const [item, t] of Object.entries(r.tertinggi)) {
+    if ((kini[item] ?? 0) !== (sejak[item] ?? 0) || t.seq < (seqHalaman[item] ?? 0)) continue;
+    seqs[item] = t.seq;
+    if (r.diterima[item]) diterima[item] = r.diterima[item];
+  }
+  return { diterima, seqs };
+}

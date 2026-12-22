@@ -72,7 +72,7 @@ import * as siklus from "../src/lib/siklus";
 import { readFileSync } from "node:fs";
 import { telling, type HleEvent } from "../src/lib/hle";
 import * as kontrak from "../src/lib/pengerjaan-kontrak";
-import { ringkasJawaban } from "../src/lib/kumpulkan";
+import { diterimaDariBacaan, ringkasJawaban } from "../src/lib/kumpulkan";
 
 type Opsi = { sekaliLagi?: boolean; ditawarkan?: boolean };
 
@@ -432,30 +432,39 @@ export const arcC3Tests: SelfTest[] = [
       //   iAcc > 0 && iOk > 0 && iAcc - iOk < 600 && (pemain.match(/setAccepted\(/g) ?? []).length === 1
       // Now: exactly two, each named by its source. The acknowledgement inside `if (r.ok)`, and the server's own read of
       // the counted answer (`ringkasan.diterima`, only from a read that succeeded). A third anywhere is a fault.
-      const salahTersimpan = (p: string): string[] => {
+      const aturan = baca("../src/lib/kumpulkan.ts");
+      const salahTersimpan = (p: string, k: string): string[] => {
         const salah: string[] = [];
         const jumlah = (p.match(/setAccepted\(/g) ?? []).length;
         if (jumlah !== 2) salah.push(`${jumlah} setters, not two`);
         const iAcc = p.indexOf("setAccepted((a) => ({ ...a, [item]: v }));"), iOk = p.lastIndexOf("if (r.ok) {", iAcc);
         if (!(iAcc > 0 && iOk > 0 && iAcc - iOk < 600)) salah.push("the acknowledgement's setter is not inside `if (r.ok)`");
-        if (p.indexOf("setAccepted((a) => ({ ...a, ...baru }));") < 0) salah.push("the second setter is not fed by the server read");
-        const isi = p.match(/\bbaru\[[^\]]*\] = [^;]+;/g) ?? [];
-        if (isi.join() !== "baru[item] = r.diterima[item];") salah.push(`what the server read feeds it: ${isi.join(" ") || "nothing"}`);
-        const panggil = [...p.matchAll(/\bsamakan\(([^)]*)\)/g)].map((m) => m[1]).sort().join();
+        if (p.indexOf("setAccepted((a) => ({ ...a, ...baru }));") < 0 || !p.includes("const { diterima: baru, seqs } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);")) salah.push("the second setter is not fed by the server read");
+        const isi: string[] = k.match(/\bditerima\[item\] = [^;]+;/g) ?? [];
+        if (!isi.includes("diterima[item] = r.diterima[item];") || isi.some((x) => x !== "diterima[item] = r.diterima[item];" && x !== "diterima[item] = v;")) salah.push(`what the server read feeds it: ${isi.join(" ")}`);
+        const panggil = [...p.matchAll(/\bsamakan\(([^,)]*),/g)].map((m) => m[1]).sort().join();
         if (panggil !== "j.ringkasan,ringkasan") salah.push(`the server read is fed from: ${panggil || "nowhere"}`);
-        if (!/gantikan\(cur, [^;]*, j\.ok \? j\.ringkasan : undefined\);/.test(p) || !/if \(j\.ok && !putusRef\.current\) samakan\(j\.ringkasan\);/.test(p)) salah.push("a read that did not succeed reaches the setter");
+        if (!/gantikan\(cur, [^;]*, j\.ok \? j\.ringkasan : undefined, sejak\);/.test(p) || !/if \(j\.ok && !putusRef\.current\) samakan\(j\.ringkasan, sejak\);/.test(p)) salah.push("a read that did not succeed reaches the setter");
         return salah;
       };
-      c.expect(salahTersimpan(pemain).length === 0, `«Tersimpan» (accepted) is set somewhere other than on what the server says: ${salahTersimpan(pemain).join("; ")}`);
+      c.expect(salahTersimpan(pemain, aturan).length === 0, `«Tersimpan» (accepted) is set somewhere other than on what the server says: ${salahTersimpan(pemain, aturan).join("; ")}`);
       // planted, each shown red: a setter fed by the held entry; by a read with nothing counted; by a row not counted
-      const tanam = (cari: string, ganti: string) => (pemain.includes(cari) ? salahTersimpan(pemain.replace(cari, ganti)).length > 0 : false);
+      const tanam = (cari: string, ganti: string) => (pemain.includes(cari) ? salahTersimpan(pemain.replace(cari, ganti), aturan).length > 0 : false);
+      const tanamAturan = (cari: string, ganti: string) => (aturan.includes(cari) ? salahTersimpan(pemain, aturan.replace(cari, ganti)).length > 0 : false);
       c.expect(tanam("dropEntry(sessionId, e);", "dropEntry(sessionId, e);\n    setAccepted((a) => ({ ...a, [item]: e.value }));"), "planted: a setter fed by the held entry is not caught");
-      c.expect(tanam("if (r.diterima[item]) baru[item] = r.diterima[item];", "baru[item] = r.diterima[item] ?? t.value!;"), "planted: a setter fed by a read with nothing counted is not caught");
-      c.expect(tanam("if (r.diterima[item]) baru[item] = r.diterima[item];", "if (t.value) baru[item] = t.value;"), "planted: a setter fed by a row that is not counted is not caught");
-      // and what feeds it, executed: a failed read, or a row that is not counted, gives nothing to set
+      c.expect(tanamAturan("if (r.diterima[item]) diterima[item] = r.diterima[item];", "diterima[item] = r.diterima[item] ?? t.value!;"), "planted: a setter fed by a read with nothing counted is not caught");
+      c.expect(tanamAturan("if (r.diterima[item]) diterima[item] = r.diterima[item];", "if (t.value) diterima[item] = t.value;"), "planted: a setter fed by a row that is not counted is not caught");
+      // and what feeds it, executed. A failed read, or a row that is not counted, gives nothing to set
       const baris = [{ presented_item_id: "a", client_seq: 1, posisi: 2 }];
       c.expect(Object.keys(ringkasJawaban(baris, null).diterima).length === 0, "a failed read of the counted rows claims an answer");
       c.expect(Object.keys(ringkasJawaban(baris, [{ presented_item_id: "a", client_seq: 1, generasi: 1, is_final: false }]).diterima).length === 0, "a row that is not counted claims an answer");
+      // a slow read that returns after a newer press was acknowledged is dropped for that question (Sharon)
+      const lama = ringkasJawaban(baris, [{ presented_item_id: "a", client_seq: 1, generasi: 1, is_final: true }]);
+      const pakai = (seq: number, sejak: number, kini: number) => Object.keys(diterimaDariBacaan(lama, { a: seq }, { a: sejak }, { a: kini }).diterima).join();
+      c.expect(pakai(1, 0, 0) === "a", "a read with nothing overtaking it is not taken");
+      c.expect(pakai(2, 0, 1) === "", "a slow read returning after a newer press puts the older answer back");
+      c.expect(pakai(1, 0, 1) === "", "a read overtaken by an acknowledgement of the question is taken");
+      c.expect(pakai(2, 1, 1) === "", "a read older than what this page knows PINTAR holds is taken");
       const nHome = (home.match(/lewatTenggat: (catatan\.get\([^)]*\)|cat)\?\.jenis === "lewat_tenggat"/g) ?? []).length;
       c.expect(nHome >= 1, "the home does not pass the window (catatan lewat_tenggat) to posisi");
       c.expect(/lewatTenggat: cat\?\.jenis === "lewat_tenggat"/.test(panel), "the panel does not pass the window to posisi");

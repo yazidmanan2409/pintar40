@@ -13563,6 +13563,7 @@ export const experienceTests: SelfTest[] = [
         ["src/components/struktur/PanelStruktur.tsx", 2], ["src/components/studio/LangkahTerbit.tsx", 2],
         ["src/components/aktivasi/KartuUlang.tsx", 2], ["src/components/aktivasi/KartuJadiEmail.tsx", 2],
         ["src/app/belajar/_components/ItemPlayer.tsx", 2], ["src/app/belajar/_components/LessonPlayer.tsx", 1],
+        ["src/components/sesi/PanelSesiBerakhir.tsx", 1],
       ];
       const arah = (src: string) => (src.match(/\.focus\(\)/g) ?? []).length + (src.match(/\bautoFocus\b/g) ?? []).length;
       for (const [f, n] of KENAL) {

@@ -10195,6 +10195,16 @@
       "proves": "after the only enrolment has ended or a suspension (selftest/mulai-tolak.test.ts): a press of the screen drawn before, through the running route, is never an error page, names no suspension and makes no sitting"
     },
     {
+      "id": "SESI-K04",
+      "runner": "static",
+      "proves": "what is said once a sitting is over (spec \u00a75a, \u00a79) and where: nothing while it is open, \u00abcan no longer be sent\u00bb or \u00abnot known\u00bb by its state, only on the learner's own pages, each held question once, selftest/sesi-halaman.test.ts"
+    },
+    {
+      "id": "SESI-K05",
+      "runner": "static",
+      "proves": "the assessment page's new files use no service role; the line after a sitting is rebuilt on each route, cleared before it asks again and drawn only from an accepted answer, selftest/sesi-halaman.test.ts"
+    },
+    {
       "id": "SESI-K01",
       "runner": "static",
       "proves": "only a 401 reads as an ended session (src/lib/sesi-berakhir.ts executed): 200, 204, 302, 403, 404, 423, 500, 503 and a thrown request do not"

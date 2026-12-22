@@ -5,6 +5,9 @@
  */
 export const AWALAN_PETI = "pintar.outbox.";
 
+/** The learner's own pages: the only ones that ever say what is still held. */
+export const halamanBelajar = (jalur: string) => jalur === "/belajar" || jalur.startsWith("/belajar/");
+
 /** The highest seq of a question this browser has had acknowledged. */
 export const kunciTerkirim = (sesi: string, butir: string) => `pintar.terkirim.${sesi}.${butir}`;
 /** Questions whose held answer was not sent because a later one is saved, until «Mengerti». */
