@@ -120,6 +120,49 @@ First pass: the unit's approved scope against its tests and merge record. The au
 | D2 | One decision card with three kinds; the admin's waiting rows; the grid and report words for the one phrase | PR #120; D2-U01 to U07 | UNVERIFIED | **omitted**: the class report's held sentence was not changed to the one phrase (see S3a-05) |
 | Unit 19 | Who may start a sitting, refused by the database | U19-K00 to K04; PR #127 | UNVERIFIED | — |
 
+## D1, D2, S2a, H1, W1 in detail
+
+| # | Requirement as approved | Authority | Evidence | Status | Finding |
+|---|---|---|---|---|---|
+| D1-01 | Tokens listed once; row link and section parts; their first guarantee tests; no review annotations in production | FR F0 to F3; owner 17 Dec | D1-T02, D1-B01 to B05, D1-A | UNVERIFIED | the annotation scan does not key three marker kinds (a named limit); nothing is known to show |
+| D2-01 | «Menunggu Anda» as the decision card; the admin's waiting rows in it | FR R8 | D2-U01 to U07; walk | UNVERIFIED | — |
+| D2-02 | One component for the card's three kinds | FR R8 («the card's other kinds later») | — | NOT APPLICABLE (placed later by the approved document) | the D2 specification and the knowledge base say three kinds were built; only «Menunggu Anda» is the component. **The knowledge base is wrong** (J01) |
+| D2-03 | The grid's words follow the one phrase | PoR 17 Dec 07:09Z | — | EXCEPTION ACCEPTED (L-97, owner 22 Dec) | — |
+| D2-04 | The class report's held sentence follows the one phrase | PoR 17 Dec 07:09Z | Z-UX saw it on screen | UNVERIFIED | **omitted** (C-04) |
+| S2a-01 | A refusal stays at the form and typed text comes back | AR-F; S2a scope | S2A-S01, B05 | UNVERIFIED | narrowed for the school-transfer request (C-20) |
+| H1-01 | Ten layout findings (L-02, 03, 07, 39, 40, 42, 52, 110, 111, 159) | AR-H | H1 walk: «did not reproduce» | UNVERIFIED | not shown fixed; one of the same group (L-153) reproduced later |
+| H1-02 | L-06 (refusal announced twice), L-41 at 1280 | AR-H | not measured | UNVERIFIED | evidence missing |
+| H1-03 | The tour notice at 320 and 1280, the doubled held-row sentence, the landing of a link at 321 to 389 px | PoR AR-D carries (7 Dec) | none found | UNVERIFIED | carried to «AR-H», then named in no unit after the 9 Dec restructure |
+| W1-01 | Every word on a page from the dictionary, in the reader's language | AR-G; W1 | `arc-lokal.test.ts` keeps two named exceptions | UNVERIFIED | narrowed: the lesson's fraction drawing is described in Indonesian only (C-21); the evaluator page is in S4 |
+
+## Corrections: one id each, and what a person misses today
+
+The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.md`, its T rows). «Read» = from code, not observed.
+
+| Id | What a person misses today | Rows | Design table | Kind |
+|---|---|---|---|---|
+| C-01 | A learner who did not pass still sees the result in a warning-coloured box. | S3b-01 | T8 | omitted |
+| C-02 | A head of department early in the year reads through explanations before reaching any fact. | S2b-01, S2b-02 | — | omitted |
+| C-03 | On most pages with figures, the reader cannot tell when a figure was counted. | S2b-03, S3a-04 | T1 | omitted |
+| C-04 | A teacher reads two other sentences for «not enough evidence», not the approved one. | S3a-05, D2-04 | T3 | omitted |
+| C-05 | When an action is refused, the person has to type the reason or note again. | S2b-14, S3a-06 | — | omitted |
+| C-06 | An administrator whose same-name choice or «Nama ini benar» is refused is told nothing. | S2b-16 | — | narrowed |
+| C-07 | Nothing on screen: nobody can read which rule governs what a leader may see. | S2b-13 | — | narrowed |
+| C-08 | Nothing on screen: nothing proves a refused decision says the same thing every time. | S2b-17 | — | evidence missing |
+| C-09 | A teacher sees one bar, not one dot per learner. | S3a-03 | T2 | exception proposed |
+| C-10 | On a recalculated certificate the learner reads two figures before being told it is still valid. | S3b-07 | — | omitted in the build |
+| C-11 | Two certificates of one chapter differ only by their label in the learner's list. | S3b-08 | — | deferred, needs the owner |
+| C-12 | On a certificate test the score count comes after «what to read again». | S3b-04 | T6 | exception proposed |
+| C-13 | A teacher reads the pass conditions in a sentence, not as the two rows. | S3b-03 | — | narrowed |
+| C-14 | Pages not yet converted have sections and list rows that look different from the rest. | S4-01, S2b-09, S3a-10 | — | omitted |
+| C-15 | Two Studio lists have no arrow showing a row can be opened. | S4-01 | T4 | omitted |
+| C-16 | During an emergency stop, a person with no assessment under way reads lines about one. | S4-09 | — | exception proposed |
+| C-17 | Nothing known: the professional-learning record was not checked for heads of department or Dekan. | S3a-11 | — | evidence missing |
+| C-18 | A teacher can read «1 of 0 students have sat». | — (found on screen) | T7 | a fault |
+| C-19 | Possibly a paragraph of explanation before the teacher's evidence (to judge on screen). | — | T5 | to judge |
+| C-20 | A refused school-transfer request loses the typed reason. | S2a-01 | — | narrowed |
+| C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), the owner rulings (A04), and the audit findings (A05).
