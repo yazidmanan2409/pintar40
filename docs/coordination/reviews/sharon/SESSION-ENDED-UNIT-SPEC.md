@@ -93,5 +93,9 @@ Her words are the words of record for this unit.
 
 - **The permission line** (`pengerjaan.berakhir.izin`): **placed** on the panel, Uji Penguasaan only (mode `POST_TEST`). It is true for every cause of the ending and names nobody.
 - **«Beri tahu yang memberikan asesmen ini.»** after the §5a line: **placed.** It promises nothing, and no screen of PINTAR's tells the teacher.
-- **The home line:** **cut** `siklus.di.penguasaan_dikumpulkan_arti` to its first sentence, both registers. «Anda tidak perlu melakukan apa pun» contradicts the line above. Words only; `selftest/arc-c3.test.ts:203` holds the old sentence and is restated.
+- **The home line, PENDING THE OWNER'S WORD** (with the owner since 07:46Z, against «No wider scope expansion»): **cut** `siklus.di.penguasaan_dikumpulkan_arti` to its first sentence, both registers. «Anda tidak perlu melakukan apa pun» contradicts the line above. Words only; `selftest/arc-c3.test.ts:203` holds the old sentence and is restated.
 - **The closing button** (`e7e8f6a2f`): «Mengerti» / «Got it», the existing `tur.tip.mengerti`. No new key.
+
+- **Restating the home sentence's test** (Chief Architect): old and new assertion quoted, one red plant.
+- **The time-up line while offline, PENDING THE OWNER'S WORD.** `pengerjaan.waktu_habis_kirim` («Jawaban Anda sedang dikirim») is untrue with no network, at the moment answers may be lost; the owner's condition covers disruption and expiry. I withdraw «LATER»: **in this unit** if the owner agrees. Time up and offline: a line saying the answers that have not reached PINTAR are kept on this device, the offline note not drawn beside it, no word on whether they will count. Online is unchanged. Journey: offline at time-up never reads «sedang dikirim»; red on `main`. Words: Daisy.
+- **«Beri tahu …» and a Latihan started alone:** it stays everywhere. By reading `main`, every sitting in this player opens from an assignment somebody gave (assignments are written only by the assigning and Uji Cepat functions); there is no learner-started Latihan.
