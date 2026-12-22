@@ -7,6 +7,7 @@
 - SHA: b6a7f2a901f124314c91c1cdf4e3fb0384aeeb11
 - Verdict: none. Preparation run; the SHA is not the final candidate.
 - Signs in by a session cookie, not by the sign-in form; the sign-in itself is E02 and E03.
+- U9, «the button answered «✓ Diterbitkan»»: the script matches any «Diterbitkan» text on the page, so this check does not count. What counts for U9 is the database check beside it (the package reads PUBLISHED).
 
 | Step | What | 1280 | 390 |
 |---|---|---|---|

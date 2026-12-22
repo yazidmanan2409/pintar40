@@ -81,6 +81,15 @@ On the final candidate, in Chromium. «Now» is what has been done on b6a7f2a90,
 | A PINTAR library chapter given to a class, to the end | Not walked (E04 stops on «Siapkan») | Z-UX |
 | The tour message: any click or key closes it; the tour stays under Bantuan | Code reading only | Z-UX |
 
+Also for the final run (Bob, 20:26Z), the eight pages the sweep never scanned: 9 `/terkunci`, 10 `/pemeliharaan`, 20 `/belajar/[tugas]/peta`, 24 `/belajar/[tugas]/sertifikat`, 25 `/belajar/asesmen/[id]`, 29 `/pengembangan/[id]`, 67 `/konfigurasi/kesempatan`, 72 `/pendataan/[id]`. Scan: Z-UX.
+
+Dark, not scanned, all one feature: the anonymous feedback round is hidden by ruling D-6, and each address answers «not found».
+- 28 `/belajar/umpan-balik/[siklus]`: the learner's form.
+- 41 `/mengajar/[kelas]/umpan-balik`: the teacher's page.
+- 49 `/pimpinan/[simpul]/umpan-balik`: the leader's list of rounds.
+- 50 `/pimpinan/[simpul]/umpan-balik/[siklus]`: one round.
+- 51 `/pimpinan/[simpul]/umpan-balik/kelas/[kelas]`: one class's answers.
+
 ## Browsers
 
 Everything here runs in Chromium. `AUDIT_PERAMBAN=firefox` now gives another browser to the E scripts, `aktivasi.mjs`, `pendataan.mjs` (through `bantu.mjs`) and the `j*` and `ar-*` walks (through `lib.mjs`, except its slow-network lane). It needs Playwright's own build of that browser; an installed Firefox will not do. Not run in any other browser.
