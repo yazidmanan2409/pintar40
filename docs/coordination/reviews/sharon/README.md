@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | PR #155 pre-run check: CI concluded success on the head read | **FINAL** @ 5b338246 (base 35fac7b1) | [PRERUN-155-READ-5b338246.md](PRERUN-155-READ-5b338246.md) |
 | 2026-12-22 | PR #155 pre-run check, second read: the three fixes in, faults tried; waits for CI | NOT YET FINAL (no change asked) @ 5b338246 | [PRERUN-155-READ-5b338246.md](PRERUN-155-READ-5b338246.md) |
 | 2026-12-22 | Closure 4.1: maintenance words, intake errors that name the student, result bands and required questions (code reading) | READING | [CLOSURE-MAINTENANCE-INTAKE-BANDS.md](CLOSURE-MAINTENANCE-INTAKE-BANDS.md) |
 | 2026-12-22 | Closure 4.1: the smallest sound corrections to the report figures, after the owner's four lines (code reading, no code) | PROPOSAL | [CLOSURE-B-FIGURE-CORRECTIONS.md](CLOSURE-B-FIGURE-CORRECTIONS.md) |
