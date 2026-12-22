@@ -8,6 +8,11 @@
  *             is refused PR001 with that number
  *   SESI-D01  another signed-in learner, and somebody signed out, are refused the sitting's paper and answers, sending,
  *             handing in and its state
+ *   SESI-C04  a hand-in and an answer at the same moment, on two connections, for the session that started the sitting and
+ *             for one that has taken it over. Hand-in first: the answer waits, is refused, no row is written. Answer first:
+ *             the hand-in waits, and the result counts that answer. Plant for the first half: take «for update» off the
+ *             sitting's select in pengerjaan_gerbang. The second half is held twice (the answer's own lock on the sitting,
+ *             and the hand-in's update of that row), so no one-line change turns it red.
  *
  * A send held over two changes of session is SESI-C02's and SESI-C03's, below; what a read of PINTAR does to the choice
  * on screen and to the held one is SESI-T01's table.
@@ -709,6 +714,76 @@ export const sesiSerentakTests: SelfTest[] = [
         c.expect(dapat.join(" ") === mau.join(" "), `${nama} (${JENIS[halaman]}): ${dapat.join(" ")}, expected ${mau.join(" ")}`);
       }
       return c.verdict("executes the one table of the assessment page's read rule on a database: for every state of the page's side against every state PINTAR can be found in, what is shown, counted and said after looking again, «Simpan», «Kumpulkan» and a reload");
+    },
+  },
+  {
+    id: "SESI-C04",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const dunia = siapkan(c, repoRoot);
+      if (!dunia) return c.verdict("");
+      // whether the connection marked `tanda` is waiting for a lock another transaction holds
+      const menunggu = async (tanda: string) => {
+        for (let i = 0; i < 50; i++) {
+          const n = sekarang(`select count(*) from pg_stat_activity where wait_event_type = 'Lock' and query like '%${tanda}%' and pid <> pg_backend_pid()`);
+          if (n.ok && n.out !== "0") return true;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        return false;
+      };
+      let nomor = 0;
+      for (const diambilAlih of [false, true]) {
+        for (const serahDulu of [true, false]) {
+          const kasus = `${serahDulu ? "hand-in first" : "answer first"}, ${diambilAlih ? "a device that has taken over" : "the same session"}`;
+          let sesi = randomUUID();
+          const punya = buatSesi(c, `${dunia}-c04-${++nomor}`, sesi);
+          if (!punya) return c.verdict("");
+          const { s, u } = punya;
+          try {
+            if (diambilAlih) {
+              sesi = randomUUID();
+              const alih = sekarang(`begin; ${masuk(u, sesi)} select public.lanjutkan_di_sini('${s}'); commit;`);
+              c.expect(alih.ok, `${kasus}: the sitting was not taken over: ${alih.out.slice(0, 200)}`);
+            }
+            const soal = (n: number) => sekarang(`select p.id from public.presented_items p join public.items i on i.id = p.item_id
+              where p.session_id = '${s}' and i.item_type = 'MCQ_SINGLE' order by p.position offset ${n} limit 1`).out;
+            // the answer is built as the owner and handed to the learner's call, as the page hands its own
+            const jawab = (id: string, benar: boolean) => `select set_config('t.jawab', selftest.f09_answer('${id}', ${benar})::text, true); ${masuk(u, sesi)}
+              select outcome from public.record_answer('${id}', 1, current_setting('t.jawab')::jsonb);`;
+            // one wrong answer first: a sitting is handed in only after it has begun, and the result shows a right one counted
+            const mulai = sekarang(`begin; ${jawab(soal(0), false)} commit;`);
+            c.expect(mulai.ok, `${kasus}: the first answer: ${mulai.out.slice(-200)}`);
+            const butir = soal(1);
+            const kirim = jawab(butir, true);
+            const serah = `${masuk(u, sesi)} select public.finish_my_session('${s}');`;
+            const a = bersamaan(`/* sesi-c04-a${nomor} */ begin; ${serahDulu ? serah : kirim} select pg_sleep(2); commit;`);
+            c.expect(await tidur(`sesi-c04-a${nomor}`), `${kasus}: the first was never observed holding its transaction`);
+            const b = bersamaan(`/* sesi-c04-b${nomor} */ begin; ${serahDulu ? kirim : serah} commit;`);
+            const tertahan = await menunggu(`sesi-c04-b${nomor}`);
+            const [pertama, kedua] = [await a, await b];
+            c.expect(pertama.ok, `${kasus}: the first failed: ${pertama.out.slice(-200)}`);
+            c.expect(tertahan, `${kasus}: the second did not wait for the first`);
+            const baris = sekarang(`select count(*) from public.responses r join public.presented_items p on p.id = r.presented_item_id where p.session_id = '${s}'`).out;
+            const hasil = sekarang(`select s.status || '|' || (select count(*) from public.assessment_results x where x.session_id = s.id)
+              || '|' || (select count(*) from public.session_final_responses(s.id) f where f.presented_item_id = '${butir}' and f.value is not null)
+              || '|' || coalesce((select (x.mastery > 0)::text from public.assessment_results x where x.session_id = s.id), 'none')
+              from public.assessment_sessions s where s.id = '${s}'`).out;
+            if (serahDulu) {
+              c.expect(!kedua.ok && /PR002/.test(kedua.out), `${kasus}: the answer was not refused: ${kedua.out.slice(0, 200)}`);
+              c.expect(baris === "1" && hasil === "FINALIZED|1|0|false", `${kasus}: rows ${baris}, sitting ${hasil} (expected the one earlier row only, and a result without this answer)`);
+            } else {
+              c.expect(kedua.ok, `${kasus}: the hand-in failed: ${kedua.out.slice(0, 200)}`);
+              c.expect(baris === "2" && hasil === "FINALIZED|1|1|true", `${kasus}: rows ${baris}, sitting ${hasil} (expected both rows, this answer counted in the result)`);
+            }
+          } finally {
+            const bersih = sekarang(`begin; set local session_replication_role = replica; delete from public.assessment_results where session_id = '${s}'; commit;`);
+            c.expect(bersih.ok, `${kasus}: the result could not be removed: ${bersih.out.slice(0, 200)}`);
+            hapusSesi(c, s, u);
+          }
+        }
+      }
+      return c.verdict("executes on real connections, for the starting session and for one that took the sitting over: with the hand-in held uncommitted an answer waits, is refused and writes no row; with the answer held uncommitted the hand-in waits and the result counts that answer");
     },
   },
 ];
