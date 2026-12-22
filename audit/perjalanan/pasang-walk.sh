@@ -7,6 +7,10 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; SRC="$(cd "$HERE/../.." && pwd)"
 ACT="${1:?up|down}"; WT="$(cd "${2:?worktree}" && pwd)"; PORT="${SIAP_PORT:-3999}"
+# both acts remove audit/dunia and audit/perjalanan in the worktree: never the copies this script runs from
+if [ "$SRC" -ef "$WT" ]; then
+  echo "pasang-walk: refused: $WT is where this script runs from; run it from another copy of the audit scripts" >&2; exit 2
+fi
 # stop the app by its PORT (never `pkill -f <pattern>`: a pattern matches the calling shell's own command line)
 stop_app() { fuser -k -n tcp "$PORT" >/dev/null 2>&1 || true; sleep 2; }
 case "$ACT" in
