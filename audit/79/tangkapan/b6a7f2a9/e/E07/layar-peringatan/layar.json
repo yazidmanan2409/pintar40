@@ -1,0 +1,191 @@
+{
+ "unggah-perbaikan-sebelum-simpan": {
+  "teks": "Studio\nStudio\nBuat Paket\nPustaka PINTAR\nBank Soal\nBuat Paket Pembelajaran\nUnggah buku kerja pelajaran\nIsi templat Excel, lalu unggah di sini. PINTAR memeriksa setiap baris lebih dulu dan tidak menyimpan apa pun sebelum semuanya benar.\nUnduh templat Excel\nLembar Cara mengisi di dalamnya menjelaskan setiap kolom dan batasnya.\nUnduh contoh isian\nTemplat yang sama, sudah terisi satu bab contoh agar terlihat cara mengisi setiap lembar. Isinya karangan untuk contoh ini saja: bukan materi sekolah dan bukan soal yang dikerjakan murid.\n1\nPeriksa buku kerja\n2\nUnggah media\n3\nSimpan ke Studio\nSekolah\nPINTAR Bootstrap (OFFICIAL evidence — development and CI only)\nBuku kerja (.xlsx)\nPilih berkas\nbab-guru-perbaikan.xlsx\nPaling besar 5 MB.\nPerbaikan dari paket yang sudah ada?\nBukan, ini paket baru\nCahaya · 1.0.0\nGaya dan Gerak · 1.0.0\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nPengukuran · 1.0.0\nPerkalian Bilangan Cacah · 1.0.0\nPersamaan Linear Satu Variabel · 1.0.0\nSistem Pencernaan · 1.0.0\nPaket asli dan semua catatan murid tetap utuh. Perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa; setelah terbit, materi baru untuk kelas memakai versi itu.\nApa yang diperbaiki, dan mengapa\nDicatat di riwayat perbaikan paket, dengan nama Anda dan tanggalnya.\nPeriksa buku kerja\nBuku kerja lolos pemeriksaan.\nPaket 1 · Bab 1 · Pelajaran 2 · Soal 5 · Pilihan 20 · Media 0\nSemuanya siap. Simpan sebagai draf di Studio; murid belum melihatnya sebelum diterbitkan.\nSimpan ke Studio",
+  "tombol": [
+   "Studio → /studio",
+   "Buat Paket → /studio/unggah",
+   "Pustaka PINTAR → /studio/kanonik",
+   "Bank Soal → /studio/bank",
+   "Unduh templat Excel",
+   "Unduh contoh isian",
+   "Periksa buku kerja",
+   "Simpan ke Studio"
+  ]
+ },
+ "admin-sebelum-terbit": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nSiap\nPaket ini siap diterbitkan.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nMengenal Kelipatan · 3 soal\nSoal 1 dari 5 · Pemetaan Awal · Mudah\nBilangan manakah yang termasuk kelipatan 4?\nA\nA.\n6\nAlasan: 6 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nB\nB.\n10\nAlasan: 10 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nC\nC.\n16\nKunci\nAlasan: 4 × 4 = 16, jadi 16 adalah kelipatan 4.\nD\nD.\n14\nAlasan: 14 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 2 dari 5 · Uji Penguasaan · Sedang\nKelipatan 5 yang keempat adalah ....\nA\nA.\n9\nAlasan: 9 didapat dari 5 + 4; kelipatan didapat dari menjumlahkan 5 berulang.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n20\nKunci\nAlasan: 5, 10, 15, 20: yang keempat adalah 20.\nC\nC.\n54\nAlasan: 54 didapat dengan menuliskan 5 dan 4 berdampingan, bukan dengan menghitung.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nD\nD.\n15\nAlasan: 15 adalah kelipatan 5 yang ketiga.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 3 dari 5 · Latihan · Mudah\nTiga kelipatan 6 yang pertama adalah ....\nA\nA.\n6, 12, 18\nKunci\nAlasan: 6 × 1, 6 × 2 dan 6 × 3.\nB\nB.\n6, 7, 8\nAlasan: Bilangan itu bertambah 1, bukan bertambah 6.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nC\nC.\n1, 2, 3\nAlasan: Itu faktor dari 6, bukan kelipatannya.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12, 18, 24\nAlasan: Daftar itu melewatkan kelipatan yang pertama, yaitu 6.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSebelumnya\nPelajaran 1 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\nTerbit\nSEKARANG\nTerbitkan\nSetelah terbit, guru dapat menyediakannya untuk kelas mereka.\nOleh: Admin sekolah\nTerbitkan\nTemuan\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · belum terbit · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Berikutnya → /studio/paket/<id>?pelajaran=2#pin-soal-pelajaran",
+   "Terbitkan",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "terbit-admin": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nTerbit\nPaket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nMengenal Kelipatan · 3 soal\nSoal 1 dari 5 · Pemetaan Awal · Mudah\nBilangan manakah yang termasuk kelipatan 4?\nA\nA.\n6\nAlasan: 6 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nB\nB.\n10\nAlasan: 10 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nC\nC.\n16\nKunci\nAlasan: 4 × 4 = 16, jadi 16 adalah kelipatan 4.\nD\nD.\n14\nAlasan: 14 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nKunci jawaban keliru?\n· Soal 1 dari 5\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 2 dari 5 · Uji Penguasaan · Sedang\nKelipatan 5 yang keempat adalah ....\nA\nA.\n9\nAlasan: 9 didapat dari 5 + 4; kelipatan didapat dari menjumlahkan 5 berulang.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n20\nKunci\nAlasan: 5, 10, 15, 20: yang keempat adalah 20.\nC\nC.\n54\nAlasan: 54 didapat dengan menuliskan 5 dan 4 berdampingan, bukan dengan menghitung.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nD\nD.\n15\nAlasan: 15 adalah kelipatan 5 yang ketiga.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nKunci jawaban keliru?\n· Soal 2 dari 5\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 3 dari 5 · Latihan · Mudah\nTiga kelipatan 6 yang pertama adalah ....\nA\nA.\n6, 12, 18\nKunci\nAlasan: 6 × 1, 6 × 2 dan 6 × 3.\nB\nB.\n6, 7, 8\nAlasan: Bilangan itu bertambah 1, bukan bertambah 6.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nC\nC.\n1, 2, 3\nAlasan: Itu faktor dari 6, bukan kelipatannya.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12, 18, 24\nAlasan: Daftar itu melewatkan kelipatan yang pertama, yaitu 6.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nKunci jawaban keliru?\n· Soal 3 dari 5\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSebelumnya\nPelajaran 1 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\n(Selesai)\nTerbit\nSEKARANG\nTerbit\nTerbit sejak 23 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas.\nAlasan penarikan\nTarik dari peredaran\nTemuan\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · 23 Des 2026, 03.06 WIB · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Kunci jawaban keliru? · Soal 1 dari 5 → /studio/paket/<id>?pelajaran=1&kunci=<id>&langkah=1#kunci<id>2",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Kunci jawaban keliru? · Soal 2 dari 5 → /studio/paket/<id>?pelajaran=1&kunci=<id>&langkah=1#kunci<id>9",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Kunci jawaban keliru? · Soal 3 dari 5 → /studio/paket/<id>?pelajaran=1&kunci=<id>&langkah=1#kunci<id>8",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Berikutnya → /studio/paket/<id>?pelajaran=2#pin-soal-pelajaran",
+   "Tarik dari peredaran",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "terbit-admin-pelajaran-2": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nTerbit\nPaket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nKelipatan Persekutuan · 2 soal\nSoal 4 dari 5 · Uji Penguasaan · Sedang\nKelipatan persekutuan terkecil dari 3 dan 4 adalah ....\nA\nA.\n7\nAlasan: 7 adalah 3 + 4, bukan kelipatan keduanya.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n24\nAlasan: 24 kelipatan persekutuan 3 dan 4, tetapi bukan yang terkecil.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nC\nC.\n1\nAlasan: 1 bukan kelipatan 3 maupun 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12\nKunci\nAlasan: Kelipatan 3: 3, 6, 9, 12; kelipatan 4: 4, 8, 12. Yang terkecil di keduanya 12.\nKunci jawaban keliru?\n· Soal 4 dari 5\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 5 dari 5 · Latihan · Sulit\nLampu merah menyala tiap 2 menit, lampu hijau tiap 5 menit. Mulai bersama, kapan menyala bersama lagi?\nA\nA.\n7\nAlasan: 7 adalah 2 + 5, bukan kelipatan keduanya.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n10\nKunci\nAlasan: Kelipatan 2 dan 5 yang terkecil adalah 10.\nC\nC.\n5\nAlasan: 5 bukan kelipatan 2.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n20\nAlasan: 20 kelipatan keduanya, tetapi 10 datang lebih dulu.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nKunci jawaban keliru?\n· Soal 5 dari 5\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSebelumnya\nPelajaran 2 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\n(Selesai)\nTerbit\nSEKARANG\nTerbit\nTerbit sejak 23 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas.\nAlasan penarikan\nTarik dari peredaran\nTemuan\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · 23 Des 2026, 03.06 WIB · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Kunci jawaban keliru? · Soal 4 dari 5 → /studio/paket/<id>?pelajaran=2&kunci=<id>&langkah=1#kunci<id>3",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Kunci jawaban keliru? · Soal 5 dari 5 → /studio/paket/<id>?pelajaran=2&kunci=<id>&langkah=1#kunci<id>c",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Sebelumnya → /studio/paket/<id>?pelajaran=1#pin-soal-pelajaran",
+   "Tarik dari peredaran",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "terbit-penyusun": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nTerbit\nPaket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nMengenal Kelipatan · 3 soal\nSoal 1 dari 5 · Pemetaan Awal · Mudah\nBilangan manakah yang termasuk kelipatan 4?\nA\nA.\n6\nAlasan: 6 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nB\nB.\n10\nAlasan: 10 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nC\nC.\n16\nKunci\nAlasan: 4 × 4 = 16, jadi 16 adalah kelipatan 4.\nD\nD.\n14\nAlasan: 14 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nRiwayat soal (1 versi)\nSoal 2 dari 5 · Uji Penguasaan · Sedang\nKelipatan 5 yang keempat adalah ....\nA\nA.\n9\nAlasan: 9 didapat dari 5 + 4; kelipatan didapat dari menjumlahkan 5 berulang.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n20\nKunci\nAlasan: 5, 10, 15, 20: yang keempat adalah 20.\nC\nC.\n54\nAlasan: 54 didapat dengan menuliskan 5 dan 4 berdampingan, bukan dengan menghitung.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nD\nD.\n15\nAlasan: 15 adalah kelipatan 5 yang ketiga.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nSoal 3 dari 5 · Latihan · Mudah\nTiga kelipatan 6 yang pertama adalah ....\nA\nA.\n6, 12, 18\nKunci\nAlasan: 6 × 1, 6 × 2 dan 6 × 3.\nB\nB.\n6, 7, 8\nAlasan: Bilangan itu bertambah 1, bukan bertambah 6.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nC\nC.\n1, 2, 3\nAlasan: Itu faktor dari 6, bukan kelipatannya.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12, 18, 24\nAlasan: Daftar itu melewatkan kelipatan yang pertama, yaitu 6.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nSebelumnya\nPelajaran 1 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\n(Selesai)\nTerbit\nSEKARANG\nTerbit\nTerbit sejak 23 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas.\nTemuan\nTemuan ditinjau oleh orang kedua, bukan oleh penyusun paket.\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · 23 Des 2026, 03.06 WIB · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Riwayat soal (1 versi)",
+   "Riwayat soal (1 versi)",
+   "Riwayat soal (1 versi)",
+   "Berikutnya → /studio/paket/<id>?pelajaran=2#pin-soal-pelajaran",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "terbit-penyusun-pelajaran-2": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nTerbit\nPaket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nKelipatan Persekutuan · 2 soal\nSoal 4 dari 5 · Uji Penguasaan · Sedang\nKelipatan persekutuan terkecil dari 3 dan 4 adalah ....\nA\nA.\n7\nAlasan: 7 adalah 3 + 4, bukan kelipatan keduanya.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n24\nAlasan: 24 kelipatan persekutuan 3 dan 4, tetapi bukan yang terkecil.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nC\nC.\n1\nAlasan: 1 bukan kelipatan 3 maupun 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12\nKunci\nAlasan: Kelipatan 3: 3, 6, 9, 12; kelipatan 4: 4, 8, 12. Yang terkecil di keduanya 12.\nRiwayat soal (1 versi)\nSoal 5 dari 5 · Latihan · Sulit\nLampu merah menyala tiap 2 menit, lampu hijau tiap 5 menit. Mulai bersama, kapan menyala bersama lagi?\nA\nA.\n7\nAlasan: 7 adalah 2 + 5, bukan kelipatan keduanya.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n10\nKunci\nAlasan: Kelipatan 2 dan 5 yang terkecil adalah 10.\nC\nC.\n5\nAlasan: 5 bukan kelipatan 2.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n20\nAlasan: 20 kelipatan keduanya, tetapi 10 datang lebih dulu.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nSebelumnya\nPelajaran 2 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\n(Selesai)\nTerbit\nSEKARANG\nTerbit\nTerbit sejak 23 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas.\nTemuan\nTemuan ditinjau oleh orang kedua, bukan oleh penyusun paket.\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · 23 Des 2026, 03.06 WIB · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Riwayat soal (1 versi)",
+   "Riwayat soal (1 versi)",
+   "Sebelumnya → /studio/paket/<id>?pelajaran=1#pin-soal-pelajaran",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "terbit-kaprodi": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nTerbit\nPaket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nMengenal Kelipatan · 3 soal\nSoal 1 dari 5 · Pemetaan Awal · Mudah\nBilangan manakah yang termasuk kelipatan 4?\nA\nA.\n6\nAlasan: 6 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nB\nB.\n10\nAlasan: 10 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nC\nC.\n16\nKunci\nAlasan: 4 × 4 = 16, jadi 16 adalah kelipatan 4.\nD\nD.\n14\nAlasan: 14 dibagi 4 bersisa 2, jadi bukan kelipatan 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 2 dari 5 · Uji Penguasaan · Sedang\nKelipatan 5 yang keempat adalah ....\nA\nA.\n9\nAlasan: 9 didapat dari 5 + 4; kelipatan didapat dari menjumlahkan 5 berulang.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n20\nKunci\nAlasan: 5, 10, 15, 20: yang keempat adalah 20.\nC\nC.\n54\nAlasan: 54 didapat dengan menuliskan 5 dan 4 berdampingan, bukan dengan menghitung.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nD\nD.\n15\nAlasan: 15 adalah kelipatan 5 yang ketiga.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 3 dari 5 · Latihan · Mudah\nTiga kelipatan 6 yang pertama adalah ....\nA\nA.\n6, 12, 18\nKunci\nAlasan: 6 × 1, 6 × 2 dan 6 × 3.\nB\nB.\n6, 7, 8\nAlasan: Bilangan itu bertambah 1, bukan bertambah 6.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nC\nC.\n1, 2, 3\nAlasan: Itu faktor dari 6, bukan kelipatannya.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12, 18, 24\nAlasan: Daftar itu melewatkan kelipatan yang pertama, yaitu 6.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSebelumnya\nPelajaran 1 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\n(Selesai)\nTerbit\nSEKARANG\nTerbit\nTerbit sejak 23 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas.\nTemuan\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · 23 Des 2026, 03.06 WIB · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Berikutnya → /studio/paket/<id>?pelajaran=2#pin-soal-pelajaran",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "terbit-kaprodi-pelajaran-2": {
+  "teks": "Studio\nMatematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612222005)\nMatematika · SD · Kelas 4\n← Perbaikan dari versi sebelumnya\nTerbit\nPaket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka.\nLihat seperti murid\nSoal dalam paket ini\nPeriksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini.\n5 soal dalam 2 pelajaran\nPelajaran\nMengenal Kelipatan (3 soal)\nKelipatan Persekutuan (2 soal)\nBuka\nKelipatan Persekutuan · 2 soal\nSoal 4 dari 5 · Uji Penguasaan · Sedang\nKelipatan persekutuan terkecil dari 3 dan 4 adalah ....\nA\nA.\n7\nAlasan: 7 adalah 3 + 4, bukan kelipatan keduanya.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n24\nAlasan: 24 kelipatan persekutuan 3 dan 4, tetapi bukan yang terkecil.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nC\nC.\n1\nAlasan: 1 bukan kelipatan 3 maupun 4.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n12\nKunci\nAlasan: Kelipatan 3: 3, 6, 9, 12; kelipatan 4: 4, 8, 12. Yang terkecil di keduanya 12.\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSoal 5 dari 5 · Latihan · Sulit\nLampu merah menyala tiap 2 menit, lampu hijau tiap 5 menit. Mulai bersama, kapan menyala bersama lagi?\nA\nA.\n7\nAlasan: 7 adalah 2 + 5, bukan kelipatan keduanya.\nPemahaman keliru: Kelipatan dihitung dengan menambah 1 atau menjumlahkan sekali CONTOH-M-02\nB\nB.\n10\nKunci\nAlasan: Kelipatan 2 dan 5 yang terkecil adalah 10.\nC\nC.\n5\nAlasan: 5 bukan kelipatan 2.\nPemahaman keliru: Kelipatan tertukar dengan bilangan sembarang atau faktor CONTOH-M-01\nD\nD.\n20\nAlasan: 20 kelipatan keduanya, tetapi 10 datang lebih dulu.\nPemahaman keliru: Urutan atau yang terkecil terlewat CONTOH-M-03\nRiwayat soal (1 versi)\nCatatan peninjau (0)\nSebelumnya\nPelajaran 2 dari 2\nBerikutnya\nLangkah menuju terbit\nTujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.\nSusun isi\n(Selesai)\nPeriksa isi\n(Selesai)\nAjukan untuk ditinjau\n(Selesai)\nSetujui isi\n(Selesai)\nBuat terbitan\n(Selesai)\nKunci terbitan\n(Selesai)\nTerbitkan\n(Selesai)\nTerbit\nSEKARANG\nTerbit\nTerbit sejak 23 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas.\nTemuan\nTidak ada catatan mutu yang menunggu.\nRiwayat perbaikan\nVersi pertama · belum terbit · Buka\nVersi pertama\nDikembalikan ke penyusun · oleh Kaprodi Bootstrap\nSoal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.\n23 Des 2026, 03.05 WIB\n1.0.0 · 23 Des 2026, 03.06 WIB · halaman ini\nSoal C5 dipersingkat sesuai catatan peninjau.\n23 Des 2026, 03.05 WIB · oleh Guru Bootstrap\nDisetujui · oleh Kaprodi Bootstrap\n23 Des 2026, 03.06 WIB\nPerbaiki paket ini\nPerbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utuh beserta seluruh catatan pengerjaan murid; perbaikan menjadi versi berikutnya, ditinjau dan diterbitkan seperti biasa.\nUnggah buku kerja perbaikan",
+  "tombol": [
+   "Studio → /studio",
+   "← Perbaikan dari versi sebelumnya → /studio/paket/<id>",
+   "Lihat seperti murid → /studio/pratinjau/<id>",
+   "Buka",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Riwayat soal (1 versi)",
+   "Catatan peninjau (0)",
+   "Sebelumnya → /studio/paket/<id>?pelajaran=1#pin-soal-pelajaran",
+   "Buka → /studio/paket/<id>",
+   "Unggah buku kerja perbaikan → /studio/unggah?revisi=<id>#buku-kerja"
+  ]
+ },
+ "bank-admin": {
+  "teks": "Studio\nStudio\nBuat Paket\nAntrean Tinjauan\nPustaka PINTAR\nAturan Asesmen\nBank Soal\nTinjauan Integritas\nBank Soal\nSoal-soal di bank sekolah Anda. Angka dari pengerjaan murid baru muncul setelah cukup murid menjawab sebuah soal; bila angka itu menandai soal, peninjau mencatat keputusannya di sini. Untuk mengubah soal, unggah buku kerja yang sudah diperbaiki di Buat Paket.\nDipakai untuk\nSemua\nLatihan\nAsesmen\nUjian\nPerkiraan penyusun\nSemua\nMudah\nSedang\nSulit\nTampilkan\nLampu merah menyala tiap 2 menit, lampu hijau tiap 5 menit. Mulai bersama, kapan menyala bersama lagi?\nLatihan\nPerkiraan penyusun: Sulit\nKunci dan alasan\nKelipatan persekutuan terkecil dari 3 dan 4 adalah ....\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nTiga kelipatan 6 yang pertama adalah ....\nLatihan\nPerkiraan penyusun: Mudah\nKunci dan alasan\nKelipatan 5 yang keempat adalah ....\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nBilangan manakah yang termasuk kelipatan 4?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nLampu merah menyala setiap 2 menit dan lampu hijau setiap 5 menit. Keduanya menyala bersama pada menit ke-0. Pada menit ke berapa keduanya menyala bersama lagi?\nLatihan\nPerkiraan penyusun: Sulit\nKunci dan alasan\nKelipatan persekutuan terkecil dari 3 dan 4 adalah ....\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nTiga kelipatan 6 yang pertama adalah ....\nLatihan\nPerkiraan penyusun: Mudah\nKunci dan alasan\nKelipatan 5 yang keempat adalah ....\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nBilangan manakah yang termasuk kelipatan 4?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nDi mana sari makanan diserap?\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nGaya adalah?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 7 × 8?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nGaya dapat mengubah?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nMengapa bayangan terbentuk?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nCahaya senter di ruang gelap terlihat?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nSatuan gaya adalah?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 6 × 5?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 9 × 3?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 4 × 8?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 5 × 7?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 8 × 2?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah 3 × 4?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nDi mana makanan pertama kali dicerna?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nOrgan pencernaan yang pertama dilalui makanan adalah?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nApa fungsi lambung?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nPilih SEMUA yang merupakan persamaan linear satu variabel.\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nLatihan: manakah yang merupakan kalimat terbuka?\nLatihan\nPerkiraan penyusun: Mudah\nKunci dan alasan\nPada persamaan 3x − 2 = 10, manakah variabelnya?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nLatihan: berapakah x jika x − 6 = 4?\nLatihan\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah x jika x + 5 = 12?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapakah x jika 2x + 3 = 11?\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nBerapakah y jika 5y − 4 = 21?\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nPilih SEMUA langkah yang benar untuk menyelesaikan 4x − 8 = 12.\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nLatihan: sebuah bilangan ditambah 7 hasilnya 20. Persamaannya?\nLatihan\nPerkiraan penyusun: Sedang\nKunci dan alasan\nUmur Rani 3 tahun lebih tua dari Sita yang berumur s tahun. Umur Rani 15 tahun. Persamaannya?\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nHarga 3 buku sama dengan Rp24.000. Jika harga satu buku b rupiah, persamaannya?\nAsesmen\nPerkiraan penyusun: Sedang\nKunci dan alasan\nManakah yang merupakan persamaan linear satu variabel?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapa cm dalam 0,4 km?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan\nBerapa dm dalam 6,5 m?\nAsesmen\nPerkiraan penyusun: Mudah\nKunci dan alasan",
+  "tombol": [
+   "Studio → /studio",
+   "Buat Paket → /studio/unggah",
+   "Antrean Tinjauan → /studio/tinjau",
+   "Pustaka PINTAR → /studio/kanonik",
+   "Aturan Asesmen → /studio/definisi",
+   "Bank Soal → /studio/bank",
+   "Tinjauan Integritas → /studio/integritas",
+   "Tampilkan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan",
+   "Kunci dan alasan"
+  ]
+ }
+}
