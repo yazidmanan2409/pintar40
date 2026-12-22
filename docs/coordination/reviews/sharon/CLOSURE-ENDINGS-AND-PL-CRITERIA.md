@@ -27,7 +27,13 @@ In the middle three rows of «no», a sitting already past its deadline ends by 
 
 ### The bound: a new rule, and the owner's
 **School classes have no bound today.** A sitting can be set aside any number of times; none uses an attempt; a new one may start at once; where the question bank is no larger than the paper it shows the same questions. Each ending needs a reason and is audited, and that is all.
-So «follow the school rule» would give the unrestricted mechanism the owner excluded. Proposed: **one** «Tidak dihitung» by the facilitator for a participant on an assessment; any further one needs the independent approver already used for extra attempts. The owner decides, and whether school classes get the same.
+So «follow the school rule» would give the unrestricted mechanism the owner excluded. ~~Proposed: **one** «Tidak dihitung» by the facilitator for a participant on an assessment; any further one needs the independent approver already used for extra attempts. The owner decides, and whether school classes get the same.~~
+
+**Replaced the same day** (that approver route does not exist here: a request for another attempt is refused for a professional sitting):
+1. The class's facilitator may permit an interrupted participant to continue as often as needed. Today only Admin platform can, so the approved change must give it to the facilitator.
+2. The facilitator may set «Tidak dihitung» **once** per participant per assessment (counted across versions and re-assignments, as attempts are), and never a second time.
+
+Nobody who can return to their sitting is left without a way on. One who cannot or will not finish the second stays «under way»: unscored, no attempt used, no new start. Accept that for 4.1 and say so.
 
 ## 3 · Figures that still put two test versions together
 | Figure | By reading |
