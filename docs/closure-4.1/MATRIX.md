@@ -384,7 +384,7 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 | D-13 | Position effect gives a range over every paper the item sat in, under a label that says one paper. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
 | D-14 | Cohort comparison and «Pemahaman» weight a learner by their number of chapters. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
 | D-15 | After a key correction the class report shows the old and new release as two rows with one title, and the cohort mean counts a learner who sat both twice. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
-| D-16 | Calculators outside the two guarded batches do not exclude ad-hoc definitions; only the mode filter does. | ~~with the owner — not named by the three decisions or the scope line; asked |~~ NOT APPLICABLE as a requirement: no approved rule asks it (ADR-0011 asks nothing of the calculators; the plan of record flags it for the owner, not as a defect); graded Low by the reviewer; listed for after 4.1 |
+| D-16 | Calculators outside the two guarded batches do not exclude ad-hoc definitions; only the mode filter does. | ~~with the owner — not named by the three decisions or the scope line; asked~~ NOT APPLICABLE as a requirement: no approved rule asks it (ADR-0011 asks nothing of the calculators; the plan of record flags it for the owner, not as a defect); graded Low by the reviewer; listed for after 4.1 |
 
 ## The owner’s decisions on the 33 lines (22 Dec, about 10:12Z, as relayed by the Chief Architect)
 
