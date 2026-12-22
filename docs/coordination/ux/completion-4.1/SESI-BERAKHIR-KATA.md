@@ -48,7 +48,7 @@ No pronoun, so no primary-school row. `.beri_tahu` is kept everywhere: no sittin
 | `pengerjaan.waktu_habis_kirim` | «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» → «Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka.» | Time is up. PINTAR has not confirmed receiving all your answers. Keep this page open. |
 | ↳ primary-school row | «… Jawabanmu sedang dikirim …» → «Waktu sudah habis. PINTAR belum memastikan menerima semua jawabanmu. Biarkan halaman ini terbuka.» | the same |
 
-The time-up line is the owner's approved wording and the text of record (Chief Architect, 22 December 08:11Z). It holds online and offline and claims neither sent nor too late. It keeps «menerima», an exception to §0's one wording per state, because it is the approved sentence. `sync.offline` is not drawn beside it (spec §9). It sits in the status bar and is four short sentences: walk it at 320 px.
+The time-up line is the owner's approved wording and the text of record (Chief Architect, 22 December 08:11Z). It holds online and offline and claims neither sent nor too late. It keeps «menerima», an exception to §0's one wording per state, because it is the approved sentence. `sync.offline` is drawn beside it when the device is offline (spec §12, which withdraws §9 on this point): it says the unconfirmed answers are on the device and that PINTAR tries to send them, so it promises nothing. It sits in the status bar and is four short sentences: walk it at 320 px.
 
 ## 4. `sync.offline` (both registers)
 
