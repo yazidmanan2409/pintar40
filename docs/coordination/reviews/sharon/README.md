@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Ledger reconciliation (Pete): publish the D1 row and closure table | **OK with conditions**, on his summary; read after the push | [LEDGER-RECON-PUSH-OK.md](LEDGER-RECON-PUSH-OK.md) |
 | 2026-12-22 | S4 route table (E) and the «kelas lain» walk, from Z-UX | **E accepted**, two walk items open; **no change** to «kelas lain» | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec, section E2: the five «Tier C» forms | **SPEC amended**: three left as they are, two need a walk, and one open S2b row (L-88b) that my S2b review missed | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | «Mulai» spec, two corrections while building | **SPEC amended**: case B follows rule 1; three sentences leave the closed list (no product route found) | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
