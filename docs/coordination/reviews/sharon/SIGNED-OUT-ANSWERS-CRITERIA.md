@@ -53,3 +53,23 @@ The criteria treat them differently, so the walk has to say which kind each answ
 
 - D-031's «no answer lost or duplicated» is a load-test pass criterion.
 - D-100(b) «answers are kept as usual» is about planned maintenance.
+
+## Addendum, 22 December: the Chief Architect's measurement and the proposed small fix
+
+Facts: Z-UX, `claude/audit-79-world` @ `b2ccc5661`, `audit/79/tangkapan/0e62d00b/c4f-keluar-sampai-akhir/`. No spec exists; nothing is built before the owner rules.
+
+**Measurement: agreed, with one difference.**
+
+- Agreed met: accepted answers are never lost; held answers are sent on return in the same browser.
+- Agreed not met: what the learner is told. The owner's sentence of 22 December is the plainest ground.
+- Agreed: scoring a timed-out sitting on the answers recorded is O41-20.
+- Difference: R1's I-R1 (`20261005100000…:18-20`) says an assessment may never become final while evidence the learner has taken is unresolved. Both loss cases end that way. The mechanism built under it checks the finishing device's own manifest. The loss should be put to the owner as a stated limit of I-R1, not as covered by it.
+- Scope of two citations: ruling 81 item 7 is a refinement of the Z plan; the panel at `PLAN:1379` is shown on `SITTING_NOT_CONTROLLER`, which an ended session never reaches.
+
+**Does telling the page its session has ended reveal anything? No, under these conditions.** The same browser already learns it at its next page load (`src/proxy.ts:169-173`; `masuk.sesi_berakhir`, `src/lib/hle.ts:7372`, shown by `src/app/masuk/page.tsx:98`).
+
+1. One wording and one behaviour for every cause. No cause or reason reaches the browser.
+2. It answers only for the caller's own session. No new public surface.
+3. It acts only on the server's positive answer that there is no session. A request that fails stays «offline», so a learner who is really offline can go on answering.
+4. It promises neither that signing in will succeed (a suspended person gets the ordinary refusal, ruling 17) nor that the answers will be sent (a teacher's permit and the time limit can prevent it).
+5. The held answers stay on the device (D-096).
