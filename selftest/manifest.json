@@ -10417,7 +10417,7 @@
     {
       "id": "S4H-B08",
       "runner": "static",
-      "proves": "renders both heading parts and reads the stylesheets' rules: a section's letter and a report's letter are one shared ring"
+      "proves": "renders both heading parts and reads the source stylesheets' rules: a section's letter and a report's letter are one shared ring"
     }
   ]
 }

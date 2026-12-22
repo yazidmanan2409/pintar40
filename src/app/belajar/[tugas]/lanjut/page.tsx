@@ -57,11 +57,13 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
 
   // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met, in the
   // one verdict word its bersertifikasi takes (AR-C, ARC-KATA §1).
-  const [sertifikat, hasil] = await Promise.all([
+  // one read of the result: its verdict word, and the reason that decides how a «belum» is drawn
+  const hasil = engine.outcome(db, state.post_in_force);
+  const [sertifikat, target, alasan] = await Promise.all([
     engine.myCertificate(db, state.post_in_force),
-    engine.outcome(db, state.post_in_force).then((o) => ({ target: putusan(o), alasan: alasanBelum(o) })).catch(() => null),
+    hasil.then(putusan).catch(() => null),
+    hasil.then(alasanBelum).catch(() => null),
   ]);
-  const target = hasil?.target ?? null;
 
   // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
   const ulangBatas = !disetujui ? await ulangDalamBatas(state, { sekaliLagi: false, putusan: target }).catch(() => null) : null;
@@ -128,8 +130,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         {/* Daisy R3-B: while a retake is approved «sudah selesai» is false, so the verdict card stays on the result page only;
             Daisy 23:15Z F1: the same while a retake is on offer within the limit (ulangBatas), where the offer block says the rest */}
         {!disetujui && !ulangBatas && (target === "BELUM" || target === "BELUM_CAPAI") ? (
-          <div className={`pin-banner ${nadaBelum(target === "BELUM", hasil?.alasan ?? null).nada} pin-target`} role="status" data-target="belum">
-            <Ikon nama={nadaBelum(target === "BELUM", hasil?.alasan ?? null).ikon} />
+          <div role="status" data-target="belum" className={`pin-banner ${nadaBelum(target === "BELUM", alasan).nada} pin-target`}>
+            <Ikon nama={nadaBelum(target === "BELUM", alasan).ikon} />
             {/* Daisy (6109798e): the verdict word says which; the sentence after it is the same for both kinds */}
             <p><strong>{s(target === "BELUM" ? "hasil.belum_lulus" : "hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>
             <p><Link href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link></p>

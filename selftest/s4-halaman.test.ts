@@ -439,7 +439,7 @@ export const s4HalamanTests: SelfTest[] = [
       const lanjut = tanpaKomentar(baca(repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx"));
       c.expect(/nadaBelum\(false, alasan\)\.nada\} pin-target`\} role="status" data-target="belum"/.test(hal), "the result page's «Belum mencapai target» box does not take its colour from the reason");
       c.expect(/nadaBelum\(outcome\.bersertifikasi, "GERBANG"\)\.nada\}`\} role="status">/.test(hal), "the missed safety question's box is still warm");
-      c.expect(/nadaBelum\(target === "BELUM", hasil\?\.alasan \?\? null\)\.nada\} pin-target`\} role="status" data-target="belum"/.test(lanjut), "the next-step page's box does not take its colour from the reason");
+      c.expect(/role="status" data-target="belum" className=\{`pin-banner \$\{nadaBelum\(target === "BELUM", alasan\)\.nada\}/.test(lanjut), "the next-step page's box does not take its colour from the reason");
       c.expect(!/pin-banner pin-attention pin-target/.test(hal + lanjut + tanpaKomentar(baca(repoRoot, "src/components/siklus/HasilBersertifikasi.tsx"))), "a verdict box is still warm by hand");
       return c.verdict("one rule decides warm or neutral from the reason: warm only for a result without a certificate whose percentage is below the target; the certificate result's box is drawn neutral without a warning sign for both reasons");
     },
