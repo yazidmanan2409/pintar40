@@ -90,6 +90,17 @@ Dark, not scanned, all one feature: the anonymous feedback round is hidden by ru
 - 50 `/pimpinan/[simpul]/umpan-balik/[siklus]`: one round.
 - 51 `/pimpinan/[simpul]/umpan-balik/kelas/[kelas]`: one class's answers.
 
+## For the final version, walked then (Bob, 21:01Z)
+
+| What | How | Verdict by |
+|---|---|---|
+| A timed sitting whose time runs out while the device is offline | An Uji Cepat with a time window. What is seen, on both sides, goes to the coordinator by message, not into this record | Z-UX |
+| AR-02: each running assessment listed once on the teacher's pages, its date with «ditutup» | Captures of each page that lists one | Z-UX |
+| AR-03: empty sections are short | Before and after captures | Z-UX, Pete for the design |
+| AR-10: the plan's checks, one per cause | Each with its own recorded result | Z-UX |
+| AR-12: each changed screen at 320, 390 and 1280 | Chromium captures and the browser's accessibility tree. **No screen reader:** none can be run on my machine, and the accessibility tree is not one. The record says so | Z-UX |
+| C-99: a school in WITA or WIT, the five places that row names | Each time shown beside the school's own clock; the school's zone is set up as a named fixture or operator step | Z-UX |
+
 ## Browsers
 
 Everything here runs in Chromium. `AUDIT_PERAMBAN=firefox` now gives another browser to the E scripts, `aktivasi.mjs`, `pendataan.mjs` (through `bantu.mjs`) and the `j*` and `ar-*` walks (through `lib.mjs`, except its slow-network lane). It needs Playwright's own build of that browser; an installed Firefox will not do. Not run in any other browser.
