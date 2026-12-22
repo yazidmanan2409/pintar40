@@ -2,11 +2,11 @@
 
 Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledger rows for S4 (22 December) with the rule: «Apply terminology according to the audience and institutional context, not through indiscriminate replacement.» This table is the text of record. It is decided key by key: **do not apply it by search and replace.**
 
-**90 keys and 2 primary-school rows, no new key.** This revision is final. Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
+**91 keys and 2 primary-school rows, no new key.**  Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
 
-| L-17 | L-18 | L-19 | L-22 | L-24 | L-25 | L-34 | L-49 | L-65 | L-92 | L-93 | L-100 | Error page |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 30 | 11 | 2 | 26 | 14 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
+| L-17 | L-18 | L-19 | L-22 | L-24 | L-25 | L-34 | L-49 | L-65 | L-92 | L-93 | L-98 | L-100 | Error page |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 30 | 11 | 2 | 26 | 14 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 ## Notes to read first
 
@@ -15,6 +15,8 @@ Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledg
 3. **L-18 says «materi», where my earlier list said «bab».** The pass mark is recorded per course (`school_pass_marks.course_id`) and a course can hold several chapters.
 4. **L-34 is a code change, not words.** `namaBab` already drops a repeated subject; `src/app/belajar/[tugas]/lanjut/page.tsx:166` and `src/app/konfigurasi/page.tsx:1087` still join subject and title by hand. Which pages still show the doubling I have not walked.
 5. **The error page cannot know its reader.** `HalamanGalat` receives a language and a reference code only. The new sentence names nobody and also holds when there is no reference. It replaces the «pengelola sekolah» wording of Terminology v1 (B11).
+
+6. **L-98, for Sharon.** `pimpinan.bukti.dari` now carries the number inside: pass `91` and keep `format.tunggal`, so English says «from 1 student». The sample of every metric on /pimpinan counts distinct learners, so no other form is needed today. If a count of something else ever appears: «dasar hitungan: 91» / «count behind this figure: 91» (not a key; do not add it). **One figure is not a denominator:** `institution.competency_outcomes` takes its sample from the objective with the most learners, and each of its rows already shows its own «91 murid». Under it, either draw no footer (my preference) or say «paling banyak 91 murid per tujuan pembelajaran» / «up to 91 students per learning objective» (that would be one new key). L-97 is deferred: its words do not change. L-153 is layout only.
 
 ## The table
 
@@ -164,6 +166,12 @@ Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledg
 |---|---|---|---|---|
 | `config.laporan.tanpa_kelas` · /konfigurasi reports | school admin | «Belum ada Kelas aktif. Buat Kelas di Struktur sekolah di atas; ringkasannya lalu muncul di sini.» → **«Belum ada Kelas aktif. Buat Kelas di Struktur sekolah; ringkasannya lalu muncul di sini.»** | «There is no active class yet. Create one in the school structure above; its summary then appears here.» → **«There is no active class yet. Create one in School structure; its summary then appears here.»** | The structure is on another Konfigurasi section, so «di atas» is false. |
 
+### L-98 · what a leader's figure counts
+
+| Key · page | Audience | ID, old → new | EN, old → new | Why right there |
+|---|---|---|---|---|
+| `pimpinan.bukti.dari` · /pimpinan figure footer (AngkaTerkelola) | head, dean | «dari» → **«dari {n} murid»** | «from» → **«from {n} students»** | The count is distinct learners; the summary page already says «Dari {n} murid». |
+
 ### L-100 · label only
 
 | Key · page | Audience | ID, old → new | EN, old → new | Why right there |
@@ -274,6 +282,7 @@ Searched without regard to case on `49201880c`: `selftest/`, `audit/`, `scripts/
 | L-65 | `selftest/s2a-pulih.test.ts` | 195 |
 | L-92 | none found | |
 | L-93 | none found | |
+| L-98 | none found | |
 | L-100 | none found | |
 | error page | none found | |
 

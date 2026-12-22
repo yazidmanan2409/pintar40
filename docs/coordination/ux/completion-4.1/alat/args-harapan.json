@@ -353,6 +353,10 @@
    "Belum ada Kelas aktif. Buat Kelas di Struktur sekolah; ringkasannya lalu muncul di sini.",
    "There is no active class yet. Create one in School structure; its summary then appears here."
   ],
+  "pimpinan.bukti.dari": [
+   "dari {n} murid",
+   "from {n} students"
+  ],
   "config.pemeliharaan.batalkan": [
    "Batalkan pemeliharaan",
    "Cancel maintenance"
