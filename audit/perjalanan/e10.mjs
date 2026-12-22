@@ -62,7 +62,7 @@ try {
     const belum = /Belum lulus|Not passed/i.test(t), sudah = /(^|[^m] )Lulus[.!]|You passed|(^| )Passed[.!]/.test(t);
     await R.langkah({ aksi: `${nama}: the result`, harap: h.lulus ? "«Lulus»" : "«Belum lulus»", teramati: t.slice(0, 900), cocok: h.lulus ? sudah && !belum : belum, p });
     const angka = t.match(/\d+ dari \d+[^.]*|\d+ of \d+[^.]*|\d+\s*%/g);
-    await R.langkah({ aksi: `${nama}: any count on the result page`, harap: `if a count is shown, it is ${h.benar} of ${h.n}`, teramati: angka ? angka.join(" · ") : "no count or percentage shown", cocok: angka ? angka.some((a) => a.startsWith(`${h.benar} dari ${h.n}`) || a.startsWith(`${h.benar} of ${h.n}`) || a === `${Math.round((100 * h.benar) / h.n)}%`) : null });
+    await R.langkah({ aksi: `${nama}: any count on the result page`, harap: `the count is shown: ${h.benar} of ${h.n}`, teramati: angka ? angka.join(" · ") : "no count or percentage shown", cocok: angka ? angka.some((a) => a.startsWith(`${h.benar} dari ${h.n}`) || a.startsWith(`${h.benar} of ${h.n}`) || a === `${Math.round((100 * h.benar) / h.n)}%`) : false });
     const db = diDb();
     await R.langkah({ oleh: "fixture", aksi: `${nama}: the database`, harap: `FINALIZED, mastery ${h.benar}/${h.n}, required ${h.wajibSalah ? "not met" : "met"}`, teramati: db, cocok: /^FINALIZED /.test(db) && new RegExp(`mastery ${(h.benar / h.n).toString().replace(".", "\\.")}0*( |$)`).test(db) && db.includes(`required questions ${h.wajibSalah ? "not met" : "met"}`) });
   }
