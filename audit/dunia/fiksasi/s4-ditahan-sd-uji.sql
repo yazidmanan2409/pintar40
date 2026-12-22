@@ -1,7 +1,7 @@
 -- Ruling 79's audit world, fixture S4-ditahan-sd-uji: the same primary-school learner's HELD UJI PENGUASAAN (the Pemetaan Awal is sat whole first, as the product requires). A per-journey fixture, applied to the
 -- world already loaded (muat.sh --fiksasi s4-ditahan-sd), never part of the shared world. SYNTHETIC only.
 -- The learner is the seed's own 5S learner (supabase/seed/learning_cycle.sql, siklus-email). Every act is a product function as its actor:
--- the learner opens the class's Pemetaan Awal and answers one question (dunia.duduk, p_berhenti 1); Admin PINTAR suspends the account
+-- the learner sits the Pemetaan Awal whole, opens the Uji Penguasaan and answers one question (dunia.duduk, p_berhenti 1); Admin PINTAR suspends the account
 -- (tangguhkan_akun: the open sitting is held) and lifts the suspension (aktifkan_kembali_akun). The sitting stays held for the teacher.
 do $$ begin perform set_config('app.seed_intent', 'synthetic', true); end $$;
 do $$
