@@ -39,3 +39,19 @@ Item 10, to be checked first (a code search, a hypothesis: these read page text,
 ## Also to be answered, not by breaking
 - G13: the one intermittent failure recorded as UNRESOLVED (J-lessons §7) stays unresolved until its cause is shown.
 - G16: each earlier verification exception is re-read against the final version.
+
+## Item 10, done early (22 December, at the Chief Architect's request), by reading at main 35fac7b1; nothing broken or run
+**The hypothesis does not hold.** ~~These may be reading only the loading shell.~~ Each reads the whole response, and the parts streamed late are in it (the resolving helper works on that same text). None of the fifteen files fails for that reason.
+
+**Five assertions are weak for another reason:** each says «does not show» with nothing proving that the thing it looks in was drawn, so a refused, redirected or empty page would pass.
+
+| Test | Page | Rule left unproven | Product itself, by reading | Repair |
+|---|---|---|---|---|
+| `arc-c5-app` :123 | chapter page, `/peta` | the mapping block never says a part is already strong beside a certifying result | right: `kartuPemetaan` drops those cards | first: assert the fixture has a strong card and another, and that the block is drawn |
+| `a3-layar` :159 | teacher, «Siapa» panel | no second «Izinkan lanjut» while a permission is valid | right: `tindakanUntuk` | assert the panel is drawn |
+| `b1-layar` :471 | school «Jejak audit» | the platform's purge entry is not in a school's record | right: the row carries no school (asserted from the database) | assert an entry the school does see |
+| `b1-layar` :479 | `/konfigurasi/catatan-masuk?jenis=SIGN_OUT` | the kind filter lets no sign-in through | right: the filter goes to the database read | assert a sign-out row is drawn |
+| `bob51` :98 | `/konfigurasi`, school admin | no «Kirim email uji» link | right: the school context does not offer the place; the page's own refusal is tested | assert a link the school admin does have |
+
+Limits: the fifteen were picked by a code search (no helper, a «does not contain»); files that use the helper were not re-read.
+
