@@ -38,7 +38,7 @@ Sharon, 22 December. Read on `main` @ `b6a7f2a90`. Own unit, after the pre-run c
 | Session ended (sign out everywhere, suspension, credential replaced, «Keluar» in another tab) | panel |
 | Network cut; server fault | today's lines; no panel |
 | Locked (423), maintenance (503) | unchanged; **LATER** (they read as «offline», which is the wrong cause) |
-| Sitting ended by a teacher or the deadline, held, continued elsewhere | existing notices, unchanged |
+| Sitting ended by a teacher or the deadline, held, continued elsewhere | ~~existing notices, unchanged~~ existing notices; once it is over, §5a adds its line where entries are held |
 
 ## ~~5. Done when (red first)~~ (replaced by §6, same day)
 
