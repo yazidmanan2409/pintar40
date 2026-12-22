@@ -7,10 +7,10 @@ import { readFileSync } from "node:fs";
 import { muatUlang, baca } from "./lib.mjs";
 import { APP, BAHASA, orang, browser, tenang, teks, halaman, masuk, perangkat, lewati } from "./bantu.mjs";
 import { rekam } from "./rekam.mjs";
+import { aktifkan, jumlahSurel } from "./aktivasi.mjs";
 
 const LEBAR = Number(process.env.AUDIT_LEBAR ?? 1280);
 const DB = process.env.SUPABASE_DB_URL;
-const MAIL = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
 const u = new URL(DB);
 if (!["127.0.0.1", "localhost"].includes(u.hostname) || u.port !== "54322") throw new Error("E01 runs against the local stack only");
 
@@ -37,20 +37,6 @@ async function keKonteks(p, { platform = false, nama = null }) {
   await p.waitForURL((x) => x.pathname !== "/"); await tenang(p); await lewati(p);
   return { pintu: semua.map((x) => x.t) };
 }
-
-async function kodeTerbaru(email, sesudah) {
-  for (let i = 0; i < 30; i++) {
-    const j = await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`)).json();
-    const baru = (j.messages ?? []).filter((m) => new Date(m.Created) > sesudah);
-    if (baru.length) {
-      const m = await (await fetch(`${MAIL}/api/v1/message/${baru[0].ID}`)).json();
-      return { kode: /class="pin-kode"[^>]*>([\d\s]+)</.exec(m.HTML ?? "")?.[1]?.replace(/\s+/g, "") ?? null, subjek: m.Subject };
-    }
-    await new Promise((r) => setTimeout(r, 1000));
-  }
-  return { kode: null, subjek: null };
-}
-const jumlahSurel = async (email) => ((await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`)).json()).messages ?? []).length;
 
 try {
   muatUlang();
@@ -115,43 +101,7 @@ try {
 
   // ── the new admin activates, on a browser of their own
   const p = await halaman(LEBAR);
-  const t0 = new Date(Date.now() - 1000);
-  await p.goto(`${APP}/aktifkan`); await tenang(p);
-  await p.locator("#email").fill(ADMIN.email);
-  await p.getByRole("button", { name: /^(Kirim kode|Send code)/ }).click();
-  await p.locator("#kode").waitFor();
-  const { kode, subjek } = await kodeTerbaru(ADMIN.email, t0);
-  await R.langkah({ aksi: "New admin opens «Aktifkan akun», gives the address, «Kirim kode»", harap: "a code arrives by email", teramati: `subject «${subjek}», code ${kode ? "arrived" : "did not arrive"}`, cocok: !!kode, p });
-  await p.locator("#kode").fill(kode);
-  await p.getByRole("button", { name: /^(Lanjut|Continue)$/ }).click();
-  await tenang(p);
-  for (let putaran = 0; putaran < 10; putaran++) {
-    const jalur = new URL(p.url()).pathname;
-    if (jalur === "/perangkat") {
-      await R.langkah({ aksi: "«Komputer siapa ini?»", harap: "asked whose computer this is", teramati: (await teks(p)).slice(0, 300), p });
-      await perangkat(p); continue;
-    }
-    if (jalur !== "/aktifkan") break;
-    await p.locator('#username, #pin, #password, button:text-is("Sudah benar"), button:text-is("Correct"), a:has-text("Masuk ke PINTAR"), a:has-text("Sign in to PINTAR")').first().waitFor().catch(() => {});
-    if (new URL(p.url()).pathname !== "/aktifkan") continue;
-    const layar = (await teks(p)).slice(0, 300);
-    let apa;
-    if (await p.getByRole("link", { name: /^(Masuk ke PINTAR|Sign in to PINTAR)/ }).count()) { apa = "finished: «Masuk ke PINTAR»"; }
-    else if (await p.locator("#username").count()) apa = "username";
-    else if (await p.locator("#pin").count()) apa = "PIN";
-    else if (await p.locator("#password").count()) apa = "password";
-    else if (await p.getByRole("button", { name: /^(Sudah benar|That is right|Correct)$/ }).count()) apa = "name";
-    else throw new Error(`the wizard shows nothing to answer: ${layar}`);
-    await R.langkah({ aksi: `Wizard step: ${apa}`, harap: "one clear question", teramati: layar, p });
-    if (apa.startsWith("finished")) await p.getByRole("link", { name: /^(Masuk ke PINTAR|Sign in to PINTAR)/ }).click();
-    else if (apa === "username") { await p.locator("#username").fill(ADMIN.username); await p.getByRole("button", { name: /^(Simpan username|Save username)/ }).click(); }
-    else if (apa === "PIN") { await p.locator("#pin").fill(ADMIN.pin); await p.locator("#pin-ulang").fill(ADMIN.pin); await p.getByRole("button", { name: /^(Simpan PIN|Save PIN)/ }).click(); }
-    else if (apa === "password") { await p.locator("#password").fill(ADMIN.sandi); await p.locator("#ulang").fill(ADMIN.sandi); await p.getByRole("button", { name: /^(Simpan password|Save password)/ }).click(); }
-    else await p.getByRole("button", { name: /^(Sudah benar|That is right|Correct)$/ }).click();
-    await p.waitForTimeout(1500); await tenang(p);
-    const tolak = p.locator('.pin-msg-err[role="alert"]');
-    if (await tolak.count()) throw new Error(`the wizard refused the ${apa} step: ${rata(await tolak.first().innerText())}`);
-  }
+  await aktifkan(p, ADMIN, R, "New admin");
   await tenang(p);
   await R.langkah({ aksi: "Lands after the wizard", harap: "signed in, on a page for running the school", teramati: `${new URL(p.url()).pathname}: ${(await teks(p)).slice(0, 700)}`, cocok: new URL(p.url()).pathname === "/konfigurasi", p });
   await lewati(p);
