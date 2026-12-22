@@ -1,5 +1,7 @@
 # Design Rules Version 1 in 4.1: what is built, what S4 carries, what comes after
 
+*Superseded the same day (22 Dec): the owner asked for a page-by-page compliance check. See `DESIGN-V1-CHECKLIST-DRAFT.md`; this first reading is kept as history.*
+
 Pete, 22 Dec 2026, main `b6a7f2a9`. **Read from the code, not from the plan; not walked.** «Built» means the shared component or rule is in the code on that area's main pages, not that every page was looked at. Approval: owner, 17 Dec («Design Rules Version 1 — APPROVED», applied within 4.1).
 
 | Rule or block | Learner and certificate | Teacher | Leaders | Administration | Studio | Account, report, other |
