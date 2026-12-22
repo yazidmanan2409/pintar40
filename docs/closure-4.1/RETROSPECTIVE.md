@@ -15,12 +15,16 @@
 | Commits that revert or repair an earlier one, chosen by words in the message (revert, fix, repair, correct, wrong, broke, regression, missed, forgot, restore, undo) | all 683 subjects; about 200 full messages | helpers |
 | Lessons files, plan of record, reviewers’ records | as cited | the record keeper |
 | Failed and cancelled workflow runs, every branch (read 22 Dec) | all 324 failed and 402 cancelled, by job and failing step, with CI’s annotations; job logs opened only for test ids, unclear planted-fault jobs, failures on `main` and the daily watch | the record keeper |
-| Commits outside `main` whose message carries a repair word, or «red», «fail» or «defect» | the subjects of all 625 (merges left out); a body or record opened only for a candidate row | the record keeper |
+| Commits outside `main` whose message carries a repair word (the command below) | the subjects of all 625 (merges left out); a body or record opened only for a candidate row | the record keeper |
 | Pull request comments | all 15; there are no line comments on diffs | the record keeper |
 
 **Not read:** diffs; the full message of about 480 of the 683 repair commits (their subjects were read); every other commit message; the text of pull request reviews; most job logs. **Why:** reading them is out of proportion to what another pass is likely to add. A repair worded otherwise, or visible only in a diff or a log, is missed. Helpers’ findings were spot-checked (test names against the manifest, five commits, the pull request counts), not re-read in full. Effort hours per unit are not recorded and are not estimated.
 
-The reviewer counted 3,873 commits outside `main`, 489 of them repair-worded. This reading, with every branch fetched and the three extra words, finds 4,497 and 625. The difference is not reconciled.
+The 625 is given by this command, on a full clone with every branch fetched:
+
+```
+git log --remotes=origin ^7ced3343c --no-merges --until=2026-12-22T13:05:00Z -E -i --grep='\b(revert|reverts|reverted|repair|repairs|repaired|fix|fixes|fixed|correct|corrects|corrected|correction|broke|broken|wrong|regression|missed|forgot|restore|restored|undo|bug|defect)\b|\bred\b|\bfail(s|ed|ure)?\b' --format=%H | wc -l
+```
 
 ### The failed and cancelled runs, as one list
 
@@ -128,7 +132,7 @@ One incident is held until its correction is verified.
 | 42 | Questions marked for the owner were never asked | `ARD3-SWEEP.md` | a question in a file is not a question asked | avoidable | O5 | OUTSTANDING |
 | 43 | An attribution line the rules forbid was written into a commit message, caught before the push | 22 Dec | tool defaults against the repository rule | avoidable | O9 | OUTSTANDING |
 | 44 | A ruled behaviour (a failed read is said as a failure) found unmet again in other places | C-88, C-89; PR #72 | fixed where found, not as a class | avoidable, repeated | O11 | OUTSTANDING |
-| 45 | Moving rows to a shared link ran their words together; also a knowledge base draft needing five redactions (1 Dec, `05e843620`) | C-72; `2a5f29a4a` | old styles tied to old markup; no check of the drawn row | avoidable | O12 | OUTSTANDING |
+| 45 | Moving rows to a shared link ran their words together | C-72; `2a5f29a4a` | old styles tied to old markup; no check of the drawn row | avoidable | O12 | OUTSTANDING |
 | 46 | A step that did not run was reported as PASS | PR #59 | the tool did not treat «not run» as failure | avoidable | `PFL-01` to `PFL-04` (not re-checked here) | OUTSTANDING |
 | 47 | Journey runs audited an older main and were read as the candidate’s; a leftover build could be tested | `04abab88b`, `KANDIDAT-SHA-01` | a run or build not tied to the commit | avoidable | the workflow requires the full sha; a build fingerprint; S11 reads the sha from the log | OUTSTANDING |
 | 48 | Checks passed without reaching what they checked: database calls that had never succeeded | `5f99134a2` | only refusals probed, and guards come before the work | avoidable | cases that must succeed, where written | OUTSTANDING |
