@@ -181,7 +181,7 @@ For the units that had one row each. The consolidated plan of 14 December was gi
 | UN-18 | L2: the engine passes no database message onward; readers use the code; the known refusal words are kept | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 17 Dec 23:25Z (owner) | PRESENT as tests `L2-M01`, `L2-M03`, `L2-M04` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED | Sharon |
 | UN-19 | L2: the two ids taken from an address are checked before any call | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 17 Dec 23:25Z (owner) | PRESENT as tests `L2-M02`, `L2-M03` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED | Sharon |
 | UN-20 | Guard unit: the local pre-run check mirrors CI step for step and has a static-only mode | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 16 Dec (owner; «guard unit») | PRESENT as tests `GU-P01`, `GU-S01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED | Second Eye |
-| UN-21 | Guard unit: a required test cannot be lost without notice, in every test runner | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 16 Dec 13:47Z onwards (owner) | PRESENT as tests `GU-T01`, `GU-T02`, `GU-T03` (statement in `selftest/manifest.json`; body not read). **In part:** `ci.yml` runs neither `npm run plants` nor `selftest:db`, so a loss there is noticed only when somebody runs them (code read) | UNVERIFIED | Second Eye |
+| UN-21 | Guard unit: a required test cannot be lost without notice, in every test runner | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 16 Dec 13:47Z onwards (owner) | PRESENT as tests `GU-T01`, `GU-T02`, `GU-T03` (statement in `selftest/manifest.json`; body not read). **In part:** `ci.yml` runs neither `npm run plants` nor `selftest:db`, so a loss there is noticed only when somebody runs them (code read). The bounded workflow change is approved (owner, 22 Dec; D-01) and is not on `main` | UNVERIFIED | Second Eye |
 | UN-22 | Guard unit: a platform identifier in a file is refused by the scan | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 17 Dec (the scan rule goes into the guard unit) | PRESENT as test `GU-I01` (statement in `selftest/manifest.json`; body not read); `scripts/guard/rules.mjs:40` | UNVERIFIED | Sharon |
 | UN-23 | Guard unit: no log call passes a caught error object | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` 17 Dec | PRESENT as test `GU-L01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED | Sharon |
 | UN-24 | Unit 19: a sitting starts only for a learner whose membership and enrolment are active and who is not suspended; a refusal writes nothing and names nothing | `docs/knowledge-base/HANDOVER.md:45, 52` (approved by the owner, 17 Dec) | PRESENT as tests `U19-K00`, `U19-K01`, `U19-K02`, `U19-K03`, `U19-K04` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED | Sharon |
@@ -517,6 +517,13 @@ Entered by id in the corrections table above. **Approval to correct is not a pas
 - **C-46, C-47, C-48 deferred:** «Record each deferred capability explicitly and do not represent unimplemented functionality as available.»
 - **Sweep findings:** corrected without asking only where they are genuine breaches of Design Grammar Version 1.
 - **The owner’s closing words:** «Complete the 74-page check and the outstanding requirements reconciliation. No unapproved additions, and no relaxation of the closure verification directive. Submit evidence rather than assurances.»
+
+Two of these rulings had no row of their own, so nothing counted them (added 22 Dec, on reading the answers against the rows):
+
+| Id | Ruling, as relayed | Source | What main shows | Status | Read by |
+|---|---|---|---|---|---|
+| OW-01 | Pass marks are never rounded up; the approved rule applies to the actual score, shown precisely enough to explain the verdict | the owner’s decisions on the 33 lines, 22 Dec | NOT ESTABLISHED (see C-63) | UNVERIFIED | — |
+| OW-02 | After a revocation there is no new attempt for now, pending educational policy; revoking a certificate is not invalidating the achievement | the owner’s decisions on the 33 lines, 22 Dec | NOT ESTABLISHED | UNVERIFIED | — |
 
 ## C-53 against the existing refusal rules (owner’s line 24; code read, nothing walked)
 
