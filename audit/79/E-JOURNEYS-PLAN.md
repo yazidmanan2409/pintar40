@@ -101,6 +101,16 @@ Dark, not scanned, all one feature: the anonymous feedback round is hidden by ru
 | AR-12: each changed screen at 320, 390 and 1280 | Chromium captures and the browser's accessibility tree. **No screen reader:** none can be run on my machine, and the accessibility tree is not one. The record says so | Z-UX |
 | C-99: a school in WITA or WIT, the five places that row names | Each time shown beside the school's own clock; the school's zone is set up as a named fixture or operator step | Z-UX |
 
+## Added for the final version (Bob, 21:31Z and 21:35Z)
+
+| What | How | Verdict by |
+|---|---|---|
+| E13: a withheld chapter cannot be worked out from the shown figures | By calculation over every shown figure and base, not by eye | Z-UX |
+| E13: the school report printed to a real PDF | Print to file, read the file back | Z-UX |
+| E12: the chapter the test world gives to a whole Angkatan | No screen makes that assignment: take it out of the final version's world, or name it in the record | Z-UX |
+| A release move with a blank reason | The refusal seen on screen, with C-54 (the greyed date). Never walked as far as Pete finds | Z-UX |
+| The reporting pages, one dedicated walk | Indonesian and English at 1280, 390 and 320. From a Studio, a Teaching and a Data-entry screen the link opens the form with page and error reference filled in; sent with a picture and answered at once; «Laporan saya» lists exactly that one, never another person's; the promise about one school day word for word; a learner sees only «tell your teacher»; signed out, no link. E18 covers sending, the picture, «Laporan saya», no leak to another school and no form for a card pupil; it does not cover the three starting screens' prefill, English, 320, the promise's words or signed out | Z-UX |
+
 ## Browsers
 
 Everything here runs in Chromium. `AUDIT_PERAMBAN=firefox` now gives another browser to the E scripts, `aktivasi.mjs`, `pendataan.mjs` (through `bantu.mjs`) and the `j*` and `ar-*` walks (through `lib.mjs`, except its slow-network lane). It needs Playwright's own build of that browser; an installed Firefox will not do. Not run in any other browser.
