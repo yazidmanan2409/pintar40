@@ -55,3 +55,10 @@ E01, E02, E04, E06, E07 first, because each makes the state the next needs; then
 ## One question
 
 E01: does the operator's founding step belong inside the journey, or does the journey start once the school exists? I will include it unless told otherwise.
+
+## Added by the coordinator, 22 Dec (not yet in the table above)
+
+- 13:53Z: E01 includes the founding through the same operator procedure a school uses, named as an operator step. E05: a new school also sees which school the learner came from, where the page shows it (C-74 as it then stands). E07: show who approves, and that one who may not is refused. E16: the whole path both ways after the correction: a participant who finishes at once, and one whose attempt was interrupted, helped by the facilitator, to a recorded result (Sharon's section 5 at 96ab331a9 says what must be true). E20: one Firefox pass of the four Enter acts in the same record.
+- 19:00Z, on the final version only, each needing my verdict (the owner accepted them «subject to legibility and usability»; if either fails, the exception does not stand and the coordinator is told):
+  - DC-10, the ID card on «Akun saya», letters of 7 to 12 px on a phone: every fact on the card is readable in normal text beneath it at 390 and 320, and nothing is only on the card.
+  - DC-33, arrows typed into link words: links can be read, reached and used by keyboard, and the accessible name still makes sense with the arrow in it. A sample of each kind of place, with the number taken said.

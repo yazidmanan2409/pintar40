@@ -1,0 +1,407 @@
+{
+  "judul": "Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)",
+  "langkah": [
+    {
+      "id": "U0",
+      "judul": "the Guru opens Studio → Unggah and downloads «Unduh contoh isian»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok Unggah offers «Unduh contoh isian»",
+        "ok downloaded contoh-isian-pelajaran-pintar.xlsx (48666 bytes)"
+      ],
+      "shots": [
+        "01-unggah.png"
+      ]
+    },
+    {
+      "id": "U1",
+      "judul": "the Guru's first upload fails at the check, row by row, and nothing is saved",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the check does not pass",
+        "the page says: Paket ini belum bisa diterima. Perbaiki baris yang disebut lalu unggah lagi. Belum ada yang disimpan. Perbaiki baris berikut di buku kerja, lalu periksa lagi. Lembar Soal, baris 2, kolom Tingkat kesulitan Isi kolom ini tidak ada dalam daftar pilihannya.",
+        "ok the refusal names the sheet, the row and the column (Soal, row 2, Tingkat kesulitan)",
+        "ok the page says nothing was saved",
+        "ok nothing can be saved",
+        "ok no course was made"
+      ],
+      "shots": [
+        "02-periksa-gagal.png"
+      ]
+    },
+    {
+      "id": "U2",
+      "judul": "the Guru fixes the row; the check passes and the chapter is saved to Studio as a draft",
+      "verdict": "PASS",
+      "catatan": [
+        "ok «Buku kerja lolos pemeriksaan.»",
+        "ok «Tersimpan di Studio sebagai draf.»",
+        "ok the course exists (007115b8-01bb-4d3a-b192-d6b6c294d0df), state INGESTED|-",
+        "ok its author is the Guru (Guru Bootstrap)"
+      ],
+      "shots": [
+        "03-periksa-lolos.png",
+        "03-tersimpan.png"
+      ]
+    },
+    {
+      "id": "W3",
+      "judul": "the pull towards 3: on the example chapter (rule asks 2, the screen's least is 3), change something else and leave 2",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the rule asks 2",
+        "the fields a rule's own edit form has: judul=Cek penguasaan — Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916) · jumlah=2",
+        "(a) name changed, 2 left: the page says «Belum tersimpan. Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi.»; database: 1 asks 2 attempts 2 (INGESTED) «Cek penguasaan — Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)»",
+        "(b) «Buat aturan» with 2 questions and 1 attempt: the page says «Belum tersimpan. Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi.»; database: 1 asks 2 attempts 2 (INGESTED) «Cek penguasaan — Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)»"
+      ],
+      "shots": [
+        "04-form-baris.png",
+        "04-nama-saja.png",
+        "04-buat-2.png"
+      ]
+    },
+    {
+      "id": "U3",
+      "judul": "the Guru takes her draft to review: «Tandai sudah tersusun», «Tandai lolos pemeriksaan», «Ajukan untuk ditinjau»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok «Tandai sudah tersusun»: INGESTED|- → STRUCTURED|-",
+        "ok «Tandai lolos pemeriksaan»: STRUCTURED|- → VALIDATED|-",
+        "ok «Ajukan untuk ditinjau»: VALIDATED|- → IN_REVIEW|-",
+        "ok the author is offered neither «Setujui isi» nor «Kembalikan ke penyusun»"
+      ],
+      "shots": [
+        "05-susun.png",
+        "05-periksa.png",
+        "05-ajukan.png"
+      ]
+    },
+    {
+      "id": "U4",
+      "judul": "the head of department sends it back once, with a reason («Kembalikan ke penyusun»)",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the reviewer is offered «Setujui isi» and «Kembalikan ke penyusun»",
+        "ok the confirmation opens with the reason box focused",
+        "ok a six-character reason does not pass the form",
+        "ok the package went back to its author: IN_REVIEW|- → VALIDATION_FAILED|-",
+        "ok recorded: SENT_BACK|Soal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya.|Kaprodi Bootstrap"
+      ],
+      "shots": [
+        "06-kembalikan-konfirmasi.png",
+        "06-dikembalikan.png"
+      ]
+    },
+    {
+      "id": "U5",
+      "judul": "the Guru reads the reason on her package page, with who and when, and the way to upload the correction",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the reason is on the page",
+        "ok who sent it back is named («oleh Kaprodi Bootstrap»)",
+        "ok a link to upload the correction (/studio/unggah?revisi=007115b8-01bb-4d3a-b192-d6b6c294d0df#buku-kerja)",
+        "the page says: k memeriksa tampilannya, lalu tandai sudah tersusun. Oleh: Guru, Kepala departemen atau Admin sekolah Isi ini dikembalikan untuk diperbaiki. Perbaiki, lalu tandai sudah tersusun lagi. Alasan peninjau Soal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya. oleh Kaprodi Bootstrap · 23 Des 2026, 02.17 WIB Isi diperbaiki di buku kerjanya: unggah buku kerja perbaikan, dan perbaikannya menjadi versi berikutnya dari paket ini. Bila isinya tida",
+        "ok 1280 px: the row shows «Dikembalikan ke penyusun» beside «Sekarang: …» («Matematika · Kelas 4 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Sekarang: Susun isi Dikembalikan ke penyusun»)",
+        "ok 1280 px: 0 row(s) show a badge twice",
+        "ok 390 px: the row shows «Dikembalikan ke penyusun» beside «Sekarang: …» («Matematika · Kelas 4 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Sekarang: Susun isi Dikembalikan ke penyusun»)",
+        "ok 390 px: 0 row(s) show a badge twice"
+      ],
+      "shots": [
+        "07-guru-membaca-alasan.png"
+      ]
+    },
+    {
+      "id": "U6",
+      "judul": "the Guru uploads the corrected workbook as the next version of the same package, with what changed",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the upload opens with this package chosen as the one corrected",
+        "ok the corrected workbook passes the check",
+        "ok «Tersimpan di Studio sebagai draf.»",
+        "ok the correction is the next version in the line (50462e92-0b67-4c27-adec-36b14d741b22)",
+        "ok the new version carries the shortened question C5"
+      ],
+      "shots": [
+        "08-perbaikan-tersimpan.png"
+      ]
+    },
+    {
+      "id": "W-3soal",
+      "judul": "the school admin changes the Uji Penguasaan rule to 3 questions",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the rule is found (asks 2)",
+        "ok the page says «✓Perubahan ini mengubah cara hasil dibaca, jadi tersimpan sebagai aturan baru. Hasil lama tetap dibaca dengan aturan lamanya.»; database: 2 asks 2 attempts 2 (INGESTED) «Cek penguasaan — Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)»; 3 asks 3 attempts 2 (INGESTED) «Cek penguasaan — Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)»"
+      ],
+      "shots": [
+        "09-aturan-3.png"
+      ]
+    },
+    {
+      "id": "U7",
+      "judul": "the Guru submits the correction again",
+      "verdict": "PASS",
+      "catatan": [
+        "ok «Tandai sudah tersusun»: INGESTED|- → STRUCTURED|-",
+        "ok «Tandai lolos pemeriksaan»: STRUCTURED|- → VALIDATED|-",
+        "ok «Ajukan untuk ditinjau»: VALIDATED|- → IN_REVIEW|-"
+      ],
+      "shots": [
+        "10-susun-2.png",
+        "10-periksa-2.png",
+        "10-ajukan-2.png"
+      ]
+    },
+    {
+      "id": "U7a",
+      "judul": "Studio's home lists the package once, at its newest version; the version the correction replaced is not a package of its own",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the package is listed 1 time(s)",
+        "ok the replaced version is not listed as a package",
+        "ok the newest version is the one listed",
+        "ok the replaced version is still a draft by status (the case this measures)",
+        "ok «Riwayat perbaikan» still opens the replaced version"
+      ],
+      "shots": [
+        "11-beranda-satu-garis.png"
+      ]
+    },
+    {
+      "id": "U7b",
+      "judul": "A1: the head of department reads the questions one whole lesson at a time: package-wide numbering, every key marked in words, every option's reason, the jump and the pager put focus on the lesson, and no sideways scroll at 320 px",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the package page has its question section",
+        "ok no question is behind a disclosure",
+        "ok the summary reads «5 soal dalam 2 pelajaran» (5 questions in the bank)",
+        "ok lesson 1: 12 of 12 options show their reason",
+        "ok lesson 1: 3 key(s) for 3 question(s), 3 marked «Kunci» in words",
+        "ok the first question reads «Soal 1 dari 5 · Pemetaan Awal · Mudah»",
+        "ok choosing a lesson alone does not move (WCAG 3.2.2)",
+        "ok after «Buka», focus is on the lesson's heading",
+        "ok lesson 2: 8 of 8 options show their reason",
+        "ok lesson 2: 2 key(s) for 2 question(s), 2 marked «Kunci» in words",
+        "ok lesson 2 starts at «Soal 4 dari 5 · Uji Penguasaan · Sedang», after lesson 1's 3",
+        "ok the pager's move is named (K6: «Sebelumnya»)",
+        "ok after «Sebelumnya», focus is on the lesson's heading",
+        "ok on the first lesson, «Sebelumnya» is disabled",
+        "ok at 320 px the page scrolls sideways by 0 px"
+      ],
+      "shots": [
+        "12-a1-pelajaran-1.png",
+        "12-a1-320.png"
+      ]
+    },
+    {
+      "id": "U8",
+      "judul": "the head of department approves the content, reviews its findings, and creates and locks the release in one press; the author is offered none of it and the head of department is refused «Terbitkan»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok «Setujui isi»: IN_REVIEW|- → APPROVED|-",
+        "ok findings acknowledged by kind in 0 press(es); WARNINGs left: 0",
+        "ok the author is offered neither «Buat terbitan» nor «Kunci terbitan»",
+        "ok the step markers are filled, the current one a pill ([\"12×12 0 rgb(31, 42, 51)\",\"12×12 0 rgb(31, 42, 51)\",\"12×12 0 rgb(31, 42, 51)\",\"12×12 0 rgb(31, 42, 51)\",\"kini 24×12 0 rgb(36, 95, 85)\",\"12×12 0 rgb(128, 138, 145)\",\"12×12 0 rgb(128, 138, 145)\",\"12×12 0 rgb(128, 138, 145)\"])",
+        "ok the panel reads «Buat terbitan · Kunci terbitan»",
+        "ok «Kunci terbitan»: APPROVED|- → APPROVED|FROZEN",
+        "ok one press created and locked the release (APPROVED|FROZEN)",
+        "ok the head of department is not offered «Terbitkan»"
+      ],
+      "shots": [
+        "13-setujui.png",
+        "13-buat-dan-kunci.png"
+      ]
+    },
+    {
+      "id": "U9",
+      "judul": "the school admin publishes the chapter («Terbitkan» → «✓ Diterbitkan») and sets its pass mark",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the button answered «✓ Diterbitkan»",
+        "ok published (APPROVED|PUBLISHED)",
+        "ok Konfigurasi → Batas ketuntasan lists the chapter",
+        "ok the pass mark is 70%"
+      ],
+      "shots": [
+        "14-diterbitkan.png"
+      ]
+    },
+    {
+      "id": "W1-apa",
+      "judul": "walk 1: the published chapter no class can be given: what each role is offered",
+      "verdict": "PASS",
+      "catatan": [
+        "the author on the package page: Lihat seperti murid · Buka · Sebelumnya · Berikutnya · Unggah buku kerja perbaikan",
+        "the school admin on the package page: Lihat seperti murid · Buka · Sebelumnya · Berikutnya · Tarik dari peredaran · Unggah buku kerja perbaikan",
+        "«Aturan Asesmen» offers no «Ubah» on the published chapter's rules"
+      ],
+      "shots": [
+        "15-buntu-penyusun.png",
+        "15-buntu-admin.png"
+      ]
+    },
+    {
+      "id": "W1-unggah",
+      "judul": "walk 1: the author uploads a corrected workbook (the same file as before) as the next version",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the package page offers «Unggah» of a corrected workbook",
+        "ok the unchanged workbook passes the check",
+        "ok «Tersimpan di Studio sebagai draf.»",
+        "ok a further version exists (40525dc8-a63a-4e3b-ba2b-471c75d8fd31)",
+        "its Uji Penguasaan rules: 4 asks 2 attempts 2 (INGESTED) «Cek penguasaan — Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)»"
+      ],
+      "shots": [
+        "16-jalan-keluar-tersimpan.png"
+      ]
+    },
+    {
+      "id": "W1-ajukan",
+      "judul": "the Guru submits the correction again",
+      "verdict": "PASS",
+      "catatan": [
+        "ok «Tandai sudah tersusun»: INGESTED|- → STRUCTURED|-",
+        "ok «Tandai lolos pemeriksaan»: STRUCTURED|- → VALIDATED|-",
+        "ok «Ajukan untuk ditinjau»: VALIDATED|- → IN_REVIEW|-"
+      ],
+      "shots": [
+        "17-susun-2.png",
+        "17-periksa-2.png",
+        "17-ajukan-2.png"
+      ]
+    },
+    {
+      "id": "W1-setujui",
+      "judul": "the head of department approves the content, reviews its findings, and creates and locks the release in one press; the author is offered none of it and the head of department is refused «Terbitkan»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok «Setujui isi»: IN_REVIEW|- → APPROVED|-",
+        "ok findings acknowledged by kind in 0 press(es); WARNINGs left: 0",
+        "ok the author is offered neither «Buat terbitan» nor «Kunci terbitan»",
+        "ok the step markers are filled, the current one a pill ([\"12×12 0 rgb(31, 42, 51)\",\"12×12 0 rgb(31, 42, 51)\",\"12×12 0 rgb(31, 42, 51)\",\"12×12 0 rgb(31, 42, 51)\",\"kini 24×12 0 rgb(36, 95, 85)\",\"12×12 0 rgb(128, 138, 145)\",\"12×12 0 rgb(128, 138, 145)\",\"12×12 0 rgb(128, 138, 145)\"])",
+        "ok the panel reads «Buat terbitan · Kunci terbitan»",
+        "ok «Kunci terbitan»: APPROVED|- → APPROVED|FROZEN",
+        "ok one press created and locked the release (APPROVED|FROZEN)",
+        "ok the head of department is not offered «Terbitkan»"
+      ],
+      "shots": [
+        "18-setujui.png",
+        "18-buat-dan-kunci.png"
+      ]
+    },
+    {
+      "id": "W1-terbit",
+      "judul": "the school admin publishes the chapter («Terbitkan» → «✓ Diterbitkan») and sets its pass mark",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the button answered «✓ Diterbitkan»",
+        "ok published (APPROVED|PUBLISHED)",
+        "ok Konfigurasi → Batas ketuntasan lists the chapter",
+        "ok the pass mark is 70%"
+      ],
+      "shots": [
+        "19-diterbitkan.png"
+      ]
+    },
+    {
+      "id": "U10",
+      "judul": "the Guru gives the chapter to her class on Siapkan («✓ Disediakan»)",
+      "verdict": "PASS",
+      "catatan": [
+        "ok Siapkan offers the chapter",
+        "ok the button reads «✓ Disediakan» on /mengajar/ea4978fc-f831-4257-bf70-e5f8d9f32ceb/siapkan",
+        "ok the result line: «✓Materi disediakan untuk kelas ini. Mulai Rabu, 23 Des 2026 · Sampai Jumat, 22 Jan 2027.»",
+        "ok the class holds the assignment (b7f407db-1be3-46df-a1e8-b1b528934840)",
+        "ok the card's badge reads «Tersedia»",
+        "ok the class page lists it «Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916) Mulai Rabu, 23 Des 2026 Sampai Jumat, 22 Jan 2027 Tersedia Akhiri atau tarik · Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916) Ubah jadwal · Matematika Kelas 4 · Kelipatan Bilangan (disusun guru 202612221916)»"
+      ],
+      "shots": [
+        "20-disediakan.png",
+        "20-kelas-tersedia.png"
+      ]
+    },
+    {
+      "id": "U10b",
+      "judul": "the Guru opens Studio → «Bank Soal» by clicking: her school's questions with their keys and reasons, and no Question Health",
+      "verdict": "PASS",
+      "catatan": [
+        "ok Studio offers the Guru «Bank Soal»",
+        "ok 40 question(s) listed, 0 of another school",
+        "ok a question shows its key and reasons",
+        "ok no Question Health review form"
+      ],
+      "shots": [
+        "21-bank-guru.png"
+      ]
+    },
+    {
+      "id": "U11",
+      "judul": "the learner finds the chapter on Belajar and opens it",
+      "verdict": "PASS",
+      "catatan": [
+        "ok Belajar offers the chapter",
+        "ok the chapter opens at /belajar/b7f407db-1be3-46df-a1e8-b1b528934840/pemetaan: «← Perjalanan belajar Anda MATEMATIKA KELAS 4 · KELIPATAN BILANGAN (DISUSUN GURU 202612221916) Pemetaan Awal Ini bukan ujian. Jawaban Anda dipakai untuk menyusun»",
+        "ok no key or reason is shown to the learner"
+      ],
+      "shots": [
+        "22-belajar.png",
+        "22-bab-dibuka.png"
+      ]
+    },
+    {
+      "id": "U12",
+      "judul": "«Riwayat perbaikan» names the send-back with its reason and the approval, with who and when",
+      "verdict": "PASS",
+      "catatan": [
+        "ok both outcomes, and the reason",
+        "ok the reviewer named (Kaprodi Bootstrap)",
+        "ok the correction's own summary",
+        "the history reads: Riwayat perbaikan Versi pertama · belum terbit · Buka Versi pertama Dikembalikan ke penyusun · oleh Kaprodi Bootstrap Soal C5 terlalu panjang untuk murid kelas 4; mohon dipersingkat kalimatnya. 23 Des 2026, 02.17 WIB 1.0.0 · 23 Des 2026, 02.18 WIB · Buka Soal C5 dipersingkat sesuai catatan peninjau. 23 Des 2026, 02.17 WIB · oleh Guru Bootstrap Disetujui · oleh Kaprodi Bootstrap 23 Des 2026, 02.17 WIB 1.1.0 · 23 Des 2026, 02.19 WIB · halaman ini Aturan Uji Penguasaan dikembalikan ke dua soal. 23 ",
+        "audit rows on the line: content.status_changed,content.status_changed,content.status_changed,content.status_changed,content.sent_back,COURSE_CORRECTION_UPLOADED,content.status_changed,content.status_changed,content.status_changed,content.status_changed"
+      ],
+      "shots": [
+        "23-riwayat.png"
+      ]
+    },
+    {
+      "id": "U13",
+      "judul": "W6.7: the Guru launches an Uji Cepat of three of the chapter's questions for 5B",
+      "verdict": "PASS",
+      "catatan": [
+        "ok no Uji Cepat is already running in 5B",
+        "ok 5 question(s) offered, no key shown",
+        "ok «Uji Cepat sedang berjalan» (15201ece-64da-47ea-9f43-a6b22744fa0e)"
+      ],
+      "shots": [
+        "24-uji-cepat-berjalan.png"
+      ]
+    },
+    {
+      "id": "U14",
+      "judul": "W6.7: the learner finds the Uji Cepat on Belajar and hands it in; no certificate comes of it (J5.7)",
+      "verdict": "PASS",
+      "catatan": [
+        "ok Belajar offers the Uji Cepat",
+        "ok answered 3, handed in sittings 1",
+        "ok no certificate for the Uji Cepat (0 in the database; the page does not mention one)"
+      ],
+      "shots": [
+        "25-uji-cepat-dikumpulkan.png"
+      ]
+    },
+    {
+      "id": "U15",
+      "judul": "W6.7: the Guru opens «Lihat hasil»: the class figure on its base first (below five scores, the not-yet state, D-176), each learner one step below",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the running Uji Cepat leads to «Lihat hasil»",
+        "the class figure reads «Rata-rata nilai kelas Belum cukup nilai untuk menampilkan rata-rata kelas. Sekarang 1 murid; perlu 5. Rata-rata nilai kelas muncul setelah cukup murid dinilai. 1 dari 1 murid sudah dinilai»",
+        "ok D-176: one score of 1 is below the threshold of five — no class average, the not-yet line «Sekarang 1 murid; perlu 5» and the base",
+        "ok the learner «Siswa Bootstrap» is listed below the figure"
+      ],
+      "shots": [
+        "26-uji-cepat-hasil.png"
+      ]
+    }
+  ]
+}
