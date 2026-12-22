@@ -40,8 +40,8 @@ Sentences from my design-block columns (`BLOK-DAISY.md`, on main), with no key a
 | Source line | Words |
 |---|---|
 | :36 | «ada catatan Anda», «Soal 3, ada catatan Anda» |
-| :50 | «diuji dengan versi lain: tidak dibandingkan» |
-| :124 | «Dasar: {alat} · {n} dari {m} murid mengumpulkan · dihitung {waktu}» / "Basis: {alat} · handed in: {n} of {m} · counted {waktu}" |
+
+Corrected the same day: «diuji dengan versi lain: tidak dibandingkan» was listed here in error, since `BLOK-DAISY.md:50` itself retires it; the basis line (`:124`) is `laporan.kisi.dasar`, in S4. The Studio has no numbered square: each question is an article named by its own text, with «Soal {i} dari {n}» above it.
 
 ## (d) The key exists and nothing draws it
 
@@ -129,3 +129,13 @@ My other lists (from `lane-daisy`, `lane-daisy-k1-prep`, `lane-daisy-fgh-prep`, 
 - On main the list files carry merge dates, not approval dates, so «later» was judged by the order of the units and the commit that changed the words.
 - (d) searches the code for the key's name. 130 approved keys are reached only through a built name (a prefix plus a value); I did not check those one by one.
 - Primary-school forms were checked against the dictionary's primary-school table for the K1 and S3b lists (all match).
+
+## Built key names: where a state has no words
+
+Added after sorting. A name that is not in the dictionary is drawn as «—» (`t()` in `src/lib/hle.ts`). Each place in `src/` that builds a name was read with its value list (the code's own lists and unions, database enums and seeds) or its fallback.
+
+| Place | State | What shows | Correction |
+|---|---|---|---|
+| Studio, new-question form, «Kegunaan» (`components/studio/SoalKerja.tsx:199`, `mode.${g}`) | the package already has Pemetaan Awal or Uji Penguasaan questions | the two options read «—» and cannot be told apart | use `jenis.mode.*`, which has the words; no new words |
+
+No other place found where a listed value lacks words: the rest have a word for every value, or a guard that draws other words.
