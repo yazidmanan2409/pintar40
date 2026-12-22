@@ -4,7 +4,7 @@ Read on `origin/main` @ `7ced3343c`, by reading only; nothing run or rendered. E
 
 How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawing line or the mapping from the database code, and the database rule where the sentence depends on one that could fail it; for a heading, label or status word, that it is drawn beside its own state. No refusal was provoked and no page was opened.
 
-**Read: 315 of 814. Unread: 499 (UNVERIFIED).**
+**Read: 625 of 814. Unread: 189 (UNVERIFIED).**
 
 ## (a) What a learner is told before, during and after an assessment
 
@@ -334,3 +334,320 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `atur.lanjut.arti` | `components/mengajar/AturPengerjaan.tsx:151` | TRUE |
 | `studio.langkah.terbitkan.arti` | `components/studio/langkah.ts:134` (built name) | TRUE |
 | `studio.konten.kode.content_publish_not_allowed` | `lib/galat-kontrak.ts:476` (built name) | TRUE |
+
+## (c) What an administrator is told about accounts, roles, transfers and certificates
+
+310 of 310 read: 283 TRUE, 23 IMPRECISE, 3 MISLEADS, 1 NOT DRAWN.
+
+| Key | Drawn at | Verdict |
+|---|---|---|
+| `akun.semua.judul` | `components/sesi/KeluarSemua.tsx:40` | TRUE |
+| `aktivasi.staf.gagal.KARTU_TIDAK_ADA` | `components/aktivasi/KartuJadiEmail.tsx:128` (built name) | TRUE |
+| `aktivasi.staf.alasan.arti` | `components/aktivasi/KartuJadiEmail.tsx:110` | TRUE |
+| `keamanan.gagal.ALASAN_KOSONG` | `components/keamanan/PemulihanPin.tsx:96` (built name) | TRUE |
+| `akun.semua.ya` | `components/sesi/KeluarSemua.tsx:46` | TRUE |
+| `audit.aksi.RELEASE_FROZEN` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `config.menunggu.alasan.pendataan` | `app/konfigurasi/page.tsx:925` | TRUE |
+| `config.pindah.tanpa_tujuan` | `app/konfigurasi/page.tsx:1176` | TRUE |
+| `aktivasi.staf.peran_berakhir` | `components/aktivasi/FormAktivasi.tsx:311` | TRUE |
+| `akun.tinggal.galat.account_not_closed` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `auth.belum_siap` | `components/aktifkan/Langkah.tsx:65` | TRUE |
+| `akun.foto.ok` | `components/akun/FotoProfil.tsx:83` | TRUE |
+| `akuntabilitas.tidak_lengkap` | `app/konfigurasi/catatan-masuk/page.tsx:133` | TRUE |
+| `aktifkan.kode.USERNAME_ALREADY_SET` | `components/aktifkan/jawaban.ts:175` | IMPRECISE: «tidak bisa diganti»: an Admin PINTAR can correct a username |
+| `akun.tinggal.galat.account_platform_role` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `config.kesehatan.sehat` | `components/konfigurasi/KartuKesehatan.tsx:53` | TRUE |
+| `aktivasi.ulang.gagal.LAYANAN_TIDAK_TERSEDIA` | `components/aktivasi/KartuUlang.tsx:141` (built name) | MISLEADS: by message |
+| `akuntabilitas.hasil.akun_belum_aktif` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `audit.aksi.report_template.saved` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `staf.kosong` | `app/konfigurasi/staf/page.tsx:132` | TRUE |
+| `config.pemeliharaan.tabrakan.nihil` | `app/konfigurasi/page.tsx:1504` | TRUE |
+| `config.tinjau_sertifikat.alasan.arti` | `app/konfigurasi/sertifikat/page.tsx:198` | TRUE |
+| `config.pindah.grup_tingkat` | `app/konfigurasi/page.tsx:1162` | TRUE |
+| `aktifkan.kode.PASSWORD_LEMAH.KARAKTER` | `components/aktifkan/jawaban.ts:202` | TRUE |
+| `kenaikan.murid.tingkat_saja` | `components/kenaikan/KenaikanKelas.tsx:357` | TRUE |
+| `kenaikan.guru.tidak_ada` | `components/kenaikan/KenaikanKelas.tsx:275` | TRUE |
+| `akun.semua.yakin` | `components/sesi/KeluarSemua.tsx:43` | TRUE |
+| `orang.username.ok` | `app/aktivasi/orang/page.tsx:86` (built name) | TRUE |
+| `peran.galat.role_failed` | `lib/galat-kontrak.ts:478` (built name) | IMPRECISE: also the fallback for a lost reply, where the change may have been saved |
+| `sertifikat.kelola.kosong` | `app/konfigurasi/sertifikat/page.tsx:278` | TRUE |
+| `config.kesehatan.cek.policies_using_true` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `aktivasi.kelas.semua_berkartu` | `components/aktivasi/LembarKartu.tsx:47` | TRUE |
+| `orang.alasan.arti` | `app/aktivasi/orang/page.tsx:151` | TRUE |
+| `staf.ubah.arti` | `app/konfigurasi/staf/page.tsx:150` | TRUE |
+| `auth.tutup_tanya` | drawn nowhere found | NOT DRAWN: no drawing site found |
+| `peran.berakhir.judul` | `app/konfigurasi/page.tsx:2127` | TRUE |
+| `peran.saya.judul` | `components/peran/PeranSayaBerakhir.tsx:27` | TRUE |
+| `config.kesehatan.cek.persons_institution_columns` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `config.koreksi_kunci.pemberitahuan` | `app/konfigurasi/page.tsx:705` | TRUE |
+| `config.struktur.kosong` | `components/struktur/PanelStruktur.tsx:107` | TRUE |
+| `pindah.menunggu_tujuan` | `app/konfigurasi/page.tsx:1968` | TRUE |
+| `config.tinjau_sertifikat.ok_konfirmasi` | `app/konfigurasi/sertifikat/page.tsx:126` | TRUE |
+| `aktivasi.staf.gagal.BELUM_MASUK` | `components/aktivasi/KartuJadiEmail.tsx:128` (built name) | TRUE |
+| `auth.link_h_exp` | `components/masuk/TukarTautan.tsx:70` | TRUE |
+| `audit.aksi.assessment_result.recomputed` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `peran.saya.berakhir` | `components/peran/PeranSayaBerakhir.tsx:30` | TRUE |
+| `config.struktur.galat.tempat_nonaktif` | `lib/struktur-kontrak.ts:274` | TRUE |
+| `config.tempatkan.arti` | `app/konfigurasi/page.tsx:1228` | TRUE |
+| `aktivasi.staf.tanpa_peran` | `components/aktivasi/FormAktivasi.tsx:311` | TRUE |
+| `buka_kembali.arti` | `app/masuk/buka-kembali/page.tsx:40` | TRUE |
+| `sertifikat.ganti.gagal.cert_nothing_changed` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
+| `pendataan.unggah.perlu_kode` | `app/pendataan/page.tsx:193` | TRUE |
+| `config.persiapan.murid.cara` | `app/konfigurasi/page.tsx:1047` | TRUE |
+| `aktifkan.kode_ulang_ok` | `components/aktifkan/MintaKode.tsx:159` | TRUE |
+| `kenaikan.murid.intro` | `components/kenaikan/KenaikanKelas.tsx:362` | TRUE |
+| `config.koreksi_kunci.pemberitahuan.tanpa_hasil` | `app/konfigurasi/page.tsx:712` | TRUE |
+| `config.ketuntasan.arti` | `app/konfigurasi/page.tsx:1080` | TRUE |
+| `kunci.berakhir.pin` | `components/sesi/LayarTerkunci.tsx:81` | TRUE |
+| `keamanan.k.LOCKED` | `components/keamanan/PemulihanPin.tsx:77` (built name) | TRUE |
+| `staf.tj.can_publish` | `lib/staf-kontrak.ts:34` (built name) | TRUE |
+| `audit.aksi.RELEASE_WITHDRAWN` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `audit.aksi.RELEASE_CREATED` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `aktivasi.staf.arti` | `components/aktivasi/KartuJadiEmail.tsx:82` | TRUE |
+| `config.koreksi_kunci.pemberitahuan.kelas_tetap.satu` | `app/konfigurasi/page.tsx:718` | TRUE |
+| `aktivasi.kelas.banyak.dikecualikan` | `components/aktivasi/FormAktivasi.tsx:276` | TRUE |
+| `audit.aksi.RELEASE_DISTRIBUTION_WITHDRAWN` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `pendataan.periksa.bersih` | `components/pendataan/PeriksaDaftar.tsx:78` | TRUE |
+| `config.peserta.tanpa_tempat` | `app/konfigurasi/page.tsx:1336` | TRUE |
+| `aktivasi.ulang.gagal.KARTU_TIDAK_ADA` | `components/aktivasi/KartuUlang.tsx:141` (built name) | TRUE |
+| `peran.galat.role_last_platform_admin` | `lib/galat-kontrak.ts:478` (built name) | TRUE |
+| `pendataan.gagal.judul` | `app/pendataan/[pekerjaan]/page.tsx:378` | TRUE |
+| `akuntabilitas.tidak_cocok` | `app/konfigurasi/catatan-masuk/page.tsx:181` | TRUE |
+| `aktifkan.belum_lengkap` | `components/aktifkan/jawaban.ts:166` | TRUE |
+| `aktifkan.lede` | `components/aktifkan/MintaKode.tsx:185` | TRUE |
+| `pendataan.daftar.kosong` | `app/pendataan/page.tsx:154` | TRUE |
+| `keamanan.a.identity.recovery_locked` | `components/keamanan/CatatanKeamanan.tsx:22` (built name) | TRUE |
+| `audit.aksi.feedback_cycle.closed` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `aktifkan.belum_masuk` | `components/aktifkan/jawaban.ts:163` | TRUE |
+| `aktivasi.galat.sesi` | `components/aktivasi/hasil.ts:78` | TRUE |
+| `peran.saya.berakhir_platform` | `components/peran/PeranSayaBerakhir.tsx:30` | TRUE |
+| `akun.tinggal.galat.account_request_invalid` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `pendataan.peta.tanpa_kelas` | `components/pendataan/BacaDanPetakan.tsx:190` | TRUE |
+| `akuntabilitas.hasil.kode_tidak_cocok` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `staf.tidak_dapat_dibuka` | `app/konfigurasi/staf/page.tsx:63` | TRUE |
+| `aktivasi.kosong` | `components/aktivasi/FormAktivasi.tsx:298` | TRUE |
+| `pendataan.staf.sebelum` | `app/pendataan/[pekerjaan]/page.tsx:273` | TRUE |
+| `staf.tj.can_freeze_release` | `lib/staf-kontrak.ts:34` (built name) | TRUE |
+| `staf.ubah.ok` | `app/konfigurasi/staf/page.tsx:107` | TRUE |
+| `keamanan.akun.ok.aktif` | `components/keamanan/AkunPlatform.tsx:59` (built name) | TRUE |
+| `pendataan.maju.gagal_baris` | `app/pendataan/[pekerjaan]/page.tsx:384` | TRUE |
+| `sertifikat.cabut.gagal.SUDAH_DICABUT` | `app/konfigurasi/sertifikat/page.tsx:144` (built name) | TRUE |
+| `akuntabilitas.hasil.permintaan_ditolak` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `config.tinjau_sertifikat.dikonfirmasi` | `app/konfigurasi/sertifikat/page.tsx:241` | TRUE |
+| `kenaikan.murid.kosong` | `components/kenaikan/KenaikanKelas.tsx:353` | TRUE |
+| `pendataan.konfirmasi.gagal` | `app/pendataan/[pekerjaan]/page.tsx:269` | IMPRECISE: «Ada yang berubah» also for the other refusals of the same press |
+| `lupa.kode_bantu` | `components/aktifkan/LupaPassword.tsx:256` | TRUE |
+| `keamanan.gagal.BELUM_MASUK` | `components/keamanan/PemulihanPin.tsx:96` (built name) | TRUE |
+| `config.pindah.tanpa_kelas` | `app/konfigurasi/page.tsx:1171` | TRUE |
+| `aktifkan.berlaku` | `components/aktifkan/LupaPassword.tsx:235` | TRUE |
+| `keamanan.tanpa_email` | `components/keamanan/PemulihanPin.tsx:81` | TRUE |
+| `kenaikan.selesai.sesuai` | `components/kenaikan/KenaikanKelas.tsx:150` | TRUE |
+| `staf.ubah.tetap` | `app/konfigurasi/staf/page.tsx:204` | TRUE |
+| `staf.ubah.alasan_arti` | `app/konfigurasi/staf/page.tsx:194` | TRUE |
+| `config.laporan.arti` | `app/konfigurasi/page.tsx:1844` | TRUE |
+| `masuk.f6_murid` | `components/aktifkan/LupaPassword.tsx:314` | TRUE |
+| `config.kesehatan.cek.functions_executable_by_anon` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `pendataan.mungkin_ganda.dicatat` | `app/pendataan/[pekerjaan]/page.tsx:208` | TRUE |
+| `sertifikat.ganti.hasil_dihitung_ulang` | `components/sertifikat/FormTerbitUlang.tsx:66` | TRUE |
+| `config.kesehatan.cek.malformed_jalur` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `aktivasi.ulang.kosong` | `components/aktivasi/KartuUlang.tsx:90` | TRUE |
+| `config.pemeliharaan.pengumuman.terbit` | `app/konfigurasi/page.tsx:1750` | TRUE |
+| `config.roles.lingkup_arti` | `app/konfigurasi/page.tsx:2301` | TRUE |
+| `kenaikan.selesai.berikut` | `components/kenaikan/KenaikanKelas.tsx:127` | TRUE |
+| `aktifkan.email_tertahan` | `components/aktifkan/jawaban.ts:228` | TRUE |
+| `galat.maintenance_planned_node_invalid` | `app/konfigurasi/page.tsx:1506` | TRUE |
+| `config.kesehatan.cek.client_storage_policies` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `sertifikat.ganti.tombol` | `components/sertifikat/FormTerbitUlang.tsx:85` | TRUE |
+| `staf.galat.staff_failed` | `app/konfigurasi/staf/page.tsx:104` (built name) | IMPRECISE: also the fallback for a lost reply, where the change may have been saved |
+| `auth.not_yet` | `app/akun/page.tsx:54` | TRUE |
+| `keamanan.akun.ditutup` | `components/keamanan/AkunPlatform.tsx:83` | TRUE |
+| `kenaikan.semua.label` | `components/kenaikan/KenaikanKelas.tsx:337` | TRUE |
+| `aktivasi.ulang.gagal.BELUM_MASUK` | `components/aktivasi/KartuUlang.tsx:141` (built name) | TRUE |
+| `config.tinjau_sertifikat.ok_cabut` | `app/konfigurasi/sertifikat/page.tsx:127` | TRUE |
+| `akun.tinggal.galat.account_self` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `pendataan.kode.belum` | `app/pendataan/page.tsx:119` | TRUE |
+| `config.persiapan.guru.kurang` | `app/konfigurasi/page.tsx:1039` | TRUE |
+| `config.peserta.arti` | `app/konfigurasi/page.tsx:1309` | TRUE |
+| `keamanan.akun.tidak_ada` | `components/keamanan/AkunPlatform.tsx:76` | TRUE |
+| `audit.aksi.assessment_session.ended_by_deadline` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `audit.aksi.feedback_question_set.published` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `orang.email.gagal.LAYANAN_TIDAK_TERSEDIA` | `components/aktivasi/FormKoreksiEmail.tsx:60` (built name) | MISLEADS: by message |
+| `sertifikat.cabut.ok` | `app/konfigurasi/sertifikat/page.tsx:154` | TRUE |
+| `pendataan.pratinjau.staf` | `app/pendataan/[pekerjaan]/page.tsx:174` | TRUE |
+| `aktifkan.kode_terkirim` | `components/aktifkan/MintaKode.tsx:143` | TRUE |
+| `pendataan.masalah.staf` | `lib/pendataan-kontrak.ts:331` | TRUE |
+| `config.struktur.tanpa_sekolah` | `app/konfigurasi/page.tsx:1012` | TRUE |
+| `kenaikan.tinjau.dari_tingkat` | `components/kenaikan/KenaikanKelas.tsx:166` | TRUE |
+| `aktivasi.ulang.pilih` | `components/aktivasi/KartuUlang.tsx:136` | TRUE |
+| `peran.galat.role_last_school_admin` | `lib/galat-kontrak.ts:478` (built name) | TRUE |
+| `kunci.tanpa_pin` | `components/sesi/LayarTerkunci.tsx:71` | TRUE |
+| `keamanan.gagal.TIDAK_ADA` | `components/keamanan/PemulihanPin.tsx:96` (built name) | TRUE |
+| `akun.semua.tombol` | `components/sesi/KeluarSemua.tsx:51` | TRUE |
+| `sertifikat.cabut.digantikan` | `app/konfigurasi/sertifikat/page.tsx:319` | TRUE |
+| `sertifikat.kelola.intro` | `app/konfigurasi/sertifikat/page.tsx:171` | TRUE |
+| `buka_kembali.terkirim` | `app/masuk/buka-kembali/page.tsx:41` | TRUE |
+| `aktivasi.galat.ditolak` | `components/aktivasi/hasil.ts:82` | TRUE |
+| `akun.foto.gagal` | `components/akun/FotoProfil.tsx:85` | IMPRECISE: also the fallback for a lost reply, where the change may have been saved |
+| `pendataan.selesai.arti` | `app/pendataan/[pekerjaan]/page.tsx:359` | TRUE |
+| `peran.perpanjang.arti` | `app/konfigurasi/page.tsx:2160` | TRUE |
+| `kenaikan.selesai.guru_kosong` | `components/kenaikan/KenaikanKelas.tsx:182` | TRUE |
+| `aktivasi.tunggu.tidak_cocok` | `components/aktivasi/FormAktivasi.tsx:298` | TRUE |
+| `pendataan.unggah.contoh_arti` | `components/pendataan/BacaDanPetakan.tsx:104` | TRUE |
+| `keamanan.permintaan.kosong` | `components/keamanan/AkunPlatform.tsx:123` | TRUE |
+| `pendataan.periksa.perbaiki` | `components/pendataan/PeriksaDaftar.tsx:112` | TRUE |
+| `sertifikat.ganti.gagal.cert_replacement_invalid` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
+| `staf.galat.staff_unknown` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
+| `config.pemeliharaan.pengumuman.kosong` | `app/konfigurasi/page.tsx:1729` | TRUE |
+| `akuntabilitas.hasil.pin_ditangguhkan` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `akun.tinggal.galat.account_already_closed` | `components/keamanan/AkunPlatform.tsx:35` | TRUE |
+| `config.pemeliharaan.pengumuman.arti` | `app/konfigurasi/page.tsx:1690` | TRUE |
+| `aktivasi.staf.ok.2` | `components/aktivasi/KartuJadiEmail.tsx:86` | TRUE |
+| `peran.galat.role_busy` | `lib/galat-kontrak.ts:478` (built name) | TRUE |
+| `kenaikan.kelas.kosong` | `components/kenaikan/KenaikanKelas.tsx:93` | TRUE |
+| `config.kesehatan.cek.client_readable_definer_views` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `config.pemeliharaan.kosong` | `app/konfigurasi/page.tsx:1680` | TRUE |
+| `config.kesehatan.cek.overloaded_client_rpcs` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `config.kesehatan.cek.public_buckets` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `akun.tinggal.galat.account_reopen_via_request` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `audit.aksi.feedback_threshold.published` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `pendataan.unggah.bentuk` | `components/pendataan/BacaDanPetakan.tsx:101` | TRUE |
+| `keamanan.akun.tutup_lewat_permintaan` | `components/keamanan/AkunPlatform.tsx:88` | TRUE |
+| `aktivasi.intro` | `app/aktivasi/page.tsx:120` | TRUE |
+| `perangkat.gagal` | `components/sesi/PilihPerangkat.tsx:61` | TRUE |
+| `sertifikat.ganti.gagal.cert_holder_deleted` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
+| `pendataan.masalah.lain` | `lib/pendataan-kontrak.ts:413` | TRUE |
+| `config.laporan.tanpa_kelas` | `app/konfigurasi/page.tsx:1870` | TRUE |
+| `config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak` | `app/konfigurasi/page.tsx:718` | TRUE |
+| `config.struktur.galat.bukan_sekolah` | `lib/struktur-kontrak.ts:272` | TRUE |
+| `staf.ubah.tambah_tidak` | `app/konfigurasi/staf/page.tsx:175` | TRUE |
+| `orang.email.gagal.AKUN_EMAIL_TIDAK_ADA` | `components/aktivasi/FormKoreksiEmail.tsx:60` (built name) | TRUE |
+| `akuntabilitas.hasil.pin_terkunci` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `staf.akhiri.peran_berakhir` | `app/konfigurasi/staf/page.tsx:272` | TRUE |
+| `kenaikan.selesai.tidak_terbaca` | `components/kenaikan/KenaikanKelas.tsx:139` | TRUE |
+| `config.struktur.tingkat_kosong` | `components/struktur/PanelStruktur.tsx:136` | TRUE |
+| `config.persiapan.murid.tanpa_kelas` | `app/konfigurasi/page.tsx:1046` | TRUE |
+| `config.pertama.arti` | `app/konfigurasi/page.tsx:2254` | TRUE |
+| `sertifikat.ganti.ok` | `app/konfigurasi/sertifikat/page.tsx:151` | TRUE |
+| `pendataan.masalah.nis_terpakai` | `lib/pendataan-kontrak.ts:337` | TRUE |
+| `sertifikat.ganti.gagal.layanan_tidak_tersedia` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
+| `staf.galat.staff_not_active` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
+| `keamanan.permintaan.cara_verifikasi_arti` | `components/keamanan/AkunPlatform.tsx:137` | TRUE |
+| `pendataan.peta.sub` | `components/pendataan/BacaDanPetakan.tsx:136` | TRUE |
+| `akun.tinggal.galat.account_failed` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | IMPRECISE: also the fallback for a lost reply, where the change may have been saved |
+| `pendataan.nama.gagal` | `app/pendataan/[pekerjaan]/page.tsx:292` | TRUE |
+| `kenaikan.akhir.expired` | `components/kenaikan/KenaikanKelas.tsx:396` | TRUE |
+| `sertifikat.ganti.gagal.cert_key_invalid` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
+| `audit.aksi.assessment_session.handed_in_by_teacher` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `keamanan.pin_baru` | `components/keamanan/PemulihanPin.tsx:79` | TRUE |
+| `pendataan.mungkin_ganda.tanpa` | `app/pendataan/[pekerjaan]/page.tsx:107` | TRUE |
+| `peran.perpanjang.sampai_baru` | `app/konfigurasi/page.tsx:2162` | TRUE |
+| `akun.pin.tersimpan` | `components/aktifkan/PinBaru.tsx:56` | TRUE |
+| `config.pemeliharaan.darurat.baris` | `app/konfigurasi/page.tsx:1550` | TRUE |
+| `orang.gagal.IDENTITY_NOT_FOUND` | `app/aktivasi/orang/page.tsx:182` (built name) | TRUE |
+| `orang.kosong` | `app/aktivasi/orang/page.tsx:128` | TRUE |
+| `sertifikat.kelola.intro.platform` | `app/konfigurasi/sertifikat/page.tsx:171` | TRUE |
+| `sertifikat.kelola.tidak_cocok` | `app/konfigurasi/sertifikat/page.tsx:278` | TRUE |
+| `audit.aksi.RELEASE_DISTRIBUTION_GRANTED` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `lupa.pin.ditangguhkan` | `components/aktifkan/jawaban.ts:195` | TRUE |
+| `aktifkan.kode.PIN_ALREADY_SET` | `components/aktifkan/jawaban.ts:184` | TRUE |
+| `kenaikan.langkah.keputusan` | `components/kenaikan/KenaikanKelas.tsx:328` | TRUE |
+| `config.kembali.akhir.expired` | `app/konfigurasi/page.tsx:1261` (built name) | TRUE |
+| `akun.tinggal.galat.account_not_suspended` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `audit.aksi.learning_assignment.ended` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `config.ketuntasan.belum` | `app/konfigurasi/page.tsx:1092` | TRUE |
+| `config.pindah.arti` | `app/konfigurasi/page.tsx:1151` | TRUE |
+| `orang.nama.ok` | `app/aktivasi/orang/page.tsx:86` (built name) | TRUE |
+| `config.pemeliharaan.umumkan` | `app/konfigurasi/page.tsx:1523` | TRUE |
+| `staf.ubah.konfirmasi_admin_lepas` | `app/konfigurasi/staf/page.tsx:229` | TRUE |
+| `staf.ubah.antrean` | `app/konfigurasi/staf/page.tsx:209` | TRUE |
+| `galat.maintenance_node_invalid` | `app/konfigurasi/page.tsx:1793` | TRUE |
+| `config.struktur.galat.gagal` | `lib/struktur-kontrak.ts:277` | IMPRECISE: also the fallback for a lost reply, where the change may have been saved |
+| `config.pemeliharaan.tanpa_akhir` | `app/konfigurasi/page.tsx:1568` | TRUE |
+| `kunci.berakhir` | `components/sesi/LayarTerkunci.tsx:81` | TRUE |
+| `aktifkan.kode.USERNAME_RESERVED` | `components/aktifkan/jawaban.ts:173` | TRUE |
+| `staf.ubah.konfirmasi_admin` | `app/konfigurasi/staf/page.tsx:229` | TRUE |
+| `orang.gagal.LAYANAN_TIDAK_TERSEDIA` | `app/aktivasi/orang/page.tsx:182` (built name) | IMPRECISE: also the fallback for a lost reply, where the change may have been saved |
+| `audit.aksi.staff.ended_at_school` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `akun.tinggal.galat.account_last_school_admin` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
+| `pendataan.staf.selesai` | `app/pendataan/[pekerjaan]/page.tsx:354` | TRUE |
+| `aktifkan.kode_salah` | `components/aktifkan/jawaban.ts:160` | TRUE |
+| `config.persiapan.guru` | `app/konfigurasi/page.tsx:1035` (built name) | TRUE |
+| `peran.galat.role_renew_not_live` | `lib/galat-kontrak.ts:478` (built name) | TRUE |
+| `keamanan.a.account.card_reissued` | `components/keamanan/CatatanKeamanan.tsx:22` (built name) | TRUE |
+| `galat.transfer_source_closed` | `app/konfigurasi/page.tsx:1977` | TRUE |
+| `akuntabilitas.hasil.pin_kosong` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `config.angkat.arti` | `app/konfigurasi/page.tsx:2238` | TRUE |
+| `pendataan.gagal.baris` | `app/pendataan/[pekerjaan]/page.tsx:388` | TRUE |
+| `orang.email.ok.belum` | `components/aktivasi/FormKoreksiEmail.tsx:59` | TRUE |
+| `orang.intro.platform` | `app/aktivasi/orang/page.tsx:99` | TRUE |
+| `keamanan.gagal.LAYANAN_TIDAK_TERSEDIA` | `components/keamanan/PemulihanPin.tsx:96` (built name) | TRUE |
+| `aktivasi.kelas.arti` | `components/aktivasi/FormAktivasi.tsx:226` | TRUE |
+| `config.kesehatan.cek.functions_without_search_path` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `staf.akhiri.ok` | `app/konfigurasi/staf/page.tsx:107` | TRUE |
+| `pendataan.nama.judul` | `components/pendataan/DaftarNama.tsx:30` | TRUE |
+| `pendataan.peta.sama` | `components/pendataan/BacaDanPetakan.tsx:161` | TRUE |
+| `keamanan.a.identity.recovery_suspended` | `components/keamanan/CatatanKeamanan.tsx:22` (built name) | TRUE |
+| `config.struktur.kelas_kosong` | `components/struktur/PanelStruktur.tsx:123` | TRUE |
+| `aktivasi.staf.gagal.LAYANAN_TIDAK_TERSEDIA` | `components/aktivasi/KartuJadiEmail.tsx:128` (built name) | MISLEADS: by message |
+| `orang.email.gagal.BELUM_MASUK` | `components/aktivasi/FormKoreksiEmail.tsx:60` (built name) | TRUE |
+| `config.ketuntasan.kosong` | `app/konfigurasi/page.tsx:1131` | TRUE |
+| `config.kesehatan.cek.tables_without_rls` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `aktivasi.ulang.tidak_ketemu` | `components/aktivasi/KartuJadiEmail.tsx:95` | TRUE |
+| `pindah.cari.kosong` | `app/konfigurasi/page.tsx:2060` | TRUE |
+| `akun.tinggal.ok` | `components/akun/MeninggalkanPintar.tsx:34` | TRUE |
+| `aktivasi.ulang.ya` | `components/aktivasi/KartuUlang.tsx:129` | TRUE |
+| `auth.card_failed` | `components/masuk/kartu.ts:96` | TRUE |
+| `keamanan.alasan_label` | `components/keamanan/PemulihanPin.tsx:85` | TRUE |
+| `lupa.pin.belum_aktif` | `components/aktifkan/jawaban.ts:196` | TRUE |
+| `aktifkan.sudah_selesai` | `components/aktifkan/WizardAktivasi.tsx:92` | TRUE |
+| `sertifikat.cetak.arti` | drawn nowhere found | TRUE |
+| `peran.galat.role_renew_until_invalid` | `lib/galat-kontrak.ts:478` (built name) | TRUE |
+| `peran.saya.berakhir_sendiri` | `components/peran/PeranSayaBerakhir.tsx:30` | TRUE |
+| `auth.link_p_exp` | `components/masuk/TukarTautan.tsx:71` | TRUE |
+| `config.kesehatan.cek.learner_rpcs_guarded_ok` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `staf.galat.staff_self` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
+| `pendataan.masalah.tempat_bentuk` | `lib/pendataan-kontrak.ts:322` | TRUE |
+| `config.label.person_new` | `app/konfigurasi/page.tsx:2294` | TRUE |
+| `audit.aksi.FINDING_ACKNOWLEDGED` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `audit.aksi.question_health.recomputed` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `audit.aksi.metric_catalogue.published` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `auth.aktifkan_tanya` | `components/masuk/LayarMasuk.tsx:464` | TRUE |
+| `config.kesehatan.cek.secdef_without_search_path` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `audit.aksi.account.closed_at_request` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `keamanan.catatan_kosong` | `components/keamanan/CatatanKeamanan.tsx:29` | TRUE |
+| `config.kesehatan.cek.anon_table_grants` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `config.peserta.tanpa_calon` | `app/konfigurasi/page.tsx:1312` | TRUE |
+| `masuk.sesi_berakhir` | `app/masuk/page.tsx:98` | TRUE |
+| `config.pindah.kosong` | `app/konfigurasi/page.tsx:1220` | TRUE |
+| `pendataan.unggah.kosong` | `components/pendataan/BacaDanPetakan.tsx:129` | TRUE |
+| `audit.aksi.enrollment.ended_with_reason` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `akuntabilitas.hasil.tautan_tidak_terdaftar` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `audit.aksi.learning_assignment.withdrawn` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `audit.aksi.scoring_policy.published` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `lupa.pin.terkunci` | `components/aktifkan/jawaban.ts:230` | TRUE |
+| `config.pemeliharaan.pengumuman.tarik.tanya` | `app/konfigurasi/page.tsx:1718` | TRUE |
+| `keamanan.intro` | `app/konfigurasi/keamanan/page.tsx:80` | TRUE |
+| `config.tempatkan.kosong` | `app/konfigurasi/page.tsx:1249` | TRUE |
+| `audit.aksi.LEARNING_RELEASE_MOVED` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `pendataan.kode.beku` | `app/pendataan/page.tsx:115` | TRUE |
+| `aktifkan.minta_sering` | `components/aktifkan/jawaban.ts:227` | TRUE |
+| `kenaikan.tahun.belum_ada` | `components/kenaikan/KenaikanKelas.tsx:206` | TRUE |
+| `staf.galat.role_until_invalid` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
+| `akun.semua.gagal` | `components/sesi/KeluarSemua.tsx:54` | TRUE |
+| `keamanan.a.identity.recovery_restored` | `components/keamanan/CatatanKeamanan.tsx:22` (built name) | TRUE |
+| `audit.aksi.identity.device_declared` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `peran.perpanjang.alasan_arti` | `app/konfigurasi/page.tsx:2172` | TRUE |
+| `config.kembali.kosong` | `app/konfigurasi/page.tsx:1288` | TRUE |
+| `config.kesehatan.cek.undeclared_anon_functions` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `config.kesehatan.cek.unclassified_client_rpcs` | `components/konfigurasi/KartuKesehatan.tsx:62` (built name) | IMPRECISE: listed under «Tidak sesuai harapan:» in the words of the expectation, so it can read as the finding |
+| `sertifikat.ganti.sama` | `components/sertifikat/FormTerbitUlang.tsx:89` | TRUE |
+| `config.tinjau_sertifikat.baris` | `app/konfigurasi/sertifikat/page.tsx:183` | TRUE |
+| `akuntabilitas.hasil.tautan_tidak_berlaku` | `lib/akuntabilitas-kontrak.ts:69` (built name) | TRUE |
+| `akuntabilitas.saring.tanpa_tanggal` | `app/konfigurasi/catatan-masuk/page.tsx:162` | TRUE |
+| `aktivasi.kelas.belum` | `components/aktivasi/LembarKartu.tsx:71` | TRUE |
+| `peran.perpanjang.sendiri` | `app/konfigurasi/page.tsx:2160` | TRUE |
+| `audit.aksi.evaluator.revoke` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `pendataan.kode.tersimpan` | `app/pendataan/page.tsx:127` | TRUE |
+| `audit.aksi.CERTIFICATE_TEMPLATE_SAVED` | `lib/jejak-audit.ts:19` (built name) | TRUE |
+| `kenaikan.selesai.ok` | `components/kenaikan/KenaikanKelas.tsx:149` | TRUE |
+| `sertifikat.ganti.gagal.cert_not_issued` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
