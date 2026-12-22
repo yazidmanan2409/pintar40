@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Closure 4.1: maintenance words, intake errors that name the student, result bands and required questions (code reading) | READING | [CLOSURE-MAINTENANCE-INTAKE-BANDS.md](CLOSURE-MAINTENANCE-INTAKE-BANDS.md) |
 | 2026-12-22 | Closure 4.1: the smallest sound corrections to the report figures, after the owner's four lines (code reading, no code) | PROPOSAL | [CLOSURE-B-FIGURE-CORRECTIONS.md](CLOSURE-B-FIGURE-CORRECTIONS.md) |
 | 2026-12-22 | Closure 4.1: how every sitting ends; professional-learning acceptance criteria; figures mixing test versions (code reading) | READING | [CLOSURE-ENDINGS-AND-PL-CRITERIA.md](CLOSURE-ENDINGS-AND-PL-CRITERIA.md) |
 | 2026-12-22 | Closure 4.1, B12 to B14: how the report figures count, seven readings checked (code reading) | READING | [CLOSURE-B-FIGURES-READ.md](CLOSURE-B-FIGURES-READ.md) |
