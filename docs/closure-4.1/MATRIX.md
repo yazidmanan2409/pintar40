@@ -333,6 +333,31 @@ Entered by id in the corrections table above. **Approval to correct is not a pas
 - **Sweep findings:** corrected without asking only where they are genuine breaches of Design Grammar Version 1.
 - **The owner’s closing words:** «Complete the 74-page check and the outstanding requirements reconciliation. No unapproved additions, and no relaxation of the closure verification directive. Submit evidence rather than assurances.»
 
+## C-53 against the existing refusal rules (owner’s line 24; code read, nothing walked)
+
+| Rule | Where it is | Failed check (W-05) | Refused because things changed (W-06) |
+|---|---|---|---|
+| A refusal at press time is shown by name, with the cause that applies (C-12, DAISY-18) | AR-79 plan AR-E | met: the press decides and names the cause | met: the cause is named |
+| A button follows the real rule; the state and the press-time refusal agree | Design Rules v1 working draft; AR-E journey assertion | **can disagree:** with a failed read the button is drawn open and may then be refused | met after the press |
+| A disabled button has its reason beside it, or stays enabled and explains on press | the shared component’s rule (`AlasanNonaktif`) | met: it stays enabled and explains | met |
+| Say what happened, then what changed, then one next step | Design Rules v1 working draft, «Recovery» | — | met on the move button (the one line read); other buttons not checked |
+| A refusal never clears what was typed | AR-79 plan AR-F | not checked here | not checked here |
+
+**Finding:** by reading, C-53 lacks the two agreed words of 7 Dec (`kemampuan.gagal`, `kemampuan.berubah`); no approved rule found requires them. The one gap against a rule is the failed read, where the button and the press can disagree. Checked on the move button only. Related: C-54, a greyed move target with no reason, would break the disabled-button rule if a user can reach it.
+
+## Deferred AI capabilities (C-46 to C-48), one by one (owner, 22 Dec)
+
+| # | Capability (ruling) | State | Does a screen or document present it as available? (code read, main `35fac7b16`) |
+|---|---|---|---|
+| 1 | A school chooses its AI from qualified options, with price, before activation (40) | deferred | no screen found |
+| 2 | A paid add-on activated per school, with allowance and validity (38, 39) | deferred: database only | no activation or purchase screen. Four refusal lines speak of a school’s allowance or activation; `galat.ai_hak_berakhir` says the school’s administrator can ask an Admin PINTAR, who has no screen for it |
+| 3 | Sample prompts inside PINTAR (41) | deferred | not in the product; the teacher guide `docs/onboarding/PANDUAN-AI-SENDIRI.md` holds them and no page links to it |
+| 4 | The outside AI used is recorded (41) | deferred | no screen found |
+| 5 | A warning about learner data for outside AI (41) | **to be built now** | only in the guide; the product’s own AI form and reviewer notes carry their own warnings |
+
+The AI draft button shows only where a provider option is marked qualified and the school is entitled; none is qualified. Not checked: the public website draft and handbook material outside main.
+
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.
