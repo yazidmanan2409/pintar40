@@ -209,3 +209,49 @@ Callers were found by grepping `src/` and `scripts/` for each handler's path and
 | S4 | `/belajar/[tugas]/pemetaan`, `/belajar/asesmen/[penugasan]` | the held page itself, primary-school words (Daisy S4-K1: two registers on one page) | `tangkapan/a10b84ae/s4k1-held/` |
 
 World: `audit/dunia/fiksasi/s4-ditahan-sd.sql`. Not yet walked: a held Uji Penguasaan.
+
+---
+
+# S4 refreshed against main 08f36e34 (S3b merged), 22 Dec
+
+Routes: the 115 on main (74 pages, 41 handlers) are exactly the 115 above; none new, none gone. Read from source, not walked, except where «walked» is said. S4 = the plan of record's final sweep: its own pages, the exemptions left, the shared pieces, the items carried to it.
+
+## A. S4's own pages
+
+| Route | Figures drawn | Keys | States | Audience |
+|---|---|---|---|---|
+| `/akun` | the wait before the card can be sent again (a duration) | `akun.judul`, `akun.intro`, `akun.tinggal.intro_murid`, `akun.perangkat.{judul,ubah,SHARED,PERSONAL}`; card (AkunSaya): `akun.{kartu_judul,kartu_arti,kirim,mengirim,terkirim,belum,coba_dalam,coba_nanti,gagal_muat}`, `aktifkan.memuat`, `auth.card_rujukan`; photo (FotoProfil): `akun.foto.{judul,arti,alt,naik,hapus,dihapus,ok,gagal,besar,batas,jenis}`; leaving (MeninggalkanPintar): `akun.tinggal.{judul,arti,ok,lewat_sekolah,fakta.*,galat.*}`, `tombol.memproses`; everywhere-sign-out: `akun.semua.{judul,arti,tombol,yakin,ya,batal,gagal}`; refusals `evaluasi.akun_tidak_ada`, `auth.not_yet` | evaluation session (refusal) · no person (refusal) · computer SHARED / PERSONAL / unanswered (section absent) · card: not yet, send, sending, sent, cooling down, load failed · photo: none / has one / upload ok, too big, wrong type, failed / removed · leaving: may ask (six facts) / has enrolment (three facts, via school) · open request list · result ok / refused · sign-out-everywhere confirm and failure | LEARNER (no staff role): learner words, no card, no photo. STAFF: staff words, card and photo, shell by working context (pengajar, pimpinan, pendataan, learner). |
+| `/lapor` | the error reference code (6 characters) when it came from a failure | `lapor.{eyebrow,judul,arti,murid,halaman,rujukan,lakukan,harapan,terjadi,hentikan,privasi,kirim}`, `galat.rujukan`, `tombol.mengirim`, screenshot `lapor.tangkapan{,.arti,.naik,.siap,.besar,.gagal}`, `bentuk.opsional` | from a page (history-back) / from none · staff form · non-staff: told to tell the teacher, no form · refused by a code / REPORT_FAILED with reference · screenshot uploading, ready, too big, failed | every signed-in role; form for STAFF only. L-31 sentence is `lapor.harapan` / PR-12, PR-15 (walk plan above). |
+| `/lapor/saya` | each report's date (in the school's zone) | `lapor.{eyebrow,saya.judul,saya.arti,saya.kosong,diterima,langkah,hentikan.singkat}`, status words (kunciStatusLaporan), page names (kataHalaman) | just sent (`?hasil=diterima`) · empty · list, newest first, with next step when written | the reporter only |
+| `/pemeliharaan` | times: since, estimated end, work collected by; class names | `pemeliharaan.{judul,sejak,kira,kira_belum,pesan,terkumpul,aman,langkah}`, `.darurat.{judul,judul_kelas,arti,arti_kelas,kelas_lain,aman,asesmen,langkah}`, `.menjelang.{judul,arti}`, `.tempat.{berlangsung,kelas,sekolah,arti}`, `.pita.{berlangsung,berjalan,menguasai,pukul,selesai_kira}`, `.kembali.{judul,arti,ditahan,tautan}`, `sesi.keluar`, `auth.foot` | signed out → /masuk · EMERGENCY (all / named classes, «other classes» note) · PLANNED stopped (estimate or none, message, collected) · before the window, a refused start (`?mulai=ditolak`) · PLANNED running, one place (class / school) · PLANNED running · over (with «a held sitting» line) | everyone signed in; ALL words are read in the LEARNER persona, staff included. |
+| `/evaluasi` | none | NO keys: the page is Indonesian only (`MASIH_ADA`, owner S4) | refused (not an evaluator) · persona list · persona session (banner) · «left the demonstration» · error | evaluator, outside production only |
+
+## B. S4's handlers (authorisation only; each caller's walk exercises the call)
+
+| Handler | Answers read in source |
+|---|---|
+| `POST /api/akun/foto` | 200 · 400 bad path · 401 signed out · 403 refused · 404 no file · 500 |
+| `GET /api/akun/kartu` | 200 card · 403 with a code |
+| `GET /api/assets/read-url` | 200 · 400 · 401 · 403 · 404 |
+| `POST /api/assets/upload-url` | 200 · 400 · 401 · 403 · 409 other place · 500 |
+| `/api/dev/[[...tool]]` | 404 unless `NODE_ENV=development` (there, GET `ping` only) |
+| `POST /api/evaluation/assume` | signed out → /masuk; not an evaluator or refused → back to the hub |
+| `POST /api/sesi/keluar-semua` | 200 |
+
+## C. Carried into S4 (not S4's own routes)
+
+| Item | Where | State / audience | Source |
+|---|---|---|---|
+| Held Pemetaan Awal: chapter page offers «Lanjutkan» | `/belajar/[tugas]` | held sitting, learner | walked (result below) |
+| S4-K1: «Gurumu…» above «…guru Anda» (`siklus.kartu.ditahan` has an SD form, `tolak.arti` has none) | `/belajar/[tugas]/{pemetaan,penguasaan}`, `/belajar/asesmen/[penugasan]`; a row on `tolak.arti` changes every SD refusal page | primary-school learner | Daisy, `lane-daisy-k1-prep` S4-KATA-CATATAN; walked |
+| Language exemption | `/evaluasi` (above). The other entry, the lesson page's `pelajaran.visual.pecahan`, is the lesson page's | every reader | `selftest/arc-lokal.test.ts` MASIH_ADA |
+| Old «Siswa» words on a professional-learning class: «Lihat murid yang belum mengumpulkan», `mengajar.kelas.intro` | `/mengajar/[kelas]`, `/langkah` | PD facilitator | walked at S3a |
+| Refused Siapkan row: title, origin, date and reason overlap at 1280 | `/mengajar/[kelas]/siapkan` | teacher | walked at S3a |
+| Result heading tight under the two pass conditions | `/belajar/[tugas]/hasil` | certifying result | walked at S3b |
+| Blocks 02 to 05 «S4 sweeps what remains (Konfigurasi, Studio)» (plan of record, D1 decision) | which pages: Bob / Pete to say; see the count below | | |
+
+Old section pattern still in source (`className="pin-sec"`, not proof each is a section to convert): aktivasi/orang, akun (page and four components), konfigurasi/{sertifikat,staf}, mengajar/[kelas]/{bukti,soal,ulang}, pendataan/[pekerjaan], five pimpinan pages, and components under aktivasi, keamanan, kesempatan, mengajar, menunggu, pendataan, umpanbalik, siklus. Old row links (`<Link className="pin-row">`): studio/page, studio/tinjau.
+
+## D. Not done here
+- The leader-surface check at the start of S4 (working agreement, 19 Dec): not run; it belongs to the start of the unit.
+- A held Uji Penguasaan; a refused «Mulai» press (waiting for Bob's candidate sha).
