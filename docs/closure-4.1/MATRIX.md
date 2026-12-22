@@ -1282,6 +1282,17 @@ Read by Pete line by line on 22 Dec. The school admin’s bounded view is AD1-09
 | BN-04 | A print refused only because of the working context says so and points to the chooser, and only when the report’s school is one of the person’s own | `docs/completion-4.1/B2-ARCHITECT-NOTES.md:41-47` | PRESENT as test `B2-A06` (statement in `selftest/manifest.json`; body not read); `src/app/laporan/cetak/actions.ts:53` | UNVERIFIED |
 | BN-05 | Before Z: the chapters a printed page shows and the count on its record are held to agree (B2-R-S1) | `docs/completion-4.1/B2-ARCHITECT-NOTES.md:232` | NOT ESTABLISHED: `B2-P06` holds the schools of the sittings, no statement found that holds the count of chapters | UNVERIFIED |
 
+### The team instructions (all 1,138 lines), the reviewer’s carried items (all 50 lines) and the status reports (six, all 1,000 lines)
+
+Read by Pete line by line on 22 Dec. The instructions and reports are the record of the work; owner decisions in them are the rulings rows, and register items X-1 to X-4, A3-R1 to R5 and A2B-R1 to R3 are stated by the ZR, ZO and TP rows and by the A3 tests. Operating arrangements for the team and production settings are not product requirements and are not entered.
+
+| Id | Requirement | Source | What main shows | Status |
+|---|---|---|---|---|
+| TI-01 | Before any production release: the rehearsal’s first finding about sittings from before the upgrade is fixed (REH-1) | `docs/completion-4.1/TEAM-INSTRUCTIONS.md:384`; `docs/coordination/reviews/sharon/CARRIED-ITEMS.md:48` | Proof incomplete; under review | UNVERIFIED |
+| TI-02 | A release note: existing email accounts meet the setup step at their next sign-in (REH-2) | `docs/completion-4.1/TEAM-INSTRUCTIONS.md:385` | NOT ESTABLISHED: no release note found | UNVERIFIED |
+| TI-03 | At the release-day count, certificates whose shown date would differ are counted, and above zero the owner chooses (REH-3) | `docs/completion-4.1/TEAM-INSTRUCTIONS.md:386`; `docs/coordination/reviews/sharon/CARRIED-ITEMS.md:48` | NOT ESTABLISHED: a release-day step, not run | UNVERIFIED |
+| TI-04 | A start that is offered is not refused for the material: the offer and the start apply one check (A3-F37-M1) | `docs/coordination/reviews/sharon/CARRIED-ITEMS.md:50` | PRESENT in part: the offer refuses a withdrawn release (`may_start_assessment` in `supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql`); the standalone quick case NOT ESTABLISHED | UNVERIFIED |
+
 ### Batch completion pages (15 pages, 3,098 lines)
 
 Read by Pete line by line on 22 Dec. Entered: what a page promised or left open that no row above states. What the plan or a ruling already gave is referenced, not entered twice: B0 (EP-01, OD-25); B1’s events and reader (OD-14, SR-20, SR-22, TP-02, AD1-09); B2 (OD-26, SR-23, SR-24, TP-08); the phone drawer (D-08); C1w (OD-22, OD-23); its correction passes (AD1-07, RU-04); C2w (SR-15, AD1-13, AD1-21, TP-25 to TP-27); suspension and anonymisation (AD1-02, AD1-04, AD1-05, RU-02); maintenance (SR-25, SR-33, AD1-12, AD1-16 to AD1-19, TP-19); recovery (SR-08, SR-09, SR-11, OD-02, OD-03, RU-06, RU-08); who approves another attempt (OD-16). One residual on the chosen-option figure is placed with the 4.5 statistics work, so it is not a row.
