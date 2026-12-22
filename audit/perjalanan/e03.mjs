@@ -219,7 +219,7 @@ try {
   await R.langkah({ aksi: "Pupil: the old card and PIN", harap: "refused", teramati: `${tua.jalur}: ${tua.kata.slice(0, 250)}`, cocok: tua.jalur === "/masuk", p: M });
   const muda = await kartuMasuk(kartuBaru, pinKartuBaru);
   await R.langkah({ aksi: "Pupil: the new card and PIN", harap: "in, on their own learning page (the earlier wrong tries do not hold the new card)", teramati: `${muda.jalur}: ${muda.kata.slice(0, 200)} ${(await teks(M)).slice(0, 200)}`, cocok: muda.jalur === "/belajar" });
-  await R.langkah({ oleh: "fixture", aksi: "Not walked here: the screen lock of a shared computer after five minutes and a wrong PIN on it", harap: "walked in j10 (L5) and ar-e3b; to be rerun on the final version", teramati: "not walked in this run" });
+  await R.langkah({ oleh: "fixture", aksi: "Not walked here: the screen lock of a shared computer after five minutes and a wrong PIN on it", harap: "walked in j10 (L5) on an older build; to be rerun on the final version", teramati: "not walked in this run" });
 } catch (e) {
   R.tulis(String(e.message ?? e).slice(0, 500));
   console.log("STOPPED:", e.message);
