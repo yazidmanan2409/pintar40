@@ -5,7 +5,6 @@
  * has is tried, as the school's admin and as the facilitator, and each is shown REFUSED; the learner pages are read in both languages.
  */
 import { randomBytes } from "node:crypto";
-import { writeFileSync } from "node:fs";
 import { t as kataHle, type HleEvent } from "../src/lib/hle";
 import { Checks, type SelfTest } from "./lib";
 import { lit, psql } from "./bob26.test";
@@ -34,12 +33,10 @@ export const s3bPesertaTests: SelfTest[] = [{
     const d0 = dunia(tag);
     if (!c.expect(typeof d0 !== "string", String(d0))) return c.verdict("");
     const d = d0 as Dunia;
-    const out: string[] = [];
     try {
       const p0 = pesertaUji(d, tag);
       if (!c.expect(typeof p0 !== "string", String(p0))) return c.verdict("");
       const p = p0 as PesertaUji;
-      out.push(`fixture ok: PD class ${p.pd}, assignment ${p.la}, pre ${p.pre}, post ${p.post}`);
       // the facilitator: the cycle's teacher is given the educator role at the participants' Kelas by the product's own grant_role, as the school's admin
       const pf = psql(`select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = 'siklus-guru@synthetic.pintar.test'`);
       const gb = psql(`begin; select selftest.as_user(${lit(ADMIN_SIKLUS.identitas)});
@@ -58,13 +55,10 @@ export const s3bPesertaTests: SelfTest[] = [{
         return /SESI=([0-9a-f-]{36})/.exec(o)?.[1] ?? `NONE: ${o.slice(0, 300)}`;
       };
       const pre = mulaiSesi(p.pre, true);
-      out.push(`pre-test sitting: ${pre}`);
       const post = mulaiSesi(p.post, false);
-      out.push(`post-test sitting (all wrong): ${post}`);
-      out.push(`results: ${psql(`select s.mode||' '||s.status||' '||coalesce((select r.mastery::text from public.assessment_results r where r.session_id=s.id),'-') from public.assessment_sessions s where s.id in (${lit(pre)}, ${lit(post)}) order by s.mode`).replace(/\n/g, " | ")}`);
       const adm = { email: ADMIN_SIKLUS.identitas }, fas = { email: "siklus-guru@synthetic.pintar.test" }, saya = { uid: p.uid };
       const jawab: Record<string, string> = {};
-      const catat = (kunci: string, v: string) => { jawab[kunci] = v; out.push(`${kunci} → ${v}`); };
+      const catat = (kunci: string, v: string) => { jawab[kunci] = v; };
       for (const [nama, siapa] of [["participant", saya], ["admin", adm], ["facilitator", fas]] as const) {
         catat(`${nama}: start_learning_session(post) again`, coba(siapa, `public.start_learning_session(${lit(p.post)})`));
         catat(`${nama}: minta_percobaan(post sitting)`, coba(siapa, `public.minta_percobaan(${lit(post)}, 'perlu mengulang')`));
@@ -78,7 +72,6 @@ export const s3bPesertaTests: SelfTest[] = [{
       catat("CONTROL facilitator: daftar_pengerjaan(academic class, pre aa)", coba(fas, `(select count(*) from public.daftar_pengerjaan(${lit(d.kelas)}, ${lit(d.pre)}))`));
       const diminta = psql(`select count(*) from public.attempt_requests where assessment_assignment_id = ${lit(p.post)}`);
       const sitting = psql(`select count(*) from public.assessment_sessions s where s.assessment_assignment_id = ${lit(p.post)}`);
-      out.push(`attempt requests held: ${diminta}; post-test sittings: ${sitting}`);
       c.expect(/POST_TEST FINALIZED 0\.0000/.test(psql(`select string_agg(s.mode||' '||s.status||' '||r.mastery::text, ' | ') from public.assessment_sessions s join public.assessment_results r on r.session_id = s.id where s.id = ${lit(post)}`)) && /^[0-9a-f-]{36}$/.test(pre) && /^[0-9a-f-]{36}$/.test(post),
         "the participant did not sit both tests through the product (pre-test, then a post-test finished with nothing right)");
       c.expect(/^REFUSED .*ATTEMPT_LIMIT_REACHED/.test(jawab["participant: start_learning_session(post) again"] ?? ""), `the participant's second try at the Uji Penguasaan was not refused for the attempt limit: ${jawab["participant: start_learning_session(post) again"]}`);
@@ -95,7 +88,7 @@ export const s3bPesertaTests: SelfTest[] = [{
       const asal = ctx.appUrl!;
       const P = { identitas: `s3b-guru-${tag}@synthetic.pintar.test`, password: `Sintetis-S3bGuru-${tag}!` };
       const k0 = await masuk(asal, P, "BELAJAR");
-      if (typeof k0 === "string") out.push(`sign-in: ${k0}`); else {
+      if (c.expect(typeof k0 !== "string", `the participant could not sign in, so no page was read: ${String(k0)}`)) {
         const k = k0 as Komputer;
         const bersih = (h: string) => tersusun(rapi(h)).replace(/<!-- -->/g, "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
         const ambil = async (path: string, en: boolean) => { k.kue.set("pintar-lang", en ? "en" : "id"); const r = await k.halaman(path); return { status: r.status, loc: r.headers.get("location") ?? "", h: await r.text() }; };
@@ -119,12 +112,10 @@ export const s3bPesertaTests: SelfTest[] = [{
               c.expect((utama.match(/data-syarat=/g) ?? []).length === 2 && /data-hitungan/.test(utama) && /data-pd-siapa/.test(utama), `/hasil [${loc}] lacks block 05's two conditions, the tally or the «who sees this» section`);
             }
             if ([`/belajar/${p.la}/lanjut`, `/belajar/${p.la}/hasil`, `/belajar/${p.la}/peta`].includes(path!)) c.expect(x.status === 200 && tu.length > 80, `${path} [${loc}] is not reached by a legitimate participant (${x.status})`);
-            out.push(`PAGE ${path} [${en ? "EN" : "ID"}] → ${x.status}${x.loc ? " → " + x.loc : ""} | MAIN: ${tu.slice(0, 1800)}`);
           }
         }
       }
     } finally {
-      writeFileSync("/tmp/claude-0/s/798789013534/scratchpad/s3b-u12.txt", out.join("\n") + "\n");
       bersihkan();
     }
     return c.verdict("a real participant (a Guru placed by enrol_for_professional_learning) sits the Pemetaan Awal and the Uji Penguasaan through the product, uses the one attempt, and every way to an extra attempt (start again, request, continue, end, list, decide) is refused for the participant, the school admin and the facilitator while the same facilitator is not refused on an academic class; the result, next-step and home pages read in the participant forms in ID and EN, without «tanyakan», murid or learner, with block 05, the tally and the «who sees this» section");

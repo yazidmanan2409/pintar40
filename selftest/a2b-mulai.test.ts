@@ -68,7 +68,7 @@ function baris(sql: string): { hasil: Record<string, string>; err: string } {
 /** One case of SP1, in its own rolled-back transaction: the start's answer as sqlstate:detail, or OK. */
 function kasus(d: ReturnType<typeof dunia>, k: string, jendela: string, tanam: boolean): string {
   const r = baris(`begin;
-${adhocSql(d.inst, "now() - interval '1 day'")}
+${adhocSql(d.asli, "now() - interval '1 day'")}
 ${jendela}
 ${tanam ? `select pg_temp_sp_tanam();` : ""}
 create function pg_temp.sp_coba() returns text language plpgsql as $c$
@@ -117,6 +117,22 @@ async function mulai(ctx: Context, cookie: string, aksi: string, penugasan: stri
   const r = await fetch(`${ctx.appUrl}${halaman}`, { method: "POST", body: fd, redirect: "manual", headers: { cookie, origin: ctx.appUrl! } });
   const ke = r.headers.get("location") ?? "";
   return ke ? decodeURIComponent(new URL(ke, "http://x").pathname + new URL(ke, "http://x").search) : `status ${r.status}`;
+}
+/** On a failure only: what the server answers this learner's start in the state the leg left (code, message, detail), asked
+ *  in a transaction that is rolled back. The test's own local server and synthetic data. */
+function sebabTolak(uid: string, aa: string): string {
+  const r = baris(`begin;
+${sebagai(uid)}
+set local role authenticated;
+do $c$ declare s text; m text; dt text; begin
+  perform public.start_learning_session(${lit(aa)});
+  perform set_config('sp2.sebab', 'no refusal: the start is admitted', true);
+exception when others then get stacked diagnostics s = returned_sqlstate, m = message_text, dt = pg_exception_detail;
+  perform set_config('sp2.sebab', concat('code ', s, ', message ', m, ', detail ', dt), true);
+end $c$;
+select 'sebab|' || current_setting('sp2.sebab');
+rollback;`);
+  return ` [the server, asked again as this learner: ${r.hasil.sebab ?? r.err}]`;
 }
 function bersihkan(): string {
   psql(`begin; set local session_replication_role = replica;
@@ -215,18 +231,18 @@ export const a2bMulaiDbTests: SelfTest[] = [
       const d = dunia();
       const lain = psql("select id from auth.users where email = 'alpha-siswa-1@synthetic.pintar.test'");
       if (!c.expect(/^[0-9a-f-]{36}$/.test(d.asli) && /^[0-9a-f-]{36}$/.test(lain), "the Siklus learner's Pemetaan Awal or Alpha's learner is missing")) return c.verdict("");
-      const tanpa = daftarKasus(d.inst, d.uid, lain, "");
-      const tempat = daftarKasus(d.inst, d.uid, lain, jendelaSql(d.inst, false, "-5 minutes"));
-      const t15s = daftarKasus(d.inst, d.uid, lain, jendelaSql(d.inst, false, "10 minutes"));
-      const t15p = daftarKasus(d.inst, d.uid, lain, jendelaSql(d.inst, true, "10 minutes"));
-      const belumBuka = daftarKasus(d.inst, d.uid, lain, jendelaSql(d.inst, false, "-5 minutes"), "now() + interval '1 day'");
+      const tanpa = daftarKasus(d.asli, d.uid, lain, "");
+      const tempat = daftarKasus(d.asli, d.uid, lain, jendelaSql(d.inst, false, "-5 minutes"));
+      const t15s = daftarKasus(d.asli, d.uid, lain, jendelaSql(d.inst, false, "10 minutes"));
+      const t15p = daftarKasus(d.asli, d.uid, lain, jendelaSql(d.inst, true, "10 minutes"));
+      const belumBuka = daftarKasus(d.asli, d.uid, lain, jendelaSql(d.inst, false, "-5 minutes"), "now() + interval '1 day'");
       c.expect(tanpa === "1:0", `the control: with no window the standalone row is the learner's and no other school's (learner:other ${tanpa})`);
       c.expect(tempat === "1:0", `inside a school window under way the row stays on the learner's list (Daisy: shown, its refusal on the orientation), never another school's: ${tempat}`);
       c.expect(t15s === "1:0" && t15p === "1:0", `at a school-wide and a platform-wide T−15 the row stays: school ${t15s}, platform ${t15p}`);
       c.expect(belumBuka === "0:0", `a refusal that is not maintenance still drops the row (not yet open, inside a window): ${belumBuka}`);
       // (3) a running sitting stays reachable through its own read while the window runs
       const r = baris(`begin;
-${adhocSql(d.inst, "now() - interval '1 day'")}
+${adhocSql(d.asli, "now() - interval '1 day'")}
 ${sebagai(d.uid)}
 select set_config('q12.s', public.start_learning_session(${lit(AA_ADHOC)})::text, true);
 ${jendelaSql(d.inst, false, "-5 minutes")}
@@ -250,20 +266,20 @@ rollback;`);
  *  row a maintenance refusal stops; its other refusals still drop it. A standalone copy of the class's Pemetaan Awal,
  *  its definition marked ad-hoc as a Uji Cepat's is (the journey fixture, rolled back). */
 const D_ADHOC = ID("d02"), AA_ADHOC = ID("c02");
-const adhocSql = (inst: string, buka: string) => `set local session_replication_role = replica;
+const adhocSql = (asli: string, buka: string) => `set local session_replication_role = replica;
 create temp table q12d on commit drop as select d.* from public.assessment_definitions d join public.assessment_assignments aa on aa.assessment_definition_id = d.id
- where aa.institution_id = ${lit(inst)} and d.mode = 'PRE_TEST' and aa.status = 'OPEN' order by aa.id limit 1;
+ where aa.id = ${lit(asli)};
 update q12d set id = ${lit(D_ADHOC)}, lineage_root_definition_id = ${lit(D_ADHOC)}, is_ad_hoc = true, title = title || ' (uji Q-12)';
 insert into public.assessment_definitions select * from q12d;
 create temp table q12a on commit drop as select aa.* from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id
- where aa.institution_id = ${lit(inst)} and d.mode = 'PRE_TEST' and aa.status = 'OPEN' order by aa.id limit 1;
+ where aa.id = ${lit(asli)};
 update q12a set id = ${lit(AA_ADHOC)}, learning_assignment_id = null, assessment_definition_id = ${lit(D_ADHOC)}, opens_at = ${buka};
 insert into public.assessment_assignments select * from q12a;
 set local session_replication_role = origin;`;
 const sebagai = (uid: string) => `select set_config('request.jwt.claims', json_build_object('sub', '${uid}', 'role', 'authenticated', 'session_id', md5('selftest-sesi:' || ('${uid}')::text)::uuid)::text, true);`;
-function daftarKasus(inst: string, murid: string, lain: string, jendela: string, buka = "now() - interval '1 day'"): string {
+function daftarKasus(asli: string, murid: string, lain: string, jendela: string, buka = "now() - interval '1 day'"): string {
   const r = baris(`begin;
-${adhocSql(inst, buka)}
+${adhocSql(asli, buka)}
 ${jendela}
 ${sebagai(murid)}
 select 'murid|' || count(*) from public.my_open_assessments() where assessment_assignment_id = ${lit(AA_ADHOC)};
@@ -312,7 +328,7 @@ export const a2bMulaiAppTests: SelfTest[] = [
       if (!c.expect(/^[0-9a-f-]{36}$/.test(d.asli), "the Siklus learner's Pemetaan Awal is missing")) return c.verdict("");
       const sesi = () => psql(`select count(*) from public.assessment_sessions where assessment_assignment_id in (${lit(AA_ADHOC)}, ${lit(AA_SIKLUS)})`);
       try {
-        psql(`begin; ${adhocSql(d.inst, "now() - interval '1 day'")} ${siklusSql(d.la, d.asli)} commit;`);
+        psql(`begin; ${adhocSql(d.asli, "now() - interval '1 day'")} ${siklusSql(d.la, d.asli)} commit;`);
         const cookie = await masuk(ctx);
         // each leg: the route's own form, its own way back (the cycle's, where J1.6 found the defect; the standalone's)
         const jalur = [
@@ -325,12 +341,13 @@ export const a2bMulaiAppTests: SelfTest[] = [
             psql(`begin; ${jendela} commit;`);
             return mulai(ctx, cookie, aksi!, j.aa, j.kembali, j.halaman);
           };
+          const sebab = (cocok: boolean) => (cocok ? "" : sebabTolak(d.uid, j.aa));
           const tempat = await kasusApp(jendelaSql(d.inst, false, "-5 minutes"));
-          c.expect(tempat === j.kembali, `${j.nama}: inside a school window «Mulai» must send the learner back to ${j.kembali} (R-A), never an error: ${tempat}`);
+          c.expect(tempat === j.kembali, `${j.nama}: inside a school window «Mulai» must send the learner back to ${j.kembali} (R-A), never an error: ${tempat}${sebab(tempat === j.kembali)}`);
           const t15p = await kasusApp(jendelaSql(d.inst, true, "10 minutes"));
-          c.expect(t15p === "/pemeliharaan?mulai=ditolak", `${j.nama}: at a platform-wide T−15 «Mulai» must send the learner to /pemeliharaan?mulai=ditolak (4.0): ${t15p}`);
+          c.expect(t15p === "/pemeliharaan?mulai=ditolak", `${j.nama}: at a platform-wide T−15 «Mulai» must send the learner to /pemeliharaan?mulai=ditolak (4.0): ${t15p}${sebab(t15p === "/pemeliharaan?mulai=ditolak")}`);
           const t15s = await kasusApp(jendelaSql(d.inst, false, "10 minutes"));
-          c.expect(t15s === j.kembali, `${j.nama}: at a school-wide T−15 «Mulai» must send the learner back to ${j.kembali} (R-A): ${t15s}`);
+          c.expect(t15s === j.kembali, `${j.nama}: at a school-wide T−15 «Mulai» must send the learner back to ${j.kembali} (R-A): ${t15s}${sebab(t15s === j.kembali)}`);
         }
         c.expect(sesi() === "0", `no sitting may be made by a refused start: ${sesi()}`);
       } finally {

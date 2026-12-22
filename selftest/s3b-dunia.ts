@@ -6,6 +6,8 @@
  *   - a professional-learning Bagian, Programme, Cohort and Kelas inserted as the bob43 test inserts them (learning_context on the department);
  *   - a PD course, release, module and lesson, and a learning assignment in the PD Kelas, activated as the release writer (as bob43 does);
  *   - the Guru enrolled by the school's admin through the product's own function.
+ * The Kelas is named «Kelas PD A1 …» so the callers' bersihkan() removes it with its assignments, sittings, memberships and role grants: a Kelas left
+ * behind held an OPEN Pemetaan Awal in the cycle's school that another test could pick up (A2B-SP2).
  */
 import { spawnSync } from "node:child_process";
 import { lit, psql } from "./bob26.test";
@@ -36,7 +38,7 @@ export function pesertaPd(d: Dunia, tag: string): PesertaPd {
       insert into public.org_nodes (institution_id, parent_id, kind, name, learning_context) values (v_i, v_fac, 'DEPARTMENT', 'Pengembangan S3b ${tag}', 'PROFESSIONAL_DEVELOPMENT') returning id into v_pb;
       insert into public.org_nodes (institution_id, parent_id, kind, name) values (v_i, v_pb, 'PROGRAMME', 'Reguler') returning id into v_pp;
       insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (v_i, v_pp, 'COHORT', 'Guru S3b ${tag}', v_per) returning id into v_pt;
-      insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (v_i, v_pt, 'CLASS', 'Kelas Guru S3b ${tag}', v_per) returning id into v_pk;
+      insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (v_i, v_pt, 'CLASS', 'Kelas PD A1 S3b ${tag}', v_per) returning id into v_pk;
       insert into public.courses (institution_id, subject, stage, grade_label, title, learning_context) values (v_i, 'Pengembangan', 'Guru', '-', 'Strategi S3b', 'PROFESSIONAL_DEVELOPMENT') returning id into v_c;
       insert into public.plp_releases (institution_id, course_id, version_label) values (v_i, v_c, '1.0.0') returning id into v_rel;
       insert into public.modules (course_id, institution_id, ordinal, title) values (v_c, v_i, 1, 'Bab 1 S3b') returning id into v_m;
@@ -98,7 +100,7 @@ export function pesertaUji(d: Dunia, tag: string): PesertaUji | string {
       insert into public.org_nodes (institution_id, parent_id, kind, name, learning_context) values (v_i, v_fac, 'DEPARTMENT', 'Pengembangan S3b ${tag}', 'PROFESSIONAL_DEVELOPMENT') returning id into v_pb;
       insert into public.org_nodes (institution_id, parent_id, kind, name) values (v_i, v_pb, 'PROGRAMME', 'Reguler') returning id into v_pp;
       insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (v_i, v_pp, 'COHORT', 'Guru S3b ${tag}', v_per) returning id into v_pt;
-      insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (v_i, v_pt, 'CLASS', 'Kelas Guru S3b ${tag}', v_per) returning id into v_pk;
+      insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id) values (v_i, v_pt, 'CLASS', 'Kelas PD A1 S3b ${tag}', v_per) returning id into v_pk;
       -- the content: the cycle's chapter, written again as a professional-learning course (the authoring is the author's, as the seed has it)
       insert into public.courses (institution_id, subject, stage, grade_label, title, learning_context, author_person_id)
       values (v_i, 'Pengembangan', 'Guru', '-', 'Strategi S3b ${tag}', 'PROFESSIONAL_DEVELOPMENT', p_guru) returning id into v_c;
