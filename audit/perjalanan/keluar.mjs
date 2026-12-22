@@ -97,7 +97,7 @@ const layar = () => page.evaluate(() => { const rapi = (t) => (t ?? "").replace(
     dipilih: [...m.querySelectorAll(".pin-op[aria-pressed=true] .pin-k")].map((e) => e.textContent).join(""),
     pesan: [...m.querySelectorAll("[role=status], [role=alert], .pin-pending, .pin-luring, [data-tenggat-lewat], [data-dijawab]")].map((e) => rapi(e.textContent)).filter((t, i, a) => t && a.indexOf(t) === i),
     teks: rapi(m.textContent).slice(0, 320), geser: document.documentElement.scrollWidth > window.innerWidth }; });
-const daftarSoal = async () => { const t = page.getByRole("button", { name: DAFTAR }).first(); if (!(await t.count())) return null;
+const daftarSoal = async () => { const t = page.getByRole("button", { name: DAFTAR }).first(); if (!(await t.count()) || !(await t.isEnabled())) return null;   // a locked player (time up) opens no list
   if (!(await page.locator("ol.pin-daftar").count())) { await t.click(); await page.waitForTimeout(400); }
   const d = await page.evaluate(() => [...document.querySelectorAll("ol.pin-daftar button")].map((b) => b.getAttribute("aria-label")));
   if (await page.locator("ol.pin-daftar").count()) { await t.click(); await page.waitForTimeout(300); } return d; };
