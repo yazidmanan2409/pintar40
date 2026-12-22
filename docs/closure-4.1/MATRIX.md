@@ -1118,7 +1118,7 @@ Its findings L-1 to L-160 are in `LEDGER-TABLE.md`. Entered here: what the plan 
 | AR-11 | Every form field left empty or out of range gets PINTAR’s own announced line, which survives a scroll | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:165` | NOT ESTABLISHED app-wide; four of its approved lines are not in the product (W-01 to W-06 list) | UNVERIFIED |
 | AR-12 | Each changed screen passes a screen reader, with captures at 320, 390 and 1280 | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:187-191` | NOT ESTABLISHED: a screen-reader pass on the final version is owed | UNVERIFIED |
 
-### Unit specifications S2b, S3a, S3b, S4, D2 (512 lines)
+### Unit specifications S2b, S3a, S3b, S4, D2, and the step maps of S2a, H1, W1, K1
 
 Entered: what a specification promises that no S2b, S3a, S3b, S4 or D2 row states. Every test id they name is in `selftest/manifest.json`, except the three annotation scans (`S2B-K01`, `S3A-K01`, `S3B-K01`), which the earlier scan `D1-A01`, `D1-A02` covers, and `S3A-U06`, asserted inside `selftest/s3a-kelas.test.ts`. Items the specifications put after 4.1 are not requirements of 4.1 and are not entered.
 
@@ -1131,6 +1131,9 @@ Entered: what a specification promises that no S2b, S3a, S3b, S4 or D2 row state
 | US-05 | Six routes are walked once on the S4 candidate before the freeze (the e-mail link, sign-out, the ID card page, professional learning for leaders, the report page as a learner, the wizard’s account card) | `S4-UNIT-SPEC.md` (branch `claude/gracious-lamport-0m1qjr`) §E, the acceptance line | NOT ESTABLISHED: S4 is not built | UNVERIFIED |
 | US-06 | The last unit’s wording part changes words, one line and tests only: no calculation, metric, threshold, query or new figure, no migration, no new dependency | `S4-UNIT-SPEC.md` (branch `claude/gracious-lamport-0m1qjr`) §G acceptance 3, «Leader surface», «Before the freeze» | NOT ESTABLISHED: S4 is not built | UNVERIFIED |
 | US-07 | On the teacher’s evidence page no text speaks of a phase or of formal «Capaian Pembelajaran» attainment | `S4-UNIT-SPEC.md` (branch `claude/gracious-lamport-0m1qjr`) §H, «Heading closed» | NOT ESTABLISHED: a search of that page’s keys finds neither word; the drawn page was not read | UNVERIFIED |
+| US-08 | A refused form restores only fields declared eligible; the default is not eligible. Confirmations, passwords and codes, recovery identifiers, files and buttons are never restored; an unclassified field fails a test | `docs/post-4.1/s2a/S2A-STEP0-ANSWERS.md` (branch `ar79/s2a-records`), «Superseding item 3» | PRESENT `src/lib/isian.ts:46`; tests `S2A-B01`, `S2A-B02` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| US-09 | No redirect carries text a person typed | `docs/post-4.1/s2a/S2A-STEP0-ANSWERS.md` (branch `ar79/s2a-records`), «Sharon’s rulings» (ii) | PRESENT for Konfigurasi as tests `S2A-K01`, `S2A-K02` (statement in `selftest/manifest.json`; body not read); other areas NOT ESTABLISHED | UNVERIFIED |
+| US-10 | A learner is addressed as a primary-school learner only when every safeguard holds; any doubt or failed read gives «Anda»; only the learner’s own words vary, never a public or official one | `docs/post-4.1/k1/K1-STEP0-MAP.md` §12, §13 (branch `ar79/k1-records`) | PRESENT as tests `K1-T01` to `K1-T03`, `K1-G01`, `K1-G02` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 
 ### Two approved designs that were built from (A3 recovery, C3w-1 drafting)
 
@@ -1264,7 +1267,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | Pete | 22 Dec | ~~in part; findings traced by helpers~~ read in full; every id has a line in `LEDGER-TABLE.md` (170), which the checker compares with the ledger. Where a line stands rests on the re-reading’s lists, not on a new look |
 | `docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236` | 131 | Pete | 22 Dec | read in full; the comparison itself is the words owner’s, not repeated |
 | Unit specifications S2b (`claude/s2b-spec`), S3a (`claude/s3a-spec`), S3b (`claude/s3b-spec`), S4 (`claude/gracious-lamport-0m1qjr`), D2 (`claude/d2-spec`) | 512 | Pete | 22 Dec | US-01 to US-07, and the unit rows above |
-| S2a, H1, W1, K1: no specification found; step maps, decisions and build records on `ar79/s2a-records`, `ar79/h1-records`, `ar79/w1-records`, `ar79/k1-records`, `ar79/fgh-prep` | — | — | — | not yet read |
+| S2a, H1, W1, K1: no specification found; step maps, decisions and build records on `ar79/s2a-records`, `ar79/h1-records`, `ar79/w1-records`, `ar79/k1-records`, `ar79/fgh-prep` | 1100 (about) | Pete | 22 Dec | the maps and records named read; US-08 to US-10. The rest restates ledger findings (`LEDGER-TABLE.md`); `W1-SITE-TABLE`, `W1-HUNKS` and the generated lists are working data, not opened |
 | Closure directive (`claude/quirky-meitner-a04smj` at `591bc3e6d`) | — | Pete | 22 Dec | its 183 items are the verification sheet |
 | Design Rules Version 1, README and block pages 02 to 05 | 288 | Pete | 22 Dec | on `claude/design-v1-status` |
 | Design Rules Version 1, block pages 00 and 01 | 84 | — | — | in part |
