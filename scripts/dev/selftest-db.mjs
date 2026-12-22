@@ -8,10 +8,15 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { periksaLain, periksaBaris, bacaFloorLain } from "./floor-lain.mjs";
+import { kalimatVoid, periksaAwal } from "./periksa-awal.mjs";
 
 const repo = resolve(new URL("../..", import.meta.url).pathname);
 const url = process.env.SUPABASE_DB_URL;
-if (!url) { process.stderr.write("selftest:db: SUPABASE_DB_URL is not set\n"); process.exit(1); }
+// the pre-run check, before the first statement (scripts/dev/periksa-awal.mjs)
+{
+  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl: url });
+  if (salah.length) { process.stderr.write(`${kalimatVoid(salah).join("\n")}\n`); process.exit(3); }
+}
 const psql = (args) => spawnSync("psql", ["-v", "ON_ERROR_STOP=1", ...args, url], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 64 << 20 });
 const SUITES = "select * from selftest.run_fable01() union all select * from selftest.run_fable02() union all select * from selftest.run_fable03() union all select * from selftest.run_fable04() union all select * from selftest.run_fable05() union all select * from selftest.run_quick_canonical() union all select * from selftest.run_evaluation() union all select * from selftest.run_fable06() union all select * from selftest.run_fable07()";
 
