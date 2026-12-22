@@ -1034,6 +1034,13 @@ Z-UX’s lines, entered word for word; «I» is Z-UX.
 | ZU-12 | E03 record: screen lock «walked in j10 and ar-e3b» | j10 reached it on `73ead4a3`, an older build; ar-e3b did not walk it at all | the lock on the current build. Struck through in the record, `76e828fac` | UNVERIFIED |
 | ENV-01 | General, for every row and capture in this record | everything seen so far was seen in Chromium only | no Safari and no screen reader was ever run | UNVERIFIED |
 
+## For the after-4.1 list (given by the Chief Architect, 22 Dec)
+
+Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5098`). These two have none yet.
+
+- A reset for PIN recovery asks no second question first.
+- A quality note already reviewed is raised again when the release is locked, and has to be reviewed a second time before publishing (Z-UX, `be317fb42` on `claude/audit-79-world`).
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.
