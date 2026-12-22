@@ -9,7 +9,7 @@ Unit @ sha: **S2b build @ 66bb8022165200e7580e379a49c5a609100547b0**, base 1174b
 - Guarded paths (supabase, .github, .claude, CLAUDE.md, scripts/guard, .githooks): none touched. `preflight:rpc` not re-run by me; the builder's reading stands in the PR.
 
 ## Findings of the earlier heads, all closed at this head
-J2, J3, Q1, Q2, the existence-probe fix, J4 (Z-D6-01 restated for Bagian), J5 (one authority, src/lib/peserta-kelas.ts, used by both leader evidence reads and the class report), J6 (class headcount removed from the leader's view, with Bob's ruling). Read in source at this head and confirmed by the tests above.
+J2, J3, Q1, Q2, the existence-probe fix, J4 (Z-D6-01 restated for Bagian), J5 (one authority, src/lib/peserta-kelas.ts, used by both leader evidence reads and the class report), ~~J6 (class headcount removed from the leader's view, with Bob's ruling)~~ J6 (**withdrawn 22 Dec**: only the participants card was removed; the class report's population line and the leaders' grid note still show a class's headcount. FAIL). Read in source at this head and confirmed by the tests above.
 
 ## Classified, not blocking
 - **LATER:** about 19 route tests fetch pages under routes that stream a loading shell and read the text without the shell-resolving helper (`tersusun`). Not walked file by file; many may check only status or redirects. A post-4.1 sweep, with one refusal-of-weakness test: a route test must resolve the stream before comparing.

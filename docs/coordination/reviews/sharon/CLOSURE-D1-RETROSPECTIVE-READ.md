@@ -13,14 +13,16 @@ The draft's own rule: a safeguard that is implemented **and** has been seen to f
 | 1 | OUTSTANDING | S2 refuses a red merge; the lesson (run the checks on a documents change) is a rule only |
 | 12 | OUTSTANDING | S6 covers withheld figures, one rule of the kind the row describes |
 | 17 | OUTSTANDING | S8 (`S3A-U15`) has a fixed list of the classes S3a removed; a later removal is not caught |
-| 18 | VERIFIED, narrowed | say «on the pages these two tests open»: `S3A-U13` opens three teacher pages and, on two, holds only its own sentences |
+| 18 | ~~VERIFIED, narrowed~~ NOT VERIFIED BY ME | say «on the pages these two tests open»: `S3A-U13` opens three teacher pages and, on two, holds only its own sentences |
 | 21 | OUTSTANDING | same fixed list as row 17: a row replaced later is not caught |
-| 33 | VERIFIED if the row names the setting | S1 refuses only the settings in its list |
+| 33 | ~~VERIFIED if the row names the setting~~ NOT VERIFIED BY ME | S1 refuses only the settings in its list |
 | 58 | OUTSTANDING | S1 refuses a missing setting; nothing refuses a known red accepted as normal |
-| 60 | VERIFIED | |
-| 64 | VERIFIED | the upgrade-path step compares every applied migration byte for byte |
-| 65 | VERIFIED, narrowed | state what the test checks: a new function removes the default public grant |
+| 60 | ~~VERIFIED~~ NOT VERIFIED BY ME | I have not seen it fail |
+| 64 | ~~VERIFIED~~ NOT VERIFIED BY ME | the upgrade-path step compares every applied migration byte for byte |
+| 65 | ~~VERIFIED, narrowed~~ NOT VERIFIED BY ME | state what the test checks: a new function removes the default public grant |
 | L2 (section 6) | OUTSTANDING | the lesson is wider than what `F06-S01` checks |
+
+**Withdrawn 22 Dec, 19:45Z.** I had seen none of rows 18, 33, 60, 64 and 65 fail: I read the test or the CI step and relied on the draft's own «seen to fail» notes. Row 33 rests on a fault only the builder made. Each counts again only when I have seen it fail, on a run that happens anyway.
 
 ## Causes
 - Rows 22 and 27: write «unexplained», not «genuine». A failure nobody has explained has no known cause, and «timing race» is a guess until reproduced.
