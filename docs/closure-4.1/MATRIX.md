@@ -339,8 +339,8 @@ In S4, 4: `pendataan/page.tsx`:130 (L-88b: the bubble goes); `lapor/page.tsx`:64
 | Right by reading, nothing holds it: UNVERIFIED | ~~9~~ 10 (L-14: the chapter left out of the count) |
 | The product does not do it | ~~15~~ 13 (L-14 and L-59 are built as ruled, above) |
 | Cannot be told by reading: UNVERIFIED | 7 |
-| Not claimed closed (accepted exception, the last unit S4, placed in 4.5, ruled or withdrawn) | 36 |
-| **Total** | **131** |
+| Not claimed closed (accepted exception, the last unit S4, placed in 4.5, ruled or withdrawn) | ~~36~~ 37 (by id in `LEDGER-TABLE.md`; PT-10) |
+| **Total** | ~~**131**~~ **132** |
 
 **Right by reading, nothing holds it**
 
@@ -651,6 +651,7 @@ Looked for in what was written and read; no new run.
 | PT-07 | Retrospective: the subjects of all 625 commits read | 24 of the lines were cut at 170 characters | those 24 subjects in full | UNVERIFIED |
 | PT-08 | Retrospective row 71: the runner watch red for use in 34 runs, for waste in 5 | 3 of the 39 logs read; the split is inferred from dates and the 2 Dec directive | the other 36 logs | UNVERIFIED |
 | PT-09 | Retrospective row 18: lesson VERIFIED | a planted fault is recorded for `S3B-U12`; no record found that `S3A-U13` was seen to fail | that record, or the lesson holds for `S3B-U12`’s page only | UNVERIFIED |
+| PT-10 | The re-reading of 22 Dec: «not claimed closed» 36, of 131 findings | no list stood behind the count; by id the group is 37 and the findings re-read are 132. Seven findings the reviewer’s point F led to had no line under their own number | which one the count missed | UNVERIFIED |
 
 ## Requirements found by reading the approved sources line by line (from 22 Dec)
 
@@ -1019,7 +1020,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/batches/c3w-1-layar/CATATAN.txt` | — | «not a requirement source» | — | a record |
 | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | Pete | 22 Dec | ~~in part; December decisions traced by a helper~~ 23 rows, PoR-01 to PoR-23 |
 | `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | — | — | in part; criteria traced by a helper |
-| `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | — | — | in part; findings traced by helpers |
+| `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | Pete | 22 Dec | ~~in part; findings traced by helpers~~ read in full; every id has a line in `LEDGER-TABLE.md` (170), which the checker compares with the ledger. Where a line stands rests on the re-reading’s lists, not on a new look |
 | Unit specifications S2a, S2b, S3a, S3b, S4, D2, H1, W1, K1 | — | — | — | in part |
 | Closure directive (`claude/quirky-meitner-a04smj` at `591bc3e6d`) | — | Pete | 22 Dec | its 183 items are the verification sheet |
 | Design Rules Version 1, README and block pages 02 to 05 | 288 | Pete | 22 Dec | on `claude/design-v1-status` |

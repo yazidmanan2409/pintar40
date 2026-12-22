@@ -21,12 +21,16 @@ function dunia(ubah = () => {}) {
     record: [...BUTIR, "C-01"].map(catat),
     matrix: [["C-01", "a correction", "VERIFIED PASS"]],
     sumber: [["a source.md", "10", "a reader", "22 Dec"]],
+    temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
+    garis: [["L-1", "held", "a test"], ["L-2", "held", "a test"], ["L-3", "held", "a test"], ["P-151-1", "held", "a test"]],
   };
   ubah(d);
   return {
     sheet: tabel(["Id", "Checked", "Method", "Run", "Reuse", "Status"], d.sheet),
     record: tabel(KEPALA, d.record),
     matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : ""),
+    ledger: d.temuan.join("\n"),
+    garis: d.garis ? tabel(["Finding", "Where it stands", "What holds it, or the decision"], d.garis) : "",
   };
 }
 const baris = (rows, id) => rows.find((r) => r[0] === id);
@@ -95,15 +99,15 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix })) if (v !== undefined) writeFileSync(join(dir, k), v);
-    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md")], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
   // the reuse condition is asked of git, and what git cannot answer (this sha does not exist) does not hold
   assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture 1 (E4)"; })), 1);
   assert.equal(jalan(null), 2);
-  assert.equal(jalan({ sheet: "no table here", record: "", matrix: "" }), 2);
+  assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "" }), 2);
 });
 test("a database change numbered ten or above is read", () => {
   assert.ok(jenis(dunia((d) => { d.matrix.push(["DB-10-B", "a tenth change", "UNVERIFIED"]); })).includes("not-final"));
@@ -122,4 +126,17 @@ test("a record listed as no requirement source needs no reader; any other wordin
   assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["a note.md", "20", "«not a requirement source»", "—"]); })), []);
   assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["another.md", "20", "~~«not a requirement source»~~ —", "—"]); })), ["source-open"]);
   assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["another.md", "20", "not read", "—"]); })), ["source-open"]);
+});
+test("a ledger finding with no line of its own is refused, whichever way the ledger writes it", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.temuan.push("### P-API-1"); })), ["ledger-missing"], "a heading that is the id alone");
+  for (const id of ["L-1", "L-2", "L-3", "P-151-1"])
+    assert.deepEqual(jenis(dunia((d) => { d.garis = d.garis.filter((r) => r[0] !== id); })), ["ledger-missing"], id);
+});
+test("a ledger line that says nothing is refused; a struck entry says nothing", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.garis[0][1] = ""; })), ["ledger-empty"]);
+  assert.deepEqual(jenis(dunia((d) => { d.garis[0][2] = "~~a test~~ —"; })), ["ledger-empty"]);
+});
+test("no table of ledger findings, or no ledger, is refused", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.garis = null; })), ["ledger-table"]);
+  assert.deepEqual(jenis(dunia((d) => { d.temuan = []; })), ["ledger-table"]);
 });

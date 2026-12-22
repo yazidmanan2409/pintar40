@@ -4,8 +4,9 @@
  * Reads VERIFICATION-SHEET.md (the directive's items), MATRIX.md (requirements and corrections) and RECORD.md (one
  * ten-field record per id). Writes nothing. What it cannot read, it refuses.
  * MATRIX.md also lists the approved sources; one not read in full by a named reader, with a date, refuses.
+ * LEDGER-TABLE.md gives every finding of the audit ledger one line; a finding without one refuses.
  *
- *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--all]
+ *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--ledger <file>] [--all]
  *   exit 0 complete · 1 refused · 2 could not read
  *
  * It checks that the record is filled in and consistent. It cannot tell whether what is written is true.
@@ -59,7 +60,11 @@ function kumpul(teks) {
 /** reusable observed evidence, and the condition under which it still holds; expectations and plans are not evidence */
 export const PAKAI_ULANG = ["E2", "E3", "E4"];
 
-export function periksa({ sheet, record, matrix, sha, reuse }) {
+/** a finding's id where the ledger opens one: a table row, or a heading (struck or not) */
+const TEMUAN = /(?:\| |^### (?:~~)?)(L-\d+|P-\d+-\d+|P-API-\d+|T-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?: \([^|\n]*?\))?(?= \|| ·| \(|~~|$)/gm;
+export const temuanLedger = (teks) => [...new Set([...teks.matchAll(TEMUAN)].map((m) => m[1]))];
+
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const S = kumpul(sheet), M = kumpul(matrix);
@@ -82,6 +87,19 @@ export function periksa({ sheet, record, matrix, sha, reuse }) {
     // a record that states no requirement (the Chief Architect, 22 Dec) is listed, and need not be read
     if (tanpaCoret(k("Read in full by") ?? "").trim() === "«not a requirement source»") continue;
     if (kosong(k("Read in full by")) || kosong(k("Date"))) tolak("source-open", r.sel[0], "not read in full by a named reader on a date");
+  }
+
+  // every finding of the audit ledger has one line saying where it stands and what holds it, or what took it out
+  const temuan = temuanLedger(ledger ?? "");
+  const daftar = tabel(garis ?? "").find((t) => t.head[0] === "Finding");
+  if (!temuan.length || !daftar) tolak("ledger-table", "ledger", "the ledger or the table of its findings is missing");
+  else {
+    const ada = new Map(daftar.rows.map((r) => [r.sel[0], r.sel]));
+    for (const id of temuan) {
+      const r = ada.get(id);
+      if (!r) tolak("ledger-missing", id, "a ledger finding has no line in the table");
+      else if (kosong(r[1]) || kosong(r[2])) tolak("ledger-empty", id, "its line does not say where it stands and what holds it");
+    }
   }
 
   const perlu = new Set([...S.keys(), ...M.keys(), ...BUTIR]);
@@ -138,7 +156,7 @@ function utama(argv) {
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
     const f = (n) => readFileSync(join(dir, n), "utf8");
-    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md") };
+    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8") };
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const { refusals, counts, ukuran } = periksa({ ...baca, sha, reuse: masihBerlaku(sha) });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
