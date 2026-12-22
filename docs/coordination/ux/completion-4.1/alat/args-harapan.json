@@ -97,6 +97,18 @@
    "Tujuan pembelajaran mana yang paling menurunkan angka ini: lihat Capaian Pembelajaran di bawah.",
    "To see which learning objectives pull this figure down, see Learning Outcomes below."
   ],
+  "metrik.kompetensi.arti": [
+   "Rata-rata penguasaan pada tiap tujuan pembelajaran yang diukur.",
+   "The average mastery on each learning objective that was measured."
+  ],
+  "laporan.sekolah.semua_cukup": [
+   "Semua tujuan pembelajaran berada di 60% ke atas.",
+   "Every learning objective is at 60% or above."
+  ],
+  "laporan.sekolah.semua_cukup_sebagian": [
+   "Semua tujuan pembelajaran yang punya angka berada di 60% ke atas.",
+   "Every learning objective with a figure is at 60% or above."
+  ],
   "laporan.komposisi.penguatan_arti": [
    "Murid kelas ini di pita «{pita}», menurut abjad. Ini daftar tujuan pembelajaran yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
    "This class's students in the «{pita}» band, in alphabetical order. It lists what to study again; it is not a judgement of the student."
