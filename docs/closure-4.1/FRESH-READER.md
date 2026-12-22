@@ -5,6 +5,7 @@ Ready to hand over the hour the final version exists. Only the candidate sha is 
 ## To start
 
 - A new session with no history, on a clean checkout of the candidate sha. Not a session that has worked on PINTAR.
+- **The candidate’s tree must not contain this file (with its table of what each question tests) or `RETROSPECTIVE.md`.** They reach `main` only after the reader’s report is saved. Check before starting: `git ls-tree -r --name-only <candidate> | grep -E 'FRESH-READER\.md|RETROSPECTIVE\.md'` prints nothing. Only the candidate is fetched, no other branch.
 - The reader’s report is saved as `docs/closure-4.1/FRESH-READER-REPORT.md` **exactly as written**. It is never edited, shortened or corrected. Answers to it go in a separate file.
 
 ---
