@@ -837,6 +837,59 @@ Not entered: the baseline and code tables (§1, the «existing architecture» pa
 | TP-51 | Five integrated journeys run in one sitting on the candidate with no engineer’s help | `docs/completion-4.1/THE-PLAN.md:1930-1940` | NOT ESTABLISHED: owed on the final version | UNVERIFIED |
 | TP-52 | The register of non-blocking findings is stated, with nothing an educator would meet as a defect in the five journeys | `docs/completion-4.1/THE-PLAN.md:1942-1945` | NOT ESTABLISHED | UNVERIFIED |
 
+### Execution plan (all 82 lines)
+
+Not entered: the sequence and effort, and how a batch runs (held by OD-29 to OD-33 and TP rows).
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| EP-01 | Each school and the platform keep their last administrator; an expiring role warns and can be renewed (B0) | `docs/completion-4.1/EXECUTION-PLAN.md:27` | PRESENT `src/app/konfigurasi/page.tsx:483`; `src/app/konfigurasi/actions.ts:302`; see OD-25 | UNVERIFIED |
+| EP-02 | The non-blocking findings carried from 4.0, A1 and C1w are taken with their batch or deferred to a named phase | `docs/completion-4.1/EXECUTION-PLAN.md:61-76` | NOT ESTABLISHED here; the readiness tracker records their triage (ZR rows) | UNVERIFIED |
+| EP-03 | Three 4.0 rendered checks are performed before the next human acceptance: a night-issued certificate’s date, the integrity count line, «Materi tanpa judul» | `docs/completion-4.1/EXECUTION-PLAN.md:78-82` | NOT ESTABLISHED | UNVERIFIED |
+
+### System integrity at every batch (all 113 lines)
+
+These ask for evidence about how each batch was done; none of them is a feature.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| SI-01 | Each batch’s completion page carries the cross-module inventory: every interface, how checked, evidence, limitation | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:35-45` | NOT ESTABLISHED: the batch pages are not yet read | UNVERIFIED |
+| SI-02 | Each new read or write has an allowed and a refused case per role, one cross-school denial, and a person at two schools where a person is involved | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:23` | NOT ESTABLISHED | UNVERIFIED |
+| SI-03 | Every screen, report, export or job showing a result, misconception, remediation or certificate reads the evidence in force through one accessor | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:24` | NOT ESTABLISHED as a whole; PRESENT for the result summary `supabase/migrations/20270128160000_one_rule_for_the_result_in_force.sql:29-37` | UNVERIFIED |
+| SI-04 | Each batch’s journey from §8.5 ran on the candidate, by the roles who would do it | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:26, 110-112` | NOT ESTABLISHED | UNVERIFIED |
+| SI-05 | The listed lifecycle transitions are each tested or given a reason they do not apply | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:47-51` | NOT ESTABLISHED | UNVERIFIED |
+| SI-06 | Each consequential action states its next state: kind, work in progress, history, people, reversal, permission and audit | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:54-64` | NOT ESTABLISHED | UNVERIFIED |
+| SI-07 | Both reviewers’ verdicts name the same commit | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md:112` | NOT ESTABLISHED | UNVERIFIED |
+
+### Readiness tracker: the items it approves for 4.1 (all 169 lines)
+
+Not entered: items it sends to 4.2 or 4.5 or to the rationalisation work. It closes against `closure/Z-READINESS-CLOSURE-TABLE.md`, not yet read.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| ZR-01 | A Studio refusal draws one main region, not two (X-1) | `docs/completion-4.1/Z-READINESS.md:29` | NOT ESTABLISHED | UNVERIFIED |
+| ZR-02 | The six sub-pages of a learner’s chapter check that the chapter is the learner’s own (X-2) | `docs/completion-4.1/Z-READINESS.md:30` | NOT ESTABLISHED: three answer «not found» and two redirect on the chapter’s state; ownership of the id not traced | UNVERIFIED |
+| ZR-03 | An unknown and a forbidden correction id get one answer (X-3) | `docs/completion-4.1/Z-READINESS.md:31` | PRESENT `src/app/studio/tinjau/kunci/[koreksi]/page.tsx:53` | UNVERIFIED |
+| ZR-04 | Every Konfigurasi sub-page shows the index’s navigation with the current page marked; an unknown staff person gets the neutral refusal (X-4, N-9) | `docs/completion-4.1/Z-READINESS.md:32` | NOT ESTABLISHED | UNVERIFIED |
+| ZR-05 | «Siapa» stacks its rows below 640 px and does not overflow at phone width (R-11) | `docs/completion-4.1/Z-READINESS.md:33` | PRESENT in that the page uses the shared collection `src/app/mengajar/[kelas]/siapa/page.tsx:10`; rendered NOT ESTABLISHED | UNVERIFIED |
+| ZR-06 | Two wording strings, N-1 and N-2 | `docs/completion-4.1/Z-READINESS.md:34` | NOT ESTABLISHED | UNVERIFIED |
+| ZR-07 | The three 4.0 rendered checks are done before the walkthrough (R-13) | `docs/completion-4.1/Z-READINESS.md:35, 165-167` | NOT ESTABLISHED | UNVERIFIED |
+| ZR-08 | Readers of a multi-answer response read every option chosen (D-1, seven readers) | `docs/completion-4.1/Z-READINESS.md:38` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270123100000_a_multi_answer_response_is_read_as_every_option_chosen.sql` | UNVERIFIED |
+| ZR-09 | The pass mark has a floor of 1 to 100 (K-07) | `docs/completion-4.1/Z-READINESS.md:39-42` | PRESENT `supabase/migrations/20270123120000_a_pass_mark_has_a_floor.sql:19` | UNVERIFIED |
+| ZR-10 | One verdict for one fact across every consumer (K-01, K-05); «Sudah kuat» (K-02); a test that saving keeps every other setting (S-01) | `docs/completion-4.1/Z-READINESS.md:39-46` | PRESENT for S-01 as test Z-S01 `selftest/manifest.json:7305`; the one verdict NOT ESTABLISHED (see C-82 for «Sudah kuat») | UNVERIFIED |
+| ZR-11 | Sign-in identifiers: the reopening form asks for email or username; a PINTAR ID matches however typed; the sign-in field suits both (R-27) | `docs/completion-4.1/Z-READINESS.md:47-58` | PRESENT `src/lib/hle.ts:7546`; `supabase/migrations/20270123160000_a_reopening_request_finds_the_pintar_id_however_it_was_typed.sql:9`; `src/components/masuk/LayarMasuk.tsx:411` | UNVERIFIED |
+| ZR-12 | Submit feedback and no double submit, a 44 px context chooser, four «Simpan» labels (R-26) | `docs/completion-4.1/Z-READINESS.md:60` | PRESENT for the chooser’s size on the file’s own comment `src/app/experience.css:3648-3660`; the rest NOT ESTABLISHED | UNVERIFIED |
+| ZR-13 | A transfer whose source enrolment closed is refused by name, never with a raw database error (R-24) | `docs/completion-4.1/Z-READINESS.md:62` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270123150000_a_transfer_whose_source_enrolment_closed_is_refused_by_name.sql:4` | UNVERIFIED |
+| ZR-14 | The after-promotion script checks suspension on every request (R-25) | `docs/completion-4.1/Z-READINESS.md:61` | PRESENT as `scripts/release/after-promotion/v6-pre-request.sql` (the file’s presence) | UNVERIFIED |
+| ZR-15 | The result summary shows the latest finished Uji Penguasaan whatever later sitting is begun or ended (R-22) | `docs/completion-4.1/Z-READINESS.md:64` | PRESENT `supabase/migrations/20270128160000_one_rule_for_the_result_in_force.sql:29-37` | UNVERIFIED |
+| ZR-16 | A certifying sitting offers no help, and a certifying result shows counts only (R-21) | `docs/completion-4.1/Z-READINESS.md:65` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270124100000_a_certifying_sitting_offers_no_help_and_discloses_counts_only.sql` | UNVERIFIED |
+| ZR-17 | Recovery screens: waiting is not drawn as an error; the title reads «Uji Penguasaan · {bab}» (R-20) | `docs/completion-4.1/Z-READINESS.md:66` | PRESENT `src/app/belajar/_components/LanjutkanDiSini.tsx:111-114`; `PermukaanAsesmen.tsx:120` | UNVERIFIED |
+| ZR-18 | The anonymous feedback round is hidden until reviewed; nothing deleted (R-17) | `docs/completion-4.1/Z-READINESS.md:68` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270123140000_the_anonymous_feedback_round_is_dark.sql:1-8` | UNVERIFIED |
+| ZR-19 | Certificate conditions before the first real certificate (R-18, a batch after Z) | `docs/completion-4.1/Z-READINESS.md:69` | NOT ESTABLISHED: its specification is not yet read | UNVERIFIED |
+| ZR-20 | A departed learner can neither start, resume, answer nor submit by address (R-1) | `docs/completion-4.1/Z-READINESS.md:132, 150-155` | PRESENT as test `selftest/ciwaste.test.ts:272`; seen to fail NOT ESTABLISHED | UNVERIFIED |
+| ZR-21 | The external-AI guide and prompts are ready for the walkthrough | `docs/completion-4.1/Z-READINESS.md:75` | PRESENT `docs/onboarding/PANDUAN-AI-SENDIRI.md` (the file’s presence; its content not read) | UNVERIFIED |
+| ZR-22 | Six integrated journeys on the candidate | `docs/completion-4.1/Z-READINESS.md:76` | NOT ESTABLISHED: owed on the final version | UNVERIFIED |
+
 ## Approved sources
 
 A source without a reader and a date is not read, and the checker refuses a final GO while one is open.
@@ -847,9 +900,9 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/SCOPE-REGISTER.md` | 256 | Pete | 22 Dec | 39 rows, SR-01 to SR-39 |
 | `docs/completion-4.1/THE-PLAN-ADDENDUM-1.md` | 457 | Pete | 22 Dec | 30 rows, AD1-01 to AD1-30 |
 | `docs/completion-4.1/THE-PLAN.md` | 1967 | Pete | 22 Dec | 52 rows, TP-01 to TP-52 |
-| `docs/completion-4.1/EXECUTION-PLAN.md` | 82 | — | — | |
-| `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md` | 113 | — | — | |
-| `docs/completion-4.1/Z-READINESS.md` | 169 | — | — | |
+| `docs/completion-4.1/EXECUTION-PLAN.md` | 82 | Pete | 22 Dec | 3 rows, EP-01 to EP-03 |
+| `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md` | 113 | Pete | 22 Dec | 7 rows, SI-01 to SI-07 |
+| `docs/completion-4.1/Z-READINESS.md` | 169 | Pete | 22 Dec | 22 rows, ZR-01 to ZR-22 |
 | `docs/completion-4.1/OWNER-RULINGS-4.1.md` | 315 | — | — | traced by a read-only helper |
 | `docs/completion-4.1/ACTIVE-GOVERNANCE.md` | 327 | — | — | in part |
 | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | — | — | in part |
@@ -863,6 +916,9 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | Design Rules Version 1, block pages 00 and 01 | 84 | — | — | in part |
 | `docs/design/ux-elevate/04-FINAL-RECOMMENDATIONS.md` | 146 | — | — | in part |
 | `docs/design/ux-elevate/blok/ADOPTION-PLAN.md` | 57 | — | — | in part |
+| `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md` | 84 | — | — | named by Z-READINESS |
+| `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | — | — | named by the code and by Z-READINESS |
+| `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | — | — | named by Z-READINESS |
 | Other documents of `docs/completion-4.1/` that may carry approved requirements (corrections, `D2-CERTIFICATE-CONDITIONS-SPEC.md`, `STANDING-PRINCIPLE-ONE-SYSTEM.md`, later batch plans) | — | — | — | not yet listed one by one |
 
 ## Still to reconcile
