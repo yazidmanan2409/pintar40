@@ -1293,6 +1293,15 @@ Read by Pete line by line on 22 Dec. The instructions and reports are the record
 | TI-03 | At the release-day count, certificates whose shown date would differ are counted, and above zero the owner chooses (REH-3) | `docs/completion-4.1/TEAM-INSTRUCTIONS.md:386`; `docs/coordination/reviews/sharon/CARRIED-ITEMS.md:48` | NOT ESTABLISHED: a release-day step, not run | UNVERIFIED |
 | TI-04 | A start that is offered is not refused for the material: the offer and the start apply one check (A3-F37-M1) | `docs/coordination/reviews/sharon/CARRIED-ITEMS.md:50` | PRESENT in part: the offer refuses a withdrawn release (`may_start_assessment` in `supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql`); the standalone quick case NOT ESTABLISHED | UNVERIFIED |
 
+### The remaining documents of `docs/completion-4.1/`
+
+Read by Pete line by line on 22 Dec: the reassessment of 12 Nov, the whole-platform assessment, the staging-checkpoint runbook, the owner-return log, the post-review execution note, the next sequence, the pilot proposal (planning, after acceptance), the provider-evaluation documents (five), the handbook review, the certificate build map and hand-off, and the upgrade rehearsal with its production counts. Their owner decisions are the rulings rows; their release-day items are TI-01 to TI-03. **Not read, as execution records and evidence that approve no requirement:** `checkpoint/`, `c3-eval/`, `e-local/`, and the evidence folders under `infra-83/`, `d2r/` and `batches/`.
+
+| Id | Requirement | Source | What main shows | Status |
+|---|---|---|---|---|
+| CT-06 | The attempt number is fixed at the start and shown on the learner’s result and on authorised staff views only, never on the certificate (R-f) | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:182` | PRESENT `src/components/siklus/HasilBersertifikasi.tsx:120`, `src/app/mengajar/[kelas]/murid/[orang]/page.tsx:185, 201`; test `D2R-F01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| EV-01 | No learner action can cause a call to an AI provider, directly or indirectly; only an educator’s drafting request does | `docs/completion-4.1/E-FEASIBILITY-MATRIX.md:58-60`; `docs/completion-4.1/E-DECISION-PACK.md:310-314` | PRESENT as test `C3W-C38` (statement in `selftest/manifest.json`; body not read): only the provider module imports the stub, only the drafting route the provider | UNVERIFIED |
+
 ### Batch completion pages (15 pages, 3,098 lines)
 
 Read by Pete line by line on 22 Dec. Entered: what a page promised or left open that no row above states. What the plan or a ruling already gave is referenced, not entered twice: B0 (EP-01, OD-25); B1’s events and reader (OD-14, SR-20, SR-22, TP-02, AD1-09); B2 (OD-26, SR-23, SR-24, TP-08); the phone drawer (D-08); C1w (OD-22, OD-23); its correction passes (AD1-07, RU-04); C2w (SR-15, AD1-13, AD1-21, TP-25 to TP-27); suspension and anonymisation (AD1-02, AD1-04, AD1-05, RU-02); maintenance (SR-25, SR-33, AD1-12, AD1-16 to AD1-19, TP-19); recovery (SR-08, SR-09, SR-11, OD-02, OD-03, RU-06, RU-08); who approves another attempt (OD-16). One residual on the chosen-option figure is placed with the 4.5 statistics work, so it is not a row.
@@ -1412,7 +1421,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md` | 84 | Pete | 22 Dec | ZO-01 to ZO-04; an audit of another source, not a source of new requirements |
 | `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | Pete | 22 Dec | 14 rows added (PB-01 to PB-06, PZ-01 to PZ-08); the rest stated by earlier rows |
 | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | Pete | 22 Dec | CT-01 to CT-05 |
-| Other documents of `docs/completion-4.1/` that may carry approved requirements (corrections, `D2-CERTIFICATE-CONDITIONS-SPEC.md`, `STANDING-PRINCIPLE-ONE-SYSTEM.md`, later batch plans) | — | — | — | not yet listed one by one |
+| Other documents of `docs/completion-4.1/` that may carry approved requirements | about 9,000 | Pete | 22 Dec | listed under «The remaining documents» and the sections above; execution records and evidence folders not read, and named there |
 
 ## The walker’s claims that were wider than their evidence (22 Dec, as Z-UX wrote them)
 
