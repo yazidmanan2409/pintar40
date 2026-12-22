@@ -1,0 +1,57 @@
+# Z-UX: plan for the twenty journeys, E01 to E20
+
+22 Dec 2026. For the closure directive, section E (`docs/closure-4.1/DIRECTIVE.md` at 591bc3e6d, branch `claude/quirky-meitner-a04smj`). This is a plan. Nothing in it is a verdict.
+
+## How each journey is run
+
+- Once, on the one candidate SHA Bob names, after S4. A journey that crosses units is walked whole, from the role's real starting point to the end below.
+- Local stack, synthetic people, Chromium. No other browser is on my machine.
+- 1280 and 390 px in Indonesian. E20 adds 320 px and English.
+- Each step is made through the product. Where only a fixture or an operator step can set a state, the record names it, so no journey rests on an unmarked made-up state.
+- One record per journey in the directive's format: start, role, actions, expected, observed, captures, script, SHA. Words: VERIFIED PASS, FAIL, UNVERIFIED, EXCEPTION PROPOSED, EXCEPTION ACCEPTED, NOT APPLICABLE.
+- An older run counts only if the files it exercised have not changed since (H13). Until that is shown it is stale.
+
+**Today all twenty are UNVERIFIED:** none has been walked whole on a final candidate.
+
+## The journeys
+
+Script names are files in `audit/perjalanan/` unless a path is given. «CI journey» is `audit/journey.mjs`, run by `audit-journeys.yml` when the coordinator dispatches it; I have not read its result for any candidate of this plan.
+
+| Id | Start and roles | Steps, then the expected end | Evidence that exists | Still to build |
+|---|---|---|---|---|
+| E01 | No school. Operator, platform admin, school admin | Found the school (operator step, no screen by design), add its first admin in the app, admin signs in. End: the admin sees what the school still lacks | CI journey W0, S4, S5 (W0 is SQL); `found-school.yml` header | The founding step on a local stack |
+| E02 | A recorded person with no account. School admin, staff, learner | Intake, activate by email and by class card, first sign-in, «Komputer siapa ini?», tour. End: each lands on their own home | j1, j8, j8-pin, CI journey S8 to S11 | Join email and card paths in one run |
+| E03 | Activated accounts | Sign in, sign out, «Keluar dari semua perangkat», wrong PIN and lockout, password reset, PIN reset by the school. End: back in with the new secret, the old one refused | j10, ar-e3b-pin, ar-e3b, keluar | One run through all of it |
+| E04 | A school with an admin only | Year, structure, classes, staff roles with «Berlaku sampai», pass marks, learners placed. End: «Persiapan sekolah» all «Sudah»; a teacher opens their class | j8, CI journey S7 to S9 | Nothing new |
+| E05 | Two schools, a class with results | Move a learner between classes, promote, transfer to the other school, receive. End: the learner is in the new place, old results still readable where allowed | j9, ar-e5, lima (C-74) | The learner's own view after the move |
+| E06 | An author with a blank workbook. Teacher, HOD, school admin | Upload, check, fix errors, save, submit, approve, publish. End: «Terbit», and a teacher can provide it | j6, ar-s1 (`jalan`), CI journey S14, S15 | Approval and publication by separate people, in one run |
+| E07 | A published package. Teacher, admin | Assessment rules, «Siapkan», «Sediakan», window, «Uji Cepat». End: the right learners can start, others cannot | j5, ar-e4b1, ar-e4b2, mulai | Rules made on screen, then used |
+| E08 | A new learner with provided material | Pemetaan Awal, submit, Peta Bacaan, the recommended lessons. End: the map matches answers worked out by hand | j1, j2, CI journey S19 | A hand-made key of expected parts |
+| E09 | After the map | Read, leave, come back; practise. End: the place is kept; practice changes no official result | j2, ar-k1, ar-c-periksa | The database read for «practice changes nothing» |
+| E10 | Ready for Uji Penguasaan | Sit, submit, result, conditions, what next. End: verdict and count equal the hand-worked ones on screen and in the database | j2, j3, ar-c-periksa | Multi-answer and required-question cases in the same run |
+| E11 | Attempts used up. Learner, teacher, admin | Request one more, approve, sit, new result in force; a sitting interrupted and resumed. End: one result in force, history kept | j3, j4, ar-c-l166, lima (C-81), keluar | Further recovery cases are in the restricted record and run from there |
+| E12 | A class with mixed results. Teacher | Class page, who submitted, one learner, evidence, per question, class report, ask to read again. End: every figure agrees with the database | j5, ar-a-periksa, ar-d2, matriks | Figures compared across pages (B12) |
+| E13 | Same data. HOD, Dekan, head of school | Leader page, down to a unit, a learner, school report, print. End: allowed figures right; withheld ones cannot be worked out | j11, ar-d3, matriks | The subtraction check over the printed pages |
+| E14 | A certifying pass. Learner, stranger | Certificate issued, learner opens and prints it, a signed-out person checks it by link. End: «valid» with the right name and chapter, nothing more | j2, j7, CI journey P1 | The signed-out check as its own step |
+| E15 | An issued certificate. School admin, HOD | Correct a key, recalculate, review, revoke, reissue. End: the public check shows the current state; the sensitive reason is cleared | j7, ar-kc1, ar-kc2, ar-e4c, ar-e7, ar-e7b | Revoke and reissue through to the public check |
+| E16 | A teacher enrolled as «peserta» | Enrol, read, sit, result; facilitator's view. End: the participant finishes and the record shows it | pdizin, pdtutup, pdsesudah, c22c28 | A whole successful path; mine so far walked the failures |
+| E17 | A running class. Admin, learner | Schedule maintenance, the notice, new starts held, emergency, resume. End: nothing lost, every screen says what is true | c30-enter, enter, j12 | A sitting that is open across the window |
+| E18 | Any signed-in person | «Laporkan masalah» with a picture, see its status, the admin and the platform handle it. End: the reporter sees the outcome | j12 in part (not re-read) | A whole walk |
+| E19 | Activated people | Suspend, close, ask to reopen, end a staff assignment. End: access follows each act at once; the record stays | j10, ar-m1, j8 (last admin) | Ending an assignment while that person is signed in |
+| E20 | E03, E08, E10, E12, E13 | The same at 390 and 320, in English, and by keyboard. End: each can be finished; nothing hidden or covered | sapu (pages, not journeys), ar-h1, ar-f1 | The five journeys as journeys |
+
+## Already open on main b6a7f2a90, to be looked at again in the run
+
+- E16: a participant who signs in again during Uji Penguasaan is told to ask the teacher, and the teacher cannot give the permit.
+- E11: a handed-in extra attempt carries no attempt number (C-81).
+- E17: in three acts, Enter in the reason field acts before the question is asked.
+- E12, E13: the report matrix findings sent on 22 Dec.
+- E20: the design findings sent on 22 Dec (`audit/79/tangkapan/b6a7f2a9/sapu/README.md`).
+
+## Order and time
+
+E01, E02, E04, E06, E07 first, because each makes the state the next needs; then E08 to E15; then E16 to E19; E20 last. One local stack at a time. About 6 to 8 hours of my time for all twenty, most of it on the «Still to build» column; scripts can be prepared before the candidate is named.
+
+## One question
+
+E01: does the operator's founding step belong inside the journey, or does the journey start once the school exists? I will include it unless told otherwise.
