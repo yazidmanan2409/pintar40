@@ -80,6 +80,10 @@ The two e-mail forms and the name forms rely on the browser's own bubble for an 
 
 **One open row found on the way (not in the five): L-88b**, the school code «A-1» on `/pendataan`, assigned to S2b (plan of record 14 Dec 19:02Z). The field still carries `pattern` and the form is browser-validated, so «A-1» gets the browser's bubble and never PINTAR's line. I passed S2b's build without seeing this. It breaks an approved row today: **in S4**. Change: that form stops relying on the browser's check and `pendataan.kode.bentuk_salah` is said by the field, value kept (the action already does both). Red: in a browser, send «A-1» from the drawn form; PINTAR's line is announced (old: no request leaves). The typed code travelling back in the address is the ruled «work kept» behaviour (C-1) and is not changed.
 
+**E checked (22 Dec, `audit/79/S4-PART-E-ROUTE-TABLE.md` @ `32c0844ed`): accepted, two walk items open before closure.** Every test id it names is in its file on main `49201880c`, and each walk file I opened exists and mentions its route (the `/aktifkan` walk is J10 L1, which waits for that address in `audit/perjalanan/j10.mjs`). Presence is checked, not a fresh run. Open: (1) the account card on the M1 activation wizard, which the plan of record names and nothing observes (a staff set-up walked to its card; J10's set-up is a learner's, who has no card); (2) the non-staff `/lapor` page seen on screen. The other «not verified» walk cells have a test and need nothing more. The journeys on the frozen head come with the freeze.
+
+**D, «kelas lain»: no change.** Z-UX walked it on `49201880c`, ID and EN: true for a teacher of two classes and for a teacher who is also Kepala departemen. In the second case `/pimpinan` is refused too and the sentence does not say so. It claims no complete list: a note, not a change.
+
 ### F · Siapkan overlap (only if style only)
 
 `/mengajar/[kelas]/siapkan`, teacher, a refused row at 1280: title, origin, date and reason overlap. In S4 only as a style rule on that row; red = Z-UX's overlap measurement on the old code.
