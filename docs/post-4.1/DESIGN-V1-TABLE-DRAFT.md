@@ -63,7 +63,7 @@
 | Item | Placed | Source (`04-FINAL-RECOMMENDATIONS.md`) |
 |---|---|---|
 | R10, one rhythm for the sign-in exceptions | «Later (M1 is merged; a spacing-only change, its own small unit)» | row R10 |
-| R11, the context switcher shows the full role and school | «Later, with S3a's chrome if it is cheap»; the S3a spec left it and said so | row R11 |
+| R11, the context switcher shows the full role and school | ~~Later~~ Placed in S3a by the Chief Architect (17 Dec) and not built: **exception proposed** (C-22) | row R11; plan of record, 17 Dec |
 | R12, the suggestion with «Lewati» | «Later (4.5); owner to confirm placement» | row R12 |
 
 ## D · Not yet judged
