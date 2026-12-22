@@ -2,7 +2,7 @@
 
 **Owner of this sheet:** Pete. **Directive:** `docs/closure-4.1/DIRECTIVE.md` (branch `claude/quirky-meitner-a04smj` at `591bc3e6d`). **Candidate sha:** not yet fixed. **Every row is UNVERIFIED** until the named reviewer gives a verdict on the final sha. A reviewer writes the status in the row and the evidence in `RECORD.md`.
 
-**Not yet in this sheet:** evidence rows for any database change (behaviour, the migration on existing records, the undo with later records present). The sheet is incomplete until they are added.
+**Database changes:** the nine are in the last section, after L. Their rows are `DB-1-B` to `DB-9-U` in `MATRIX.md`.
 
 ## One exercise, seven runs, each once
 
@@ -309,3 +309,21 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | L10 | Branches, schedules, duties accounted | lists from I | R6 | — | UNVERIFIED |
 | L11 | Nothing unsaved or unreported | each member’s last report | R6 | — | UNVERIFIED |
 | L12 | Formal acceptance pending until granted | the owner’s word | R6 | — | UNVERIFIED |
+
+## Database changes (approved for building and testing only)
+
+**Verdict (proposed, the directive names no section for them):** Second Eye; Sharon reviews. No run touches staging or production.
+
+«R1 upgrade path» is the CI job that applies the new migrations over the previous schema with synthetic data. The undo is rehearsed on the local world after R2 to R4 have finished with it, with records created after the migration present.
+
+| Item | Matrix rows | Behaviour (`-B`) | Existing records (`-M`) | Undo (`-U`) | Status |
+|---|---|---|---|---|---|
+| 1 | (held) | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 2 | C-57 / PL-01 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 3 | C-38 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 4 | C-28 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 5 | C-16 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 6 | C-23 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 7 | D-04, D-11 to D-15 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 8 | C-26 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| 9 | T-01 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
