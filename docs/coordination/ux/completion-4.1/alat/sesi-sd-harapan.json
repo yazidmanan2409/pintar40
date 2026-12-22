@@ -10,12 +10,16 @@
    "Its result is being prepared."
   ],
   "pengerjaan.waktu_habis_kirim": [
-   "Waktu sudah habis. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Belum diketahui apakah masih bisa tersimpan. Biarkan halaman ini terbuka.",
-   "Time is up. Answers that may not be saved in PINTAR are still on this device. It is not known yet whether they can still be saved. Keep this page open."
+   "Waktu sudah habis. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Belum diketahui apakah masih bisa dikirim. Biarkan halaman ini terbuka.",
+   "Time is up. Answers that may not be saved in PINTAR are still on this device. It is not known yet whether they can still be sent. Keep this page open."
   ],
   "sync.offline": [
    "Tidak tersambung ke internet. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Biarkan halaman ini terbuka; PINTAR mencoba mengirimnya saat tersambung lagi.",
    "You are offline. Answers that may not be saved in PINTAR are still on this device. Keep this page open; PINTAR tries to send them once you are back on."
+  ],
+  "sync.belum_terkirim": [
+   "Asesmen ini belum pasti terkumpul. Coba lagi saat tersambung.",
+   "This assessment may not be handed in yet. Try again once you are connected."
   ]
  }
 }

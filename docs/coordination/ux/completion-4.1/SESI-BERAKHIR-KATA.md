@@ -1,6 +1,6 @@
 # Words: the sign-in is ended from outside during an assessment
 
-Daisy, 22 December 2026, on main `b6a7f2a90`, to `SESSION-ENDED-UNIT-SPEC.md` (Sharon, `29746343a`). Expected words: `alat/sesi-harapan.json`, `alat/sesi-sd-harapan.json`. Key names are a proposal; the words are what is binding. No «guru», no «murid», no cause, no promise.
+Daisy, 22 December 2026, on main `b6a7f2a90`, to `SESSION-ENDED-UNIT-SPEC.md` (Sharon, §9 at `3c955c6f0`). Expected words: `alat/sesi-harapan.json`, `alat/sesi-sd-harapan.json`. Key names are a proposal; the words are what is binding. No «guru», no «murid», no cause, no promise.
 
 **The owner, 22 December, verbatim:** «Approved. Correct both sentences as part of the ended-session fix. PINTAR must distinguish between answers received by the server, answers stored locally awaiting transmission, and answers that can no longer be submitted. Wording must reflect the actual state, particularly when an assessment expires. No changes to scoring, time limits or assessment rules.»
 
@@ -29,27 +29,25 @@ Daisy, 22 December 2026, on main `b6a7f2a90`, to `SESSION-ENDED-UNIT-SPEC.md` (S
 
 Only `.izin` needs its own primary-school row. The counts are not drawn at 0. `masuk.sesi_berakhir` is not reused («untuk melanjutkan» reads as a promise, and it says «komputer»).
 
-## 2. After the sitting is over (spec §5a)
+## 2. After the sitting is over (spec §5a and §9)
 
 | Key | ID | EN | When |
 |---|---|---|---|
-| `pengerjaan.berakhir.belum_dipastikan` | {n} jawaban di perangkat ini belum pasti tersimpan di PINTAR. | Answers on this device that may not be saved in PINTAR: {n}. | always |
-| `pengerjaan.berakhir.tak_bisa_dikirim` | Jawaban itu tidak bisa dikirim lagi. | They can no longer be sent. | **see below** |
-| `pengerjaan.berakhir.beri_tahu` | Beri tahu yang memberikan asesmen ini. | Tell whoever gave you this assessment. | always |
+| `pengerjaan.berakhir.terlambat` | {n} jawaban di perangkat ini tidak bisa dikirim lagi, dan belum pasti tersimpan di PINTAR. | Answers on this device that can no longer be sent and may not be saved in PINTAR: {n}. | too late: SUBMITTED, FINALIZED, TERMINATED, EXPIRED in a session that cannot write, or a PR002 refusal |
+| `pengerjaan.berakhir.belum_dipastikan` | {n} jawaban di perangkat ini belum pasti tersimpan di PINTAR. | Answers on this device that may not be saved in PINTAR: {n}. | cannot be known: EXPIRED with this session still the writer |
+| `pengerjaan.berakhir.beri_tahu` | Beri tahu yang memberikan asesmen ini. | Tell whoever gave you this assessment. | after either line |
 | `tur.tip.mengerti` (existing) | Mengerti | Got it | the button; it removes nothing |
 
-**The condition on «tidak bisa dikirim lagi».** The database refuses every answer only for a sitting that is FINALIZED or TERMINATED. A SUBMITTED or EXPIRED sitting that is not yet scored still takes a late answer (`20261005100000`: `enforce_response_write`, `record_answer`). So draw `.tak_bisa_dikirim` for FINALIZED and TERMINATED only, unless the spec establishes that no screen can send after SUBMITTED or EXPIRED.
-
-`.beri_tahu` is kept everywhere: no sitting a learner starts alone uses the player on this main.
+No pronoun, so no primary-school row. `.beri_tahu` is kept everywhere: no sitting a learner starts alone uses the player on this main.
 
 ## 3. The two sentences the owner approved
 
 | Key | ID, now → new | EN, new |
 |---|---|---|
 | `siklus.di.penguasaan_dikumpulkan_arti` (both registers) | «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.» → «Hasilnya sedang disiapkan.» | Its result is being prepared. |
-| `pengerjaan.waktu_habis_kirim` (both registers) | «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» → «Waktu sudah habis. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Belum diketahui apakah masih bisa tersimpan. Biarkan halaman ini terbuka.» | Time is up. Answers that may not be saved in PINTAR are still on this device. It is not known yet whether they can still be saved. Keep this page open. |
+| `pengerjaan.waktu_habis_kirim` (both registers) | «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» → «Waktu sudah habis. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Belum diketahui apakah masih bisa dikirim. Biarkan halaman ini terbuka.» | Time is up. Answers that may not be saved in PINTAR are still on this device. It is not known yet whether they can still be sent. Keep this page open. |
 
-The time-up line holds online and offline. It sits in the status bar and is four short sentences: walk it at 320 px.
+The time-up line holds online and offline, and `sync.offline` is not drawn beside it (spec §9). It sits in the status bar and is four short sentences: walk it at 320 px.
 
 ## 4. `sync.offline` (both registers)
 
@@ -59,13 +57,15 @@ The time-up line holds online and offline. It sits in the status bar and is four
 
 S4's table holds the same text for this key.
 
-## 5. Ready for Sharon's ruling (not in the expected-words files)
+## 5. The two other lines, ruled into the unit (spec §9)
 
 | Key | ID | EN |
 |---|---|---|
-| `sync.belum_terkirim` (both registers) | Belum tersambung. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Biarkan halaman ini terbuka, lalu coba lagi. | Not connected yet. Answers that may not be saved in PINTAR are still on this device. Keep this page open, then try again. |
+| `sync.belum_terkirim` (both registers) | Asesmen ini belum pasti terkumpul. Coba lagi saat tersambung. | This assessment may not be handed in yet. Try again once you are connected. |
 | `sync.pending` | Ada jawaban yang belum pasti tersimpan di PINTAR. | Some answers may not be saved in PINTAR yet. |
+
+`sync.belum_terkirim` says nothing about where answers are: when the hand-in request itself fails, every answer may already be saved and none left on the device.
 
 Left as they are: `sync.belum_tersimpan` (already says «tersimpan di server») and `pengerjaan.pulih.belum_tersimpan` (after 4.1).
 
-Tests holding old texts: `selftest/arc-c3.test.ts` 203 (home line) and 416 (time-up line).
+Tests holding old texts: `selftest/arc-c3.test.ts` 203 (home line) and 416 (time-up line). None holds the two lines of this section.
