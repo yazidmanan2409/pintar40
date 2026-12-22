@@ -50,3 +50,22 @@ The school-wide figures read **all years**. Once a school has ever had two tests
 | Late answer | picks it, arriving too late: kept, not counted |
 | Set aside | picks it in a sitting ended «Tidak dihitung» |
 | Before teaching | picks it in the mapping only |
+
+## Versions linked by a governed key correction (second question of the day; code reading)
+
+**Sound to treat them as one test, and the withholding above is narrowed accordingly.** ~~A corrected key blanks the figure~~. The corrected chapter is a copy of the sealed latest edition with only that key changed (a correction is refused if the question is not in the latest edition or has changed). Every finished sitting that showed the question is scored again, one still open when it finishes; a sitting that never showed it is unaffected.
+
+Conditions:
+1. Link **only** through confirmed `key_corrections` (corrected course → the course it corrected, chained). Never through release moves or course succession, which also join ordinary new editions.
+2. Same test = same definition line **and** same rule settings. The copy renumbers every non-ad-hoc test of the chapter in no stated order, so the setting check guards a chapter with several drafting versions.
+3. **One authority, every figure with the two-test rule at once:** class «Pemahaman», chapter rows, topic, competency, both Kenaikan figures and the pair reading, D1, D3. «One result per learner» and the limit of 5 use the same identity; otherwise a combined average beside a per-release row reveals a small group.
+
+Size: not tiny. One helper, then the same three changes in about eight functions. Keeping the withholding is safe and smaller; I recommend doing it.
+
+**Kenaikan:** the same, and it gains more. Today a pair needs the same release, so a learner moved mid-chapter by a correction drops out and the class figure blanks. Pair across linked releases.
+
+**Tests, red first:** corrected mid-chapter, mapping before and mastery check after: one pair, figure shown; a sitting finished later on the old release: scored again and counted; five learners split three and two: one group of five, never shown as three or two; an ordinary new edition: still blank.
+
+**What still makes two tests:** a new edition (a school's own revision included), and two differently set tests written for one chapter while it was drafted. An older edition's sittings are not linked by a correction of a later one.
+
+**The before-teaching patterns after D2:** «per soal» still shows, for a mapping too, how many chose each option and who. It does not name the misunderstanding or remedy, leaders do not have it, and the evidence page links to it only while that test is open, or when it is the latest closed one and nothing is open. No second list is acceptable if that page keeps a link to each mapping's «per soal» (screen only).
