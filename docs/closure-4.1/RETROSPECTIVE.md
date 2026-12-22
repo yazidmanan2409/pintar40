@@ -19,6 +19,8 @@
 
 One incident is held until its correction is verified. Some further incidents concerning security, recovery and release handling are left out of this public file for the reviewer to decide.
 
+Six matters are held with the reviewer.
+
 ## 2 · Safeguards that are implemented and verified
 
 | Id | Safeguard | Where | Seen to work |
