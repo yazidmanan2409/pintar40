@@ -93,7 +93,7 @@ The two e-mail forms and the name forms rely on the browser's own bubble for an 
 | `/lapor` as a learner | the tell-your-teacher line, no form |
 | the M1 wizard's account card | a staff set-up walked to its card (a learner has none) |
 
-None of these needs more than a walk: each route also has its test.
+None of these needs more than a walk. Each route also has its test; the wizard's card call has none, so its walk is the only observation of it.
 
 **D, «kelas lain»: no change.** Z-UX walked it on `49201880c`, ID and EN: true for a teacher of two classes and for a teacher who is also Kepala departemen. In the second case `/pimpinan` is refused too and the sentence does not say so. It claims no complete list: a note, not a change.
 
