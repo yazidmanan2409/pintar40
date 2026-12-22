@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | [CLOSURE-C74-TRANSFER-NAME-CONDITIONS.md](CLOSURE-C74-TRANSFER-NAME-CONDITIONS.md) | before building | no name before the sending school agrees |
 | 2026-12-22 | [CLOSURE-B-D-STANDIN-RUNS.md](CLOSURE-B-D-STANDIN-RUNS.md) | main at 9f9431310 | B and D runs as expected on a stand-in; two tests wanted |
 | 2026-12-22 | [CLOSURE-D1-RETROSPECTIVE-READ.md](CLOSURE-D1-RETROSPECTIVE-READ.md) | closure record at 9301b9660 | five VERIFIED rows to OUTSTANDING; K01 not verified |
 | 2026-12-22 | PR #155 pre-run check: CI concluded success on the head read | **FINAL** @ 5b338246 (base 35fac7b1) | [PRERUN-155-READ-5b338246.md](PRERUN-155-READ-5b338246.md) |
