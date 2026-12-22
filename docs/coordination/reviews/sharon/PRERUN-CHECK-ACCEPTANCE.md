@@ -34,6 +34,7 @@ F8 is not covered by F4: two runs started together both find no session yet. So 
 ## How it must answer
 - Refuses with **exit 3 (VOID)**, the preflight's convention: one line per fault and its remedy, **no PASS or FAIL row**. A refused start is never green, never red, and **never a caught plant or red case**.
 - It does **not** refuse what the red cases plant themselves (files under `src/`, an edited manifest). All red-case jobs stay as they are and pass.
+- **Added 22 Dec (Second Eye: two CI steps replace a public function, then run `--only`):** a narrowed run (`--only` or a pattern) runs the whole check, and for a function that differs from the migrations it prints the function's name in a warning instead of refusing. Full runs, `selftest:db`, plants and redcase refuse. Every other fault refuses in every run. A narrowed run is never quoted as the suite.
 - No silent bypass. If a skip switch exists at all, it prints a line and the run is VOID. CI uses none.
 - **No false refusal:** a clean reset world on a developer machine and every CI job start. Shown by one complete CI run.
 

@@ -82,7 +82,15 @@ Every journey compares what the screen says with `public.responses`.
 
 The state list is Z-UX's per-answer table: `claude/audit-79-world` @ `311f9ccea`, `audit/79/tangkapan/0e62d00b/c4g-per-jawaban/README.md`. Saved before: kept, nothing said. Taken after: the panel's {n}, then §5a. Chosen only: the panel's {m}.
 
-- **Home after time-up.** The §5a line shows with «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.»; that sentence stays.
+- **Home after time-up.** ~~The §5a line shows with «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.»; that sentence stays.~~ See §8.
 - **Chosen, not taken.** The {m} line, only when {m} > 0, rather than a standing sentence about «Simpan jawaban ini»: Pemetaan Awal has no such button, and a count says what was actually lost. Daisy may name the button in the line.
 
 The button, the question list and the teacher's screens stay as they are.
+
+## 8. Daisy's words (`87e3d3e90`, `SESI-BERAKHIR-KATA.md`) and three rulings, 22 December
+
+Her words are the words of record for this unit.
+
+- **The permission line** (`pengerjaan.berakhir.izin`): **placed** on the panel, Uji Penguasaan only (mode `POST_TEST`). It is true for every cause of the ending and names nobody.
+- **«Beri tahu yang memberikan asesmen ini.»** after the §5a line: **placed.** It promises nothing, and no screen of PINTAR's tells the teacher.
+- **The home line:** **cut** `siklus.di.penguasaan_dikumpulkan_arti` to its first sentence, both registers. «Anda tidak perlu melakukan apa pun» contradicts the line above. Words only; `selftest/arc-c3.test.ts:203` holds the old sentence and is restated.
