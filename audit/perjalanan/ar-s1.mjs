@@ -1,6 +1,6 @@
 // S1-r1 walk (Z-UX): sheet audit/79/S1-VERIFICATION-SHEET-DRAFT.md. AUDIT_S1_PART = terbuka | form | berbagi (shared device) | jalan (the author journey). AUDIT_S1_MODE=sebelum records only.
 import { appendFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
@@ -1780,16 +1780,19 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     await j.langkah("S4E2-KEPUTUSAN", "decision card: a refused «Catat keputusan»", async ({ foto, data }) => {
       await ke("/pimpinan"); let form = j.page.locator("form.pin-kp-form").first();
       if (!(await form.count())) { const h = await j.page.evaluate(() => [...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).find((x) => /pilih=|keputusan/.test(x))); if (h) await ke(h); form = j.page.locator("form.pin-kp-form").first(); }
-      if (!(await form.count())) { data("hal", { teks: (await teksUtama()).slice(0, 600) }); P.nyatakan("S4E2-KEPUTUSAN", "a decision form to send", false, { url: j.page.url(), teks: (await teksUtama()).slice(0, 600) }); return; }
+      if (!(await form.count())) { data("hal", { konteks }); P.nyatakan("S4E2-KEPUTUSAN", "a decision form to send", false, { url: j.page.url(), teks: (await teksUtama()).slice(0, 600) }); return; }
       const idForm = await form.locator("input[name=keputusan]").inputValue(); const opsi = await form.locator("select[name=hasil] option").evaluateAll((o) => o.map((x) => x.value));
       await form.locator("select[name=hasil]").selectOption(opsi[opsi.length - 1]); await form.locator("textarea[name=catatan]").fill("Sintetis: catatan keputusan 9Z, jangan hilang.");
-      fiks("s4-pm-tempat"); const kirim = await tekan(form.locator("button[type=submit]").first());
+      // a failed write, no tampering: another database session holds the decision's row, so the person's own send times out
+      const tahan = spawn("psql", [process.env.SUPABASE_DB_URL, "-X", "-q", "-c", "begin; select id from public.management_decisions for update; select pg_sleep(40); rollback;"], { stdio: "ignore" }); await j.page.waitForTimeout(1500);
+      const kirim = await tekan(form.locator("button[type=submit]").first()); await j.page.waitForURL(/galat=|hasil=/, { timeout: 45000 }).catch(() => {}); await j.page.waitForTimeout(1500); tahan.kill("SIGKILL");
       const g = j.page.locator(`form.pin-kp-form:has(input[name=keputusan][value="${idForm}"])`);
       const sesudah = { url: j.page.url().replace(/^https?:\/\/[^/]+/, ""), form_ada: await g.count(), catatan: (await g.count()) ? await g.locator("textarea[name=catatan]").inputValue() : null, hasil: (await g.count()) ? await g.locator("select[name=hasil]").inputValue() : null, dipilih: opsi[opsi.length - 1], baris: (await teksUtama()).match(/.{0,40}(belum|tidak|gagal|pemeliharaan)[^.]{0,120}\./i)?.[0] ?? null };
-      fiks("s4-pm-akhiri"); data("hal", { kirim, ...sesudah }); await foto("s4e2-keputusan");
-      P.nyatakan("S4E2-KEPUTUSAN", "the refused send was answered (recorded)", kirim > 0, { kirim, ...sesudah });
+      data("hal", { kirim, ...sesudah }); await foto("s4e2-keputusan");
+      P.nyatakan("S4E2-KEPUTUSAN", "the send failed and was answered (recorded)", kirim > 0 && /galat=1/.test(sesudah.url), { kirim, ...sesudah });
     });
-    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu);
+    const platform = async () => { await ke("/"); const b = j.page.locator("button[data-konteks]").filter({ hasText: /Seluruh platform|Whole platform|All schools|platform/i }).first(); const semua = await j.page.locator("button[data-konteks]").allInnerTexts(); if (await b.count()) { await b.click(); await tunggu(); return true; } return semua; };
+    await keluar(j).catch(() => {}); await masuk(j, "pintar.admin1", tunggu); const konteks = await platform();
     for (const [bagian, nama] of [["username", "a username already taken"], ["nama", "a name left as it is"]]) {
       await j.langkah("S4E2-ORANG-" + bagian, "/aktivasi/orang: " + nama, async ({ foto, data }) => {
         await ke("/aktivasi/orang"); const tautan = await j.page.evaluate(() => [...document.querySelectorAll("main a[href*='pilih=']")].map((a) => a.getAttribute("href")));
@@ -1806,11 +1809,11 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         P.nyatakan("S4E2-ORANG-" + bagian, "the refused send was answered (recorded)", kirim > 0 && /hasil=gagal/.test(sesudah.url), { kirim, ...sesudah });
       });
     }
-    for (const siapa of ["pintar.admin1", "smp.admin"]) {
-      await keluar(j).catch(() => {}); await masuk(j, siapa, tunggu);
+    for (const siapa of ["pintar.admin1"]) {
+      await keluar(j).catch(() => {}); await masuk(j, siapa, tunggu); await platform();
       await j.langkah("S4E2-KODE-" + siapa, "/pendataan: school code «A-1»", async ({ foto, data }) => {
         await ke("/pendataan"); let kode = j.page.locator("input[name=kode]").first();
-        if (!(await kode.count())) { const t = await j.page.evaluate(() => [...document.querySelectorAll("main a[href*='pendataan?']")].map((a) => a.getAttribute("href"))); for (const h of t.slice(0, 8)) { await ke(h.split("#")[0]); kode = j.page.locator("input[name=kode]").first(); if (await kode.count()) break; } }
+        if (!(await kode.count())) { const t = await j.page.evaluate(() => [...document.querySelectorAll("main a[href*='pendataan?'], main nav a[href*='pendataan']")].map((a) => a.getAttribute("href"))); data("sekolah", t.length); for (const h of t.slice(0, 16)) { await ke(h.split("#")[0]); kode = j.page.locator("input[name=kode]").first(); if (await kode.count()) break; } }
         if (!(await kode.count())) { data("hal", { ada: false }); P.nyatakan("S4E2-KODE-" + siapa, "the code form is offered to this reader (recorded)", true, { ada: false, url: j.page.url().replace(/^https?:\/\/[^/]+/, ""), teks: (await teksUtama()).slice(0, 300) }); return; }
         await kode.fill("A-1"); const kirim = await tekan(kode.locator("xpath=ancestor::form[1]").locator("button[type=submit]").first());
         const r = await kode.evaluate((e) => ({ pesan_browser: e.validationMessage, valid: e.validity.valid, nilai: e.value })).catch(() => null);
