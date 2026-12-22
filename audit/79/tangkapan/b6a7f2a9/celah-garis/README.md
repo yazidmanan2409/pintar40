@@ -9,7 +9,7 @@ This adds to `../sapu/README.md`. Scripts: `audit/perjalanan/sapu.mjs` (AUDIT_SA
 | A4 | 45, 46 | A row reached by keyboard in the list shows only part of its ring; the list cuts the rest | A4-45-46-52-cincin.png |
 | A4 | 52, 53, 55, 57, 59 to 62 at 390 | A Studio tab reached by keyboard stays partly outside the strip: its text and ring are cut and faded | A4-45-46-52-cincin.png |
 | A7 | 16, 17 at phone width | Which steps are done is told by the dots alone | ../dua-puluh/l03-l52-ponsel.png |
-| A7 | 19, 22 | Which question of how many you are on is drawn by dots alone (the words are for a screen reader only) | ../celah-murid-sd/sd-15b-uji-selesai-2.png is a sitting screen |
+| A7 | 19 | In the Pemetaan Awal, which question of how many you are on is drawn by dots alone; the words are for a screen reader only | ../celah-murid-sd/sd-10-selesai-tanpa-jawaban.png |
 | A11 | back links on most pages; 23, 36; 31, 32, 52, 64, 74 | The arrow of «← …», the arrow of «Buka →» and «Apa berikutnya →», and the «✓» of status marks are part of what is announced | none (accessibility tree) |
 | C10 | 16, 17 | A step not yet reached is a ring of about 1.6:1 against its card | C10-16-titik-belum.png |
 | B3 | 17 | The card is called «Langkah Anda sekarang», a name outside the three | B3-17-langkah-sekarang.png |
