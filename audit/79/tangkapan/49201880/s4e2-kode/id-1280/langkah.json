@@ -1,0 +1,39 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4e2",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T05:43:21.444Z",
+  "langkah": [
+    {
+      "id": "S4E2-KODE-siklus-admin",
+      "judul": "/pendataan: school code «A-1»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s4e2-kode-siklus-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": {
+          "ada": true,
+          "kirim": 0,
+          "pesan_browser": "Please match the requested format.",
+          "valid": false,
+          "nilai": "A-1",
+          "baris_pintar_alert": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:43:35.336Z",
+      "url": "/pendataan",
+      "ms": 4745
+    }
+  ],
+  "selesai": "2026-12-22T05:43:40.081Z",
+  "sampai_akhir": true
+}
