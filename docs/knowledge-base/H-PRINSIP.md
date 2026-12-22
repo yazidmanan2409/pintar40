@@ -15,7 +15,7 @@
 - **A sitting with no official result** is not an outcome at all: «Tidak ada hasil resmi untuk kesempatan ini.»
 - **«Belum dapat ditentukan» is not «Belum dapat disimpulkan».**
   - The first is a verdict whose deciding data is missing or can't be read.
-  - The second is a figure with too little evidence, always followed by why and by what would make it possible (KOSAKATA §4).
+  - The second is a figure with too little evidence, followed, on the teacher’s own class, by why and by what would make it possible (KOSAKATA §4). On a leader’s page (owner, 17 Dec; since S2b) a withheld row is the phrase alone, with one neutral sentence for the block: no reason per row, no count and no way to the figure.
 - **«Tidak dapat dihitung» means excluded,** not «cannot be computed». The result may exist; it isn't counted.
 - **Why:** a child told «Belum lulus» when the truth is «we couldn't decide» carries a failure home that never happened.
 - **Source:** `KATA-TERLARANG-CATATAN.md` §v3, enforced in CI by `kata-terlarang.json`.
@@ -35,7 +35,7 @@
 - **A screen that can't continue names the one next step.**
   - Recovery: one screen, one sentence, one next step, and no loops (`A3-KODE-PEMULIHAN.md`).
   - Ended without a result: «Tanyakan langkah berikutnya kepada guru Anda.»
-- **«Not enough to conclude» is always followed by why, and by what would make it possible.** Source: KOSAKATA §4.
+- **On the teacher’s own class, «Not enough to conclude» is always followed by why, and by what would make it possible.** On a leader’s page (owner, 17 Dec; since S2b) a withheld row is the phrase alone, with one neutral sentence for the block: no reason per row, no count and no way to the figure. Source: KOSAKATA §4.
 
 ## 4 · A screen never contradicts itself
 

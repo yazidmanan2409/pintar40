@@ -49,7 +49,7 @@ TO VERIFY: Second Eye and Daisy, for each capability description; the unit title
 
 | Unit | What it changed (as recorded) |
 |---|---|
-| **AR-D2** | A class figure on /pimpinan says which test and when it was earned; a mixed-test cell never shows a combined percentage; school-level figures pool across classes but never across tests |
+| **AR-D2** | A class figure on /pimpinan says which test and when it was earned; a mixed-test cell never shows a combined percentage; school-level figures pool across classes ~~but never across tests~~. **As of 22 Dec this holds for the figures AR-D2 and AR-D3 changed, by test definition only:** the cohort comparison still averages across tests, and two recorded versions of one definition are still pooled (owner, 22 Dec: to be corrected in 4.1). |
 | **AR-D3** | The chapter figure across tests, as a preventive guard |
 | **KC1** | The key-correction rule (a correction notifies the affected people; key corrections clear stale explanations) |
 | **E2a / E2b** | The content check: a package carries a check state before it can be approved; nobody acknowledges or downgrades an ERROR |

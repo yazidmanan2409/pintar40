@@ -44,7 +44,7 @@ The last column says **when the constraint still applies**, so a future lead can
 | **Acceptance belongs to the exact commit** (every verdict pinned to «unit-rN @ sha» after a freshness check); a push to a frozen head re-opens the freeze | Walks and runs on a superseded commit were wasted or wrongly accepted; messages cross on fast-changing specifications | [B · Governance §2b](B-governance.md); J-lessons 4, 11, 12, 35 | …specifications can change while several sessions work in parallel |
 | **Red first:** a test that has never been seen failing proves nothing | Tests that pass without the fix hide missing guards | J-lessons 5 | …always |
 | **Push only after a full local preflight passes**, quoting its last line. **Amended 16 Dec (owner): complete PR CI may serve as full-suite evidence; ACTIVE-GOVERNANCE §4 governs; effective per unit once Second Eye and Sharon confirm equivalence** | AR-D2 merged with no push after freeze and no red CI on its first cycle | Plan of record, 7 Dec | …the preflight mirrors CI; revisit if CI's job list and the preflight diverge |
-| **AR-D2: a mixed-test cell never shows a combined percentage** (owner option A) | «PINTAR must be trustworthy before the pilot, not merely correct on today's staging data» | Plan of record, 7 Dec 04:00Z | …different tests or versions can sit in one cell |
+| **AR-D2: a mixed-test cell never shows a combined percentage** (owner option A) **As of 22 Dec this holds for the figures AR-D2 and AR-D3 changed, by test definition only:** the cohort comparison still averages across tests, and two recorded versions of one definition are still pooled (owner, 22 Dec: to be corrected in 4.1). | «PINTAR must be trustworthy before the pilot, not merely correct on today's staging data» | Plan of record, 7 Dec 04:00Z | …different tests or versions can sit in one cell |
 | **A job is re-run at most once, and only if it died before any test ran**; diagnose first | A retry spent on a persistent fault buys nothing | J-lessons 6, 18 | …CI-W54322 and similar faults have no established root cause |
 | **An optimisation must never become a single point of failure** | The proof-reuse gate stopped all CI on one upstream error (#80) | Plan of record, 14 Dec | …any evidence-reuse or caching step exists |
 | **A selftest time limit sits well above the suite's measured runtime** | Two main runs were cancelled at 30 minutes with tests running; the limit became 45 (CI-T1) | Plan of record, 16 Dec | …the suite keeps growing; re-measure before the margin closes |
@@ -70,3 +70,26 @@ The last column says **when the constraint still applies**, so a future lead can
 
 - **ADRs 0001 to 0025 were written during 4.0.** Decisions made in 4.1 are in the plan of record and the owner rulings, not in ADR form; there is no ADR for the 4.1 decisions in §2. Whether to write them is a question for Bob.
 - «see source» rows: the alternatives are in the ADR and were not summarised in this pass. The reasons for ADRs 0005, 0011, 0017, 0018, 0023 and 0024 were read from the ADR texts on 16 Dec (Pete). Remaining «see source» cells name alternatives the ADR records and this page does not summarise. TO VERIFY: Second Eye, the other ADR rows.
+
+## Which rule governs what a leader may see (written 22 Dec)
+
+The permission catalogue says what a reader may be given. The owner's rulings of 17 December say what a leader's page may draw. **Where they differ, the stricter governs** (plan of record, 17 Dec 08:17Z). On a leader's class view, the Dekan's included, no class count is drawn, although the catalogue lists these readers for that figure. Narrowing the catalogue itself needs a migration and is after 4.1.
+
+## What a figure must say (owner, 22 Dec)
+
+Word for word, as relayed by the Chief Architect:
+
+- «ensure that any displayed ratio uses a consistent population and relevant reporting period.»
+- «display the score with sufficient precision to explain the correct verdict.»
+- «distinguish assessment-version comparability, learner counting and metric definitions. A figure labelled as a share of students must measure students, not answers.»
+- «Bring the six previously uncommunicated educational questions together for review. We will consult Dr Gladys where educational judgement is required.»
+
+## Comparable versions, before and after teaching, equal weight of learners (owner, 22 Dec 2026)
+
+Decided by the owner on 22 December 2026 and endorsed by Dr Gladys. Word for word:
+
+1. «Assessment versions may be combined only when their results are established as comparable, including recalculation against the same corrected answer key where applicable. Each learner contributes only the authoritative result permitted by the existing assessment rules. Preserve historical evidence. Where comparability cannot be established, display results separately or withhold the combined average.»
+
+2. «Misunderstandings identified before teaching and difficulties observed after teaching must remain distinguishable. Do not combine them into a single recurring-misunderstanding figure that obscures learning progress. Incorrect answers indicate possible misunderstandings, not automatic proof of them.»
+
+3. «For a learner-based class average, every learner carries equal weight. A completed-chapter-based average is a different metric and must be labelled accordingly. Neither may be represented as overall mastery without sufficient and comparable evidence.»
