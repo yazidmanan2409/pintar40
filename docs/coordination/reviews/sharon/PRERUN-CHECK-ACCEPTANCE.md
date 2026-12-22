@@ -37,4 +37,4 @@ A selection that reads no database may start, and says it checked none.
 No repair, no reset, no retry: it reports. No time budget for a run (a separate matter). It cannot see one test dirtying the next inside a run (A2B-SP2's kind).
 
 ## My review
-The diff, the red and green outputs for F1 to F6, and one walk of my own of any two of them.
+The diff and the red and green outputs for F1 to F6. I also try two of them myself if my environment can run the local stack; if it cannot, my verdict says the outputs are the builder's.
