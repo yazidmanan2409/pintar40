@@ -170,6 +170,8 @@ Ten keys Daisy could not trace, traced by what each is for. Code read, nothing w
 | W-07 | `studio.konten.kode.content_pending_draft` | the two validation marks refuse while an AI draft awaits a decision | not built: only «Ajukan» is held (the E2a test says so) | ~~EXCEPTION PROPOSED~~ UNVERIFIED (C-38, now approved to be built) | C-38 (L-143, one item) |
 | W-08 | `studio.paket.pindah.tujuan_tertutup` | a greyed move-target date says it is not available | suffix not built. On 8 Dec the state could not arise; a third code, `RELEASE_MOVE_TARGET_UNAVAILABLE`, now greys a date and has no cause line on either move screen. Whether a user can reach it is not walked | UNVERIFIED | C-54 |
 
+**The 74-page design check (22 Dec)** is judged finding by finding in [DESIGN-CHECK.md](DESIGN-CHECK.md): 18 breaches of Version 1, 3 already covered, 2 not breaches, 2 new for the owner. It changes no status here.
+
 ## Professional learning: added rows
 
 | # | Requirement | Status | Finding |
