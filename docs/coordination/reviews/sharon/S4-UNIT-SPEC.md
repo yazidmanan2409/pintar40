@@ -140,7 +140,7 @@ The words of record move to Daisy's revised table; its sha closes this part. **D
 
 **Acceptance (b):** Daisy's list of tests and journey scripts holding an old text is the starting list, not the proof. Each is changed exactly; the full database-up suite on the frozen commit and both journeys parts are.
 
-### H · rulings on Second Eye's challenge (22 Dec 06:30Z; read at `9e9e60682`). Govern where a row above differs
+### ~~H ·~~ Rulings on Second Eye's challenge (called «H» in my 06:28Z message; read at `9e9e60682`). Govern where a row above differs
 
 1. **A1 covers six sections, not five.** `PinBaru` («akun.pin.judul», `pin-akun-pin`, inside `AkunSaya`) is a section of `/akun` and takes `Bagian` with the rest; its heading id stays. No new scope: the row is the page.
 2. **A1's red:** the card and PIN sections are drawn after a fetch, so the served page cannot show them. A source check: no `pin-sec` in `akun/page.tsx`, `AkunSaya`, `PinBaru`, `FotoProfil`, `MeninggalkanPintar`, `KeluarSemua`. Z-UX sees the drawn page on the pre-freeze walk.
@@ -152,10 +152,33 @@ The words of record move to Daisy's revised table; its sha closes this part. **D
 **Heading closed (owner, 22 Dec, relayed by the Chief Architect 06:27Z), verbatim:** «Dr Gladys confirms that the heading remains “Capaian Pembelajaran”, with “Learning Outcomes” as its English equivalent. The underlying data continues to represent achievement against individual learning objectives. Do not imply formal phase-level CP attainment. This terminology decision is closed. Proceed with S4.» **Acceptance:** on `/mengajar/[kelas]/bukti` the rows are named as learning objectives, and no text on it, ID or EN, speaks of a phase («fase») or of formal CP attainment. This is a guard: it holds today and must hold on the candidate.
 
 **The Chief Architect's rulings on the challenge (22 Dec 06:30Z); I agree with all four:**
-- **A1, six sections.** For `PinBaru`: the outer section and heading only; its form, secret fields, handler, messages and conditions are unchanged.
+- **A1, six sections.** For `PinBaru`: the outer section and heading only; its form, secret fields, handler, messages and conditions are unchanged (the owner's condition: functionality and security behaviour unchanged).
 - **Browser reds live in the journeys scripts:** each is shown red once on the old code with its sha, fails rather than skips, both parts are green on the frozen head, and the PR text names them. The CI check of the mechanism in point 5 stays.
 - **The failed report send:** as point 4 now reads.
 - **The «Mulai» cases** change with C1 by that one sentence.
+
+### H · the owner's ruling on Z-UX's nine open rows (22 Dec, relayed by the Chief Architect 06:32Z)
+
+**Fix in S4: L-153 and L-98. Accepted exceptions, after 4.1: L-97, L-138, L-05, L-73, L-95, L-137, L-139.** The sixth `/akun` section is approved «provided its functionality and security behaviour remain unchanged». «S4 scope is now closed. No further additions without explicit owner approval, except that genuinely material issues must still be escalated.»
+
+**H1 · L-153, the role card on `/konfigurasi/staf`** (`.pin-staf-peran`, `src/app/experience.css`). School admin; one person's current roles; ID and EN. **Style only, no word or data change.** By reading, `.pin-row` is a two-column grid and the responsibilities line falls into the narrow second column, squeezing the first; a browser shows whether that is the cause. **Done when** at 1280, 768, 390 and 320 no two texts overlap and the place and end date are readable. **Red:** a journeys step that measures the boxes (conditions as for the other browser reds); CI checks the style rule.
+
+**H2 · L-98, «dari {sample}» under a management figure** (`components/pimpinan/AngkaTerkelola.tsx`; `/pimpinan`, `/pimpinan/[simpul]`, the class blocks). Leaders; only figures already shown. Read from the calculators on main `49201880c`:
+
+| Metric | `sample` is | The line |
+|---|---|---|
+| `class.participants`, `institution.participants` | distinct learners | says learners |
+| `class.comprehension`, `class.net_gain`, `institution.net_gain`, `class.readiness_distribution` | distinct learners the figure is drawn from | says learners |
+| `institution.safety_gate_pass_rate` | distinct learners, **but the percentage is over sittings** | must not read as «of N learners»: words say it comes from the sittings of N learners |
+| `institution.competency_outcomes` | **the largest** number of learners on any one objective, not a base for the list | says «at most N», never a denominator for the rows |
+
+- **Noun:** «murid»; «peserta» where the place is professional learning. The database admits professional-learning sittings only into a professional-learning place's own figures, so one figure never mixes the two.
+- **Words:** Daisy's. No figure, threshold, query or privacy rule changes; no count appears that is not on the page today.
+- **Red:** a render of the component per row of the table, old code showing «dari N» with no noun; one professional-learning case reads «peserta».
+
+**L-97, no work now.** The owner suggests «No conclusion can be drawn yet» as a later English for «Belum dapat disimpulkan», which must not reveal why a figure is withheld, and asks me to confirm it suits every context. That is the after-4.1 review; Pete records it.
+
+**The spec is closed again with this part.**
 
 ### F · Siapkan overlap (only if style only)
 
