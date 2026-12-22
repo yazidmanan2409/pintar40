@@ -17,12 +17,26 @@ So:
 3. **A line no product route reaches is dropped** from the spec and the tests and listed here with why; no fixture forces one. So far: PRE_TEST_NOT_FINALIZED (the screen redirects first, and no product act un-finishes a Pemetaan Awal). The builder adds any other row it cannot reach. The replaced-function case stays: it proves that the never-named and unlisted rules can fail.
 4. **No second line for a professional-learning participant** under these new lines (the «guru» sentence is not drawn for them; Daisy is being asked).
 
-**Cases that do not meet the plan's line («a refusal at press time is shown by name», AR-E)**, for the owner before the build:
+~~**Cases that do not meet the plan's line («a refusal at press time is shown by name», AR-E)**, for the owner before the build:~~ (decided: see the accepted exception at the top)
 - A. Standalone screen, no sitting of the learner's own (closed, window ended, withdrawn): the neutral line.
 - B. An assignment ended or taken from the learner, either route: the neutral line.
 - C. The three refusals `may_start_assessment` does not give: the error page, as today.
 - D. Pemetaan / Uji Penguasaan where the screen redirects first (unfinished Pemetaan Awal, attempt already used): the learner lands on the product's own page, with no refusal line.
 A suspended person is never named by ruling; that is not a shortfall.
+
+## ACCEPTED EXCEPTION to the named-refusal requirement for 4.1 (`AUDIT-79-AR79-PLAN.md` line 143)
+**Owner decision, 22 Dec** (relayed by the Chief Architect, 02:28Z), verbatim:
+> «Option A approved. Record this as an explicitly accepted exception to the named-refusal requirement for 4.1. Carry the more precise explanation forward for consideration during rationalisation. No additional scope. Proceed as planned.»
+
+Option A: no migration; the reason is named only where it is safe to name it; otherwise one neutral line with the way back, never an error page.
+
+**The cases it covers** (a refused «Mulai» that does not name its reason):
+- A. Standalone start screen, the learner holds no sitting of their own there (including closed, window ended, withdrawn): the neutral line.
+- B. The assignment has been ended or taken from the learner, either route: the neutral line.
+- D. Pemetaan Awal or Uji Penguasaan, where the screen already sends the learner on before any line could be drawn (unfinished Pemetaan Awal, attempt already used): the product's own page, no refusal line.
+
+**Not covered by these words:** C, the three refusals `may_start_assessment` does not give. They keep the error page and remain the separate stated limit (LATER, post-4.1 list).
+**Carried forward:** naming the reason in A and B, for consideration during rationalisation. Nothing is added to this unit.
 
 21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
