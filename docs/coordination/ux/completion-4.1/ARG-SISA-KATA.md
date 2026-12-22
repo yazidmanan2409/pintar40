@@ -2,15 +2,15 @@
 
 Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledger rows for S4 (22 December) with the rule: «Apply terminology according to the audience and institutional context, not through indiscriminate replacement.» This table is the text of record. It is decided key by key: **do not apply it by search and replace.**
 
-**90 keys listed: 88 to build, 2 marked WAITS, UX-41. 2 primary-school rows, no new key.** Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
+**87 keys and 2 primary-school rows, no new key.** This revision is final. Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
 
 | L-17 | L-18 | L-19 | L-22 | L-24 | L-25 | L-34 | L-49 | L-65 | L-92 | L-93 | L-100 | Error page |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 30 | 11 | 2 | 26 | 14 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 27 | 11 | 2 | 26 | 14 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 ## Notes to read first
 
-1. **Two rows wait: do not build them.** «Penguasaan per bagian» (`mengajar.bukti.bagian`) is Dr Gladys's wording (D-068, D-157(a), UX-41, open), and `tindakan.lihat_topik` quotes it. Both stay until the owner answers (Chief Architect, 22 December). `selftest/b5c.test.ts` B5C-BUKTI-K01 stays green as it is. The expected words for these two keys are today's words.
+1. **UX-41 is answered** (owner, 22 December, verbatim): «Dr Gladys has approved the heading “Capaian Pembelajaran”, replacing “Penguasaan per bagian”. Preserve the distinction between Tujuan Pembelajaran in schools and Kompetensi/CPL in higher education. Do not change the underlying educational meaning or calculations. Incorporate the approved heading into S4 and update the relevant wording and journey assertions accordingly.» The heading is for `mengajar.bukti.bagian` only. The English «Learning Outcomes» is Daisy's proposal; only the Indonesian was approved. `selftest/b5c.test.ts` B5C-BUKTI-K01 is restated to the new heading with this ruling, not merely edited.
 2. **L-17 is words only but wide.** No database or code change. «tujuan pembelajaran» is much longer than «topik»: the grid's first column and the headings need a look at 320 px.
 3. **L-18 says «materi», where my earlier list said «bab».** The pass mark is recorded per course (`school_pass_marks.course_id`) and a course can hold several chapters.
 4. **L-34 is a code change, not words.** `namaBab` already drops a repeated subject; `src/app/belajar/[tugas]/lanjut/page.tsx:166` and `src/app/konfigurasi/page.tsx:1087` still join subject and title by hand. Which pages still show the doubling I have not walked.
@@ -43,12 +43,9 @@ Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledg
 | `kisi.topik.belum_ditentukan` · /laporan class summary (KisiTopik) | head, dean | «Topik belum dapat ditentukan» → **«Tujuan pembelajaran belum dapat ditentukan»** | «Topic cannot be determined yet» → **«Learning objective cannot be determined yet»** | One row or column is one learning objective (MC-4); «topik» is a second name for it. |
 | `kisi.topik.belum_ditentukan_dasar` · /laporan class summary (KisiTopik) | head, dean | «Hasil ini tidak digabung dengan topik lain.» → **«Hasil ini tidak digabung dengan tujuan pembelajaran lain.»** | «These results are not combined with any other topic.» → **«These results are not combined with any other learning objective.»** | One row or column is one learning objective (MC-4); «topik» is a second name for it. |
 | `laporan.bab.beberapa_tes` · /laporan class summary | teacher, head | «Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» → **«Lebih dari satu tes. Tujuan pembelajaran ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.»** | «More than one test. This topic was tested with more than one test, so the figures are not combined.» → **«More than one test. This learning objective was tested with more than one test, so the figures are not combined.»** | One row or column is one learning objective (MC-4); «topik» is a second name for it. |
-| **WAITS, UX-41** · `mengajar.bukti.bagian` · /mengajar/[kelas]/bukti | teacher | «Penguasaan per bagian» → **«Penguasaan per tujuan pembelajaran»** | «Mastery by part» → **«Mastery by learning objective»** | **WAITS, UX-41. Do not build.** Rows are objectives; see note 1. |
+| `mengajar.bukti.bagian` · /mengajar/[kelas]/bukti | teacher | «Penguasaan per bagian» → **«Capaian Pembelajaran»** | «Mastery by part» → **«Learning Outcomes»** | Dr Gladys's approved heading, this heading only (UX-41). |
 | `mengajar.bukti.bagian_banyak_tes` · /mengajar/[kelas]/bukti | teacher | «{nama}: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» → **«{nama}: Lebih dari satu tes. Tujuan pembelajaran ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.»** | «{nama}: More than one test. This part was tested with more than one test, so the figures are not combined.» → **«{nama}: More than one test. This learning objective was tested with more than one test, so the figures are not combined.»** | One row or column is one learning objective (MC-4); «topik» is a second name for it. |
-| **WAITS, UX-41** · `tindakan.lihat_topik` · /mengajar/[kelas]/bukti and report figures | teacher | «Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah.» → **«Tujuan pembelajaran mana yang paling menurunkan angka ini: lihat Penguasaan per tujuan pembelajaran di bawah.»** | «To see which topics pull this figure down, see mastery by part below.» → **«To see which learning objectives pull this figure down, see Mastery by learning objective below.»** | **WAITS, UX-41. Do not build.** Rows are objectives; see note 1. |
-| `metrik.kompetensi.arti` · /laporan school summary | head, dean | «Rata-rata penguasaan pada tiap ranah yang diukur.» → **«Rata-rata penguasaan pada tiap tujuan pembelajaran yang diukur.»** | «The average mastery in each domain that was measured.» → **«The average mastery on each learning objective that was measured.»** | Each row is one objective, not a domain (catalogue MC-4). |
-| `laporan.sekolah.semua_cukup` · /laporan school summary | head, dean | «Semua bidang kompetensi berada di 60% ke atas.» → **«Semua tujuan pembelajaran berada di 60% ke atas.»** | «Every competency domain is at 60% or above.» → **«Every learning objective is at 60% or above.»** | Each row is one objective, not a domain (catalogue MC-4). |
-| `laporan.sekolah.semua_cukup_sebagian` · /laporan school summary | head, dean | «Semua bidang kompetensi yang punya angka berada di 60% ke atas.» → **«Semua tujuan pembelajaran yang punya angka berada di 60% ke atas.»** | «Every competency domain with a figure is at 60% or above.» → **«Every learning objective with a figure is at 60% or above.»** | Each row is one objective, not a domain (catalogue MC-4). |
+| `tindakan.lihat_topik` · /mengajar/[kelas]/bukti | teacher | «Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah.» → **«Tujuan pembelajaran mana yang paling menurunkan angka ini: lihat Capaian Pembelajaran di bawah.»** | «To see which topics pull this figure down, see mastery by part below.» → **«To see which learning objectives pull this figure down, see Learning Outcomes below.»** | Names the rows «tujuan pembelajaran» and quotes the heading below it on the teacher's evidence page. |
 | `laporan.komposisi.penguatan_arti` · /laporan class summary | teacher, head | «Murid kelas ini di pita «{pita}», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya.» → **«Murid kelas ini di pita «{pita}», menurut abjad. Ini daftar tujuan pembelajaran yang perlu dipelajari lagi, bukan penilaian atas muridnya.»** | unchanged «This class's students in the «{pita}» band, in alphabetical order. It lists what to study again; it is not a judgement of the student.» | The list under it is each student's objectives; «bagian» on a staff page reads as the school's Bagian. |
 | `laporan.komposisi.berikutnya_penguatan` · /laporan class summary | teacher, head | «Mulai dari murid di bagian {huruf}: buka namanya untuk melihat hasil dan bagian yang perlu dipelajari lagi.» → **«Mulai dari murid di bagian {huruf}: buka namanya untuk melihat hasil dan tujuan pembelajaran yang perlu dipelajari lagi.»** | unchanged «Start with the students in section {huruf}: open a name to see their results and what to study again.» | The list under it is each student's objectives; «bagian» on a staff page reads as the school's Bagian. |
 | `hasilbelajar.b` · /belajar/hasil section B heading; teacher reads it on the student page | learner, teacher | «Bagian per bab» → **«Tujuan pembelajaran per bab»** | «Parts of each chapter» → **«Learning objectives in each chapter»** | The table under it lists objectives by name, and the result page already says «Per tujuan pembelajaran». |
@@ -184,7 +181,7 @@ Every other key that each row's own word search finds, with the reason.
 **L-17**
 
 - No page draws them. (2): `tindakan.ulangi`, `tindakan.lanjut`
-- The name of a measure, not of a row. (1): `metrik.kompetensi.label`
+- **The Kompetensi measure keeps its own words in S4** (owner, 22 December: keep Tujuan Pembelajaran and Kompetensi/CPL distinct). No institution type is recorded, so a report page is not told whether it is a school or higher education. A course does record its level (`courses.stage`), so a later unit could choose the word per material. (4): `metrik.kompetensi.label`, `metrik.kompetensi.arti`, `laporan.sekolah.semua_cukup`, `laporan.sekolah.semua_cukup_sebagian`
 - Already says «tujuan pembelajaran», or «bagian» means belonging to a package. (1): `studio.soal.masalah.item_objective_unknown`
 - Learner reads it: «bagian» is the plain word for what to read or go back to, and the frozen dictionary keeps «bagian bacaan». (18): `pelajaran.visual.pecahan`, `hasil.baca_lagi_arti`, `hasil.target.belum_arti_peserta`, `hasilbelajar.ulang_banyak`, `hasilbelajar.baca_lagi_banyak`, `hasilbelajar.berikutnya_baca_lagi`, `hasilbelajar.berikutnya_ulang`, `map.kosong`, `map.kuat.arti`, `map.page`, `hasil.target.belum_arti`, `siklus.target.lihat_ulang`, `tur.bantuan.sekolah`, `tur.nt.3.isi`, `tur.nt.5.isi`, `tur.sm.3.isi`, `tur.sm.5.isi`, `tur.pg.7.isi`
 - The school's structure Bagian, a part of the school, or a structural «part of». (26): `pendataan.kode.arti`, `pendataan.kode.beku`, `pendataan.masalah.tempat_asing`, `pendataan.maju.terputus`, `config.persiapan.kelas.cara`, `config.roles.lingkup_arti`, `config.struktur.galat.induk_tidak_sah`, `config.struktur.galat.bukan_sekolah`, `config.struktur.galat.simpul_tidak_sah`, `config.struktur.intro`, `config.struktur.langkah.bagian`, `config.struktur.langkah.tingkat`, `config.struktur.kosong`, `config.struktur.tingkat_kosong`, `config.struktur.jenis.BAGIAN`, `config.struktur.tambah.BAGIAN`, `config.struktur.untuk.arti`, `config.peserta.tanpa_tempat`, `config.pemeliharaan.arti`, `entry.pimpinan`, `galat.place_already_placed`, `audit.kenaikan.bagian`, `audit.kenaikan.bagian_umum`, `galat.role_scope_required`, `audit.aksi.structure.bagian_created`, `audit.aksi.structure.deactivated`
@@ -233,7 +230,7 @@ Every other key that each row's own word search finds, with the reason.
 
 **L-93**
 
-- «and above» a figure, or a threshold. (2): `kesiapan.catatan`, `laporan.sekolah.zona`
+- «and above» a figure, or a threshold. (4): `kesiapan.catatan`, `laporan.sekolah.zona`, `laporan.sekolah.semua_cukup`, `laporan.sekolah.semua_cukup_sebagian`
 - By its sentence it points within its own page (not walked). (18): `akuntabilitas.keterangan`, `mengajar.soal.arti`, `laporan.komposisi.awal_akhir_dilindungi`, `laporan.sekolah.berikutnya_kesiapan`, `laporan.bab.dasar`, `pendataan.unggah.perlu_kode`, `config.struktur.galat.induk_nonaktif`, `studio.langkah.tunggu.penyusun`, `studio.langkah.tunggu.wewenang`, `hasil.review.kunci_terkini`, `hasil.dihitung_ulang`, `studio.unggah.masalah_lain`, `studio.unggah.json_arti`, `aktivasi.ulang.gagal.KARTU_TIDAK_ADA`, `aktivasi.baru.periksa_arti`, `tur.pg.1.kosong`, `mengajar.akhiri.konfirmasi`, `mengajar.cepat.hidup.catatan`
 
 **L-100**
@@ -248,18 +245,16 @@ Searched without regard to case on `49201880c`: `selftest/`, `audit/`, `scripts/
 
 | Row | File | Lines |
 |---|---|---|
-| WAITS, UX-41 | `audit/journey.mjs` | 2444, 2514 |
-| WAITS, UX-41 | `audit/staging/golden-school-laporan.mjs` | 359, 362, 363, 364 |
-| WAITS, UX-41 | `selftest/b5c.test.ts` | 159, 160, 161, 169 |
-| WAITS, UX-41 | `selftest/d088g.test.ts` | 155 |
-| WAITS, UX-41 | `selftest/d78.test.ts` | 169 |
 | L-17 | `audit/c12.mjs` | 601 |
+| L-17 | `audit/journey.mjs` | 2444, 2514 |
+| L-17 | `audit/staging/golden-school-laporan.mjs` | 359, 362, 363, 364 |
 | L-17 | `audit/staging/golden-school-pd.mjs` | 76 |
 | L-17 | `selftest/ard2-app.test.ts` | 166, 172, 188, 209 |
 | L-17 | `selftest/b5a.test.ts` | 872, 934 |
-| L-17 | `selftest/d78.test.ts` | 233, 234 |
+| L-17 | `selftest/b5c.test.ts` | 159, 160, 161, 169 |
+| L-17 | `selftest/d088g.test.ts` | 155 |
+| L-17 | `selftest/d78.test.ts` | 169, 233, 234 |
 | L-17 | `selftest/s2b-blok.test.ts` | 685 |
-| L-17 | `selftest/z-ux.test.ts` | 78, 79, 195 |
 | L-18 | `audit/journey.mjs` | 1250 |
 | L-18 | `selftest/e4b1-app.test.ts` | 19, 20, 23, 24 |
 | L-18 | `selftest/z-ux.test.ts` | 491 |
@@ -278,6 +273,6 @@ Searched without regard to case on `49201880c`: `selftest/`, `audit/`, `scripts/
 | L-100 | none found | |
 | error page | none found | |
 
-- **Rows marked WAITS, UX-41** hold the heading that stays: change nothing there until it is answered.
+- **`selftest/b5c.test.ts` B5C-BUKTI-K01** cites the 3 November ruling in its comment, assertions and verdict; its description in `selftest/manifest.json` should be restated with it.
 - **Journey scripts** are the `audit/*.mjs` and `audit/staging/*.mjs` rows above. Older walk scripts under `docs/` also quote some old texts; they are evidence records and are not run.
 - **Limit of the method:** a test that builds a sentence from pieces, or matches a very short word, can be missed. The full database-up suite on the frozen commit is the check.

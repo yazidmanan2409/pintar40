@@ -86,28 +86,16 @@
    "More than one test. This learning objective was tested with more than one test, so the figures are not combined."
   ],
   "mengajar.bukti.bagian": [
-   "Penguasaan per bagian",
-   "Mastery by part"
+   "Capaian Pembelajaran",
+   "Learning Outcomes"
   ],
   "mengajar.bukti.bagian_banyak_tes": [
    "{nama}: Lebih dari satu tes. Tujuan pembelajaran ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
    "{nama}: More than one test. This learning objective was tested with more than one test, so the figures are not combined."
   ],
   "tindakan.lihat_topik": [
-   "Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah.",
-   "To see which topics pull this figure down, see mastery by part below."
-  ],
-  "metrik.kompetensi.arti": [
-   "Rata-rata penguasaan pada tiap tujuan pembelajaran yang diukur.",
-   "The average mastery on each learning objective that was measured."
-  ],
-  "laporan.sekolah.semua_cukup": [
-   "Semua tujuan pembelajaran berada di 60% ke atas.",
-   "Every learning objective is at 60% or above."
-  ],
-  "laporan.sekolah.semua_cukup_sebagian": [
-   "Semua tujuan pembelajaran yang punya angka berada di 60% ke atas.",
-   "Every learning objective with a figure is at 60% or above."
+   "Tujuan pembelajaran mana yang paling menurunkan angka ini: lihat Capaian Pembelajaran di bawah.",
+   "To see which learning objectives pull this figure down, see Learning Outcomes below."
   ],
   "laporan.komposisi.penguatan_arti": [
    "Murid kelas ini di pita «{pita}», menurut abjad. Ini daftar tujuan pembelajaran yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
