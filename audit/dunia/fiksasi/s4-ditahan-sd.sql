@@ -5,7 +5,7 @@
 -- (tangguhkan_akun: the open sitting is held) and lifts the suspension (aktifkan_kembali_akun). The sitting stays held for the teacher.
 do $$ begin perform set_config('app.seed_intent', 'synthetic', true); end $$;
 do $$
-declare p uuid; ua uuid; aa uuid; s uuid; r record;
+declare p uuid; ua uuid; aa uuid; s uuid; r record; adm uuid; aadm uuid; tingkat uuid;
 begin
   perform dunia.jaga();
   if dunia.ambil('s4.sesi_ditahan') is not null then raise notice 'already loaded, nothing done'; return; end if;
@@ -18,6 +18,13 @@ begin
    where i.name = 'Sekolah Sintetis Siklus' and n.name = '5S' and d.title like 'Pemetaan Awal%' and x.status::text = 'OPEN' limit 1;
   if aa is null then raise exception 'S4-ditahan-sd: no open Pemetaan Awal for 5S'; end if;
   perform dunia.simpan('sd.penugasan', aa::text);
+  -- the product calls a learner «SD» only on affirmative evidence in a name (src/lib/tahap-belajar.ts): the school admin renames the Tingkat, by the product's own function
+  select a.person_id, u.id into adm, aadm from auth.users u join public.accounts a on a.auth_user_id = u.id where u.email = 'siklus-admin@synthetic.pintar.test';
+  perform dunia.simpan('s4.admin', jsonb_build_object('email', 'siklus-admin@synthetic.pintar.test', 'person', adm, 'auth', aadm)::text);
+  select n.parent_id into tingkat from public.org_nodes n join public.institutions i on i.id = n.institution_id where i.name = 'Sekolah Sintetis Siklus' and n.name = '5S';
+  perform dunia.sebagai('s4.admin');
+  perform public.rename_school_node(tingkat, 'Kelas 5 SD');
+  perform dunia.sebagai(null);
   s := dunia.duduk('sd.murid', aa, '{}', 1);
   perform dunia.sebagai('pintar.admin1');
   perform public.tangguhkan_akun(p, 'ADMINISTRATIVE', 'Sintetis: penangguhan sementara (dunia audit S4).');
