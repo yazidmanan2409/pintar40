@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | S4 spec: Second Eye's challenge | **Ruled**, section H: six sections on `/akun`, browser behaviour proven by journeys plus a CI check | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | «Mulai» candidate @ 0e62d00b8 (PR #152, not frozen) | **Read: no blocker; not FINAL** (CI and journeys pending) | [MULAI-DIFF-READ-0e62d00b.md](MULAI-DIFF-READ-0e62d00b.md) |
 | 2026-12-22 | S4 specification closed on Daisy's final words | **SPEC closed**, for Second Eye's challenge | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec part G (Daisy's words for the twelve rows and the error page) | **SPEC amended**; two items await the Chief Architect and the owner | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |

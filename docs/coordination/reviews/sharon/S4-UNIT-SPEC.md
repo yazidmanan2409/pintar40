@@ -140,6 +140,15 @@ The words of record move to Daisy's revised table; its sha closes this part. **D
 
 **Acceptance (b):** Daisy's list of tests and journey scripts holding an old text is the starting list, not the proof. Each is changed exactly; the full database-up suite on the frozen commit and both journeys parts are.
 
+### H · rulings on Second Eye's challenge (22 Dec 06:30Z; read at `9e9e60682`). Govern where a row above differs
+
+1. **A1 covers six sections, not five.** `PinBaru` («akun.pin.judul», `pin-akun-pin`, inside `AkunSaya`) is a section of `/akun` and takes `Bagian` with the rest; its heading id stays. No new scope: the row is the page.
+2. **A1's red:** the card and PIN sections are drawn after a fetch, so the served page cannot show them. A source check: no `pin-sec` in `akun/page.tsx`, `AkunSaya`, `PinBaru`, `FotoProfil`, `MeninggalkanPintar`, `KeluarSemua`. Z-UX sees the drawn page on the pre-freeze walk.
+3. **A2's blank field** is an answer of spaces only; an empty one never leaves the browser (`required` stays).
+4. **A2's failed send** needs no replaced function and no new exception. It is not a required test: Z-UX walks it once on the candidate by holding a lock on the reports table until the call times out. ~~make the send fail~~ The required red for kept text is the spaces-only refusal: the other two answers are still there. The page passes `ditolak` for every refusal code, `REPORT_FAILED` included.
+5. **Behaviour that needs a browser** (A2 kept and then removed; both E2 forms; L-88b) has two proofs: a journeys step, shown red on main before the change and green in **both** journeys runs on the candidate; and a check the CI verdict runs on the mechanism, red on main: A2, a source check that the form and `/lapor/saya` mount the kept-entry pieces (their rules are already tested without a browser); L-88b, the served form carries `novalidate` (the post over HTTP is already green on old code); E2, a source check that the fields are controlled. For «Catat keputusan» the journeys step may alter the hidden `ke` to force a refusal; no lock is needed.
+6. **Build notes, agreed:** L-88b keeps `pattern` and adds `noValidate`, and with it Z-UX's F-1 conditions apply (field marked invalid and described by the line, focus once). A4's helper stays named `e`. E2 needs controlled fields in a client component; that values survive the redirect is a reading until the browser shows it. G's old-text search starts from Daisy's list **and** Second Eye's (`a1-layar`, `ard-menunggu-app`, `selftest/manifest.json`, `plants.json`, comments and descriptions included).
+
 ### F · Siapkan overlap (only if style only)
 
 `/mengajar/[kelas]/siapkan`, teacher, a refused row at 1280: title, origin, date and reason overlap. In S4 only as a style rule on that row; red = Z-UX's overlap measurement on the old code.
