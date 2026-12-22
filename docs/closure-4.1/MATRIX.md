@@ -805,25 +805,25 @@ Not entered: the baseline and code tables (§1, the «existing architecture» pa
 | TP-17 | A protected sitting’s deadline moves by exactly the protected interval, across overlapping and successive stops; suspension holds are kept | `docs/completion-4.1/THE-PLAN.md:782-847` | NOT ESTABLISHED by this reading (SR-34) | UNVERIFIED |
 | TP-18 | The closer does not select protected sittings and commits in small batches | `docs/completion-4.1/THE-PLAN.md:849-864` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270119150000_the_closer_commits_in_small_batches_under_the_fence.sql` | UNVERIFIED |
 | TP-19 | A stop takes effect within 5 seconds at the 95th percentile; a 50,000-sitting scale test and a smaller one in CI | `docs/completion-4.1/THE-PLAN.md:1096-1104` | PRESENT as `selftest/a2a-skala.ts:34`; its result on the candidate and the CI variant NOT ESTABLISHED | UNVERIFIED |
-| TP-20 | Sharon’s nine emergency scenarios are required evidence, green on the candidate | `docs/completion-4.1/THE-PLAN.md:1019-1051` | NOT ESTABLISHED | UNVERIFIED |
+| TP-20 | Sharon’s nine emergency scenarios are required evidence, green on the candidate | `docs/completion-4.1/THE-PLAN.md:1019-1051` | NOT ESTABLISHED **Test by test:** SC-01 to SC-09. | UNVERIFIED |
 | TP-21 | Warnings in the school’s zone, named (WIB, WITA, WIT); banner T−60 and T−30 closable, T−15 not; minutes refresh in place | `docs/completion-4.1/THE-PLAN.md:885-888, 925-927` | PRESENT that no banner formats with a fixed zone (`jamWib` gone from it); the closable states NOT ESTABLISHED | UNVERIFIED |
 | TP-22 | The stop wordings during, after and on reopening, the five refusals and the teacher’s list are Daisy’s exact sentences | `docs/completion-4.1/THE-PLAN.md:943-977` | PRESENT `src/lib/hle.ts:5794`, `src/lib/hle.ts:5800`, `src/lib/hle.ts:5811`, `src/lib/hle.ts:4584`, `src/lib/hle.ts:8396`, `src/lib/hle.ts:5873`, `src/lib/hle.ts:4923` (each found by its opening words) | UNVERIFIED |
 | TP-23 | The emergency form says what will be stopped, keeps the phrase «HENTIKAN SEKARANG»; only an Admin PINTAR lifts, a school admin is told so; «Admin platform» nowhere | `docs/completion-4.1/THE-PLAN.md:935-941` | PRESENT `src/lib/hle.ts:5861`, `src/lib/hle.ts:5856`, `src/lib/hle.ts:5866`; no «Admin platform» in `hle.ts` | UNVERIFIED |
-| TP-24 | The emergency form’s reasons are the planned list plus «Masalah keamanan» and «Masalah integritas data» | `docs/completion-4.1/THE-PLAN.md:936-938` | ABSENT: the form takes free text only (`src/app/konfigurasi/page.tsx:1821`); neither phrase is in `hle.ts` | UNVERIFIED |
+| TP-24 | The emergency form’s reasons are the planned list plus «Masalah keamanan» and «Masalah integritas data» | `docs/completion-4.1/THE-PLAN.md:936-938` | Not built, and deferred by record (A2B-R1: `PLAN-A3-C3W-Z.md:185`, `STATUS-2026-11-16.md:48`, `:83`); the owner to be told. The form takes free text only (`src/app/konfigurasi/page.tsx:1821`); neither phrase is in `hle.ts` | UNVERIFIED |
 | TP-25 | A reviewer note is kept against one revision and shown for every revision in the chain, saying which | `docs/completion-4.1/THE-PLAN.md:1165-1168` | PRESENT `src/components/studio/CatatanPeninjau.tsx:23`, `:68` | UNVERIFIED |
 | TP-26 | A note is written by a reviewer of that content, never edited, replaced by a new one, never a metric source | `docs/completion-4.1/THE-PLAN.md:1170-1179` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270121110000_a_reviewer_notes_what_a_wrong_option_reveals.sql:10-18`; the gate `:177-185`; test `selftest/c2w-catatan.test.ts:195` | UNVERIFIED |
-| TP-27 | Notes never print and no learner can read one | `docs/completion-4.1/THE-PLAN.md:1179, 1199-1201` | PRESENT for print `src/components/studio/CatatanPeninjau.tsx:77`; learner reading refused NOT ESTABLISHED | UNVERIFIED |
+| TP-27 | Notes never print and no learner can read one | `docs/completion-4.1/THE-PLAN.md:1179, 1199-1201` | PRESENT for print `src/components/studio/CatatanPeninjau.tsx:77`; learner reading refused NOT ESTABLISHED **Learner reading refused:** test `C2W-B2` states a learner reads no note (statement in `selftest/manifest.json`; body not read). | UNVERIFIED |
 | TP-28 | A teacher’s permission to continue is single use, lasts 10 minutes, is enforced in the database and recorded as a RECONNECT observation | `docs/completion-4.1/THE-PLAN.md:1323-1329` | PRESENT `supabase/migrations/20270121240000_a_sitting_is_recovered_on_another_session.sql:137`, `:166` | UNVERIFIED |
-| TP-29 | Every answer records the generation it was acknowledged under; the latest generation, then sequence, counts; the finish check counts earlier devices’ answers | `docs/completion-4.1/THE-PLAN.md:1331-1339` | PRESENT that the migration asserts the ordering `supabase/migrations/20270121220000_a_sitting_has_one_writer.sql:404-405`; the finish rule NOT ESTABLISHED | UNVERIFIED |
+| TP-29 | Every answer records the generation it was acknowledged under; the latest generation, then sequence, counts; the finish check counts earlier devices’ answers | `docs/completion-4.1/THE-PLAN.md:1331-1339` | PRESENT that the migration asserts the ordering `supabase/migrations/20270121220000_a_sitting_has_one_writer.sql:404-405`; the finish rule NOT ESTABLISHED **Finish rule:** test `A3-P17` (statement in `selftest/manifest.json`; body not read). | UNVERIFIED |
 | TP-30 | The teacher’s row says a learner asks to continue, and the teacher can allow it | `docs/completion-4.1/THE-PLAN.md:1380` | PRESENT `src/lib/hle.ts:4630`; `src/lib/pengerjaan-tampil.ts:93`; in the neutral wording (O-4) | UNVERIFIED |
 | TP-31 | Afterwards the learner’s record says when the sitting was continued and who allowed it | `docs/completion-4.1/THE-PLAN.md:1381` | ABSENT: no such line in `hle.ts`; see SR-11 and C-95 | UNVERIFIED |
-| TP-32 | Where the device differs, the learner is shown where they were, when it was last saved, how many are answered, and that the other device stops saving | `docs/completion-4.1/THE-PLAN.md:1377, 1393-1399` | ABSENT: the screen asks «Lanjutkan di sini?» with none of these (`src/app/belajar/_components/LanjutkanDiSini.tsx:85-95`); its comment says the app cannot tell whether the device differs (`:6`); that this was accepted NOT ESTABLISHED | UNVERIFIED |
+| TP-32 | Where the device differs, the learner is shown where they were, when it was last saved, how many are answered, and that the other device stops saving | `docs/completion-4.1/THE-PLAN.md:1377, 1393-1399` | ABSENT: the screen asks «Lanjutkan di sini?» with none of these (`src/app/belajar/_components/LanjutkanDiSini.tsx:85-95`); its comment says the app cannot tell whether the device differs (`:6`); that this was accepted NOT ESTABLISHED **Words:** Daisy’s neutral form O-4, «no sentence says perangkat lain» (`A3-LAYAR-CHANGE-NOTE.md:49`); the rest of the row is with Daisy (Chief Architect, 22 Dec). | UNVERIFIED |
 | TP-33 | The recovery red cases are written first, and the three recovery journeys run | `docs/completion-4.1/THE-PLAN.md:1407-1409, 1447-1448` | NOT ESTABLISHED | UNVERIFIED |
 | TP-34 | A generated draft is accepted, edited or deleted by an educator, and the database refuses submission while one is not | `docs/completion-4.1/THE-PLAN.md:1512-1516` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270122130000_a_generated_draft_is_kept_or_removed_before_it_is_submitted.sql:15`; `src/lib/hle.ts:3543` | UNVERIFIED |
-| TP-35 | The author chooses how hard the drafts are: Mudah, Sedang or Sulit | `docs/completion-4.1/THE-PLAN.md:1586-1587` | ABSENT: the form has lesson, source, objectives, number and the rights box; no difficulty (`src/components/studio/DrafAi.tsx:125-182`) | UNVERIFIED |
-| TP-36 | Source: this lesson’s text, another lesson of the package, or pasted text | `docs/completion-4.1/THE-PLAN.md:1500-1502, 1586` | PRESENT for a chosen lesson or pasted text `src/components/studio/DrafAi.tsx:148-149`; another lesson as the source for this lesson’s objectives NOT ESTABLISHED | UNVERIFIED |
+| TP-35 | The author chooses how hard the drafts are: Mudah, Sedang or Sulit | `docs/completion-4.1/THE-PLAN.md:1586-1587` | ABSENT: the form has lesson, source, objectives, number and the rights box; no difficulty (`src/components/studio/DrafAi.tsx:125-182`) The builder said this openly to Daisy (`c3w-1-HANDOFF.md`, «For Daisy»); no decision found. AI drafting is not active; to the owner with TP-36 and TP-38 (Chief Architect). | UNVERIFIED |
+| TP-36 | Source: this lesson’s text, another lesson of the package, or pasted text | `docs/completion-4.1/THE-PLAN.md:1500-1502, 1586` | PRESENT for a chosen lesson or pasted text `src/components/studio/DrafAi.tsx:148-149`; **another lesson of the package as the source: ABSENT** («is not built», `c3w-1-HANDOFF.md`, «For Daisy»); no decision found | UNVERIFIED |
 | TP-37 | The reviewer sees how many of the questions were drafted with AI, and each card’s provenance | `docs/completion-4.1/THE-PLAN.md:1581` | PRESENT `src/app/studio/paket/[course]/page.tsx:404`, `:576` | UNVERIFIED |
-| TP-38 | The provenance line stays readable in Bank Soal and «Riwayat soal» | `docs/completion-4.1/THE-PLAN.md:1582` | ABSENT: the provenance card is drawn on the package page only; `src/app/studio/bank/` does not read it | UNVERIFIED |
+| TP-38 | The provenance line stays readable in Bank Soal and «Riwayat soal» | `docs/completion-4.1/THE-PLAN.md:1582` | ABSENT: the provenance card is drawn on the package page only; `src/app/studio/bank/` does not read it No decision found. | UNVERIFIED |
 | TP-39 | Limits per school and per educator, refused until set (as amended by ruling 39) | `docs/completion-4.1/THE-PLAN.md:1540-1543` | PRESENT (on the file’s own comment; the statements not read) `supabase/migrations/20270122100000_an_ai_draft_attempt_is_reserved_then_settled_or_released.sql:69-85`; see AD1-28 | UNVERIFIED |
 | TP-40 | The provider sits behind one server-only module; a repeated submit does not call it again | `docs/completion-4.1/THE-PLAN.md:1545-1547, 1560-1562` | ~~PRESENT for the repeated submit on the file’s own comment `supabase/migrations/20270122110000_an_ai_draft_request_is_checked_for_personal_information_first.sql:17`; the module NOT ESTABLISHED~~ PRESENT (in part on the file’s own comment; those statements not read): one module, `src/lib/ai/`, called from the staff drafting route only (`src/app/api/draf-ai/route.ts:4-6`); the repeated-submit half on the file’s own comment (`supabase/migrations/20270122110000_an_ai_draft_request_is_checked_for_personal_information_first.sql:17`) | UNVERIFIED |
 | TP-41 | One supervised generation on staging with the real provider, its keys checked by an educator | `docs/completion-4.1/THE-PLAN.md:1624, 1641-1642` | NOT ESTABLISHED | UNVERIFIED |
@@ -838,6 +838,116 @@ Not entered: the baseline and code tables (§1, the «existing architecture» pa
 | TP-50 | Daisy’s pass on the candidate: every new screen at three widths, keyboard only; one vocabulary; school time; printed footer in monochrome; the human NVDA and TalkBack check | `docs/completion-4.1/THE-PLAN.md:1924-1928` | NOT ESTABLISHED: owed on the final version | UNVERIFIED |
 | TP-51 | Five integrated journeys run in one sitting on the candidate with no engineer’s help | `docs/completion-4.1/THE-PLAN.md:1930-1940` | NOT ESTABLISHED: owed on the final version | UNVERIFIED |
 | TP-52 | The register of non-blocking findings is stated, with nothing an educator would meet as a defect in the five journeys | `docs/completion-4.1/THE-PLAN.md:1942-1945` | NOT ESTABLISHED | UNVERIFIED |
+| TP-53 | Every act writes one audit row: who, when, what, the reason, before and after | `docs/completion-4.1/THE-PLAN.md:261` | NOT ESTABLISHED across all acts (`audit_write` is the one writer by THE PLAN §1.2) | UNVERIFIED |
+| TP-54 | Every client-callable function has its registry row; grants and revokes are restated when it is replaced | `docs/completion-4.1/THE-PLAN.md:259-260` | NOT ESTABLISHED: a lint named `platform_schema_lint` exists; its rules were not read | UNVERIFIED |
+| TP-55 | All copy in one table, Indonesian and English; no raw server text on a screen | `docs/completion-4.1/THE-PLAN.md:264-266` | PRESENT in part: see W1-01 (two named exceptions) and C-92; platform-wide NOT ESTABLISHED | UNVERIFIED |
+| TP-56 | One general installer for every job; a restore checks every job it declares; no job is added outside it | `docs/completion-4.1/THE-PLAN.md:1726-1730` | PRESENT `supabase/migrations/20270116110000_every_scheduled_job_is_declared_once_installed_by_one_installer_and_checked.sql` (its name; statements not read); test `B1-R01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| TP-57 | One lock order, published as a lint | `docs/completion-4.1/THE-PLAN.md:1716-1724` | PRESENT as test `A2A-L01` with its declared exceptions (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| TP-58 | Checkpoint after A2: an emergency during an extended sitting, lifted, keeps the extension and the time | `docs/completion-4.1/THE-PLAN.md:1755` | NOT ESTABLISHED: `A2A-C707` runs extension acts after a lift, not in this order (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| TP-59 | Checkpoint after C2w: a key correction on an annotated question keeps its notes and changes none | `docs/completion-4.1/THE-PLAN.md:1756` | PRESENT as test `C2W-B4` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| TP-60 | Checkpoint after A3: recovery during an extension, after an emergency lift, and of a sitting whose assignment a correction moved | `docs/completion-4.1/THE-PLAN.md:1757` | NOT ESTABLISHED: no such test found by a search of `selftest/a3*.ts`. PoR-10 (a correction moves only assignments nobody has started) may leave the third case empty: the Chief Architect’s call | UNVERIFIED |
+| TP-61 | Checkpoint after C3w: a generated, published question goes through sitting, report, key correction and note like any other | `docs/completion-4.1/THE-PLAN.md:1758` | PRESENT as test `C3W-C310` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| TP-62 | No batch backfills or rewrites evidence; added rows sit beside sealed content | `docs/completion-4.1/THE-PLAN.md:1761-1762` | NOT ESTABLISHED: every migration was not read for this | UNVERIFIED |
+| TP-63 | A new audit action is named `domain.verb` and has words in the audit screen’s word file | `docs/completion-4.1/THE-PLAN.md:1713` | NOT ESTABLISHED for every action; the file is `src/lib/jejak-audit.ts` | UNVERIFIED |
+
+#### Sharon’s nine emergency scenarios, test by test (TP-20)
+
+All nine are required for A2’s acceptance (THE PLAN §5.3 H). The reviewer’s result on A2a’s last change (`A2A-CHANGE-C-RESULT-c04c088e.md`, 15 Nov) passes the code and lists no test beside each scenario. For every SC row not established, the test is Second Eye’s and the verdict Sharon’s.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| SC-01 | Scenario 1, the fence: decider, stop and marking interleaved in two sessions before, during and after the stop’s lock; removing the fence turns it red | `docs/completion-4.1/THE-PLAN.md:1023-1051` | **In part:** `A2A-F01` (who takes the fence), `A2A-C702` (every writer takes it), `A2A-K01` (the order stop, change, marking) (statement in `selftest/manifest.json`; body not read). The two-session interleave with the fence removed: NOT ESTABLISHED, no test found | UNVERIFIED |
+| SC-02 | Scenario 2: under a class stop, a head of department and the school admin are refused end, extend, resume, close and window change; the same acts succeed on an unaffected class | `docs/completion-4.1/THE-PLAN.md:1023-1051` | **NOT ESTABLISHED:** no test found that has this. `A2A-C720` and `A2A-C706` show refusals to a teacher and the school admin and of rescheduling (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| SC-03 | Scenario 3, late sync after the lift | `docs/completion-4.1/THE-PLAN.md:1023-1051` | PRESENT as test `A2A-C717`, B3 (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| SC-04 | Scenario 4, a window-timed sitting whose closing time passes during the stop | `docs/completion-4.1/THE-PLAN.md:1023-1051` | PRESENT as test `A2A-C717`, B4 (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| SC-05 | Scenario 5, a second stop before release; overlapping stops count from the earlier start | `docs/completion-4.1/THE-PLAN.md:1023-1051` | PRESENT in part as test `A2A-C717`, B5 (the second stop); the overlapping case NOT ESTABLISHED (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| SC-06 | Scenario 6, suspension during a stop | `docs/completion-4.1/THE-PLAN.md:1023-1051` | PRESENT as test `A2A-C717`, B6 (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| SC-07 | Scenario 7, a hand-in and an answer already past the gate when the stop commits are both kept | `docs/completion-4.1/THE-PLAN.md:1023-1051` | **NOT ESTABLISHED:** no test found by the manifest’s statements or a search of `selftest/` | UNVERIFIED |
+| SC-08 | Scenario 8, 50,000 affected sittings and one unaffected: ended on the first run, skipped count reported, fence wait and hook time measured | `docs/completion-4.1/THE-PLAN.md:1023-1051` | PRESENT as `selftest/a2a-skala.ts` with `.github/workflows/a2a-scale.yml`, and `A2A-C705` (statement in `selftest/manifest.json`; body not read); the hook’s cost is measured as the pending-credit read (`a2a-skala.ts:159-161`); a result on the final version NOT ESTABLISHED | UNVERIFIED |
+| SC-09 | Scenario 9, marking interrupted then lifted equals a clean run; stopping or lifting twice writes no second audit row | `docs/completion-4.1/THE-PLAN.md:1023-1051` | PRESENT as tests `A2A-K01`, `A2A-C716` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+
+#### The six «Acceptance criteria» lists
+
+Criteria no row carried:
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| AC-01 | Every sign-in path writes one event per attempt; none stores a secret | `docs/completion-4.1/THE-PLAN.md:486` | PRESENT as tests `B1-A01`, `B1-S01`, `B1-K01` (statement in `selftest/manifest.json`; body not read); a test that no column can take a secret NOT ESTABLISHED | UNVERIFIED |
+| AC-02 | Twelve months’ retention is proven by the aged-row test, and the purge is audited | `docs/completion-4.1/THE-PLAN.md:487` | PRESENT as test `B1-S03` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AC-03 | The record’s readers are bounded exactly as the audit log’s are | `docs/completion-4.1/THE-PLAN.md:488` | PRESENT in part as tests `B1-S01`, `B1-L01` (statement in `selftest/manifest.json`; body not read); no statement says «exactly as the audit log» | UNVERIFIED |
+| AC-04 | No existing identity or recovery test was restated except the four restore tests, each with a note | `docs/completion-4.1/THE-PLAN.md:489` | NOT ESTABLISHED: a claim about history, not checked | UNVERIFIED |
+| AC-05 | Class scope and emergency stop demonstrated at class, school and platform scope | `docs/completion-4.1/THE-PLAN.md:1116` | NOT ESTABLISHED: a demonstration owed on the final version | UNVERIFIED |
+| AC-06 | Planned maintenance changes no sitting’s conditions | `docs/completion-4.1/THE-PLAN.md:1117` | PRESENT as test `M148-D01` for a running sitting that drains and is handed in (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AC-07 | Every time shown is in the reader’s school zone | `docs/completion-4.1/THE-PLAN.md:1119` | PRESENT in part `src/lib/zona-sekolah.ts:9`; **not met in one place already listed (C-84)**; a sweep of every time shown NOT ESTABLISHED | UNVERIFIED |
+| AC-08 | Adding a note changes no existing score, result or report figure, proven by a before-and-after test | `docs/completion-4.1/THE-PLAN.md:1226` | PRESENT as test `C2W-B1` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AC-09 | Two devices can never both write, proven by the concurrency set | `docs/completion-4.1/THE-PLAN.md:1452` | PRESENT as tests `A3-P16`, `A3-R01` (statement in `selftest/manifest.json`; body not read); which tests make up «the concurrency set» NOT ESTABLISHED | UNVERIFIED |
+| AC-10 | The enumeration test shows no unguarded writer | `docs/completion-4.1/THE-PLAN.md:1454` | PRESENT as test `A3-E01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AC-11 | Provenance is kept for every generated question and no learner can read it, at the API or the database | `docs/completion-4.1/THE-PLAN.md:1647` | PRESENT as test `C3W-C32` for the reading (statement in `selftest/manifest.json`; body not read); «kept for every generated question» NOT ESTABLISHED by a named test | UNVERIFIED |
+| AC-12 | A failed generation creates nothing | `docs/completion-4.1/THE-PLAN.md:1648` | PRESENT by reading: drafts are written only after a good answer (`src/lib/ai/jalur.ts:182`; failures go to `ai_gagal`, `:175-177`); a test that asserts nothing was created NOT ESTABLISHED | UNVERIFIED |
+
+Every criterion, and the row that carries it:
+
+| Criterion (list · number) | Line | Carried by |
+|---|---|---|
+| §5.1 · 1 | 486 | AC-01 |
+| §5.1 · 2 | 487 | AC-02, TP-04 |
+| §5.1 · 3 | 488 | AC-03 |
+| §5.1 · 4 | 489 | AC-04 |
+| §5.1 · 5 | 490 | TP-46 (suite, CI, journeys); Sharon’s result review: the batch’s record, NOT ESTABLISHED here |
+| §5.2 · 1 | 596 | TP-08, TP-02 |
+| §5.2 · 2 | 597 | TP-09 |
+| §5.2 · 3 | 598 | TP-50, TP-46 |
+| §5.3 · 1 | 1116 | AC-05, TP-11 |
+| §5.3 · 2 | 1117-1118 | AC-06, TP-13, TP-17, SC-01 to SC-09 |
+| §5.3 · 3 | 1119 | AC-07, TP-21 |
+| §5.3 · 4 | 1120 | TP-46; the two result reviews: NOT ESTABLISHED here |
+| §5.4 · 1 | 1226 | AC-08 |
+| §5.4 · 2 | 1227 | TP-26 |
+| §5.4 · 3 | 1228 | TP-27, TP-46 |
+| §5.5 · 1 | 1451 | TP-33 |
+| §5.5 · 2 | 1452 | AC-09 |
+| §5.5 · 3 | 1453 | TP-29 |
+| §5.5 · 4 | 1454 | AC-10 |
+| §5.5 · 5 | 1455 | TP-46; the two result reviews: NOT ESTABLISHED here |
+| §5.6 · 1 | 1646 | TP-34 |
+| §5.6 · 2 | 1647 | AC-11, TP-49 |
+| §5.6 · 3 | 1648 | AC-12 |
+| §5.6 · 4 | 1649 | TP-39 (tests `C3W-C34`, `C3W-C35`, statements read) |
+| §5.6 · 5 | 1650 | TP-46; the two result reviews: NOT ESTABLISHED here |
+
+#### Every numbered section of THE PLAN
+
+| Section | Rows, or why it holds no requirement |
+|---|---|
+| §1.1 | none: the state of the platform on 11 Nov |
+| §1.2 | none: a description of code already built |
+| §1.3 | none: what each batch needs from an earlier one |
+| §2 | the batches’ requirements are in §5; «Not in 4.1» is an exclusion list; print requests only, no export event: OD-14, TP-08 |
+| §3 | none: order of work |
+| §4 | TP-53, TP-54, TP-55; the test and review rules (4.5 to 4.9): TP-46, process |
+| §4.1 | TP-01 |
+| §5.1 | TP-02 to TP-07; AC-01 to AC-04 |
+| §5.2 | TP-08 to TP-10; TP-02 |
+| §5.3 | TP-11 to TP-24; SC-01 to SC-09; AC-05 to AC-07 |
+| §5.4 | TP-25 to TP-27; AC-08 |
+| §5.5 | TP-28 to TP-33; AC-09, AC-10 |
+| §5.6 | TP-34 to TP-41; AC-11, AC-12 |
+| §5.7 | TP-42 |
+| §5.8 | TP-46 |
+| §6.1 | TP-63; the rest describes which batch adds which column |
+| §6.2 | TP-57 |
+| §6.3 | TP-56, TP-07 |
+| §6.4 | none for 4.1’s product: migration order, and what a promotion of AI drafting would need (TP-41) |
+| §6.5 | TP-43 |
+| §6.6 | TP-58 to TP-61; after B1: TP-56; after B2: TP-08 |
+| §6.7 | TP-62 |
+| §7.1, §7.2 | none new: settled questions, carried by the OD rows and by §5 |
+| §7.3 | the rulings, built through §5: D-1 TP-13, TP-17; O1 TP-15; M-1 TP-16; D-2 TP-28; D-3 TP-28; D-4 TP-08; D-5 AD1-26; D-6 TP-39; D-7, D-8, M-2 TP-42; M-3 an exclusion |
+| §7.4 | none: no contradiction open |
+| §7.5 | none new: observations (N-7: TP-21; N-11: TP-45) |
+| §7.6 | who reviews what; the result passes are TP-49, TP-50 |
+| §7.7 | F-1 AD1-01; F-3, F-4 TP-44; F-5 to F-7 TP-45; F-8 TP-07; F-2 no work in 4.1 |
+| §8.1 to §8.6 | TP-47 to TP-52 |
 
 ### Execution plan (all 82 lines)
 
@@ -982,7 +1092,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md` | 93 | Pete | 22 Dec | 33 rows, OD-01 to OD-33 |
 | `docs/completion-4.1/SCOPE-REGISTER.md` | 256 | Pete | 22 Dec | 39 rows, SR-01 to SR-39 |
 | `docs/completion-4.1/THE-PLAN-ADDENDUM-1.md` | 457 | Pete | 22 Dec | 30 rows, AD1-01 to AD1-30 |
-| `docs/completion-4.1/THE-PLAN.md` | 1967 | Pete | 22 Dec | 52 rows, TP-01 to TP-52 |
+| `docs/completion-4.1/THE-PLAN.md` | 1967 | Pete | 22 Dec | ~~52 rows, TP-01 to TP-52~~ TP-01 to TP-63, SC-01 to SC-09, AC-01 to AC-12; every acceptance criterion and every numbered section placed (incomplete when first marked read: Chief Architect, 22 Dec) |
 | `docs/completion-4.1/EXECUTION-PLAN.md` | 82 | Pete | 22 Dec | 3 rows, EP-01 to EP-03 |
 | `docs/completion-4.1/SYSTEM-INTEGRITY-4.1.md` | 113 | Pete | 22 Dec | 7 rows, SI-01 to SI-07 |
 | `docs/completion-4.1/Z-READINESS.md` | 169 | Pete | 22 Dec | 22 rows, ZR-01 to ZR-22 |
