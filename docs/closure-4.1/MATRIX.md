@@ -33,8 +33,10 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 | S2b-18 | L-97, L-98, L-138 on these pages | AR-79 plan AR-G | — | — | ledger reconciliation | EXCEPTION ACCEPTED (L-97, L-138, owner 22 Dec); UNVERIFIED (L-98, in S4) | moved |
 | S2b-19 | L-17 («topik») and L-88b on these pages | AR-79 plan | — | — | ledger reconciliation | UNVERIFIED | moved to S4 (owner 22 Dec) |
 | S2b-20 | No design-review annotations in production; existing functions and navigation kept; both languages, desktop, mobile, accessibility | Design Rules v1 conditions 1 to 5 | Yes (§3, §4) | — | S2B-K01, walk `66bb8022` | UNVERIFIED | — |
+| S2b-21 | A refused leader decision returns the submitted identifier in the address without checking its shape. Low: the sender’s own address only. Fix: accept only an identifier’s shape | Sharon, step-0 notes (`S2B-STEP0-PREP-62911280.md`) | No | No | confirmed by Z-UX’s walk of 17 Dec at `62911280`; unchanged in the code at `35fac7b16`; not re-walked since | UNVERIFIED | **not built**, no owner decision (C-66) |
+| S2b-22 | A refused school code is returned in the address as typed. Low. Fix proposed with S2b-21 | Sharon, the same step-0 notes; wanted in the same small fix | No | No (code read at `35fac7b16`) | confirmed by walk at `62911280`; not re-walked since | UNVERIFIED | not in the S4 rows: the S4 specification says the code in the address is kept on purpose (C-1) and is not changed; the two instructions differ (C-67) |
 
-**One further item on S2b is held in the restricted record.**
+~~One further item on S2b is held in the restricted record.~~ Entered as S2b-21.
 
 **Independent verdict, S2b and S3a (Sharon), word for word** (`docs/coordination/reviews/sharon/CLOSURE-A-S2B-S3A-AND-AR-E.md`, branch `claude/gracious-lamport-0m1qjr` at `fe185a010`; code readings on main `35fac7b1`, nothing walked, so no row is passed):
 
@@ -218,6 +220,8 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen |
 | C-64 | No written rule says whether an assignment ended during a sitting uses up an attempt. | reviewer’s item | — | for the owner: no rule |
 | C-65 | In every class, a sitting that ran out of time is shown to the teacher as handed in («Sudah mengumpulkan», «Yang mengumpulkan: n dari m», the pupil page, the professional record). Words only. | reviewer’s item (known-answer sets P05, P07) | — | to confirm on screen |
+| C-66 | A refused leader decision returns the submitted identifier in the address unchecked. Low. | S2b-21 | — | not built |
+| C-67 | A refused school code comes back in the address as typed. Low. | S2b-22 | — | for a decision: the S4 specification keeps it |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
