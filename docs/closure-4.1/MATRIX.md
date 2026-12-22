@@ -193,8 +193,8 @@ Ten keys Daisy could not trace, traced by what each is for. Code read, nothing w
 | DC-28 | A4 · 45, 46: A row reached by keyboard shows only part of its ring; the list cuts the rest | UNVERIFIED |
 | DC-29 | A4 · 52, 53, 55, 57, 59 to 62 at 390: A Studio tab reached by keyboard stays partly outside the strip, cut and faded | UNVERIFIED |
 | DC-31 | A7 · 19: In the Pemetaan Awal, which question of how many is drawn by dots; the words are for a screen reader only | UNVERIFIED |
-| DC-32 | A11 · 31, 32, 52, 64, 74: The «✓» of a status mark is announced | UNVERIFIED |
-| DC-33 | A11 · back links on most pages; 23, 36: The arrows of «← …», «Buka →» and «Apa berikutnya →» are announced. Put to the owner as a proposed exception for 4.1; an open breach until answered. **Exception accepted** (owner, 22 Dec: «Approved: correct the six findings, accept the two exceptions subject to legibility and usability, and defer the small-phone tour card until after 4.1.»), standing only if DC33-1 passes | EXCEPTION ACCEPTED |
+| DC-32 | A11 · 31, 32, 52, 64, 74: The «✓» of a status mark ~~is announced~~ is read into the browser’s accessibility tree (no screen reader run, ZU-05) | UNVERIFIED |
+| DC-33 | A11 · back links on most pages; 23, 36: The arrows of «← …», «Buka →» and «Apa berikutnya →» ~~are announced~~ are in the accessibility tree (ZU-05). Put to the owner as a proposed exception for 4.1; an open breach until answered. **Exception accepted** (owner, 22 Dec: «Approved: correct the six findings, accept the two exceptions subject to legibility and usability, and defer the small-phone tour card until after 4.1.»), standing only if DC33-1 passes | EXCEPTION ACCEPTED |
 | DC-34 | C10 · 16, 17: A step not yet reached is a ring of about 1.6 : 1 on its card | UNVERIFIED |
 | DC-35 | B3 · 17: The card is called «Langkah Anda sekarang» | UNVERIFIED |
 | DC-37 | B9 · 42 as a head of department reads it: The class headcount stands: «5 murid di kelas ini · 5 sudah mengerjakan … · 0 belum mengerjakan» | UNVERIFIED |
@@ -282,7 +282,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-91 | The admin reading another person’s problem report sees that person’s answers under «Apa yang Anda lakukan?» and «Apa yang Anda harapkan terjadi?», questions put to the reporter. The report can still be handled. Seen on a preparation run (E18, `audit/79/tangkapan/b6a7f2a9/e/` on `claude/audit-79-world` at `9941ea091`), not a verdict | `src/app/konfigurasi/page.tsx`, «Laporan masalah» | — | words | ~~FOUND, not approved (S4 is closed): to the owner with the others~~ **correct in 4.1** (owner, 22 Dec: «Approved: correct the six findings, accept the two exceptions subject to legibility and usability, and defer the small-phone tour card until after 4.1.») | UNVERIFIED |
 | C-92 | The same view shows the reported page as a raw address with an identifier, where the reporter reads its place («Mengajar»). It breaks D-140(c) (owner, 9 Oct: no raw id or path on a screen); the guard for that review finding (`D140-SAJI-01`) reads the reporter’s two pages, not this one. The report can still be handled. Seen on a preparation run (E18, `audit/79/tangkapan/b6a7f2a9/e/` on `claude/audit-79-world` at `9941ea091`), not a verdict | `src/app/konfigurasi/page.tsx`, «Laporan masalah»: the page in words through `kataHalaman`, as the reporter’s pages do | — | a fault (D-140(c)) | ~~FOUND, not approved (S4 is closed): to the owner with the others~~ **correct in 4.1** (owner, 22 Dec: «Approved: correct the six findings, accept the two exceptions subject to legibility and usability, and defer the small-phone tour card until after 4.1.»); with `D140-SAJI-01` reading the admin’s view | UNVERIFIED |
 | C-93 | A chapter permitted from the PINTAR library reads «Diterbitkan sekolah {tanggal}» to the teacher, on the class page and on «Siapkan», beside «Materi PINTAR»; the school has published nothing. The teacher’s home also says «Materi yang diterbitkan sekolah belum disediakan» of the same chapter. Seen on a preparation run (E04, `audit/79/tangkapan/b6a7f2a9/e/` on `claude/audit-79-world` at `eaf92490f`), not a verdict | `mengajar.siap.diterbitkan` (`src/app/mengajar/[kelas]/page.tsx`, `siapkan/page.tsx` twice); `mengajar.layak.kelas_baru` | — | words that are not true | ~~FOUND, not approved~~ **correct in 4.1** (owner, 22 Dec: «Approved: correct the six findings, accept the two exceptions subject to legibility and usability, and defer the small-phone tour card until after 4.1.»); with the neighbouring sentences and the Uji Cepat hint | UNVERIFIED |
-| C-94 | A school can set a rule that asks for more questions than its chapter has, publish the chapter, and then give it to no class. «Siapkan» lists the old rule and the new one. A rule changed on screen is lost, without a word, when the author uploads a corrected workbook. Seen on a preparation run (E07, `audit/79/tangkapan/b6a7f2a9/e/E07/record.md` on `claude/audit-79-world` at `f49bd6642`), not a verdict | E07 | — | blocks the journey | **FOUND, not approved**: to the owner separately | UNVERIFIED |
+| C-94 | A school can set a rule that asks for more questions than its chapter has, publish the chapter, and then give it to no class. «Siapkan» lists the old rule and the new one. A rule changed on screen is lost, ~~without a word,~~ (upload screens not read for a warning, ZU-10) when the author uploads a corrected workbook. Seen on a preparation run (E07, `audit/79/tangkapan/b6a7f2a9/e/E07/record.md` on `claude/audit-79-world` at `f49bd6642`), not a verdict | E07 | — | blocks the journey | **FOUND, not approved**: to the owner separately | UNVERIFIED |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -951,6 +951,26 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | — | — | named by the code and by Z-READINESS |
 | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | — | — | named by Z-READINESS |
 | Other documents of `docs/completion-4.1/` that may carry approved requirements (corrections, `D2-CERTIFICATE-CONDITIONS-SPEC.md`, `STANDING-PRINCIPLE-ONE-SYSTEM.md`, later batch plans) | — | — | — | not yet listed one by one |
+
+## The walker’s claims that were wider than their evidence (22 Dec, as Z-UX wrote them)
+
+Z-UX’s lines, entered word for word; «I» is Z-UX.
+
+| Id | Said | Evidence shows | Missing | Status |
+|---|---|---|---|---|
+| ZU-01 | Every PASS before today (43 verdict messages say PASS or ACCEPTED) | Chromium only, and none of them says so | any other browser | UNVERIFIED |
+| ZU-02 | «Mulai» (`0e62d00b`): «PASS on every refusal the database gives» | the refusals I listed | maintenance at press (the same message says not walked) | UNVERIFIED |
+| ZU-03 | Sweep, 13:38Z: «axe: 0» | Indonesian pass only, 56 of 57 rows | no automated scan in English; rows 13, 40, 56, 58, 70 not looked at | UNVERIFIED |
+| ZU-04 | Design gaps, 16:05Z: «the sweep’s gaps are closed» | B2, B6, B11 and row 13’s filled state still not judged | those four | UNVERIFIED |
+| ZU-05 | S2b, the 22 Dec class rows, design gaps A11: «screen reader reads / gets», «announced» | the browser’s accessibility tree | no screen reader has ever been run (some other verdicts say this, these do not) | UNVERIFIED |
+| ZU-06 | E01, E02, E18 «every step as expected», E03, E04 «all as expected but one» | only steps with a written comparison (E01 12 of 23, E02 13 of 23, E03 20 of 32 with 1 differing, E04 19 of 29 with 1, E18 12 of 14) | the rest recorded, not judged, and most captures not looked at by eye | UNVERIFIED |
+| ZU-07 | E06 «nothing new seen» | 19 scripted checks, four captures looked at, at 390 | the rest of the captures | UNVERIFIED |
+| ZU-08 | E04 finding «does not block: the teacher can still give the chapter» | I stopped on «Siapkan» | giving a library chapter was not walked | UNVERIFIED |
+| ZU-09 | Tour message «does not block: any click or key closes it, the tour stays under Bantuan» | code reading | neither walked | UNVERIFIED |
+| ZU-10 | E07 «no warning at any step» and «gone, nothing said» | no finding was raised and the rules in the database reverted | I did not read the submit, approval, publish or upload screens for a warning | UNVERIFIED |
+| ZU-11 | E07 way out «the page offers no download» | I listed its buttons and some links | not every link | UNVERIFIED |
+| ZU-12 | E03 record: screen lock «walked in j10 and ar-e3b» | j10 reached it on `73ead4a3`, an older build; ar-e3b did not walk it at all | the lock on the current build. Struck through in the record, `76e828fac` | UNVERIFIED |
+| ENV-01 | General, for every row and capture in this record | everything seen so far was seen in Chromium only | no Safari and no screen reader was ever run | UNVERIFIED |
 
 ## Still to reconcile
 
