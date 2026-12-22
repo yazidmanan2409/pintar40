@@ -138,6 +138,21 @@ First pass: the unit's approved scope against its tests and merge record. The au
 | H1-03 | The tour notice at 320 and 1280, the doubled held-row sentence, the landing of a link at 321 to 389 px | PoR AR-D carries (7 Dec) | none found | UNVERIFIED | carried to «AR-H», then named in no unit after the 9 Dec restructure (C-51) |
 | W1-01 | Every word on a page from the dictionary, in the reader's language | AR-G; W1 | `arc-lokal.test.ts` keeps two named exceptions | UNVERIFIED | narrowed: the lesson's fraction drawing is described in Indonesian only (C-21); the evaluator page is in S4 |
 
+## Agreed words of 7 December not found on main (from Daisy’s comparison)
+
+Ten keys Daisy could not trace, traced by what each is for. Code read, nothing walked. Word sheets: `ARF1-KATA.md`, `ARE3-KATA.md`, `ARE2-KATA.md`, `ARE3A-S2-DAISY.md` (branch `lane-daisy-fgh-prep`).
+
+| Ref | Keys | What it was for | On main | Disposition | Correction |
+|---|---|---|---|---|---|
+| W-01 | `form.galat.kosong`, `.rentang` | the line by a field, naming the field, for an empty or out-of-range entry | the line by the field is built (F1), with a sentence per refusal code instead of these two shared ones | UNVERIFIED | — (wording differs; to see on screen) |
+| W-02 | `form.galat.ringkasan.satu`, `.banyak` | on submit, how many fields need attention, and that what was typed is kept | not built: the shared form returns one refusal at a time, so there is no summary line | UNVERIFIED | C-52 |
+| W-03 | `kemampuan.alasan.label` | a «Why not yet» label before the cause beside a disabled action | label not built; the cause line is drawn | UNVERIFIED | — (label only) |
+| W-04 | `kemampuan.memeriksa` | while the check is still running | does not arise: the check runs before the page is drawn | NOT APPLICABLE | — |
+| W-05 | `kemampuan.gagal` | the check itself failed | not built: the button is drawn as usual and the press decides (a comment in the page says so) | UNVERIFIED | C-53 |
+| W-06 | `kemampuan.berubah` | an enabled button refused because things changed since the page loaded | not built: the refusal gives the cause, not that things changed | UNVERIFIED | C-53 |
+| W-07 | `studio.konten.kode.content_pending_draft` | the two validation marks refuse while an AI draft awaits a decision | not built: only «Ajukan» is held (the E2a test says so) | UNVERIFIED | C-38 (L-143, one item) |
+| W-08 | `studio.paket.pindah.tujuan_tertutup` | a greyed move-target date says it is not available | suffix not built. On 8 Dec the state could not arise; a third code, `RELEASE_MOVE_TARGET_UNAVAILABLE`, now greys a date and has no cause line on either move screen. Whether a user can reach it is not walked | UNVERIFIED | C-54 |
+
 ## Professional learning: added rows
 
 | # | Requirement | Status | Finding |
@@ -174,6 +189,9 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | ~~exception proposed~~ for the owner: placed «Later» by the approval |
 | C-50 | Possibly a refusal read out twice, and «Keluar» styled differently on a wide screen; neither was measured. | H1-02 | — | evidence missing |
 | C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. | H1-03 | — | evidence missing |
+| C-52 | A person with two wrong fields is told one at a time, and no line says the typing was kept. | W-02 | — | omitted |
+| C-53 | A button that cannot say in advance whether it will work, or that is refused because things changed, gives no word about that. | W-05, W-06 | — | omitted |
+| C-54 | A greyed date in a release move may give no reason. | W-08 | — | omitted, to confirm on screen |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
