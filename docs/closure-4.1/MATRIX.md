@@ -358,6 +358,16 @@ Decided by the owner on 22 December 2026, endorsed by Dr Gladys. The owner’s w
 
 The owner’s instruction on scope, recorded apart from the three: «Correct misleading metric definitions, duplicate learner counting and inaccurate labels within 4.1. Do not introduce the richer comparative analytics intended for 4.5. Sharon should establish the smallest sound corrections and escalate any required database changes before implementation.»
 
+## Descriptions that say more than the figure does (read against the three decisions; code read, not walked)
+
+| Where | It says | The figure does | Row |
+|---|---|---|---|
+| `metrik.item_benar.arti` | the share of students who answered correctly | counts answers; a retake counts again | D-12 |
+| `metrik.posisi.arti` | where the item sits in the paper | ranges over every paper it sat in | D-13 |
+| `metrik.pemahaman.arti`, `metrik.perbandingan_kohort.arti` | the class’s, or each cohort’s, average mastery | weights a learner by their number of chapters; after a key correction a learner can count twice in the cohort figure | D-14, D-15 |
+| `metrik.miskonsepsi.arti` | patterns of mistaken answers shared by many students | mixes answers given before teaching, after it and in quick checks | D-11 |
+| `docs/knowledge-base/D-functional.md` line 52 | school figures never pool across tests; a mixed-test cell never combines | holds by test definition, not by recorded version | D-04 |
+
 ## Acceptance rows owed on the final version
 
 | Ref | To be walked | Status |
