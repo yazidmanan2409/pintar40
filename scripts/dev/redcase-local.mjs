@@ -24,6 +24,7 @@
 import { existsSync, symlinkSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tolakanUrl } from "./titik-lokal.mjs";
+import { kalimatVoid, periksaAwal } from "./periksa-awal.mjs";
 import { periksaLain, bacaFloorLain } from "./floor-lain.mjs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
@@ -35,6 +36,11 @@ const DB = arg("db-url") || process.env.DB_URL || "postgresql://postgres:postgre
 {
   const tolakan = tolakanUrl(DB);
   if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
+}
+// the pre-run check, before any group: each case resets the database itself, and its steps start runners of their own
+{
+  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl: DB, akanReset: true, pegang: false });
+  if (salah.length) { process.stderr.write(`${kalimatVoid(salah).join("\n")}\n`); process.exit(3); }
 }
 const only = arg("group");
 const { default: yaml } = await import(join(repo, "node_modules/js-yaml/index.js"));

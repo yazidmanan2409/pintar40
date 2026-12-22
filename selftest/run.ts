@@ -20,6 +20,7 @@ import { pilihSuiteDb } from "./suite-db";
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { tolakanLingkungan } from "./basis-lokal";
+import { kalimatVoid, periksaAwal } from "../scripts/dev/periksa-awal.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -1649,6 +1650,16 @@ async function main() {
   const tolakan = tolakanLingkungan(process.env);
   if (tolakan) {
     for (const baris of tolakan) log(baris);
+    exitAfterFlush(3);
+    return;
+  }
+  // THE PRE-RUN CHECK (scripts/dev/periksa-awal.mjs): before the first row, for what the selected tests need
+  const perlu = new Set<string>(pickedDbRunners().length ? ["db"] : []);
+  for (const t of [...staticTests, ...appTests]) if (!only || only.includes(t.id)) for (const r of t.requires ?? []) perlu.add(r);
+  const awal = await periksaAwal({ perlu: [...perlu], appPort: Number(process.env.SELFTEST_APP_PORT ?? 3999), segar: !only });
+  for (const c of awal.catatan) log(`pre-run check: ${c}`);
+  if (awal.salah.length) {
+    for (const baris of kalimatVoid(awal.salah)) log(baris);
     exitAfterFlush(3);
     return;
   }

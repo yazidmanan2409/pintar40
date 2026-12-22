@@ -307,6 +307,12 @@ run_step() { # <name>
     fi
     echo "forced reset: done (supabase db reset --local)" >> "$SUM"
   fi
+  # the pre-run check for the database steps that call no runner of their own (suite, plants and redcase ask it themselves)
+  if [ "$name" = migrations ] || [ "$name" = upgrade ]; then
+    if ! node scripts/dev/periksa-awal.mjs --perlu=db --akan-reset > "$log" 2>&1; then
+      row "INFRA  $name  the pre-run check refused: $(grep -m1 -E '^ +VOID ' "$log" | sed -E 's/^ +//' | cut -c1-200)"; VOID=1; return
+    fi
+  fi
   t0=$(date +%s); next=$((t0 + DENYUT))
   setsid bash -c "$cmd" > "$log" 2>&1 < /dev/null &
   pid=$!
@@ -324,6 +330,10 @@ run_step() { # <name>
   wait "$pid" 2>/dev/null; rc=$?
   if [ -n "$lost" ]; then
     row "INFRA  $name  heartbeat lost after $(( $(date +%s) - t0 ))s: $lost (step stopped)"; VOID=1; return
+  fi
+  # a runner the pre-run check refused (exit 3, «PRE-RUN CHECK: VOID») ran nothing: VOID, never a FAIL of the code
+  if [ "$rc" = 3 ] && grep -q '^PRE-RUN CHECK: VOID' "$log"; then
+    row "INFRA  $name  rc=3: the pre-run check refused: $(grep -m1 -E '^ +VOID ' "$log" | sed -E 's/^ +//' | cut -c1-200)"; VOID=1; return
   fi
   # a row that could not run says so by its exit code (3) and a «NOT RUN: <reason>» line: never a PASS, whatever else it printed
   if [ "$rc" = 3 ] && [[ " baseline forward-only upgrade " == *" $name "* ]]; then
