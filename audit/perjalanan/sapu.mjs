@@ -62,7 +62,25 @@ const UKUR = () => {
     if (px < 11.95) tulis.push({ apa: nama(el), teks: rapi(n.textContent).slice(0, 40), px: Math.round(px * 10) / 10 });
   }
   const unik = (a, k) => { const m = new Map(); for (const x of a) { const y = m.get(k(x)); if (y) y.n++; else m.set(k(x), { ...x, n: 1 }); } return [...m.values()].slice(0, 25); };
-  return { meluap: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? document.documentElement.scrollWidth : null,
+  // rows whose parts run into one another (no space, same line), and forms that would answer with the browser's own bubble
+  const menyatu = [...document.querySelectorAll("a, button, li, tr")].filter((e) => tampak(e)).flatMap((e) => {
+    const bagian = [...e.querySelectorAll(":scope > span, :scope > .pin-baris-tautan-isi > span, :scope > span > span")].filter((x) => tampak(x) && x.textContent.trim());
+    for (let i = 1; i < bagian.length; i++) { const a = bagian[i - 1], b = bagian[i]; if (a.contains(b) || b.contains(a)) continue;
+      if (getComputedStyle(a).display !== "inline" || getComputedStyle(b).display !== "inline") continue;
+      const r = document.createRange(); r.setStartAfter(a); r.setEndBefore(b); if (r.toString().length === 0 && !/\s$/.test(a.textContent) && !/^\s/.test(b.textContent)) { const ra = a.getClientRects(), rb = b.getClientRects(); if (ra.length && rb.length && rb[0].left - ra[ra.length - 1].right < 2 && Math.abs(rb[0].top - ra[ra.length - 1].top) < 4) return [rapi(e.textContent).slice(0, 60)]; } }
+    return []; });
+  const gelembung = [...document.querySelectorAll("form")].filter((f) => !f.noValidate && tampak(f) && [...f.elements].some((x) => x.required || x.minLength > 0 || x.pattern)).map((f) => rapi(f.querySelector("button[type=submit], button:not([type])")?.textContent).slice(0, 40)).filter(Boolean);
+  // words drawn over other words: two text boxes of different nodes that cover more than a third of the smaller
+  const petak = []; const jalan2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = jalan2.nextNode(); n; n = jalan2.nextNode()) { const el = n.parentElement; if (!n.textContent.trim() || !el || el.closest("script, style, option, select, textarea, .pin-sr, [aria-hidden=true], .pin-tur-kartu, .pin-tip, .pin-lompat, [inert]") || !tampak(el) || el.closest("details:not([open]) > :not(summary)")) continue;
+    const r = document.createRange(); r.selectNodeContents(n); for (const k of r.getClientRects()) if (k.width > 2 && k.height > 2) petak.push({ k, el, t: rapi(n.textContent).slice(0, 30) }); }
+  const tindih = [];
+  for (let i = 0; i < petak.length && tindih.length < 6; i++) for (let m = i + 1; m < petak.length; m++) { const a = petak[i], b = petak[m]; if (a.el === b.el) continue;
+    const x = Math.min(a.k.right, b.k.right) - Math.max(a.k.left, b.k.left), y = Math.min(a.k.bottom, b.k.bottom) - Math.max(a.k.top, b.k.top); if (x <= 3 || y <= 3) continue;
+    if (x * y < 0.3 * Math.min(a.k.width * a.k.height, b.k.width * b.k.height)) continue;
+    const lekat = (e) => { for (let q = e; q; q = q.parentElement) { const p = getComputedStyle(q).position; if (p === "fixed" || p === "sticky") return true; } return false; }; if (lekat(a.el) !== lekat(b.el)) continue;
+    tindih.push(`${a.t} × ${b.t}`); break; }
+  return { tindih, menyatu: [...new Set(menyatu)].slice(0, 6), gelembung: [...new Set(gelembung)], meluap: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? document.documentElement.scrollWidth : null,
     kecil: unik(kecil, (x) => `${x.apa}|${x.w}|${x.h}`), teksKecil: unik(tulis, (x) => `${x.apa}|${x.px}`) };
 };
 
@@ -126,9 +144,9 @@ const P = {
   publik: { peran: "Public", awal: ["/", "/masuk", "/masuk/lupa", "/masuk/buka-kembali", "/aktifkan", "/auth/callback", "/pemeliharaan", "/lapor", "/terkunci", "/verifikasi/tidak-ada", "/id/PTR-TIDAK-ADA"] },
   "j2.murid": { peran: "Murid" }, "w14.murid_terbit": { peran: "Murid" }, "w18.murid1": { peran: "Murid" }, "w9.murid": { peran: "Murid" }, "w5.murid": { peran: "Murid" }, "mulai.m1": { peran: "Murid" },
   peserta: { peran: "Murid", siapa: EMAIL("siklus-kaprodi@synthetic.pintar.test", "Sintetis-SiklusKaprodi-22!") },
-  "w18.guru": { peran: "Guru" }, "sd.guru4a": { peran: "Guru" }, "mulai.guru": { peran: "Guru" }, "j2.guru": { peran: "Guru" }, "s3b.guru": { peran: "Guru" }, "w14.guru": { peran: "Guru" },
+  "w18.guru": { peran: "Guru" }, "sd.guru4a": { peran: "Guru" }, "mulai.guru": { peran: "Guru" }, "j2.guru": { peran: "Guru" }, "s3b.guru": { peran: "Guru", siapa: EMAIL("siklus-guru@synthetic.pintar.test", "Sintetis-SiklusGuru-11!") }, "w14.guru": { peran: "Guru" },
   "w18.kaprodi": { peran: "Kadep/Dekan" }, "w18.dekan": { peran: "Kadep/Dekan" }, "smp.kepala": { peran: "Kadep/Dekan" }, "w14.kaprodi": { peran: "Kadep/Dekan" },
-  "smp.admin": { peran: "AS" }, "w14.admin": { peran: "AS" }, "w16a.admin": { peran: "AS" }, "s3b.admin": { peran: "AS" },
+  "smp.admin": { peran: "AS" }, "w14.admin": { peran: "AS" }, "w16a.admin": { peran: "AS" }, "s3b.admin": { peran: "AS", siapa: EMAIL("siklus-admin@synthetic.pintar.test", "Sintetis-SiklusAdmin-33!") },
   "pintar.admin1": { peran: "AP" },
 };
 const DILEWATI = /^\/(keluar|api\/|_next\/)|\.(png|jpe?g|svg|woff2?|css|js|pdf|csv|xlsx?)$/i;
@@ -148,12 +166,28 @@ async function masuk(page, who, ukur) {
   await page.waitForURL((u) => u.pathname !== "/perangkat", { timeout: 30000 }); await tenang(page);
 }
 
+// A full-page screenshot switches the emulated forced colours off in Chromium: make the window as tall as the page instead
+async function paksa(page, nama) {
+  await page.setViewportSize({ width: 1280, height: await page.evaluate(() => Math.max(900, document.documentElement.scrollHeight)) });
+  await page.emulateMedia({ forcedColors: "active" }); await page.waitForTimeout(800);
+  await page.screenshot({ path: join(OUT, "layar", `${nama}-paksa.jpg`), type: "jpeg", quality: 60 }).catch(() => {});
+  await page.emulateMedia({ forcedColors: "none" }); await page.setViewportSize({ width: 1280, height: 900 });
+}
+
 async function ukurHalaman(page, ctx, key, path, penuh) {
   const { pola: pl, baris } = pola(new URL(page.url()).pathname);
   const nama = `${String(baris).padStart(2, "0")}-${key}-${(diukur.get(`${P[key].peran}|${pl}`) ?? 0) + 1}-${BAHASA}`;
   const h = { persona: key, peran: P[key].peran, pola: pl, baris, diminta: path, url: new URL(page.url()).pathname + new URL(page.url()).search, lang: await page.evaluate(() => document.documentElement.lang),
     h1: (await page.locator("h1").first().innerText({ timeout: 2000 }).catch(() => "")).replace(/\s+/g, " "), layar: nama, lebar: {} };
   const url = page.url();
+  // AUDIT_SAPU_PAKSA=1: forced colours alone, at 1280
+  if (process.env.AUDIT_SAPU_PAKSA === "1") { await paksa(page, nama); catat(h); return; }
+  // AUDIT_SAPU_RINGAN=1: the two text checks alone, at 1280, no captures
+  if (process.env.AUDIT_SAPU_RINGAN === "1") {
+    const u = await page.evaluate(UKUR); h.menyatu = u.menyatu; h.gelembung = u.gelembung; h.teks = await page.evaluate(() => (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " "));
+    for (const w of [1280, 768, 390, 320]) { await page.setViewportSize({ width: w, height: w > 700 ? 900 : 800 }); await page.waitForTimeout(250); const t = (await page.evaluate(UKUR)).tindih; if (t.length) { h.tindih = { ...h.tindih, [w]: t }; await page.screenshot({ path: join(OUT, "layar", `${nama}-tindih-${w}.jpg`), type: "jpeg", quality: 60, fullPage: true }).catch(() => {}); } }
+    await page.setViewportSize({ width: 1280, height: 900 }); catat(h); return;
+  }
   for (const w of [1280, 768, 390, 320]) {
     await page.setViewportSize({ width: w, height: w > 700 ? 900 : 800 }); await page.waitForTimeout(350);
     h.lebar[w] = { ...(await page.evaluate(UKUR)), bingkai: (await page.evaluate(BINGKAI).catch(() => null))?.sebab ?? null };
@@ -163,7 +197,7 @@ async function ukurHalaman(page, ctx, key, path, penuh) {
   await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(200);
   h.cincin1280 = await cincin(page);
   await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); });
-  await page.emulateMedia({ forcedColors: "active" }); await page.screenshot({ path: join(OUT, "layar", `${nama}-paksa.jpg`), type: "jpeg", quality: 60, fullPage: true }).catch(() => {});
+  await paksa(page, nama);
   await page.emulateMedia({ forcedColors: "none", media: "print" }); await page.screenshot({ path: join(OUT, "layar", `${nama}-cetak.jpg`), type: "jpeg", quality: 60, fullPage: true }).catch(() => {});
   await page.emulateMedia({ media: "screen" });
   const d = await periksa(page);
