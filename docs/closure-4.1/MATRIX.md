@@ -165,7 +165,7 @@ Ten keys Daisy could not trace, traced by what each is for. Code read, nothing w
 | W-04 | `kemampuan.memeriksa` | while the check is still running | does not arise: the check runs before the page is drawn | NOT APPLICABLE | — |
 | W-05 | `kemampuan.gagal` | the check itself failed | not built: the button is drawn as usual and the press decides (a comment in the page says so) | UNVERIFIED | C-53 |
 | W-06 | `kemampuan.berubah` | an enabled button refused because things changed since the page loaded | not built: the refusal gives the cause, not that things changed | UNVERIFIED | C-53 |
-| W-07 | `studio.konten.kode.content_pending_draft` | the two validation marks refuse while an AI draft awaits a decision | not built: only «Ajukan» is held (the E2a test says so) | UNVERIFIED | C-38 (L-143, one item) |
+| W-07 | `studio.konten.kode.content_pending_draft` | the two validation marks refuse while an AI draft awaits a decision | not built: only «Ajukan» is held (the E2a test says so) | EXCEPTION PROPOSED | C-38 (L-143, one item) |
 | W-08 | `studio.paket.pindah.tujuan_tertutup` | a greyed move-target date says it is not available | suffix not built. On 8 Dec the state could not arise; a third code, `RELEASE_MOVE_TARGET_UNAVAILABLE`, now greys a date and has no cause line on either move screen. Whether a user can reach it is not walked | UNVERIFIED | C-54 |
 
 ## Professional learning: added rows
@@ -227,29 +227,29 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 
 **Cause (the Chief Architect’s own error, named as such, 22 Dec).** The execution plan of 7 Dec (`AUDIT-79-AR79-PLAN.md` section 2a, lines 222 to 229) gave E2, E5, E6 and E7 their findings by number, but E4a to E4c only «of the 9 buttons and the related L-items». The units were finished and counted (17 of 17) and nobody checked the 25 findings against them. A number alone did not hold either: L-143 was given to E2 by number and is still open. **Proposed safeguard:** a unit or batch cannot be recorded complete while a finding listed to it has no closing evidence by id, checked by a script over the ledger, not by a sentence. **Authority for all of them:** the owner’s approval of 7 Dec 19:10Z (plan of record) and ruling 99.
 
-| Id | Finding | What a person misses today | Checked by me | Note | First seen (journey record, branch `lane-daisy-fgh-prep`) | Approved to leave 4.1 |
-|---|---|---|---|---|---|---|
-| C-23 | L-13 | A teacher is told a schedule cannot be changed, not why. |  | | sweep item S-06 (ledger; `SAPU-VERIFIED.md`); no journey capture found | nothing found |
-| C-24 | L-36, L-156 | The last platform administrator sees no «Lepaskan» and no reason why. | yes | | L-36: J12 step 6 (ledger); L-156: `AUDIT-79-TEMUAN-J12.md` line 89 | nothing found |
-| C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  | | `AUDIT-79-TEMUAN-J3.md` line 32 | nothing found |
-| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found |
-| C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | nothing found |
-| C-28 | L-94 | The year-end promotion review does not mention an open transfer, and promoting strands it. |  | | `AUDIT-79-TEMUAN-J9.md` line 15 | nothing found |
-| C-29 | L-96 | «Waiting for the other party» does not name the school. |  | | `AUDIT-79-TEMUAN-J9.md` line 22 | nothing found |
-| C-30 | L-101 | «Mulai sekarang» starts maintenance early with no confirmation. | yes | | `AUDIT-79-TEMUAN-J12.md` line 31 | nothing found |
-| C-31 | L-102 | When the required-question condition cannot be read, the result page gives no decision and no reason. |  | partly fixed | `AUDIT-79-TEMUAN-J3.md` line 49 | nothing found |
-| C-32 | L-122 | A result link with a part missing says permission is refused. |  | | `AUDIT-79-TEMUAN-J5.md` line 68 | nothing found |
-| C-33 | L-123 | During an emergency stop a teacher reads the learner’s instructions (near C-16). | yes | | `AUDIT-79-TEMUAN-J5.md` line 69 | nothing found |
-| C-34 | L-128 | Intake errors give row numbers that are off by one, no names, and no way to start again. |  | | `AUDIT-79-TEMUAN-J8.md` line 67 | nothing found |
-| C-35 | L-129 | A learner is offered a staff role, then told it is not your authority. |  | | `AUDIT-79-TEMUAN-J8.md` line 68 | nothing found |
-| C-36 | L-133 | The last administrator’s refusal begins «This request was not filed». |  | | `AUDIT-79-TEMUAN-J8.md` line 72 | nothing found |
-| C-37 | L-141 | «Minta membaca lagi» ticks every lesson in advance. | yes | | `AUDIT-79-TEMUAN-J5.md` line 106 | nothing found |
-| C-38 | L-143 | A draft nobody accepted can still be marked as checked; it is held only at submission. | yes | narrowed by the reviewer’s ruling of 9 Dec; no owner decision found | `AUDIT-79-TEMUAN-J6.md` line 94 | nothing found |
-| C-39 | L-144 | A keyboard or screen-reader user cannot reach the held «Ajukan» button. | yes | | `AUDIT-79-TEMUAN-J6.md` line 123 | nothing found |
-| C-40 | L-145 | One English page says both «handed in» and «submitted». | yes | my ledger reconciliation had this as closed; it was wrong | `AUDIT-79-TEMUAN-J5.md` line 131 | nothing found |
-| C-41 | L-148 | A staff unit is offered as a class place, then refused with the learner’s sentence. |  | | `AUDIT-79-TEMUAN-J8.md` line 127 (local reproduction) | nothing found |
-| C-42 | L-157 | The button says «Lepaskan», the result says «Peran dicabut». | yes | | `AUDIT-79-TEMUAN-J12.md` line 90 | nothing found |
-| C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed | `AUDIT-79-TEMUAN-J1.md` line 32 | nothing found |
+| Id | Finding | What a person misses today | Checked by me | Note | First seen (journey record, branch `lane-daisy-fgh-prep`) | Approved to leave 4.1 | Reviewer’s grade (Sharon) |
+|---|---|---|---|---|---|---|---|
+| C-23 | L-13 | A teacher is told a schedule cannot be changed, not why. |  | | sweep item S-06 (ledger; `SAPU-VERIFIED.md`); no journey capture found | nothing found | CONVENIENCE |
+| C-24 | L-36, L-156 | The last platform administrator sees no «Lepaskan» and no reason why. | yes | | L-36: J12 step 6 (ledger); L-156: `AUDIT-79-TEMUAN-J12.md` line 89 | nothing found | CONVENIENCE |
+| C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  | | `AUDIT-79-TEMUAN-J3.md` line 32 | nothing found | CONVENIENCE |
+| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found | SHOULD |
+| C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | nothing found | CONVENIENCE |
+| C-28 | L-94 | The year-end promotion review does not mention an open transfer~~, and promoting strands it~~. By the reviewer’s reading, moving a class up keeps the enrolment; a transfer fails only where the enrolment ends, and is then refused by name. The J9 walk record (line 15) says the request can never be carried out after the promotion: to be walked again. |  | | `AUDIT-79-TEMUAN-J9.md` line 15 | nothing found | SHOULD |
+| C-29 | L-96 | «Waiting for the other party» does not name the school. |  | | `AUDIT-79-TEMUAN-J9.md` line 22 | nothing found | CONVENIENCE |
+| C-30 | L-101 | «Mulai sekarang» starts maintenance early with no confirmation. | yes | | `AUDIT-79-TEMUAN-J12.md` line 31 | nothing found | MATERIAL |
+| C-31 | L-102 | When the required-question condition cannot be read, the result page gives no decision and no reason. |  | partly fixed | `AUDIT-79-TEMUAN-J3.md` line 49 | nothing found | SHOULD |
+| C-32 | L-122 | A result link with a part missing says permission is refused. |  | | `AUDIT-79-TEMUAN-J5.md` line 68 | nothing found | CONVENIENCE |
+| C-33 | L-123 | During an emergency stop a teacher reads the learner’s instructions (near C-16). | yes | | `AUDIT-79-TEMUAN-J5.md` line 69 | nothing found | CONVENIENCE |
+| C-34 | L-128 | Intake errors give row numbers that are off by one, no names, and no way to start again. |  | | `AUDIT-79-TEMUAN-J8.md` line 67 | nothing found | MATERIAL |
+| C-35 | L-129 | A learner is offered a staff role, then told it is not your authority. |  | | `AUDIT-79-TEMUAN-J8.md` line 68 | nothing found | CONVENIENCE |
+| C-36 | L-133 | The last administrator’s refusal begins «This request was not filed». |  | | `AUDIT-79-TEMUAN-J8.md` line 72 | nothing found | CONVENIENCE |
+| C-37 | L-141 | «Minta membaca lagi» ticks every lesson in advance. | yes | | `AUDIT-79-TEMUAN-J5.md` line 106 | nothing found | SHOULD |
+| C-38 | L-143 | A draft nobody accepted can still be marked as checked; it is held only at submission. | yes | ~~narrowed by the reviewer’s ruling of 9 Dec; no owner decision found~~ EXCEPTION PROPOSED: the reviewer narrowed an approved binding and did not take it to the owner, and says so; the owner’s to decide | `AUDIT-79-TEMUAN-J6.md` line 94 | nothing found | SHOULD |
+| C-39 | L-144 | A keyboard or screen-reader user cannot reach the held «Ajukan» button. | yes | | `AUDIT-79-TEMUAN-J6.md` line 123 | nothing found | SHOULD |
+| C-40 | L-145 | One English page says both «handed in» and «submitted». | yes | my ledger reconciliation had this as closed; it was wrong | `AUDIT-79-TEMUAN-J5.md` line 131 | nothing found | CONVENIENCE |
+| C-41 | L-148 | A staff unit is offered as a class place, then refused with the learner’s sentence. |  | | `AUDIT-79-TEMUAN-J8.md` line 127 (local reproduction) | nothing found | CONVENIENCE |
+| C-42 | L-157 | The button says «Lepaskan», the result says «Peran dicabut». | yes | | `AUDIT-79-TEMUAN-J12.md` line 90 | nothing found | CONVENIENCE |
+| C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed | `AUDIT-79-TEMUAN-J1.md` line 32 | nothing found | CONVENIENCE |
 
 **Found closed by the reading:** L-75 (withdrawn, the neutral line), L-104, L-107, L-124 (test E2A). **Questions, not defects:** L-09, L-10 (an H1 build record not on main; the answer is not written out).
 
