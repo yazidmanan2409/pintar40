@@ -2,11 +2,11 @@
 
 Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledger rows for S4 (22 December) with the rule: «Apply terminology according to the audience and institutional context, not through indiscriminate replacement.» This table is the text of record. It is decided key by key: **do not apply it by search and replace.**
 
-**91 keys and 2 primary-school rows, no new key.**  Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
+**96 keys and 2 primary-school rows; 5 keys are new (all L-98).**  Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
 
 | L-17 | L-18 | L-19 | L-22 | L-24 | L-25 | L-34 | L-49 | L-65 | L-92 | L-93 | L-98 | L-100 | Error page |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 30 | 11 | 2 | 26 | 14 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 30 | 11 | 2 | 26 | 14 | 1 | 0 | 1 | 1 | 1 | 1 | 6 | 1 | 1 |
 
 ## Notes to read first
 
@@ -16,7 +16,7 @@ Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledg
 4. **L-34 is a code change, not words.** `namaBab` already drops a repeated subject; `src/app/belajar/[tugas]/lanjut/page.tsx:166` and `src/app/konfigurasi/page.tsx:1087` still join subject and title by hand. Which pages still show the doubling I have not walked.
 5. **The error page cannot know its reader.** `HalamanGalat` receives a language and a reference code only. The new sentence names nobody and also holds when there is no reference. It replaces the «pengelola sekolah» wording of Terminology v1 (B11).
 
-6. **L-98, for Sharon.** `pimpinan.bukti.dari` now carries the number inside: pass `91` and keep `format.tunggal`, so English says «from 1 student». The sample of every metric on /pimpinan counts distinct learners, so no other form is needed today. If a count of something else ever appears: «dasar hitungan: 91» / «count behind this figure: 91» (not a key; do not add it). **One figure is not a denominator:** `institution.competency_outcomes` takes its sample from the objective with the most learners, and each of its rows already shows its own «91 murid». Under it, either draw no footer (my preference) or say «paling banyak 91 murid per tujuan pembelajaran» / «up to 91 students per learning objective» (that would be one new key). L-97 is deferred: its words do not change. L-153 is layout only.
+6. **L-98 is three sentences, not one** (S4-UNIT-SPEC I2), each with a «peserta» form for a professional-learning place. Pass `96` and keep `format.tunggal`, so English says «1 student» and «1 participant». The five new key names are Daisy's proposal; the words are what is binding. Under the competency card the number is never the base of its rows. L-97 is deferred: its words do not change. L-153 is layout only.
 
 ## The table
 
@@ -170,7 +170,12 @@ Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledg
 
 | Key · page | Audience | ID, old → new | EN, old → new | Why right there |
 |---|---|---|---|---|
-| `pimpinan.bukti.dari` · /pimpinan figure footer (AngkaTerkelola) | head, dean | «dari» → **«dari {n} murid»** | «from» → **«from {n} students»** | The count is distinct learners; the summary page already says «Dari {n} murid». |
+| `pimpinan.bukti.dari` · /pimpinan, /pimpinan/[simpul] figure footer | head, dean | «dari» → **«dari {n} murid»** | «from» → **«from {n} students»** | For participants, comprehension, net gain and the readiness bands: the number is the learners the figure is drawn from. |
+| `pimpinan.bukti.dari_peserta` · /pimpinan, /pimpinan/[simpul] figure footer | head, dean | new key → **«dari {n} peserta»** | new key → **«from {n} participants»** | For participants, comprehension, net gain and the readiness bands: the number is the learners the figure is drawn from. Professional-learning form. |
+| `pimpinan.bukti.dari_pengerjaan` · /pimpinan, /pimpinan/[simpul] figure footer | head, dean | new key → **«dari pengerjaan {n} murid»** | new key → **«from the sittings of {n} students»** | The must-be-right pass rate is a percentage of sittings, so the number must not read as its base. |
+| `pimpinan.bukti.dari_pengerjaan_peserta` · /pimpinan, /pimpinan/[simpul] figure footer | head, dean | new key → **«dari pengerjaan {n} peserta»** | new key → **«from the sittings of {n} participants»** | The must-be-right pass rate is a percentage of sittings, so the number must not read as its base. Professional-learning form. |
+| `pimpinan.bukti.paling_banyak` · /pimpinan, /pimpinan/[simpul] figure footer | head, dean | new key → **«paling banyak {n} murid per tujuan pembelajaran»** | new key → **«at most {n} students per learning objective»** | The competency card: the number is the largest count on any one objective, so «at most», and «per tujuan pembelajaran» so it is not read as a total. |
+| `pimpinan.bukti.paling_banyak_peserta` · /pimpinan, /pimpinan/[simpul] figure footer | head, dean | new key → **«paling banyak {n} peserta per tujuan pembelajaran»** | new key → **«at most {n} participants per learning objective»** | The competency card: the number is the largest count on any one objective, so «at most», and «per tujuan pembelajaran» so it is not read as a total. Professional-learning form. |
 
 ### L-100 · label only
 
