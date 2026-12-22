@@ -882,7 +882,7 @@ Criteria no row carried:
 | AC-06 | Planned maintenance changes no sitting’s conditions | `docs/completion-4.1/THE-PLAN.md:1117` | PRESENT as test `M148-D01` for a running sitting that drains and is handed in (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 | AC-07 | Every time shown is in the reader’s school zone | `docs/completion-4.1/THE-PLAN.md:1119` | PRESENT in part `src/lib/zona-sekolah.ts:9`; **not met in one place already listed (C-84)**; a sweep of every time shown NOT ESTABLISHED | UNVERIFIED |
 | AC-08 | Adding a note changes no existing score, result or report figure, proven by a before-and-after test | `docs/completion-4.1/THE-PLAN.md:1226` | PRESENT as test `C2W-B1` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
-| AC-09 | Two devices can never both write, proven by the concurrency set | `docs/completion-4.1/THE-PLAN.md:1452` | PRESENT as tests `A3-P16`, `A3-R01` (statement in `selftest/manifest.json`; body not read); which tests make up «the concurrency set» NOT ESTABLISHED | UNVERIFIED |
+| AC-09 | Two devices can never both write, proven by the concurrency set | `docs/completion-4.1/THE-PLAN.md:1452` | PRESENT as tests `A3-P16`, `A3-R01` (statement in `selftest/manifest.json`; body not read); ~~which tests make up «the concurrency set» NOT ESTABLISHED~~ **The page defines the set (A3-2, `A3-COMPLETION.md:156`):** `A3-P16` covers two recoveries at once, a newer permission and a recovery against the teacher’s ending. **No test found** for two devices answering at once, finishing on one with the other’s answer in flight, answering while paused from the other device, an old device against a recovery, a recovery against an extension, the scheduled closer, an emergency stop or its lift, or two first writes claiming an unclaimed sitting | UNVERIFIED |
 | AC-10 | The enumeration test shows no unguarded writer | `docs/completion-4.1/THE-PLAN.md:1454` | PRESENT as test `A3-E01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 | AC-11 | Provenance is kept for every generated question and no learner can read it, at the API or the database | `docs/completion-4.1/THE-PLAN.md:1647` | PRESENT as test `C3W-C32` for the reading (statement in `selftest/manifest.json`; body not read); «kept for every generated question» NOT ESTABLISHED by a named test | UNVERIFIED |
 | AC-12 | A failed generation creates nothing | `docs/completion-4.1/THE-PLAN.md:1648` | PRESENT by reading: drafts are written only after a good answer (`src/lib/ai/jalur.ts:182`; failures go to `ai_gagal`, `:175-177`); a test that asserts nothing was created NOT ESTABLISHED | UNVERIFIED |
@@ -1149,12 +1149,56 @@ Read by Pete line by line on 22 Dec. Entered: what a page promised or left open 
 | CP-01 | The class’s teacher sees each learner’s sitting; gives extra time; ends one sitting as scored or as not counted, with no default and a reason; changes the window; each act is recorded, and another class’s teacher is refused (A1) | `docs/completion-4.1/batches/A1-COMPLETION.md:18-28` | PRESENT as tests A1-S01, A1-S06, A1-A01 `selftest/manifest.json:6359`, `6384`, `6399` | UNVERIFIED |
 | CP-02 | The learner is told which ending happened (scored, not counted, deadline passed, assignment ended), never «not scored» for a scored one, and never the reason (A1) | `docs/completion-4.1/batches/A1-COMPLETION.md:76` | PRESENT as tests A1-S02, A1-A03 `selftest/manifest.json:6364`, `6409` | UNVERIFIED |
 | CP-03 | A scored ending by the teacher is a hand-in that records who and why; no terminated sitting ever has a result (A1) | `docs/completion-4.1/batches/A1-COMPLETION.md:88` | PRESENT as test A1-S02 `selftest/manifest.json:6364` | UNVERIFIED |
-| CP-04 | No assignment is left open across school years: the year’s closure ends every one, or the gap is closed (A1, the owner’s ruling on abandoned sittings) | `docs/completion-4.1/batches/A1-COMPLETION.md:96` | NOT ESTABLISHED: no confirmation found | UNVERIFIED |
+| CP-04 | No assignment is left open across school years: the year’s closure ends every one, or the gap is closed (A1, the owner’s ruling on abandoned sittings) | `docs/completion-4.1/batches/A1-COMPLETION.md:96` | NOT ESTABLISHED: no confirmation found **The Chief Architect, by reading, 22 Dec:** no function that starts a new year or moves a class up (`20270112210000`, `kenaikan_tetapkan`; `20270112190000`) sets an assignment to ended; status changes were found only by a teacher’s or administrator’s act and by corrections; the learners’ open sittings are named in the preview as to be ended. **So: assignments, by reading, are not ended by the year.** What it means is the reviewer’s to say; then Second Eye if a correction follows. | UNVERIFIED |
 | CP-05 | A stop on one class affects that class and nobody else, through every reader of a window; a wrong class is refused with its own code (A2a, the reviewer’s required changes 1 and 2) | `docs/completion-4.1/batches/A2A-COMPLETION.md:20-55` | PRESENT `supabase/migrations/20270119120000_an_emergency_stop_can_cover_one_class.sql:28-46`; test `selftest/manifest.json:6847` | UNVERIFIED |
-| CP-06 | The time to save an answer (p50 and p95, 30 learners at once) is measured before and after the one-writer lock (A3-9) | `docs/completion-4.1/batches/A3-COMPLETION.md:166` | NOT ESTABLISHED: the page reads «Baseline not yet taken» and no later figure was found | UNVERIFIED |
-| CP-07 | Before sign-in links are switched on, a successful link sign-in is proven by a controlled test (B1, a condition of the reviewer) | `docs/completion-4.1/batches/B1-COMPLETION.md:129-130` | ABSENT: the suite drives the failed link only `selftest/b1-layar.test.ts:126-134`; links are off | UNVERIFIED |
-| CP-08 | The hosted sign-in service is observed for a locked account on staging (put off to the first promotion that carried the correction) | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:145-146` | NOT ESTABLISHED: no observation found | UNVERIFIED |
-| CP-09 | A person closed and then reopened has no school-assisted PIN reset until a school grants a role again: recorded as a consequence to confirm | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:189-191` | NOT ESTABLISHED: no confirmation found | UNVERIFIED |
+| CP-06 | The time to save an answer (p50 and p95, 30 learners at once) is measured before and after the one-writer lock (A3-9) | `docs/completion-4.1/batches/A3-COMPLETION.md:166` | NOT ESTABLISHED: the page reads «Baseline not yet taken» and no later figure was found **Second Eye**, one measurement on the candidate. | UNVERIFIED |
+| CP-07 | Before sign-in links are switched on, a successful link sign-in is proven by a controlled test (B1, a condition of the reviewer) | `docs/completion-4.1/batches/B1-COMPLETION.md:129-130` | ABSENT: the suite drives the failed link only `selftest/b1-layar.test.ts:126-134`; links are off. **Moved to the readiness register as PR-30**, a condition before sign-in links are switched on, not a 4.1 item (Chief Architect, 22 Dec) | ~~UNVERIFIED~~ NOT APPLICABLE |
+| CP-08 | The hosted sign-in service is observed for a locked account on staging (put off to the first promotion that carried the correction) | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:145-146` | NOT ESTABLISHED: no observation found **Z-UX on staging**, once the owner has approved staging. | UNVERIFIED |
+| CP-09 | A person closed and then reopened has no school-assisted PIN reset until a school grants a role again: recorded as a consequence to confirm | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:189-191` | NOT ESTABLISHED: no confirmation found **The reviewer’s.** | UNVERIFIED |
+| CP-10 | «Not verified: that Auth's code verify refuses a banned user with `user_banned`. The email-recovery and activation rows rely on it» | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:218` | NOT ESTABLISHED. **The reviewer’s.** | UNVERIFIED |
+
+#### Every «not verified», «not done» and «owed» line of the 15 pages
+
+Asked by the Chief Architect, 22 Dec. The lines were found by a search for those wordings and their near forms, and each section was then read; B0, C1W and the phone drawer page have none. «Done since» rests on the record named, not on a new look.
+
+| Page | Line | What it says | Outcome |
+|---|---|---|---|
+| A1 | 96 | the year’s closure to be confirmed | row CP-04 |
+| A2A | 3, 14 | «Not built» | done since: A2a built (CP-05) |
+| A2A | 216-223 | two hosted conditions not yet proven | done since: the staging checkpoint’s part 2 accepted (`TEAM-INSTRUCTIONS.md`:705) |
+| A2B | 10 | «Nothing is built» | done since: A2b accepted on staging (`C2W-COMPLETION.md:27`) |
+| A3 | 143 | A2b’s promotion pending the owner | done since (`C2W-COMPLETION.md:27`) |
+| A3 | 147 | the words owner’s pre-build review pending | done since: the screens carry her words (test `A3-S10`) |
+| A3 | 156 | A3-2, the two-connection set, «Not yet written» | row AC-09: written in part |
+| A3 | 157 | A3-3, the boundary and lock-order tests, «Not yet written» | done since: tests `A3-E01`, `A3-L2P` |
+| A3 | 158 | the rule for a revised assessment, pending the owner | done since: ruling 46 (test `A3-LN1`; RU-08) |
+| A3 | 166 | answer-saving time, «Baseline not yet taken» | row CP-06 |
+| ANONYMISED-TERMINAL | 143-155 | not accepted until the race test passes | done since: closed, both race tests pass (`TEAM-INSTRUCTIONS.md`:434) |
+| ANONYMISED-TERMINAL | 156-160 | lines left for the words owner | done since: her PASS on the wording (`TEAM-INSTRUCTIONS.md`:343) |
+| ANONYMISED-TERMINAL | 205 | who can see an anonymised person’s id | nothing asked: the section answers it |
+| ANONYMISED-TERMINAL | 290 | the two-connection race test (struck) | done since: tests `L1F4-R01`, `L1F4-R02` |
+| AUTH-SUSPENDED-SIGNIN | 43 | an audit wording to be confirmed with the reviewer | done since: closed with the reviewer’s PASS (`TEAM-INSTRUCTIONS.md`:431) |
+| AUTH-SUSPENDED-SIGNIN | 145 | hosted sign-in not observed | row CP-08 |
+| AUTH-SUSPENDED-SIGNIN | 147 | no change to production | nothing asked |
+| AUTH-SUSPENDED-SIGNIN | 188-189 | a consequence to confirm | row CP-09 |
+| AUTH-SUSPENDED-SIGNIN | 191 | a register item left out of that pass (L1-R1) | done since: AD1-07 |
+| AUTH-SUSPENDED-SIGNIN | 214-216 | a design choice put to the Chief Architect | done since: L1-F2 closed (`TEAM-INSTRUCTIONS.md`:433) |
+| AUTH-SUSPENDED-SIGNIN | 218 | «Not verified» | row CP-10 |
+| B1 | 107 | not to be promoted before the sign-in correction | nothing asked: an order of promotion |
+| B1 | 129-130 | a successful link sign-in not proven | readiness register, PR-30 (CP-07) |
+| B1 | 132-134 | purge capacity settled; one intentional exclusion | nothing asked |
+| B2 | 97 | awaiting the two result reviews | done since: closed (`TEAM-INSTRUCTIONS.md`:437) |
+| B2 | 371 | one journey «not run red», with why | nothing asked |
+| B2 | 392 | the words owner’s visit «still owed» | done since: her PASS (`TEAM-INSTRUCTIONS.md`:344-345) |
+| C1W-F1 | 111-112 | one catalogue key flag left as it is | not asked of 4.1: with the owner, with the 4.5 item statistics (`C1W-F1-CORRECTION.md:40`) |
+| C1W-F1 | 113-115 | an authored explanation of a now-right option | done since: AD1-06 and the page’s own correction pass |
+| C1W-F1 | 116-119 | test tooling and synthetic leftovers | nothing asked |
+| C2W | 28 | the words owner’s short review pending | done since: her words are in the product (test `C2W-K01`) |
+| F1R1B | 47 | awaiting review | done since: closed (`TEAM-INSTRUCTIONS.md`:435) |
+| F1R1B | 66-74 | two adjustments for the words owner to confirm | done since: her PASS (`TEAM-INSTRUCTIONS.md`:342) |
+| F1R1B | 86-161 | «owed» used of explanations | nothing asked: the name of a product rule |
+| L1F2 | 66 | awaiting the reviewer’s result review | done since: closed (`TEAM-INSTRUCTIONS.md`:433) |
+| L1F2 | 79 | another unit’s change «not in this commit» | done since: L1-F4 closed (`TEAM-INSTRUCTIONS.md`:434) |
 
 ## Approved sources
 
@@ -1171,7 +1215,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/Z-READINESS.md` | 169 | Pete | 22 Dec | 22 rows, ZR-01 to ZR-22 |
 | `docs/completion-4.1/OWNER-RULINGS-4.1.md` | 315 | Pete | 22 Dec | 24 rows, RU-01 to RU-24 |
 | `docs/completion-4.1/ACTIVE-GOVERNANCE.md` | 327 | Pete | 22 Dec | 14 rows, GV-01 to GV-14 |
-| `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | Pete | 22 Dec | RG-01, RG-02; PR-29 added to it (PoR-19) |
+| `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | Pete | 22 Dec | RG-01, RG-02; PR-29 (PoR-19) and PR-30 (CP-07) added to it |
 | `docs/completion-4.1/batches/A1-COMPLETION.md` | 111 | Pete | 22 Dec | completion page; a definition of done |
 | `docs/completion-4.1/batches/A2A-COMPLETION.md` | 239 | Pete | 22 Dec | completion page; a definition of done |
 | `docs/completion-4.1/batches/A2B-COMPLETION.md` | 288 | Pete | 22 Dec | completion page; a definition of done |
