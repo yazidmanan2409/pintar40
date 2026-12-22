@@ -154,6 +154,9 @@ export const mulaiTolakTests: SelfTest[] = [
         jadwal(d.la, "- interval '1 day'", "+ interval '30 days'");
         // a direct visit is unchanged: after the state is restored «Mulai» is drawn again, without the flag
         c.expect((await gambar(k, jalur)) !== null, "a direct visit no longer draws «Mulai» after the schedule was restored");
+        // the address the refused press led to, read again now that a start is allowed: the answer only names, it never draws «Mulai»
+        const lagi = `${jalur}?mulai=ditolak`;
+        c.expect(penolakan(await baca(k, lagi))?.judul === KATA.lain && (await gambar(k, lagi)) === null, "after a refused press «Mulai» is drawn again once a start is allowed");
         // (2) the only attempt used in another tab: the product's own next page, no refusal line (accepted case D)
         t = await gambar(k, jalur);
         dudukDiTempatLain(u, d.pre);
@@ -333,7 +336,11 @@ export const mulaiTolakTests: SelfTest[] = [
         if (!c.expect(t !== null, "the Uji Cepat over shared material draws no «Mulai»")) return;
         sebagaiEmail("kanonik-admin@pintar.test", `select public.withdraw_release_distribution(${lit(dist)}::uuid, 'uji coba Mulai: ditarik')`);
         const s = sesiAda(q);
-        netral(c, "material no longer shared", await tekan(ctx, k, t));
+        // the start is refused while may_start_assessment answers ok: still no «Mulai» after the press
+        c.expect(sebagai(d.murid.masuk.uid, `select 'M=' || ok::text from public.may_start_assessment(${lit(q)}::uuid)`).includes("M=true"), "may_start_assessment does not answer ok here, so this case does not show that its answer draws nothing");
+        const r = await tekan(ctx, k, t);
+        netral(c, "material no longer shared", r);
+        c.expect(!r.halaman.h.includes('name="penugasan"'), "«Mulai» is drawn after a refused press");
         tanpaSesiBaru(c, "material no longer shared", q, s);
       });
       return c.verdict("an Uji Cepat over material that is no longer shared with the school reads the neutral line, never an error page");
