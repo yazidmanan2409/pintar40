@@ -5,11 +5,11 @@
 ## Journeys run 50950362257 (workflow_dispatch, attempt 1): **failure**, 02:38:32Z
 `RELEASE_SHA` = this sha in both jobs.
 - Job A (seeded world): success, 02:36:12Z; 91 PASS, no FAIL or BLOCKED; **B5-W1b PASS**.
-- Job B (from an empty database): **failure**; 62 PASS, **1 FAIL: S21l**; every later step ran.
+- Job B (from an empty database): **failure**; ~~62 PASS~~ **87 PASS** (I had counted one family of step ids), **1 FAIL: S21l**; every later step ran.
 
 **S21l, cause:** `audit/journey.mjs` asks that the element `[data-percobaan-ke]` read exactly «Kesempatan ke-{n}». S3b's block 02 writes its attempt line there, «Kesempatan ke-{n}. Ini jumlah …, bukan hasil tiap soal.» (`hasil.tepat_dari.catatan`). What the step protects holds in the run: the learner's result and the teacher's page both show the same attempt in force, with the open one said above it. **A stale assertion, not a product fault.** The unit restated three other lines of this walk and missed this one.
 
-**Fix (test only):** the element must **start with** «Kesempatan ke-{n}.» (the full stop keeps 1 apart from 10). Same condition, still red for a wrong attempt.
+**Fix (test only):** ~~the element must **start with** «Kesempatan ke-{n}.» (the full stop keeps 1 apart from 10).~~ The Chief Architect approved the same exact comparison against the **full approved sentence**, with a red plant on a wrong attempt number. Agreed: it is stricter. Same condition.
 
 ## Verified on this sha, and standing if only the walk changes
 - CI run 50941585309, `pull_request`: attempt 2 **success**, 19 of 19, 1962 passed, 0 failed, 0 skipped (02:03:12Z). Attempt 1 failed in «clean database + seed» before any test body: the runner's own agent held port 54322 (log read). The one infrastructure re-run (ruling 83/86); both quoted.
