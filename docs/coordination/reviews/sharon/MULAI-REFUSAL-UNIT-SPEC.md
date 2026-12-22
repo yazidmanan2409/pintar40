@@ -39,6 +39,16 @@ Option A: no migration; the reason is named only where it is safe to name it; ot
 **Not covered by these words:** C, the three refusals `may_start_assessment` does not give. They keep the error page and remain the separate stated limit (LATER, post-4.1 list).
 **Carried forward:** naming the reason in A and B, for consideration during rationalisation. Nothing is added to this unit.
 
+## Settled after the builder's second read (22 Dec). Governs with version 3.
+1. **Only after a press.** A reason or the neutral line is shown only with `?mulai=ditolak`, the learner's own sitting included. A direct visit is unchanged.
+2. PRE_TEST_NOT_FINALIZED is out of the table and of «one press per named row». A reason with no line, on any screen after a press, gets `mulai.tolak.lain`.
+3. **Second line:** none for anyone on the neutral line. On a named line, none for a staff reader (a participant is one), the same for any id. The test's participant is a staff member who does **not** teach.
+4. A named standalone case is set up as it happens: draw «Mulai», sit or close in another tab, press.
+5. The unknown-assignment case posts `kembali` as that same unknown id's address.
+6. Pemetaan and Uji Penguasaan get the identical-answer case too (another's and an unknown id, with and without the flag).
+7. **«Own sitting», and the existing `sesi` read on the standalone screen, filter on the reader's own person** (`current_person_id()`), never on what row security returns.
+8. The builder checks whether a learner whose only enrolment has ended reaches the screen at all. If the layout sends them on first, case B has no line there: say so, for the Chief Architect.
+
 21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
 
@@ -52,7 +62,7 @@ The screens that draw «Mulai» already have nothing to draw when `may_start_ass
 
 1. **`mulaiAsesmen`** (`src/app/belajar/actions.ts`): after the existing handling, on code `P0001` only, ask `engine.mayStart`. If it answers `ok:false`, `redirect(kembali)`. Otherwise (ok, or the read fails) `throw e` as today.
 2. **One mapping**, reason → message key, in one shared file. Anything not listed gives no name.
-3. **`PermukaanAsesmen`**, where `!orientasi`: keep `tidakDihitung`'s message first; else the mapped key; else the existing default.
+3. **`PermukaanAsesmen`**, where `!orientasi`: keep `tidakDihitung`'s message first; else the mapped key; else ~~the existing default~~ `mulai.tolak.lain` after a press.
 4. ~~**Standalone start screen** (`belajar/asesmen/[penugasan]`), where it now calls `notFound()`: ask `mayStart`; if it is `ok` or `UNKNOWN_ASSIGNMENT`, `notFound()` as today; otherwise the same refusal screen. Without this the redirect lands on «not found».~~
 4. **Standalone start screen** (amended 22 Dec after the builder's challenge; R-8, «not yours» reads as «does not exist»):
    - the learner has **a sitting of their own** on this assignment (checked by their own person, never by what row security shows a staff reader): name the reason as above;
@@ -66,7 +76,7 @@ The refusal screen is the existing `HalamanPenolakan`: the line, «tolak.arti»,
 | OUTSIDE_WINDOW, ASSIGNMENT_CLOSED, ~~ASSIGNMENT_DRAFT,~~ ASSIGNMENT_SCHEDULED | not open now (Daisy may split «closed» from «not open») |
 | RELEASE_WITHDRAWN | the material was withdrawn |
 | ATTEMPT_LIMIT_REACHED | no attempt left |
-| PRE_TEST_NOT_FINALIZED | finish the Pemetaan Awal first |
+| ~~PRE_TEST_NOT_FINALIZED~~ | finish the Pemetaan Awal first |
 | NO_ACTIVE_ENROLMENT, NO_ACTIVE_MEMBERSHIP | this is no longer assigned to you |
 | PASSED_IN_FORCE | unchanged: the page it returns to (SudahLulus) |
 | MAINTENANCE_PLACE, MAINTENANCE_NO_NEW_START | unchanged |
@@ -101,7 +111,7 @@ No migration. No other button. No change to when «Mulai» is offered. No change
 - The new branch goes after the `PESAN_LULUS` line.
 
 Each case: draw the page, change the state, press the drawn form through the real route without script (as A2B-SP2 does), then assert: no 500, the expected line, **no new session row**.
-- One press per named row: not open (both the Pemetaan route and the standalone screen), withdrawn, attempt limit, Pemetaan Awal not finished, no longer assigned.
+- One press per named row: not open (both the Pemetaan route and the standalone screen), withdrawn, attempt limit, ~~Pemetaan Awal not finished,~~ no longer assigned.
 - ~~PERSON_SUSPENDED: no 500, and nothing on the screen names suspension or closure (whatever the auth layer draws first).~~
 - ~~PERSON_SUSPENDED: the test adds only the suspension row, so the drawn page's session is still live and the press reaches the refusal; the screen shows the default line and nothing names suspension or closure. If something intercepts first, the test records what the learner sees and the builder says so (a plant that cannot turn red is not one).~~
 - PERSON_SUSPENDED: suspend through the product's own function, press the page drawn before, and read what the learner sees: no 500, nothing names suspension or closure. Its session ends with the suspension, so the press may never reach the refusal; this case proves what is seen, not the list.
