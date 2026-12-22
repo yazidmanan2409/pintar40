@@ -42,3 +42,13 @@ Nobody who can return to their sitting is left without a way on. One who cannot 
 | Class «Pemahaman», class and school «Kenaikan», the before and after pair, topic and competency figures | withheld when versions are mixed |
 | Chapter figures | kept apart: two rows with one title |
 | Spread of results by band; required-question pass rate | span different tests **by their approved meaning** (latest sitting of any chapter; a share of sittings). Whether «comparability» reaches them is a question for the owner |
+
+## 4 · The professional-learning design, read against the bound (same day; design only)
+**Sound, with conditions.**
+1. «Once» counts sittings ended «Tidak dihitung» by a facilitator, over the set attempts are counted over (assignment, or test line, school and period). Not by termination cause, which other endings share, and not by the attempts function, which leaves these out.
+2. The listing gives a professional facilitator only what the two acts need. As it stands it would add an account suspension and a sitting held for one, a sitting set aside by a review, and live timing; today the facilitator sees names, progress and results only.
+3. The two acts and the listing are restated from their live bodies (emergency-stop and maintenance guards kept); the new predicate is not executable by clients.
+4. The record reads the current sitting first: open «Sedang», finished «Selesai», only set aside «Tidak dihitung»; the screen learns the new value in the same release (an unknown one reads «Belum» today).
+5. A sitting with no class, or a class with no facilitator, stays Admin platform only: say so.
+
+«Once» per academic period, as attempts are: accepted.
