@@ -33,6 +33,7 @@
 | T4 | 52 `/studio`, 55 `/studio/tinjau` · filled | Does not comply, correct in 4.1 | Rows that lead somewhere have no chevron, unlike the same kind of row elsewhere. | C7 | Use the existing row link. S | No |
 | T5 | 34 bukti · Guru | **To judge on screen** | A paragraph about what a withheld result means stands at the top of the page. | B14 | Move to the foot. S | No |
 | T6 | 23 `/belajar/[tugas]/hasil` · Murid, a certifying result | **Exception proposed** | The block puts the count sentence before «what to do»; the page shows what to read again and the retake first, then the counts. The owner’s ruling 74b (23 Nov) makes counts secondary to that guidance; the block was approved later (17 Dec) and does not mention it. The learner is told everything the block asks. | B16 | None if excepted; moving the counts up is S | No |
+| T8 | 23 `/belajar/[tugas]/hasil` · Murid, «Belum lulus» | Does not comply, correct in 4.1 | The result still stands in a warm-coloured box. The owner ruled on 17 Dec that it goes; the warm colour means only «di bawah target». (`HasilBersertifikasi.tsx` 78; `hasil/page.tsx` 266.) | C2; owner 17 Dec 07:20Z | A neutral box, the words kept. S | No |
 
 ## T1, page by page
 
