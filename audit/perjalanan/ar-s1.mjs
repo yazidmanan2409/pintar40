@@ -1813,7 +1813,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       await keluar(j).catch(() => {}); await masuk(j, siapa, tunggu); await platform();
       await j.langkah("S4E2-KODE-" + siapa, "/pendataan: school code «A-1»", async ({ foto, data }) => {
         await ke("/pendataan"); let kode = j.page.locator("input[name=kode]").first();
-        if (!(await kode.count())) { const t = await j.page.evaluate(() => [...document.querySelectorAll("main a[href*='pendataan?'], main nav a[href*='pendataan']")].map((a) => a.getAttribute("href"))); data("sekolah", t.length); for (const h of t.slice(0, 16)) { await ke(h.split("#")[0]); kode = j.page.locator("input[name=kode]").first(); if (await kode.count()) break; } }
+        if (!(await kode.count())) { const t = await j.page.evaluate(() => [...document.querySelectorAll("a[href*='pendataan?sekolah=']")].map((a) => a.getAttribute("href"))); data("sekolah", t.length); for (const h of t.slice(0, 16)) { await ke(h.split("#")[0]); kode = j.page.locator("input[name=kode]").first(); if (await kode.count()) break; } }
         if (!(await kode.count())) { data("hal", { ada: false }); P.nyatakan("S4E2-KODE-" + siapa, "the code form is offered to this reader (recorded)", true, { ada: false, url: j.page.url().replace(/^https?:\/\/[^/]+/, ""), teks: (await teksUtama()).slice(0, 300) }); return; }
         await kode.fill("A-1"); const kirim = await tekan(kode.locator("xpath=ancestor::form[1]").locator("button[type=submit]").first());
         const r = await kode.evaluate((e) => ({ pesan_browser: e.validationMessage, valid: e.validity.valid, nilai: e.value })).catch(() => null);
