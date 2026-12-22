@@ -121,7 +121,7 @@ One incident is held until its correction is verified.
 | 30 | A check that read only source passed while the page did not hold the condition | reviewer’s ruling 21 Dec | a source test stood for the outcome | avoidable | that test now reads the running page; no general check | OUTSTANDING |
 | 31 | A final journeys run failed on a changed text: a second full round (57 minutes, about 160 runner-minutes) | runs 50950362257, 50957691191, 50957552218 | the journeys part not run before the freeze | avoidable, repeated (17, 21) | S11 (O3, O4) implemented, not yet verified | OUTSTANDING |
 | 32 | Rows assigned to units were not closed and nobody noticed | reconciliation of 22 Dec | acceptance did not ask for rows by name | avoidable | S10 (O1) implemented, not yet verified | OUTSTANDING |
-| 33 | 18 local failures from a missing setting, not the code | 22 Dec (local run) | a run started without a setting its tests need | avoidable, repeated (26) | S1 refuses a run without the local mail sink settings (`PINTAR_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`; PRs #148, #152) | VERIFIED |
+| 33 | 18 local failures from a missing setting, not the code | 22 Dec (local run) | a run started without a setting its tests need | avoidable, repeated (26) | S1 refuses a run without the local mail sink settings (`PINTAR_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`; PRs #148, #152) | ~~VERIFIED~~ OUTSTANDING |
 | 35 | Two approved design parts not built in their units | `04-FINAL-RECOMMENDATIONS.md` §4.3; S2b and S3a specifications | specifications did not carry every assigned line | avoidable, repeated | O1, O2 | OUTSTANDING |
 | 36 | A line a specification required was not built | S3b specification, scope row 8 | no test named the row | avoidable | O2 | OUTSTANDING |
 | 37 | A batch recorded complete with most listed findings still open (22 of 25 by code reading) | `MATRIX.md`; plan of record 14 Dec | units were counted; the plan gave some findings by number and others not, and nothing checked either | avoidable, repeated | S10 (O1) implemented, not yet verified | OUTSTANDING |
@@ -147,12 +147,12 @@ One incident is held until its correction is verified.
 | 57 | Tests red or green by clock, order, a live scheduler or leftover data; also on `main`: 24 Nov (clock), 26 Nov (a live scheduled job), 17 Dec (a concurrency test) | PRs #23, #30, #53, #73, #77 | test worlds not isolated | avoidable, repeated | S1 refuses leftover data; nothing for clock or order | OUTSTANDING |
 | 58 | The same local failures accepted unit after unit as «environment» | PRs #2 to #80, #133 to #152 | a known red was allowed to become normal | avoidable, repeated | S1 refuses a missing setting; nothing refuses a known red accepted as normal | OUTSTANDING |
 | 59 | Runner port collisions, registry limits and a time limit stopped runs; also 8 runs (129 jobs, 16 to 30 Sep) never started for a reason outside the code, 4 planted-fault jobs could not start their local stack, and 5 runs reached a job time limit | PRs #90 to #95 | shared runner dependencies; no watch on time headroom | partly | ports reserved, images pinned by digest; no headroom watch | OUTSTANDING |
-| 60 | A merge dropped a test from the manifest, so it ran nowhere for two heads | PR #93 | a shared list edited by hand in parallel | avoidable | S4 and `S1-M01` | VERIFIED |
+| 60 | A merge dropped a test from the manifest, so it ran nowhere for two heads | PR #93 | a shared list edited by hand in parallel | avoidable | S4 and `S1-M01` | ~~VERIFIED~~ OUTSTANDING |
 | 61 | A form conversion changed a posted value | PR #105 | behaviour not asserted across the change | avoidable | that case (`S2A-B06`) | OUTSTANDING |
 | 62 | A screen reported success that had not happened | `8a243ad32`, `64a37f05d` | success said without reading the result | avoidable, repeated | per case (`W5-K01`) | OUTSTANDING |
 | 63 | Fixes on an unmeasured premise, then reverted | `fc78f529d`, `f5331f0d7` | cause assumed, not measured | partly | rule only | OUTSTANDING |
-| 64 | An applied migration was edited, then wrongly corrected; also 4 CI runs in which the upgrade-path job refused an edit to an applied migration (12 to 23 Sep; 2 of those runs were then cancelled) | `1bc2900e7`, `ce413013a` | the comparison base not understood | avoidable | S13 | VERIFIED |
-| 65 | New database functions left callable by default | `82a85e1cc` | a convention held by memory 49 times | avoidable, repeated | S12: a new function removes the default public grant | VERIFIED |
+| 64 | An applied migration was edited, then wrongly corrected; also 4 CI runs in which the upgrade-path job refused an edit to an applied migration (12 to 23 Sep; 2 of those runs were then cancelled) | `1bc2900e7`, `ce413013a` | the comparison base not understood | avoidable | S13 | ~~VERIFIED~~ OUTSTANDING |
+| 65 | New database functions left callable by default | `82a85e1cc` | a convention held by memory 49 times | avoidable, repeated | S12: a new function removes the default public grant | ~~VERIFIED~~ OUTSTANDING |
 | 66 | A speed change weakened how an ended sign-in was refused on one path; a staging walk caught it and it was reversed the same day, with a test added. | reviewer’s record | — | — | no record found of the test failing | OUTSTANDING |
 | 67 | Test-only material was found on a hosted development project and removed; the seeds now refuse unless a local-only marker is set. | reviewer’s record | — | — | the seeds’ refusal; no record found of it failing | OUTSTANDING |
 | 68 | A promotion carried a workflow that was not cleared to run; it was disabled by hand after the merge. | reviewer’s record | — | — | rule only | OUTSTANDING |
@@ -164,7 +164,7 @@ One incident is held until its correction is verified.
 | 74 | A session was archived while it still reported unpushed work; what was local is not known | plan of record, 7 Dec | its state was not read before archiving | avoidable | rule only (handover README) | OUTSTANDING |
 | 75 | A paid evaluation run was void: the runner stopped on a cost overrun and discarded the response | `docs/completion-4.1/e-local/INCIDENT-RUN1.md` | the cost bound rested on made-up token counts; the overrun path never kept a response | avoidable | tests in the runner, red first (`6aeb06b2b`); run by hand, not in CI | OUTSTANDING |
 
-Verified: 4 (33, 60, 64, 65). Outstanding: 70.
+Verified: 0. Outstanding: 74. Rows 18, 33, 60, 64 and 65 are OUTSTANDING until the reviewer has seen each safeguard fail (MATRIX SH-03).
 
 ## 4 · The causes that came back, and why the earlier safeguard did not hold
 
