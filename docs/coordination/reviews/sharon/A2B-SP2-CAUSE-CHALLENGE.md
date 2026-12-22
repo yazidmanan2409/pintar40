@@ -1,6 +1,6 @@
 # A2B-SP2: the Chief Architect's likely cause, challenged
 
-22 Dec 2026, reading only at d08ea53a2. **Status of the failure: unresolved** until the deliberate red and green are shown.
+22 Dec 2026, reading only at d08ea53a2. ~~**Status of the failure: unresolved** until the deliberate red and green are shown.~~ **01:04Z: shown by the builder (mechanism proven locally); the CI instances are consistent with it, not captured. `S3B-DELTA-READ-2ef249a7.md`.**
 
 **The theory:** `adhocSql` (`selftest/a2b-mulai.test.ts`) copies the Siklus school's first OPEN PRE_TEST by id, with no membership condition; an S3b fixture leaves one in a class the learner is not in.
 
