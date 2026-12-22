@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Acceptance: the automatic pre-run check | Five entry points, one check; six faults made for real; refusal is VOID and never a caught plant | [PRERUN-CHECK-ACCEPTANCE.md](PRERUN-CHECK-ACCEPTANCE.md) |
 | 2026-12-22 | PR #149 (knowledge base, S3b) @ e677f736 | **PASS** (confidentiality and accuracy); NOTE: «failed on tests» is not true of one head | [PR149-CONFIDENTIALITY-PASS-e677f736.md](PR149-CONFIDENTIALITY-PASS-e677f736.md) |
 | 2026-12-22 | S3b build FINAL @ 89a42771f | **PASS**: CI and journeys green on the sha, 0 behind; U12 gap stated, participant wording measured by the builder | [S3B-BUILD-FINAL-89a42771.md](S3B-BUILD-FINAL-89a42771.md) |
 | 2026-12-22 | S3b delta read @ 89a42771f | **No BLOCKER**: one stale walk assertion restated, still exact; `src` identical; FINAL waits for CI and journeys | [S3B-DELTA-READ-89a42771.md](S3B-DELTA-READ-89a42771.md) |

@@ -1,0 +1,40 @@
+# Acceptance: the automatic pre-run check for the test suite
+
+22 Dec 2026 · asked by the Chief Architect · before S4's full suite · builder: Second Eye
+The owner: it «must demonstrate that it detects actual infrastructure failures, not merely report success».
+
+## What it is
+One check, in one file under `selftest/` or `scripts/dev/`, run **before the first row**. Read only. No new dependency. Local databases only (`basis-lokal.ts`'s rule). If it needs `.github/`, that part is the owner's.
+
+## Which runners it must stop
+Every entry point that reads the database, calling **the same check**:
+1. `selftest/run.ts`: `selftest`, `selftest:local`, `selftest:only`; its db, **static** and app parts.
+2. `selftest:db` (`selftest-db.mjs`).
+3. `plants` (`plants.mjs`).
+4. `redcase-local.mjs`.
+5. The database steps of `preflight.sh` (it keeps its VOID report).
+A selection that reads no database may start, and says it checked none.
+
+## The faults it must be shown red on (each from a real loss)
+| # | Fault, made for real | Why |
+|---|---|---|
+| F1 | The database container stopped | 414 rows skipped, the run void |
+| F2 | The database not at the repository's migrations (one missing, or one extra) | a run over another head's world |
+| F3 | A database not as reset: rows left by a walk or an earlier run; a function left replaced by a planted test | 20 static failures that were not the code |
+| F4 | A process left from an aborted run: a server on the app port; a database session holding locks or an open transaction | a hung run; a stale build would answer the app tests |
+| F5 | A facility the selected tests need is down: Auth/REST, the mail sink | rows fail or skip for the machine, not the code |
+| F6 | The stack's database port held by another process before start | the CI runner fault of 22 Dec |
+
+**Made for real** means the container is stopped, the listener is started, the row is left. Feeding the check a false input does not count. For each: the check's own output red, the fault removed, the same command green. Quoted with the head in the pull request. F3 names what it compares and against what; if some state cannot be detected, the pull request says which.
+
+## How it must answer
+- Refuses with **exit 3 (VOID)**, the preflight's convention: one line per fault and its remedy, **no PASS or FAIL row**. A refused start is never green, never red, and **never a caught plant or red case**.
+- It does **not** refuse what the red cases plant themselves (files under `src/`, an edited manifest). All red-case jobs stay as they are and pass.
+- No silent bypass. If a skip switch exists at all, it prints a line and the run is VOID. CI uses none.
+- **No false refusal:** a clean reset world on a developer machine and every CI job start. Shown by one complete CI run.
+
+## Not asked
+No repair, no reset, no retry: it reports. No time budget for a run (a separate matter). It cannot see one test dirtying the next inside a run (A2B-SP2's kind).
+
+## My review
+The diff, the red and green outputs for F1 to F6, and one walk of my own of any two of them.
