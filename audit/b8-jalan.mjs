@@ -801,7 +801,12 @@ commit;`);
   await s.page.goto(`${APP}/belajar/asesmen/${q}`, { waitUntil: "networkidle" });
   const mulai = s.page.getByRole("button", { name: /^Mulai / });
   if (!harus(rec, (await mulai.count()) === 1, "its start screen offers «Mulai»")) { await s.context.close(); return; }
-  sebagaiOrang(MURID.email, `do $j$ declare v uuid; begin v := public.start_learning_session(${lit(q)}); perform public.finish_my_session(v, null); end $j$;`);
+  // one answer (a sitting with none cannot be handed in), then handed in
+  sebagaiOrang(MURID.email, `do $j$ declare v uuid; r record; begin v := public.start_learning_session(${lit(q)});
+  for r in select id from public.presented_items where session_id = v order by position limit 1 loop
+    begin perform public.record_answer(r.id, 1, '{"posisi": 1}'::jsonb); exception when others then perform public.record_answer(r.id, 1, '{"posisi": [1]}'::jsonb); end;
+  end loop;
+  perform public.finish_my_session(v, null); end $j$;`);
   await mulai.click();
   const judul = s.page.locator(".pin-refusal h1");
   await judul.waitFor({ state: "visible", timeout: SLOW }).catch(() => {});
