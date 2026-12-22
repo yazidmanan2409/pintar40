@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,7 @@ function dunia(ubah = () => {}) {
     a04: [["1", "5", "rows C-01"], ["2", "6", "nothing of the product: how the work is run"], ["2a", "7", "after 4.1: later"]],
     a03: [["1 Dec", "100", "an approval", "C-01"], ["2 Dec", "200", "pace", "how the work is run"]],
     tes: ["X1-T01"],
+    berkas: ["audit/c01/record.md"],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
     garis: [["L-1", "held", "a test"], ["L-2", "held", "a test"], ["L-3", "held", "a test"], ["P-151-1", "held", "a test"]],
   };
@@ -36,6 +37,8 @@ function dunia(ubah = () => {}) {
       + (d.a04 ? "\n\n" + tabel(["Ruling", "Line", "Where it is held"], d.a04) : "") + (d.a03 ? "\n\n" + tabel(["Date", "Plan of record lines", "Approval, in short", "Held by"], d.a03) : ""),
     rulings: d.rulings.join("\n"),
     tes: new Set(d.tes),
+    berkas: d.berkas,
+    adaBerkas: (p) => d.berkas.includes(p),
     ledger: d.temuan.join("\n"),
     garis: d.garis ? tabel(["Finding", "Where it stands", "What holds it, or the decision"], d.garis) : "",
   };
@@ -107,7 +110,8 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
     for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger, "rulings.md": w?.rulings, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
-    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json")], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
+    for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), "seen"); }
+    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
@@ -183,4 +187,20 @@ test("a named test that does not exist is no proof; one that exists is", () => {
 });
 test("a row that does not say met needs no proof yet", () => {
   assert.deepEqual(dari(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; baris(d.record, "C-01")[6] = ""; }), "met-no-proof"), []);
+});
+
+// Sharon's four ways past the rule, 22 Dec, each planted before the correction
+test("planted: a met row whose only proof is struck through is refused", () => {
+  for (const [teks, bukti] of [["a correction, ~~test `X1-T01`~~", "—"], ["a correction", "~~capture `audit/c01/record.md`~~"]])
+    assert.deepEqual(dari(dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.record, "C-01")[6] = bukti; }), "met-no-proof"), ["C-01"], teks + bukti);
+});
+test("planted: a capture path with no file behind it is no proof", () => {
+  assert.deepEqual(dari(dunia((d) => { d.berkas = []; }), "met-no-proof"), ["C-01"]);
+});
+test("planted: a second line for one ruling is refused, so it cannot hide a bad first one", () => {
+  const w = dunia((d) => { d.a04[0][2] = "somewhere"; d.a04.push(["1", "9", "rows C-01"]); });
+  assert.deepEqual(dari(w, "ruling-twice"), ["ruling 1"]);
+});
+test("planted: a ruling whose number is written in bold is still asked for", () => {
+  assert.deepEqual(dari(dunia((d) => { d.rulings.push("| **999** | 3 Nov | bold |"); }), "ruling-no-line"), ["ruling 999"]);
 });

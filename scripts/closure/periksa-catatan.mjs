@@ -10,14 +10,18 @@
  *   exit 0 complete · 1 refused · 2 could not read
  *
  * Every owner ruling has one line in the matrix's ruling table, and every listed approval one line in its table; a line
- * names rows that are there, or says one of the known other dispositions. A requirement row that says VERIFIED PASS names
- * a test that selftest/manifest.json holds, or a capture under audit/.
+ * names rows that are there, or says one of the known other dispositions; a ruling has one line only. A requirement row
+ * that says VERIFIED PASS names, in text that is not struck through, a test that selftest/manifest.json holds, or a
+ * capture under audit/ whose file is in the checkout given by --captures (default: here).
  *
  * It checks that the record is filled in and consistent. It cannot tell whether what is written is true: not whether a
  * line's disposition is right, whether an approval is missing from the list, or whether a named proof proves the row.
+ * A person reads for these at each run point: a ruling led to an unrelated row; «after 4.1, but …» or «replaced by
+ * nothing …», because only the opening words of a line are read; a row whose text says no test covers it but names
+ * other tests.
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -98,11 +102,13 @@ function tanpaTuju(teks, M, S) {
   return "";
 }
 
-/** a test the manifest holds, or a capture under audit/; a word like «walked» is not a name */
-const adaBukti = (teks, tes) => /`audit\/[^`]+`/.test(teks) || [...teks.matchAll(/\btests? ((?:`[^`]+`(?:, | and )?)+)/g)]
-  .some((m) => [...m[1].matchAll(/`([^`]+)`/g)].some((x) => !tes || tes.has(x[1])));
+/** a test the manifest holds, or a capture under audit/ whose file is there; a word like «walked» is not a name, and
+ *  struck text proves nothing (the caller takes it out) */
+const adaBukti = (teks, tes, adaBerkas) => [...teks.matchAll(/`(audit\/[^`]+?)(?::\d+(?:-\d+)?)?`/g)].some((m) => adaBerkas?.(m[1]))
+  || [...teks.matchAll(/\btests? ((?:`[^`]+`(?:, | and )?)+)/g)]
+    .some((m) => [...m[1].matchAll(/`([^`]+)`/g)].some((x) => !tes || tes.has(x[1])));
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const S = kumpul(sheet), M = kumpul(matrix);
@@ -141,22 +147,26 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   }
 
   // every ruling and every listed approval leads to a requirement row, or says why it has none
-  const nomor = [...(rulings ?? "").matchAll(/^\| *(\d+[a-z]?) *\|/gm)].map((m) => m[1]);
+  const nomor = [...(rulings ?? "").matchAll(/^\|[ *]*(\d+[a-z]?)[ *]*\|/gm)].map((m) => m[1]);
   const t4 = tabel(matrix).find((t) => t.head[0] === "Ruling"), t3 = tabel(matrix).find((t) => t.head[0] === "Date" && t.head.includes("Held by"));
   if (!nomor.length || !t4) tolak("ruling-table", "rulings", "the rulings or the matrix's table of them is missing");
   if (!t3) tolak("ruling-table", "approvals", "the matrix's table of approvals is missing");
-  const baris4 = new Map((t4?.rows ?? []).map((r) => [r.sel[0], r.sel.at(-1)]));
+  const baris4 = Map.groupBy(t4?.rows ?? [], (r) => r.sel[0].replace(/\*/g, "").trim());
   for (const n of t4 ? nomor : []) {
-    if (!baris4.has(n)) { tolak("ruling-no-line", `ruling ${n}`, "a ruling has no line in the matrix's table"); continue; }
-    const sebab = tanpaTuju(baris4.get(n), M, S);
-    if (sebab) tolak("ruling-no-row", `ruling ${n}`, `a ruling leads to no requirement row (${sebab})`);
+    const garis4 = baris4.get(n);
+    if (!garis4) { tolak("ruling-no-line", `ruling ${n}`, "a ruling has no line in the matrix's table"); continue; }
+    if (garis4.length > 1) tolak("ruling-twice", `ruling ${n}`, "a ruling has more than one line in the matrix's table");
+    for (const r of garis4) {
+      const sebab = tanpaTuju(r.sel.at(-1), M, S);
+      if (sebab) tolak("ruling-no-row", `ruling ${n}`, `a ruling leads to no requirement row (${sebab})`);
+    }
   }
   for (const r of t3?.rows ?? []) {
     const sebab = tanpaTuju(r.sel.at(-1), M, S);
     if (sebab) tolak("approval-no-row", `approval ${r.sel[0]}, ${r.sel[1]}`, `an approval leads to no requirement row (${sebab})`);
   }
   for (const [id, m] of M) {
-    if (m.statuses.has("VERIFIED PASS") && !adaBukti(m.teks + (R.get(id)?.teks ?? ""), tes))
+    if (m.statuses.has("VERIFIED PASS") && !adaBukti(`${tanpaCoret(m.teks)} ${tanpaCoret(R.get(id)?.teks ?? "")}`, tes, adaBerkas))
       tolak("met-no-proof", id, "a row says met and names no test or capture");
   }
 
@@ -217,7 +227,9 @@ function utama(argv) {
     baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
     tes = new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id));
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
-  const { refusals, counts, ukuran } = periksa({ ...baca, sha, tes, reuse: masihBerlaku(sha) });
+  const akar = arg("--captures", ".");
+  const adaBerkas = (p) => { try { return statSync(join(akar, p)).isFile(); } catch { return false; } };
+  const { refusals, counts, ukuran } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha) });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   const kolom = ["VERIFIED PASS", "FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "NO STATUS"];
@@ -225,6 +237,7 @@ function utama(argv) {
   const nama = { A: "Requirements reconciliation", B: "Educational correctness", C: "Assessment continuity", D: "Security and privacy", E: "Human journeys", F: "Design Grammar", G: "Test integrity", H: "Engineering infrastructure", I: "Environment and release state", J: "Knowledge base", K: "Retrospective", L: "Acceptance and handover", matrix: "Matrix requirement rows" };
   for (const [p, c] of Object.entries(counts)) console.log(`| ${nama[p]} | ${kolom.map((k) => c[k]).join(" | ")} |`);
 
+  console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests.");
   if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
   const per = Map.groupBy(refusals, (r) => r.kind);
   console.log(`\nREFUSED: the record is not complete (${refusals.length} refusals)`);
