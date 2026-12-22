@@ -22,7 +22,7 @@ A selection that reads no database may start, and says it checked none.
 | F2 | The database not at the repository's migrations (one missing, or one extra) | a run over another head's world |
 | F3 | A database not as reset: rows left by a walk or an earlier run; a function left replaced by a planted test | 20 static failures that were not the code |
 | F4 | A process left from an aborted run: a server on the app port; a database session holding locks or an open transaction | a hung run; a stale build would answer the app tests |
-| F5 | A facility the selected tests need is down: Auth/REST, the mail sink | rows fail or skip for the machine, not the code |
+| F5 | A facility the selected tests need is down: Auth/REST, the mail sink; **a facility whose variable is not set counts as down and is refused by name** (added 22 Dec at the Chief Architect's request) | rows fail or skip for the machine, not the code |
 | F6 | The stack's database port held by another process before start | the CI runner fault of 22 Dec |
 | F7 | The check cannot run or cannot read an answer: a query errors or times out, or a tool it calls is absent | it refuses: **an unknown is never a pass** («not merely report success») |
 | F8 | A second run started on the same database while one runs (a split the runner does not support) | parts run at once on one database |

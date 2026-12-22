@@ -114,7 +114,7 @@ Verbatim: «Approved: the 12 fixes plus the error-page sentence go into S4. Appl
 
 **Words of record:** `docs/coordination/ux/completion-4.1/ARG-SISA-KATA.md` with `alat/args-harapan.json` (90 keys) and `alat/args-sd-harapan.json` (2 primary-school rows), `lane-daisy-k1-prep` @ ~~`8a780d1c0`~~ ~~`f78f62730` (only change: the two waiting keys are marked, so **88 keys to build**)~~ **`e9934ae7c`, final: 90 keys and 2 primary-school rows, none waits**. Applied key by key, never by search and replace. Page, audience and reason per key, and every key left unchanged with its reason, are in that file: acceptance (a) is met by it.
 
-Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ ~~88 differ (red) and the two waiting keys hold today's words~~ all 90 differ (red, checked again on `e9934ae7c`), no placeholder is lost or added. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
+Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ ~~88 differ (red) and the two waiting keys hold today's words~~ all 90 differ (red, checked again on `e9934ae7c`), no placeholder is lost or added. Run once more at 06:14Z, the 2 primary-school rows included: the same. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
 
 | Row | Pages | Audience | Keys | Red on the old code, beyond the expected-words check |
 |---|---|---|---|---|
