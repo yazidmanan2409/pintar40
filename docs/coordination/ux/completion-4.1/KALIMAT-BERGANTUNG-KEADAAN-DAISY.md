@@ -61,9 +61,23 @@ The proposed wording names no actor in 1 and 2 and no state anywhere, so no code
 
 `pengerjaan.pulih.belum_tersimpan` (the reply-lost case, as in row 8); `sync.sesi_ditutup`; akun.tinggal.fakta.cadangan (the period it states: not checked).
 
-## D. The group traced next: where a false sentence would cost somebody most
+## D. The group traced: where a false sentence would cost somebody most
 
-**246** of the 1,123: **125** said to a learner about an answer, an attempt, a result or a certificate; **64** said before an act that cannot be undone; **57** about a person's data (each row counted once). The keys are in `alat/kalimat-kelompok.json`, chosen by reading the sentence, not yet its code. 18 have a verdict above, 3 are listed in C, **225 are still to trace**. The other **877** are UNVERIFIED and are not part of this round.
+**246** of the 1,123: **125** said to a learner about an answer, an attempt, a result or a certificate; **64** said before an act that cannot be undone; **57** about a person's data (each row counted once). The keys are in `alat/kalimat-kelompok.json`. The other **877** are UNVERIFIED and are not part of this round.
+
+All 246 are now read against what draws them. 21 are in A, B and C above. Of the other **225**: **207** true by reading; **7** untrue, below; **3** sent to Bob by message and not described here; **1** already with Bob (`hasilbelajar.capai`); **1** already recorded (the revocation sentence); **3** belong to a correction not yet on main (`sync.belum_terkirim`, `sync.offline`, `sync.waktu_habis`) and were not judged here; **3** are drawn nowhere (`cycle.locked_until_pretest`, `sertifikat.belum_ada`, `sync.done`).
+
+«True by reading» here means: the line or mapping that draws the sentence, and the database rule where the sentence claims what happens to work, a result, data or an act. A status word chosen by a database value was checked at the mapping, not at how the value is reached. Nothing was rendered.
+
+| # | Sentence (ID), key | Untrue when | What the person does or wrongly believes; how often | Smallest true ID / EN | Class |
+|---|---|---|---|---|---|
+| 11 | «Uji Penguasaan sudah dapat dikerjakan. …» `siklus.siap.saran` | the closing date has passed: neither the chapter page nor the list asks | presses and is refused, or leaves it for later; ordinary where closing dates are used | «Sebaiknya baca semua pelajaran sebelum Uji Penguasaan.» / “It is best to read every lesson before the Mastery Check.” | MISLEADS |
+| 12 | «Siap untuk Uji Penguasaan», «Semua pelajaran sudah dibaca.» `siklus.siap.judul`, `siklus.siap.arti` (the block on Belajar) | another chapter is handed in, out of time, ended with no new start, or open again with lessons unread | thinks a test still waits, or the reading is done; rare (needs a second chapter in that state) | Needs code: the block takes every chapter at the Uji step. The chapter page already has the right rule (`barisLangkah`) | MISLEADS |
+| 13 | «Setiap kotak satu soal yang dijawab tepat pada Uji Penguasaan.» `hasilbelajar.b_arti` | empty squares are drawn too | the squares and the count beside them show it; ordinary | «Setiap kotak satu soal Uji Penguasaan; yang terisi dijawab tepat.» / “Each square is one Mastery Check question; a filled one was answered correctly.” | IMPRECISE |
+| 14 | «… Tercatat di jejak audit sekolah dan terlihat oleh guru kelas ini.» `mengajar.akhiri.alasan.arti` | under ending one sitting, continuing it, or changing the schedule, the class's teachers are not shown the reason | writes it for colleagues who will not see it, and does not tell them; ordinary | «10 sampai 300 karakter. Tercatat di jejak audit sekolah.» / “10 to 300 characters. Recorded in the school's audit trail.” | MISLEADS |
+| 15 | «… pencatatan yang keliru dapat dibatalkan dari «Murid yang sudah keluar».» `config.akhiri.arti` | that school year has ended | tries to undo and is refused with the reason; rare | add «selama tahun ajarannya belum berakhir» / “while its school year has not ended” | IMPRECISE |
+| 16 | «Anda boleh pergi kapan saja. …» `akun.tinggal.arti` | the reader is a learner (goes through the school) or the only school admin | nothing: the lines below say so; ordinary | drop the first sentence | IMPRECISE |
+| 17 | «PINTAR tidak menyimpan alamat email; …» `emailuji.r.intro` | accounts hold the address; only the sending records do not | nothing: an admin-only page; rare | «Catatan pengiriman tidak menyimpan alamat email; …» / “The sending records do not keep the email address; …” | IMPRECISE |
 
 ## Already recorded, not repeated here
 
