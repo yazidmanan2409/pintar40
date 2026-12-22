@@ -1863,11 +1863,13 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     const taut = (re) => j.page.evaluate((src) => [...new Set([...document.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href")).filter((h) => new RegExp(src).test(h)))], re);
     if (lebar < 1000) {
       const k8a = K("smp.kelas8a");
-      for (const [siapa, daftar] of [["smp.guru8a", ["/mengajar", "/mengajar/" + k8a, "/mengajar/" + k8a + "/bukti", "/mengajar/" + k8a + "/langkah", "/mengajar/" + k8a + "/siapkan", "/mengajar/" + k8a + "/umpan-balik", "/studio", "/akun", "/lapor"]], ["smp.admin", ["/konfigurasi", "/konfigurasi/staf", "/konfigurasi/sertifikat", "/konfigurasi/kesempatan", "/konfigurasi/rollover", "/konfigurasi/transfers", "/pendataan", "/aktivasi"]], ["w18.dekan", ["/pimpinan", "/dekan/ringkasan"]]]) {
+      for (const [siapa, daftar] of [["smp.guru8a", ["/mengajar", "/mengajar/" + k8a, "/mengajar/" + k8a + "/bukti", "/mengajar/" + k8a + "/langkah", "/mengajar/" + k8a + "/siapkan", "/mengajar/" + k8a + "/umpan-balik", "/studio", "/akun", "/lapor"]], ["smp.admin", ["/konfigurasi", "/konfigurasi/staf", "/konfigurasi/sertifikat", "/konfigurasi/kesempatan", "/konfigurasi/rollover", "/konfigurasi/transfers", "/pendataan", "/aktivasi"]], ["w18.dekan", ["/pimpinan", "/dekan/ringkasan"]], ["w18.guru", ["/mengajar", "/mengajar/" + K("w18.kelas_p"), "/mengajar/" + K("w18.kelas_p") + "/bukti", "/mengajar/" + K("w18.kelas_p") + "/langkah"]]].filter(([siapa]) => !process.env.AUDIT_S4LED_SISA || siapa === "w18.guru")) {
         await keluar(j).catch(() => {}); await masuk(j, siapa, tunggu);
         await j.langkah("LED-JUDUL-" + siapa, siapa + ": page titles and breadcrumbs", async ({ foto, data }) => {
           let d = [...daftar]; if (siapa === "w18.dekan") { await ke("/pimpinan"); d = d.concat((await taut("^/pimpinan/[0-9a-f-]{36}$")).slice(0, 3)); }
+          if (siapa === "w18.guru") { await ke(d[2]); d = d.concat((await taut("ulang\\?penugasan=")).slice(0, 1)); }
           const h = await halaman(d); data("hal", h);
+          if (siapa === "w18.guru") for (const [i, x] of h.entries()) if (x.ada_remah) { await ke(d[i]); await foto("led-remah-" + i); }
           for (const x of h) if (x.judul.some((t) => t.pecah.length || t.lebih || t.baris > 3) || x.remah_di_awal_baris.length) { await ke(d[h.indexOf(x)]); await foto("led-" + siapa + "-" + h.indexOf(x)); }
           P.nyatakan("LED-JUDUL-" + siapa, "titles and breadcrumbs measured", true, { hal: h });
         });
@@ -1875,7 +1877,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     } else {
     // ── 1280
     await keluar(j).catch(() => {}); await masuk(j, "w18.dekan", tunggu);
-    await j.langkah("LED-DEKAN", "Kepala sekolah: /pimpinan, the school pages and the summary (L-97, L-98, L-138, L-139)", async ({ foto, data }) => {
+    if (!process.env.AUDIT_S4LED_SISA) await j.langkah("LED-DEKAN", "Kepala sekolah: /pimpinan, the school pages and the summary (L-97, L-98, L-138, L-139)", async ({ foto, data }) => {
       await ke("/pimpinan"); const sekolah = (await taut("^/pimpinan/[0-9a-f-]{36}$")).slice(0, 5); const hasil = [];
       const baca1 = async (a, nama) => { await ke(a); await j.page.waitForTimeout(800); const r = await j.page.evaluate(() => { const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim(); const m = document.querySelector("main") ?? document.body; const teks = rapi(m.innerText); const ctx = (re) => [...teks.matchAll(re)].map((x) => teks.slice(Math.max(0, x.index - 90), x.index + x[0].length + 60)).slice(0, 8);
           return { url: location.pathname, h1: rapi(m.querySelector("h1")?.textContent), strip: ctx(/—(?= ?·| \d| murid| learner)|—\s*·/g), legenda: ctx(/berarti|means?\b|data belum cukup|not enough data/gi), sepuluh: ctx(/(dari|of) 10\b|10 (murid|learners)/gi), tertahan: ctx(/tidak ditampilkan|belum ditampilkan|not shown|withheld/gi), judul: [...m.querySelectorAll("h2,h3,.pin-eyebrow,.pin-ml")].map((h) => rapi(h.textContent)).filter(Boolean).slice(0, 40), daftar_kosong: [...m.querySelectorAll("ul,ol,[role=list]")].filter((u) => u.offsetParent !== null && !u.querySelector("li,[role=listitem]")).map((u) => u.className).slice(0, 6), bagian: [...m.querySelectorAll("section,[role=region]")].map((e) => ({ label: e.getAttribute("aria-label") ?? rapi(document.getElementById(e.getAttribute("aria-labelledby") ?? "")?.textContent).slice(0, 40), judul: rapi(e.querySelector("h2,h3")?.textContent).slice(0, 40) })).slice(0, 14), teks: teks.slice(0, 1500) }; }); await foto("led-dekan-" + nama); hasil.push(r); };
@@ -1889,14 +1891,14 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       await ke("/pimpinan"); await j.page.waitForTimeout(600); const huruf = await j.page.evaluate(() => (document.querySelector("main")?.innerText ?? "").split("\n").map((x) => x.trim()).filter(Boolean).reduce((a, x, i, arr) => { if (/^[A-H]$/.test(x)) a.push(x + " " + (arr.slice(i + 1).find((y) => !/^[A-H]$/.test(y) && !/^(Bagian|Section) [A-H]$/i.test(y)) ?? "")); return a; }, []));
       data("hal", hasil); data("pohon", pohon); data("sel", sel); data("ringkas", ringkas); data("huruf", huruf); P.nyatakan("LED-DEKAN", "leader pages recorded", hasil.length > 1, { hal: hasil, pohon, sel, ringkas, huruf, tautRingkas: tautRingkas && tautRingkas.replace(/[0-9a-f-]{36}/g, "<id>") });
     });
-    await keluar(j).catch(() => {}); await masuk(j, "w15.admin", tunggu);
+    await keluar(j).catch(() => {}); await masuk(j, "sd.admin", tunggu);
     await j.langkah("LED-STAF", "/konfigurasi/staf role cards at 1280 (L-153)", async ({ foto, data }) => {
-      await ke("/konfigurasi/staf"); const t = await taut("orang="); data("tautan", t.length); if (t.length) await ke(t[0].split("#")[0].startsWith("?") ? "/konfigurasi/staf" + t[0].split("#")[0] : t[0].split("#")[0]); await j.page.waitForTimeout(600);
-      const r = await j.page.evaluate(() => { const rapi = (x) => (x ?? "").replace(/\s+/g, " ").trim(); const kartu = [...document.querySelectorAll("ul[data-peran-orang] > li, ul.pin-list > li")]; return { url: location.pathname + location.search.replace(/[0-9a-f-]{36}/g, "<id>"), kartu: kartu.slice(0, 6).map((li) => { const daun = [...li.querySelectorAll("*")].filter((e) => e.children.length === 0 && rapi(e.textContent)); const rs = daun.map((e) => ({ t: rapi(e.textContent).slice(0, 40), r: e.getBoundingClientRect() })); const tumpang = []; for (let a = 0; a < rs.length; a++) for (let b = a + 1; b < rs.length; b++) { const x = rs[a].r, y = rs[b].r; const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (w > 2 && h > 2) tumpang.push([rs[a].t, rs[b].t]); } return { teks: rapi(li.innerText).slice(0, 220), lebar: Math.round(li.getBoundingClientRect().width), tumpang: tumpang.slice(0, 3), sempit: rs.filter((x) => x.r.width < 90 && x.r.height > 60).map((x) => x.t) }; }) }; });
-      data("hal", r); await foto("led-staf"); P.nyatakan("LED-STAF", "role cards measured", r.kartu.length > 0, r);
+      await ke("/konfigurasi/roles"); await j.page.waitForTimeout(600); const t = await taut("staf\\?orang="); data("tautan", t.length); const semua = []; for (let i = 0; i < Math.min(t.length, 6); i++) { await ke(t[i]); await j.page.waitForTimeout(400); semua.push(await j.page.evaluate(() => [...document.querySelectorAll("li.pin-staf-peran")].map((li) => { const rapi = (x) => (x ?? "").replace(/\s+/g, " ").trim(); const baris = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); const k = li.getBoundingClientRect(); const anak = [li.querySelector(".pin-title"), ...li.querySelectorAll(".pin-rowmeta > span"), li.querySelector(":scope > .pin-meta")].filter(Boolean); const tumpang = []; for (let a = 0; a < anak.length; a++) for (let b = a + 1; b < anak.length; b++) { const x = anak[a].getBoundingClientRect(), y = anak[b].getBoundingClientRect(); if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 2) tumpang.push([a, b]); } return { lebar_kartu: Math.round(k.width), bagian: anak.map((e) => ({ t: rapi(e.textContent).slice(0, 60), lebar: Math.round(e.getBoundingClientRect().width), baris: baris(e) })), tumpang }; }))); if (i === 0) await foto("led-staf-0"); }
+      data("peran", semua);
+      await foto("led-staf"); P.nyatakan("LED-STAF", "role cards measured", semua.some((x) => x.length), { peran: semua });
     });
     await keluar(j).catch(() => {}); await masuk(j, "w16a.admin", tunggu);
-    await j.langkah("LED-KENAIKAN", "the year-end review (L-95, L-137)", async ({ foto, data }) => {
+    if (!process.env.AUDIT_S4LED_SISA) await j.langkah("LED-KENAIKAN", "the year-end review (L-95, L-137)", async ({ foto, data }) => {
       const page = j.page; await ke("/konfigurasi/rollover");
       const pilih = async (nama, cocok) => { const c = page.getByRole("combobox", { name: nama }).first(); await c.waitFor({ timeout: 20000 }); const v = await c.locator("option").evaluateAll((o, src) => o.find((x) => new RegExp(src).test(x.textContent))?.value, cocok); if (v !== undefined) await c.selectOption(v); return v !== undefined; };
       await pilih(/^Kelas$|^Class$/i, "7A"); await page.getByRole("button", { name: /^(Lanjut|Continue|Next)$/i }).first().click(); await tunggu();
@@ -1907,7 +1909,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       data("hal", r); await foto("led-kenaikan"); P.nyatakan("LED-KENAIKAN", "review drawn", r.naik.length > 0, r);
     });
     await keluar(j).catch(() => {}); await masuk(j, "smp.guru8a", tunggu);
-    await j.langkah("LED-CEPAT", "Uji Cepat result page wording (L-145)", async ({ foto, data }) => {
+    if (!process.env.AUDIT_S4LED_SISA) await j.langkah("LED-CEPAT", "Uji Cepat result page wording (L-145)", async ({ foto, data }) => {
       const page = j.page; const k8a = K("smp.kelas8a"); await ke("/mengajar/" + k8a + "/uji-cepat");
       const tampil = page.getByRole("button", { name: /^(Tampilkan soal bab ini|Show this chapter's questions)/ }).first(); if (await tampil.count()) { await tampil.click(); await tunggu(); }
       const butir = page.locator("input[type=checkbox][name=butir]"); const n = Math.min(3, await butir.count()); for (let i = 0; i < n; i++) await butir.nth(i).check();
@@ -1918,7 +1920,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       data("hal", { berjalan, hasil }); P.nyatakan("LED-CEPAT", "result page recorded", !!hasil, { berjalan, hasil });
     });
     await keluar(j).catch(() => {}); await masuk(j, "smp.wakasek", tunggu);
-    await j.langkah("LED-KUNCI", "the key correction's step-2 explanation lines (L-73)", async ({ foto, data }) => {
+    if (!process.env.AUDIT_S4LED_SISA) await j.langkah("LED-KUNCI", "the key correction's step-2 explanation lines (L-73)", async ({ foto, data }) => {
       const kor = urai(dunia()["s4.koreksi"]); await ke("/studio/tinjau/kunci/" + (kor?.koreksi ?? kor?.id ?? kor?.correction)); await j.page.waitForTimeout(800);
       const r = await j.page.evaluate(() => { const teks = [...document.querySelectorAll("main p, main li, main div")].filter((e) => !e.querySelector("p,li,div,table")).map((p) => ({ t: (p.textContent ?? "").replace(/\s+/g, " ").trim(), baris: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight || "20")) })).filter((x) => /Pilihan [A-D]|Option [A-D]|Choice [A-D]/.test(x.t)); return { baris_penjelasan: teks }; });
       data("hal", r); await foto("led-kunci"); P.nyatakan("LED-KUNCI", "explanation lines recorded", r.baris_penjelasan.length > 0, r);
