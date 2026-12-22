@@ -984,7 +984,7 @@ await step("SESI-J6", "two tabs: a choice on a tab that has not seen the newer a
   harus(rec, (await terpilih(d.page)) === -1, "the first tab has not read it");
   await simpan(d.page, 0);
   harus(rec, await d.page.locator("[data-diganti]").waitFor({ timeout: SLOW }).then(() => true, () => false), "the first tab says a later answer is saved");
-  await d.page.waitForTimeout(1500);
+  await tunggu(async () => (await terpilih(d.page)) === 1);   // the read after the refusal brings it
   harus(rec, (await terpilih(d.page)) === 1, "it shows the answer that is counted, not its own");
   harus(rec, dihitung(q, MURID.email, 1) === benar && /(^| )1:2:[^:]+:n/.test(baris(q, MURID.email)), `stored under a new number and not counted (${baris(q, MURID.email)})`);
   await simpan(d.page, 0);
@@ -1016,17 +1016,20 @@ await step("SESI-J7", "a reload between choosing and sending: the held choice an
   await d.context.close();
 });
 
-/** The reply to the next write of this page is lost on the way back: PINTAR has it, the page never hears. */
+/** The reply to every request of this page that carries an answer is lost on the way back, until the returned function
+ *  is called: PINTAR has the answer, the page never hears, however often it sends it. The page's other requests (the
+ *  question seen, how the sitting stands, what is saved) are not touched, whichever of them goes first. */
 async function balasanHilang(page) {
-  let satu = true;
+  let hilang = true;
   await page.route("**/*", async (r) => {
     // the page's own probe for the network never gets through, so its resend cannot run ahead of the read
     if (r.request().method() === "HEAD") return r.abort("internetdisconnected");
-    if (!satu || r.request().method() !== "POST") return r.continue();
-    satu = false;
+    // «posisi» is the chosen option: of this page's requests only the save carries it
+    if (!hilang || r.request().method() !== "POST" || !r.request().postData()?.includes('"posisi"')) return r.continue();
     await r.fetch();
     await r.abort("connectionreset");
   });
+  return () => { hilang = false; };
 }
 /** A Pemetaan Awal of the learning-cycle school that this learner can still answer (a tap saves at once there; no «Simpan»).
  *  A finished one is refused here, out loud: its page draws no question, and a wait for one says nothing of the cause. */
@@ -1043,7 +1046,7 @@ const petaAwal = (siapa) => {
 const terhitung = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || (fr.value->>'pilihan'), ' ' order by x.position), '') from public.assessment_sessions s
   join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id, lateral public.session_final_responses(s.id) fr
   join public.presented_items x on x.id = fr.presented_item_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)}`);
-const tunggu = async (fn) => { for (let k = 0; k < 40 && !fn(); k += 1) await new Promise((r) => setTimeout(r, 250)); return fn(); };
+const tunggu = async (fn) => { for (let k = 0; k < 40 && !(await fn()); k += 1) await new Promise((r) => setTimeout(r, 250)); return fn(); };
 
 for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
   // Run as a whole, J6.4 above finishes MURID's Pemetaan Awal, and the seed holds one for that class: the mapping variants
@@ -1088,7 +1091,9 @@ for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
     await pilihDanSimpan(lain, 1);
     harus(rec, await tunggu(() => terhitung(q, siapa.email) !== sebelum), "the second tab's answer is saved");
     const benar = terhitung(q, siapa.email);
+    const dulu = baris(q, siapa.email);
     await pilihDanSimpan(d.page, 0);
+    await tunggu(() => baris(q, siapa.email) !== dulu);   // the reload below must find it stored
     await d.page.waitForTimeout(3000);
     harus(rec, terhitung(q, siapa.email) === benar, `the newer answer stays counted (${baris(q, siapa.email)})`);
     harus(rec, (await d.page.locator("[data-tidak-dinilai]").count()) === 0, "nothing says the answer was late");
@@ -1112,7 +1117,7 @@ await step("SESI-J9", "a choice made and not saved, then a newer one saved in an
   harus(rec, await tersimpanTampil(lain), "the second tab saves another answer");
   const benar = dihitung(q, MURID.email, 1);
   await lihat(d.page);
-  await d.page.waitForTimeout(3000);
+  await tunggu(async () => (await terpilih(d.page)) === 1 && (await d.page.locator("[data-diganti]").count()) === 1);
   harus(rec, (await terpilih(d.page)) === 1, "looked at again, the first tab shows the saved answer");
   harus(rec, (await d.page.locator("[data-diganti]").count()) === 1, "and says its earlier choice was not sent");
   await pindah(d.page, "Berikutnya"); await pindah(d.page, "Berikutnya");
@@ -1132,7 +1137,7 @@ await step("SESI-J11", "a second choice made while the page's own earlier save w
   if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
   const d = await masuk(browser, MURID);
   await bukaPemain(d.page, q);
-  await balasanHilang(d.page);
+  const sampaikan = await balasanHilang(d.page);
   await simpan(d.page, 0);
   harus(rec, await tunggu(() => dihitung(q, MURID.email, 1) !== ""), `PINTAR has the first choice (${baris(q, MURID.email)})`);
   const pertama = dihitung(q, MURID.email, 1);
@@ -1140,6 +1145,7 @@ await step("SESI-J11", "a second choice made while the page's own earlier save w
   await lihat(d.page);
   await d.page.waitForTimeout(2500);
   harus(rec, (await terpilih(d.page)) === 1 && (await d.page.locator("[data-diganti]").count()) === 0, "the second choice stays on screen, with no notice");
+  sampaikan();
   await d.page.getByRole("button", { name: "Simpan jawaban ini", exact: true }).click();
   harus(rec, await tunggu(() => dihitung(q, MURID.email, 1) !== pertama), `saved, the second choice is the one counted (${baris(q, MURID.email)})`);
   harus(rec, (await d.page.locator("[data-diganti], [data-tidak-dipakai]").count()) === 0, "and nothing is said about it");
@@ -1179,7 +1185,7 @@ await step("SESI-J13", "the reply to a save is lost, a newer answer is saved els
   if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
   const d = await masuk(browser, MURID);
   await bukaPemain(d.page, q);
-  await balasanHilang(d.page);
+  const sampaikan = await balasanHilang(d.page);
   await simpan(d.page, 0);
   harus(rec, await tunggu(() => dihitung(q, MURID.email, 1) !== "") && (await tertahan(d.page)) === 1, `PINTAR has the first choice and the page does not know (${baris(q, MURID.email)})`);
   const pertama = dihitung(q, MURID.email, 1);
@@ -1190,6 +1196,7 @@ await step("SESI-J13", "the reply to a save is lost, a newer answer is saved els
   await simpan(d2.page, 1);
   harus(rec, await tunggu(() => dihitung(q, MURID.email, 1) !== pertama), `the other device's newer answer is counted (${baris(q, MURID.email)})`);
   const benar = dihitung(q, MURID.email, 1);
+  sampaikan();
   await bukaPemain(d.page, q);   // taken back on the first device, a fresh load of the page
   const kotak = d.page.locator("[data-diganti]");
   harus(rec, await kotak.waitFor({ timeout: SLOW }).then(() => true, () => false), "after a reload the first device gives the held choice up with a notice");
