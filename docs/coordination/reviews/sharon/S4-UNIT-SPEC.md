@@ -112,11 +112,11 @@ Verbatim: «Approved: the 12 fixes plus the error-page sentence go into S4. Appl
 
 **Words of record:** `docs/coordination/ux/completion-4.1/ARG-SISA-KATA.md` with `alat/args-harapan.json` (90 keys) and `alat/args-sd-harapan.json` (2 primary-school rows), `lane-daisy-k1-prep` @ ~~`8a780d1c0`~~ `f78f62730` (only change: the two waiting keys are marked, so **88 keys to build**). Applied key by key, never by search and replace. Page, audience and reason per key, and every key left unchanged with its reason, are in that file: acceptance (a) is met by it.
 
-Checked against main `49201880c` by script: all 90 keys exist, all 90 differ (red), no placeholder is lost or added. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
+Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ 88 differ (red) and the two waiting keys hold today's words, no placeholder is lost or added. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
 
 | Row | Pages | Audience | Keys | Red on the old code, beyond the expected-words check |
 |---|---|---|---|---|
-| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | 30 | a 320 px look at the grid's first column and the headings (Z-UX), on the pre-freeze walk (ruled 05:48Z) |
+| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | ~~30~~ 28 | a 320 px look at the grid's first column and the headings (Z-UX), on the pre-freeze walk (ruled 05:48Z) |
 | L-18 the unit with the pass mark | `/konfigurasi`, `/mengajar` refusals, `/belajar/[tugas]` not-ready lines | admin, teacher («materi»); learner («bab») | 11 | — |
 | L-19, L-24, L-25 names of modes, school, teacher | `/pimpinan`, report templates, tour menu, feedback, `/akun` refusal | staff; learner for L-25 | 2, 14, 1 | — |
 | L-22 a sitting is not a «sesi» | sitting controls, correction refusals, assessment start | teacher, admin, Studio staff, learner | 26 | «sesi» stays for sign-ins |
