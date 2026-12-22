@@ -140,12 +140,12 @@ The words of record move to Daisy's revised table; its sha closes this part. **D
 
 **Acceptance (b):** Daisy's list of tests and journey scripts holding an old text is the starting list, not the proof. Each is changed exactly; the full database-up suite on the frozen commit and both journeys parts are.
 
-### ~~H ·~~ Rulings on Second Eye's challenge (called «H» in my 06:28Z message; read at `9e9e60682`). Govern where a row above differs
+### H · Rulings on Second Eye's challenge (read at `9e9e60682`). Govern where a row above differs
 
 1. **A1 covers six sections, not five.** `PinBaru` («akun.pin.judul», `pin-akun-pin`, inside `AkunSaya`) is a section of `/akun` and takes `Bagian` with the rest; its heading id stays. No new scope: the row is the page.
 2. **A1's red:** the card and PIN sections are drawn after a fetch, so the served page cannot show them. A source check: no `pin-sec` in `akun/page.tsx`, `AkunSaya`, `PinBaru`, `FotoProfil`, `MeninggalkanPintar`, `KeluarSemua`. Z-UX sees the drawn page on the pre-freeze walk.
 3. **A2's blank field** is an answer of spaces only; an empty one never leaves the browser (`required` stays).
-4. ~~**A2's failed send** needs no replaced function and no new exception. It is not a required test: Z-UX walks it once on the candidate by holding a lock on the reports table until the call times out. make the send fail The required red for kept text is the spaces-only refusal: the other two answers are still there. The page passes `ditolak` for every refusal code, `REPORT_FAILED` included.~~ **Ruled otherwise (the Chief Architect, 06:30Z):** the failed send (`REPORT_FAILED`) is a test and uses the replaced-function exception: local test database only, the function pinned, the case last, restored and read back. The spaces-only refusal stays a required red. The page passes `ditolak` for every refusal code.
+4. **A2's failed send** needs no replaced function and no exception. It is not a required test: Z-UX walks it once on the candidate by holding a lock on the reports table until the call times out (local test database only). **If that walk shows lost text or no message, it is fixed before the freeze.** The required red for kept text is the spaces-only refusal: the other two answers are still there. The page passes `ditolak` for every refusal code, `REPORT_FAILED` included. ~~Ruled otherwise (the Chief Architect, 06:30Z): the failed send is a test and uses the replaced-function exception.~~ Withdrawn by the Chief Architect, 06:36Z.
 5. **Behaviour that needs a browser** (A2 kept and then removed; both E2 forms; L-88b) has two proofs: a journeys step, shown red on main before the change and green in **both** journeys runs on the candidate; and a check the CI verdict runs on the mechanism, red on main: A2, a source check that the form and `/lapor/saya` mount the kept-entry pieces (their rules are already tested without a browser); L-88b, the served form carries `novalidate` (the post over HTTP is already green on old code); E2, a source check that the fields are controlled. For «Catat keputusan» the journeys step may alter the hidden `ke` to force a refusal; no lock is needed.
 6. **Build notes, agreed:** L-88b keeps `pattern` and adds `noValidate`, and with it Z-UX's F-1 conditions apply (field marked invalid and described by the line, focus once). A4's helper stays named `e`. E2 needs controlled fields in a client component; that values survive the redirect is a reading until the browser shows it. G's old-text search starts from Daisy's list **and** Second Eye's (`a1-layar`, `ard-menunggu-app`, `selftest/manifest.json`, `plants.json`, comments and descriptions included).
 
@@ -154,16 +154,16 @@ The words of record move to Daisy's revised table; its sha closes this part. **D
 **The Chief Architect's rulings on the challenge (22 Dec 06:30Z); I agree with all four:**
 - **A1, six sections.** For `PinBaru`: the outer section and heading only; its form, secret fields, handler, messages and conditions are unchanged (the owner's condition: functionality and security behaviour unchanged).
 - **Browser reds live in the journeys scripts:** each is shown red once on the old code with its sha, fails rather than skips, both parts are green on the frozen head, and the PR text names them. The CI check of the mechanism in point 5 stays.
-- **The failed report send:** as point 4 now reads.
+- ~~**The failed report send:** the replaced-function exception.~~ Withdrawn 06:36Z: as point 4 reads.
 - **The «Mulai» cases** change with C1 by that one sentence.
 
-### H · the owner's ruling on Z-UX's nine open rows (22 Dec, relayed by the Chief Architect 06:32Z)
+### ~~H~~ I · the owner's ruling on Z-UX's nine open rows (22 Dec, relayed by the Chief Architect 06:32Z)
 
 **Fix in S4: L-153 and L-98. Accepted exceptions, after 4.1: L-97, L-138, L-05, L-73, L-95, L-137, L-139.** The sixth `/akun` section is approved «provided its functionality and security behaviour remain unchanged». «S4 scope is now closed. No further additions without explicit owner approval, except that genuinely material issues must still be escalated.»
 
-**H1 · L-153, the role card on `/konfigurasi/staf`** (`.pin-staf-peran`, `src/app/experience.css`). School admin; one person's current roles; ID and EN. **Style only, no word or data change.** By reading, `.pin-row` is a two-column grid and the responsibilities line falls into the narrow second column, squeezing the first; a browser shows whether that is the cause. **Done when** at 1280, 768, 390 and 320 no two texts overlap and the place and end date are readable. **Red:** a journeys step that measures the boxes (conditions as for the other browser reds); CI checks the style rule.
+**~~H1~~ I1 · L-153, the role card on `/konfigurasi/staf`** (`.pin-staf-peran`, `src/app/experience.css`). School admin; one person's current roles; ID and EN. **Style only, no word or data change.** By reading, `.pin-row` is a two-column grid and the responsibilities line falls into the narrow second column, squeezing the first; a browser shows whether that is the cause. **Done when** at 1280, 768, 390 and 320 no two texts overlap and the place and end date are readable. **Red:** a journeys step that measures the boxes (conditions as for the other browser reds); CI checks the style rule.
 
-**H2 · L-98, «dari {sample}» under a management figure** (`components/pimpinan/AngkaTerkelola.tsx`; `/pimpinan`, `/pimpinan/[simpul]`, the class blocks). Leaders; only figures already shown. Read from the calculators on main `49201880c`:
+**~~H2~~ I2 · L-98, «dari {sample}» under a management figure** (`components/pimpinan/AngkaTerkelola.tsx`; `/pimpinan`, `/pimpinan/[simpul]`, the class blocks). Leaders; only figures already shown. Read from the calculators on main `49201880c`:
 
 | Metric | `sample` is | The line |
 |---|---|---|
