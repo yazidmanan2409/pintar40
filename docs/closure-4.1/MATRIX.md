@@ -14,7 +14,7 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 | # | Requirement as approved | Authority | In spec | Built (code read) | Evidence | Status | Finding |
 |---|---|---|---|---|---|---|---|
 | S2b-01 | Empty sections on Pimpinan and the school summary shrink to the heading and one line; no figure, threshold or withheld reason moves (R-3) | AR-79 plan §0a R-3; PoR 9 Dec 22:20Z (S2b); 17 Dec 02:50Z «R-3 is in S2b» | No | No | the S2b walk kept the «figures do not move» test only | UNVERIFIED | **omitted** |
-| S2b-02 | The method sentences move into a «Cara membaca» disclosure (R-3) | Daisy's design reflection R-3, approved as written (owner, 26 Nov) | No | No: the topic grid and «Per kelas» still open with them (`KisiTopik.tsx`, `pimpinan/page.tsx` 273) | none | UNVERIFIED | **omitted** |
+| S2b-02 | The method sentences move into a «Cara membaca» disclosure | Daisy’s design reflection R-3 | No | No | — | NOT APPLICABLE | superseded by later approved texts: AR-79 plan §2, AR-G («the non-empty ones keep their method text») and Design Rules v1, block 04 «Never» item 9 (only an empty section’s method text goes). Ruled by the Chief Architect, 22 Dec |
 | S2b-03 | A basis under each shown figure: instrument, how many, when counted | Design Rules v1 block 04 (owner, 17 Dec); FR §4.3 S2b (F5) | No | In part: source and count told on the figures, not when | design table T1 | UNVERIFIED | **omitted** |
 | S2b-04 | The phrase «Belum dapat disimpulkan.» for insufficient evidence on these pages | Owner 17 Dec 07:00Z, 07:06Z | Yes (rows 2, 3) | Yes for withheld rows and blocks | S2B-U02, U04 | UNVERIFIED | — |
 | S2b-05 | A withheld row prints no learner count; no count below the minimum on a leader's page | Owner 17 Dec 07:52Z, 07:55Z (1) | Yes (2) | Yes | S2B-U02, U03 | UNVERIFIED | — |
@@ -34,7 +34,9 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 | S2b-19 | L-17 («topik») and L-88b on these pages | AR-79 plan | — | — | ledger reconciliation | UNVERIFIED | moved to S4 (owner 22 Dec) |
 | S2b-20 | No design-review annotations in production; existing functions and navigation kept; both languages, desktop, mobile, accessibility | Design Rules v1 conditions 1 to 5 | Yes (§3, §4) | — | S2B-K01, walk `66bb8022` | UNVERIFIED | — |
 
-**One further item on S2b is held back** until Sharon has read it.
+**One further item on S2b is held in the restricted record.**
+
+**Independent verdict, S2b and S3a (Sharon):** to be entered word for word from Sharon’s record; not yet received.
 
 ## S3a · Mengajar and the teacher chrome (PR #140, head `4cf698d1`)
 
@@ -50,7 +52,7 @@ Spec: `docs/post-4.1/S3A-SPEC.md` at `865b5eba3`, written by Pete. Tests: `selft
 | S3a-06 | A refusal on a teacher's form keeps what was typed, said where the form is | AR-F authority; PoR 14 Dec 18:54Z (a page a later unit rewrites converts there) | UbahJadwal only (L-120) | No: ending an assignment or a sitting, and the other roster acts with a typed reason, lose the reason on a refusal | none; not in S4's list | UNVERIFIED | **omitted** |
 | S3a-07 | The scheduling rules captured before the rewrite and unchanged after | PoR (S3a scheduling) | Yes (6) | Yes | S3A-U07, walk C6 | UNVERIFIED | — |
 | S3a-08 | The lowest band reads at 3 : 1 on every drawing | FR R9 | Yes (4) | Yes | S3A-U08 | UNVERIFIED | — |
-| S3a-09 | The context switcher shows the full role and school | FR R11 («later, with S3a's chrome if cheap») | Yes (5): left, named | No | — | NOT APPLICABLE (placed later by the approved document) | — |
+| S3a-09 | The context switcher shows the full role and school | FR R11; placed in S3a by the Chief Architect, 17 Dec | Yes (5): left, named | No | — | EXCEPTION PROPOSED | **not built**, no owner decision (C-22) |
 | S3a-10 | Sections through the one primitive; lists through the row link | FR R4, R5; §4.3 | Yes (3), the bukti page words only | Partly: bukti, soal, ulang keep older sections | S3A-U04 | UNVERIFIED | narrowed: left to the S4 sweep (see S4) |
 | S3a-11 | `/pengembangan/[simpul]` walked with head of department and Dekan | PoR 17 Dec 02:55Z; route list (S3a) | No | page unchanged | **no walk or test record found** | UNVERIFIED | evidence missing |
 | S3a-12 | Words: L-17, L-19, L-22, L-24, L-145 on these pages; L-120 | AR-79 plan AR-G, AR-F | — | — | ledger reconciliation | UNVERIFIED | L-17, L-19, L-22, L-24 moved to S4 (owner 22 Dec) |
@@ -70,7 +72,7 @@ Spec: `docs/post-4.1/S3B-SPEC.md` at `9c52a1840`, written by Pete. Tests: `selft
 | S3b-05 | The learner's result reads as one total: the sentence and at most one bar, no boxes | Owner 17 Dec 07:55Z (3) | Yes (2) | Yes | S3B-U04 | UNVERIFIED | — |
 | S3b-06 | Primary-school learners read «kamu»; «Anda» stays where ruled | K1 decision; FR R3 | Yes (3, 4) | Yes | S3B-U08, walk | UNVERIFIED | — |
 | S3b-07 | On the certificate page the confirmed line comes first, one fact per line (O-1) | AR-79 plan AR-G, carried from AR-A | Yes (8) | **No**: one fact per line, but «confirmed» is drawn after the two figures (`sertifikat/page.tsx` 253 to 305) | no test names O-1 | UNVERIFIED | **omitted** in the build |
-| S3b-08 | Each row of the learner's certificate list shows its number (O-2) | AR-79 plan AR-G | Put «LATER» by Sharon | No | — | EXCEPTION PROPOSED | **deferred** on a reviewer's ruling, no owner decision found |
+| S3b-08 | Each row of the learner's certificate list shows its number (O-2) | AR-79 plan AR-G | Put «LATER» by Sharon | No | — | EXCEPTION PROPOSED | **deferred** on a reviewer's ruling, no owner decision found; the reviewer supports an exception (reported by the Chief Architect) |
 | S3b-09 | O-3, the unlabelled new number, left unless O-2 is taken | AR-79 plan | Yes (8) | Yes | — | NOT APPLICABLE | — |
 | S3b-10 | The two certificate forms on the shared form wrapper, a refusal keeping the typed reason | PoR (certificate forms moved to S3b); AR-F | Yes (9) | Yes | S3B-U07, re-walk `d08ea53a` | UNVERIFIED | — |
 | S3b-11 | Lists through the row link, sections through the one primitive | FR R4, R5; §4.3 | Yes (5) | Yes on the pages listed | S3B-U06 | UNVERIFIED | — |
@@ -135,6 +137,12 @@ First pass: the unit's approved scope against its tests and merge record. The au
 | H1-03 | The tour notice at 320 and 1280, the doubled held-row sentence, the landing of a link at 321 to 389 px | PoR AR-D carries (7 Dec) | none found | UNVERIFIED | carried to «AR-H», then named in no unit after the 9 Dec restructure |
 | W1-01 | Every word on a page from the dictionary, in the reader's language | AR-G; W1 | `arc-lokal.test.ts` keeps two named exceptions | UNVERIFIED | narrowed: the lesson's fraction drawing is described in Indonesian only (C-21); the evaluator page is in S4 |
 
+## Professional learning: added rows
+
+| # | Requirement | Status | Finding |
+|---|---|---|---|
+| PL-01 | Sittings without an end date | UNVERIFIED | the facts are with Sharon and not yet entered |
+
 ## Corrections: one id each, and what a person misses today
 
 The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.md`, its T rows). «Read» = from code, not observed.
@@ -142,7 +150,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | Id | What a person misses today | Rows | Design table | Kind |
 |---|---|---|---|---|
 | C-01 | A learner who did not pass still sees the result in a warning-coloured box. | S3b-01 | T8 | omitted |
-| C-02 | A head of department early in the year reads through explanations before reaching any fact. | S2b-01, S2b-02 | — | omitted |
+| C-02 | A head of department early in the year reads the method text of empty sections before reaching any fact. | S2b-01 | — | omitted |
 | C-03 | On most pages with figures, the reader cannot tell when a figure was counted. | S2b-03, S3a-04 | T1 | omitted |
 | C-04 | A teacher reads two other sentences for «not enough evidence», not the approved one. | S3a-05, D2-04 | T3 | omitted |
 | C-05 | When an action is refused, the person has to type the reason or note again. | S2b-14, S3a-06 | — | omitted |
@@ -162,6 +170,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-19 | Possibly a paragraph of explanation before the teacher's evidence (to judge on screen). | — | T5 | to judge |
 | C-20 | A refused school-transfer request loses the typed reason. | S2a-01 | — | narrowed |
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
+| C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | exception proposed |
 
 ## Still to reconcile
 
