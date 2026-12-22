@@ -50,7 +50,7 @@ The proposed wording names no actor in 1 and 2 and no state anywhere, so no code
 
 ## C. Depend on a state, read but not settled (UNVERIFIED)
 
-`siklus.habis.isi` («Semua yang disediakan … sudah selesai» when an assessment closed without being taken); `pengerjaan.pulih.belum_tersimpan` (the reply-lost case, as in row 8); `pengerjaan.pulih.guru`; `sync.sesi_ditutup`; `sertifikat.disiapkan.arti` and `.tenang` (whether issuing can stay impossible); `laporan.cakupan.sekolah`; `mengajar.kelas.kepala.tanpa_penugasan`; `mengajar.bukti.kosong` (whether its list keeps ended assignments); `studio.kanonik.ditarik`; `lapor.privasi` (who else can read a report); `akun.tinggal.fakta.cadangan` («7 hari» is a setting of the hosting, not of the code).
+`siklus.habis.isi` («Semua yang disediakan … sudah selesai» when an assessment closed without being taken); `pengerjaan.pulih.belum_tersimpan` (the reply-lost case, as in row 8); `pengerjaan.pulih.guru`; `sync.sesi_ditutup`; `sertifikat.disiapkan.arti` and `.tenang` (whether issuing can stay impossible); `laporan.cakupan.sekolah`; `mengajar.kelas.kepala.tanpa_penugasan`; `mengajar.bukti.kosong` (whether its list keeps ended assignments); `studio.kanonik.ditarik`; `lapor.privasi` (who else can read a report); akun.tinggal.fakta.cadangan (the period it states: not checked).
 
 ## Already recorded, not repeated here
 
