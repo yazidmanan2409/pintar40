@@ -364,7 +364,7 @@ export const mulaiTolakTests: SelfTest[] = [
           dudukDiTempatLain(murid.uid, milik); // theirs by their own sitting
           if (kasus === "departed") {
             const en = psql(`select id from public.enrollments where person_id = ${lit(murid.pid)} and status = 'ACTIVE'`);
-            sebagaiEmail(ADMIN, `select public.akhiri_pendaftaran(${lit(en)}::uuid, 'TRANSFER_EXTERNAL', null, current_date)`);
+            sebagaiEmail(ADMIN, `select public.akhiri_pendaftaran(${lit(en)}::uuid, 'TRANSFER_EXTERNAL', null, null)`);   // the school's today (its own clock), never UTC's current_date
           } else {
             sebagaiEmail("sysadmin@synthetic.pintar.test", `select public.tangguhkan_akun(${lit(murid.pid)}::uuid, 'ADMINISTRATIVE', 'uji coba Mulai: penangguhan')`);
           }
