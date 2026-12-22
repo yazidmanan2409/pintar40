@@ -12,8 +12,9 @@
  * F3 compares transaction ids: every row, function, trigger, policy or relation written after the reset is newer than
  * the reset's own last seed row (supabase_migrations.seed_files; a clone: pintar_dev.golden). A function restored to
  * its own words is newer too. NOT DETECTED: rows that were only deleted, sequences that advanced, and cluster settings
- * of roles. A NARROWED run (--only or a pattern) asks everything, but only warns about a function, by name, because two
- * CI red cases replace one on purpose and then run their test (Sharon, 22 Dec).
+ * of roles. A NARROWED run (--only or a pattern) looks at F3 too and prints what it finds by name, but does not refuse
+ * for it, because two CI red cases write to the database and then run their test; and it says that it is not
+ * acceptance evidence for a head (the Chief Architect and Sharon, 22 Dec). Every other fault refuses every run.
  *
  * F8 is an advisory lock on the database, held by one idle session until the runner's process ends (it writes
  * nothing). A database reset ends that session, so the lock covers one runner's run. A caller that starts runners of
@@ -107,6 +108,7 @@ export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABA
   const salah = [];
   const catatan = [];
   const tolak = (kode, baris, obat) => salah.push({ kode, baris, obat });
+  if (sempit) catatan.push("a targeted run is never acceptance evidence for a head");
   const butuh = new Set(perlu);
   if (butuh.has("app") || butuh.has("mailsink")) butuh.add("db");
   if (butuh.size === 0) return { salah, catatan: ["this selection reads no database: none was checked"] };
@@ -200,16 +202,13 @@ export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABA
     else {
       const baru = tanya(dbUrl, SEGAR_SQL(tanda.baris[0]));
       if (baru.galat) tolak("F7", `what was written since the reset could not be read: ${baru.galat}`, "see the database's log");
-      else {
-        const fungsi = (b) => sempit && b.startsWith("function ");
-        const diingatkan = baru.baris.filter(fungsi).map((x) => x.split("|")[0].slice("function ".length))
-          .sort((x, y) => Number(x.startsWith("selftest.")) - Number(y.startsWith("selftest.")));
-        if (diingatkan.length) catatan.push(`WARNING: ${diingatkan.length} function(s) written since the reset, such as ${diingatkan.slice(0, 4).join(", ")} (a narrowed run does not refuse for a function)`);
-        const tolakan = baru.baris.filter((b) => !fungsi(b));
-        if (tolakan.length) {
-          const sebut = tolakan.slice(0, 4).map((b) => { const [apa, n] = b.split("|"); return apa.startsWith("function ") || n === "1" ? apa : `${apa} (${n} rows)`; });
-          tolak("F3", `the database is not as reset: ${tolakan.length} thing(s) written since, such as ${sebut.join(", ")}`, "supabase db reset --local");
-        }
+      else if (baru.baris.length) {
+        // the product's own things first, so that the first names are the ones that matter
+        const sebut = baru.baris.map((b) => { const [apa, n] = b.split("|"); return apa.startsWith("function ") || n === "1" ? apa : `${apa} (${n} rows)`; })
+          .sort((x, y) => Number(x.includes(" selftest.") || x.startsWith("selftest.")) - Number(y.includes(" selftest.") || y.startsWith("selftest.")));
+        const daftar = `${sebut.length} thing(s) written since, such as ${sebut.slice(0, 8).join(", ")}${sebut.length > 8 ? `, and ${sebut.length - 8} more` : ""}`;
+        if (sempit) catatan.push(`the database is not as reset: ${daftar}; not refused, because this is a targeted run`);
+        else tolak("F3", `the database is not as reset: ${daftar}`, "supabase db reset --local");
       }
     }
   }
