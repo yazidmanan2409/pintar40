@@ -1,0 +1,2 @@
+Held UJI PENGUASAAN, main @ 08f36e34a3d07dee82b6e2b0bc89d90038c9a58e, ID and EN, 1280 and 320, primary-school learner (fiksasi s4-ditahan-sd-uji: Pemetaan Awal sat whole, one Uji answer, account suspended and reactivated).
+The same as the Pemetaan Awal: /belajar/<tugas> says «Uji Penguasaan sedang berjalan», shows no hold and offers «Lanjutkan Uji Penguasaan» / «Continue the Mastery Check»; pressed, it lands on /belajar/<tugas>/penguasaan, the held refusal. The home card says it is on hold. /peta draws (no hold, nothing offered).
