@@ -272,7 +272,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-50 | Possibly a refusal read out twice, and «Keluar» styled differently on a wide screen; neither was measured. **Not reproduced** (Z-UX) on three refusals; the original screen is unknown; «Keluar» on a wide screen is still unmeasured. | H1-02 | — | evidence missing | correct in 4.1 where the screen confirms it | UNVERIFIED |
 | C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. **Seen** (Z-UX): the tour notice runs off the left edge at 1280; one held row says the sentence twice. The link landing is **not reproduced** at six widths. The tour sheet at 320 covers half the page and can be skipped: to be judged under the grammar. The tour notice off the left edge is also ledger finding L-110, listed as closed. **Seen again and confirmed on screen** (walk, `celah-tip/` on `claude/audit-79-world` at `2523dff0e`): the tip shown after the first tour closes is 39% on screen for a teacher at 1280 and 1440 and 19% at 1024; whole on a phone and for a pupil. It breaks A2 of Version 1. One place: `src/components/tur/TipSetelahTutup.tsx`, which sets the box from the right edge of «Bantuan», wrong where «Bantuan» is at the bottom left; size S | H1-03 | — | evidence missing | correct in 4.1 where the screen confirms it | UNVERIFIED |
 | C-52 | A person with two wrong fields is told one at a time, and no line says the typing was kept. | W-02 | — | omitted | accepted: one error at a time (owner, 22 Dec: «One error at a time is acceptable; misleading or unexplained refusal behaviour requires verification against existing approvals.») | EXCEPTION ACCEPTED |
-| C-53 | A button that cannot say in advance whether it will work, or that is refused because things changed, gives no word about that. | W-05, W-06 | — | omitted | not yet decided: «verify compliance with existing refusal-message requirements» | UNVERIFIED |
+| C-53 | A button that cannot say in advance whether it will work, or that is refused because things changed, gives no word about that. | W-05, W-06 | — | omitted | ~~not yet decided: «verify compliance with existing refusal-message requirements»~~ a check, not a build: «misleading or unexplained refusal behaviour requires verification against existing approvals» (owner, as relayed, 22 Dec). The words owner is checking; no decision is owed until then | UNVERIFIED |
 | C-54 | A greyed date in a release move may give no reason. | W-08 | — | omitted, to confirm on screen | correct in 4.1 where the screen confirms it | UNVERIFIED |
 | C-55 | English says «Educators’» where the retired word was replaced by school or teacher. Two strings. | F15 (2); L-24, which the owner moved to S4 | — | omitted until S4 is seen | correct in 4.1 | UNVERIFIED |
 | C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». The same retired word is also in the Studio’s correction preview (L-74). | F15 (3) | — | omitted | correct in 4.1 | UNVERIFIED |
@@ -282,7 +282,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-60 | ~~Held until the reviewer has read it.~~ A line promises reopening with a PIN; not every account can. | F18 row 4 (reviewer’s words) | — | wording finding | correct in 4.1 | UNVERIFIED |
 | C-61 | ~~Held until the reviewer has read it.~~ A line says e-mails are sent; they are attempted after the reply, and an owner with no e-mail gets none. And: A line says two e-mails are sent; they are attempted after the reply. (orang.email.ok.aktif, read by the reviewer) | F18 row 5 (reviewer’s words) | — | wording finding | correct in 4.1 | UNVERIFIED |
 | C-62 | ~~Held until the reviewer has read it.~~ The reopening line offers more than the request queue accepts. | F18 row 7 (reviewer’s words) | — | wording finding | correct in 4.1 | UNVERIFIED |
-| C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen | first establish whether the calculation is wrong, before correcting the presentation | UNVERIFIED |
+| C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen | first establish whether the calculation is wrong, before correcting the presentation; approved, to be built in S4 (Chief Architect, 22 Dec; OW-01 is this item) | UNVERIFIED |
 | C-64 | No written rule says whether an assignment ended during a sitting uses up an attempt. **The rule** (owner, 22 Dec): an authorised termination uses no attempt, distinguished from ordinary expiry and voluntary submission. UNVERIFIED until each ending has a test or a walk: found for time running out (A1-S03), «Dinilai» (A1-S02) and «Tidak dihitung» (A1-S02, A1-S04); none identified for the learner’s own hand-in, an ended or withdrawn assignment, a class moved up or kept back, or a transfer or departure. | reviewer’s item | — | for the owner: no rule | ruled: an authorised termination does not consume an attempt, unlike ordinary expiry and voluntary submission | UNVERIFIED |
 | C-65 | In every class, a sitting that ran out of time is shown to the teacher as handed in («Sudah mengumpulkan», «Yang mengumpulkan: n dari m», the pupil page, the professional record). Words only. **Seen** (Z-UX, second witness): a school sitting that ran out is counted under «Sudah mengumpulkan» for the teacher and in the learner’s own record. | reviewer’s item (known-answer sets P05, P07) | — | to confirm on screen | correct in 4.1 | UNVERIFIED |
 | C-66 | A refused leader decision returns the submitted identifier in the address unchecked. Low. | S2b-21 | — | not built | ~~not named in the answer~~ correct in 4.1 (owner approved line 14, «two unchecked values in the page address») | UNVERIFIED |
@@ -519,12 +519,13 @@ Entered by id in the corrections table above. **Approval to correct is not a pas
 - **Sweep findings:** corrected without asking only where they are genuine breaches of Design Grammar Version 1.
 - **The owner’s closing words:** «Complete the 74-page check and the outstanding requirements reconciliation. No unapproved additions, and no relaxation of the closure verification directive. Submit evidence rather than assurances.»
 
-Two of these rulings had no row of their own, so nothing counted them (added 22 Dec, on reading the answers against the rows):
+~~Two~~ Three of these rulings had no row of their own, so nothing counted them (added 22 Dec, on reading the answers against the rows):
 
 | Id | Ruling, as relayed | Source | What main shows | Status | Read by |
 |---|---|---|---|---|---|
-| OW-01 | Pass marks are never rounded up; the approved rule applies to the actual score, shown precisely enough to explain the verdict | the owner’s decisions on the 33 lines, 22 Dec | NOT ESTABLISHED (see C-63) | UNVERIFIED | — |
-| OW-02 | After a revocation there is no new attempt for now, pending educational policy; revoking a certificate is not invalidating the achievement | the owner’s decisions on the 33 lines, 22 Dec | NOT ESTABLISHED | UNVERIFIED | — |
+| OW-01 | Pass marks are never rounded up; the approved rule applies to the actual score, shown precisely enough to explain the verdict | the owner’s decisions on the 33 lines, 22 Dec | NOT ESTABLISHED until built: approved, to be built in S4; the item is C-63 | UNVERIFIED | — |
+| OW-02 | After a revocation there is no new attempt for now, pending educational policy; revoking a certificate is not invalidating the achievement | the owner’s decisions on the 33 lines, 22 Dec | PRESENT by reading: `lulus_berlaku` (`supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql:39-51`) looks at the result in force, not at the certificate, so withdrawing a certificate leaves the pass standing and opens no attempt. Whether withdrawing can also set the result aside was not traced by the Chief Architect; by my reading `revoke_certificate` (`20261111100000_an_operational_change_says_what_it_was.sql:354`) writes the certificate’s status and an audit row and nothing on the result. The corrections that also withdraw a certificate: not traced. No test names this case | UNVERIFIED | Bob |
+| OW-03 | «One known limit is not accepted and is to be corrected before closure» | the owner, 22 Dec | proof incomplete; under review | UNVERIFIED | Sharon |
 
 ## C-53 against the existing refusal rules (owner’s line 24; code read, nothing walked)
 
@@ -1515,6 +1516,7 @@ Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `do
 - **Four approved keys that are not in the product, proposed for after 4.1 and with the owner** (Chief Architect, 22 Dec): `laporan.metrik.belum_ada_bukti.sekolah`, `ketiadaan.jumlah.murid.sekolah`, `tolak.arti_peserta`, `menunggu.admin.perpindahan`. Without the third, a participant gets no second line on a refused start (`docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236`, part (c)).
 - Row 5b of the F-1 key correction, with F1-R2 (the distractor figure still marks the old key as the key): after 4.1, with the 4.5 question statistics. Reason: a decision already taken in `C1W-F1-CORRECTION.md`; by the Chief Architect’s text search no page in `src` reads that figure, so nobody meets it today. Condition: settled before any question-health page is drawn. Size M. Owner: Second Eye; read by Sharon (Chief Architect, 22 Dec).
 - The start page of an Uji Penguasaan says neither the pass mark nor that some questions must be right. Reason: no approved requirement to say either on that page was found (owner rulings, active governance, unit specifications, the certificate conditions specification; `D2-CERTIFICATE-CONDITIONS-SPEC.md:241` says «what counts» and does not define it). Size S. Owner: Second Eye; words Daisy (proposed).
+- The public website draft (not on `main`, not published) names AI drafting with no note, and says «mastery» where no judgement of mastery is meant. Reason: off `main` and not published, so not 4.1. Size S (proposed). Owner: open (Chief Architect, 22 Dec).
 
 ### From the unit specifications
 
@@ -1734,6 +1736,135 @@ A04 asks for a disposition for every ruling. Until now the matrix had rows only 
 | 115 | 286 | nothing of the product: how the work is run |
 | 116 | 287 | nothing of the product: a one-off authorisation |
 | 117 | 288 | nothing of the product: how the work is run |
+
+## A03: the approvals before 22 December, matched
+
+**Plan of record, 1 to 21 December.** Found by searching it for lines that name an act of the owner (414 lines) and reading those; an approval recorded without the word «owner» would be missed. Entries that repeat one decision are one line here. 100 lines: 39 held by a row, 9 after 4.1, 47 about how the work is run, 4 replaced by a later decision, 1 whose status is held in the restricted repository. Where a row did not state a qualification, it has its own row below. Matching is by my reading; no second reader yet.
+
+| Date | Plan of record lines | Approval, in short | Held by |
+|---|---|---|---|
+| 1 Dec | 678-721 | Knowledge-base decisions KB-A to KB-E | how the work is run |
+| 1 Dec | 723 | Roadmap Revision 3.3 is authoritative | how the work is run |
+| 1 Dec | 734-735 | Merge delegation for documentation; knowledge base updated at each milestone | how the work is run |
+| 1 Dec | 767-776 | Named safeguarding contact and alternate before sensitive reporting; scanner correction; author check deferred | D-07 (contact); the rest is how the work is run |
+| 1 Dec | 814 | Guidance principle; first-experience instrument; first-use guidance for leaders | after 4.1 |
+| 1-2 Dec | 829-907 | Pause points and pace | how the work is run |
+| 2 Dec | 877-891 | CI resource directives and their merge | how the work is run |
+| 2 Dec | 933 | Retake within the limit until passing; none after a pass (L-166) | PoR-01 |
+| 2 Dec | 973 | Design refined after 4.1 | replaced on 17 Dec (line 5008) |
+| 5-6 Dec | 995-998 | Report Studio, Karya, Continuity and the 4.5 to 5.0 roadmap | after 4.1 |
+| 6 Dec | 999-1001 | Resumption and the designer’s brief | how the work is run |
+| 7 Dec | 1014-1069 | Automate the checks; the container stops | how the work is run |
+| 7 Dec | 1074-1095 | The audit capture run on demand only | how the work is run |
+| 7 Dec | 1085 | Every non-zero count gives an understandable route to its decisions, where permissions allow | AQ-01 |
+| 7 Dec | 1083-1089 | Design observation, a hardening correction, two investigations | how the work is run |
+| 7 Dec | 1118 | Product questions of the design grammar | Design Rules Version 1 (line 5055) |
+| 7 Dec | 1137 | The school-grid finding looked at first | AR-D2 (line 1162) |
+| 7 Dec | 1162 | AR-D2: different tests are never pooled into one figure | PoR-08 |
+| 7 Dec | 1181 | One count-only read of production | how the work is run |
+| 7 Dec | 1203-1216 | An old project is out of scope | how the work is run |
+| 7 Dec | 1218 | School-level figures included in AR-D2 | PoR-08 |
+| 7 Dec | 1241-1347 | Walker independence; context renewal | how the work is run |
+| 7 Dec | 1265 | Shared component foundation first after 4.1 | after 4.1 |
+| 7 Dec | 1372-1413 | Economical pace; an environment change | how the work is run |
+| 7 Dec | 1543-1666 | Safeguards first; knowledge base completed | how the work is run |
+| 7 Dec | 1668 | AR-D2 needs both kinds of evidence | how the work is run |
+| 7 Dec | 1698 | No AI or model identifiers in commit messages | how the work is run |
+| 7 Dec | 1727 | The pull-request footer accepted | how the work is run |
+| 7 Dec | 1783, 2220 | Push only after preflight (replaced on 16 Dec) | how the work is run |
+| 7 Dec | 1901-1958 | Pace; knowledge-base pause; resumption | how the work is run |
+| 7 Dec | 2049-2158 | AR-D3: a chapter figure never combines tests, and its bounds | PoR-09 |
+| 7 Dec | 2211-2234 | Classify the six findings before any further build | how the work is run |
+| 7 Dec | 2243-2302 | Smaller batches | how the work is run |
+| 7 Dec | 2304-2316 | The revised plan; closure without the knowledge-base step | how the work is run |
+| 7 Dec | 2353-2416 | Overnight terms; completion handed to the Chief Architect | how the work is run |
+| 7 Dec | 2428 | A key correction moves only classes not started | PoR-10 |
+| 7 Dec | 2429 | Cross-chapter class averages kept for 4.1 | replaced on 22 Dec (D-14) |
+| 7 Dec | 2431 | One workflow merge | how the work is run |
+| 7 Dec | 2433-2437 | Every sitting scored with the corrected key | PoR-10 |
+| 8 Dec | 2453-2509 | Command and database access; pace | how the work is run |
+| 8 Dec | 2538 | School codes are guaranteed distinct, and a test forces the clash | AQ-02 |
+| 8 Dec | 2546-2604 | Day-close and stopping points | how the work is run |
+| 9 Dec | 2671 | A one-line CI change | how the work is run |
+| 9 Dec | 2711 | Later units restructured, 16 to 11 | UN-01 to UN-24 and the unit rows |
+| 9 Dec | 2743-2758 | Standing merge authorisation; continue through E7 | how the work is run |
+| 10 Dec | 2816 | Pause | how the work is run |
+| 11 Dec | 2995-3058 | Test isolation, team direction, verification engineer | after 4.1 |
+| 11 Dec | 3082-3093 | The E6 finding dispositions (one re-rated at close) | D-06 |
+| 12 Dec | 3208 | Observations for rationalisation | after 4.1 |
+| 12 Dec | 3212-3226 | The head-of-department reporting screen is mandatory for 4.1 | PoR-12 |
+| 12 Dec | 3237-3253 | How that unit is run; nothing approved is deferred without the owner | how the work is run |
+| 12 Dec | 3255 | Finish one unit, the next another day | how the work is run |
+| 13 Dec | 3280 | Revision 3.3 stays authoritative | how the work is run |
+| 13 Dec | 3300-3310 | Randomisation findings closed by proofs; no further migration | UN-04 |
+| 14 Dec | 3322-3327 | A repair of the CI gate | how the work is run |
+| 14 Dec | 3310-3343 | Paper and Post-Assessment; engineering resilience | after 4.1 |
+| 14 Dec | 3345-3352 | Narrower read for heads of department | UN-01 to UN-03 |
+| 14 Dec | 3359-3416 | Preparation and provisional positions | how the work is run |
+| 14 Dec | 3420-3448 | Knowledge-base work for one member | how the work is run |
+| 14 Dec | 3450-3465 | The F/G/H plan, decisions 1 to 8 | UN-01 to UN-24, PoR-15, UP-01 to UP-08 |
+| 14 Dec | 3482 | The question-frequency count: open sittings excluded | D-02 |
+| 14 Dec | 3483 | The seed-secrecy proof covers every role | UN-04 |
+| 14-15 Dec | 3554, 3811-3885 | Wording clarification; pace | how the work is run |
+| 15 Dec | 4064 | Primary school needs affirmative evidence; «Anda» when unsure | US-10 |
+| 15 Dec | 4067 | A residual deferred outside its unit | after 4.1 |
+| 15 Dec | 4141-4511 | Specification revisions, lessons, gates, pauses | how the work is run |
+| 16 Dec | 4571 | History left as it is; one test correction | how the work is run |
+| 16 Dec | 4581-4676 | CI reliability work and a time limit | how the work is run |
+| 16 Dec | 4621-4627 | The author journey of the Studio unit | UN-15 |
+| 16 Dec | 4659-4663 | The last unit covers the whole application | PoR-15 |
+| 16 Dec | 4695-4696 | The interface follows the reader’s language; entered data stays | S2a, AQ-03 |
+| 16 Dec | 4697-4717 | What was typed never crosses accounts on a shared device | PoR-13 |
+| 16 Dec | 4722-4742 | Handover readiness and a fresh reader | verification sheet, section J |
+| 16 Dec | 4754-4762 | Complete CI as the full-suite evidence | how the work is run |
+| 16 Dec | 4780 | Eight operating policies; knowledge base; parallel work | D-07 (policies); the rest is how the work is run |
+| 16 Dec | 4795-4815 | Observations; a wording pre-check | how the work is run |
+| 16 Dec | 4819-4833 | The log exposure settled: logs count | UN-18, L1 |
+| 16 Dec | 4823-4849 | Pause; pace | how the work is run |
+| 17 Dec | 4871-4872 | Logging unit first, guard unit after | L1, Guard unit |
+| 17 Dec | 4877-4944 | Restricted matters | Status is held in the restricted repository. |
+| 17 Dec | 4908 | Test mail image from a pinned mirror | UN-17 |
+| 17 Dec | 4948-4949 | The second logging unit and its scope | UN-18, UN-19 |
+| 17 Dec | 4951-4975 | Unit count; parallel work | how the work is run |
+| 17 Dec | 4989-4990 | The school administrator keeps the dean report | GV-13 |
+| 17 Dec | 5008-5012 | The new design is part of 4.1 | D1, D2 |
+| 17 Dec | 5014 | Design timing | how the work is run |
+| 17 Dec | 5026-5030 | Four design decisions | the S2b rows, the DR- rows |
+| 17 Dec | 5033-5034 | One phrase for insufficient evidence | D2-03, D2-04 |
+| 17 Dec | 5039-5045 | The learner result and the address rule | the S3b rows, K1 |
+| 17 Dec | 5055-5056 | Design Rules Version 1 approved | DR-01 to DR-15 |
+| 17 Dec | 5058-5061 | Three refinements | the S2b rows |
+| 17 Dec | 5084-5094 | Branch history, a redaction check, pace | how the work is run |
+| 18 Dec | 5098 | Only rule or specification breaches block; the rest listed after 4.1 | how the work is run |
+| 18 Dec | 5099 | The closure plan | verification sheet, sections J to L |
+| 19 Dec | 5100 | Six-point working agreement | how the work is run |
+| 19 Dec | 5101 | The leader-surface check at the start of each of the last three units | AQ-04 |
+| 20 Dec | 5102 | The retrospective and the closure sweep | verification sheet, section K |
+| 21 Dec | 5103 | The teacher’s question page on a certifying sitting | after 4.1 |
+| 21 Dec | 5104 | No per-key exception to the word rule | PoR-18 |
+| 21 Dec | 5105 | The teacher-tour wording | after 4.1 |
+
+**4.1 rulings** (the table under A04): 124 lines, 56 held by rows, 10 after 4.1, 58 nothing of the product. Each of the 56 was read against its rows for its qualification; ten rulings had one that no row stated, entered below. Where a ruling is held by a whole family of rows (the approved plan and its addendum), the conditions were not checked one by one.
+
+### Qualifications that no row stated
+
+| Id | Requirement as approved | Source | What main shows | Status | Read by |
+|---|---|---|---|---|---|
+| RQ-01 | Internal diagnostics stay accurate while a sign-in says nothing about the account’s state | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 17 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-02 | The completeness notice names no missing record or school unless that is reliably known | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 24 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-03 | The withdrawn explanation’s text is kept on the correction’s audit record, with a durable reference | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 28 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-04 | AI use has no unlimited consumption without an approved allowance, and no automatic overage charge | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 38 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-05 | The end or exhaustion of an AI entitlement never stops the use of existing approved questions, assessments, results, reports or certificates | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 39 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-06 | A pass mark of 0 is not permitted: the range is 1 to 100% | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 78 (K-07) | PRESENT `supabase/migrations/20270123120000_a_pass_mark_has_a_floor.sql:21-23` | UNVERIFIED | — |
+| RQ-07 | A person can understand an unsuccessful operation, its consequences and the recovery | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 81, point 7 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-08 | Removing the percentages keeps the calculations, the passing requirements, the historical evidence and the educator’s access; non-certifying results are unchanged | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 91 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-09 | The circumstances under which an assessment ended are kept, so a learner understands the result | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 96 (J4) | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-10 | Recovery guidance is improved without weakening account confidentiality | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 96 (J10) | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| RQ-11 | Reinstatement and reopening preserve the account’s identity and historical records | `docs/completion-4.1/OWNER-RULINGS-4.1.md`, ruling 100 | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| AQ-01 | Every non-zero count gives an understandable route to the relevant decisions, where permissions allow | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:1085`, `:1207` | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| AQ-02 | Two schools never get the same school code, and a test forces the clash | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:2538-2544` | PRESENT for the test fixture’s helper as test `T1-D01` (statement in `selftest/manifest.json`; body not read); the product’s own guarantee NOT ESTABLISHED | UNVERIFIED | — |
+| AQ-03 | Changing the language with the same account and school changes the interface only: names and entered data stay, and data, permissions and operations are the same | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:4696` | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
+| AQ-04 | The leader-surface check runs at the start of S3a, S3b and S4 | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5101` | NOT ESTABLISHED (not read for this row) | UNVERIFIED | — |
 
 ## Still to reconcile
 
