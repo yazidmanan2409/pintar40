@@ -31,7 +31,7 @@ The walks that read these words were set back to them: `audit/journey.mjs` (C12,
 
 **Questions for Dr Gladys** (recorded, not guessed):
 1. **RV-9 / W3.9, Pimpinan.** The class card and the school card each show «Peserta» (the number of learners assessed) and «Kenaikan» (the average gain in mastery). RV-9 notes two things: the same two labels repeat at both levels, and «Peserta» is also the word for a participant (J9.3). Should both levels keep exactly «Peserta» and «Kenaikan»? Or do you approve distinct labels, for example «Murid yang dinilai di kelas ini» and «Rata-rata kenaikan penguasaan di kelas ini», with «… di sekolah ini» for the school?
-2. **UX-41, a teacher's evidence view.** The rows under «Penguasaan per bagian» are now each named by their learning objective. Should the heading stay «Penguasaan per bagian», or become «Penguasaan per tujuan pembelajaran» (Daisy's DAISY-29 wording)?
+2. **UX-41, a teacher's evidence view.** The rows under «Penguasaan per bagian» are now each named by their learning objective. Should the heading stay «Penguasaan per bagian», or become «Penguasaan per tujuan pembelajaran» (Daisy's DAISY-29 wording)? *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)*
 3. **Words written by engineering** (01 §5 item 6) remain for her review. Daisy gave the grammar but not the words:
    - `sertifikat.kelola.*`, `sertifikat.cabut.*`, `studio.integritas.*`;
    - `laporan.cakupan.*`, `mengajar.murid1.tujuan*`;

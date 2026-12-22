@@ -35,6 +35,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { tolakanUrl } from "./titik-lokal.mjs";
+import { kalimatVoid, periksaAwal } from "./periksa-awal.mjs";
 import { periksaLain, bacaFloorLain } from "./floor-lain.mjs";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -56,6 +57,11 @@ const dbUrl = flag("db-url") ?? process.env.PINTAR_PLANT_DB_URL ?? process.env.D
 if (verb === "run" && dbUrl) {
   const tolakan = tolakanUrl(dbUrl);
   if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
+}
+// the pre-run check, before the first plant: a refused start is never a caught plant (scripts/dev/periksa-awal.mjs)
+if (verb === "run") {
+  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl });
+  if (salah.length) { process.stderr.write(`${kalimatVoid(salah).join("\n")}\n`); process.exit(3); }
 }
 
 /**

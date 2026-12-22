@@ -20,6 +20,7 @@ import { pilihSuiteDb } from "./suite-db";
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { tolakanLingkungan } from "./basis-lokal";
+import { kalimatVoid, periksaAwal } from "../scripts/dev/periksa-awal.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -82,6 +83,12 @@ const byId = new Map(manifest.tests.map((t) => [t.id, t]));
 const only = patterns.length
   ? manifest.tests.filter((t) => patterns.some((p) => matches(t.id, p))).map((t) => t.id)
   : undefined;
+/**
+ * The asked ids that are db tests. Only these pick a suite: a static or app id can share a suite's prefix (F03-S01), and
+ * a suite picked for it would ask for a database the selection does not read (AWAL-K01). A db id claimed by no suite
+ * would leave the pre-run check silent, so none may be (AWAL-K02).
+ */
+const dbDiminta = only?.filter((id) => byId.get(id)?.runner === "db");
 /** A pattern that names nothing is a typo, and a typo must not look like a green run. */
 const unmatchedPatterns = patterns.filter((p) => !manifest.tests.some((t) => matches(t.id, p)));
 
@@ -213,7 +220,8 @@ const DB_RUNNERS = [
  * silently skipped by every targeted run.
  */
 function pickedDbRunners(): typeof DB_RUNNERS[number][] {
-  // AR-C T-F22-K06: the suites that own the ids asked for, and the suites they need, in file order
+  // AR-C T-F22-K06: the suites that own the db ids asked for, and the suites they need, in file order
+  const only = dbDiminta;
   return pilihSuiteDb(DB_RUNNERS, only ?? null);
 }
 
@@ -1649,6 +1657,16 @@ async function main() {
   const tolakan = tolakanLingkungan(process.env);
   if (tolakan) {
     for (const baris of tolakan) log(baris);
+    exitAfterFlush(3);
+    return;
+  }
+  // THE PRE-RUN CHECK (scripts/dev/periksa-awal.mjs): before the first row, for what the selected tests need
+  const perlu = new Set<string>(pickedDbRunners().length ? ["db"] : []);
+  for (const t of [...staticTests, ...appTests]) if (!only || only.includes(t.id)) for (const r of t.requires ?? []) perlu.add(r);
+  const awal = await periksaAwal({ perlu: [...perlu], appPort: Number(process.env.SELFTEST_APP_PORT ?? 3999), sempit: Boolean(only) });
+  for (const c of awal.catatan) log(`pre-run check: ${c}`);
+  if (awal.salah.length) {
+    for (const baris of kalimatVoid(awal.salah)) log(baris);
     exitAfterFlush(3);
     return;
   }

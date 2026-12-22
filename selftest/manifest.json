@@ -8191,6 +8191,16 @@
       "proves": "AR-79 AR-B L-126, the screen half of Sharon's replay walk, red first, selftest/arb-l126.test.ts, reads the source of src/components/studio/DrafAi.tsx: an answered refusal forgets the idempotency key (a new press is a new request, never the recorded refusal replayed), and a network failure keeps it (the outcome unknown, the replay is for it)."
     },
     {
+      "id": "AWAL-K01",
+      "runner": "static",
+      "proves": "a targeted run asks for a database only for a db test, red first, selftest/periksa-awal.test.ts executes selftest/run.ts as a child with no database: a static id that shares a db suite's prefix runs and passes; a db id is refused VOID before the run header"
+    },
+    {
+      "id": "AWAL-K02",
+      "runner": "static",
+      "proves": "every db id of the manifest is claimed by a db suite's prefix in selftest/run.ts, so none can pick no suite and leave the pre-run check asking for no database, selftest/periksa-awal.test.ts"
+    },
+    {
       "id": "ARB-JAGA-01",
       "runner": "static",
       "proves": "AR-79 AR-B, the selftest guard (Sharon, Bob 2026-11-30; the successor to the audit branch's world-loaded probe), red first, selftest/arb-jaga.test.ts executes selftest/run.ts as a child: a database URL whose host is not 127.0.0.1 or localhost, or whose port is not 54322, is refused with exit 3 and REFUSED before the run header; the local stack carrying the audit world's marker dunia.penanda is refused; the clean local stack runs."
