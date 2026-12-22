@@ -74,7 +74,7 @@ Read on main `49201880c`, not walked. S2b changed none of these forms.
 
 Red for both walks: submit a refused value, the typed fields are still filled (expected old: empty).
 
-**Both CONFIRMED by Z-UX's walk (`dcc0710f6`, main `49201880c`, ID and EN): converted in S4.** «Catat keputusan»: after a failed send the note is empty and the outcome back on the first option. `/aktivasi/orang`: a taken username clears the username and the reason; an unchanged name clears the reason. For «Catat keputusan» no typed value can be refused, so its red test makes the write itself fail (the walk held the row until it timed out). L-88b's walk is still to come.
+**Both CONFIRMED by Z-UX's walk (`dcc0710f6`, main `49201880c`, ID and EN): converted in S4.** «Catat keputusan»: after a failed send the note is empty and the outcome back on the first option. `/aktivasi/orang`: a taken username clears the username and the reason; an unchanged name clears the reason. For «Catat keputusan» no typed value can be refused, so its red test makes the write itself fail (the walk held the row until it timed out). ~~L-88b's walk is still to come.~~ **L-88b CONFIRMED** (`7864899f0`, main `49201880c`, ID and EN): «A-1» sends no request and gets only the browser's bubble.
 
 **E2 accepted by the Chief Architect, 22 Dec 05:07Z.** L-88b is in S4 (an approved row, not new scope). `KartuKeputusan` and `aktivasi/orang`: Z-UX walks both; confirmed means converted in S4, in the page's memory with no storage; not confirmed means left.
 
