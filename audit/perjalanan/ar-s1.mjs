@@ -1614,13 +1614,22 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       const sandi = j.page.locator("main input[type=password]"); const n = await sandi.count(); for (let i = 0; i < n; i++) await sandi.nth(i).fill(BARU); if (n) { await sandi.nth(n - 1).press("Enter"); await tunggu(); await j.page.waitForTimeout(1500); } await catatLayar("sandi"); }
     await j.langkah("S4K1-pulih", "the reactivated learner recovers the password", async ({ data }) => { data("jejak", jejak); P.nyatakan("S4K1-pulih", "recovery code read and a new password set", !!kode, { jejak }); });
     await keluar(j).catch(() => {}); await masukEmail(j, { email: SD.email, password: BARU }, "pribadi"); await lewatiTur(j).catch(() => {});
-    const baca4 = async (alamat) => { await ke(alamat); await j.page.waitForTimeout(900); return j.page.evaluate(() => { const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim(); const m = document.querySelector("main") ?? document.body; return { url: location.pathname + location.search, judul: [...m.querySelectorAll("h1,h2,h3")].map((h) => "h" + h.tagName[1] + " " + rapi(h.textContent)), teks: rapi(m.innerText).slice(0, 700), tautan: [...m.querySelectorAll("a[href]")].map((a) => rapi(a.textContent).slice(0, 50) + " -> " + a.getAttribute("href")).slice(0, 8), tombol: [...m.querySelectorAll("button")].map((b) => rapi(b.textContent)).slice(0, 6) }; }); };
+    const baca4 = async (alamat) => { await ke(alamat); await j.page.waitForTimeout(900); return j.page.evaluate(() => { const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim(); const m = document.querySelector("main") ?? document.body; const penuh = rapi(m.innerText); return { url: location.pathname + location.search, ditahan: /ditahan|on hold/i.test(penuh), lanjutkan: [...m.querySelectorAll("a,button")].map((e) => rapi(e.textContent)).filter((t) => /^(Lanjutkan|Continue|Mulai|Start)\b/.test(t)), anda: [...penuh.matchAll(/\b(Anda|Gurumu|Kamu|kamu)\b/g)].map((x) => penuh.slice(Math.max(0, x.index - 40), x.index + 20)).slice(0, 8), judul: [...m.querySelectorAll("h1,h2,h3")].map((h) => "h" + h.tagName[1] + " " + rapi(h.textContent)), teks: penuh.slice(0, 700), tautan: [...m.querySelectorAll("a[href]")].map((a) => rapi(a.textContent).slice(0, 50) + " -> " + a.getAttribute("href")).slice(0, 8), tombol: [...m.querySelectorAll("button")].map((b) => rapi(b.textContent)).slice(0, 6) }; }); };
     await ke("/belajar"); await j.page.waitForTimeout(900);
     const tugas = await j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href]")].map((a) => (a.getAttribute("href").match(/^\/belajar\/([0-9a-f-]{36})/) ?? [])[1]).filter(Boolean))]);
     const daftar = [["beranda", "/belajar"], ...tugas.slice(0, 2).flatMap((t, i) => [["bab" + i, "/belajar/" + t], ["pemetaan" + i, "/belajar/" + t + "/pemetaan"], ["penguasaan" + i, "/belajar/" + t + "/penguasaan"]]), ["asesmen", "/belajar/asesmen/" + aa]];
     for (const [nama, alamat] of daftar) {
       await j.langkah("S4K1-" + nama, "held sitting: " + nama, async ({ foto, data }) => { const r = await baca4(alamat); data("hal", r); await foto("s4k1-" + nama); P.nyatakan("S4K1-" + nama, "page drawn (recorded, not judged)", true, r); });
     }
+    // the chapter page's own button, pressed: where a held sitting's «Lanjutkan» lands
+    if (tugas[0]) await j.langkah("S4K1-tekan", "press the chapter page's continue button", async ({ foto, data }) => {
+      await ke("/belajar/" + tugas[0]); await j.page.waitForTimeout(600);
+      const tb = j.page.locator("main a, main button").filter({ hasText: /^(Lanjutkan|Continue)/ }).first();
+      if (!(await tb.count())) { const r0 = { tombol_ada: false }; data("hal", r0); P.nyatakan("S4K1-tekan", "no continue button on the chapter page", true, r0); return; }
+      const teksTombol = (await tb.textContent())?.trim(); await tb.click(); await tunggu(); await j.page.waitForTimeout(900);
+      const r = await j.page.evaluate(() => { const t = (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " ").trim(); return { url: location.pathname, teks: t.slice(0, 300), ditahan: /ditahan|on hold/i.test(t) }; });
+      const hasil = { tombol_ada: true, tombol: teksTombol, ...r }; data("hal", hasil); await foto("s4k1-tekan"); P.nyatakan("S4K1-tekan", "the button was pressed (recorded, not judged)", true, hasil);
+    });
   }
   if (BAGIAN === "s3br") {
     // Bob's re-walk on d08ea53a: revoke and reissue (refusal: the typed text comes back, nothing kept in the tab; success: no «pintar:isian:» key left); print of the result page keeps the bar's and the met mark's colours
