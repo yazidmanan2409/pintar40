@@ -1,5 +1,7 @@
 # C3w · R-3: no learner personal information reaches a provider · a checkable design
 
+> **Note added 22 Dec:** the NAME class below (only learners the educator can see) narrows the owner's «at least the names and PINTAR IDs of people in the educator's own school» (Addendum 1). The narrowing was mine and was not taken to the owner. It stands as a proposal until the owner decides, before any real AI provider.
+
 Sharon, 13 Nov 2026. A design for C3w's pre-build review, written early at Bob's request (`TEAM-INSTRUCTIONS.md`, "Work
 in parallel while the checkpoint is in flight", `16ac63b6…`). It turns my five R-3 requirements
 (`THE-PLAN-ADDENDUM-1.md` §5d, R-3) into checks a build can be held to, and answers the common-names question that
