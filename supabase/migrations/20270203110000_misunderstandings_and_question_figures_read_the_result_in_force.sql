@@ -24,8 +24,6 @@ select 'MC-11',
 
 update public.metric_catalogue set superseded_by = 'MC-11'
  where version = 'MC-10' and superseded_by is null;
--- run again after its undo, MC-11 is the live one once more
-update public.metric_catalogue set superseded_by = null where version = 'MC-11';
 
 insert into public.metric_definitions
   (catalogue_version, metric_id, label_key, meaning_key, scope, evidence_class,

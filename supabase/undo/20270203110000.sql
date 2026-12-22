@@ -1,8 +1,10 @@
 -- Undo of 20270203110000 (MC-11). Run by hand, never by the migration runner, together with the app build whose words
 -- describe the earlier figures, and only after MC-11's release is withdrawn under the same conditions.
 --
--- The three sources and the calculator are restored; MC-10 is the live catalogue again. MC-11 and every report saved
--- under it STAY: a saved report keeps its own numbers and its own version. Nothing learners wrote is touched.
+-- The three sources and the calculator are restored. The catalogue only moves forward (a superseded version is never
+-- made live again), so the earlier rules go live as MC-12: MC-10's definitions, tiers, thresholds and sources under a
+-- new number. MC-11 and every report saved under it STAY: a saved report keeps its own numbers and its own version.
+-- Nothing learners wrote is touched. Going forward again after this is a new migration, not a second run of this one.
 
 create or replace view public.service_item_statistics as
  SELECT i.id AS item_id,
@@ -105,25 +107,49 @@ begin atomic
      group by m.misconception_code, m.label, m.remediation
   ), shown as (
     select p.misconception_code, p.label, p.remediation, p.occurrences from p
-     where p.learners >= (select minimum.k from minimum)
+     where p.learners >= (select m.k from minimum m)
   )
   select jsonb_build_object(
            'value', coalesce((select jsonb_agg(jsonb_build_object('code', s.misconception_code, 'label', s.label, 'remediation', s.remediation, 'occurrences', s.occurrences)
                                                order by s.occurrences desc, s.misconception_code) from shown s), '[]'::jsonb),
            'sample', coalesce((select max(p.class_learners) from p)::bigint, 0))
-         || coalesce((select jsonb_build_object('withheld', jsonb_build_object('reason', 'patterns', 'count', count(*), 'needed', (select minimum.k from minimum)))
-                        from p where not (p.learners >= coalesce((select minimum.k from minimum), 2147483647))
-                      having count(*) > 0), '{}'::jsonb);
+         || coalesce((select jsonb_build_object('withheld', jsonb_build_object('reason', 'patterns', 'count', count(*), 'needed', (select m.k from minimum m)))
+                        from p where not (p.learners >= coalesce((select m.k from minimum m), 2147483647))
+                      having count(*) > 0), '{}'::jsonb) as jsonb_build_object;
 end;
 
 drop view public.service_counted_answers;
 drop view public.service_results_in_force;
 drop function public.hanya_hasil_berlaku();
 
-update public.metric_catalogue set superseded_by = null where version = 'MC-10';
-update public.metric_catalogue set superseded_by = 'MC-10' where version = 'MC-11';
+insert into public.metric_catalogue (version, note)
+select 'MC-12',
+       'MC-12. MC-11 withdrawn: the misunderstanding list and the question statistics read every stored answer again. '
+       'DEFINITIONS, TIERS, THRESHOLDS, SOURCES: MC-10''s';
+insert into public.metric_definitions
+  (catalogue_version, metric_id, label_key, meaning_key, scope, evidence_class,
+   minimum_sample, allowed_visualizations, allowed_audiences, calculation_key,
+   deprecated, deprecation_note_key)
+select 'MC-12', d.metric_id, d.label_key, d.meaning_key, d.scope, d.evidence_class,
+       d.minimum_sample, d.allowed_visualizations, d.allowed_audiences,
+       d.calculation_key, d.deprecated, d.deprecation_note_key
+  from public.metric_definitions d where d.catalogue_version = 'MC-10';
+insert into public.readiness_tiers
+  (catalogue_version, tier_key, ordinal, min_mastery, max_mastery,
+   requires_safety_gate, applies_without_post_test)
+select 'MC-12', t.tier_key, t.ordinal, t.min_mastery, t.max_mastery,
+       t.requires_safety_gate, t.applies_without_post_test
+  from public.readiness_tiers t where t.catalogue_version = 'MC-10';
+insert into public.question_health_thresholds
+  (catalogue_version, signal_key, min_evidence, low_watermark, high_watermark, unwired_reason_key)
+select 'MC-12', q.signal_key, q.min_evidence, q.low_watermark, q.high_watermark, q.unwired_reason_key
+  from public.question_health_thresholds q where q.catalogue_version = 'MC-10';
+insert into public.metric_sources (catalogue_version, source_relation, why)
+select 'MC-12', m.source_relation, m.why
+  from public.metric_sources m where m.catalogue_version = 'MC-10';
+update public.metric_catalogue set superseded_by = 'MC-12' where version = 'MC-11';
 
 do $$
 begin
-  if public.current_metric_catalogue() is distinct from 'MC-10' then raise exception 'MC-10 is not the live catalogue again'; end if;
+  if public.current_metric_catalogue() is distinct from 'MC-12' then raise exception 'MC-12 is not the live catalogue'; end if;
 end $$;
