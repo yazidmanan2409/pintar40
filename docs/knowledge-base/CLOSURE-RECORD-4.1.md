@@ -57,6 +57,20 @@
 
 _The list above is what the records show on 16 Dec. At closure, Bob and each owner add what the final units leave open and strike what is closed (strike through, never delete)._
 
+## 3a · Accepted exceptions and limitations (strike through, never delete)
+
+| Exception or limitation | What the learner sees | Requirement excepted | Decision | Follow-up |
+|---|---|---|---|---|
+| A refused start whose reason is not named | One neutral line with the way back, not the reason, and no error page; or, where the screen already sends the learner on, that page. **Delivered by the «Mulai» unit; strike this sentence when it is merged:** until then a refused start can still show an error page | `docs/post-4.1/AUDIT-79-AR79-PLAN.md` line 143: «a refusal at press time is shown by name» | Owner, 22 Dec, verbatim: «Option A approved. Record this as an explicitly accepted exception to the named-refusal requirement for 4.1. Carry the more precise explanation forward for consideration during rationalisation. No additional scope. Proceed as planned.» | Post-4.1: name the reason for these refused starts; considered during rationalisation; needs a database change for some of them |
+
+## 3b · How 4.1 is closed (owner, 18 Dec)
+
+The fresh-reader exercise is genuinely independent: a fresh session with no history, the repository and the knowledge base only, no team member, and nothing prepared beyond the knowledge base. The 19 units are verified without another development cycle, each finding classed as a genuine closure blocker or carried forward. Valid existing evidence is reused. The owner gets one consolidated decision list and a proportionate package. Formal closure and production activation are separate owner decisions.
+
+## 3c · Owner actions after closure
+
+- A one-time cleanup, by the owner directly on GitHub, of the affected pull request descriptions: a footer added by the tooling. Once the owner has cleaned a description nobody on the team edits it again, because each save adds the footer back. The list of affected pull requests is given to the owner at closure (Bob).
+
 ## 4 · The first authorised work after 4.1
 
 **Decided (owner, 16 Dec): after formal 4.1 closure, rationalisation is the first development priority, beginning with the shared-component foundation.** This reaffirms the direction of 7 Dec (06:30Z) and supersedes ruling 54's order where the two conflict. The owner also asked that Audit 79 Part II work is preserved and sequenced, not dropped. **The order is in ACTIVE-GOVERNANCE §7, «Sequence after 4.1» (live copy on `claude/bob-41-master-plan` until the records refresh reaches main):** 4.1-closure assurance; Audit 79 Part II, preserved (approved in principle; its scope is set by the owner after Part I closes; it adds assurance, not development); rationalisation, the first development priority; substantive 4.5. **Part II work already done inside F/G/H:** none; Part II has not started (ruling 99; plan of record header). Verified by Bob, 16 Dec. **Decided (owner, 16 Dec):** Part II and rationalisation may run in parallel where their dependencies permit; an audit examination that could materially affect a rationalisation decision is completed first (ACTIVE-GOVERNANCE §7).
