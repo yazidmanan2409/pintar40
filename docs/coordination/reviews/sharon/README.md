@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | PR #151 (knowledge base, S3b) @ 0b025c76 | **PASS**: two lines against #149; supersedes the #150 read (that PR is closed) | [PR151-CONFIDENTIALITY-PASS-0b025c76.md](PR151-CONFIDENTIALITY-PASS-0b025c76.md) |
 | 2026-12-22 | PR #150 (knowledge base, S3b) @ f45c7774 | **PASS**: one phrase from my note, nothing else changed against #149 | [PR150-CONFIDENTIALITY-PASS-f45c7774.md](PR150-CONFIDENTIALITY-PASS-f45c7774.md) |
 | 2026-12-22 | Acceptance: the automatic pre-run check | Five entry points, one check; six faults made for real; refusal is VOID and never a caught plant | [PRERUN-CHECK-ACCEPTANCE.md](PRERUN-CHECK-ACCEPTANCE.md) |
 | 2026-12-22 | PR #149 (knowledge base, S3b) @ e677f736 | **PASS** (confidentiality and accuracy); NOTE: «failed on tests» is not true of one head | [PR149-CONFIDENTIALITY-PASS-e677f736.md](PR149-CONFIDENTIALITY-PASS-e677f736.md) |
