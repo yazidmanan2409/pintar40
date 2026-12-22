@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Closure 4.1, G: the tests to be challenged, chosen from checks that once passed wrongly (selection only, not run) | SELECTION | [CLOSURE-G-CHALLENGE-LIST.md](CLOSURE-G-CHALLENGE-LIST.md) |
 | 2026-12-22 | Closure 4.1, B: known answer sets worked by hand from the approved rules (design only, not run) | DESIGN | [CLOSURE-B-KNOWN-ANSWER-SETS.md](CLOSURE-B-KNOWN-ANSWER-SETS.md) |
 | 2026-12-22 | Design Rules V1 checklist (draft `0e1da867d`) | Sources hold; **B8 and B13 to change** (privacy), small additions | [DESIGN-V1-CHECKLIST-READ.md](DESIGN-V1-CHECKLIST-READ.md) |
 | 2026-12-22 | KB PR #154 @ `c7805cf19` | **FINAL: PASS**, one note | [KB-153-READ-645e11dd.md](KB-153-READ-645e11dd.md) |
