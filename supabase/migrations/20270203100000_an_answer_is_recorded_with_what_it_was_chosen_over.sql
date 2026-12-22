@@ -25,10 +25,8 @@
 
 create table if not exists public.answer_bases (
   response_id uuid primary key references public.responses (id) on delete cascade,
-  session_id uuid not null references public.assessment_sessions (id) on delete cascade,
   refused boolean not null,
   own_stamps timestamptz[] not null default '{}');
-create index if not exists answer_bases_session on public.answer_bases (session_id);
 alter table public.answer_bases enable row level security;
 revoke all on public.answer_bases from public, anon, authenticated;
 
@@ -167,8 +165,8 @@ begin
                                 p_client_asserted_at, v_mode, v_scorable and v_counts) r;
 
   if v_out = 'RECORDED' then
-    insert into public.answer_bases (response_id, session_id, refused, own_stamps)
-    values (v_rid, v_session, v_scorable and not v_counts, coalesce(p_sendiri, '{}'));
+    insert into public.answer_bases (response_id, refused, own_stamps)
+    values (v_rid, v_scorable and not v_counts, coalesce(p_sendiri, '{}'));
   end if;
 
   -- the reply says whether that row counts now
