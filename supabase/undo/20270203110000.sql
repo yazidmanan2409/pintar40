@@ -119,6 +119,7 @@ begin atomic
 end;
 
 drop view public.service_counted_answers;
+drop view public.service_chapter_results_in_force;
 drop view public.service_results_in_force;
 drop function public.hanya_hasil_berlaku();
 

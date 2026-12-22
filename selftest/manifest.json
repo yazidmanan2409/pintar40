@@ -10250,6 +10250,11 @@
       "proves": "executes on a database, selftest/angka-berlaku.test.ts, rolled back: the question statistics count one counted answer per learner from the latest finished Mastery Check, however often it was changed"
     },
     {
+      "id": "ANGKA-D5",
+      "runner": "static",
+      "proves": "executes on a database, rolled back: after a chapter is ended, its key corrected and the corrected release assigned, the class list counts each learner once per chapter by the latest finished Mastery Check, and the question statistics stay per release"
+    },
+    {
       "id": "SESI-K01",
       "runner": "static",
       "proves": "executes only a 401 reads as an ended session (src/lib/sesi-berakhir.ts executed): 200, 204, 302, 403, 404, 423, 500, 503 and a thrown request do not"

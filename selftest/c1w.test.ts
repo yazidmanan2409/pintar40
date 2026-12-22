@@ -1344,4 +1344,81 @@ select count(*) from public.role_assignments ra join public.accounts a on a.pers
         + "scored from the original answers with both corrections in force; never a raw constraint error");
     },
   },
+  {
+    // the class list after a chapter was ended, its key corrected and the corrected release assigned: one learner, one
+    // sitting per chapter (catalogue MC-11, migration 20270203110000). By the product's own acts throughout.
+    id: "ANGKA-D5",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const kode = `'angka-d5-' || current_setting('c1.tag')`;
+      // «sat|listed|times» of the class list for each pattern: X is the wrong option of final question 1, Y of question 2
+      const daftar = `select string_agg(right(m.misconception_code, 1) || ':' || m.class_learners || '|' || m.learners || '|' || m.occurrences, ' ' order by right(m.misconception_code, 1))
+           from public.service_cohort_misconceptions m where m.class_node_id = ${G("kelas")} and m.misconception_code like 'angka-d5-%'`;
+      const soalAkhir = (kursus: string) => `select string_agg(st.evidence_count::text, ',' order by st.item_id) from public.service_item_statistics st
+           join public.items i on i.id = st.item_id join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id
+          where m.course_id = ${G(kursus)} and i.stem like 'Pertanyaan akhir%'`;
+      const izinkan = (murid: string) => [
+        lakukan("guru", `select public.minta_percobaan(current_setting('c1.lama_${murid}')::uuid, 'Kunci diperbaiki, murid mengulang bab ini.')`),
+        `perform set_config('c1.minta_${murid}', (select q.id::text from public.attempt_requests q where q.person_id = ${G(`p_${murid}`)} and q.status = 'PENDING'), true);`,
+        lakukan("kadep", `select public.putuskan_percobaan(${G(`minta_${murid}`)}, true, null)`),
+      ];
+      // a learner sits, question k right or wrong as `benar[k]` says, and hands in; the paper's order is each sitting's own
+      const duduk = (murid: string, aa: string, benar: boolean[], kunci: string) => `perform pg_temp.d5_duduk('${murid}', ${G(aa)}, array[${benar.join()}], '${kunci}');`;
+      // the fixture's school is not one whose sittings are official evidence; the figures read official sittings only
+      const resmi = paksa(`update public.assessment_sessions set evidence_class = 'OFFICIAL' where class_node_id = ${G("kelas")}`);
+      const L: string[] = [
+        `execute $d5$ create function pg_temp.d5_nomor(p uuid) returns int language sql security definer as $f$
+          select substring(i.stem from 'nomor ([0-9]+)')::int from public.presented_items q join public.items i on i.id = q.item_id where q.id = p $f$ $d5$;`,
+        `execute $d5$ create function pg_temp.d5_duduk(p_murid text, p_aa uuid, p_benar boolean[], p_kunci text) returns void language plpgsql as $f$
+          declare v_s uuid; r record;
+          begin
+            perform selftest.as_user_uid(current_setting('c1.u_' || p_murid)::uuid);
+            v_s := public.start_learning_session(p_aa);
+            for r in select p.id from public.presented_items p where p.session_id = v_s order by p.position loop
+              perform public.record_answer(r.id, 1, selftest.f09_answer(r.id, coalesce(p_benar[pg_temp.d5_nomor(r.id)], true)));
+            end loop;
+            perform public.finish_my_session(v_s);
+            perform selftest.as_owner();
+            perform set_config('c1.' || p_kunci, v_s::text, true);
+          end $f$ $d5$;`,
+        `perform pg_temp.c1_paket('p1');`,
+        ...["1", "2"].flatMap((n) => [
+          paksa(`insert into public.misconception_taxonomy (code, institution_id, label, description, remediation)
+                   select ${kode} || '-${n === "1" ? "X" : "Y"}', ${G("inst")}, 'Pola uji', 'Pola yang diuji.', 'Ulangi bagian ini.'`),
+          paksa(`update public.item_options o set misconception_code = ${kode} || '-${n === "1" ? "X" : "Y"}' from public.items i, public.lessons l, public.modules m
+                   where o.item_id = i.id and l.id = i.lesson_id and m.id = l.module_id and m.course_id = ${G("p1")} and not o.is_correct and i.stem like 'Pertanyaan akhir nomor ${n}%'`),
+        ]),
+        `perform pg_temp.c1_beri('p1');`,
+        // m1 wrong on both, later right on both; m2 right on 1 and wrong on 2, later the reverse; m3 wrong, old release only
+        ...["m1", "m2", "m3"].flatMap((m) => [`perform pg_temp.c1_murid('${m}');`, `perform pg_temp.c1_duduk('${m}', ${G("p1_pre")}, true, true, 'lama_${m}');`]),
+        duduk("m1", "p1_post", [false, false], "a1"), duduk("m2", "p1_post", [true, false], "a2"), duduk("m3", "p1_post", [false, false], "a3"),
+        // one transaction stamps every sitting alike: the old release's are a day old
+        paksa(`update public.assessment_sessions set created_at = created_at - interval '1 day', finalized_at = finalized_at - interval '1 day' where class_node_id = ${G("kelas")}`),
+        resmi,
+        langkah("sebelum", null, daftar),
+        lakukan("guru", `select public.akhiri_penugasan(${G("p1_la")}, 'ENDED', 'Bab ini sudah selesai dibahas', true)`),
+        lakukan("admin", `select set_config('c1.k1', public.ajukan_koreksi_kunci(${item("p1", "Pertanyaan awal nomor 1")}, array['B'], '${ALASAN}') ->> 'koreksi', true)`),
+        lakukan("kadep", `select public.tegaskan_koreksi_kunci(${G("k1")})`),
+        `perform set_config('c1.r1', (select k.corrected_course_id::text from public.key_corrections k where k.id = ${G("k1")}), true);`,
+        `perform set_config('c1.r1_rel', (select k.corrected_release_id::text from public.key_corrections k where k.id = ${G("k1")}), true);`,
+        `perform pg_temp.c1_beri('r1');`,
+        ...izinkan("m1"), ...izinkan("m2"),
+        ...["m1", "m2"].map((m) => `perform pg_temp.c1_duduk('${m}', ${G("r1_pre")}, true, true, 'baru_${m}');`),
+        duduk("m1", "r1_post", [true, true], "b1"), duduk("m2", "r1_post", [false, true], "b2"),
+        resmi,
+        langkah("sesudah", null, daftar),
+        langkah("soal_lama", null, soalAkhir("p1")),
+        langkah("soal_baru", null, soalAkhir("r1")),
+      ];
+      const m = jalankan(c, repoRoot, L);
+      if (!m) return c.verdict("");
+      const harap = (k: string, h: string, apa: string) => c.expect(m[k] === h, `${apa}: answered ${m[k]}; expected ${h}`);
+      harap("sebelum", "ok:X:3|2|2 Y:3|3|3", "before the correction (sat | learners with the pattern | wrong answers): X from m1 and m3, Y from all three");
+      harap("sesudah", "ok:X:3|2|2 Y:3|1|1", "after: each learner's latest sitting of the chapter alone: X is m2 (right, then wrong) and m3 (old release only), Y is m3; m1 has left both");
+      harap("soal_lama", "ok:3,3", "the old release's questions keep every learner who answered them");
+      harap("soal_baru", "ok:2,2", "the corrected release's questions have their own");
+      return c.verdict("executes on a database, rolled back, by the product's own acts (chapter ended, key corrected by two people, the corrected release assigned, an extra attempt asked and approved): the class list counts each learner once per chapter, by the latest finished Mastery Check, wrong-then-right leaves it, right-then-wrong enters it, a learner who sat only the old release stays; the question statistics stay per learner and release");
+    },
+  },
 ];

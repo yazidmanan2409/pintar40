@@ -5,7 +5,12 @@
 --
 -- THE RULE, one place (service_results_in_force): per learner and release, the latest finished Mastery Check (POST_TEST,
 -- never ad hoc) with its result not superseded, as class comprehension already reads it; within it, per question, the
--- counted answer, as scoring chooses it (service_counted_answers).
+-- counted answer, as scoring chooses it (service_counted_answers). The question statistics read that: they speak of one
+-- question of one release.
+--
+-- The misunderstanding list speaks of a learner, so it reads per learner and CHAPTER (service_chapter_results_in_force):
+-- the latest of those across the releases of a chapter. A chapter is the course's line, kursus_akar (courses.
+-- supersedes_course_id), as a corrected release is built and as giving a release already reads it.
 --
 -- The list's population is the learners of the class with such a result, not only those with a wrong answer. A class
 -- with sitters and no pattern keeps one row with no code in the SCOPED view, which carries that count: the calculator
@@ -18,7 +23,8 @@
 insert into public.metric_catalogue (version, note)
 select 'MC-11',
        'MC-11. The misunderstanding list and the question statistics read the counted answers of the results in force: the '
-       'latest finished Mastery Check per learner and release. The list''s population is the learners who sat. DEFINITIONS, '
+       'latest finished Mastery Check per learner and release; the list takes the latest of them per learner and chapter. '
+       'The list''s population is the learners who sat. DEFINITIONS, '
        'TIERS, THRESHOLDS: MC-10''s. SOURCES: MC-10''s plus service_results_in_force'
  where not exists (select 1 from public.metric_catalogue where version = 'MC-11');
 
@@ -73,7 +79,8 @@ revoke all on function public.hanya_hasil_berlaku() from public, anon, authentic
 
 create view public.service_results_in_force as
   select distinct on (s.institution_id, s.person_id, s.plp_release_id)
-         s.id as session_id, s.institution_id, s.person_id, s.class_node_id, s.cohort_node_id
+         s.id as session_id, s.institution_id, s.person_id, s.class_node_id, s.cohort_node_id,
+         public.kursus_akar(pr.course_id) as bab, s.finalized_at, s.created_at
     from public.official_results x
     join public.official_sessions s on s.id = x.session_id
     join public.assessment_definitions d on d.id = s.assessment_definition_id
@@ -84,6 +91,13 @@ create view public.service_results_in_force as
      and not public.sesi_ditarik_dikecualikan(s.id)
    order by s.institution_id, s.person_id, s.plp_release_id, s.finalized_at desc nulls last, s.created_at desc, s.id desc;
 revoke all on public.service_results_in_force from public, anon, authenticated;
+
+create view public.service_chapter_results_in_force as
+  select distinct on (f.institution_id, f.person_id, f.bab)
+         f.session_id, f.institution_id, f.person_id, f.class_node_id, f.cohort_node_id
+    from public.service_results_in_force f
+   order by f.institution_id, f.person_id, f.bab, f.finalized_at desc nulls last, f.created_at desc, f.session_id desc;
+revoke all on public.service_chapter_results_in_force from public, anon, authenticated;
 
 create view public.service_counted_answers as
   select distinct on (r.presented_item_id) r.id as response_id, r.presented_item_id, r.session_id
@@ -149,7 +163,8 @@ create or replace view public.service_cohort_misconceptions as
              JOIN public.item_options o ON o.item_id = p.item_id AND (o.label = ANY (public.pilihan_dipilih(r.value))) AND (NOT COALESCE((o.label = ANY (kb.kunci)), o.is_correct))
              JOIN public.misconception_taxonomy mt ON mt.code = o.misconception_code AND mt.institution_id = o.institution_id
           WHERE o.misconception_code IS NOT NULL AND (NOT public.ditarik_dikecualikan(s.learning_assignment_id))
-            AND (NOT public.hanya_hasil_berlaku() OR r.id IN (SELECT c.response_id FROM public.service_counted_answers c))
+            AND (NOT public.hanya_hasil_berlaku() OR (r.id IN (SELECT c.response_id FROM public.service_counted_answers c)
+                  AND s.id IN (SELECT b.session_id FROM public.service_chapter_results_in_force b)))
         ), per_class AS (
          SELECT x_1.institution_id,
             x_1.class_node_id,
@@ -160,7 +175,7 @@ create or replace view public.service_cohort_misconceptions as
         ), duduk AS (
          -- the class's population: under MC-11 whoever sat; before it, whoever held a coded wrong answer
          SELECT f.institution_id, f.class_node_id, f.person_id
-           FROM public.service_results_in_force f
+           FROM public.service_chapter_results_in_force f
           WHERE public.hanya_hasil_berlaku()
          UNION
          SELECT x_1.institution_id, x_1.class_node_id, x_1.person_id
@@ -193,7 +208,7 @@ create or replace view public.scoped_service_cohort_misconceptions as
   WHERE public.row_in_metric_boundary(m.institution_id, COALESCE(m.class_node_id, m.cohort_node_id), NULL::uuid)
  UNION ALL
  SELECT f.institution_id, min(f.cohort_node_id::text)::uuid, f.class_node_id, NULL::text, NULL::text, NULL::text, 0, 0, (count(DISTINCT f.person_id))::integer
-   FROM public.service_results_in_force f
+   FROM public.service_chapter_results_in_force f
   WHERE public.hanya_hasil_berlaku()
     AND public.row_in_metric_boundary(f.institution_id, COALESCE(f.class_node_id, f.cohort_node_id), NULL::uuid)
     AND NOT EXISTS (SELECT 1 FROM public.service_cohort_misconceptions m
@@ -239,6 +254,7 @@ begin
   end if;
   if has_table_privilege('authenticated', 'public.service_counted_answers', 'select')
      or has_table_privilege('authenticated', 'public.service_results_in_force', 'select')
+     or has_table_privilege('authenticated', 'public.service_chapter_results_in_force', 'select')
      or has_table_privilege('anon', 'public.service_counted_answers', 'select')
      or has_function_privilege('authenticated', 'public.hanya_hasil_berlaku()', 'execute') then
     raise exception 'a helper of these figures is client-readable';
