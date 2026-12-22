@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | S3b @ 2ef249a7d | **NOT FINAL**: journeys red on one stale assertion (S21l); CI green on attempt 2; participant wording measured clean; test-only fix then CI and journeys again | [S3B-JOURNEYS-RED-2ef249a7.md](S3B-JOURNEYS-RED-2ef249a7.md) |
 | 2026-12-22 | «Mulai»: owner-accepted exception to the named refusal for 4.1 | Recorded in the unit spec with its exact cases; the three outside-check refusals are not covered by it | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
 | 2026-12-22 | «Mulai» unit spec, version 3 | Named only for what the learner's own reads show; one neutral answer otherwise; four cases that do not meet the plan's line, listed for the owner | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
 | 2026-12-22 | «Mulai» unit spec amended on the builder's challenge | Standalone screen: a reason is named only for the learner's own sitting (R-8); tests follow the redirect; one more stated limit | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
