@@ -122,15 +122,20 @@ export function ringkasJawaban(jawaban: BarisJawaban[], dihitung: BarisDihitung[
  */
 export function diterimaDariBacaan(
   r: RingkasanJawaban, seqHalaman: Record<string, number>, sejak: Record<string, number>, kini: Record<string, number>,
-): { diterima: Record<string, Answer>; seqs: Record<string, number>; id: Record<string, string> } {
+): { diterima: Record<string, Answer>; seqs: Record<string, number> } {
   const diterima: Record<string, Answer> = {};
   const seqs: Record<string, number> = {};
-  const id: Record<string, string> = {};
   for (const [item, t] of Object.entries(r.tertinggi)) {
     if ((kini[item] ?? 0) !== (sejak[item] ?? 0) || t.seq < (seqHalaman[item] ?? 0)) continue;
     seqs[item] = t.seq;
     if (r.diterima[item]) diterima[item] = r.diterima[item];
-    if (r.diterima[item] && r.id?.[item]) id[item] = r.id[item];
   }
-  return { diterima, seqs, id };
+  return { diterima, seqs };
+}
+
+/** The ids of the counted answers, for the questions a read was taken for (`seqs` of `diterimaDariBacaan`). */
+export function idTerbaca(r: RingkasanJawaban, seqs: Record<string, number>): Record<string, string> {
+  const id: Record<string, string> = {};
+  for (const item of Object.keys(seqs)) if (r.diterima[item] && r.id?.[item]) id[item] = r.id[item];
+  return id;
 }

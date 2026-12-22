@@ -32,7 +32,7 @@ import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { PaperEntry, AssistanceState, AssistanceLevel } from "@/lib/assessment-engine";
 import { TeksBaris } from "@/components/teks/Teks";
-import { belumDisimpan, diterimaDariBacaan, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type Pilihan, type RingkasanJawaban } from "@/lib/kumpulkan";
+import { belumDisimpan, diterimaDariBacaan, idTerbaca, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type Pilihan, type RingkasanJawaban } from "@/lib/kumpulkan";
 import { PERISTIWA_BERAKHIR, sesiSudahBerakhir, statusSesi } from "@/lib/sesi-berakhir";
 import { bacaDaftar, bacaTerkirim, catatTerkirim, kunciDiganti, kunciDitolak, tambahDaftar, tulisNilai } from "@/lib/peti";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
@@ -387,9 +387,9 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const bacaKe = useRef(0);
   const bacaDipakai = useRef(0);
   const samakan = useCallback((r: RingkasanJawaban, sejak: Record<string, number>) => {
-    const { diterima: baru, seqs, id } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);
+    const { diterima: baru, seqs } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);
     Object.assign(serverSeqs.current, seqs);
-    Object.assign(idDihitung.current, id);
+    Object.assign(idDihitung.current, idTerbaca(r, seqs));
     const lama = diterima.current;
     setDraft((d) => {
       const sisa = { ...d };
@@ -467,6 +467,19 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     setTerlambat((t) => (t.includes(item) ? t : [...t, item]));
   }, []);
 
+  // STORED AND NOT COUNTED, never shown as saved: too late (a line says so, once; a repeat says nothing more), or chosen
+  // over an answer that is no longer the counted one (silent where this page itself has chosen again since)
+  const tidakTercatat = useCallback((outcome: string, e: Entry): Delivery | null => {
+    const item = e.presentedItemId;
+    if (outcome === "RECORDED+retained_unscored") { simpanTerlambat(item, e.value); return "acked"; }
+    if (outcome.endsWith("+retained_unscored")) return "acked";
+    if (!outcome.endsWith("+superseded")) return null;
+    if (Math.max(issued.current[item] ?? 0, outboxMax(item)) > e.clientSeq) return "acked";
+    gantikan(e, serverSeqs.current[item]);
+    void selaraskan();
+    return "diganti";
+  }, [gantikan, outboxMax, selaraskan, simpanTerlambat]);
+
   /*
    * ONE DELIVERY, CLASSIFIED BY THE SERVER'S CODE (R1). Only an acknowledgement
    * or a terminal refusal removes an entry:
@@ -517,16 +530,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         catatTerkirim(sessionId, item, cur.clientSeq);
         ackKe.current[item] = (ackKe.current[item] ?? 0) + 1;
         serverSeqs.current[item] = Math.max(serverSeqs.current[item] ?? 0, cur.clientSeq);
-        if (r.outcome === "RECORDED+retained_unscored") { simpanTerlambat(item, cur.value); return "acked"; }
-        // a repeat of an answer stored too late says nothing more
-        if (r.outcome.endsWith("+retained_unscored")) return "acked";
-        // kept and not counted: never shown as saved. Silent where this page itself has chosen again since
-        if (r.outcome.endsWith("+superseded")) {
-          if (Math.max(issued.current[item] ?? 0, outboxMax(item)) > cur.clientSeq) return "acked";
-          gantikan(cur, serverSeqs.current[item]);
-          void selaraskan();
-          return "diganti";
-        }
+        const tidak = tidakTercatat(r.outcome, cur);
+        if (tidak) return tidak;
         if (r.id) idDihitung.current[item] = r.id;
         // shown as the learner's answer only if nothing newer was taken since
         if (cur.clientSeq >= Math.max(issued.current[item] ?? 0, outboxMax(item))) {
@@ -573,7 +578,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return "pending";
     }
     return "pending";
-  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, selaraskan, sessionId, simpanTerlambat]);
+  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, sessionId, tidakTercatat]);
 
   /** Every entry still held, oldest first per item. Stops at the first lost request. */
   const flush = useCallback(async (): Promise<Delivery | "clear"> => {
