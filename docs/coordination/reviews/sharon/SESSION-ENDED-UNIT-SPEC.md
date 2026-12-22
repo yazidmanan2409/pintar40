@@ -76,3 +76,12 @@ Every journey compares what the screen says with `public.responses`.
 9. Z-UX walks: own device, class card, SD, ID and EN, at phone width.
 
 **Limit, to be stated:** the teacher is told nothing; the server never learns of answers that stayed on a device.
+
+## 7. State list and two rulings (22 December, on the Chief Architect's note)
+
+The state list is Z-UX's per-answer table: `claude/audit-79-world` @ `311f9ccea`, `audit/79/tangkapan/0e62d00b/c4g-per-jawaban/README.md`. Saved before: kept, nothing said. Taken after: the panel's {n}, then §5a. Chosen only: the panel's {m}.
+
+- **Home after time-up.** The §5a line shows with «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.»; that sentence stays.
+- **Chosen, not taken.** The {m} line, only when {m} > 0, rather than a standing sentence about «Simpan jawaban ini»: Pemetaan Awal has no such button, and a count says what was actually lost. Daisy may name the button in the line.
+
+The button, the question list and the teacher's screens stay as they are.
