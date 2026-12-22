@@ -993,6 +993,29 @@ await step("SESI-J6", "two tabs: a choice on a tab that has not seen the newer a
   await d.context.close();
 });
 
+await step("SESI-J7", "a reload between choosing and sending: the held choice and a second one chosen after the reload are both sent, and the second counts", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d = await masuk(browser, MURID);
+  await bukaPemain(d.page, q);
+  await putus(d.page);
+  await simpan(d.page, 0);
+  await d.page.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
+  harus(rec, (await tertahan(d.page)) === 1 && baris(q, MURID.email) === "", "the first choice is held, no row");
+  await d.page.reload({ waitUntil: "networkidle" });   // pages load; only what writes still fails
+  await adaSoal(d.page);
+  await simpan(d.page, 1);
+  await d.page.waitForTimeout(1500);
+  harus(rec, baris(q, MURID.email) === "", "the second choice is held too");
+  await sambung(d.page);
+  harus(rec, await tersimpanTampil(d.page), "once connected, it shows as saved");
+  await d.page.waitForTimeout(1500);
+  const huruf = (await terpilih(d.page));
+  harus(rec, huruf === 1 && (await tertahan(d.page)) === 0, "the second choice is the one shown, nothing left held");
+  harus(rec, /(^| )1:2:[A-Z]:f/.test(baris(q, MURID.email)) && (await d.page.locator("[data-diganti]").count()) === 0, `the second choice counts, with no «later answer» notice (${baris(q, MURID.email)})`);
+  await d.context.close();
+});
+
 await step("SESI-J3", "the session ended under the open page (class card): the page says so with the count, shows no question, and takes nothing", async (rec) => {
   const q = ujiCepatBaru();
   if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
