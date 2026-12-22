@@ -25,3 +25,13 @@ No new heading addresses anybody or holds «murid», «guru» or «kelas», so e
 
 ## 4. Not in this unit: goes to S4 (owner: Daisy)
 On a primary-school learner's refusal page the heading can say «Gurumu…» while the second line says «guru Anda» (K1 rule 1). See `S4-KATA-CATATAN.md`.
+
+## 5. PROPOSED (22 Dec, waits for Sharon's next spec version): the one neutral answer for a reader who may not be told why
+The coordinator's question, after the builder found that some reasons would tell a stranger the assessment exists.
+
+- **Text of `mulai.tolak.lain` changes** (one text for every register, no SD row): ID «Tidak ada asesmen yang dapat dimulai di sini.» | EN «There is no assessment to start here.» The agreed text said «sekarang» (a later start is not true for a withdrawn, ended or unknown assessment) and «Asesmen ini» (asserts there is one).
+- **Way back:** «Kembali ke Belajar» (`tolak.kembali`, `/belajar`) for every reader, never a chapter route.
+- **No second line for anyone** on the neutral answer: it is then identical for every reader and every assessment.
+- **Named headings:** `tolak.arti` is not drawn for a participant (`tolak.arti` itself unchanged; its participant wording stays post-4.1). The participant switch may follow the assessment's class only where the reader is already entitled to the named reason, never on the neutral answer.
+
+`alat/armulai-harapan.json` keeps the agreed text until the spec takes the change.
