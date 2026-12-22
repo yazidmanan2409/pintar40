@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | «Mulai» unit spec amended on the builder's challenge | Standalone screen: a reason is named only for the learner's own sitting (R-8); tests follow the redirect; one more stated limit | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
 | 2026-12-22 | S3b delta read @ 2ef249a7d | **No BLOCKER**, test only; A2B-SP2 mechanism proven locally; FINAL needs CI and journeys on this sha | [S3B-DELTA-READ-2ef249a7.md](S3B-DELTA-READ-2ef249a7.md) |
 | 2026-12-22 | A2B-SP2: likely cause, challenged | The theory holds by reading; **the S3b fixture's leftover survives even a passing run**, so the fix is in `adhocSql`; still unresolved until shown | [A2B-SP2-CAUSE-CHALLENGE.md](A2B-SP2-CAUSE-CHALLENGE.md) |
 | 2026-12-22 | S3b CI red at d08ea53a2 | **BLOCKER**: a debug write to a machine's path left in S3B-U12 (my miss; my «no BLOCKER» withdrawn); A2B-SP2 500 unexplained, a test-only capture proposed | [S3B-CI-RED-d08ea53a.md](S3B-CI-RED-d08ea53a.md) |

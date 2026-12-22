@@ -23,7 +23,10 @@ The screens that draw «Mulai» already have nothing to draw when `may_start_ass
 1. **`mulaiAsesmen`** (`src/app/belajar/actions.ts`): after the existing handling, on code `P0001` only, ask `engine.mayStart`. If it answers `ok:false`, `redirect(kembali)`. Otherwise (ok, or the read fails) `throw e` as today.
 2. **One mapping**, reason → message key, in one shared file. Anything not listed gives no name.
 3. **`PermukaanAsesmen`**, where `!orientasi`: keep `tidakDihitung`'s message first; else the mapped key; else the existing default.
-4. **Standalone start screen** (`belajar/asesmen/[penugasan]`), where it now calls `notFound()`: ask `mayStart`; if it is `ok` or `UNKNOWN_ASSIGNMENT`, `notFound()` as today; otherwise the same refusal screen. Without this the redirect lands on «not found».
+4. ~~**Standalone start screen** (`belajar/asesmen/[penugasan]`), where it now calls `notFound()`: ask `mayStart`; if it is `ok` or `UNKNOWN_ASSIGNMENT`, `notFound()` as today; otherwise the same refusal screen. Without this the redirect lands on «not found».~~
+4. **Standalone start screen** (amended 22 Dec after the builder's challenge; R-8, «not yours» reads as «does not exist»):
+   - the learner has **a sitting of their own** on this assignment (checked by their own person, never by what row security shows a staff reader): name the reason as above;
+   - otherwise **never a named reason**. After a refused press (`mulaiAsesmen` adds the fixed `?mulai=ditolak` to this screen's address; it carries nothing) show the default line, the same whatever the id is. A direct visit stays «not found», as today.
 
 The refusal screen is the existing `HalamanPenolakan`: the line, «tolak.arti», the way back.
 
@@ -47,6 +50,8 @@ Where a page's own wrapper draws or redirects before `PermukaanAsesmen` (for exa
 **Words agreed (21 Dec, with Daisy):** `docs/coordination/ux/completion-4.1/ARMULAI-KATA.md` @ 94441d335, with one change: `mulai.tolak.kesempatan_habis` for **every** assessment. The mode is not known where the refusal is said (the standalone screen passes `PENGUASAAN` for a quick assessment), and «belum dapat dikerjakan lagi» hints at a further attempt a participant is not promised.
 
 ## Stated limit (not in this unit)
+**Added 22 Dec:** on the standalone screen, a learner with no sitting of their own gets the default line, **not the reason by name**. Naming it needs a database read that answers only for the learner's own assignments, which is a migration. **LATER**; owner: the Chief Architect to place. The PR and closure record say this too.
+
 Some refusals are not `may_start_assessment`'s: a quick assessment whose material was withdrawn or is no longer shared, exposed content (PR050), a session that is not the controlling one (PR170). They stay on the error page with its reference code. The first is one the database offers and then refuses; closing it belongs in `may_start_assessment`, which is a migration and changes when «Mulai» is offered. **LATER**, size S, post-4.1 list, one line; owner: the Chief Architect to place.
 
 **Placed by the Chief Architect (21 Dec 23:10Z): LATER, size S.** It stays part of the same criterion, so **the unit's PR and the closure record say plainly that the breach is closed for every reason `may_start_assessment` gives, and NOT for the three refusals it does not give** (withdrawn or unshared material in a quick assessment, exposed content, a non-controlling session). The intermittent A2B-SP2 failure is not explained or closed by this unit.
@@ -55,6 +60,16 @@ Some refusals are not `may_start_assessment`'s: a quick assessment whose materia
 No migration. No other button. No change to when «Mulai» is offered. No change to `pesanTertutup`.
 
 ## Tests, red first
+**Amended 22 Dec (builder's challenge):**
+- Every case **follows the redirect** and asserts on what the page says; a redirect alone proves nothing.
+- A named line is asserted where the product can produce that refusal on that route. Where the route redirects or drops the assignment first (for example an unfinished Pemetaan Awal, a used attempt, a learner no longer assigned), the case asserts what the learner reads and the PR says which rows have no named line there.
+- Standalone address, with and without the flag: an id of another school, one of the learner's school but not their class, and an id that does not exist **answer identically** (open and closed).
+- One refused press **with JavaScript**, as a journeys step.
+- A participant reads `tolak.arti_peserta` and a primary-school learner the SD row under the new line.
+- The unknown-reason case pins the original function by the md5 of `pg_get_functiondef` from a freshly migrated database.
+- «Other failures still throw»: the builder picks a real refusal outside `may_start_assessment` that a product route can produce, and names it (the bank case may have none). If it is one of the stated limits, the case says it records today's behaviour.
+- The new branch goes after the `PESAN_LULUS` line.
+
 Each case: draw the page, change the state, press the drawn form through the real route without script (as A2B-SP2 does), then assert: no 500, the expected line, **no new session row**.
 - One press per named row: not open (both the Pemetaan route and the standalone screen), withdrawn, attempt limit, Pemetaan Awal not finished, no longer assigned.
 - ~~PERSON_SUSPENDED: no 500, and nothing on the screen names suspension or closure (whatever the auth layer draws first).~~
