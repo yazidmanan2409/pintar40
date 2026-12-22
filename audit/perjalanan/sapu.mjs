@@ -147,7 +147,7 @@ const P = {
   "w18.guru": { peran: "Guru" }, "sd.guru4a": { peran: "Guru" }, "mulai.guru": { peran: "Guru" }, "j2.guru": { peran: "Guru" }, "s3b.guru": { peran: "Guru", siapa: EMAIL("siklus-guru@synthetic.pintar.test", "Sintetis-SiklusGuru-11!") }, "w14.guru": { peran: "Guru" },
   "w18.kaprodi": { peran: "Kadep/Dekan" }, "w18.dekan": { peran: "Kadep/Dekan" }, "smp.kepala": { peran: "Kadep/Dekan" }, "w14.kaprodi": { peran: "Kadep/Dekan" },
   "smp.admin": { peran: "AS" }, "w14.admin": { peran: "AS" }, "w16a.admin": { peran: "AS" }, "s3b.admin": { peran: "AS", siapa: EMAIL("siklus-admin@synthetic.pintar.test", "Sintetis-SiklusAdmin-33!") },
-  "pintar.admin1": { peran: "AP" },
+  "pintar.admin1": { peran: "AP" }, "ds.a.admin": { peran: "AS" },
 };
 const DILEWATI = /^\/(keluar|api\/|_next\/)|\.(png|jpe?g|svg|woff2?|css|js|pdf|csv|xlsx?)$/i;
 const diukur = new Map(); // "role|pattern" -> times measured, carried across runs in the same folder
@@ -166,6 +166,69 @@ async function masuk(page, who, ukur) {
   await page.waitForURL((u) => u.pathname !== "/perangkat", { timeout: 30000 }); await tenang(page);
 }
 
+// A4: Tab through the page and ask of each stop whether a ring is drawn, and whether a clipping box cuts it
+const CINCIN = () => {
+  const e = document.activeElement; if (!e || e === document.body) return null;
+  const gaya = (x) => getComputedStyle(x);
+  const ada = (x) => { const g = gaya(x); return (g.outlineStyle !== "none" && parseFloat(g.outlineWidth) > 0) || g.boxShadow !== "none"; };
+  let punya = ada(e) ? e : null; for (let p = e.parentElement, i = 0; !punya && p && i < 3; p = p.parentElement, i++) if (ada(p) && p.matches(":focus-within")) punya = p;
+  const nama = `${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.split(" ")[0] : ""} «${(e.getAttribute("aria-label") || e.innerText || e.getAttribute("name") || "").replace(/\s+/g, " ").trim().slice(0, 40)}»`;
+  if (!punya) return { nama, cincin: "none" };
+  const g = gaya(punya); const lebih = g.outlineStyle !== "none" ? Math.max(0, parseFloat(g.outlineWidth) + parseFloat(g.outlineOffset)) : 0;
+  const r = punya.getBoundingClientRect(); let potong = null;
+  for (let p = punya.parentElement; p && p !== document.body; p = p.parentElement) {
+    const pg = gaya(p); if (!/(hidden|auto|scroll|clip)/.test(pg.overflowX + pg.overflowY)) continue;
+    const q = p.getBoundingClientRect();
+    const luar = Math.max(q.left - (r.left - lebih), (r.right + lebih) - q.right, q.top - (r.top - lebih), (r.bottom + lebih) - q.bottom);
+    if (luar > 1) { potong = `${Math.round(luar)}px by ${p.tagName.toLowerCase()}.${String(p.className).split(" ")[0]}`; break; }
+  }
+  return potong ? { nama, cincin: "clipped", potong } : { nama, cincin: "ok" };
+};
+// C3 and C10 from the page as drawn
+const RUPA = () => {
+  const nilai = (c) => { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,\/]+/).map(Number); return { r, g, b, a }; };
+  const terang = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const banding = (a, b) => { const x = terang(a), y = terang(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const latar = (e) => { for (let p = e.parentElement; p; p = p.parentElement) { const c = nilai(getComputedStyle(p).backgroundColor); if (c && c.a > 0.5) return c; } return { r: 255, g: 255, b: 255 }; };
+  const tautan = [...document.querySelectorAll("main p a[href], main li a[href], main dd a[href]")].filter((a) => {
+    const p = a.closest("p, li, dd"); if (!p || a.offsetParent === null) return false;
+    const lain = p.innerText.replace(a.innerText, "").trim(); if (lain.length < 12 || getComputedStyle(a).display !== "inline") return false;
+    return getComputedStyle(a).textDecorationLine === "none";
+  }).map((a) => a.innerText.trim().slice(0, 40));
+  const tanda = {};
+  for (const e of document.querySelectorAll("main *")) {
+    const r = e.getBoundingClientRect(); if (!r.width || !r.height || e.innerText?.trim()) continue;
+    if (!((r.width <= 20 && r.height <= 20 && r.width >= 6 && r.height >= 6) || (r.height <= 12 && r.height >= 3 && r.width > 20))) continue;
+    const g = getComputedStyle(e); if (e.tagName === "HR" || e.tagName === "INPUT") continue;
+    const bg = latar(e); const isi = nilai(g.backgroundColor); const garis = parseFloat(g.borderTopWidth) > 0 ? nilai(g.borderTopColor) : null; const bayang = nilai(g.boxShadow);
+    const calon = [isi, garis, bayang].filter((c) => c && c.a > 0.5); if (!calon.length) continue;
+    const terbaik = Math.max(...calon.map((c) => banding(c, bg)));
+    if (terbaik < 3) { const k = `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`; tanda[k] = { n: (tanda[k]?.n ?? 0) + 1, banding: Math.round(terbaik * 100) / 100, w: Math.round(r.width), h: Math.round(r.height) }; }
+  }
+  return { tautan, tanda };
+};
+async function cek(page) {
+  const hasil = {};
+  for (const w of [1280, 390]) {
+    await page.setViewportSize({ width: w, height: w > 700 ? 900 : 800 }); await page.waitForTimeout(300);
+    await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); });
+    const buruk = []; const sudah = new Set();
+    for (let i = 0; i < 70; i++) {
+      await page.keyboard.press("Tab"); const c = await page.evaluate(CINCIN); if (!c) continue;
+      if (sudah.has(c.nama) && i > 40) break; sudah.add(c.nama);
+      if (c.cincin !== "ok" && !buruk.some((b) => b.nama === c.nama && b.cincin === c.cincin)) buruk.push(c);
+    }
+    hasil[w] = { cincin: buruk.slice(0, 12), ...(await page.evaluate(RUPA)) };
+  }
+  const s = await page.context().newCDPSession(page);
+  const semua = (await s.send("Accessibility.getFullAXTree")).nodes.filter((n) => !n.ignored); await s.detach();
+  const hiasan = /[›‹»«▸▶▾▼•●○◆■✓✔✕→←↗]/;
+  hasil.hiasan = [...new Set(semua.filter((n) => /StaticText|link|button|image|img|generic|paragraph/.test(n.role?.value ?? "") && n.name?.value && hiasan.test(n.name.value.replace(/«[^»]*»/g, ""))).map((n) => `${n.role.value}: ${n.name.value.slice(0, 50)}`))].slice(0, 12);
+  hasil.tanpaNama = semua.filter((n) => /^(image|img|progressbar|meter)$/.test(n.role?.value ?? "") && !n.name?.value).map((n) => n.role.value);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  return hasil;
+}
+
 // A full-page screenshot switches the emulated forced colours off in Chromium: make the window as tall as the page instead
 async function paksa(page, nama) {
   await page.setViewportSize({ width: 1280, height: await page.evaluate(() => Math.max(900, document.documentElement.scrollHeight)) });
@@ -180,6 +243,8 @@ async function ukurHalaman(page, ctx, key, path, penuh) {
   const h = { persona: key, peran: P[key].peran, pola: pl, baris, diminta: path, url: new URL(page.url()).pathname + new URL(page.url()).search, lang: await page.evaluate(() => document.documentElement.lang),
     h1: (await page.locator("h1").first().innerText({ timeout: 2000 }).catch(() => "")).replace(/\s+/g, " "), layar: nama, lebar: {} };
   const url = page.url();
+  // AUDIT_SAPU_CEK=1: lines A4, A11, C3, C10 at 1280 and 390
+  if (process.env.AUDIT_SAPU_CEK === "1") { h.cek = await cek(page); catat(h); return; }
   // AUDIT_SAPU_PAKSA=1: forced colours alone, at 1280
   if (process.env.AUDIT_SAPU_PAKSA === "1") { await paksa(page, nama); catat(h); return; }
   // AUDIT_SAPU_RINGAN=1: the two text checks alone, at 1280, no captures
@@ -220,7 +285,9 @@ for (const key of pilihan) {
   try {
     const who = persona.siapa ?? (key === "publik" ? null : orang(key));
     if (who) await masuk(page, who, async () => { if (!diukur.has(`${persona.peran}|/perangkat`)) { await ukurHalaman(page, ctx, key, "/perangkat", false); diukur.set(`${persona.peran}|/perangkat`, 2); } });
-    const antre = [...(persona.awal ?? []), ...(who ? [new URL(page.url()).pathname, "/", "/akun", "/lapor/saya"] : [])];
+    // AUDIT_KONTEKS=<words>: choose that working context first. AUDIT_AWAL="/a /b": measure exactly these, follow no link
+    if (who && process.env.AUDIT_KONTEKS) { const k = page.locator("[data-konteks]").filter({ hasText: new RegExp(process.env.AUDIT_KONTEKS) }).first(); if (await k.count()) { await k.click(); await tenang(page); } }
+    const antre = process.env.AUDIT_AWAL ? process.env.AUDIT_AWAL.split(" ") : [...(persona.awal ?? []), ...(who ? [new URL(page.url()).pathname, "/", "/akun", "/lapor/saya"] : [])];
     const dilihat = new Set(); const polaPersona = new Map(); let n = 0;
     while (antre.length && n < 45) {
       const path = antre.shift(); const kunci = path.split("#")[0];
@@ -231,7 +298,7 @@ for (const key of pilihan) {
         await page.goto(APP + path, { waitUntil: "domcontentloaded" }); await tenang(page);
         const tiba = new URL(page.url());
         const links = await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => new URL(a.href, location.href)).filter((u) => u.origin === location.origin || u.hostname === "localhost").map((u) => u.pathname + u.search));
-        if (key !== "publik") antre.push(...links);
+        if (key !== "publik" && !process.env.AUDIT_AWAL) antre.push(...links);
         const pt = pola(tiba.pathname).pola;
         polaPersona.set(p, (polaPersona.get(p) ?? 0) + 1);
         const sudah = diukur.get(`${persona.peran}|${pt}`) ?? 0;

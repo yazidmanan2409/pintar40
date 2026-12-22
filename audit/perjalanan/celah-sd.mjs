@@ -84,6 +84,15 @@ if (bab) {
   const m = p.getByRole("button", { name: /^Mulai/ }).first();
   if (await m.isVisible().catch(() => false)) {
     await m.click(); await p.locator("button.pin-op").first().waitFor({ timeout: 60000 }); await tenang(p); await catat("sd-14-uji-soal", p);
+    if (process.env.CELAH_UJI_JAWAB === "1") {   // line B15 and C5 on the result: every question answered and handed in
+      for (let i = 0; i < 8; i++) {
+        await p.locator("button.pin-op").first().click(); await p.getByRole("button", { name: /^Simpan jawaban ini/ }).first().click(); await tenang(p); await p.waitForTimeout(1200);
+        const n = p.getByRole("button", { name: /^Berikutnya/ }).filter({ visible: true }).first(); if (!(await n.isVisible().catch(() => false)) || !(await n.isEnabled())) break; await n.click(); await tenang(p);
+      }
+      await p.getByRole("button", { name: /^Kumpulkan/ }).filter({ visible: true }).first().click(); await p.waitForTimeout(800);
+      await p.getByRole("button", { name: /^Kumpulkan/ }).filter({ visible: true }).last().click(); await tenang(p); await p.waitForTimeout(3000);
+      await catat("sd-16-hasil-uji", p); await p.context().close(); await browser.close(); process.exit(0);
+    }
     const nav = () => p.getByRole("button", { name: /^(Berikutnya|Soal berikutnya)/ }).filter({ visible: true }).first();
     for (let i = 0; i < 8 && await nav().isVisible().catch(() => false) && await nav().isEnabled(); i++) { await nav().click(); await tenang(p); }
     const selesai = p.getByRole("button", { name: /^(Selesaikan|Kumpulkan|Tinjau|Akhiri)/ }).filter({ visible: true }).first();
