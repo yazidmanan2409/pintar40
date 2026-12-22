@@ -1,0 +1,652 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T05:39:51.904Z",
+  "langkah": [
+    {
+      "id": "LED-JUDUL-smp.guru8a",
+      "judul": "smp.guru8a: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/mengajar",
+            "url": "/mengajar",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Good afternoon, Dimas Saputra",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Classes in your teaching scope",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Currently open",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "One thing worth doing first",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 1,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>",
+            "url": "/mengajar/d93e5aff-dd9f-4d33-9308-271fd12141e6",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "8A",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Open in this class right now",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Material for this class",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Students",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/bukti",
+            "url": "/mengajar/d93e5aff-dd9f-4d33-9308-271fd12141e6/bukti",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "What can be concluded so far",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Where things stand today",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Conclusions",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/langkah",
+            "url": "/mengajar/d93e5aff-dd9f-4d33-9308-271fd12141e6/langkah",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "What you can do now",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/siapkan",
+            "url": "/mengajar/d93e5aff-dd9f-4d33-9308-271fd12141e6/siapkan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Choose the material to make available",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/umpan-balik",
+            "url": "/mengajar/d93e5aff-dd9f-4d33-9308-271fd12141e6/umpan-balik",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "This page does not exist",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/studio",
+            "url": "/studio",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Studio",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Learning Package",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/akun",
+            "url": "/akun",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "My account",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "PINTAR Card",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Profile photo",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "This computer",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Leaving PINTAR",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Sign out of every device",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/lapor",
+            "url": "/lapor",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Report a problem",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:39:58.832Z",
+      "url": "/lapor",
+      "ms": 21567
+    },
+    {
+      "id": "LED-JUDUL-smp.admin",
+      "judul": "smp.admin: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-smp.admin-1",
+        "02-led-smp.admin-3"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/konfigurasi",
+            "url": "/konfigurasi",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Configuration",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Waiting for you",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "School setup",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "School and school year",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Students",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Staff and access",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Reports and templates",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Support",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/staf",
+            "url": "/konfigurasi/staf",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "This staff record cannot be opened. It may no longer exist, ",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/sertifikat",
+            "url": "/konfigurasi/sertifikat",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "School certificates",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/kesempatan",
+            "url": "/konfigurasi/kesempatan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Requests for an extra attempt",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Requests for an extra attempt",
+                "baris": 1,
+                "pecah": [],
+                "lebih": true
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/rollover",
+            "url": "/konfigurasi/rollover",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Promotion and graduation",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/transfers",
+            "url": "/konfigurasi/transfers",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Student transfers",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Request a transfer to another school",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/pendataan",
+            "url": "/pendataan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Adding people",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "School code",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Earlier intakes",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "The list of people",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/aktivasi",
+            "url": "/aktivasi",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Activate accounts",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Lost or damaged card",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "A student who becomes staff",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:40:24.584Z",
+      "url": "/konfigurasi/kesempatan",
+      "ms": 23364
+    },
+    {
+      "id": "LED-JUDUL-w18.dekan",
+      "judul": "w18.dekan: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-led-w18.dekan-2"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/pimpinan",
+            "url": "/pimpinan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "What is waiting for you",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Decisions",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "What the evidence supports",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Section CMastery by topic",
+                "baris": 3,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Class by class",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Evidence readiness",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Worth knowing",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/dekan/ringkasan",
+            "url": "/dekan/ringkasan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "School Summary",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/pimpinan/<id>",
+            "url": "/pimpinan/3607e6fb-4ebb-4408-a71d-4bcd84a5772c",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "PINTAR Bootstrap (OFFICIAL evidence — development and CI onl",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "What the evidence supports",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Evidence readiness",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Students here",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "The part of the school you lead",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:40:51.457Z",
+      "url": "/pimpinan/3607e6fb-4ebb-4408-a71d-4bcd84a5772c",
+      "ms": 11139
+    }
+  ],
+  "selesai": "2026-12-22T05:41:02.596Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,164 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T06:03:33.393Z",
+  "langkah": [
+    {
+      "id": "LED-JUDUL-w18.guru",
+      "judul": "w18.guru: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-remah-0",
+        "02-led-remah-1",
+        "03-led-remah-2",
+        "04-led-remah-3",
+        "05-led-w18.guru-0"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/mengajar",
+            "url": "/mengajar",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Good afternoon, Ani Susilowati",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "The school's published material is not yet available to 8P (",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Classes in your teaching scope",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Currently open",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "One thing worth doing first",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 1,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>",
+            "url": "/mengajar/a58e607c-bca5-4452-946c-2124b199bef4",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "8P (dunia)",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Open in this class right now",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Material for this class",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Students",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/bukti",
+            "url": "/mengajar/a58e607c-bca5-4452-946c-2124b199bef4/bukti",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "What can be concluded so far",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Where things stand today",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Conclusions",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/langkah",
+            "url": "/mengajar/a58e607c-bca5-4452-946c-2124b199bef4/langkah",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "What you can do now",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:03:40.905Z",
+      "url": "/mengajar",
+      "ms": 22311
+    }
+  ],
+  "selesai": "2026-12-22T06:04:03.216Z",
+  "sampai_akhir": true
+}

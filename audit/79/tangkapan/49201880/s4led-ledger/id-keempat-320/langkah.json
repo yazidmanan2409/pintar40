@@ -1,0 +1,272 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T06:06:46.691Z",
+  "langkah": [
+    {
+      "id": "LED-JUDUL-w5.murid",
+      "judul": "w5.murid: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-320-w5.murid-0",
+        "02-led-320-w5.murid-1",
+        "03-led-320-w5.murid-2",
+        "04-led-320-w5.murid-3",
+        "05-led-320-w5.murid-4"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/belajar",
+            "url": "/belajar",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Halo, Rizky",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Selesai · Lulus",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Pembelajaran Anda",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Hasil belajar",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Mulai dari daftar ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/akun",
+            "url": "/akun",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Akun saya",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Komputer ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Meninggalkan PINTAR",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Keluar dari semua perangkat",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/lapor",
+            "url": "/lapor",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Laporkan masalah",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/belajar/<id>",
+            "url": "/belajar/98c041b0-b68f-4dd5-93aa-15c3a5eb0d9d",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Persamaan Linear Satu Variabel",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Selesai",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Peta bacaan Anda",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Pelajaran",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/belajar/<id>/hasil",
+            "url": "/belajar/98c041b0-b68f-4dd5-93aa-15c3a5eb0d9d/hasil",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Hasil",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Saran dari Uji Penguasaan, Kesempatan ke-1",
+                "baris": 3,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:06:54.977Z",
+      "url": "/belajar/98c041b0-b68f-4dd5-93aa-15c3a5eb0d9d/hasil",
+      "ms": 24179
+    },
+    {
+      "id": "LED-JUDUL-sd.admin",
+      "judul": "sd.admin: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-led-320-sd.admin-0",
+        "07-led-320-sd.admin-1"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/konfigurasi/roles",
+            "url": "/konfigurasi/roles",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Peran & akses",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Berikan peran",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/staf?orang=<id>",
+            "url": "/konfigurasi/staf",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Nur Aini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Peran sekarang",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Ubah peran & tanggung jawab",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Akhiri tugas di sekolah ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:07:22.892Z",
+      "url": "/konfigurasi/staf",
+      "ms": 11674
+    }
+  ],
+  "selesai": "2026-12-22T06:07:34.566Z",
+  "sampai_akhir": true
+}

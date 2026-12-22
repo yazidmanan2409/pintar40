@@ -1,0 +1,164 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T06:01:57.778Z",
+  "langkah": [
+    {
+      "id": "LED-JUDUL-w18.guru",
+      "judul": "w18.guru: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-remah-0",
+        "02-led-remah-1",
+        "03-led-remah-2",
+        "04-led-remah-3",
+        "05-led-w18.guru-0"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/mengajar",
+            "url": "/mengajar",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Selamat siang, Ani Susilowati",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Materi yang diterbitkan sekolah belum disediakan untuk 8P (d",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kelas dalam lingkup mengajar Anda",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Sedang berjalan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Satu hal yang layak dikerjakan dulu",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 1,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>",
+            "url": "/mengajar/ae97b235-67d8-4a94-8067-4490c80a94ce",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "8P (dunia)",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Yang sedang berjalan di kelas ini",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Materi untuk kelas ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Murid",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/bukti",
+            "url": "/mengajar/ae97b235-67d8-4a94-8067-4490c80a94ce/bukti",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Apa yang sudah bisa disimpulkan",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Keadaan hari ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kesimpulan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/langkah",
+            "url": "/mengajar/ae97b235-67d8-4a94-8067-4490c80a94ce/langkah",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Yang bisa Anda lakukan sekarang",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:02:05.716Z",
+      "url": "/mengajar",
+      "ms": 22638
+    }
+  ],
+  "selesai": "2026-12-22T06:02:28.354Z",
+  "sampai_akhir": true
+}

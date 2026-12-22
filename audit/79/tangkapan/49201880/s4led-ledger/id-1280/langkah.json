@@ -1,0 +1,253 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T05:28:52.465Z",
+  "langkah": [
+    {
+      "id": "LED-DEKAN",
+      "judul": "Kepala sekolah: /pimpinan, the school pages and the summary (L-97, L-98, L-138, L-139)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-dekan-pimpinan",
+        "02-led-dekan-simpul0",
+        "03-led-dekan-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "url": "/pimpinan",
+            "h1": "Apa yang menunggu Anda",
+            "strip": [
+              "um dapat disimpulkan. 9A (dunia) Belum dapat disimpulkan. Menjelaskan fungsi lambung. — — — 60% selesai 22 Des 2026 80% selesai 22 Des 2026 — — Menjela",
+              "i 22 Des 2026 80% selesai 22 Des 2026 — — Menjelaskan tempat penyerapan sari makanan. — — — 60% selesai 22 Des 2026 20% selesai 22 Des 2026 — — Menyebu",
+              "selesai 22 Des 2026 20% selesai 22 Des 2026 — — Menyebutkan organ pertama pencernaan. — — — 80% selesai 22 Des 2026 100% selesai 22 Des 2026 — — Gaya M",
+              "22 Des 2026 100% selesai 22 Des 2026 — — Gaya Menjelaskan pengertian dan satuan gaya. — — — 100% selesai 22 Des 2026 100% selesai 22 Des 2026 — — Belum"
+            ],
+            "legenda": [
+              "s yang dapat dibaca di sini, jadi tabel ini tidak menandai angka di bawah target. Tanda — berarti data belum cukup. BAGIAN D D Per kelas Angka kelas dihitung",
+              "apat dibaca di sini, jadi tabel ini tidak menandai angka di bawah target. Tanda — berarti data belum cukup. BAGIAN D D Per kelas Angka kelas dihitung untuk tiap kelas"
+            ],
+            "sepuluh": [
+              "en di sekolah ini. dari 14 Capaian kompetensi Menyebutkan organ pertama pencernaan. 90% · 10 murid Menjelaskan fungsi lambung. 70% · 10 murid Menjelaskan temp",
+              "si Menyebutkan organ pertama pencernaan. 90% · 10 murid Menjelaskan fungsi lambung. 70% · 10 murid Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid ",
+              "jelaskan fungsi lambung. 70% · 10 murid Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid Mengenali persamaan linear satu variabel. Belum dapat disim",
+              "i soal cerita. Belum dapat disimpulkan. Rata-rata penguasaan pada tiap ranah yang diukur. dari 10 Angka tidak ditampilkan di sini agar hasil bagian yang lebi"
+            ],
+            "tertahan": [
+              " Belum dapat disimpulkan. Rata-rata penguasaan pada tiap ranah yang diukur. dari 10 Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihi"
+            ],
+            "judul": [
+              "Pimpinan",
+              "Keputusan",
+              "Yang didukung bukti",
+              "Murid",
+              "Capaian kompetensi",
+              "Bagian CPenguasaan per topik",
+              "Per kelas",
+              "Sebaran hasil Uji Penguasaan",
+              "Hasil 5 murid yang sudah mengerjakan",
+              "Pemahaman",
+              "Sebaran hasil Uji Penguasaan",
+              "Hasil 5 murid yang sudah mengerjakan",
+              "Kesiapan bukti",
+              "Perlu diketahui"
+            ],
+            "daftar_kosong": [],
+            "bagian": [
+              {
+                "label": "Keputusan",
+                "judul": "Keputusan"
+              },
+              {
+                "label": "Yang didukung bukti",
+                "judul": "Yang didukung bukti"
+              },
+              {
+                "label": "Bagian CPenguasaan per topik",
+                "judul": "Bagian CPenguasaan per topik"
+              },
+              {
+                "label": "Bagian CPenguasaan per topik",
+                "judul": ""
+              },
+              {
+                "label": "Per kelas",
+                "judul": "Per kelas"
+              },
+              {
+                "label": "Kesiapan bukti",
+                "judul": "Kesiapan bukti"
+              },
+              {
+                "label": "Perlu diketahui",
+                "judul": "Perlu diketahui"
+              }
+            ],
+            "teks": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. BAGIAN A A Keputusan Tidak ada yang menunggu keputusan Anda. BAGIAN B B Yang didukung bukti Murid 14 Banyaknya murid yang mengerjakan asesmen di sekolah ini. dari 14 Capaian kompetensi Menyebutkan organ pertama pencernaan. 90% · 10 murid Menjelaskan fungsi lambung. 70% · 10 murid Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid Mengenali persamaan linear satu variabel. Belum dapat disimpulkan. Menghitung hasil perkalian dua bilangan satu angka. Belum dapat disimpulkan. Menjelaskan pengertian dan satuan gaya. Belum dapat disimpulkan. Menjelaskan sifat cahaya merambat lurus. Belum dapat disimpulkan. Menyelesaikan persamaan linear satu variabel. Belum dapat disimpulkan. Menyusun persamaan dari soal cerita. Belum dapat disimpulkan. Rata-rata penguasaan pada tiap ranah yang diukur. dari 10 Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya. Kenaikan. Belum dapat disimpulkan. Soal wajib. Belum dapat disimpulkan. Bagian C Penguasaan per topik Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas. Topik 5B Belum dapat disimpulkan. 8J (dunia) Belum dapat disimpulkan. 8K (dunia) Belum dapat disimpulkan. 8P (dunia) 5 dari 5 murid 8"
+          },
+          {
+            "url": "/pimpinan/9683b08c-e83e-4390-ae18-375f6c0a0515",
+            "h1": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only)",
+            "strip": [],
+            "legenda": [],
+            "sepuluh": [
+              "en di sekolah ini. dari 14 Capaian kompetensi Menyebutkan organ pertama pencernaan. 90% · 10 murid Menjelaskan fungsi lambung. 70% · 10 murid Menjelaskan temp",
+              "si Menyebutkan organ pertama pencernaan. 90% · 10 murid Menjelaskan fungsi lambung. 70% · 10 murid Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid ",
+              "jelaskan fungsi lambung. 70% · 10 murid Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid Mengenali persamaan linear satu variabel. Belum dapat disim",
+              "i soal cerita. Belum dapat disimpulkan. Rata-rata penguasaan pada tiap ranah yang diukur. dari 10 Angka tidak ditampilkan di sini agar hasil bagian yang lebi"
+            ],
+            "tertahan": [
+              " Belum dapat disimpulkan. Rata-rata penguasaan pada tiap ranah yang diukur. dari 10 Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihi"
+            ],
+            "judul": [
+              "Pimpinan",
+              "Yang didukung bukti",
+              "Murid",
+              "Capaian kompetensi",
+              "Kesiapan bukti",
+              "Murid dalam lingkup ini",
+              "Lingkup yang Anda pimpin"
+            ],
+            "daftar_kosong": [],
+            "bagian": [
+              {
+                "label": "Yang didukung bukti",
+                "judul": "Yang didukung bukti"
+              },
+              {
+                "label": "Kesiapan bukti",
+                "judul": "Kesiapan bukti"
+              },
+              {
+                "label": "Murid dalam lingkup ini",
+                "judul": "Murid dalam lingkup ini"
+              },
+              {
+                "label": "Lingkup yang Anda pimpin",
+                "judul": "Lingkup yang Anda pimpin"
+              }
+            ],
+            "teks": "← Pimpinan PINTAR Bootstrap (OFFICIAL evidence — development and CI only) PIMPINAN PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang didukung bukti Murid 14 Banyaknya murid yang mengerjakan asesmen di sekolah ini. dari 14 Capaian kompetensi Menyebutkan organ pertama pencernaan. 90% · 10 murid Menjelaskan fungsi lambung. 70% · 10 murid Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid Mengenali persamaan linear satu variabel. Belum dapat disimpulkan. Menghitung hasil perkalian dua bilangan satu angka. Belum dapat disimpulkan. Menjelaskan pengertian dan satuan gaya. Belum dapat disimpulkan. Menjelaskan sifat cahaya merambat lurus. Belum dapat disimpulkan. Menyelesaikan persamaan linear satu variabel. Belum dapat disimpulkan. Menyusun persamaan dari soal cerita. Belum dapat disimpulkan. Rata-rata penguasaan pada tiap ranah yang diukur. dari 10 Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya. Kenaikan. Belum dapat disimpulkan. Soal wajib. Belum dapat disimpulkan. Kesiapan bukti 2 Cukup untuk ditafsirkan 1 Sudah ada, belum cukup 1 Belum ada yang memenuhi syarat Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun, dan angkanya muncul sendiri ketika buktinya memenuhi syarat. Murid dalam lingkup ini Daftar nama menurut abjad. Membuka catatan satu murid adalah tindakan tersendiri, dan tercatat. Murid dalam lingkup ini Lingkup yang Anda pimpin 5B 8J (dunia) 8K (dunia) "
+          },
+          {
+            "url": "/dekan/ringkasan",
+            "h1": "Ringkasan Sekolah",
+            "strip": [],
+            "legenda": [],
+            "sepuluh": [],
+            "tertahan": [],
+            "judul": [
+              "Ringkasan Sekolah"
+            ],
+            "daftar_kosong": [],
+            "bagian": [],
+            "teks": "RINGKASAN SEKOLAH Ringkasan Sekolah ← Kembali ke halaman sebelumnya Belum ada angka yang bisa ditampilkan untuk Anda di sini."
+          }
+        ],
+        "pohon": [
+          "- main:\n  - text: PINTAR Bootstrap (OFFICIAL evidence — development and CI only)\n  - paragraph: Pimpinan\n  - heading \"Apa yang menunggu Anda\" [level=1]\n  - paragraph: Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul.\n  - region \"Keputusan\":\n    - paragraph: Bagian A\n    - heading \"Keputusan\" [level=2]\n    - paragraph: Tidak ada yang menunggu keputusan Anda.\n  - region \"Yang didukung bukti\":\n    - paragraph: Bagian B\n    - heading \"Yang didukung bukti\" [level=2]\n    - text: Murid 14 Banyaknya murid yang mengerjakan asesmen di sekolah ini. dari 14 Capaian kompetensi\n    - list:\n      - listitem: Menyebutkan organ pertama pencernaan. 90% · 10 murid\n      - listitem: Menjelaskan fungsi lambung. 70% · 10 murid\n      - listitem: Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid\n      - listitem: Mengenali persamaan linear satu variabel. Belum dapat disimpulkan.\n      - listitem: Menghitung hasil perkalian dua bilangan satu angka. Belum dapat disimpulkan.\n      - listitem: Menjelaskan pengertian dan satuan gaya. Belum dapat disimpulkan.\n      - listitem: Menjelaskan sifat cahaya merambat lurus. Belum dapat disimpulkan.\n      - listitem: Menyelesaikan persamaan linear satu variabel. Belum dapat disimpulkan.\n      - listitem: Menyusun persamaan dari soal cerita. Belum dapat disimpulkan.\n    - text: Rata-rata penguasaan pada tiap ranah yang diukur. dari 10\n    - paragraph: Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.\n    - list:\n      - listitem: Kenaikan. Belum dapat disimpulkan.\n      - listitem: Soal wajib. Belum dapat disimpulkan.\n  - region \"Bagian C Penguasaan per topik\":\n    - heading \"Bagian C Penguasaan per topik\" [level=2]\n    - paragraph: Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas.\n    - region \"Bagian C Penguasaan per topik\":\n      - table:\n        - rowgroup:\n          - row \"Topik 5B Belum dapat disimpulkan. 8J (dunia) Belum dapat disimpulkan. 8K (dunia) Belum dapat disimpulkan. 8P (dunia) 5 dari 5 murid 8Q (dunia) 5 dari 5 murid 8R (dunia) Belum dapat disimpulkan. 9A (dunia) Belum dapat disimpulkan.\":\n            - columnheader \"Topik\"\n            - columnheader \"5B Belum dapat disimpulkan.\"\n            - columnheader \"8J (dunia) Belum dapat disimpulkan.\"\n            - columnheader \"8K (dunia) Belum dapat disimpulkan.\"\n  ",
+          "- main:\n  - link \"← Pimpinan\":\n    - /url: /pimpinan\n  - text: PINTAR Bootstrap (OFFICIAL evidence — development and CI only)\n  - paragraph: Pimpinan\n  - heading \"PINTAR Bootstrap (OFFICIAL evidence — development and CI only)\" [level=1]\n  - region \"Yang didukung bukti\":\n    - heading \"Yang didukung bukti\" [level=2]\n    - text: Murid 14 Banyaknya murid yang mengerjakan asesmen di sekolah ini. dari 14 Capaian kompetensi\n    - list:\n      - listitem: Menyebutkan organ pertama pencernaan. 90% · 10 murid\n      - listitem: Menjelaskan fungsi lambung. 70% · 10 murid\n      - listitem: Menjelaskan tempat penyerapan sari makanan. 40% · 10 murid\n      - listitem: Mengenali persamaan linear satu variabel. Belum dapat disimpulkan.\n      - listitem: Menghitung hasil perkalian dua bilangan satu angka. Belum dapat disimpulkan.\n      - listitem: Menjelaskan pengertian dan satuan gaya. Belum dapat disimpulkan.\n      - listitem: Menjelaskan sifat cahaya merambat lurus. Belum dapat disimpulkan.\n      - listitem: Menyelesaikan persamaan linear satu variabel. Belum dapat disimpulkan.\n      - listitem: Menyusun persamaan dari soal cerita. Belum dapat disimpulkan.\n    - text: Rata-rata penguasaan pada tiap ranah yang diukur. dari 10\n    - paragraph: Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.\n    - list:\n      - listitem: Kenaikan. Belum dapat disimpulkan.\n      - listitem: Soal wajib. Belum dapat disimpulkan.\n  - region \"Kesiapan bukti\":\n    - heading \"Kesiapan bukti\" [level=2]\n    - list:\n      - listitem: 2 Cukup untuk ditafsirkan\n      - listitem: 1 Sudah ada, belum cukup\n      - listitem: 1 Belum ada yang memenuhi syarat\n    - paragraph: Belum dapat disimpulkan bukan hasil yang buruk. Artinya PINTAR belum boleh menyimpulkan apa pun, dan angkanya muncul sendiri ketika buktinya memenuhi syarat.\n  - region \"Murid dalam lingkup ini\":\n    - heading \"Murid dalam lingkup ini\" [level=2]\n    - paragraph: Daftar nama menurut abjad. Membuka catatan satu murid adalah tindakan tersendiri, dan tercatat.\n    - link \"Murid dalam lingkup ini\":\n      - /url: /pimpinan/9683b08c-e83e-4390-ae18-375f6c0a0515/murid\n  - region \"Lingkup yang Anda pimpin\":\n    - heading \"Lingkup yang Anda pimpin\" [level=2]\n    - list:\n      - listitem:\n        - link \"5B\":\n          - /url: /pimpinan/046b38c9-6810-41b3-b810-251df092ddca\n      - listitem:\n        - link \"8J (dunia)\":\n          - /url: /pimpinan/d7f3c587-cae3-461d-9eab-818b57b582e8\n      - listitem:\n"
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:29:00.370Z",
+      "url": "/pimpinan/9683b08c-e83e-4390-ae18-375f6c0a0515",
+      "ms": 15571
+    },
+    {
+      "id": "LED-STAF",
+      "judul": "/konfigurasi/staf role cards at 1280 (L-153)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-led-staf"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": {
+          "url": "/konfigurasi/staf",
+          "kartu": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:29:20.013Z",
+      "url": "/konfigurasi/staf",
+      "ms": 2589
+    },
+    {
+      "id": "LED-KENAIKAN",
+      "judul": "the year-end review (L-95, L-137)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-led-kenaikan"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": {
+          "naik": [
+            "um ada yang berubah. Inilah hasil untuk setiap murid ke tahun ajaran 2027/28. 4 naik ke 8A · 2027/28 4 naik ke 8A · 2027/28 Penugasan guru Penugasan g",
+            "ilah hasil untuk setiap murid ke tahun ajaran 2027/28. 4 naik ke 8A · 2027/28 4 naik ke 8A · 2027/28 Penugasan guru Penugasan guru tidak ikut pindah k",
+            "a guru, dan akan memberikan perannya di Peran & akses. 4 murid akan diproses: 4 naik ke 8A · 2027/28. Semuanya diterapkan bersama atau tidak sama seka"
+          ],
+          "tahu": [
+            "& akses bila perlu. 8A · 2027/28: belum ada guru Buka Peran & akses di tab baru Saya tahu 8A · 2027/28 belum punya guru, dan akan memberikan perannya"
+          ],
+          "teks": "← Konfigurasi Kenaikan kelas dan kelulusan Sekolah: SMP Sintetis Flamboyan Langkah 3 dari 3 · Tinjau lalu konfirmasi 7A · Tingkat 7 · 2026/27 Belum ada yang berubah. Inilah hasil untuk setiap murid ke tahun ajaran 2027/28. 4 naik ke 8A · 2027/28 4 naik ke 8A · 2027/28 Penugasan guru Penugasan guru tidak ikut pindah ke tahun ajaran baru. Tinjau siapa yang akan mengajar kelas tujuan, lalu ubah di Peran & akses bila perlu. 8A · 2027/28: belum ada guru Buka Peran & akses di tab baru Saya tahu 8A · 2027/28 belum punya guru, dan akan memberikan perannya di Peran & akses. 4 murid akan diproses: 4 naik ke 8A · 2027/28. Semuanya diterapkan bersama atau tidak sama sekali. Konfirmasi kenaikan kelas Ubah keputusan"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:29:26.714Z",
+      "url": "/konfigurasi/rollover",
+      "ms": 9011
+    },
+    {
+      "id": "LED-CEPAT",
+      "judul": "Uji Cepat result page wording (L-145)",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "hal": {
+          "berjalan": {
+            "url": "/mengajar/fe3abfed-c850-4ef0-8b3d-17ff67c48217/uji-cepat",
+            "handed": [],
+            "submitted": [],
+            "teks": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 ATUR TINJAU SEDIAKAN TERSEDIA UNTUK KELAS INI Uji Cepat sedang berjalan Uji Cepat · 22 Des 2026, 12.29 WIB · 3 soal SUDAH MENGUMPULKAN 0 / 6 SISA WAKTU 15 menit Angka di atas adalah hitungan, bukan penilaian. Yang belum mengumpulkan mungkin belum membuka PINTAR. Lihat siapa yang sudah mengumpulkan Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU <surel> pintarselalu.com"
+          },
+          "hasil": null
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:29:39.767Z",
+      "url": "/mengajar/fe3abfed-c850-4ef0-8b3d-17ff67c48217/uji-cepat",
+      "ms": 10638
+    },
+    {
+      "id": "LED-KUNCI",
+      "judul": "the key correction's step-2 explanation lines (L-73)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-led-kunci"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": {
+          "baris_penjelasan": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:29:53.477Z",
+      "url": "/studio/tinjau/kunci/d8600c9e-5380-4e76-a32f-21cc954a2247",
+      "ms": 5556
+    }
+  ],
+  "selesai": "2026-12-22T05:29:59.033Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,133 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T05:55:31.700Z",
+  "langkah": [
+    {
+      "id": "LED-STAF",
+      "judul": "/konfigurasi/staf role cards at 1280 (L-153)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-staf-0",
+        "02-led-staf"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan": 3,
+        "peran": [
+          [
+            {
+              "lebar_kartu": 710,
+              "bagian": [
+                {
+                  "t": "Dekan",
+                  "lebar": 91,
+                  "baris": 1
+                },
+                {
+                  "t": "Tempat: SD Sintetis Melati",
+                  "lebar": 91,
+                  "baris": 3
+                },
+                {
+                  "t": "Berlaku sampai Senin, 22 Des 2036",
+                  "lebar": 91,
+                  "baris": 4
+                },
+                {
+                  "t": "Tanggung jawab: Melihat daftar murid, Memutuskan hal yang me",
+                  "lebar": 547,
+                  "baris": 1
+                }
+              ],
+              "tumpang": []
+            }
+          ],
+          [
+            {
+              "lebar_kartu": 710,
+              "bagian": [
+                {
+                  "t": "Guru",
+                  "lebar": 0,
+                  "baris": 1
+                },
+                {
+                  "t": "Tempat: 4A",
+                  "lebar": 54,
+                  "baris": 2
+                },
+                {
+                  "t": "Berlaku sampai Senin, 22 Des 2036",
+                  "lebar": 50,
+                  "baris": 5
+                },
+                {
+                  "t": "Tanggung jawab: Menyediakan materi untuk kelas, Menyusun pak",
+                  "lebar": 638,
+                  "baris": 2
+                }
+              ],
+              "tumpang": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "lebar_kartu": 710,
+              "bagian": [
+                {
+                  "t": "Kepala departemen",
+                  "lebar": 0,
+                  "baris": 2
+                },
+                {
+                  "t": "Tempat: Kelas Tinggi",
+                  "lebar": 54,
+                  "baris": 3
+                },
+                {
+                  "t": "Berlaku sampai Senin, 22 Des 2036",
+                  "lebar": 50,
+                  "baris": 5
+                },
+                {
+                  "t": "Tanggung jawab: Menyediakan materi untuk kelas, Menyusun pak",
+                  "lebar": 638,
+                  "baris": 4
+                }
+              ],
+              "tumpang": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T05:55:45.497Z",
+      "url": "/konfigurasi/staf",
+      "ms": 11570
+    }
+  ],
+  "selesai": "2026-12-22T05:56:08.763Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,812 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · s4led",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-22T06:17:41.488Z",
+  "langkah": [
+    {
+      "id": "LED-JUDUL-smp.guru8a",
+      "judul": "smp.guru8a: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/mengajar",
+            "url": "/mengajar",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Selamat siang, Dimas Saputra",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kelas dalam lingkup mengajar Anda",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Sedang berjalan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Satu hal yang layak dikerjakan dulu",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 1,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>",
+            "url": "/mengajar/83a9cbe5-fe03-4358-8786-21e73aadbb05",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "8A",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Yang sedang berjalan di kelas ini",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Materi untuk kelas ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Murid",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/bukti",
+            "url": "/mengajar/83a9cbe5-fe03-4358-8786-21e73aadbb05/bukti",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Apa yang sudah bisa disimpulkan",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Keadaan hari ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kesimpulan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/langkah",
+            "url": "/mengajar/83a9cbe5-fe03-4358-8786-21e73aadbb05/langkah",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Yang bisa Anda lakukan sekarang",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/siapkan",
+            "url": "/mengajar/83a9cbe5-fe03-4358-8786-21e73aadbb05/siapkan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Pilih materi yang akan disediakan",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/umpan-balik",
+            "url": "/mengajar/83a9cbe5-fe03-4358-8786-21e73aadbb05/umpan-balik",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Halaman ini tidak ada",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/studio",
+            "url": "/studio",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Studio",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Paket Pembelajaran",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/akun",
+            "url": "/akun",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Akun saya",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kartu PINTAR",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Foto profil",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Komputer ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Meninggalkan PINTAR",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Keluar dari semua perangkat",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/lapor",
+            "url": "/lapor",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Laporkan masalah",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:17:50.041Z",
+      "url": "/lapor",
+      "ms": 22803
+    },
+    {
+      "id": "LED-JUDUL-smp.admin",
+      "judul": "smp.admin: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-led-smp.admin-1",
+        "02-led-smp.admin-3"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/konfigurasi",
+            "url": "/konfigurasi",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Konfigurasi",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Menunggu Anda",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Persiapan sekolah",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Sekolah dan tahun ajaran",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Murid",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Staf dan akses",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Laporan dan templat",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Dukungan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/staf",
+            "url": "/konfigurasi/staf",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Data staf ini tidak dapat dibuka. Mungkin sudah tidak ada, a",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/sertifikat",
+            "url": "/konfigurasi/sertifikat",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Sertifikat sekolah",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/kesempatan",
+            "url": "/konfigurasi/kesempatan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Permintaan kesempatan tambahan",
+                "baris": 3,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Permintaan kesempatan tambahan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": true
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/rollover",
+            "url": "/konfigurasi/rollover",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Kenaikan kelas dan kelulusan",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/konfigurasi/transfers",
+            "url": "/konfigurasi/transfers",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Perpindahan murid",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Ajukan perpindahan ke sekolah lain",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/pendataan",
+            "url": "/pendataan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Menambahkan orang",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kode sekolah",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Pendataan sebelumnya",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Daftar orang",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/aktivasi",
+            "url": "/aktivasi",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Aktifkan akun",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kartu hilang atau rusak",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Murid yang menjadi staf",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:18:31.719Z",
+      "url": "/konfigurasi/kesempatan",
+      "ms": 24589
+    },
+    {
+      "id": "LED-JUDUL-w18.dekan",
+      "judul": "w18.dekan: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-led-w18.dekan-0",
+        "04-led-w18.dekan-2"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/pimpinan",
+            "url": "/pimpinan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Apa yang menunggu Anda",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Keputusan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Yang didukung bukti",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Bagian CPenguasaan per topik",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Per kelas",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kesiapan bukti",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Perlu diketahui",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/dekan/ringkasan",
+            "url": "/dekan/ringkasan",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Ringkasan Sekolah",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          },
+          {
+            "a": "/pimpinan/<id>",
+            "url": "/pimpinan/54f138b2-a23b-4806-ae80-6468798bbaa9",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "PINTAR Bootstrap (OFFICIAL evidence — development and CI onl",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Yang didukung bukti",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kesiapan bukti",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Murid dalam lingkup ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Lingkup yang Anda pimpin",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [],
+            "ada_remah": 0,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:19:00.660Z",
+      "url": "/pimpinan/54f138b2-a23b-4806-ae80-6468798bbaa9",
+      "ms": 15002
+    },
+    {
+      "id": "LED-JUDUL-w18.guru",
+      "judul": "w18.guru: page titles and breadcrumbs",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-led-remah-0",
+        "06-led-remah-1",
+        "07-led-remah-2",
+        "08-led-remah-3",
+        "09-led-w18.guru-0",
+        "10-led-w18.guru-1",
+        "11-led-w18.guru-2",
+        "12-led-w18.guru-3"
+      ],
+      "amatan": [],
+      "data": {
+        "hal": [
+          {
+            "a": "/mengajar",
+            "url": "/mengajar",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Selamat siang, Ani Susilowati",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Materi yang diterbitkan sekolah belum disediakan untuk 8P (d",
+                "baris": 4,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kelas dalam lingkup mengajar Anda",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Sedang berjalan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Satu hal yang layak dikerjakan dulu",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [
+              "/TA 2026/2027 (dunia audit)"
+            ],
+            "ada_remah": 1,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>",
+            "url": "/mengajar/8f234452-5104-411a-b661-4470ddadf55e",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "8P (dunia)",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Yang sedang berjalan di kelas ini",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Materi untuk kelas ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Murid",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [
+              "/8P (dunia)"
+            ],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/bukti",
+            "url": "/mengajar/8f234452-5104-411a-b661-4470ddadf55e/bukti",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Apa yang sudah bisa disimpulkan",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Keadaan hari ini",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              },
+              {
+                "tag": "H2",
+                "t": "Kesimpulan",
+                "baris": 1,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [
+              "/8P (dunia)"
+            ],
+            "ada_remah": 2,
+            "geser": false
+          },
+          {
+            "a": "/mengajar/<id>/langkah",
+            "url": "/mengajar/8f234452-5104-411a-b661-4470ddadf55e/langkah",
+            "judul": [
+              {
+                "tag": "H1",
+                "t": "Yang bisa Anda lakukan sekarang",
+                "baris": 2,
+                "pecah": [],
+                "lebih": false
+              }
+            ],
+            "remah_di_awal_baris": [
+              "/8P (dunia)"
+            ],
+            "ada_remah": 2,
+            "geser": false
+          }
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-22T06:19:19.512Z",
+      "url": "/mengajar/8f234452-5104-411a-b661-4470ddadf55e/langkah",
+      "ms": 28866
+    }
+  ],
+  "selesai": "2026-12-22T06:19:48.379Z",
+  "sampai_akhir": true
+}
