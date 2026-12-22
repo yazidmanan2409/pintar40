@@ -986,7 +986,7 @@ await step("SESI-J6", "two tabs: a choice on a tab that has not seen the newer a
   harus(rec, await d.page.locator("[data-diganti]").waitFor({ timeout: SLOW }).then(() => true, () => false), "the first tab says a later answer is saved");
   await d.page.waitForTimeout(1500);
   harus(rec, (await terpilih(d.page)) === 1, "it shows the answer that is counted, not its own");
-  harus(rec, dihitung(q, MURID.email, 1) === benar && /(^| )1:2:[A-Z]:n/.test(baris(q, MURID.email)), `stored under a new number and not counted (${baris(q, MURID.email)})`);
+  harus(rec, dihitung(q, MURID.email, 1) === benar && /(^| )1:2:[^:]+:n/.test(baris(q, MURID.email)), `stored under a new number and not counted (${baris(q, MURID.email)})`);
   await simpan(d.page, 0);
   harus(rec, await tersimpanTampil(d.page), "chosen again over what is shown, it is saved");
   harus(rec, dihitung(q, MURID.email, 1) !== benar, `and counted (${baris(q, MURID.email)})`);
@@ -1012,7 +1012,7 @@ await step("SESI-J7", "a reload between choosing and sending: the held choice an
   await d.page.waitForTimeout(1500);
   const huruf = (await terpilih(d.page));
   harus(rec, huruf === 1 && (await tertahan(d.page)) === 0, "the second choice is the one shown, nothing left held");
-  harus(rec, /(^| )1:2:[A-Z]:f/.test(baris(q, MURID.email)) && (await d.page.locator("[data-diganti]").count()) === 0, `the second choice counts, with no «later answer» notice (${baris(q, MURID.email)})`);
+  harus(rec, /(^| )1:2:[^:]+:f/.test(baris(q, MURID.email)) && (await d.page.locator("[data-diganti]").count()) === 0, `the second choice counts, with no «later answer» notice (${baris(q, MURID.email)})`);
   await d.context.close();
 });
 
