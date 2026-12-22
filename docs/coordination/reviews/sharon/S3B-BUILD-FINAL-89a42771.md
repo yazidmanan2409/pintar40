@@ -22,3 +22,6 @@ The specification's conditions and the forms ruling: a native post for the repla
 | The kept typed entry after a success, on the other callers of the shared component (Low) | S | Second Eye |
 
 The merge is not part of this verdict.
+
+## Merged
+22 Dec, read at 03:45Z: PR #148 merged as 08f36e34a (parents a10b84ae9 and 89a42771f). Its tree is identical to the head passed here.
