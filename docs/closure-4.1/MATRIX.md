@@ -284,6 +284,8 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-93 | A chapter permitted from the PINTAR library reads «Diterbitkan sekolah {tanggal}» to the teacher, on the class page and on «Siapkan», beside «Materi PINTAR»; the school has published nothing. The teacher’s home also says «Materi yang diterbitkan sekolah belum disediakan» of the same chapter. Seen on a preparation run (E04, `audit/79/tangkapan/b6a7f2a9/e/` on `claude/audit-79-world` at `eaf92490f`), not a verdict | `mengajar.siap.diterbitkan` (`src/app/mengajar/[kelas]/page.tsx`, `siapkan/page.tsx` twice); `mengajar.layak.kelas_baru` | — | words that are not true | ~~FOUND, not approved~~ **correct in 4.1** (owner, 22 Dec: «Approved: correct the six findings, accept the two exceptions subject to legibility and usability, and defer the small-phone tour card until after 4.1.»); with the neighbouring sentences and the Uji Cepat hint | UNVERIFIED |
 | C-94 | A school can set a rule that asks for more questions than its chapter has, publish the chapter, and then give it to no class. «Siapkan» lists the old rule and the new one. A rule changed on screen is lost, ~~without a word,~~ (upload screens not read for a warning, ZU-10) when the author uploads a corrected workbook. Seen on a preparation run (E07, `audit/79/tangkapan/b6a7f2a9/e/E07/record.md` on `claude/audit-79-world` at `f49bd6642`), not a verdict | E07 | — | blocks the journey | **FOUND, not approved**: to the owner separately | UNVERIFIED |
 | C-95 | A teacher cannot see that a sitting was continued on another session or device, when, or who allowed it. The plan gives the words: «Dilanjutkan di perangkat lain pukul {jam} · diizinkan oleh {guru}» (`THE-PLAN.md:1381`). The recovery is kept in the audit trail only. No decision that dropped or replaced the line was found (THE PLAN, the A3 page and words, the A3 plan, searched) | SR-11, TP-31 | — | omitted | to the owner as an approved requirement not built (Chief Architect, 22 Dec) | UNVERIFIED |
+| C-96 | The three legends of the leader’s grid end «data belum cukup» where «belum dapat disimpulkan» was approved on 17 Dec (`laporan.kisi.kunci`, `.tanpa_target`, `.kunci_sebagian`; `src/lib/hle.ts:3941`, `:3966`, `:3971`, drawn at `src/components/laporan/KisiTopik.tsx:105`) | the words owner’s check, part (b) | — | approved words not carried over | correct in 4.1 (approved words not carried over; Chief Architect, 22 Dec) | UNVERIFIED |
+| C-97 | A wording approved for retirement is still read to screen-reader users: `mengajar.murid1.di_bawah_target` (`KisiTopik.tsx:87`, `KomposisiKelas.tsx:360`, `:432`) | the words owner’s check, part (b) | — | approved retirement not carried out | **not sorted** (the words owner left it for sorting); Chief Architect | UNVERIFIED |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -1153,6 +1155,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | Pete | 22 Dec | ~~in part; December decisions traced by a helper~~ 23 rows, PoR-01 to PoR-23 |
 | `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | — | — | in part; criteria traced by a helper |
 | `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | Pete | 22 Dec | ~~in part; findings traced by helpers~~ read in full; every id has a line in `LEDGER-TABLE.md` (170), which the checker compares with the ledger. Where a line stands rests on the re-reading’s lists, not on a new look |
+| `docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236` | 131 | Pete | 22 Dec | read in full; the comparison itself is the words owner’s, not repeated |
 | Unit specifications S2a, S2b, S3a, S3b, S4, D2, H1, W1, K1 | — | — | — | in part |
 | Closure directive (`claude/quirky-meitner-a04smj` at `591bc3e6d`) | — | Pete | 22 Dec | its 183 items are the verification sheet |
 | Design Rules Version 1, README and block pages 02 to 05 | 288 | Pete | 22 Dec | on `claude/design-v1-status` |
@@ -1190,6 +1193,11 @@ Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `do
 
 - A reset for PIN recovery asks no second question first.
 - A quality note already reviewed is raised again when the release is locked, and has to be reviewed a second time before publishing (Z-UX, `be317fb42` on `claude/audit-79-world`).
+- **Four approved keys that are not in the product, proposed for after 4.1 and with the owner** (Chief Architect, 22 Dec): `laporan.metrik.belum_ada_bukti.sekolah`, `ketiadaan.jumlah.murid.sekolah`, `tolak.arti_peserta`, `menunggu.admin.perpindahan`. Without the third, a participant gets no second line on a refused start (`docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236`, part (c)).
+
+## Approved words against the product
+
+The words owner compared every approved word list with `main` `7ced3343c`, by script and by eye; nothing was run or rendered: `docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236`. It is the place for that comparison, with its own limits (rows that name keys without words, and unkeyed prose, only partly compared); its rows are not copied here. What it leads to: C-96, C-97; W-01 to W-06 (the eight other absent keys); the four keys on the after-4.1 list; `laporan.murid_seluruh_sekolah`, still with the words owner.
 
 ## The words owner’s and the reviewer’s claims that were wider than their evidence (22 Dec, as given)
 
