@@ -1517,11 +1517,21 @@ Entered as written and as the Chief Architect relayed them; «I» is the row’s
 
 ## The builder’s claims that were wider than their evidence (22 Dec, as the Chief Architect relayed them)
 
+Eleven lines from the builder’s own report. SE-01 to SE-03 were entered first and keep their ids. Said by the builder of their own work; by cause in `RETROSPECTIVE.md` §9.
+
 | Id | Said | Evidence shows | Missing | Status |
 |---|---|---|---|---|
 | SE-01 | A unit under review was called proven on its head | its tests had not reached every state | Proof incomplete; under review | UNVERIFIED |
 | SE-02 | «S2b, S3a, D2, S3b built and green» | this record has S2b-14, S3a-05, S3a-06, S3b-01 and S3b-07 as FAIL (seen on main `b6a7f2a9`) and D2-04 as omitted: the tests followed each unit’s specification, not the rulings behind it | tests held against the rulings as well as the specification | FAIL |
 | SE-03 | The workflow floors were DONE | no single full green run on that head (1275 passed, 5 failed: 2 fixed and re-run alone, 3 need the database suites) | one full green run on the head, and a run on a real runner | UNVERIFIED |
+| SE-04 | W1 (14 Dec): «41 files» and «275 sites» | wrong: 70 files, 274 sites | the counts taken from the tree | UNVERIFIED |
+| SE-05 | H1 (15 Dec): the head reported ready for the next stage | on targeted tests; the full static gate, not then run, failed 5 | the full gate before «ready» | UNVERIFIED |
+| SE-06 | S1 (16 Dec): the pull request claimed a check with its planted fault; also «seven date calls without a locale» | the builder’s own merge had dropped the check from the manifest, so it had not run; the date calls were not a fault | the check listed and run on that head | UNVERIFIED |
+| SE-07 | S2a (17 Dec): frozen on local evidence | CI failed 3 app tests, one of them a real fault | CI read before the freeze | UNVERIFIED |
+| SE-08 | Unit 19 (18 Dec): pushed as ready | CI was red: the local database held a second class that a fresh one lacks | a run on a fresh database | UNVERIFIED |
+| SE-09 | S2b (18 Dec): «static gate passed» | those counts left 414 database tests skipped; a real failure was among them | no skipped test counted as passed | UNVERIFIED |
+| SE-10 | S3b (22 Dec): local results reported | CI, not read, was red; one walk had not run in the local chain | CI read before the report | UNVERIFIED |
+| SE-11 | E5 (11 Dec): the reviewer’s copy was said to have gone | it had not been delivered | the delivery confirmed | UNVERIFIED |
 
 ## The coordinator’s claims that were wider than their evidence (22 Dec, as given)
 
