@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | L-97, on Pete's reading | **Answered by the owner's 17 Dec rulings; my escalation withdrawn**, no change in S4; table @ c45bccde passes | [LEDGER-RECON-PUSH-OK.md](LEDGER-RECON-PUSH-OK.md) |
 | 2026-12-22 | L-97, on Z-UX's walk; heading closed | **My reading of L-97 was wrong**: the English phrase states a cause that is false; escalated | [LEDGER-RECON-PUSH-OK.md](LEDGER-RECON-PUSH-OK.md) |
 | 2026-12-22 | S4 spec: Second Eye's challenge | **Ruled**, section H: six sections on `/akun`, browser behaviour proven by journeys plus a CI check | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | «Mulai» candidate @ 0e62d00b8 (PR #152, not frozen) | **Read: no blocker; not FINAL** (CI and journeys pending) | [MULAI-DIFF-READ-0e62d00b.md](MULAI-DIFF-READ-0e62d00b.md) |
