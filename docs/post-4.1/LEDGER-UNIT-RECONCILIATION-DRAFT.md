@@ -20,7 +20,7 @@ Counts: CLOSED 38, S4 13, EXCEPTION, owner 22 Dec 5, NO EVIDENCE NAMED 11 (of 67
 | L-130 | S2a | CLOSED | S2A-B05 (selftest/s2a-pulih); S2a #105 05773d26 |
 | L-150 | S2a | CLOSED | S2A-B05; S2a #105 05773d26 |
 | L-15 | K1 | EXCEPTION, owner 22 Dec | code: tur.sd.6.isi still promises «yang sudah dikuasai»; the tour is dormant |
-| L-17 | S2b, S3a | S4 | code: 23 keys still «topik», 2 «bidang kompetensi», «Penguasaan per bagian» (words written in ARG-KATA §2.1) |
+| L-17 | S2b, S3a | S4 | code: 23 keys still «topik», 2 «bidang kompetensi», «Penguasaan per bagian» (words written in ARG-KATA §2.1). The heading «Penguasaan per bagian» becomes «Capaian Pembelajaran» instead (owner, 22 Dec, UX-41) |
 | L-18 | S2a | S4 | code: config.ketuntasan.arti says «pelajaran» for the unit with the pass mark (decided: «bab») |
 | L-19 | W1, S3a | S4 | part: «Demonstrasi» held by ARC-K01 (W1 #82 1c3d6829); EN «Assessment» still stands for «Tes» (jenis.mode.TEST) |
 | L-20 | W1 | CLOSED | ARC-K01, rule academic-year (selftest/kata-terlarang.json); W1 #82 1c3d6829 |
