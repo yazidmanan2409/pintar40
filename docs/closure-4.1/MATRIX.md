@@ -1264,11 +1264,13 @@ A source without a reader and a date is not read, and the checker refuses a fina
 
 Z-UX’s lines, entered word for word; «I» is Z-UX.
 
+**ZU-03 was wrong in both halves as first entered;** Z-UX corrected it from the data, 22 Dec (evidence: `claude/audit-79-world` at `ae34c6f44`, `audit/79/tangkapan/b6a7f2a9/celah-garis/`; the old words are struck). Z-UX has not rechecked every count in the other eleven.
+
 | Id | Said | Evidence shows | Missing | Status |
 |---|---|---|---|---|
 | ZU-01 | Every PASS before today (43 verdict messages say PASS or ACCEPTED) | Chromium only, and none of them says so | any other browser | UNVERIFIED |
 | ZU-02 | «Mulai» (`0e62d00b`): «PASS on every refusal the database gives» | the refusals I listed | maintenance at press (the same message says not walked) | UNVERIFIED |
-| ZU-03 | Sweep, 13:38Z: «axe: 0» | Indonesian pass only, 56 of 57 rows | no automated scan in English; rows 13, 40, 56, 58, 70 not looked at | UNVERIFIED |
+| ZU-03 | ~~Sweep, 13:38Z: «axe: 0»~~ Sweep, 13:38Z: "axe: 0" | ~~Indonesian pass only, 56 of 57 rows~~ 61 of 74 pages in Indonesian and English, five of them outside the sweep | ~~no automated scan in English; rows 13, 40, 56, 58, 70 not looked at~~ never scanned: 9, 10, 20, 24, 25, 29, 67, 72 (28, 41, 49 to 51 are dark). | UNVERIFIED |
 | ZU-04 | Design gaps, 16:05Z: «the sweep’s gaps are closed» | B2, B6, B11 and row 13’s filled state still not judged | those four | UNVERIFIED |
 | ZU-05 | S2b, the 22 Dec class rows, design gaps A11: «screen reader reads / gets», «announced» | the browser’s accessibility tree | no screen reader has ever been run (some other verdicts say this, these do not) | UNVERIFIED |
 | ZU-06 | E01, E02, E18 «every step as expected», E03, E04 «all as expected but one» | only steps with a written comparison (E01 12 of 23, E02 13 of 23, E03 20 of 32 with 1 differing, E04 19 of 29 with 1, E18 12 of 14) | the rest recorded, not judged, and most captures not looked at by eye | UNVERIFIED |

@@ -232,3 +232,5 @@ VERIFIED only where a record shows the test failing; a named test without such a
 ## 7 · Practices to keep
 
 Red first; freeze, then verify once; merges pinned to a sha; planted faults; one authority for a fix with every caller swept; the reviewer reads the build on its own frozen head; a reading is not a fact until walked.
+
+A correction of an old claim is itself a claim, and is written from the data, not from the first report.
