@@ -9,6 +9,21 @@ So:
 - **Each test makes the database refuse a real press, through the real route, and reads what the learner sees.** No source check counts as proof.
 - **The intermittent A2B-SP2 failure stays a separate, unresolved item:** «Correctly handling the refusals does not establish what caused that particular failure». The unit's PR and the closure record never say this fixed it.
 
+## Version 3 (22 Dec, the Chief Architect's direction). Governs where the text below differs.
+1. **A reason is named only where the learner's own reads already show the assignment is theirs:** it is still in their list, or they hold a sitting of their own for it.
+2. **Every other refused press gets one neutral answer**, same words and same status for another's, an unknown, a closed or a withdrawn id: it cannot be started now, with the way back to the learner's page. Never an error page (the stated limits apart).
+   **How it is carried:** `mulaiAsesmen` adds the fixed `?mulai=ditolak` to `kembali`. It holds no reason and no id. A screen reads it only where it would otherwise show «not found» or the general account refusal (the standalone screen with nothing to show; Pemetaan and Uji Penguasaan with no current assignment). It never turns the neutral answer into a named one, so a forged flag tells nothing. A direct visit without it is unchanged.
+   **A teacher ending the assignment while the learner stands on the screen** is one of the tested cases.
+3. **A line no product route reaches is dropped** from the spec and the tests and listed here with why; no fixture forces one. So far: PRE_TEST_NOT_FINALIZED (the screen redirects first, and no product act un-finishes a Pemetaan Awal). The builder adds any other row it cannot reach. The replaced-function case stays: it proves that the never-named and unlisted rules can fail.
+4. **No second line for a professional-learning participant** under these new lines (the «guru» sentence is not drawn for them; Daisy is being asked).
+
+**Cases that do not meet the plan's line («a refusal at press time is shown by name», AR-E)**, for the owner before the build:
+- A. Standalone screen, no sitting of the learner's own (closed, window ended, withdrawn): the neutral line.
+- B. An assignment ended or taken from the learner, either route: the neutral line.
+- C. The three refusals `may_start_assessment` does not give: the error page, as today.
+- D. Pemetaan / Uji Penguasaan where the screen redirects first (unfinished Pemetaan Awal, attempt already used): the learner lands on the product's own page, with no refusal line.
+A suspended person is never named by ruling; that is not a shortfall.
+
 21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
 
@@ -65,7 +80,7 @@ No migration. No other button. No change to when «Mulai» is offered. No change
 - A named line is asserted where the product can produce that refusal on that route. Where the route redirects or drops the assignment first (for example an unfinished Pemetaan Awal, a used attempt, a learner no longer assigned), the case asserts what the learner reads and the PR says which rows have no named line there.
 - Standalone address, with and without the flag: an id of another school, one of the learner's school but not their class, and an id that does not exist **answer identically** (open and closed).
 - One refused press **with JavaScript**, as a journeys step.
-- A participant reads `tolak.arti_peserta` and a primary-school learner the SD row under the new line.
+- ~~A participant reads `tolak.arti_peserta`~~ A participant reads **no second line** (version 3), and a primary-school learner the SD row under the new line.
 - The unknown-reason case pins the original function by the md5 of `pg_get_functiondef` from a freshly migrated database.
 - «Other failures still throw»: the builder picks a real refusal outside `may_start_assessment` that a product route can produce, and names it (the bank case may have none). If it is one of the stated limits, the case says it records today's behaviour.
 - The new branch goes after the `PESAN_LULUS` line.
