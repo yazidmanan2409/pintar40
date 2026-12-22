@@ -39,6 +39,7 @@ This carries S4's plain words (L-65) early; S4's table now holds this same text 
 | `pengerjaan.berakhir.beri_tahu` | Beri tahu yang memberikan asesmen ini. | Tell whoever gave you this assessment. |
 
 - No pronoun, so no primary-school row.
+- **The button that closes the line** (spec `ae39d048f`): «Mengerti» / «Got it», the existing `tur.tip.mengerti`; no new key, no primary-school row. It says the learner has seen the line and nothing about removing: «Tutup» or «Hapus» could be read as removing the answers.
 - **Not «not received» and not «not part of the result»:** an acknowledgement can be lost after the server has stored the answer, so either could be false.
 - **`.beri_tahu`** is the Chief Architect's «tell your teacher», without «guru». I recommend it: no teacher screen says anything was not received, so the learner is the only way it is heard.
 - **The clause asked for the panel** (only answers taken with «Simpan jawaban ini» are kept): no separate sentence. It would be false after «Kumpulkan», which holds a choice that was never taken. The `.tak_disimpan` line now names the button and counts only what is not held.
