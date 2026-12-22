@@ -72,6 +72,7 @@ import * as siklus from "../src/lib/siklus";
 import { readFileSync } from "node:fs";
 import { telling, type HleEvent } from "../src/lib/hle";
 import * as kontrak from "../src/lib/pengerjaan-kontrak";
+import { ringkasJawaban } from "../src/lib/kumpulkan";
 
 type Opsi = { sekaliLagi?: boolean; ditawarkan?: boolean };
 
@@ -426,14 +427,39 @@ export const arcC3Tests: SelfTest[] = [
         "the player is not locked from its first paint (lewatAwal / keadaanAwal from the route)");
       c.expect(/lewatAwal=\{lewatTenggat\(keadaan, kiniPemain\)\}/.test(rute) && /const kiniPemain = await kiniPermintaan\(\);/.test(rute) && /keadaanAwal=\{keadaan\}/.test(rute),
         "the route opened directly does not lock from its own server read of pengerjaan_saya");
-      // Sharon (3): «Tersimpan» only on the server's acknowledgement: accepted is set only after r.ok
-      const iAcc = pemain.indexOf("setAccepted((a) => ({ ...a, [item]: v }));"), iOk = pemain.lastIndexOf("if (r.ok) {", iAcc);
-      c.expect(iAcc > 0 && iOk > 0 && iAcc - iOk < 600 && (pemain.match(/setAccepted\(/g) ?? []).length === 1,
-        "«Tersimpan» (accepted) is set somewhere other than on the server's acknowledgement");
+      // Sharon (3): «Tersimpan» only on what the server says. RESTATED (assessment continuity correction; the Chief
+      // Architect's conditions, 22 Dec; the rule is Sharon's). Was: exactly one setter, the acknowledgement's, after r.ok:
+      //   iAcc > 0 && iOk > 0 && iAcc - iOk < 600 && (pemain.match(/setAccepted\(/g) ?? []).length === 1
+      // Now: exactly two, each named by its source. The acknowledgement inside `if (r.ok)`, and the server's own read of
+      // the counted answer (`ringkasan.diterima`, only from a read that succeeded). A third anywhere is a fault.
+      const salahTersimpan = (p: string): string[] => {
+        const salah: string[] = [];
+        const jumlah = (p.match(/setAccepted\(/g) ?? []).length;
+        if (jumlah !== 2) salah.push(`${jumlah} setters, not two`);
+        const iAcc = p.indexOf("setAccepted((a) => ({ ...a, [item]: v }));"), iOk = p.lastIndexOf("if (r.ok) {", iAcc);
+        if (!(iAcc > 0 && iOk > 0 && iAcc - iOk < 600)) salah.push("the acknowledgement's setter is not inside `if (r.ok)`");
+        if (p.indexOf("setAccepted((a) => ({ ...a, ...baru }));") < 0) salah.push("the second setter is not fed by the server read");
+        const isi = p.match(/\bbaru\[[^\]]*\] = [^;]+;/g) ?? [];
+        if (isi.join() !== "baru[item] = r.diterima[item];") salah.push(`what the server read feeds it: ${isi.join(" ") || "nothing"}`);
+        const panggil = [...p.matchAll(/\bsamakan\(([^)]*)\)/g)].map((m) => m[1]).sort().join();
+        if (panggil !== "j.ringkasan,ringkasan") salah.push(`the server read is fed from: ${panggil || "nowhere"}`);
+        if (!/gantikan\(cur, [^;]*, j\.ok \? j\.ringkasan : undefined\);/.test(p) || !/if \(j\.ok && !putusRef\.current\) samakan\(j\.ringkasan\);/.test(p)) salah.push("a read that did not succeed reaches the setter");
+        return salah;
+      };
+      c.expect(salahTersimpan(pemain).length === 0, `«Tersimpan» (accepted) is set somewhere other than on what the server says: ${salahTersimpan(pemain).join("; ")}`);
+      // planted, each shown red: a setter fed by the held entry; by a read with nothing counted; by a row not counted
+      const tanam = (cari: string, ganti: string) => (pemain.includes(cari) ? salahTersimpan(pemain.replace(cari, ganti)).length > 0 : false);
+      c.expect(tanam("dropEntry(sessionId, e);", "dropEntry(sessionId, e);\n    setAccepted((a) => ({ ...a, [item]: e.value }));"), "planted: a setter fed by the held entry is not caught");
+      c.expect(tanam("if (r.diterima[item]) baru[item] = r.diterima[item];", "baru[item] = r.diterima[item] ?? t.value!;"), "planted: a setter fed by a read with nothing counted is not caught");
+      c.expect(tanam("if (r.diterima[item]) baru[item] = r.diterima[item];", "if (t.value) baru[item] = t.value;"), "planted: a setter fed by a row that is not counted is not caught");
+      // and what feeds it, executed: a failed read, or a row that is not counted, gives nothing to set
+      const baris = [{ presented_item_id: "a", client_seq: 1, posisi: 2 }];
+      c.expect(Object.keys(ringkasJawaban(baris, null).diterima).length === 0, "a failed read of the counted rows claims an answer");
+      c.expect(Object.keys(ringkasJawaban(baris, [{ presented_item_id: "a", client_seq: 1, generasi: 1, is_final: false }]).diterima).length === 0, "a row that is not counted claims an answer");
       const nHome = (home.match(/lewatTenggat: (catatan\.get\([^)]*\)|cat)\?\.jenis === "lewat_tenggat"/g) ?? []).length;
       c.expect(nHome >= 1, "the home does not pass the window (catatan lewat_tenggat) to posisi");
       c.expect(/lewatTenggat: cat\?\.jenis === "lewat_tenggat"/.test(panel), "the panel does not pass the window to posisi");
-      return c.verdict("the player says «sedang dikirim» with no link while queued, then pengerjaan.waktu_habis with «Kembali ke Belajar»; locked from the route's own read; «Tersimpan» only on acknowledgement; home and panel pass the window");
+      return c.verdict("the player says «sedang dikirim» with no link while queued, then pengerjaan.waktu_habis with «Kembali ke Belajar»; locked from the route's own read; «Tersimpan» only on what the server says (two setters: the acknowledgement, and the server's read of the counted answer; three plants red); home and panel pass the window");
     },
   },
   {

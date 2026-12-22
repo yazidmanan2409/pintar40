@@ -420,6 +420,17 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     if (ringkasan) samakan(ringkasan);
   }, [samakan, sessionId]);
 
+  /** PINTAR stored it after time was up and does not count it: never shown as saved, so the earlier answer stays. */
+  const simpanTerlambat = useCallback((item: string, value: Answer) => {
+    setDraft((d) => {
+      if (!sameAnswer(d[item], value)) return d;
+      const sisa = { ...d };
+      delete sisa[item];
+      return sisa;
+    });
+    setTerlambat((t) => (t.includes(item) ? t : [...t, item]));
+  }, []);
+
   /*
    * ONE DELIVERY, CLASSIFIED BY THE SERVER'S CODE (R1). Only an acknowledgement
    * or a terminal refusal removes an entry:
@@ -466,18 +477,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         dropEntry(sessionId, cur);
         catatTerkirim(sessionId, item, cur.clientSeq);
         serverSeqs.current[item] = Math.max(serverSeqs.current[item] ?? 0, cur.clientSeq);
-        // stored after time was up: not counted, so never shown as saved; the earlier answer stays
-        if (r.outcome === "RECORDED+retained_unscored") {
-          const v = cur.value;
-          setDraft((d) => {
-            if (!sameAnswer(d[item], v)) return d;
-            const sisa = { ...d };
-            delete sisa[item];
-            return sisa;
-          });
-          setTerlambat((t) => (t.includes(item) ? t : [...t, item]));
-          return "acked";
-        }
+        if (r.outcome === "RECORDED+retained_unscored") { simpanTerlambat(item, cur.value); return "acked"; }
         // shown as the learner's answer only if nothing newer was taken since
         if (cur.clientSeq >= Math.max(issued.current[item] ?? 0, outboxMax(item))) {
           const v = cur.value;
@@ -522,7 +522,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return "pending";
     }
     return "pending";
-  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, sessionId]);
+  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, sessionId, simpanTerlambat]);
 
   /** Every entry still held, oldest first per item. Stops at the first lost request. */
   const flush = useCallback(async (): Promise<Delivery | "clear"> => {
