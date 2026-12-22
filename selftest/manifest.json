@@ -10235,6 +10235,16 @@
       "proves": "executes on a database on real connections, selftest/sesi-serentak.test.ts: sends at the same moment over one answer, and five changes of session in turn with a held send at each, leave counted the answer chosen last by a reader"
     },
     {
+      "id": "ANGKA-D2",
+      "runner": "static",
+      "proves": "executes on a database, selftest/angka-berlaku.test.ts, rolled back: the class misunderstanding list counts only the counted answer of each learner's latest finished Mastery Check, its population is who sat, and under MC-10 it keeps the earlier population"
+    },
+    {
+      "id": "ANGKA-D4",
+      "runner": "static",
+      "proves": "executes on a database, selftest/angka-berlaku.test.ts, rolled back: the question statistics count one counted answer per learner from the latest finished Mastery Check, however often it was changed"
+    },
+    {
       "id": "SESI-K01",
       "runner": "static",
       "proves": "executes only a 401 reads as an ended session (src/lib/sesi-berakhir.ts executed): 200, 204, 302, 403, 404, 423, 500, 503 and a thrown request do not"

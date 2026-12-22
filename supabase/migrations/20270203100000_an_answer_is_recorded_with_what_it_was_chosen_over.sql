@@ -16,6 +16,7 @@
 --
 -- UNCHANGED: who may write (the gate, ownership, controller, holds, ended sittings), the deadline and late window, how
 -- scoring picks the counted answer, every stored row, attempts, submit_response.
+-- ENGINE: unchanged; scoring, the final-answer rule, the deadline and the late window are as before. CATALOGUE: unchanged.
 -- UNDONE BY: supabase/undo/20270203100000.sql. The app that sends p_dilihat and p_sendiri goes and comes back with it.
 
 drop function public.record_answer(uuid, integer, jsonb, timestamptz, public.receipt_mode);
@@ -195,3 +196,19 @@ end $$;
 
 revoke all on function public.session_answers(uuid) from public, anon, authenticated;
 grant execute on function public.session_answers(uuid) to authenticated, service_role;
+
+do $$
+declare v_fn regprocedure := 'public.record_answer(uuid,integer,jsonb,timestamptz,public.receipt_mode,uuid,timestamptz[])'::regprocedure;
+begin
+  if (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('record_answer', 'session_answers')) <> 2 then
+    raise exception 'there must be one record_answer and one session_answers: an older form left beside them is the uncorrected path';
+  end if;
+  if not has_function_privilege('authenticated', v_fn, 'execute') or has_function_privilege('anon', v_fn, 'execute')
+     or not has_function_privilege('authenticated', 'public.session_answers(uuid)', 'execute')
+     or has_function_privilege('anon', 'public.session_answers(uuid)', 'execute') then
+    raise exception 'the two functions do not have the grants they had';
+  end if;
+  if position('pengerjaan_gerbang' in pg_get_functiondef(v_fn)) = 0 then
+    raise exception 'record_answer lost its gate';
+  end if;
+end $$;
