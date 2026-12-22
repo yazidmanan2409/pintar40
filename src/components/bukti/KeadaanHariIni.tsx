@@ -88,6 +88,11 @@ export default function KeadaanHariIni({
   const n = (x: number) => format.number(x, locale);
   const tampil = keadaanHariIni(asesmen);
   if (tampil.length === 0) return <p className="pin-empty">{s("mengajar.bukti.kosong")}</p>;
+  // MC-11: the list of what is still wrong reads after teaching only, so every mapping keeps its own per-question page
+  // within reach, not only the one still shown above (the owner, 22 Dec)
+  const pemetaanLain = kelas && adaBuktiSoal(jenis)
+    ? asesmen.filter((a) => a.mode === "PRE_TEST" && !tampil.includes(a) && hitungKeadaan(a, murid).kumpul > 0)
+    : [];
   return (
     <div className="pin-keadaan">
       {tampil.map((a) => ({ a, k: hitungKeadaan(a, murid) })).map(({ a, k }) => (
@@ -133,6 +138,14 @@ export default function KeadaanHariIni({
             </p>
           ) : null}
         </div>
+      ))}
+      {pemetaanLain.map((a) => (
+        <p className="pin-keadaan-siapa" key={a.id} data-pemetaan-lain="">
+          {judulAsesmen(a, locale, zona)}
+          {adaBuktiSoal(jenis) ? (
+            <> · <a href={`/mengajar/${kelas}/soal?penugasan=${a.id}`}>{s("mengajar.bukti.per_soal")}</a></>
+          ) : null}
+        </p>
       ))}
     </div>
   );

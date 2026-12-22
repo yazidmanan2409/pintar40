@@ -7,8 +7,8 @@
 -- never ad hoc) with its result not superseded, as class comprehension already reads it; within it, per question, the
 -- counted answer, as scoring chooses it (service_counted_answers).
 --
--- The list's population is the learners of the class with such a result, not only those with a wrong answer, so the
--- sample and the floor read «who sat». A class with sitters and no pattern keeps one row with no code, which carries it.
+-- The list's population is the learners of the class with such a result, not only those with a wrong answer: the
+-- calculator reads that count from the results in force inside the metric boundary.
 --
 -- A figure evaluated under an earlier catalogue keeps that catalogue's population (as MC-10 did).
 -- ENGINE: unchanged; no score, verdict or certificate is computed differently.
@@ -23,6 +23,8 @@ select 'MC-11',
 
 update public.metric_catalogue set superseded_by = 'MC-11'
  where version = 'MC-10' and superseded_by is null;
+-- run again after its undo, MC-11 is the live one once more
+update public.metric_catalogue set superseded_by = null where version = 'MC-11';
 
 insert into public.metric_definitions
   (catalogue_version, metric_id, label_key, meaning_key, scope, evidence_class,
@@ -57,7 +59,7 @@ select 'MC-11', m.source_relation, m.why
 on conflict (catalogue_version, source_relation) do nothing;
 
 insert into public.metric_sources (catalogue_version, source_relation, why) values
-  ('MC-11', 'service_results_in_force', 'which sitting and which answer count for a learner in the misunderstanding list and the question statistics')
+  ('MC-11', 'scoped_service_results_in_force', 'which sitting and which answer count for a learner in the misunderstanding list and the question statistics')
 on conflict (catalogue_version, source_relation) do nothing;
 
 -- whether a figure being computed now reads only the results in force
@@ -66,7 +68,7 @@ returns boolean language sql stable security definer set search_path = public, p
   select nullif(current_setting('pintar.metric_catalogue', true), '') is null
       or exists (select 1 from public.metric_sources m
                   where m.catalogue_version = current_setting('pintar.metric_catalogue', true)
-                    and m.source_relation = 'service_results_in_force');
+                    and m.source_relation = 'scoped_service_results_in_force');
 $$;
 revoke all on function public.hanya_hasil_berlaku() from public, anon, authenticated;
 
@@ -91,6 +93,12 @@ create view public.service_counted_answers as
    where r.is_final
    order by r.presented_item_id, r.generasi desc, r.client_seq desc;
 revoke all on public.service_counted_answers from public, anon, authenticated;
+
+create view public.scoped_service_results_in_force as
+  select f.session_id, f.institution_id, f.person_id, f.class_node_id, f.cohort_node_id
+    from public.service_results_in_force f
+   where public.row_in_metric_boundary(f.institution_id, coalesce(f.class_node_id, f.cohort_node_id), null::uuid);
+revoke all on public.scoped_service_results_in_force from public, anon, authenticated;
 
 create or replace view public.service_item_statistics as
  SELECT i.id AS item_id,
@@ -156,21 +164,12 @@ create or replace view public.service_cohort_misconceptions as
             count(DISTINCT x_1.person_id) AS learners
            FROM x x_1
           GROUP BY x_1.institution_id, x_1.class_node_id, x_1.misconception_code
-        ), duduk AS (
-         -- the class's population: under MC-11 whoever sat; before it, whoever held a coded wrong answer
-         SELECT f.institution_id, f.cohort_node_id, f.class_node_id, f.person_id
-           FROM public.service_results_in_force f
-          WHERE public.hanya_hasil_berlaku()
-         UNION
-         SELECT x_1.institution_id, x_1.cohort_node_id, x_1.class_node_id, x_1.person_id
-           FROM x x_1
-          WHERE NOT public.hanya_hasil_berlaku()
         ), class_total AS (
-         SELECT d.institution_id,
-            d.class_node_id,
-            count(DISTINCT d.person_id) AS learners
-           FROM duduk d
-          GROUP BY d.institution_id, d.class_node_id
+         SELECT x_1.institution_id,
+            x_1.class_node_id,
+            count(DISTINCT x_1.person_id) AS learners
+           FROM x x_1
+          GROUP BY x_1.institution_id, x_1.class_node_id
         )
  SELECT x.institution_id,
     x.cohort_node_id,
@@ -184,13 +183,7 @@ create or replace view public.service_cohort_misconceptions as
    FROM x
      LEFT JOIN per_class pc ON pc.institution_id = x.institution_id AND (NOT (pc.class_node_id IS DISTINCT FROM x.class_node_id)) AND pc.misconception_code = x.misconception_code
      LEFT JOIN class_total ct ON ct.institution_id = x.institution_id AND (NOT (ct.class_node_id IS DISTINCT FROM x.class_node_id))
-  GROUP BY x.institution_id, x.cohort_node_id, x.class_node_id, x.misconception_code, x.label, x.remediation
- UNION ALL
- SELECT d.institution_id, min(d.cohort_node_id::text)::uuid, d.class_node_id, NULL, NULL, NULL, 0, 0, (count(DISTINCT d.person_id))::integer
-   FROM duduk d
-  WHERE public.hanya_hasil_berlaku()
-    AND NOT EXISTS (SELECT 1 FROM x x_1 WHERE x_1.institution_id = d.institution_id AND NOT (x_1.class_node_id IS DISTINCT FROM d.class_node_id))
-  GROUP BY d.institution_id, d.class_node_id;
+  GROUP BY x.institution_id, x.cohort_node_id, x.class_node_id, x.misconception_code, x.label, x.remediation;
 
 create or replace function public.calc_class_misconceptions(p_node uuid, p_institution uuid, p_catalogue text)
 returns jsonb language sql stable set search_path = public, pg_temp
@@ -198,14 +191,12 @@ begin atomic
   with minimum as (
     select d.minimum_sample as k from public.metric_definitions d
      where d.catalogue_version = calc_class_misconceptions.p_catalogue and d.metric_id = 'class.misconceptions'
-  ), semua as (
+  ), p as (
     select m.misconception_code, m.label, m.remediation,
            sum(m.occurrences) as occurrences, max(m.learners) as learners, max(m.class_learners) as class_learners
       from public.scoped_service_cohort_misconceptions m
      where m.institution_id = calc_class_misconceptions.p_institution and m.class_node_id = calc_class_misconceptions.p_node
      group by m.misconception_code, m.label, m.remediation
-  ), p as (
-    select * from semua where semua.misconception_code is not null
   ), shown as (
     select p.misconception_code, p.label, p.remediation, p.occurrences from p
      where p.learners >= (select minimum.k from minimum)
@@ -213,11 +204,18 @@ begin atomic
   select jsonb_build_object(
            'value', coalesce((select jsonb_agg(jsonb_build_object('code', s.misconception_code, 'label', s.label, 'remediation', s.remediation, 'occurrences', s.occurrences)
                                                order by s.occurrences desc, s.misconception_code) from shown s), '[]'::jsonb),
-           'sample', coalesce((select max(semua.class_learners) from semua)::bigint, 0))
+           -- who sat, whether or not anybody is wrong; under an earlier catalogue, who held a coded wrong answer
+           'sample', coalesce(
+             (select count(distinct f.person_id) from public.scoped_service_results_in_force f
+               where f.institution_id = calc_class_misconceptions.p_institution and f.class_node_id = calc_class_misconceptions.p_node
+              having public.hanya_hasil_berlaku()),
+             (select max(p.class_learners) from p)::bigint, 0))
          || coalesce((select jsonb_build_object('withheld', jsonb_build_object('reason', 'patterns', 'count', count(*), 'needed', (select minimum.k from minimum)))
                         from p where not (p.learners >= coalesce((select minimum.k from minimum), 2147483647))
                       having count(*) > 0), '{}'::jsonb);
 end;
+
+revoke all on function public.calc_class_misconceptions(uuid, uuid, text) from public, anon, authenticated;
 
 do $$
 begin

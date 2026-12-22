@@ -1385,7 +1385,7 @@ export type HleEvent =
   | "studio.paket.buat_terbitan"
   // DAISY-07: what makes an absent figure appear; class by class; the admin's reports
   | "laporan.muncul.penilaian"
-  | "laporan.muncul.akhir" | "laporan.muncul.gerbang"
+  | "laporan.miskonsepsi.belum_uji" | "laporan.muncul.akhir" | "laporan.muncul.gerbang"
   | "laporan.muncul.awal_akhir"
   | "laporan.muncul.miskonsepsi"
   | "laporan.muncul.sertifikat"
@@ -3748,7 +3748,7 @@ const table: Table = {
   // F1-R1b, Daisy's line (C1W-KEY-CORRECTION-CLEARS-STALE-EXPLANATIONS.md §6a; I6-I7-JAWABAN.md §1 at e48c4906): the option, where «Pemahaman keliru: {label}» stands for a linked one
   "studio.soal.belum_dikaitkan": { default: "belum dikaitkan", en: "not linked" },
   // F1-R1b, Daisy's line (C1W-KEY-CORRECTION-CLEARS-STALE-EXPLANATIONS.md §6a; I6-I7-JAWABAN.md §1 at e48c4906): the marker on the question, the teacher's per-question view and Studio
-  "soal.tak_terkait": { default: "Sebagian pilihan salah belum dikaitkan dengan pemahaman keliru. Jawaban pada pilihan itu tidak masuk hitungan pemahaman keliru.", en: "Some wrong options are not linked to a misunderstanding. Answers on those options are not counted among recurring misunderstandings." },
+  "soal.tak_terkait": { default: "Sebagian pilihan salah belum dikaitkan dengan pemahaman keliru. Jawaban pada pilihan itu tidak masuk daftar jawaban yang masih keliru.", en: "Some wrong options are not linked to a misunderstanding. Answers on those options do not appear in the list of what is still wrong." },
   "pelajaran.visual.pecahan": { default: "{n} dari {m} bagian", en: "{n} of {m} parts" },
   "mengajar.bukti.per_soal": { default: "Lihat per soal", en: "See question by question" },
   "mengajar.soal.judul": { default: "Soal mana yang sulit bagi kelas ini", en: "Which questions this class found hard" },
@@ -3823,8 +3823,8 @@ const table: Table = {
   // draft, which is the guard working on the person who wrote the guard's
   // newest entries. "Pemahaman keliru" says the same thing without the
   // verdict-shaped word a learner must never be shown.
-  "metrik.miskonsepsi.label": { default: "Pemahaman keliru yang berulang", en: "Recurring misunderstandings" },
-  "metrik.miskonsepsi.arti": { default: "Pola jawaban keliru yang muncul pada banyak murid, dengan saran penanganannya.", en: "Patterns of mistaken answers shared by many students, with what to do about them." },
+  "metrik.miskonsepsi.label": { default: "Yang masih keliru setelah pembelajaran", en: "Still wrong after teaching" },
+  "metrik.miskonsepsi.arti": { default: "Jawaban keliru yang sama dari banyak murid pada Uji Penguasaan. Ini petunjuk kemungkinan pemahaman keliru, belum tentu pemahaman keliru. Disertai saran penanganannya.", en: "The same wrong answer from many students on the Mastery Check. It points to a possible misunderstanding and does not prove one. Suggested remedies are included." },
   "metrik.peserta_institusi.label": { default: "Murid", en: "Students" },
   "metrik.peserta_institusi.arti": { default: "Banyaknya murid yang mengerjakan asesmen di sekolah ini.", en: "How many students took the assessment in this school." },
   "metrik.kenaikan_institusi.label": { default: "Kenaikan", en: "Gain" },
@@ -3838,7 +3838,7 @@ const table: Table = {
   "metrik.kredensial.label": { default: "Sertifikat terbit", en: "Certificates issued" },
   "metrik.kredensial.arti": { default: "Banyaknya sertifikat yang berlaku dan dapat diperiksa publik.", en: "How many certificates are valid and publicly checkable." },
   "metrik.item_benar.label": { default: "Tingkat jawaban benar", en: "Correct-answer rate" },
-  "metrik.item_benar.arti": { default: "Bagian murid yang menjawab soal ini dengan benar.", en: "The share of students who answered this item correctly." },
+  "metrik.item_benar.arti": { default: "Bagian murid yang menjawab soal ini dengan benar, menurut hasil yang berlaku.", en: "The share of students who answered this item correctly, by their results in force." },
   "metrik.pengecoh.label": { default: "Pilihan yang dipilih", en: "Options chosen" },
   "metrik.pengecoh.arti": { default: "Sebaran pilihan yang diambil murid pada soal ini.", en: "How students' choices were distributed across this item's options." },
   "metrik.posisi.label": { default: "Letak dan waktu", en: "Position and timing" },
@@ -3921,7 +3921,7 @@ const table: Table = {
   "laporan.komposisi.keliru_belum": { default: "Belum ada pola jawaban keliru yang dialami cukup banyak murid untuk disebut pola kelas.", en: "No mistaken-answer pattern has yet been seen in enough students to call it a class pattern." },
   // F1-R1b, Daisy's line (§6a): an empty misconception figure with nothing withheld; where patterns are withheld under the
   // class minimum, keliru_belum stands instead, since «nothing linked» would then be false
-  "laporan.komposisi.keliru_kosong": { default: "Belum ada pemahaman keliru yang terkait dengan jawaban ini.", en: "No misunderstanding is linked to these answers yet." },
+  "laporan.komposisi.keliru_kosong": { default: "Belum ada jawaban keliru yang berulang untuk ditampilkan.", en: "There is no repeated wrong answer to show yet." },
   "laporan.komposisi.topik_di_bawah_sebagian": { default: "{n} dari {m} topik yang punya angka masih di bawah target: {daftar}.", en: "{n} of the {m} topics with a figure are still below target: {daftar}." },
   "laporan.komposisi.topik_di_bawah_banyak_sebagian": { default: "{n} dari {m} topik yang punya angka masih di bawah target. Yang paling rendah: {nama} ({p}). Semua topik ada di daftar di bawah.", en: "{n} of the {m} topics with a figure are still below target. The lowest: {nama} ({p}). Every topic is in the list below." },
   "laporan.komposisi.topik_semua_sebagian": { default: "Ke-{m} topik yang punya angka sudah mencapai target {target}.", en: "All {m} topics with a figure have reached the {target} target." },
@@ -3937,7 +3937,7 @@ const table: Table = {
   "laporan.komposisi.kenaikan_dari_pasangan": { default: "Dihitung dari {p} pasangan Pemetaan Awal dan Uji Penguasaan bab yang sama, milik {n} murid.", en: "Calculated from {p} pairs of an Initial Mapping and a Mastery Check of the same chapter, from {n} students." },
   "laporan.komposisi.berikutnya": { default: "Apa berikutnya", en: "What next" },
   "laporan.komposisi.berikutnya_bukti": { default: "Di PINTAR: {kelas} › «Lihat bukti» memuat jawaban setiap murid per soal.", en: "In PINTAR: {kelas} › «See evidence» holds each student's answer to each question." },
-  "laporan.komposisi.berikutnya_keliru": { default: "Saran penanganan untuk pemahaman keliru ada di bagian {huruf}.", en: "The suggested remedy for each misunderstanding is in section {huruf}." },
+  "laporan.komposisi.berikutnya_keliru": { default: "Saran penanganan untuk jawaban yang masih keliru ada di bagian {huruf}.", en: "The suggested remedy for each of these is in section {huruf}." },
   "laporan.komposisi.teks_grafik": { default: "Angka yang sama dalam tabel", en: "The same figures as a table" },
   "laporan.komposisi.kolom_topik": { default: "Topik", en: "Topic" },
   "laporan.komposisi.kolom_nilai": { default: "Penguasaan rata-rata", en: "Average mastery" },
@@ -6055,7 +6055,8 @@ const table: Table = {
   "laporan.muncul.gerbang": { default: "Angka ini muncul setelah cukup murid mengerjakan Uji Penguasaan yang memuat soal wajib.", en: "This figure appears once enough students have taken a Mastery Check that holds required items." },
   "laporan.muncul.akhir": { default: "Angka ini muncul setelah cukup murid menyelesaikan Uji Penguasaan.", en: "This figure appears once enough students have finished the Mastery Check." },
   "laporan.muncul.awal_akhir": { default: "Angka ini muncul setelah cukup murid menyelesaikan Pemetaan Awal dan Uji Penguasaan. Hanya murid yang menyelesaikan keduanya yang dihitung.", en: "This figure appears once enough students have finished both the Initial Mapping and the Mastery Check. Only students who finished both are counted." },
-  "laporan.muncul.miskonsepsi": { default: "Angka ini muncul setelah beberapa murid memilih jawaban keliru yang sama pada pilihan yang diberi kode miskonsepsi.", en: "This figure appears once several students choose the same wrong answer on an option that carries a misconception code." },
+  "laporan.miskonsepsi.belum_uji": { default: "Belum ada bukti dari Uji Penguasaan, jadi belum dapat dikatakan apa yang masih keliru.", en: "There is no Mastery Check evidence yet, so nothing can be said about what is still wrong." },
+  "laporan.muncul.miskonsepsi": { default: "Daftar ini muncul setelah cukup murid menyelesaikan Uji Penguasaan dan beberapa di antaranya memilih jawaban keliru yang sama pada pilihan berkode miskonsepsi.", en: "This list appears once enough students have finished the Mastery Check and several of them choose the same wrong answer on an option that carries a misconception code." },
   "laporan.muncul.sertifikat": { default: "Angka ini muncul setelah sertifikat pertama sekolah ini terbit.", en: "This figure appears once this school's first certificate is issued." },
   "pimpinan.kelas.judul": { default: "Per kelas", en: "Class by class" },
   "pimpinan.kelas.arti": { default: "Angka kelas dihitung untuk tiap kelas sendiri dan tidak dijumlahkan antarkelas. Buka satu kelas untuk melihat angkanya, atau apa yang membuatnya muncul.", en: "Class figures are counted for each class on its own and never added across classes. Open a class to see its figures, or what will make them appear." },
@@ -8561,7 +8562,7 @@ const table: Table = {
   "mengajar.bukti.poin": { default: "poin", en: "points" },
   // UX-41 (DAISY-29's words): the rows are learning objectives, each named by its statement; a «bagian» is the school's structure (D-006)
   "mengajar.bukti.bagian": { default: "Penguasaan per bagian", en: "Mastery by part" },
-  "mengajar.bukti.keliru": { default: "Pemahaman keliru yang berulang di kelas ini", en: "Recurring misunderstandings in this class" },
+  "mengajar.bukti.keliru": { default: "Yang masih keliru di kelas ini setelah pembelajaran", en: "Still wrong in this class after teaching" },
   "mengajar.bukti.kali": { default: "kali", en: "times" },
   "mengajar.bukti.kosong": { default: "Belum ada asesmen yang berjalan atau selesai di kelas ini, jadi belum ada keadaan untuk dilaporkan.", en: "No assessment is open or finished in this class yet, so there is nothing to report on." },
   "mengajar.bukti.simpulan": { default: "Kesimpulan", en: "Conclusions" },
