@@ -223,9 +223,9 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-66 | A refused leader decision returns the submitted identifier in the address unchecked. Low. | S2b-21 | — | not built | ~~not named in the answer~~ correct in 4.1 (owner approved line 14, «two unchecked values in the page address») |
 | C-67 | A refused school code comes back in the address as typed. Low. **Form agreed by the reviewer, 22 Dec** (for a dated line in the S4 specification, beside the old sentence): a typed school code is kept after a refusal when it is up to three letters or digits, the field’s own limit; anything else is not sent back. | S2b-22 | — | for a decision: the S4 specification keeps it | ~~correct in 4.1~~ correct in 4.1 (owner approved line 14, «two unchecked values in the page address»); ~~form with the reviewer~~ form agreed: the «work kept» ruling holds |
 | C-68 | A participant is told to ask a guru, who does not exist for them. | cycle.pemetaan.belum_ada_peserta, cycle.penguasaan.belum_ada_peserta, hasilbelajar.berikutnya_baca_lagi_peserta, hasilbelajar.berikutnya_ulang_peserta | — | owner, 22 Dec: correct in 4.1 | correct in 4.1 |
-| C-69 | The leader’s withheld class report and school summary open by saying the notes below explain the reasons one by one; most sections below give none. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | ~~with the owner~~ correct in 4.1 (owner, 22 Dec) |
-| C-70 | The class report sends the Dekan to «Lihat bukti», which refuses the Dekan. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | ~~with the owner~~ correct in 4.1 (owner, 22 Dec) |
-| C-71 | Revoking from the review card warns only that the certificate will be called revoked, not that it cannot be undone, as the table does. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | ~~with the owner~~ correct in 4.1 (owner, 22 Dec) |
+| C-69 | The leader’s withheld class report and school summary open by saying the notes below explain the reasons one by one; most sections below give none. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | ~~with the owner~~ correct in 4.1 (owner, 22 Dec, about 12:07Z) |
+| C-70 | The class report sends the Dekan to «Lihat bukti», which refuses the Dekan. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | ~~with the owner~~ correct in 4.1 (owner, 22 Dec, about 12:07Z) |
+| C-71 | Revoking from the review card warns only that the certificate will be called revoked, not that it cannot be undone, as the table does. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | ~~with the owner~~ correct in 4.1 (owner, 22 Dec, about 12:07Z) |
 | C-72 | ~~On /mengajar at 1280 the running rows are run together («8Adibuka», «20272/6 mengumpulkanLihat murid»). **Seen** (Z-UX, in passing).~~ On /mengajar the class rows and the running rows are run together («8P (dunia)IPA5 muridSiapkan materi berikutnya untuk kelas ini», «8Adibuka», «20272/6 mengumpulkan»), on screen and in the row’s accessible name. **Seen** (Z-UX, `c22-pengalih/` on `claude/audit-79-world` at `8e4a83d7b`; capture read by me). **Design Grammar verdict, 22 Dec: a genuine breach.** Version 1, shared guarantee 10 (`blok/README.md`): «A figure is read with its unit, then its label» and «A line that belongs to a row is the next thing read after that row». The order holds, but «IPA5» and «20272/6» cannot be read as a figure with its unit and label: the figure is joined to what stands before it. The one-line checklist (A10) as written would not catch this, since it names order and tooltips only; the verdict rests on the guarantee’s own words. **The approved drawing:** Version 1 does not draw this row. R5 names one row link (chevron, whole row, 44 px, focus ring) and says nothing about lines inside it; the concept boards are proposals. The product drew it as title over meta lines until S3a. **Regression** since S3a (`2a5f29a4a`), which moved these rows to the shared row link: the old stacking styles are tied to the old row and no longer apply, so the class name’s weight and the meta colour went too. **Same cause** (code read, not walked): the class page’s «Siap» rows, the choosable rows on «Siapkan», probably the job list on «Pendataan». One correction in the shared row link, then each caller looked at: title over meta lines at 1280 and 320, parts kept apart in the accessible name. | walk of 22 Dec | — | a fault (breach of Version 1) | ~~sweep finding: corrected if a genuine breach of the grammar~~ to the owner in the one list after the sweep |
 | C-73 | The class figure on recurring misunderstandings counts every saved answer: a choice the learner changed before finishing, a late answer kept but not counted, and a sitting ended as not counted. A learner who corrected themselves is still in it. **MATERIAL, FAIL by reading; not walked.** Seen by teachers in the class report and class figures. A database change. | reviewer’s item (`CLOSURE-B-FIGURES-READ.md`, `839c874bb`) | — | a fault | for the owner, on the database sheet |
 | C-74 | A receiving administrator’s transfer row shows «— →»: the sending school is named only while the request is new. (re-read) | L-38 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 for an accepted transfer (Chief Architect, 22 Dec); the remainder needs a database change: with the owner |
@@ -473,6 +473,46 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 | `metrik.miskonsepsi.arti` | patterns of mistaken answers shared by many students | mixes answers given before teaching, after it and in quick checks | D-11 |
 | `docs/knowledge-base/D-functional.md` line 52 | school figures never pool across tests; a mixed-test cell never combines | holds by test definition, not by recorded version | D-04 |
 
+## The nine database changes approved for building and testing (owner, 22 Dec, about 12:07Z)
+
+The owner’s answer, word for word as relayed by the Chief Architect:
+
+> «Approved for building and testing all nine database changes, together with your four recommendations. One condition on professional learning: exhausting the one «Tidak dihitung» allowance must not recreate an indefinitely unresolved assessment. Sharon must establish an authorised resolution path without permitting abuse or introducing unrestricted additional attempts. The approved 14-day reassessment policy remains post-4.1. [one sentence held] For publishing, ensure validation applies to the exact content being published and cannot rely on an outdated validation result. Preserve historical evidence. Verify migration compatibility and recovery procedures, including preservation of records created after the migration. All changes remain subject to the comprehensive closure directive and independent verification. This approval authorises development and testing only. Staging and production require separate explicit approval. Proceed.»
+
+**The four recommendations approved** (as relayed): a chapter with two tests keeps its combined figure withheld in 4.1, and linking versions by a confirmed key correction is recorded for after 4.1; the misunderstanding list is after teaching only, with a link to every mapping’s question page; the two facilitator acts; C-69, C-70 and C-71 are «correct in 4.1».
+
+**Three rows of evidence for each change.** «Behaviour»: what a person meets. «Existing records»: the migration run over records that already exist, historical evidence preserved. «Undo»: the recovery procedure carried out with records created after the migration present, and those records preserved. Nothing here is built or run yet.
+
+| Id | Item | Rows | Evidence needed | Status |
+|---|---|---|---|---|
+| DB-1-B | 1 | (held) | Behaviour: a held answer is sent only while it is still the learner’s latest | UNVERIFIED |
+| DB-1-M | 1 | (held) | Existing records: the migration on them | UNVERIFIED |
+| DB-1-U | 1 | (held) | Undo, with later records present | UNVERIFIED |
+| DB-2-B | 2 | C-57 / PL-01 | Behaviour: a professional-learning participant shut out during a Mastery Check can be resolved by an authorised path; using up the one «Tidak dihitung» leaves no assessment open without end; no abuse and no unrestricted further attempts | UNVERIFIED |
+| DB-2-M | 2 | C-57 / PL-01 | Existing records: the migration on them | UNVERIFIED |
+| DB-2-U | 2 | C-57 / PL-01 | Undo, with later records present | UNVERIFIED |
+| DB-3-B | 3 | C-38 | Behaviour: a review mark is refused while an AI draft is undecided | UNVERIFIED |
+| DB-3-M | 3 | C-38 | Existing records: the migration on them | UNVERIFIED |
+| DB-3-U | 3 | C-38 | Undo, with later records present | UNVERIFIED |
+| DB-4-B | 4 | C-28 | Behaviour: a class promotion cannot silently invalidate an open school transfer | UNVERIFIED |
+| DB-4-M | 4 | C-28 | Existing records: the migration on them | UNVERIFIED |
+| DB-4-U | 4 | C-28 | Undo, with later records present | UNVERIFIED |
+| DB-5-B | 5 | C-16 | Behaviour: during an emergency stop a person with no assessment under way reads no line about one | UNVERIFIED |
+| DB-5-M | 5 | C-16 | Existing records: the migration on them | UNVERIFIED |
+| DB-5-U | 5 | C-16 | Undo, with later records present | UNVERIFIED |
+| DB-6-B | 6 | C-23 | Behaviour: a teacher is told why a schedule cannot be changed | UNVERIFIED |
+| DB-6-M | 6 | C-23 | Existing records: the migration on them | UNVERIFIED |
+| DB-6-U | 6 | C-23 | Undo, with later records present | UNVERIFIED |
+| DB-7-B | 7 | D-04, D-11 to D-15 | Behaviour: each report figure does what the three educational decisions and its label say | UNVERIFIED |
+| DB-7-M | 7 | D-04, D-11 to D-15 | Existing records: the migration on them | UNVERIFIED |
+| DB-7-U | 7 | D-04, D-11 to D-15 | Undo, with later records present | UNVERIFIED |
+| DB-8-B | 8 | C-26 | Behaviour: material with no pass mark is not offered as ready, and the offer and the refusal agree | UNVERIFIED |
+| DB-8-M | 8 | C-26 | Existing records: the migration on them | UNVERIFIED |
+| DB-8-U | 8 | C-26 | Undo, with later records present | UNVERIFIED |
+| DB-9-B | 9 | T-01 | Behaviour: publishing checks the exact content being published, never an outdated result | UNVERIFIED |
+| DB-9-M | 9 | T-01 | Existing records: the migration on them | UNVERIFIED |
+| DB-9-U | 9 | T-01 | Undo, with later records present | UNVERIFIED |
+
 ## Acceptance rows owed on the final version
 
 | Ref | To be walked | Status |
@@ -535,7 +575,7 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 
 | Ref | Requirement |
 |---|---|
-| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) |
+| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) **Now a finding** (database item 9 below): publishing reads the stored result and does not run the check again. UNVERIFIED. |
 | T-02 | A draft added after the mark makes it stale |
 | T-03 | The PIN is never in the address, history or storage, or sent twice (only a walk script, not in CI) |
 | T-04 | A lapsed role keeps e-mail sign-in |
