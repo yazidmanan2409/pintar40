@@ -200,3 +200,12 @@ Callers were found by grepping `src/` and `scripts/` for each handler's path and
 - `/api/assets/*` (several callers): shared infrastructure in S4, exercised by each caller's walk.
 - `/api/certificates/issue` (called by the learner player and `lib/sertifikat.ts`): S3b.
 - `/api/sesi/*` (PenjagaSesi in the root layout): the sign-in/session journey, M1; `keluar-semua` with `/akun`.
+
+## Added for S4 (Bob, 22 Dec 01:40Z): the held Pemetaan Awal
+
+| Unit | Route | State to walk | Source |
+|---|---|---|---|
+| S4 | `/belajar/[tugas]` | HELD Pemetaan Awal: the chapter page shows no hold and offers «Lanjutkan Pemetaan Awal» (the home card does say it is held) | `tangkapan/a10b84ae/s4k1-held/` |
+| S4 | `/belajar/[tugas]/pemetaan`, `/belajar/asesmen/[penugasan]` | the held page itself, primary-school words (Daisy S4-K1: two registers on one page) | `tangkapan/a10b84ae/s4k1-held/` |
+
+World: `audit/dunia/fiksasi/s4-ditahan-sd.sql`. Not yet walked: a held Uji Penguasaan.
