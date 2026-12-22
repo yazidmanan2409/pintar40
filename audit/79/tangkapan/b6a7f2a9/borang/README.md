@@ -42,6 +42,6 @@ Scripts: `audit/perjalanan/borang-*.mjs`. Each form was sent wrong, read, correc
 
 ## What fails
 
-Rows 03, 13, 27, 29: a text field left empty without typing gets the bubble and the focus but is **not marked invalid**. The same forms' kind of field is marked once something is typed in it, and an untouched menu or tick box is marked. It is the browser's own behaviour, so it should be expected of any other text field on this list left empty.
+Rows 03, 13, 27, 29: a text field left empty without typing gets the bubble and the focus but is **not marked invalid**. A text field is marked once something has been typed in it; a menu or a tick box left untouched is marked. It is the browser's own behaviour, so it should be expected of any other text field on this list left empty.
 
 Outside the question asked: the check is the browser's alone at this step; whether the server refuses the same value is C87-1, not looked at here.
