@@ -251,14 +251,15 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     window.addEventListener(PERISTIWA_BERAKHIR, tangkap);
     return () => window.removeEventListener(PERISTIWA_BERAKHIR, tangkap);
   }, [putuskan]);
-  // Is the sitting the signed-in person's? false only on the database's own refusal; null when it could not be asked
-  const milikSendiri = useCallback(async (): Promise<boolean | null> => {
+  // Is the sitting the signed-in person's? false only on the database's own refusal; null when the server could not say;
+  // «tak_sampai» when the question never arrived, which is being offline
+  const milikSendiri = useCallback(async (): Promise<boolean | null | "tak_sampai"> => {
     if (!actions.keadaanSesi) return true;
     try {
       const r = await actions.keadaanSesi(sessionId);
       return r.ok ? true : r.kode === "SITTING_NOT_ALLOWED" ? false : null;
     } catch {
-      return null;
+      return "tak_sampai";
     }
   }, [actions, sessionId]);
   // held answers not sent because a later one is saved (kept over a reload until «Mengerti»), those refused because the
@@ -402,7 +403,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   useEffect(() => {
     const periksa = () => {
       if (document.visibilityState !== "visible") return;
-      void milikSendiri().then((m) => { if (m === false) putuskan("bukan_milik"); else if (m) void selaraskan(); });
+      void milikSendiri().then((m) => { if (m === false) putuskan("bukan_milik"); else if (m === true) void selaraskan(); });
     };
     window.addEventListener("focus", periksa);
     document.addEventListener("visibilitychange", periksa);
@@ -464,6 +465,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     if (mode === "REPLAYED") {
       const milik = await milikSendiri();
       if (milik === false) { putuskan("bukan_milik"); return "putus"; }
+      if (milik === "tak_sampai") return takSampai();
       if (milik === null) { void periksaBerakhir(); return "pending"; }
       if (actions.jawabanTersimpan) {
         let j: Awaited<ReturnType<NonNullable<typeof actions.jawabanTersimpan>>>;
@@ -507,6 +509,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         putuskan("bukan_milik");
         return "putus";
       }
+      if (milik === "tak_sampai") return takSampai();
       if (milik === null) { void periksaBerakhir(); return "pending"; }
       if (r.code === "PR001") {
         const held = Number(r.detail);
@@ -642,7 +645,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         // asked before anything else, and before any certificate call
         const milik = await milikSendiri();
         if (milik === false) { putuskan("bukan_milik"); return; }
-        if (milik === null) { setNotice("sync.belum_terkirim"); void periksaBerakhir(); return; }
+        if (milik !== true) { setNotice("sync.belum_terkirim"); void periksaBerakhir(); return; }
       }
       // defect (10 Nov): a sitting the school ended (akhiri_penugasan) is said as such, not as unsaved answers
       // A1 (A1-B1): the teacher ended this one sitting as not counted; its own notice, never the assignment's

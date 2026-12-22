@@ -956,6 +956,10 @@ await step("SESI-J2", "two tabs: the newer answer stays, and the first tab never
   await simpan(d.page, 0);
   await d.page.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
   harus(rec, (await tertahan(d.page)) === 1 && baris(q, MURID.email) === "", "the first tab holds its answer");
+  // the browser says it is back while requests still do not get through: the page tries, fails, and stays offline
+  await d.page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await d.page.waitForTimeout(2000);
+  harus(rec, (await d.page.locator("[data-luring]").count()) === 1 && (await tertahan(d.page)) === 1, "a resend that cannot get through keeps the offline line");
   await simpan(lain, 1);
   harus(rec, await tersimpanTampil(lain), "the second tab saves another answer");
   const benar = dihitung(q, MURID.email, 1);
