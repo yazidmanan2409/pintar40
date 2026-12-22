@@ -26,13 +26,13 @@
  * the server says the configured window has passed. Offline, the ask fails and
  * nothing is offered — which is the required behaviour, not a degradation.
  */
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { PaperEntry, AssistanceState, AssistanceLevel } from "@/lib/assessment-engine";
 import { TeksBaris } from "@/components/teks/Teks";
-import { belumDisimpan, diterimaDariBacaan, idTerbaca, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type Pilihan, type RingkasanJawaban } from "@/lib/kumpulkan";
+import { belumDisimpan, diterimaDariBacaan, idTerbaca, masihTerbaru, sameAnswer, sesudahBaca, soalAwal, type Answer, type Entry, type Layar, type Pilihan, type RingkasanJawaban } from "@/lib/kumpulkan";
 import { PERISTIWA_BERAKHIR, sesiSudahBerakhir, statusSesi } from "@/lib/sesi-berakhir";
 import { bacaDaftar, bacaTerkirim, catatTerkirim, kunciDiganti, kunciDitolak, tambahDaftar, tulisNilai } from "@/lib/peti";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
@@ -54,6 +54,8 @@ export type ItemPlayerProps = {
   children?: ReactNode;
   /** Questions with an answer PINTAR stored after time was up, and does not count. */
   tidakDihitung?: string[];
+  /** Questions with a choice PINTAR stored and does not count because a newer answer was already saved. */
+  tidakDipakai?: string[];
   mode: "PEMETAAN" | "PENGUASAAN";
   /**
    * BOB-50 (D-082(d)): whether this session is the cycle's Uji Penguasaan
@@ -203,7 +205,22 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const [accepted, setAccepted] = useState<Record<string, Answer>>(props.accepted);
   const diterima = useRef(accepted);
   useEffect(() => { diterima.current = accepted; }, [accepted]);
-  const [draft, setDraft] = useState<Record<string, Answer>>({});
+  // the choices on screen not yet acknowledged, each with what it was chosen over; the ref is what a send and a read see
+  const [layar, setLayar] = useState<Record<string, Layar>>({});
+  const layarRef = useRef(layar);
+  const ubahLayar = useCallback((ubah: (l: Record<string, Layar>) => Record<string, Layar>) => {
+    layarRef.current = ubah(layarRef.current);
+    setLayar(layarRef.current);
+  }, []);
+  /** Takes the choice off the screen only if it is still this value. */
+  const lepasLayar = useCallback((item: string, value: Answer) => ubahLayar((l) => {
+    if (!sameAnswer(l[item]?.nilai, value)) return l;
+    const sisa = { ...l };
+    delete sisa[item];
+    return sisa;
+  }), [ubahLayar]);
+  const draft = useMemo<Record<string, Answer>>(
+    () => Object.fromEntries(Object.entries(layar).map(([item, v]) => [item, v.nilai])), [layar]);
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
   const [pending, setPending] = useState<number>(() => readEntries(sessionId).length);
   const [online, setOnline] = useState(() =>
@@ -283,6 +300,13 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     return () => window.clearTimeout(awal);
   }, [sessionId]);
   const [terlambat, setTerlambat] = useState<string[]>(props.tidakDihitung ?? []);
+  // choices PINTAR has and does not count for a newer answer: all it says, those turned away while this page is open
+  // (in the box until «Mengerti»), and those already read there
+  const [tidakDipakai, setTidakDipakai] = useState<string[]>(props.tidakDipakai ?? []);
+  const [tolakKotak, setTolakKotak] = useState<string[]>([]);
+  const [tolakDibaca, setTolakDibaca] = useState<string[]>([]);
+  // how many of this page's sends PINTAR turned away for a newer answer: a hand-in under way stops at one
+  const ditolakLebihLama = useRef(0);
   const pemberitahuanGanti = useRef<HTMLDivElement>(null);
   // A1 (Daisy, A1-B1): THREE ENDINGS, THREE NOTICES. A sitting the teacher handed in is scored; one ended as not counted
   // is not; one ended with its assignment keeps 4.0's notice. Each says its own sentence, told apart by the refusal's
@@ -369,7 +393,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   }, [outboxMax, sessionId]);
 
   // WHAT PINTAR HOLDS NOW, taken onto the page: numbering, what is counted (the only thing shown as saved) and what was
-  // stored too late. Only forward (`diterimaDariBacaan`), and a choice not yet saved is never touched
+  // stored and not counted. Only forward (`diterimaDariBacaan`); what becomes of a choice on screen is `sesudahBaca`
   // WHAT A CHOICE IS MADE OVER: the counted answer the page shows, and this page's earlier choices for the question
   // (those still held included). The database counts an answer only over what its sender had seen or chose
   const idDihitung = useRef<Record<string, string>>({ ...props.dilihat });
@@ -380,7 +404,9 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       ...tertahan.flatMap((e) => [...(e.sendiri ?? []), ...(e.stempel ? [e.stempel] : [])])])].slice(-20);
     const stempel = stempelBaru();
     stempelSaya.current[item] = [...sendiri, stempel].slice(-20);
-    return { stempel, dilihat: idDihitung.current[item] ?? null, sendiri };
+    // what was seen belongs to the moment of choosing
+    const dipilih = layarRef.current[item];
+    return { stempel, dilihat: dipilih ? dipilih.dilihat : idDihitung.current[item] ?? null, sendiri };
   }, [sessionId]);
 
   const ackKe = useRef<Record<string, number>>({});
@@ -390,16 +416,23 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     const { diterima: baru, seqs } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);
     Object.assign(serverSeqs.current, seqs);
     Object.assign(idDihitung.current, idTerbaca(r, seqs));
-    const lama = diterima.current;
-    setDraft((d) => {
-      const sisa = { ...d };
-      for (const [item, v] of Object.entries(baru)) if (sameAnswer(d[item], lama[item]) && !sameAnswer(d[item], v)) delete sisa[item];
-      return sisa;
-    });
+    const tertahan = readEntries(sessionId);
+    const sisa = { ...layarRef.current };
+    for (const [item, v] of Object.entries(baru)) {
+      const dipilih = sisa[item];
+      if (!dipilih) continue;
+      const h = sesudahBaca(
+        { layar: dipilih, diterima: diterima.current[item], antre: tertahan.filter((e) => e.presentedItemId === item), sendiri: stempelSaya.current[item] ?? [] },
+        { nilai: v, id: r.id?.[item] ?? null, stempel: r.stempel?.[item] ?? null });
+      if (h.layar) sisa[item] = h.layar; else delete sisa[item];
+      if (h.kabar) setDiganti(tambahDaftar(kunciDiganti(sessionId), item));
+    }
+    ubahLayar(() => sisa);
     setAccepted((a) => ({ ...a, ...baru }));
-    // a row stored too late stays so: the list only grows
+    // a row stored and not counted stays so: the lists only grow
     setTerlambat((t) => [...new Set([...t, ...r.tidakDihitung])]);
-  }, []);
+    setTidakDipakai((t) => [...new Set([...t, ...(r.ditolak ?? [])])]);
+  }, [sessionId, ubahLayar]);
   // asked when the tab is looked at again and beside the 45-second check: another device may have answered since. Of two
   // reads under way, the one started later wins
   const selaraskan = useCallback(async () => {
@@ -440,32 +473,31 @@ export default function ItemPlayer(props: ItemPlayerProps) {
    * A HELD ANSWER IS SENT ONLY WHILE IT IS STILL THE LEARNER'S LATEST. One that is not leaves the queue, the question
    * keeps what PINTAR holds, and its number is said above the player until «Mengerti».
    */
-  const gantikan = useCallback((e: Entry, seqServer: number, ringkasan?: RingkasanJawaban, sejak: Record<string, number> = {}) => {
+  const lepaskan = useCallback((e: Entry, seqServer: number) => {
     const item = e.presentedItemId;
     dropEntry(sessionId, e);
     // the hand-in manifest carries what PINTAR holds, not the number this page had issued
     serverSeqs.current[item] = seqServer;
     issued.current[item] = seqServer;
-    setDraft((d) => {
-      if (!sameAnswer(d[item], e.value)) return d;
-      const sisa = { ...d };
-      delete sisa[item];
-      return sisa;
-    });
-    setDiganti(tambahDaftar(kunciDiganti(sessionId), item));
+    lepasLayar(item, e.value);
+  }, [lepasLayar, sessionId]);
+  const gantikan = useCallback((e: Entry, seqServer: number, ringkasan?: RingkasanJawaban, sejak: Record<string, number> = {}) => {
+    lepaskan(e, seqServer);
+    setDiganti(tambahDaftar(kunciDiganti(sessionId), e.presentedItemId));
     if (ringkasan) samakan(ringkasan, sejak);
-  }, [samakan, sessionId]);
+  }, [lepaskan, samakan, sessionId]);
+  /** PINTAR has it and does not count it, for a newer answer: said as that, never as «not sent» or «late». */
+  const tolakLebihLama = useCallback((e: Entry, seqServer: number) => {
+    lepaskan(e, seqServer);
+    ditolakLebihLama.current += 1;
+    setTolakKotak((t) => [...new Set([...t, e.presentedItemId])]);
+  }, [lepaskan]);
 
   /** PINTAR stored it after time was up and does not count it: never shown as saved, so the earlier answer stays. */
   const simpanTerlambat = useCallback((item: string, value: Answer) => {
-    setDraft((d) => {
-      if (!sameAnswer(d[item], value)) return d;
-      const sisa = { ...d };
-      delete sisa[item];
-      return sisa;
-    });
+    lepasLayar(item, value);
     setTerlambat((t) => (t.includes(item) ? t : [...t, item]));
-  }, []);
+  }, [lepasLayar]);
 
   // STORED AND NOT COUNTED, never shown as saved: too late (a line says so, once; a repeat says nothing more), or chosen
   // over an answer that is no longer the counted one (silent where this page itself has chosen again since)
@@ -475,10 +507,10 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     if (outcome.endsWith("+retained_unscored")) return "acked";
     if (!outcome.endsWith("+superseded")) return null;
     if (Math.max(issued.current[item] ?? 0, outboxMax(item)) > e.clientSeq) return "acked";
-    gantikan(e, serverSeqs.current[item]);
+    tolakLebihLama(e, serverSeqs.current[item]);
     void selaraskan();
     return "diganti";
-  }, [gantikan, outboxMax, selaraskan, simpanTerlambat]);
+  }, [outboxMax, selaraskan, simpanTerlambat, tolakLebihLama]);
 
   /*
    * ONE DELIVERY, CLASSIFIED BY THE SERVER'S CODE (R1). Only an acknowledgement
@@ -511,7 +543,18 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         const server = j.ok ? j.ringkasan.tertinggi[item] : undefined;
         const terkirim = bacaTerkirim(sessionId, item);
         if (!masihTerbaru(cur, server, terkirim)) {
-          gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan : undefined, sejak);
+          // it arrived and is not counted, only the reply was lost: said as what it was, never as «not sent»
+          const tiba = j.ok && server?.seq === cur.clientSeq ? j.ringkasan : null;
+          if (tiba?.ditolak?.includes(item)) {
+            tolakLebihLama(cur, cur.clientSeq);
+            void selaraskan();
+          } else if (tiba?.tidakDihitung.includes(item)) {
+            lepaskan(cur, cur.clientSeq);
+            simpanTerlambat(item, cur.value);
+            void selaraskan();
+          } else {
+            gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan : undefined, sejak);
+          }
           return "diganti";
         }
       }
@@ -578,7 +621,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return "pending";
     }
     return "pending";
-  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, sessionId, tidakTercatat]);
+  }, [actions, akhiri, gantikan, lepaskan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, selaraskan, sessionId, simpanTerlambat, tidakTercatat, tolakLebihLama]);
 
   /** Every entry still held, oldest first per item. Stops at the first lost request. */
   const flush = useCallback(async (): Promise<Delivery | "clear"> => {
@@ -651,7 +694,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const finish = useCallback(async () => {
     if (finishing || putusRef.current) return;
     // an unread notice about an answer that was not sent stops the hand-in here (never a deadline or a teacher's end)
-    if (bacaDaftar(kunciDiganti(sessionId)).length > 0) { pemberitahuanGanti.current?.focus(); return; }
+    if (bacaDaftar(kunciDiganti(sessionId)).length > 0 || tolakKotak.length > 0) { pemberitahuanGanti.current?.focus(); return; }
     setFinishing(true);
     setNotice(null);
     try {
@@ -660,10 +703,11 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       for (const u of belumDisimpan(paper.map((p) => p.presentedItemId), draft, accepted, readEntries(sessionId))) {
         putEntry(sessionId, { presentedItemId: u.presentedItemId, clientSeq: nextSeq(u.presentedItemId), value: u.value, ...pilihan(u.presentedItemId) });
       }
+      const sebelum = ditolakLebihLama.current;
       const f = await flush();
       if (f === "putus") return;
       // found while sending: this press stops at the notice
-      if (bacaDaftar(kunciDiganti(sessionId)).length > 0) { setAsking(false); return; }
+      if (bacaDaftar(kunciDiganti(sessionId)).length > 0 || ditolakLebihLama.current > sebelum) { setAsking(false); return; }
       if (f === "offline") { setNotice("sync.belum_terkirim"); return; }
       if (readEntries(sessionId).length > 0) { setNotice("sync.belum_tersimpan"); return; }
       const manifest: Record<string, number> = {};
@@ -708,7 +752,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     } finally {
       setFinishing(false);
     }
-  }, [accepted, actions, akhiri, draft, finishHref, finishing, flush, memintaSertifikat, milikSendiri, nextSeq, paper, periksaBerakhir, pilihan, putuskan, router, sessionId]);
+  }, [accepted, actions, akhiri, draft, finishHref, finishing, flush, memintaSertifikat, milikSendiri, nextSeq, paper, periksaBerakhir, pilihan, putuskan, router, sessionId, tolakKotak]);
 
   // ---------------------------------------- integrity observations (F-09)
   /*
@@ -868,7 +912,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const choose = useCallback((posisi: number) => {
     if (!current) return;
     const multi = current.item.item_type === "MCQ_MULTI";
-    const existing = draft[current.presentedItemId] ?? accepted[current.presentedItemId];
+    const existing = layarRef.current[current.presentedItemId]?.nilai ?? accepted[current.presentedItemId];
     let next: Answer;
     if (multi) {
       const set = new Set(Array.isArray((existing as { posisi: number[] } | undefined)?.posisi)
@@ -878,7 +922,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     } else {
       next = { posisi };
     }
-    setDraft((d) => ({ ...d, [current.presentedItemId]: next }));
+    ubahLayar((l) => ({ ...l, [current.presentedItemId]: { nilai: next, dilihat: idDihitung.current[current.presentedItemId] ?? null } }));
     const now = Date.now();
     const recent = [...(changes.current[current.presentedItemId] ?? []), now].filter((x) => now - x < 5_000);
     changes.current[current.presentedItemId] = recent;
@@ -886,7 +930,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     // §4: no auto-advance and no auto-commit in the formal test — the learner
     // confirms. The diagnostic screen commits when they move on.
     if (!formal) void send(current, next);
-  }, [current, draft, accepted, formal, send, observe, index]);
+  }, [current, accepted, formal, send, observe, index, ubahLayar]);
 
   const go = useCallback((to: number) => {
     if (to < 0 || to >= paper.length) return;
@@ -985,27 +1029,32 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const nomor = (daftar: number[]) => daftar.map((i) => format.number(i + 1, props.locale)).join(", ");
   const soalDiganti = urutanSoal(diganti);
   const soalTerlambat = urutanSoal(terlambat);
+  const soalTolakKotak = urutanSoal(tolakKotak);
+  const soalTidakDipakai = urutanSoal(tidakDipakai.filter((x) => !tolakKotak.includes(x) && !tolakDibaca.includes(x)));
+  const soalKotak = urutanSoal([...diganti, ...tolakKotak]);
   const jumlahDitolak = urutanSoal(ditolak).length;
 
   return (
     <>
     {props.children}
     <div className="pin-player" data-pemain="">
-      {soalDiganti.length > 0 ? (
+      {soalKotak.length > 0 ? (
         <div className="pin-pending" role="status" tabIndex={-1} ref={pemberitahuanGanti} data-diganti="">
-          <p>{isi(kata("pengerjaan.berakhir.lebih_baru"), { nomor: nomor(soalDiganti) })}</p>
+          {soalDiganti.length > 0 ? <p>{isi(kata("pengerjaan.berakhir.lebih_baru"), { nomor: nomor(soalDiganti) })}</p> : null}
+          {soalTolakKotak.length > 0 ? <p>{isi(kata("pengerjaan.berakhir.tidak_dipakai"), { nomor: nomor(soalTolakKotak) })}</p> : null}
           {!diakhiri && !ditahan && !lewat ? <p>{kata("pengerjaan.berakhir.pilih_lagi")}</p> : null}
           <div className="pin-actions">
-            <button disabled={diakhiri || ditahan || lewat} type="button" className="pin-btn" onClick={() => go(soalDiganti[0])}>
-              {isi(kata("pengerjaan.berakhir.buka_soal"), { n: format.number(soalDiganti[0] + 1, props.locale) })}
+            <button disabled={diakhiri || ditahan || lewat} type="button" className="pin-btn" onClick={() => go(soalKotak[0])}>
+              {isi(kata("pengerjaan.berakhir.buka_soal"), { n: format.number(soalKotak[0] + 1, props.locale) })}
             </button>
-            <button disabled={diakhiri || ditahan || lewat} type="button" className="pin-btn" onClick={() => { tulisNilai(kunciDiganti(sessionId), null); setDiganti([]); }}>
+            <button disabled={diakhiri || ditahan || lewat} type="button" className="pin-btn" onClick={() => { tulisNilai(kunciDiganti(sessionId), null); setDiganti([]); setTolakDibaca((t) => [...t, ...tolakKotak]); setTolakKotak([]); }}>
               {kata("tur.tip.mengerti")}
             </button>
           </div>
         </div>
       ) : null}
       {soalTerlambat.length > 0 ? <p className="pin-pending" role="status" data-tidak-dinilai="">{isi(kata("pengerjaan.berakhir.tidak_dinilai"), { nomor: nomor(soalTerlambat) })}</p> : null}
+      {soalTidakDipakai.length > 0 ? <p className="pin-pending" role="status" data-tidak-dipakai="">{isi(kata("pengerjaan.berakhir.tidak_dipakai"), { nomor: nomor(soalTidakDipakai) })}</p> : null}
       {jumlahDitolak > 0 ? <p className="pin-pending" role="status" data-terlambat="">{isi(kata("pengerjaan.berakhir.terlambat"), { n: format.number(jumlahDitolak, props.locale) })}</p> : null}
       {/* ---------------------------------------------------------- chrome */}
       <div className="pin-soalbar">

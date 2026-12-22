@@ -226,6 +226,12 @@ export async function answersSoFar(db: EngineClient, sessionId: string) {
     await call(db, "session_answers", { p_session: sessionId }));
 }
 
+/** Why each stored answer of the sitting that is not counted is not (`session_uncounted`). */
+export async function answersUncounted(db: EngineClient, sessionId: string) {
+  return rows<{ presented_item_id: string; sebab: "TERLAMBAT" | "DITOLAK" | "DIGANTI_SENDIRI" }>(
+    await call(db, "session_uncounted", { p_session: sessionId }));
+}
+
 export async function answer(
   db: EngineClient, presentedItemId: string, clientSeq: number, value: LearnerAnswer,
   receiptMode: "LIVE" | "REPLAYED" | "LATE_SYNC" = "LIVE", clientAssertedAt?: string,

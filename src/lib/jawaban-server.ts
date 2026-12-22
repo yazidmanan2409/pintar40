@@ -13,6 +13,8 @@ export async function bacaJawaban(db: SupabaseClient, sesi: string): Promise<Rin
 
 /** The same, over answers already read. */
 export async function denganDihitung(db: SupabaseClient, sesi: string, jawaban: BarisJawaban[]): Promise<RingkasanJawaban> {
-  const { data, error } = await db.from("responses").select("presented_item_id, client_seq, generasi, is_final").eq("session_id", sesi);
-  return ringkasJawaban(jawaban, error ? null : (data as BarisDihitung[]));
+  const { data, error } = await db.from("responses").select("presented_item_id, client_seq, generasi, is_final, client_asserted_at").eq("session_id", sesi);
+  // why the others are not counted; a read that fails says nothing about them
+  const sebab = await engine.answersUncounted(db as unknown as engine.EngineClient, sesi).catch(() => []);
+  return ringkasJawaban(jawaban, error ? null : (data as BarisDihitung[]), sebab);
 }

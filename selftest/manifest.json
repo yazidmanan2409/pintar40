@@ -10235,6 +10235,11 @@
       "proves": "executes on a database on real connections, selftest/sesi-serentak.test.ts: sends at the same moment over one answer, and five changes of session in turn with a held send at each, leave counted the answer chosen last by a reader"
     },
     {
+      "id": "SESI-T01",
+      "runner": "static",
+      "proves": "executes on a database, selftest/sesi-serentak.test.ts: one table of the page's side (nothing chosen, chosen not saved, reply lost, held offline, second choice on its way) against what PINTAR is found to hold, and what is shown, counted and said after looking again, «Simpan», «Kumpulkan» and a reload"
+    },
+    {
       "id": "ANGKA-D2",
       "runner": "static",
       "proves": "executes on a database, selftest/angka-berlaku.test.ts, rolled back: the class misunderstanding list counts only the counted answer of each learner's latest finished Mastery Check, its population is who sat, and under MC-10 it keeps the earlier population"

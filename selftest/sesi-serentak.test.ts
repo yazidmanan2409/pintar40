@@ -9,11 +9,13 @@
  *   SESI-D01  another signed-in learner, and somebody signed out, are refused the sitting's paper and answers, sending,
  *             handing in and its state
  *
- * A send held over two changes of session is SESI-C02's and SESI-C03's, below.
+ * A send held over two changes of session is SESI-C02's and SESI-C03's, below; what a read of PINTAR does to the choice
+ * on screen and to the held one is SESI-T01's table.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
+import { belumDisimpan, masihTerbaru, ringkasJawaban, sameAnswer, sesudahBaca, type Entry, type Layar } from "../src/lib/kumpulkan";
 import { Checks, type SelfTest } from "./lib";
 
 const db = () => process.env.SUPABASE_DB_URL!;
@@ -164,6 +166,193 @@ function meja(s: string, u: string) {
     baris: () => Number(sekarang(`select count(*) from public.responses r where r.presented_item_id = ${soal}`).out),
     ambil: (sesi: string) => sekarang(`begin; ${masuk(u, sesi)} select public.lanjutkan_di_sini('${s}'); commit;`),
     soal,
+  };
+}
+
+/*
+ * SESI-T01 · WHAT BECOMES OF THE CHOICE ON SCREEN AND OF THE HELD ONE WHEN PINTAR'S ANSWER IS READ, one table. Each
+ * cell is one sitting of one learner. `a` is what PINTAR counted when the page loaded, `b` the learner's choice, `c` another
+ * tab's or device's, `d` a second choice made while `b` was on its way. A cell is «shown/counted/said»: the option on
+ * screen, the option PINTAR counts, and what the page says (`lama`: an earlier choice was not sent; `tolak`: stored and
+ * not scored, a newer answer was saved; `telat`: stored after time was up). The four columns: after the read («looks
+ * again»), then after «Simpan», after «Kumpulkan», and after a reload, each from the read.
+ *
+ * THE KINDS. Where a tap saves at once (Pemetaan Awal) a choice is never «chosen, not saved»: those rows are «Simpan»
+ * only, and «Simpan» in the other rows is a second tap there. The database decides the same for both kinds.
+ *
+ * The read, `sesudahBaca`, `belumDisimpan`, `masihTerbaru` and the database are the real ones. What the player does with
+ * them when it sends is restated here in `kirim` and `ulang`; the player itself is walked in audit/b8-jalan.mjs.
+ */
+type Halaman = "tanpa" | "belum" | "balasan_hilang" | "tertahan" | "kedua";
+type Temuan = "kosong" | "sama" | "lama" | "baru" | "telat" | "tolak" | "sendiri";
+const JENIS: Record<Halaman, "keduanya" | "simpan"> = { tanpa: "keduanya", belum: "simpan", balasan_hilang: "keduanya", tertahan: "keduanya", kedua: "simpan" };
+/** Cells that cannot happen: PINTAR has the choice whose reply was lost, so it holds something and something newer than `a`. */
+const TAK_MUNGKIN = ["balasan_hilang|kosong", "balasan_hilang|lama"];
+const TABEL: Record<string, [string, string, string, string]> = {
+  "tanpa|kosong": ["-/-/", "-/-/", "-/-/", "-/-/"],
+  "tanpa|sama": ["a/a/", "a/a/", "a/a/", "a/a/"],
+  "tanpa|lama": ["a/a/", "a/a/", "a/a/", "a/a/"],
+  "tanpa|baru": ["c/c/", "c/c/", "c/c/", "c/c/"],
+  "tanpa|telat": ["a/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
+  "tanpa|tolak": ["c/c/tolak", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
+  "belum|kosong": ["b/-/", "b/b/", "b/b/", "-/-/"],
+  "belum|sama": ["b/b/", "b/b/", "b/b/", "b/b/"],
+  "belum|lama": ["b/a/", "b/b/", "b/b/", "a/a/"],
+  "belum|baru": ["c/c/lama", "c/c/lama", "c/c/lama", "c/c/lama"],
+  "belum|telat": ["b/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
+  "belum|tolak": ["c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
+  "balasan_hilang|sama": ["b/b/", "b/b/", "b/b/", "b/b/"],
+  "balasan_hilang|baru": ["b/c/", "c/c/tolak", "c/c/lama", "c/c/lama"],
+  "balasan_hilang|telat": ["b/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
+  "balasan_hilang|tolak": ["b/c/tolak", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
+  "tertahan|kosong": ["b/-/", "b/b/", "b/b/", "b/b/"],
+  "tertahan|sama": ["b/b/", "b/b/", "b/b/", "b/b/"],
+  "tertahan|lama": ["b/a/", "b/b/", "b/b/", "b/b/"],
+  "tertahan|baru": ["b/c/", "c/c/tolak", "c/c/lama", "c/c/lama"],
+  "tertahan|telat": ["b/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
+  "tertahan|tolak": ["b/c/tolak", "c/c/tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
+  "kedua|lama": ["d/a/", "d/d/", "d/d/", "b/b/"],
+  "kedua|sendiri": ["d/b/", "d/d/", "d/d/", "b/b/"],
+  "kedua|baru": ["c/c/lama", "c/c/lama", "c/c/lama", "c/c/lama"],
+  "kedua|tolak": ["c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
+};
+const HURUF = ["-", "a", "b", "c", "d"];
+const posisi = (h: string) => HURUF.indexOf(h);
+const huruf = (v: unknown) => HURUF[(v as { posisi?: number } | undefined)?.posisi ?? 0];
+
+/** One cell's sitting and page: what PINTAR holds, what the page holds, and the player's acts on them. */
+function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, temuan: Temuan) {
+  const m = meja(s, u);
+  const butir = sekarang(`select ${m.soal}::text`).out;
+  const layarSendiri: string[] = [];
+  let antre: Entry[] = [];
+  let layar: Layar | undefined;
+  let diterima: { posisi: number } | undefined;
+  let idDihitung: string | null = null;
+  const kata = new Set<string>();
+  const simpanan = new Set<string>();   // the device keeps «not sent» over a reload, until «Mengerti»
+  let seqServer = 0;
+  let terkirim = 0;                     // the highest number the device has had acknowledged
+  const catat = (seq: number, h: string, d: { stempel: string; dilihat?: string | null; sendiri?: string[] }) => m.kirim(sesi, seq, posisi(h), d);
+  const baca = () => {
+    const r = sekarang(`begin; ${masuk(u, sesi)} select json_build_object(
+      'jawaban', coalesce((select json_agg(x) from public.session_answers('${s}') x), '[]'),
+      'dihitung', coalesce((select json_agg(x) from (select presented_item_id, client_seq, generasi, is_final, client_asserted_at from public.responses where session_id = '${s}') x), '[]'),
+      'sebab', coalesce((select json_agg(x) from public.session_uncounted('${s}') x), '[]')); commit;`);
+    const j = JSON.parse(r.out.slice(r.out.indexOf('{"jawaban"'))) as { jawaban: Parameters<typeof ringkasJawaban>[0]; dihitung: Parameters<typeof ringkasJawaban>[1]; sebab: Parameters<typeof ringkasJawaban>[2] };
+    return ringkasJawaban(j.jawaban, j.dihitung, j.sebab);
+  };
+  /** a read taken onto the page, as `samakan` does it */
+  const lihat = () => {
+    const r = baca();
+    seqServer = Math.max(seqServer, r.tertinggi[butir]?.seq ?? 0);
+    const v = r.diterima[butir] as { posisi: number } | undefined;
+    if (v) {
+      const h = sesudahBaca({ layar, diterima, antre, sendiri: layarSendiri }, { nilai: v, id: r.id?.[butir] ?? null, stempel: r.stempel?.[butir] ?? null });
+      layar = h.layar;
+      if (h.kabar) simpanan.add("lama");
+      diterima = v;
+      idDihitung = r.id?.[butir] ?? null;
+    }
+    if (r.tidakDihitung.includes(butir)) kata.add("telat");
+    if (r.ditolak?.includes(butir)) kata.add("tolak");
+    return r;
+  };
+  const buang = (e: Entry) => {
+    antre = antre.filter((x) => x !== e);
+    if (layar && sameAnswer(layar.nilai, e.value)) layar = undefined;
+  };
+  /** the player takes a choice: its number, its stamp, and what it was chosen over */
+  const ambil = (nilai: { posisi: number }, dilihat: string | null): Entry => {
+    const nomor = 1 + Math.max(seqServer, ...antre.map((e) => e.clientSeq));
+    const e: Entry = { presentedItemId: butir, clientSeq: nomor, value: nilai, dasar: seqServer, stempel: stempel(), dilihat, sendiri: [...layarSendiri] };
+    layarSendiri.push(e.stempel!);
+    antre.push(e);
+    return e;
+  };
+  const kirim = (e: Entry) => {
+    let r = catat(e.clientSeq, huruf(e.value), { stempel: e.stempel!, dilihat: e.dilihat, sendiri: e.sendiri });
+    if (r.hasil === "PR001") {
+      e.clientSeq = 1 + baca().tertinggi[butir].seq;
+      r = catat(e.clientSeq, huruf(e.value), { stempel: e.stempel!, dilihat: e.dilihat, sendiri: e.sendiri });
+    }
+    if (!c.expect(/^(RECORDED|ACKNOWLEDGED)/.test(r.hasil), `${halaman}|${temuan}: a send was answered ${r.hasil}`)) return;
+    seqServer = Math.max(seqServer, e.clientSeq);
+    terkirim = Math.max(terkirim, e.clientSeq);
+    if (r.hasil.endsWith("+retained_unscored")) { kata.add("telat"); buang(e); }
+    else if (r.hasil.endsWith("+superseded")) { if (!antre.some((x) => x.clientSeq > e.clientSeq)) { kata.add("tolak"); buang(e); } else antre = antre.filter((x) => x !== e); }
+    else { antre = antre.filter((x) => x !== e); idDihitung = r.id; diterima = e.value as { posisi: number }; }
+  };
+  /** the held choices, sent again only while each is still the latest */
+  const ulang = () => {
+    for (const e of [...antre].sort((a, b) => a.clientSeq - b.clientSeq)) {
+      const r = baca();
+      const server = r.tertinggi[butir];
+      if (masihTerbaru(e, server, terkirim)) { kirim(e); continue; }
+      const tiba = server?.seq === e.clientSeq;
+      if (tiba && r.ditolak?.includes(butir)) kata.add("tolak");
+      else if (tiba && r.tidakDihitung.includes(butir)) kata.add("telat");
+      else simpanan.add("lama");
+      buang(e);
+    }
+    lihat();
+  };
+
+  const lain = (h: string, dilihat: string | null) => catat(1 + (baca().tertinggi[butir]?.seq ?? 0), h, { stempel: stempel(), dilihat });
+  const lewatWaktu = () => c.expect(sekarang(`begin; set local session_replication_role = replica;
+    update public.assessment_sessions set authoritative_deadline = now() - interval '2 days' where id = '${s}'; commit;`).ok, "the deadline could not be moved");
+
+  // the page loads, and the learner chooses
+  if (!(temuan === "kosong")) lain("a", null);
+  lihat();
+  const idA = idDihitung;
+  if (halaman === "belum") layar = { nilai: { posisi: 2 }, dilihat: idA };
+  if (halaman === "balasan_hilang" || halaman === "tertahan") { layar = { nilai: { posisi: 2 }, dilihat: idA }; ambil(layar.nilai as { posisi: number }, idA); }
+  if (halaman === "kedua") { ambil({ posisi: 2 }, idA); layar = { nilai: { posisi: 4 }, dilihat: idA }; }
+
+  // what PINTAR comes to hold before the next read
+  if (halaman === "balasan_hilang") {
+    if (temuan === "telat") lewatWaktu();
+    if (temuan === "tolak") lain("c", idA);
+    kirim(antre[0]);
+    // the reply never came: the page knows only that it sent
+    const e: Entry = { presentedItemId: butir, clientSeq: seqServer, value: { posisi: 2 }, dasar: idA ? 1 : 0, stempel: layarSendiri[0], dilihat: idA, sendiri: [] };
+    antre = [e]; layar = { nilai: e.value, dilihat: idA }; diterima = idA ? { posisi: 1 } : undefined; idDihitung = idA; seqServer = idA ? 1 : 0;
+    kata.clear();
+    if (temuan === "baru") lain("c", sekarang(`select r.id from public.responses r where r.presented_item_id = '${butir}' and r.is_final order by r.generasi desc, r.client_seq desc limit 1`).out);
+  } else if (halaman === "kedua" && temuan === "sendiri") {
+    catat(antre[0].clientSeq, "b", { stempel: antre[0].stempel!, dilihat: idA });
+  } else if (halaman === "kedua" && temuan === "tolak") {
+    lain("c", idA);
+    const e = antre[0];
+    e.clientSeq = 1 + baca().tertinggi[butir].seq;
+    catat(e.clientSeq, "b", { stempel: e.stempel!, dilihat: idA });
+  } else {
+    if (temuan === "sama" && halaman !== "tanpa") lain("b", idA);
+    if (temuan === "baru") lain("c", idA);
+    if (temuan === "telat") { lewatWaktu(); lain("c", idA); }
+    if (temuan === "tolak") { lain("c", idA); lain("d", idA); }
+  }
+
+  const kalimat = () => `${huruf(layar?.nilai ?? diterima)}/${huruf(baca().diterima[butir])}/${[...new Set([...kata, ...simpanan])].sort().join("+")}`;
+  return {
+    lihat,
+    kalimat,
+    simpan: () => {
+      // «Simpan» (or a second tap) is offered while what is on screen is not the saved answer
+      if (layar && !sameAnswer(diterima, layar.nilai)) { kirim(ambil(layar.nilai as { posisi: number }, layar.dilihat)); lihat(); }
+    },
+    kumpulkan: () => {
+      for (const v of belumDisimpan([butir], layar ? { [butir]: layar.nilai } : {}, diterima ? { [butir]: diterima } : {}, antre)) {
+        ambil(v.value as { posisi: number }, layar!.dilihat);
+      }
+      ulang();
+    },
+    muat: () => {
+      layar = undefined; diterima = undefined; idDihitung = null; seqServer = 0; kata.clear();
+      lihat();
+      ulang();
+    },
   };
 }
 
@@ -468,6 +657,43 @@ export const sesiSerentakTests: SelfTest[] = [
         for (const p of dibuat) hapusSesi(c, p.s, p.u);
       }
       return c.verdict("executes on real connections: of three sends over one answer at the same moment only the first counts; through five changes of session, each with a held send, the answer chosen last by a reader stays counted");
+    },
+  },
+  {
+    id: "SESI-T01",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const dunia = siapkan(c, repoRoot);
+      if (!dunia) return c.verdict("");
+      const halamanSemua: Halaman[] = ["tanpa", "belum", "balasan_hilang", "tertahan", "kedua"];
+      const temuanSemua: Temuan[] = ["kosong", "sama", "lama", "baru", "telat", "tolak"];
+      // every cell of the product is in the table or named as one that cannot happen
+      for (const h of halamanSemua.filter((x) => x !== "kedua")) for (const t of temuanSemua) {
+        c.expect(Boolean(TABEL[`${h}|${t}`]) !== TAK_MUNGKIN.includes(`${h}|${t}`), `${h}|${t} is neither in the table nor named as impossible`);
+      }
+      let nomor = 0;
+      for (const [nama, mau] of Object.entries(TABEL)) {
+        const [halaman, temuan] = nama.split("|") as [Halaman, Temuan];
+        const dapat: string[] = [];
+        // «looks again» is read in the same sitting; each act after it needs its own, since an answer is never removed
+        for (const lalu of ["simpan", "kumpulkan", "muat"] as const) {
+          const sesi = randomUUID();
+          const punya = buatSesi(c, `${dunia}-${++nomor}`, sesi);
+          if (!punya) return c.verdict("");
+          try {
+            const p = sel(c, punya.s, punya.u, sesi, halaman, temuan);
+            p.lihat();
+            if (dapat.length === 0) dapat.push(p.kalimat());
+            p[lalu]();
+            dapat.push(p.kalimat());
+          } finally {
+            hapusSesi(c, punya.s, punya.u);
+          }
+        }
+        c.expect(dapat.join(" ") === mau.join(" "), `${nama} (${JENIS[halaman]}): ${dapat.join(" ")}, expected ${mau.join(" ")}`);
+      }
+      return c.verdict("executes the one table of the assessment page's read rule on a database: for every state of the page's side against every state PINTAR can be found in, what is shown, counted and said after looking again, «Simpan», «Kumpulkan» and a reload");
     },
   },
 ];

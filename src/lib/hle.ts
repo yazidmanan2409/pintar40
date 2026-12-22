@@ -496,6 +496,7 @@ export type HleEvent =
   | "pengerjaan.berakhir.pilih_lagi"
   | "pengerjaan.berakhir.buka_soal"
   | "pengerjaan.berakhir.tidak_dinilai"
+  | "pengerjaan.berakhir.tidak_dipakai"
   | "pengerjaan.galat.sitting_failed"
   // C1w: the item workbench's refusals and problems (src/lib/soal-kontrak.ts)
   | "studio.soal.galat.draft_not_allowed"
@@ -4665,6 +4666,7 @@ const table: Table = {
   "pengerjaan.berakhir.pilih_lagi": { default: "Anda boleh memilih lagi.", en: "You can choose again." },
   "pengerjaan.berakhir.buka_soal": { default: "Buka soal {n}", en: "Go to question {n}" },
   "pengerjaan.berakhir.tidak_dinilai": { default: "Soal {nomor}: jawaban ini baru tersimpan setelah waktu habis, jadi tidak dinilai.", en: "Questions with an answer that arrived after time was up: {nomor}. An answer saved that late is not scored." },
+  "pengerjaan.berakhir.tidak_dipakai": { default: "Soal {nomor}: jawaban yang lebih baru sudah tersimpan, jadi pilihan sebelumnya tidak dipakai.", en: "Questions with a later answer already saved: {nomor}. What was chosen earlier was not used." },
   "pengerjaan.galat.sitting_failed": { default: "Perubahan belum tersimpan. Coba lagi.", en: "The change was not saved. Try again." },
   // C1w (O41-10, O41-11, O41-18, O41-19): the item workbench's refusals, said to the staff who meet them
   "studio.soal.galat.draft_not_allowed": { default: "Anda tidak dapat mengubah soal dalam draf ini.", en: "You cannot change the questions in this draft." },

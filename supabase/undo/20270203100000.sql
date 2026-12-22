@@ -5,8 +5,11 @@
 --
 -- record_answer is restored to its previous signature and body. session_answers is restored to its previous signature
 -- and KEEPS returning the counted row only: answers kept uncounted while the migration was live stay in the table as
--- evidence and must not be read back as the learner's answer. No row is changed or removed.
+-- evidence and must not be read back as the learner's answer. No row is changed or removed: answer_bases (why a row
+-- was not counted) stays, unread.
 drop function public.record_answer(uuid, integer, jsonb, timestamptz, public.receipt_mode, uuid, timestamptz[]);
+drop function public.session_uncounted(uuid);
+delete from public.client_rpc_registry where function_name = 'session_uncounted';
 
 create function public.record_answer(
   p_presented_item uuid, p_client_seq integer, p_jawaban jsonb,

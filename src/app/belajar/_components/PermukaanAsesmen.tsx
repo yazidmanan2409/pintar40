@@ -240,6 +240,7 @@ export default async function PermukaanAsesmen({
           seqs={seqs}
           dilihat={jawaban.id}
           tidakDihitung={jawaban.tidakDihitung}
+          tidakDipakai={jawaban.ditolak}
           mode={mode}
           memintaSertifikat={session?.mode === "POST_TEST"}
           stage={session?.stage ?? null}

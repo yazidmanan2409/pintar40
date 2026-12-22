@@ -13,11 +13,24 @@
 --   * An answer that would count is numbered above the counted one (PR001, as a taken number already is), so every reader
 --     that orders by number alone agrees with the scorer.
 -- session_answers returns the one counted row of each question, chosen as scoring chooses it, with its id.
+-- WHY A ROW IS NOT COUNTED is written when it is stored (answer_bases, no client grant) and read by
+-- session_uncounted: TERLAMBAT (past the late window; every uncounted row stored before this change is one), DITOLAK
+-- (chosen over an answer that was no longer the counted one), DIGANTI_SENDIRI (the same, and the sender's own later
+-- choice, which names it, counts). Nothing already stored is changed.
 --
 -- UNCHANGED: who may write (the gate, ownership, controller, holds, ended sittings), the deadline and late window, how
 -- scoring picks the counted answer, every stored row, attempts, submit_response.
 -- ENGINE: unchanged; scoring, the final-answer rule, the deadline and the late window are as before. CATALOGUE: unchanged.
 -- UNDONE BY: supabase/undo/20270203100000.sql. The app that sends p_dilihat and p_sendiri goes and comes back with it.
+
+create table if not exists public.answer_bases (
+  response_id uuid primary key references public.responses (id) on delete cascade,
+  session_id uuid not null references public.assessment_sessions (id) on delete cascade,
+  refused boolean not null,
+  own_stamps timestamptz[] not null default '{}');
+create index if not exists answer_bases_session on public.answer_bases (session_id);
+alter table public.answer_bases enable row level security;
+revoke all on public.answer_bases from public, anon, authenticated;
 
 drop function public.record_answer(uuid, integer, jsonb, timestamptz, public.receipt_mode);
 
@@ -153,6 +166,11 @@ begin
     from public.submit_response(p_presented_item, p_client_seq, v_value,
                                 p_client_asserted_at, v_mode, v_scorable and v_counts) r;
 
+  if v_out = 'RECORDED' then
+    insert into public.answer_bases (response_id, session_id, refused, own_stamps)
+    values (v_rid, v_session, v_scorable and not v_counts, coalesce(p_sendiri, '{}'));
+  end if;
+
   -- the reply says whether that row counts now
   select r.* into v_row from public.responses r where r.id = v_rid;
   response_id := v_rid;
@@ -209,6 +227,32 @@ end $$;
 revoke all on function public.session_answers(uuid) from public, anon, authenticated;
 grant execute on function public.session_answers(uuid) to authenticated, service_role;
 
+-- each uncounted row of the caller's own sitting, and why
+create or replace function public.session_uncounted(p_session uuid)
+returns table (presented_item_id uuid, sebab text)
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  if not public.session_is_mine(p_session) then
+    raise exception 'this session belongs to someone else';
+  end if;
+  return query
+    select r.presented_item_id,
+           case when not coalesce(b.refused, false) then 'TERLAMBAT'
+                when exists (select 1 from public.responses c join public.answer_bases cb on cb.response_id = c.id
+                              where c.presented_item_id = r.presented_item_id and c.is_final
+                                and r.client_asserted_at = any (cb.own_stamps)) then 'DIGANTI_SENDIRI'
+                else 'DITOLAK' end
+      from public.responses r left join public.answer_bases b on b.response_id = r.id
+     where r.session_id = p_session and not r.is_final;
+end $$;
+
+revoke all on function public.session_uncounted(uuid) from public, anon, authenticated;
+grant execute on function public.session_uncounted(uuid) to authenticated, service_role;
+
+insert into public.client_rpc_registry (function_name, exposure, note) values
+  ('session_uncounted', 'LEARNER', 'why each stored answer of the caller''s own sitting that is not counted is not; no answer, key or score')
+on conflict (function_name) do nothing;
+
 do $$
 declare v_fn regprocedure := 'public.record_answer(uuid,integer,jsonb,timestamptz,public.receipt_mode,uuid,timestamptz[])'::regprocedure;
 begin
@@ -219,6 +263,9 @@ begin
      or not has_function_privilege('authenticated', 'public.session_answers(uuid)', 'execute')
      or has_function_privilege('anon', 'public.session_answers(uuid)', 'execute') then
     raise exception 'the two functions do not have the grants they had';
+  end if;
+  if has_table_privilege('authenticated', 'public.answer_bases', 'select') or has_function_privilege('anon', 'public.session_uncounted(uuid)', 'execute') then
+    raise exception 'why a row is not counted is read only through session_uncounted, by its own learner';
   end if;
   if position('pengerjaan_gerbang' in pg_get_functiondef(v_fn)) = 0 then
     raise exception 'record_answer lost its gate';
