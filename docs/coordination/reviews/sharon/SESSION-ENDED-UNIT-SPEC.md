@@ -129,3 +129,7 @@ A sitting that is handed in or expired but not yet scored still takes a late ans
 
 - Words of record are now `9b2a82c9c` (`alat/sesi-harapan.json`, `sesi-sd-harapan.json`): §10's change is in, «belum pasti tersimpan» replaces «belum sampai» throughout, and «too late» is `pengerjaan.berakhir.terlambat`, saying both things. Agreed.
 - Z-UX `f7f5f1e78` (class card and shared computer): the heartbeat reloads to sign-in and says nothing; the held answer stays and arrives after sign-in. §1's heartbeat line is now walked, not read.
+
+## 12. The time-up sentence of record
+
+The owner-approved sentence, as relayed by the Chief Architect: «Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka.» ~~The longer text in `9b2a82c9c`~~ was written afterwards and the owner has not seen it. It meets §9: it claims neither sent nor lost. The primary-school row takes «jawabanmu».
