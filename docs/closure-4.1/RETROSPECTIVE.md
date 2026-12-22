@@ -1,15 +1,23 @@
-# PINTAR: engineering retrospective and lessons learned (D1) · first full draft
+# PINTAR: engineering retrospective and lessons learned (D1) · full draft
 
 **Status:** draft of 22 Dec, for review. Directive section K; every item there stays UNVERIFIED until a reviewer’s verdict. A learning exercise: causes are missing checks and unclear steps, not people. «Owner» below is the role that carries a measure.
 
 **The rule of this draft:** a lesson is completed only by a safeguard that is implemented **and** has been seen to fail when what it guards is broken. A written rule, however good, is OUTSTANDING.
 
-## 1 · What this covers, and what it does not
+## 1 · What was read, exactly
 
-- History read: `main` at `9f9431310` carries 3,751 commits from 12 Sep 2026, 303 of them merge commits. **Not read commit by commit.**
-- 4.1 is covered from the lessons file, the plan of record, the reviewers’ records and the pull requests named. 4.0 and earlier are covered only by their own lessons file (section 6). So K01 is **not yet met**.
-- Figures appear only where a record gives them. Hours of effort and counts of re-runs per unit are not recorded and are not estimated.
-- One further incident is held until its correction is verified.
+`main` from 12 Sep 2026: 3,751 commits, **401 merge commits** (an earlier draft said 303: that counted only subjects beginning «Merge»).
+
+| Read | How much | By |
+|---|---|---|
+| Pull request titles and descriptions, #1 to #157 | all 157 | two read-only helpers |
+| Merge commits, subject and message | all 401 | a helper |
+| Commits that revert or repair an earlier one, chosen by words in the message (revert, fix, repair, correct, wrong, broke, regression, missed, forgot, restore, undo) | all 683 subjects; about 200 full messages | helpers |
+| Lessons files, plan of record, reviewers’ records | as cited | the record keeper |
+
+**Not read:** other commit messages, diffs, pull request comments and reviews. A repair worded otherwise is missed. Helpers’ findings were spot-checked (test names against the manifest, five commits, the pull request counts), not re-read in full. Effort hours and re-run counts per unit are not recorded and are not estimated.
+
+One incident is held until its correction is verified. Some further incidents concerning security, recovery and release handling are left out of this public file for the reviewer to decide.
 
 ## 2 · Safeguards that are implemented and verified
 
@@ -24,10 +32,14 @@
 | S7 | A participant is never told «murid» on the pages that address them | `S3A-U13`, `S3B-U12` | planted fault (S3B-U12: PR #155 text) |
 | S8 | Every journey script using a removed style class is listed with its page | `S3A-U15` | seen red (reviewer’s build read of S3a) |
 | S9 | Word rules run over the whole dictionary | `ARC-K01`, `K1-W01` | each plants a forbidden wording and requires it caught |
+| S10 | The record is refused «complete» while it has gaps (O1) | `scripts/closure/periksa-catatan.mjs`; 16 planted tests | each refusal switched off in turn makes a test fail. Run by hand; not yet used at a closing |
+| S11 | A commit has every check and both journeys parts on that commit (O3, O4) | `scripts/closure/periksa-sha.mjs`; planted tests | same; on real commits it passed a complete one and refused a red one. Run by hand; not yet used at a freeze |
+| S12 | A new database function is revoked from everyone by default in the same migration | `F06-S01` | watched to fail three ways (commit `82a85e1cc`) |
+| S13 | An applied migration is never edited | CI upgrade-path job | seen red on the incident it records (`1bc2900e7`) |
 
 ## 3 · Incidents
 
-«Kind»: avoidable (the team could have prevented it with what it knew), partly, or genuine (real complexity).
+«Kind»: avoidable (the team could have prevented it with what it knew), partly, or genuine (real complexity). 34 is the held one.
 
 | # | Incident | Evidence | Cause | Kind | Safeguard | Status |
 |---|---|---|---|---|---|---|
@@ -51,77 +63,115 @@
 | 18 | A reworded sentence said «murid» to a participant class | J-lessons §6 | no test rendered a participant class | avoidable | S7 | VERIFIED |
 | 19 | A test fixture proposed before the code was read | S3a specification | assumption | avoidable | rule only | OUTSTANDING |
 | 20 | A specification read three times before final | S3a specification history | the list of screens came after the draft | partly | the builder’s list first: practice | OUTSTANDING |
-| 21 | A journey read a row a shared card had replaced | reviewer’s record D2 (cause probable, not confirmed) | selector not swept | probably avoidable | S8, from S3a on | VERIFIED |
-| 22 | A concurrency test failed once and not again | plan of record 15 Dec | a timing race, not explained | genuine | watched; own unit if it recurs | OUTSTANDING |
+| 21 | A journey read a row a shared card had replaced | reviewer’s record D2; PR #120 | the sweep covered `selftest/` and not the journey scripts under `audit/` | avoidable, repeated | S8, from S3a on | VERIFIED |
+| 22 | A concurrency test failed once and not again | plan of record 15 Dec | a timing race, not explained | genuine | named as its own unit; no pull request for it found | OUTSTANDING |
 | 23 | A route test passed because its fixture lacked the case | reviewer’s record 18 Dec, PR #133 | fixture without the case the rule is about | avoidable, repeated | planted faults where written (S6, S7); not general | OUTSTANDING |
-| 24 | Documents pull requests rebuilt about nine times as main moved | PRs #137 to #147 | documents merged between a freeze and its merge | partly, repeated | rule only | OUTSTANDING |
+| 24 | Documents pull requests rebuilt about nine times as main moved | PRs #97 to #156: 30 of 157 closed unmerged | documents merged between a freeze and its merge | partly, repeated | rule only | OUTSTANDING |
 | 25 | Participant measurements reached by a state the product cannot make; withdrawn | reviewer’s ruling 21 Dec | fixture forced the state | avoidable | O6 | OUTSTANDING |
 | 26 | Verification runs lost: two killed by time limits, one run with the database down (414 rows skipped); an earlier port check twice reported success without checking | builder’s account, 21 Dec (local runs) | a run could start and report without its preconditions | avoidable, repeated | S1 covers the preconditions; no time budget yet; O10 | OUTSTANDING |
 | 27 | A session-start test failed on some runs and passed on others: **UNRESOLVED** | PR #148; reviewer’s records | one way of failing reproduced and removed; CI’s own cause never captured | genuine, open | the test now prints the refusal; no safeguard | OUTSTANDING |
 | 28 | A draft treated as private sat on a public branch | read-through 22 Dec | a public branch is published at the push | avoidable, repeated (16) | rule only | OUTSTANDING |
-| 29 | CI red at four heads while local results were reported | run conclusions, 21 to 22 Dec | the run’s own conclusion not asked for | avoidable, repeated | O3 | OUTSTANDING |
+| 29 | CI red at four heads while local results were reported | run conclusions, 21 to 22 Dec | the run’s own conclusion not asked for | avoidable, repeated | S11 (O3, O4) built; run by hand, not yet used at a freeze | OUTSTANDING |
 | 30 | A check that read only source passed while the page did not hold the condition | reviewer’s ruling 21 Dec | a source test stood for the outcome | avoidable | that test now reads the running page; no general check | OUTSTANDING |
-| 31 | A final journeys run failed on a changed text: a second full round (57 minutes, about 160 runner-minutes) | runs 50950362257, 50957691191, 50957552218 | the journeys part not run before the freeze | avoidable, repeated (17, 21) | O4 | OUTSTANDING |
-| 32 | Rows assigned to units were not closed and nobody noticed | reconciliation of 22 Dec | acceptance did not ask for rows by name | avoidable | O1 | OUTSTANDING |
+| 31 | A final journeys run failed on a changed text: a second full round (57 minutes, about 160 runner-minutes) | runs 50950362257, 50957691191, 50957552218 | the journeys part not run before the freeze | avoidable, repeated (17, 21) | S11 (O3, O4) built; run by hand, not yet used at a freeze | OUTSTANDING |
+| 32 | Rows assigned to units were not closed and nobody noticed | reconciliation of 22 Dec | acceptance did not ask for rows by name | avoidable | S10 (O1) built; run by hand, not yet used at a closing | OUTSTANDING |
 | 33 | 18 local failures from a missing setting, not the code | 22 Dec (local run) | a run started without a setting its tests need | avoidable, repeated (26) | S1 | VERIFIED |
 | 35 | Two approved design parts not built in their units | `04-FINAL-RECOMMENDATIONS.md` §4.3; S2b and S3a specifications | specifications did not carry every assigned line | avoidable, repeated | O1, O2 | OUTSTANDING |
 | 36 | A line a specification required was not built | S3b specification, scope row 8 | no test named the row | avoidable | O2 | OUTSTANDING |
-| 37 | A batch recorded complete with most listed findings still open (22 of 25 by code reading) | `MATRIX.md`; plan of record 14 Dec | units were counted; the plan gave some findings by number and others not, and nothing checked either | avoidable, repeated | O1 | OUTSTANDING |
+| 37 | A batch recorded complete with most listed findings still open (22 of 25 by code reading) | `MATRIX.md`; plan of record 14 Dec | units were counted; the plan gave some findings by number and others not, and nothing checked either | avoidable, repeated | S10 (O1) built; run by hand, not yet used at a closing | OUTSTANDING |
 | 38 | A record said a shared card was built in three kinds; one was | D2 specification; reading of 22 Dec | records written from the specification, not the build | avoidable | O1 for closure claims; otherwise rule only | OUTSTANDING |
-| 39 | A unit passed with a required comparison never run | account of 22 Dec | the unit’s own list of required checks was not read for results | avoidable, repeated | O1 | OUTSTANDING |
+| 39 | A unit passed with a required comparison never run | account of 22 Dec | the unit’s own list of required checks was not read for results | avoidable, repeated | S10 (O1) built; run by hand, not yet used at a closing | OUTSTANDING |
 | 40 | An approved binding narrowed by a ruling, never taken to the owner | reviewer’s own record, 22 Dec | a ruling inside a unit could change what was approved | avoidable, repeated | O5 | OUTSTANDING |
 | 41 | A reading that softened a finding was passed on unchecked; the walk was right | J9 walk record | a softening checked less than a finding | avoidable | rule only | OUTSTANDING |
 | 42 | Questions marked for the owner were never asked | `ARD3-SWEEP.md` | a question in a file is not a question asked | avoidable | O5 | OUTSTANDING |
 | 43 | An attribution line the rules forbid was written into a commit message, caught before the push | 22 Dec | tool defaults against the repository rule | avoidable | O9 | OUTSTANDING |
-| 44 | A ruled behaviour (a failed read is said as a failure) found unmet again in other places | C-88, C-89 | fixed where found, not as a class | avoidable, repeated | O11 | OUTSTANDING |
+| 44 | A ruled behaviour (a failed read is said as a failure) found unmet again in other places | C-88, C-89; PR #72 | fixed where found, not as a class | avoidable, repeated | O11 | OUTSTANDING |
 | 45 | Moving rows to a shared link ran their words together | C-72; `2a5f29a4a` | old styles tied to old markup; no check of the drawn row | avoidable | O12 | OUTSTANDING |
+| 46 | A step that did not run was reported as PASS | PR #59 | the tool did not treat «not run» as failure | avoidable | `PFL-01` to `PFL-04` (not re-checked here) | OUTSTANDING |
+| 47 | Journey runs audited an older main and were read as the candidate’s; a leftover build could be tested | `04abab88b`, `KANDIDAT-SHA-01` | a run or build not tied to the commit | avoidable | the workflow requires the full sha; a build fingerprint; S11 reads the sha from the log | OUTSTANDING |
+| 48 | Checks passed without reaching what they checked: database calls that had never succeeded | `5f99134a2` | only refusals probed, and guards come before the work | avoidable | cases that must succeed, where written | OUTSTANDING |
+| 49 | New entry points stayed outside a check’s hand-written list | `6ff5348ff` | the checked set was typed by hand or taken from the thing under test | avoidable, repeated | declared registry (`F06-N02`); not general | OUTSTANDING |
+| 50 | The checking machinery itself was wrong: a job that could not turn red, a count matching a string that never occurs | `b74afc131`, `d53695722` | the check was never seen to fail | avoidable, repeated | planted-failure input on the journeys; not general | OUTSTANDING |
+| 51 | Screens offered or said what the database would refuse | PRs #64, #65, #70, #73 | the screen decided by its own reasoning, not the database’s rule | avoidable, repeated | one rule asked by read and press, per case (`E3A-D01`, `E5-D01`); C-86 is the same cause today | OUTSTANDING |
+| 52 | A rule was held only by the screen, or by one of its callers | PRs #63, #67, #69 | enforcement not placed at the one authority | avoidable, repeated | per case (`E2A-D01`, `KC1-D01`, `E4A-D01`) | OUTSTANDING |
+| 53 | Features built and tried from the owning school only: a receiving school got blank titles and missing forms | PRs #69, #74 | no case for the other school | avoidable | `E4D-S01` (not re-checked here) | OUTSTANDING |
+| 54 | A transferred learner was placed in no class; a learner lost the way to their certificate | PR #14 | no journey across features or a school-year change | avoidable | journey steps added | OUTSTANDING |
+| 55 | Figures mixed chapters, then tests, then releases | PRs #15, #58, #61 | «comparable» fixed one dimension at a time | avoidable, repeated | per case (`F31-K01`, `ARD2-D01`, `ARD3-D01`); still open (D-04, D-15) | OUTSTANDING |
+| 56 | A corrected-to-fail result could still read as valid | PRs #28 to #51 | no single authority for the result in force | partly, repeated | one helper and its tests (`CI1-S01`, `CI1-K01`) | OUTSTANDING |
+| 57 | Tests red or green by clock, order, a live scheduler or leftover data | PRs #23, #30, #53, #73, #77 | test worlds not isolated | avoidable, repeated | S1 refuses leftover data; nothing for clock or order | OUTSTANDING |
+| 58 | The same local failures accepted unit after unit as «environment» | PRs #2 to #80, #133 to #152 | a known red was allowed to become normal | avoidable, repeated | S1 refuses a missing setting before the run | VERIFIED |
+| 59 | Runner port collisions, registry limits and a time limit stopped runs | PRs #90 to #95 | shared runner dependencies; no watch on time headroom | partly | ports reserved, images pinned by digest; no headroom watch | OUTSTANDING |
+| 60 | A merge dropped a test from the manifest, so it ran nowhere for two heads | PR #93 | a shared list edited by hand in parallel | avoidable | S4 and `S1-M01` | VERIFIED |
+| 61 | A form conversion changed a posted value | PR #105 | behaviour not asserted across the change | avoidable | that case (`S2A-B06`) | OUTSTANDING |
+| 62 | A screen reported success that had not happened | `8a243ad32`, `64a37f05d` | success said without reading the result | avoidable, repeated | per case (`W5-K01`) | OUTSTANDING |
+| 63 | Fixes on an unmeasured premise, then reverted | `fc78f529d`, `f5331f0d7` | cause assumed, not measured | partly | rule only | OUTSTANDING |
+| 64 | An applied migration was edited, then wrongly corrected | `1bc2900e7`, `ce413013a` | the comparison base not understood | avoidable | S13 | VERIFIED |
+| 65 | New database functions left callable by default | `82a85e1cc` | a convention held by memory 49 times | avoidable, repeated | S12 | VERIFIED |
 
-Verified: 6 (1, 12, 17, 18, 21, 33). Outstanding: 38.
+Verified: 10 (1, 12, 17, 18, 21, 33, 58, 60, 64, 65). Outstanding: 54.
 
 ## 4 · The causes that came back, and why the earlier safeguard did not hold
 
 | Cause | Incidents | Why it came back |
 |---|---|---|
-| Completion counted by units or merges, not by the items listed | 32, 35, 36, 37, 39 | nothing compared a list with what was done; each new list was again kept by hand |
-| A check that did not exercise what it named | 11, 13, 23, 30, and the port check in 26 | the lesson was written as advice; only some tests carry their own planted fault |
-| A run or report without its preconditions or its own result | 26, 29, 33 | «run with the database up» and «quote the conclusion» were rules with nothing that failed |
-| A change swept by one kind of use only | 12, 17, 18, 21, 31 | each new guard covered the form just found (class names), not the next (compared text) |
-| A record saying more than was checked | 9, 38, 41 | records were written from intent |
+| Completion counted by units or merges, not by the items listed | 32, 35, 36, 37, 39 | nothing compared a list with what was done |
+| A check that did not exercise what it named, or did not run | 11, 13, 23, 30, 46, 48, 49, 50 | written as advice; only some tests carry their own planted fault |
+| A run or report not tied to its preconditions, commit or result | 26, 29, 33, 47, 58 | rules with nothing that failed |
+| A change swept by one kind of use only | 12, 17, 18, 21, 31 | each guard covered the form just found, not the next |
+| A rule kept in the screen, or in one of several places | 44, 51, 52, 53, 56 | each fix was made where found, not at the one authority |
+| Test worlds not isolated | 4, 25, 57 | no general isolation; fixtures built by convention |
+| A record saying more than was checked | 9, 38, 41 | records written from intent |
 | Approved scope changed without the owner | 40, 42 | no step counts a narrowing or an unasked question as open |
 
-**Assumptions builders and reviewers shared:** a merged unit has closed its rows; a passing test reached its case; a local green is the run’s green; a specification’s words describe the build.
+**Assumptions builders and reviewers shared:** a merged unit has closed its rows; PASS means every step ran; a passing test reached its case; the reader is in the owning school; the screen’s idea of what is allowed matches the database’s; a local green is the run’s green.
 
-**Genuine discoveries, apart from mistakes:** 22 and 27 (both still unexplained).
+**False passes:** 13, 23, 30, 39, 46, 48, 49, 50. **Traceability failures:** 32, 35, 36, 37, 38, 39, 40, 42. **Lost or repeated runs:** 7, 8, 24, 26, 31, 33, 57, 59.
 
-**False passes:** 13, 23, 30, 39, and the port check in 26. **Traceability failures:** 32, 35, 36, 37, 38, 39, 40, 42. **Lost or repeated runs:** 7, 8, 24, 26, 31, 33.
+**Genuine discoveries, not mistakes:** 22 and 27 (both unexplained); paths that could deadlock, found by a lock-order test (PR #21); a per-row policy helper about 150 times slower than inline text (PR #81); random order resting on a hash not guaranteed across versions (PR #83); the migration tool splitting some valid SQL wrongly (`8955f5d14`); one ungranted column failing a whole read (`6acf12786`); CI database ports inside the system’s own port range (`b24d73ffd`).
 
-## 5 · Outstanding measures
+## 5 · Measures
 
-Automated wherever one is possible; none of these is built.
+Automated wherever one is possible.
 
-| Id | Measure | Form | Owner |
+| Id | Measure | Form | Owner | State |
+|---|---|---|---|---|
+| O1 | A unit or batch cannot be recorded complete while a row or finding listed to it has no closing evidence by id | script over the ledger and matrix | record keeper, builder | built (S10), run by hand |
+| O2 | A specification scope row that no test names fails the run | test that reads the specification | builder | not built |
+| O3 | A push report carries the run’s own concluded result, or says it has not concluded | script that reads the API | coordinator, builder | built (S11), run by hand |
+| O4 | A freeze is refused unless both journeys parts concluded on that sha | freeze step that reads the API | coordinator | built (S11), run by hand |
+| O5 | Closing is refused while a question for the owner has no answer, or a narrowing has no owner decision | a list the closing check reads | coordinator | not built |
+| O6 | A fixture cannot reach a state the product’s own functions cannot create | static test | builder, reviewer | not built |
+| O7 | Every database entry point has a refusal case (after 4.1 by approval) | inventory test | reviewer | not built |
+| O8 | Rendered sentences swept for double stops; the writer’s word scan generated from every word rule | sweep | words lead, walker | not built |
+| O9 | An attribution line the repository rules forbid is refused in a commit message | commit hook or CI step (a protected path: reviewer and owner) | reviewer | not built |
+| O10 | A targeted static run loads no database definitions | one change in `runDb` | builder | outstanding until seen to fail and hold |
+| O11 | Every read on a page has a test that its failure is said as a failure | one helper and its test | builder | outstanding until seen to fail and hold |
+| O12 | Shared row and section components are checked as drawn: parts apart, in the accessible name too | rendered test per caller | builder, walker | outstanding until seen to fail and hold |
+| O13 | A message once fired cannot fire again | not possible in the repository: a rule of the messaging tool | each member | not built |
+
+## 6 · Earlier lessons (4.0, `docs/ENGINEERING-LESSONS.md`), matched to tests
+
+VERIFIED only where a record shows the test failing; a named test without such a record is OUTSTANDING.
+
+| Lesson | Test | How far it covers | Status |
 |---|---|---|---|
-| O1 | A unit or batch cannot be recorded complete while a row or finding listed to it has no closing evidence by id | script over the ledger and matrix | record keeper, builder |
-| O2 | A specification scope row that no test names fails the run | test that reads the specification | builder |
-| O3 | A push report carries the run’s own concluded result, or says it has not concluded | script that reads the API | coordinator, builder |
-| O4 | A freeze is refused unless both journeys parts concluded on that sha | freeze step that reads the API | coordinator |
-| O5 | Closing is refused while a question for the owner has no answer, or a narrowing has no owner decision | a list the closing check reads | coordinator |
-| O6 | A fixture cannot reach a state the product’s own functions cannot create | static test | builder, reviewer |
-| O7 | Every database entry point has a refusal case (after 4.1 by approval) | inventory test | reviewer |
-| O8 | Rendered sentences swept for double stops; the writer’s word scan generated from every word rule | sweep | words lead, walker |
-| O9 | An attribution line the repository rules forbid is refused in a commit message | commit hook or CI step (a protected path: reviewer and owner) | reviewer |
-| O10 | A targeted static run loads no database definitions | one change in `runDb` | builder |
-| O11 | Every read on a page has a test that its failure is said as a failure | one helper and its test | builder |
-| O12 | Shared row and section components are checked as drawn: parts apart, in the accessible name too | rendered test per caller | builder, walker |
-| O13 | A message once fired cannot fire again | not possible in the repository: a rule of the messaging tool | each member |
-
-By the pattern above, O1 covers the most: incidents 32, 35, 37, 38 and 39.
-
-## 6 · Earlier lessons (4.0), from `docs/ENGINEERING-LESSONS.md`
-
-L1 grants are exposure decisions; L2 default privileges guarantee nothing; L3 transaction time is not a window; L4 assert on syntax, not comment text; L5 assert from the predicate; L6 a probe that can skip itself proves nothing; L7 find where an old rule is enforced; L8 an illustration is not a specification; L9 coverage by count is not by path; L9a a state machine needs data; L10 a bijection of two names does not bind a third; L11 one row is a sample; L12 a probe’s own error is a failure; L13 a probe’s safety must not rest on what it probes; L15 expected values must not come from the code under test; L15b fixtures that share collide; L16 «no authorisation predicate» is not an open question.
-
-**Status of each here: OUTSTANDING.** Some have tests; this draft has not matched any to a test and seen it fail.
+| L1 a grant is an exposure decision | `F05-T21` (no unclassified client call) | the registry side | OUTSTANDING |
+| L2 default privileges guarantee nothing | `F06-S01`; `F05-T21` | new functions | VERIFIED (S12) |
+| L3 transaction time is not a window | none found | — | OUTSTANDING |
+| L4 assert on syntax, not comment text | none found (some tests strip comments) | — | OUTSTANDING |
+| L5 assert from the predicate | none found | — | OUTSTANDING |
+| L6 a probe that can skip itself proves nothing | `GU-T01`, `GU-T02` (a lost test fails the floor) | skipped tests | VERIFIED (S4) |
+| L7 find where an old rule is enforced | none found | — | OUTSTANDING |
+| L8 an illustration is not a specification | none found | — | OUTSTANDING |
+| L9 coverage by count is not by path | `F06-P01` | its own case only | OUTSTANDING |
+| L9a a state machine needs data | none found | — | OUTSTANDING |
+| L10 two names agreeing do not bind a third | `F06-P11` | the calculators | OUTSTANDING |
+| L11 one row is a sample | none found | — | OUTSTANDING |
+| L12 a probe’s own error is a failure | none found for the rule in general | — | OUTSTANDING |
+| L13 a probe’s safety must not rest on what it probes | none found | — | OUTSTANDING |
+| L15 expected values must not come from the code under test | `F06-N02` (declared population) | that population | OUTSTANDING |
+| L15b shared fixtures collide | none found for the rule in general | — | OUTSTANDING |
+| L16 no authorisation check is not an open question | `F06-N02`, `assert_staff_rpc_authorization_declared()` | writing staff calls | OUTSTANDING |
 
 ## 7 · Practices to keep
 
