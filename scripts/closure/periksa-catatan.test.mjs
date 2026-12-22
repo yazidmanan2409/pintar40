@@ -204,3 +204,73 @@ test("planted: a second line for one ruling is refused, so it cannot hide a bad 
 test("planted: a ruling whose number is written in bold is still asked for", () => {
   assert.deepEqual(dari(dunia((d) => { d.rulings.push("| **999** | 3 Nov | bold |"); }), "ruling-no-line"), ["ruling 999"]);
 });
+
+// Sharon's second round, 22 Dec: the checker accepts only a line it has fully understood
+const kena = (ubahDunia, kind) => dari(dunia(ubahDunia), kind);
+const teks = (w, kunci, f) => ({ ...w, [kunci]: f(w[kunci]) });
+const garis = (w) => dari(w, "line").map((x) => x.replace(/^\S+ /, ""));
+
+test("planted: a record that says FAIL or UNVERIFIED for a row with no sheet line is read", () => {
+  for (const s of ["FAIL", "UNVERIFIED"]) {
+    const ubahDunia = (d) => { baris(d.record, "C-01")[9] = s; };
+    assert.deepEqual(kena(ubahDunia, "not-final"), ["C-01"], s);
+    assert.deepEqual(kena(ubahDunia, "disagree"), ["C-01"], s);
+  }
+});
+test("planted: an id with a letter after its number is read", () => {
+  assert.deepEqual(kena((d) => { d.matrix.push(["S3a-06b", "a lettered row", "UNVERIFIED"]); }, "not-final"), ["S3a-06b"]);
+});
+test("planted: an id it cannot read, in a table with a status column, is refused", () => {
+  for (const id of ["**C-02**", "C 02", "c-02", ""])
+    assert.deepEqual(garis(dunia((d) => { d.matrix.push([id, "x", "UNVERIFIED"]); })), ["an id it cannot read"], id);
+});
+test("planted: a second record line for one id is refused, and does not hide the first", () => {
+  const w = dunia((d) => { d.record.splice(d.record.findIndex((r) => r[0] === "C-01"), 0, [...catat("C-01").slice(0, 9), "FAIL"]); });
+  assert.deepEqual(dari(w, "record-twice"), ["C-01"]);
+  assert.deepEqual(dari(w, "not-final"), ["C-01"]);
+});
+test("planted: a capture is a picture or a report under audit/, and nowhere else", () => {
+  for (const b of ["audit/../package.json", "audit/x/walk.mjs", "audit/x/data.json", "audit/x/../../src/page.md"]) {
+    const w = dunia((d) => { d.berkas = [b]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
+    assert.deepEqual(dari(w, "met-no-proof"), ["C-01"], b);
+  }
+  for (const b of ["audit/x/01.png", "audit/x/record.md"])
+    assert.deepEqual(kena((d) => { d.berkas = [b]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
+});
+test("planted: a row after a blank line is refused, in the matrix and in the record", () => {
+  for (const kunci of ["matrix", "record", "sheet"])
+    assert.deepEqual(garis(teks(dunia(), kunci, (t) => `${t}\n\n| C-09 | lost | FAIL |`)), ["outside a table"], kunci);
+});
+test("planted: a table with no leading pipes, or in a code block, is refused", () => {
+  assert.deepEqual(garis(teks(dunia(), "matrix", (t) => `${t}\n\nC-09 | lost | FAIL`)), ["outside a table"]);
+  assert.deepEqual(garis(teks(dunia(), "matrix", (t) => `${t}\n\n\`\`\`\n| C-09 | lost | FAIL |\n\`\`\``)), ["inside a code block"]);
+});
+test("planted: a second table of sources, rulings or approvals is refused", () => {
+  for (const [head, row] of [[["Source", "Lines", "Read in full by", "Date"], ["b.md", "1", "—", "—"]], [["Ruling", "Line", "Where it is held"], ["1", "9", "somewhere"]],
+    [["Date", "Plan of record lines", "Approval, in short", "Held by"], ["3 Dec", "300", "x", "somewhere"]]])
+    assert.deepEqual([...new Set(garis(teks(dunia(), "matrix", (t) => `${t}\n\n${tabel(head, [row])}`)))], ["a second table of its kind"], head[0]);
+});
+test("planted: a table it does not know, a short row, a second separator and an id in an explanation table are refused", () => {
+  const dengan = (tambah) => garis(teks(dunia(), "matrix", (t) => `${t}\n\n${tambah}`));
+  assert.deepEqual([...new Set(dengan(tabel(["Id", "Note"], [["C-09", "x"]])))], ["a table it does not know"]);
+  assert.deepEqual(dengan("| Id | What a person misses | Status |\n|---|---|---|\n| C-09 | FAIL |"), ["its cells do not match the heading"]);
+  assert.deepEqual(dengan("| Id | What a person misses | Status |\n|---|---|---|\n|---|---|---|"), ["a second separator"]);
+  assert.deepEqual(dengan(tabel(["Outcome", "Count"], [["C-09", "1"]])), ["a row with an id in an explanation table"]);
+});
+test("planted: a struck row that still carries a status, and words around VERIFIED PASS, are refused", () => {
+  assert.deepEqual(garis(dunia((d) => { d.matrix.push(["~~C-09~~", "gone", "FAIL"]); })), ["a struck row with a live status"]);
+  assert.deepEqual(garis(dunia((d) => { d.matrix.push(["~~C-09~~", "gone", "—"]); })), []);
+  for (const s of ["not VERIFIED PASS", "VERIFIED PASS pending"])
+    assert.deepEqual(garis(dunia((d) => { d.matrix.push(["C-09", "x", s]); })), ["VERIFIED PASS with other words"], s);
+});
+test("planted: a second line for one finding is refused", () => {
+  assert.deepEqual(kena((d) => { d.garis.unshift(["L-1", "", ""]); }, "ledger-twice"), ["L-1"]);
+});
+test("every table line is counted: seen equals read plus recognised, or it is refused", () => {
+  const n = (w) => periksa({ ...w, sha: SHA, reuse: () => false }).garis;
+  const a = n(dunia());
+  assert.equal(a.dilihat, a.dibaca + a.dikenali);
+  const w = teks(dunia(), "matrix", (t) => `${t}\n\n| C-09 | lost | FAIL |`);
+  assert.equal(n(w).dilihat, n(w).dibaca + n(w).dikenali + 1);
+  assert.deepEqual(dari(w, "lines-differ"), ["lines"]);
+});

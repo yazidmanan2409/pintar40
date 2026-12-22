@@ -14,6 +14,11 @@
  * that says VERIFIED PASS names, in text that is not struck through, a test that selftest/manifest.json holds, or a
  * capture under audit/ whose file is in the checkout given by --captures (default: here).
  *
+ * THE CHECKER ACCEPTS ONLY A LINE IT HAS FULLY UNDERSTOOD. Every table line of VERIFICATION-SHEET.md, MATRIX.md and
+ * RECORD.md is read as a row, or recognised by name as a heading or an explanation table, or refused with its line
+ * number; at the end it prints lines seen = rows read + lines recognised, and refuses when they differ. A new kind of
+ * table is added here by name before it can be used.
+ *
  * It checks that the record is filled in and consistent. It cannot tell whether what is written is true: not whether a
  * line's disposition is right, whether an approval is missing from the list, or whether a named proof proves the row.
  * A person reads for these at each run point: a ruling led to an unrelated row; «after 4.1, but …» or «replaced by
@@ -33,7 +38,25 @@ export const BUTIR = Object.entries(PER_BAGIAN).flatMap(([p, n]) => Array.from({
 const STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS"];
 const BELUM_SELESAI = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED"];
 const KOLOM_STATUS = ["Status", "Disposition", "Owner, 22 Dec (as relayed)"];
-const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}|DB-\d{1,2}-[BMUC]|[A-L]\d\d)$/;
+const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|[A-L]\d\d)$/;
+
+/** the tables that explain and hold no row, each by its whole heading */
+const PENJELAS = new Set([
+  "Run | What it is | Who | Order",
+  "Id | What | Where | Holds while",
+  "Promise | Finding | Whose reading",
+  "Outcome | Count",
+  "Row | Why",
+  "Rule | Where it is | Failed check (W-05) | Refused because things changed (W-06)",
+  "Where | It says | The figure does | Row",
+  "Button | The read | If the read fails | Cause named at the press",
+  "# | Capability (ruling) | State | Does a screen or document present it as available? (code read, main `35fac7b16`)",
+  "Criterion (list · number) | Line | Carried by",
+  "Section | Rows, or why it holds no requirement",
+  "Page | Line | What it says | Outcome",
+  "Item | Source line | Reason | Size | Owner",
+  "Act | What the screen asks | The database’s refusal | Test",
+]);
 
 const tanpaCoret = (s) => s.replace(/~~[\s\S]*?~~/g, " ");
 const statusDalam = (s) => STATUS.filter((w) => new RegExp(`(?<![A-Za-z])${w}(?![A-Za-z])`).test(tanpaCoret(s)));
@@ -52,12 +75,74 @@ function tabel(teks) {
   return out;
 }
 
-/** id → { statuses, text } over every table that carries that id (the unit table names its ids «Unit») */
-function kumpul(teks) {
+/** what kind of table a heading opens in this file, or null when the checker does not know it */
+function jenisTabel(berkas, head) {
+  const ada = (...n) => n.every((x) => head.includes(x));
+  if (berkas === "RECORD.md") return head[0] === "Reference" && ada("Evidence", "Candidate SHA", "Independent reviewer", "Disposition") ? "rekam" : null;
+  if (berkas === "MATRIX.md") {
+    if (head[0] === "Source" && ada("Read in full by", "Date")) return "sumber";
+    if (head[0] === "Ruling" && ada("Where it is held")) return "putusan";
+    if (head[0] === "Date" && ada("Held by")) return "persetujuan";
+  }
+  if (head.some((h) => KOLOM_STATUS.includes(h))) return "baris";
+  return PENJELAS.has(head.join(" | ")) ? "penjelas" : null;
+}
+const SEKALI = ["sumber", "putusan", "persetujuan"];
+
+/** why this row of a table of that kind is not understood, or "" when it is read or recognised */
+function sebabBaris(jenis, head, c, baris) {
+  if (c.length !== head.length || !baris.trimEnd().endsWith("|")) return "its cells do not match the heading";
+  if (c.every((x) => /^:?-+:?$/.test(x))) return "a second separator";
+  const id = c[0];
+  if (jenis === "penjelas") return ID.test(id) ? "a row with an id in an explanation table" : "";
+  if (jenis === "rekam") return ID.test(id) ? "" : "an id it cannot read";
+  if (jenis === "putusan") return /^\**\d+[a-z]?\**$/.test(id) ? "" : "a ruling number it cannot read";
+  if (jenis !== "baris") return kosong(id) ? "its first cell is empty" : "";
+  const status = head.map((h, k) => (KOLOM_STATUS.includes(h) ? c[k] : null)).filter((x) => x !== null);
+  if (/^~~[^~]+~~$/.test(id)) return status.some((x) => statusDalam(x).length) ? "a struck row with a live status" : "";
+  if (!ID.test(id) && !(head[0] === "Unit" && !kosong(id))) return "an id it cannot read";
+  if (status.some((x) => statusDalam(x).includes("VERIFIED PASS") && tanpaCoret(x).trim() !== "VERIFIED PASS")) return "VERIFIED PASS with other words";
+  return "";
+}
+
+/** every table line of one file: read as a row, recognised, or refused with its line number */
+function baca(berkas, teks, tolak, garis) {
+  const l = teks.split("\n"), tables = [], pernah = new Set();
+  const tolakGaris = (i, why) => tolak("line", `${berkas}:${i + 1} ${why}`, "a line the checker has not understood");
+  let dalamKode = false;
+  for (let i = 0; i < l.length; i++) {
+    if (/^\s*```/.test(l[i])) { dalamKode = !dalamKode; continue; }
+    const awalPipa = /^[\s>]*\|/.test(l[i]);
+    if (dalamKode) { if (awalPipa) { garis.dilihat++; tolakGaris(i, "inside a code block"); } continue; }
+    if (!awalPipa && !l[i].replace(/`[^`]*`|\\\|/g, "").includes("|")) continue;
+    if (!(l[i].startsWith("|") && /^\|[-| :]+\|\s*$/.test(l[i + 1] ?? ""))) { garis.dilihat++; tolakGaris(i, "outside a table"); continue; }
+    const head = sel(l[i]);
+    let jenis = jenisTabel(berkas, head), sebab = jenis ? "" : "a table it does not know";
+    if (SEKALI.includes(jenis)) { if (pernah.has(jenis)) sebab = "a second table of its kind"; pernah.add(jenis); }
+    let j = i + 2;
+    while (j < l.length && l[j].startsWith("|")) j++;
+    garis.dilihat += j - i;
+    if (sebab) { for (let k = i; k < j; k++) tolakGaris(k, sebab); i = j - 1; continue; }
+    const t = { jenis, head, rows: [] };
+    garis.dikenali += 2;
+    for (let k = i + 2; k < j; k++) {
+      const c = sel(l[k]), why = sebabBaris(jenis, head, c, l[k]);
+      if (why) tolakGaris(k, why);
+      else if (jenis === "penjelas" || (jenis === "baris" && c[0].startsWith("~~"))) garis.dikenali++;
+      else { garis.dibaca++; t.rows.push({ sel: c, teks: l[k] }); }
+    }
+    tables.push(t);
+    i = j - 1;
+  }
+  if (dalamKode) tolak("line", `${berkas}:${l.length} a code block is not closed`, "a line the checker has not understood");
+  return tables;
+}
+
+/** id → { statuses, text } over every row table that carries that id */
+function kumpul(tables) {
   const ids = new Map();
-  for (const t of tabel(teks)) for (const r of t.rows) {
+  for (const t of tables) if (t.jenis === "baris") for (const r of t.rows) {
     const id = r.sel[0];
-    if (!ID.test(id) && !(t.head[0] === "Unit" && t.head.includes("Status"))) continue;
     const x = ids.get(id) ?? { statuses: new Set(), teks: "" };
     t.head.forEach((h, k) => { if (KOLOM_STATUS.includes(h)) statusDalam(r.sel[k] ?? "").forEach((s) => x.statuses.add(s)); });
     x.teks += r.teks;
@@ -104,27 +189,35 @@ function tanpaTuju(teks, M, S) {
 
 /** a test the manifest holds, or a capture under audit/ whose file is there; a word like «walked» is not a name, and
  *  struck text proves nothing (the caller takes it out) */
-const adaBukti = (teks, tes, adaBerkas) => [...teks.matchAll(/`(audit\/[^`]+?)(?::\d+(?:-\d+)?)?`/g)].some((m) => adaBerkas?.(m[1]))
+const adaBukti = (teks, tes, adaBerkas) => [...teks.matchAll(/`(audit\/[^`]+?)(?::\d+(?:-\d+)?)?`/g)]
+  .some((m) => !m[1].includes("..") && /\.(png|jpe?g|webp|gif|pdf|md|txt)$/i.test(m[1]) && adaBerkas?.(m[1]))
   || [...teks.matchAll(/\btests? ((?:`[^`]+`(?:, | and )?)+)/g)]
     .some((m) => [...m[1].matchAll(/`([^`]+)`/g)].some((x) => !tes || tes.has(x[1])));
 
 export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
-  const S = kumpul(sheet), M = kumpul(matrix);
+  const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
+  const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
+  if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
+  const S = kumpul(lembar), M = kumpul(matriks);
   const R = new Map();
-  for (const t of tabel(record)) {
-    if (t.head[0] !== "Reference") continue;
+  for (const t of rekaman) {
     const k = (n) => t.head.indexOf(n);
-    for (const r of t.rows) R.set(r.sel[0].split(" ")[0], {
-      evidence: r.sel[k("Evidence")], sha: r.sel[k("Candidate SHA")], reviewer: r.sel[k("Independent reviewer")],
-      statuses: new Set(statusDalam(r.sel[k("Disposition")] ?? "")), teks: r.teks,
-    });
+    for (const r of t.rows) {
+      const id = r.sel[0], lama = R.get(id);
+      if (lama) tolak("record-twice", id, "a second record line for one id");
+      // a second line is refused above, and its statuses are kept beside the first's so that neither hides the other
+      R.set(id, {
+        evidence: r.sel[k("Evidence")], sha: r.sel[k("Candidate SHA")], reviewer: r.sel[k("Independent reviewer")],
+        statuses: new Set([...(lama?.statuses ?? []), ...statusDalam(r.sel[k("Disposition")] ?? "")]), teks: `${lama?.teks ?? ""}${r.teks}`,
+      });
+    }
   }
   for (const id of BUTIR) if (!S.has(id)) tolak("sheet-missing", id, "a directive item is not in the sheet");
 
   // an approved source nobody has read in full may hold a requirement the matrix does not: no final GO while one is open
-  const sumber = tabel(matrix).find((t) => t.head[0] === "Source");
+  const sumber = matriks.find((t) => t.jenis === "sumber");
   if (!sumber) tolak("source-table", "sources", "the matrix lists no approved sources");
   for (const r of sumber?.rows ?? []) {
     const k = (n) => r.sel[sumber.head.indexOf(n)];
@@ -136,6 +229,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   // every finding of the audit ledger has one line saying where it stands and what holds it, or what took it out
   const temuan = temuanLedger(ledger ?? "");
   const daftar = tabel(garis ?? "").find((t) => t.head[0] === "Finding");
+  for (const [id, xs] of Map.groupBy(daftar?.rows ?? [], (r) => r.sel[0])) if (xs.length > 1) tolak("ledger-twice", id, "a second line for one finding");
   if (!temuan.length || !daftar) tolak("ledger-table", "ledger", "the ledger or the table of its findings is missing");
   else {
     const ada = new Map(daftar.rows.map((r) => [r.sel[0], r.sel]));
@@ -148,7 +242,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
 
   // every ruling and every listed approval leads to a requirement row, or says why it has none
   const nomor = [...(rulings ?? "").matchAll(/^\|[ *]*(\d+[a-z]?)[ *]*\|/gm)].map((m) => m[1]);
-  const t4 = tabel(matrix).find((t) => t.head[0] === "Ruling"), t3 = tabel(matrix).find((t) => t.head[0] === "Date" && t.head.includes("Held by"));
+  const t4 = matriks.find((t) => t.jenis === "putusan"), t3 = matriks.find((t) => t.jenis === "persetujuan");
   if (!nomor.length || !t4) tolak("ruling-table", "rulings", "the rulings or the matrix's table of them is missing");
   if (!t3) tolak("ruling-table", "approvals", "the matrix's table of approvals is missing");
   const baris4 = Map.groupBy(t4?.rows ?? [], (r) => r.sel[0].replace(/\*/g, "").trim());
@@ -173,7 +267,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   const perlu = new Set([...S.keys(), ...M.keys(), ...BUTIR]);
   for (const id of perlu) {
     const s = S.get(id), m = M.get(id), r = R.get(id);
-    for (const [nama, x] of [["sheet", s], ["matrix", m]]) {
+    for (const [nama, x] of [["sheet", s], ["matrix", m], ["record", r]]) {
       if (!x) continue;
       if (!x.statuses.size) tolak("no-status", id, `${nama}: no status from the allowed list`);
       const belum = [...x.statuses].filter((w) => BELUM_SELESAI.includes(w));
@@ -191,8 +285,8 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
       const id2 = (r.evidence ?? "").match(/\bE\d\b/g) ?? [];
       if (!id2.some((e) => PAKAI_ULANG.includes(e) && reuse(e))) tolak("stale-evidence", id, `evidence at ${tulis}, and no reuse id covers it`);
     }
-    if (!r.statuses.size) tolak("no-status", id, "record: no status from the allowed list");
-    if (s && [...s.statuses].sort().join() !== [...r.statuses].sort().join()) tolak("disagree", id, "the sheet and the record give different statuses");
+    const sama = (x) => [...x.statuses].sort().join() === [...r.statuses].sort().join();
+    if ((s && !sama(s)) || (m && !sama(m))) tolak("disagree", id, "the sheet or the matrix and the record give different statuses");
   }
 
   const hitung = () => Object.fromEntries([...STATUS, "NO STATUS"].map((w) => [w, 0]));
@@ -201,7 +295,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   for (const id of BUTIR) if (S.has(id)) counts[id[0]][terburuk(S.get(id))]++;
   counts.matrix = hitung();
   for (const x of M.values()) counts.matrix[terburuk(x)]++;
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size } };
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -229,7 +323,7 @@ function utama(argv) {
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const akar = arg("--captures", ".");
   const adaBerkas = (p) => { try { return statSync(join(akar, p)).isFile(); } catch { return false; } };
-  const { refusals, counts, ukuran } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha) });
+  const { refusals, counts, ukuran, garis } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha) });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   const kolom = ["VERIFIED PASS", "FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "NO STATUS"];
@@ -237,6 +331,7 @@ function utama(argv) {
   const nama = { A: "Requirements reconciliation", B: "Educational correctness", C: "Assessment continuity", D: "Security and privacy", E: "Human journeys", F: "Design Grammar", G: "Test integrity", H: "Engineering infrastructure", I: "Environment and release state", J: "Knowledge base", K: "Retrospective", L: "Acceptance and handover", matrix: "Matrix requirement rows" };
   for (const [p, c] of Object.entries(counts)) console.log(`| ${nama[p]} | ${kolom.map((k) => c[k]).join(" | ")} |`);
 
+  console.log(`\nTABLE LINES: ${garis.dilihat} seen ${garis.dilihat === garis.dibaca + garis.dikenali ? "=" : "≠"} ${garis.dibaca} rows read + ${garis.dikenali} lines recognised`);
   console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests.");
   if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
   const per = Map.groupBy(refusals, (r) => r.kind);

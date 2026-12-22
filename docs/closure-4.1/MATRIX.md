@@ -1877,7 +1877,9 @@ A04 asks for a disposition for every ruling. Until now the matrix had rows only 
 
 ## Screen rules that guard an act, and the database refusal behind each (T-10)
 
-T-10 as worded is not testable; this list replaces it (Chief Architect, 22 Dec). By reading on `main` `7ced3343c`; nothing walked or run, and not claimed complete. A test’s statement or assertion was found for the refusal; not every bound of every rule is exercised by it.
+T-10 as worded is not testable; this list replaces it (Chief Architect, 22 Dec). By reading on `main` `7ced3343c`; nothing walked or run~~, and not claimed complete~~. A test’s statement or assertion was found for the refusal; not every bound of every rule is exercised by it.
+
+The table lists the screen rules that were looked at and does not claim to be every rule.
 
 | Act | What the screen asks | The database’s refusal | Test |
 |---|---|---|---|
