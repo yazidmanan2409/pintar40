@@ -233,10 +233,10 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-76 | One school year reads «2026/27» in one place and «2026/2027» in another. (re-read) | L-89 | — | omitted, listed as closed | new: for the list |
 | C-77 | On their own staff page (reached by its address) the last administrator is offered «Lepaskan» and told another administrator does it. (helper’s reading) | L-152 | — | omitted, listed as closed | new: for the list |
 | C-78 | A refused upload can be announced twice to a screen reader. (helper’s reading) | L-06 | — | omitted, listed as closed | new: for the list |
-| C-79 | «Every finished chapter» can be said while a finished chapter is uncounted or has no official result (the row 5b choice of AR-C may mean this). (re-read) | L-14 | — | omitted, listed as closed | new: for the list |
+| C-79 | ~~«Every finished chapter» can be said while a finished chapter is uncounted or has no official result (the row 5b choice of AR-C may mean this). (re-read)~~ Ruled: a chapter the record does not count is shown with its own word and is left out of the summary sentence’s counts (below). | L-14 | — | ~~omitted, listed as closed~~ built as ruled | ~~new: for the list~~ **not an omission: allowed by ruling; not for the list** |
 | C-80 | The English activity log says «Section», «Grade», «Class created». (re-read) | L-20 | — | omitted, listed as closed | new: for the list |
 | C-81 | The teacher’s list numbers only open attempts; a handed-in or ended retake says «extra attempt» with no number. (re-read) | L-43 | — | omitted, listed as closed | new: for the list |
-| C-82 | A «not yet» result that does not certify still shows «Sudah kuat» cards beside it. (re-read) | L-59 | — | omitted, listed as closed | new: for the list |
+| C-82 | ~~A «not yet» result that does not certify still shows «Sudah kuat» cards beside it. (re-read)~~ Ruled: «Sudah kuat» is dropped only beside a result that certifies (below). | L-59 | — | ~~omitted, listed as closed~~ built as ruled | ~~new: for the list~~ **not an omission: allowed by ruling; not for the list** |
 | C-83 | The locked-screen and device pages still have no side panel like the other sign-in pages. (helper’s reading) | L-115 | — | omitted, listed as closed | new: for the list |
 | C-84 | The integrity list shows a quick test’s stored title and time beside the school’s time. (helper’s reading) | L-121 | — | omitted, listed as closed | new: for the list |
 | C-85 | Assessment rules show the full form at a school with no package, with no link to make one. (helper’s reading) | L-132 | — | omitted, listed as closed | new: for the list |
@@ -246,15 +246,55 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
+### C-74 to C-87 · rulings checked, weight, and what a correction needs (22 Dec, main `35fac7b16`; code read, not walked)
+
+**The three checked for a ruling.**
+- **C-79 (L-14): allowed.** Daisy, row 5b: a chapter that is not counted «is left out of the summary sentence’s counts», naming «Semua bab yang selesai …» (`ARC-KATA.md`, «Row 5b, Hasil Belajar», on `ux-1/daisy-experience`; also `docs/post-4.1/ar79/ar-c/ARC-BUILD.md`, row 5b). The required part is built: an undecided chapter is counted and said beside (`arc-kata` ARC-K02). No test found for the left-out chapter.
+- **C-82 (L-59): allowed.** Sharon C-5 and row 5 pre-review: the drop is for a certifying result only; beside a result that does not certify «Sudah kuat» stays, and the two provenance eyebrows tell the lines apart (`ARC-BUILD.md`, «Row 5»; held by ARC-C503). Sharon left whether it still reads as a contradiction to Daisy on captures. Daisy agreed the design; the captures asked for were certifying cases, and no verdict on a captured non-certifying one was found.
+- **C-74 (L-38): lost, not withheld on purpose.** Sharon’s two conditions (one helper; the receiving school is never told why the source closed) are about the reason, not the name, and both were built (E5). The database’s own incoming-transfer read already gives the receiving school the sender’s name. The finding itself, naming the source school, was listed under AR-E and not built; no ruling found that drops it. The E5 line tells the receiver to ask «admin sekolah asal», on a row that shows «—» for that school.
+
+**Weight and correction** (weight: what it could do to the person). «Helper» marks a reading not re-read by me.
+
+| Row | Weight | Needs | Note |
+|---|---|---|---|
+| C-74 | could mislead a decision | code, database | code alone for an accepted transfer (the name is already read); finished transfers, and requests the receiving school made, need the database |
+| C-75 | looks wrong | code | style; the name is cut (seen 22 Dec) |
+| C-76 | looks wrong | code | the short form «2027/28» is ruled for the promotion and structure pages; other places draw the stored name |
+| C-77 | could block someone | code | an existing line says «satu-satunya admin yang aktif»; helper |
+| C-78 | looks wrong | code | heard, not seen; helper |
+| ~~C-79~~ | — | — | allowed by ruling |
+| C-80 | looks wrong | words | |
+| C-81 | could mislead a decision | code | the attempt number is in the same read; open rows and the learner’s record page show it |
+| ~~C-82~~ | — | — | allowed by ruling |
+| C-83 | looks wrong | code | helper |
+| C-84 | could mislead a decision | code | the list draws the stored title, which holds a Jakarta time; other lists draw it through the school-time helper |
+| C-85 | could block someone | words, code | the browser bubble is gone; the full form and no link remain; helper |
+| C-86 | could block someone | code | Siapkan already asks the database; the class page and waiting card do not ask the same |
+| C-87 | looks wrong | code; words where a form has no line of its own (not checked form by form) | each action must refuse the value itself before the bubble is taken away |
+
+**C-87 · the forms** (second scan of `src` on main, each form without `noValidate` whose own fields the browser checks; 34 in all). Outside S4, 30:
+- `konfigurasi/page.tsx`:881 (a search box), 1153, 2052; `konfigurasi/sertifikat/page.tsx`:193; `konfigurasi/staf/page.tsx`:152, 216
+- `mengajar/[kelas]/soal/page.tsx`:162; `pimpinan/[simpul]/soal/page.tsx`:158
+- `components/aktivasi/FormKoreksiEmail.tsx`:44, `KartuJadiEmail.tsx`:105 (S4: left as they are, «note only»)
+- `components/akun/MeninggalkanPintar.tsx`:51 (a required tick box; S4: it stays)
+- `components/email-uji/FormEmailUji.tsx`:53, `RiwayatEmail.tsx`:36 (the test e-mail tool)
+- `components/keamanan/AkunPlatform.tsx`:89, 101, 131
+- `components/kenaikan/DaftarKeputusan.tsx`:54, `KenaikanKelas.tsx`:94, 281
+- `components/mengajar/AkhiriPenugasan.tsx`:34; `AturPengerjaan.tsx`:89, 121, 147, 158, 172, 185
+- `components/studio/DrafAi.tsx`:137, `LangkahTerbit.tsx`:230, 385, `SoalKerja.tsx`:307
+
+In S4, 4: `pendataan/page.tsx`:130 (L-88b: the bubble goes); `lapor/page.tsx`:64 (S4 keeps the browser check for an empty field, by the reviewer’s ruling); `aktivasi/orang/page.tsx`:146, 155 (S4 keeps the typed values; the bubble is «note only»). Not counted: the school picker on `studio/unggah` (pre-selected, so it cannot fire while a school exists).
+
+
 ## The other 131 ledger findings, re-read (22 Dec)
 
 ~~All 131 stand as UNVERIFIED; re-reading in progress.~~ Two read-only helpers read the code for every row, then named the test or capture that **holds** each fixed one; Pete read each cited test’s assertions (not every test in full) and overturned eight. **Nothing was run or walked, and no fix was undone to see its test fail: «held» is a reading.**
 
 | Outcome | Count |
 |---|---|
-| Held by a test or capture | 64 |
-| Right by reading, nothing holds it: UNVERIFIED | 9 |
-| The product does not do it | 15 |
+| Held by a test or capture | ~~64~~ 65 (L-59, ARC-C503) |
+| Right by reading, nothing holds it: UNVERIFIED | ~~9~~ 10 (L-14: the chapter left out of the count) |
+| The product does not do it | ~~15~~ 13 (L-14 and L-59 are built as ruled, above) |
 | Cannot be told by reading: UNVERIFIED | 7 |
 | Not claimed closed (accepted exception, the last unit S4, placed in 4.5, ruled or withdrawn) | 36 |
 | **Total** | **131** |
@@ -285,7 +325,7 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 | L-111 | the leader grid’s footer at 1280 |
 | L-159 | tour step 5 at 320: whether text is under the pinned buttons |
 
-**The product does not do it:** C-74 to C-85 above (L-38, L-40, L-89, L-152, L-06, L-14, L-20, L-43, L-59, L-115, L-121, L-132); L-33 and L-74 are in C-56; L-110 is in C-51.
+**The product does not do it:** ~~C-74 to C-85 above (L-38, L-40, L-89, L-152, L-06, L-14, L-20, L-43, L-59, L-115, L-121, L-132)~~ C-74 to C-78, C-80, C-81 and C-83 to C-85 above (L-38, L-40, L-89, L-152, L-06, L-20, L-43, L-115, L-121, L-132); L-33 and L-74 are in C-56; L-110 is in C-51.
 
 **Held, with the holding test** (`selftest/<file>.test.ts:line`): L-01 h1-tautan:51 H1-L01; L-02 arb-masuk:237 L115-S01; L-04 h1-posisi:80 H1-L04; L-16 ara:132 ARA-A01; L-21 arc-kata:94 ARC-K01; L-23 arc-kata:94 ARC-K01; L-31 d2r:462 D2R-L01; L-37 z-ux:194 Z-K04-01; L-41 h1-keluar:32 H1-K03; L-42 capture 49201880 s4led-ledger 05; L-44 ara:117 ARA-A01; L-45 ard-menunggu-app:205 ARD-A04; L-46 arc-c3:188 ARC-C302; L-48 arc-kata:190 ARC-K02; L-50 h1-hasil:31 H1-L50; L-51 h1-posisi:106 H1-L51; L-54 arc-c2:82 ARC-C201; L-55 arc-c2:246 ARC-C204; L-56 arc-c3:174 ARC-C302; L-57 arc-c2:151 ARC-C202; L-58 ard-menunggu-app:213 ARD-A04; L-61 arc-kata:190 ARC-K02; L-63 arc-c4:194 ARC-C404; L-64 arc-c3:181 ARC-C302; L-66 ara:453 ARA-A01; L-67 ci1:149 CI1-S02; L-68 ara:48 ARA-K01; L-69 ard-menunggu-app:217 ARD-A04; L-70 ara:54 ARA-K01; L-71 e7-app:53 E7-A01; L-76 arb-masuk:105 L76-S01; L-77 m1-form:68 M1-F01; L-78 ci2:791 CI2-Z01; L-82 ara:43 ARA-K01; L-83 ard-menunggu-app:280 ARD-A07 (source); L-84 s1-terima:31 S1-A01; L-86 ara:87 ARA-A01; L-87 h1-posisi:57 H1-L87; L-90 s2a-struktur:32 S2A-S01; L-99 arb-l99:25 L99-S01; L-103 ara:149 ARA-A01; L-105 ci1b:205 CI1B-A01; L-106 ara:316 ARA-A01; L-108 ara:87 ARA-A01; L-109 ara:87 ARA-A01; L-112 arb:57 ARB-L112-S01; L-113 arb-masuk:293 L113-A01; L-114 arb:57 ARB-L112-S01 (source); L-116 arb-masuk:242 L116-S01; L-117 arb-masuk:176 L117-S01 (source); L-118 arc-c4:258 ARC-C407; L-119 arc-c4:227 ARC-C406; L-120 f1-bentuk:189 F1-B02; L-125 s1-hak:37 S1-R01; L-126 arb-l126:147 L126-D01; L-127 arb-l127:183 L127-D02; L-131 arb-l142-layar:142 L142-S04 (source); L-134 arb-l134-layar:36 L134-S01; L-142 arb-l142:129 L142-S01 (source); L-147 arb-masuk:69 L147-S01; L-151 arb-l151:158 L151-D03; L-154 arb-l155-layar:91 L155-S04 (source); L-155 arb-l155:157 L155-D02; L-160 arb-masuk:271 L160-S01 (source).
 
@@ -485,7 +525,7 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 | B-01 | AR-E, button 1 | «Sediakan» stays live with no pass mark and is refused on the press | C-26 |
 | B-02 | AR-E, button 9 | After a key correction the class page shows «Siap» (and the waiting card) for a release of a chapter the class already holds; Siapkan then refuses it | **new** (re-read: `menungguKelas` and the class page drop only the same release) |
 | B-03 | AR-E, B8 | A review mark goes through with an AI draft undecided | C-38 |
-| B-04 | AR-F | Several plain forms still use the browser’s bubble instead of PINTAR’s announced line (re-read: `konfigurasi/sertifikat`, `konfigurasi/staf`, `AkunPlatform`, `LangkahTerbit`; about twenty by a script scan) | **new**: noted by the reviewer as «note only» in the S4 specification; no owner decision found. Some of the forms are in S4 |
+| B-04 | AR-F | Several plain forms still use the browser’s bubble instead of PINTAR’s announced line (re-read: `konfigurasi/sertifikat`, `konfigurasi/staf`, `AkunPlatform`, `LangkahTerbit`; ~~about twenty by a script scan~~ 34 by a second scan, listed under C-87 above) | **new**: noted by the reviewer as «note only» in the S4 specification; no owner decision found. Some of the forms are in S4 |
 | B-05 | AR-F | A refused «Laporkan masalah» loses what was typed | S4 row A2 (approved, not built) |
 | B-06 | AR-G, O-1 | The confirmed line is drawn last | C-10 |
 | B-07 | AR-G, O-2 | No certificate number on the list rows | C-11 (exception accepted) |
