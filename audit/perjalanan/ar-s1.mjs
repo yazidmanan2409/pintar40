@@ -1737,7 +1737,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
   }
   if (BAGIAN === "s4kw") {
     // Pete (22 Dec): the key correction's impact list on a must-be-right question: «Target» and the summary, with the score beside them
-    for (const kunci of ["smp.wakasek", "smp.guru8a"]) {
+    for (const kunci of ["smp.wakasek", "smp.admin"]) {
       await keluar(j).catch(() => {}); await masuk(j, kunci, tunggu);
       await j.langkah(`S4KW-${kunci}`, `${kunci}: the pending key correction's impact list`, async ({ foto, data }) => {
         const kor = JSON.parse(String(dunia()["s4.koreksi"] ?? "null")); const id = kor?.koreksi ?? kor?.id;
