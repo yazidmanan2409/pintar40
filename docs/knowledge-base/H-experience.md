@@ -3,7 +3,7 @@
 **Owner: Daisy.** This page points to the authoritative records for words, screens, accessibility and the learner's and educator's experience. It is an index: the records it names govern, and this page rewrites none of them.
 
 **Status (14 Dec 2026; updated by Pete from the plan of record; Daisy's items are marked TO VERIFY: Daisy, batched by Bob):**
-- AR-C, AR-D, AR-D2 (7 Dec), AR-D3 (8 Dec) and every AR-E unit through E7b (14 Dec) are closed on staging. Main is `407c5eed`.
+- AR-C, AR-D, AR-D2 (7 Dec), AR-D3 (8 Dec) and every AR-E unit through E7b (14 Dec) are closed on staging. **Correction (22 Dec): the units are closed, the findings are not.** A reading of the code on 22 Dec finds 22 of the 25 findings listed to AR-E still in the product, in whole or in part (one of them since accepted as an exception); most are to be confirmed on screen. The units were counted, and nothing checked the listed findings against them. Main is `407c5eed`.
 - AR-F/G/H is in planning, with no unit open. Its words work (the single words record G3a–c and G4, the S2a transfers-language correction, the six against seven AR-G word rules) is Daisy's and is not summarised here. TO VERIFY: Daisy.
 - The H records are listed at their paths. The per-batch KATA files (ARC, ARD, ARD2, ARD3, ARE and the later records) live on `lane-daisy` until Bob copies the authoritative set to main; until then, read them there. TO VERIFY: Daisy (current list and head).
 - **Labels on this and the other H pages:**

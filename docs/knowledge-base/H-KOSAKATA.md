@@ -50,7 +50,7 @@ Sources: `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` §2 (the binding l
 | As of a moment | «Keadaan per {tanggal}, {jam} {zona}» | «As of …» |
 | As issued | «Seperti saat diterbitkan, {tanggal}.» | «As issued on {tanggal}.» |
 | Corrected (corrections only; «diubah» is an ordinary edit) | «Diperbaiki pada {tanggal}» | «Corrected on {tanggal}» |
-| Not enough to conclude, **always followed by why and by what would make it possible** | «Belum dapat disimpulkan» | «Not enough to conclude yet» |
+| Not enough to conclude, **on the teacher’s own class, always followed by why and by what would make it possible**. On a leader’s page (owner, 17 Dec; since S2b) a withheld row is the phrase alone, with one neutral sentence for the block: no reason per row, no count and no way to the figure. | «Belum dapat disimpulkan» | «Not enough to conclude yet» |
 | A refusal that discloses nothing (an unknown target and a forbidden one get the same answer) | «{Benda} ini tidak dapat dibuka. …» | — |
 | Not the reader's to do | «Langkah ini bukan wewenang Anda.» | — |
 
