@@ -8,6 +8,7 @@
 - Local stack, synthetic people, Chromium. No other browser is on my machine.
 - 1280 and 390 px in Indonesian. E20 adds 320 px and English.
 - Each step is made through the product. Where only a fixture or an operator step can set a state, the record names it, so no journey rests on an unmarked made-up state.
+- Every step has its expected result written before the run, and is compared by the script or judged against a named capture. A step without one is printed NOT JUDGED, and that journey cannot be a pass (Bob, 19:43Z).
 - One record per journey in the directive's format: start, role, actions, expected, observed, captures, script, SHA. Words: VERIFIED PASS, FAIL, UNVERIFIED, EXCEPTION PROPOSED, EXCEPTION ACCEPTED, NOT APPLICABLE.
 - An older run counts only if the files it exercised have not changed since (H13). Until that is shown it is stale.
 
@@ -62,3 +63,28 @@ E01: does the operator's founding step belong inside the journey, or does the jo
 - 19:00Z, on the final version only, each needing my verdict (the owner accepted them «subject to legibility and usability»; if either fails, the exception does not stand and the coordinator is told):
   - DC-10, the ID card on «Akun saya», letters of 7 to 12 px on a phone: every fact on the card is readable in normal text beneath it at 390 and 320, and nothing is only on the card.
   - DC-33, arrows typed into link words: links can be read, reached and used by keyboard, and the accessible name still makes sense with the arrow in it. A sample of each kind of place, with the number taken said.
+
+## For the final run, besides the twenty journeys (Bob, 19:43Z)
+
+On the final candidate, in Chromium. «Now» is what has been done on b6a7f2a90, which is preparation and no verdict.
+
+| What | Now | Verdict by |
+|---|---|---|
+| Automated accessibility scan (axe), English and Indonesian, every page reached | 61 of 74 rows in both languages, none found. Never scanned: 9, 10, 20, 24, 25, 29, 67, 72; these need states the sweep did not make | Z-UX |
+| Rows 13 Ruang Peragaan, 40 Hasil Uji Cepat, 56 Perbaikan kunci jawaban, 58 Pustaka PINTAR chapter, 70 Kirim email uji | Seen and scanned once, outside the sweep (`celah-garis/`); 13 only refused | Z-UX for what is on screen, Pete for the design lines |
+| B2: the empty line appears only after a successful empty read | Not judged: needs a read that fails | Z-UX makes the state, Pete judges |
+| B6: a numbered square of 44 px in the Studio, its state also in words | Not judged: none seen | Z-UX, Pete |
+| B11: in a grid, distinct words for below the minimum and mixed tests | Not judged: no such cell in this world | Z-UX, Pete |
+| Row 13 filled | Needs evaluation data an operator loads; named as an operator step | Z-UX, Pete |
+| Maintenance begins between the page and the press of «Mulai» | Not walked | Z-UX |
+| Screen lock on the current build | Not walked (j10 reached it on an older build) | Z-UX |
+| A PINTAR library chapter given to a class, to the end | Not walked (E04 stops on «Siapkan») | Z-UX |
+| The tour message: any click or key closes it; the tour stays under Bantuan | Code reading only | Z-UX |
+
+## Browsers
+
+Everything here runs in Chromium. `AUDIT_PERAMBAN=firefox` now gives another browser to the E scripts, `aktivasi.mjs`, `pendataan.mjs` (through `bantu.mjs`) and the `j*` and `ar-*` walks (through `lib.mjs`, except its slow-network lane). It needs Playwright's own build of that browser; an installed Firefox will not do. Not run in any other browser.
+
+- `audit/studio-ujung.mjs` (E06, and the E07 copies) is the product's and names Chromium. `peramban-sisip.mjs` writes a copy that takes the variable.
+- Chromium only: `sapu.mjs` and `borang-uji.mjs` (they use the Chromium debugging protocol).
+

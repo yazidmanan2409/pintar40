@@ -31,6 +31,12 @@ This adds to `../sapu/README.md`. Scripts: `audit/perjalanan/sapu.mjs` (AUDIT_SA
 - A8 forced colours in English: the same faults as in Indonesian, nothing new.
 - A8 print: 24 (certificate), the class-card sheet, 26 and 42 print whole. 43 loses its track and band lines (in `../sapu/README.md`).
 
+## The automated scan on the five pages
+
+`sapu-celah-id.jsonl` and `sapu-celah-en.jsonl`: axe (WCAG A and AA tags) on rows 13, 40, 56, 58 and 70 in Indonesian and
+in English, no violations. With `../sapu/sapu-{id,en}.jsonl` (56 rows, none) that is 61 of the 74 rows in both languages.
+Never scanned in either: 9, 10, 20, 24, 25, 29, 67, 72. Dark by D-6: 28, 41, 49 to 51. Chromium; a preparation build.
+
 ## Correction to the sweep table
 
 34 has no «Cetak» button. Its bars disappear only when a person uses the browser's own print (A8-24-sertifikat-tercetak.png shows the certificate, which prints whole).

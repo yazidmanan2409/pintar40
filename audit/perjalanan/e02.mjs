@@ -77,11 +77,11 @@ try {
   await m.goto(`${APP}/masuk`); await tenang(m);
   await m.getByRole("button", { name: /kartu kelas|class card/i }).first().click();
   await m.locator("#kartu").waitFor();
-  await R.langkah({ aksi: "Pupil: «Gunakan kartu kelas» on the sign-in page", harap: "asks for the card number and the PIN", teramati: (await teks(m)).slice(0, 300), p: m });
+  await R.langkah({ aksi: "Pupil: «Gunakan kartu kelas» on the sign-in page", harap: "asks for the card number and the PIN", cocok: (await m.locator("#kartu").count()) === 1 && (await m.locator("#pin").count()) === 1, teramati: (await teks(m)).slice(0, 300), p: m });
   await m.locator("#kartu").fill(kartu); await m.locator("#pin").fill(pinKartu); await m.locator("#pin").press("Enter");
   await m.waitForURL((u) => !u.pathname.startsWith("/masuk")); await tenang(m);
   const ditanya = new URL(m.url()).pathname === "/perangkat";
-  await R.langkah({ aksi: "Pupil: is «Komputer siapa ini?» asked after the card?", harap: "asked, or the product treats a card sign-in as a shared computer without asking", teramati: ditanya ? (await teks(m)).slice(0, 400) : `not asked; landed on ${new URL(m.url()).pathname}`, p: m });
+  await R.langkah({ aksi: "Pupil: is «Komputer siapa ini?» asked after the card?", harap: "not asked: a card sign-in has its own shared-computer mode", cocok: !ditanya, teramati: ditanya ? (await teks(m)).slice(0, 400) : `not asked; landed on ${new URL(m.url()).pathname}`, p: m });
   if (ditanya) await perangkat(m);
   await m.waitForFunction(() => !/Memuat halaman|Loading page/.test(document.querySelector("main")?.innerText ?? "Memuat halaman")); await tenang(m);
   await tur(m, R, "Pupil");

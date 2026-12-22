@@ -38,7 +38,7 @@ try {
   const tugas = baca(`select a.id from learning_assignments a join institutions n on n.id=a.institution_id where n.slug like 'synth-siklus%'`);
   await R.langkah({ aksi: "Learner signs in and reads «Belajar»", harap: "the chapter, with Pemetaan Awal as the next step", teramati: (await isi(p)).slice(0, 350), cocok: /Pemetaan Awal/.test(await isi(p)), p });
   await p.goto(`${APP}/belajar/${tugas}/pemetaan`); await siap(p);
-  await R.langkah({ aksi: "Opens Pemetaan Awal", harap: "says it is not an exam, before starting", teramati: (await isi(p)).slice(0, 350), p });
+  await R.langkah({ aksi: "Opens Pemetaan Awal", harap: "says it is not an exam, before starting", cocok: /bukan ujian|not an exam/i.test(await isi(p)), teramati: (await isi(p)).slice(0, 350), p });
   await p.getByRole("button", { name: /^Mulai/ }).filter({ visible: true }).first().click();
   await p.locator("button.pin-op").first().waitFor(); await tenang(p);
 
@@ -63,7 +63,7 @@ try {
     if ((await simpan.count()) && (await simpan.isEnabled())) await simpan.click();
     await p.waitForTimeout(900);
     jawaban.push({ soal, benar });
-    if (n === 0) await R.langkah({ aksi: "The first question, answered", harap: "one question, its options, progress", teramati: (await isi(p)).slice(0, 350), p });
+    if (n === 0) await R.langkah({ aksi: "The first question, answered", harap: "one question, its options, progress", cocok: /Soal 1 dari 5|Question 1 of 5/i.test(await isi(p)) && (await p.locator("button.pin-op").count()) >= 2, teramati: (await isi(p)).slice(0, 350), p });
     const lanjut = p.getByRole("button", { name: /^(Berikutnya|Soal berikutnya)/ }).filter({ visible: true }).first();
     if ((await lanjut.count()) && (await lanjut.isEnabled())) { await lanjut.click(); await p.waitForTimeout(900); continue; }
     break;
@@ -75,7 +75,7 @@ try {
   if (await ya.count()) await ya.click();
   await p.waitForURL((u) => !/\/pemetaan$/.test(u.pathname), { timeout: 30000 }).catch(() => {});
   await siap(p);
-  await R.langkah({ aksi: "«Selesaikan pemetaan»", harap: "lands on the reading map", teramati: `${new URL(p.url()).pathname.replace(/[0-9a-f-]{36}/g, "<id>")}: ${(await isi(p)).slice(0, 300)}`, p });
+  await R.langkah({ aksi: "«Selesaikan pemetaan»", harap: "lands on the reading map", cocok: /\/peta$/.test(new URL(p.url()).pathname), teramati: `${new URL(p.url()).pathname.replace(/[0-9a-f-]{36}/g, "<id>")}: ${(await isi(p)).slice(0, 300)}`, p });
   if (!(await p.locator(".pin-peta").count())) { await p.goto(`${APP}/belajar/${tugas}/peta`); await siap(p); }
   const tersimpan = baca(`select s.status||', answers '||(select count(*) from session_final_responses(s.id)) from assessment_sessions s where s.learning_assignment_id='${tugas}' order by s.created_at desc limit 1`);
   await R.langkah({ oleh: "fixture", aksi: "What the database holds for the sitting", harap: "finished, with five answers", teramati: tersimpan, cocok: /, answers 5$/.test(tersimpan) });

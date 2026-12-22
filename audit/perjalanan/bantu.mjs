@@ -1,5 +1,5 @@
 // Shared by the gap walks: one signed-in page per synthetic person, at 1280 in the language asked for.
-import { chromium } from "playwright";
+import * as pw from "playwright";
 import { mkdirSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { APP, dunia } from "./lib.mjs";
@@ -10,7 +10,10 @@ export const BAHASA = process.env.AUDIT_BAHASA ?? "id";
 mkdirSync(join(OUT, "layar"), { recursive: true });
 let D = null;
 export const orang = (k) => { D ??= dunia(); return typeof D[k] === "string" && D[k].startsWith("{") ? JSON.parse(D[k]) : D[k]; };
-export const browser = await chromium.launch();
+// Chromium unless AUDIT_PERAMBAN names another of Playwright's browsers ("firefox", "webkit"). Playwright drives only
+// its own builds of those, not an installed Firefox or Safari. Nothing here has been run in any browser but Chromium.
+export const PERAMBAN = process.env.AUDIT_PERAMBAN ?? "chromium";
+export const browser = await pw[PERAMBAN].launch(process.env.AUDIT_PERAMBAN_PATH ? { executablePath: process.env.AUDIT_PERAMBAN_PATH } : {});
 export const tenang = async (p) => { await p.waitForLoadState("networkidle").catch(() => {}); await p.waitForTimeout(500); };
 export const teks = async (p) => (await p.locator("body").innerText().catch(() => "")).replace(/Dr\. dr\.[\s\S]*$/, "").replace(/\s+/g, " ").trim();
 export async function halaman(lebar = 1280) {

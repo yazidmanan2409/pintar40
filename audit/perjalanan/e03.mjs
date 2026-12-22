@@ -83,7 +83,7 @@ try {
   await B.getByRole("menuitem", { name: /semua perangkat|all devices/i }).click();
   const dialog = B.getByRole("dialog").filter({ has: B.locator(".pin-bahaya-pasti") }).filter({ visible: true }).first();
   await dialog.waitFor();
-  await R.langkah({ aksi: "Second browser: own name → «Keluar dari semua perangkat»", harap: "asked before acting", teramati: rata(await dialog.innerText()), p: B });
+  await R.langkah({ aksi: "Second browser: own name → «Keluar dari semua perangkat»", harap: "asked before acting", cocok: (await dialog.locator(".pin-bahaya-pasti").count()) === 1 && /semua perangkat|all devices/i.test(await dialog.innerText()), teramati: rata(await dialog.innerText()), p: B });
   await dialog.locator(".pin-bahaya-pasti").click();
   await B.waitForURL(/\/masuk/); await tenang(B);
   const a3 = await di(A);
@@ -103,7 +103,7 @@ try {
   await C.locator("#kode").fill(kode); await C.keyboard.press("Enter");
   await C.locator("#ulang").waitFor();
   await passwordBaru(C, SANDI_BARU);
-  await R.langkah({ aksi: "The code, then a new password", harap: "said to be changed, with what happens to other devices", teramati: (await teks(C)).slice(0, 400), p: C });
+  await R.langkah({ aksi: "The code, then a new password", harap: "said to be changed, with what happens to other devices", cocok: /keluar dari semua perangkat lain|signed out of all other/i.test(await teks(C)), teramati: (await teks(C)).slice(0, 400), p: C });
   const d1 = await di(D);
   await R.langkah({ aksi: "A browser signed in before the reset is reloaded", harap: "signed out, as the reset page said", teramati: d1, cocok: d1.startsWith("/masuk"), p: D });
   const E = await halaman(LEBAR);
@@ -117,7 +117,7 @@ try {
   const F = await halaman(LEBAR);
   const urut = [];
   for (let n = 1; n <= 4; n++) { const r = await lupaDenganPin(F, orangnya, "1357"); urut.push(`${n}: ${r.kata.slice(0, 200)}`); }
-  await R.langkah({ aksi: "«Lupa password?» by PINTAR ID: a wrong PIN four times", harap: "refused each time, then stopped, with what to do", teramati: urut.join(" / "), p: F });
+  await R.langkah({ aksi: "«Lupa password?» by PINTAR ID: a wrong PIN four times", harap: "refused each time, then stopped, with what to do", cocok: urut.slice(0, 2).every((x) => /tidak cocok|do not match/i.test(x)) && /ditutup sementara|paused|closed for/i.test(urut[3]), teramati: urut.join(" / "), p: F });
   const terkunci = await lupaDenganPin(F, orangnya, GURU.pin);
   await R.langkah({ aksi: "Then the right PIN", harap: "not let through while stopped, and said", teramati: `${terkunci.maju ? "goes on to a new password" : "not let through"}: ${terkunci.kata.slice(0, 250)}`, cocok: !terkunci.maju && terkunci.kata.length > 0, p: F });
   const S = await masuk(orang("sd.admin"), LEBAR); await siap(S);
@@ -125,7 +125,7 @@ try {
   const seksi = S.locator('section[aria-labelledby="pin-keamanan-pin"]');
   await seksi.locator('input[name="id"]').fill(orangnya); await seksi.locator('input[name="id"]').press("Enter");
   await seksi.locator('input[name="alasan"]').waitFor();
-  await R.langkah({ aksi: "School admin: Keamanan akun, the teacher's PINTAR ID, «Lihat»", harap: "the person and that the PIN path is stopped", teramati: rata(await seksi.innerText()).slice(0, 350), p: S });
+  await R.langkah({ aksi: "School admin: Keamanan akun, the teacher's PINTAR ID, «Lihat»", harap: "the person and that the PIN path is stopped", cocok: /Ditutup sementara|Temporarily/i.test(await seksi.innerText()), teramati: rata(await seksi.innerText()).slice(0, 350), p: S });
   const sesiSebelum = await di(E);
   await seksi.locator('input[name="alasan"]').fill("Guru lupa PIN; dipastikan di sekolah.");
   await seksi.locator('input[name="alasan"]').press("Enter");
@@ -135,22 +135,22 @@ try {
   await R.langkah({ aksi: "A reason, then Enter in that field", harap: "asked before resetting (it ends every session of the person)", teramati: `${tanya ? "a question is drawn" : "no question"}: ${sudah.slice(0, 350)}`, cocok: tanya > 0, p: S });
   if (tanya) { await S.locator(".pin-bahaya-pasti").first().click(); await S.waitForTimeout(2000); }
   const surel = (await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:"${GURU.email}"`)}`)).json()).messages ?? [];
-  await R.langkah({ aksi: "The teacher's inbox after the reset", harap: "told by email what was done and what to do", teramati: surel.slice(0, 3).map((m) => `«${m.Subject}»`).join(", "), p: undefined });
+  await R.langkah({ aksi: "The teacher's inbox after the reset", harap: "told by email what was done and what to do", cocok: surel.some((m) => /diatur ulang|was reset/i.test(m.Subject)), teramati: surel.slice(0, 3).map((m) => `«${m.Subject}»`).join(", "), p: undefined });
   const e2 = await di(E);
   await R.langkah({ aksi: "The teacher's signed-in browser is reloaded", harap: "signed out, as the admin's page said", teramati: `before the reset ${sesiSebelum}, after ${e2}`, cocok: e2.startsWith("/masuk"), p: E });
 
   // ── the new PIN
   const e3 = await masukDi(E, GURU.email, SANDI_BARU);
-  await R.langkah({ aksi: "Teacher signs in again with the password", harap: "asked, or told, to make a new PIN", teramati: `${e3}: ${(await teks(E)).slice(0, 400)}`, p: E });
+  await R.langkah({ aksi: "Teacher signs in again with the password", harap: "lands on their own home; the instruction to make a new PIN came by email (the inbox step)", cocok: e3 === "/mengajar", teramati: `${e3}: ${(await teks(E)).slice(0, 400)}`, p: E });
   if (!(await E.locator('input[name="pin"], #pin').count())) { await E.goto(`${APP}/akun`); await siap(E); }
   const pinBaru = E.getByLabel(/^(PIN baru|New PIN)/).first();
   await pinBaru.waitFor();
-  await R.langkah({ aksi: "Akun saya", harap: "«Buat PIN baru» with its one field", teramati: (await isi(E)).slice(0, 500), p: E });
+  await R.langkah({ aksi: "Akun saya", harap: "«Buat PIN baru» with its one field", cocok: (await E.getByLabel(/^(PIN baru|New PIN)/).count()) >= 1, teramati: (await isi(E)).slice(0, 500), p: E });
   await pinBaru.fill(PIN_BARU);
   await E.getByLabel(/^(Ketik PIN itu sekali lagi|Type that PIN again|Type the PIN again)/).first().fill(PIN_BARU);
   await E.getByRole("button", { name: /^(Simpan PIN baru|Save the new PIN)/ }).click();
   await E.waitForTimeout(2500); await tenang(E);
-  await R.langkah({ aksi: "A new PIN, «Simpan PIN baru»", harap: "saved, and said", teramati: (await peringatan(E)) || (await isi(E)).slice(0, 300), p: E });
+  await R.langkah({ aksi: "A new PIN, «Simpan PIN baru»", harap: "saved, and said", cocok: /PIN baru tersimpan|new PIN is saved/i.test((await peringatan(E)) || (await isi(E))), teramati: (await peringatan(E)) || (await isi(E)).slice(0, 300), p: E });
   const G = await halaman(LEBAR);
   await G.waitForTimeout(4000);
   const pinLama = await lupaDenganPin(G, orangnya, GURU.pin);
@@ -161,7 +161,7 @@ try {
   for (let n = 0; n < 2 && !pinOk.maju; n++) {
     const detik = Number(/(?:Tunggu|Wait) (\d+) (?:detik|seconds?)/.exec(pinOk.kata)?.[1] ?? 0);
     if (!detik) break;
-    await R.langkah({ aksi: "Too many tries from this network: waits what the page says", harap: "a stated wait", teramati: pinOk.kata.slice(0, 200), p: G });
+    await R.langkah({ aksi: "Too many tries from this network: waits what the page says", harap: "a stated wait", cocok: /(Tunggu|Wait) \d+/.test(pinOk.kata), teramati: pinOk.kata.slice(0, 200), p: G });
     await G.waitForTimeout((detik + 3) * 1000);
     pinOk = await lupaDenganPin(G, orangnya, PIN_BARU);
   }
@@ -209,7 +209,7 @@ try {
   const baris = bagian.locator("li", { hasText: nama }).first();
   await baris.getByRole("button", { name: /^(Terbitkan kartu baru|Issue a new card)/ }).click();
   await baris.getByRole("radio").first().check();
-  await R.langkah({ aksi: "School admin: Aktivasi → «Kartu hilang atau rusak», the pupil, «Terbitkan kartu baru», the reason", harap: "asked before the old card stops", teramati: rata(await baris.innerText()), p: S });
+  await R.langkah({ aksi: "School admin: Aktivasi → «Kartu hilang atau rusak», the pupil, «Terbitkan kartu baru», the reason", harap: "asked before the old card stops", cocok: /berhenti berlaku|stop working/i.test(await baris.innerText()), teramati: rata(await baris.innerText()), p: S });
   await baris.getByRole("button", { name: /^(Ya, terbitkan kartu baru|Yes, issue the new card)/ }).click();
   const lembar = S.locator(".pin-akt-lembar li.pin-akt-kartu").filter({ hasText: nama }).first();
   await lembar.waitFor({ timeout: 60000 });

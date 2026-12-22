@@ -33,7 +33,7 @@ export async function aktifkan(p, { email, username, pin, sandi }, R, siapa) {
   for (let putaran = 0; putaran < 10; putaran++) {
     const jalur = new URL(p.url()).pathname;
     if (jalur === "/perangkat") {
-      await R.langkah({ aksi: `${siapa}: «Komputer siapa ini?»`, harap: "asked whose computer this is", teramati: (await teks(p)).slice(0, 300), p });
+      await R.langkah({ aksi: `${siapa}: «Komputer siapa ini?»`, harap: "asked whose computer this is", cocok: /Komputer siapa ini|Whose computer/i.test(await teks(p)), teramati: (await teks(p)).slice(0, 300), p });
       await perangkat(p); continue;
     }
     if (jalur !== "/aktifkan") return;
@@ -48,7 +48,7 @@ export async function aktifkan(p, { email, username, pin, sandi }, R, siapa) {
     else if (await p.locator("#password").count()) apa = "password";
     else if (await p.getByRole("button", { name: /^(Sudah benar|That is right|Correct)$/ }).count()) apa = "name";
     else throw new Error(`the wizard shows nothing to answer: ${layar}`);
-    await R.langkah({ aksi: `${siapa}, wizard step: ${apa}`, harap: "one clear question", teramati: layar, p });
+    await R.langkah({ aksi: `${siapa}, wizard step: ${apa}`, harap: "one clear question", cocok: ({ username: /Pilih username|Choose a username/i, password: /Buat password|Make a password/i, PIN: /Buat PIN|Make a PIN/i, name: /Periksa nama|Check your name/i }[apa] ?? /Selamat datang|Welcome/i).test(layar), teramati: layar, p });
     if (apa.startsWith("finished")) await selesai.click();
     else if (apa === "username") { await p.locator("#username").fill(username); await p.getByRole("button", { name: /^(Simpan username|Save username)/ }).click(); }
     else if (apa === "PIN") { await p.locator("#pin").fill(pin); await p.locator("#pin-ulang").fill(pin); await p.getByRole("button", { name: /^(Simpan PIN|Save PIN)/ }).click(); }
@@ -69,7 +69,7 @@ export async function tur(p, R, siapa) {
     isi.push(rata(await kartu.innerText()).slice(0, 220));
     const maju = kartu.getByRole("button", { name: /^(Lanjut|Berikutnya|Selesai|Mengerti|Next|Finish|Got it)/ });
     if (!(await maju.count())) break;
-    if (i === 0) await R.langkah({ aksi: `${siapa}: the first-visit tour, first card`, harap: "a tour that can be read or left", teramati: isi[0], p });
+    if (i === 0) await R.langkah({ aksi: `${siapa}: the first-visit tour, first card`, harap: "a tour that can be read or left", cocok: /Lewati tur|Skip tour/i.test(isi[0]) && /1 \/ \d/.test(isi[0]), teramati: isi[0], p });
     await maju.last().click(); await p.waitForTimeout(600);
   }
   await R.langkah({ aksi: `${siapa}: reads the tour to its end`, harap: "it ends and leaves the person on their own page", teramati: isi.length ? `${isi.length} card(s): ${isi.map((x) => x.slice(0, 80)).join(" // ")}; still open: ${await kartu.count()}` : "no tour was shown", cocok: (await kartu.count()) === 0, p });

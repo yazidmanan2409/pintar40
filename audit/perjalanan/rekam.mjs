@@ -3,7 +3,7 @@
 // A run on a SHA that is not the final candidate is preparation and carries no verdict.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { OUT, BAHASA } from "./bantu.mjs";
+import { OUT, BAHASA, PERAMBAN } from "./bantu.mjs";
 
 export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
   const dir = join(OUT, id, `${BAHASA}-${lebar}`);
@@ -19,12 +19,15 @@ export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
     const halaman = p ? new URL(p.url()).pathname.replace(/[0-9a-f-]{36}/g, "<id>") : "";
     const b = { oleh, aksi, harap, teramati: String(teramati), cocok, tangkapan, halaman };
     langkah.push(b);
-    console.log(`${cocok === false ? "DIFFERS" : cocok ? "matches" : "  seen "} [${oleh}] ${aksi} :: ${b.teramati.slice(0, 500)}`);
+    console.log(`${cocok === false ? "DIFFERS" : cocok === true ? "matches" : "NOT JUDGED"} [${oleh}] ${aksi} :: ${b.teramati.slice(0, 500)}`);
     tulis();
   }
   function tulis(berhenti = "") {
     const sel = (s) => String(s).replace(/\|/g, "\\|").replace(/\s+/g, " ");
     const beda = langkah.filter((l) => l.cocok === false).length;
+    const belum = langkah.filter((l) => l.cocok !== true && l.cocok !== false).length;
+    // a step is judged only when its expected result was written before the run and compared
+    const boleh = !beda && !belum && !berhenti;
     const isi = [
       `# ${id}: ${judul} (${BAHASA}, ${lebar} px)`,
       "",
@@ -32,14 +35,17 @@ export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
       `- Roles: ${peran}`,
       `- Expected end: ${akhir}`,
       `- Script: audit/perjalanan/${skrip}`,
+      `- Browser: ${PERAMBAN === "chromium" ? "Chromium" : PERAMBAN}`,
       `- SHA: ${process.env.AUDIT_SHA ?? "not given"}`,
       `- Verdict: none. Preparation run; the SHA is not the final candidate.`,
       `- Steps that differ from what was expected: ${beda}`,
+      `- Steps NOT JUDGED: ${belum}`,
+      `- Can this run be a pass: ${boleh ? "every step compared and matching" : "no"}`,
       berhenti ? `- The walk stopped: ${sel(berhenti)}` : "",
       "",
       "| # | By | Action | Expected | Observed | Same? | Capture |",
       "|---|---|---|---|---|---|---|",
-      ...langkah.map((l, i) => `| ${i + 1} | ${l.oleh} | ${sel(l.aksi)} | ${sel(l.harap)} | ${sel(l.teramati).slice(0, 600)} | ${l.cocok === null ? "" : l.cocok ? "yes" : "**no**"} | ${l.tangkapan} |`),
+      ...langkah.map((l, i) => `| ${i + 1} | ${l.oleh} | ${sel(l.aksi)} | ${sel(l.harap)} | ${sel(l.teramati).slice(0, 600)} | ${l.cocok === true ? "yes" : l.cocok === false ? "**no**" : "NOT JUDGED"} | ${l.tangkapan} |`),
       "",
     ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
     writeFileSync(join(dir, "record.md"), isi);

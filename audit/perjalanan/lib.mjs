@@ -23,7 +23,9 @@ import { fileURLToPath } from "node:url";
 
 const AKAR = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // the harness's own Playwright (audit/package.json, as audit-journeys.yml installs it), else one already on the machine
-const { chromium } = createRequire(join(AKAR, "audit", "package.json"))("playwright");
+const pw = createRequire(join(AKAR, "audit", "package.json"))("playwright");
+// Chromium unless AUDIT_PERAMBAN names another of Playwright's browsers. The slow-network lane is Chromium only.
+const PERAMBAN = process.env.AUDIT_PERAMBAN ?? "chromium";
 
 export const APP = process.env.APP_URL ?? "http://127.0.0.1:3999";
 const DB = process.env.SUPABASE_DB_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
@@ -91,7 +93,7 @@ export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] 
     } catch { lama = null; dibawa.clear(); }
   }
   if (!lama) { rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true }); }
-  const browser = await chromium.launch();
+  const browser = await pw[PERAMBAN].launch(process.env.AUDIT_PERAMBAN_PATH ? { executablePath: process.env.AUDIT_PERAMBAN_PATH } : {});
   const ctx = await browser.newContext({
     viewport: { width: lebar, height: TINGGI[lebar] ?? 900 },
     locale: BAHASA === "en" ? "en-GB" : "id-ID",

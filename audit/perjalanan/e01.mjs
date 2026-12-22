@@ -47,7 +47,7 @@ try {
   // The founding makes a real (not synthetic) school, which a database allows only in production posture. Set here on
   // the local stack as the CI journey's W0 does.
   execFileSync("psql", [DB, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c", "update public.platform_environment set environment='production', local_fixtures_enabled=false"], { encoding: "utf8" });
-  await R.langkah({ oleh: "fixture", aksi: "The local database is put in production posture (as the CI journey's W0 does)", harap: "production, local fixtures off", teramati: baca("select environment||', local fixtures '||local_fixtures_enabled from platform_environment"), cocok: true });
+  await R.langkah({ oleh: "fixture", aksi: "The local database is put in production posture (as the CI journey's W0 does)", harap: "production, local fixtures off", teramati: baca("select environment||', local fixtures '||local_fixtures_enabled from platform_environment"), cocok: baca("select environment||' '||local_fixtures_enabled from platform_environment") === "production false" });
 
   // ── operator step
   const wf = readFileSync(".github/workflows/found-school.yml", "utf8");
@@ -72,7 +72,7 @@ try {
   await baru.getByRole("button", { name: /^(Buat dan aktifkan|Create and activate)/ }).click();
   const yakin = baru.getByRole("button", { name: /^(Sudah benar, buat|That is right|Correct)/ });
   await yakin.waitFor();
-  await R.langkah({ aksi: "Aktivasi → «Orang baru di luar pendataan»: name, address, «Buat dan aktifkan»", harap: "what will be made is shown before it is made", teramati: rata(await baru.innerText()), p: g });
+  await R.langkah({ aksi: "Aktivasi → «Orang baru di luar pendataan»: name, address, «Buat dan aktifkan»", harap: "what will be made is shown before it is made", cocok: /Periksa sebelum dibuat|Check before/.test(await baru.innerText()) && (await baru.innerText()).includes(ADMIN.email), teramati: rata(await baru.innerText()), p: g });
   await yakin.click();
   const jawab = baru.locator('[role="status"], [role="alert"]').first();
   await jawab.waitFor(); await tenang(g);
@@ -82,7 +82,7 @@ try {
   // ── platform admin appoints the first administrator
   await keKonteks(g, { nama: SEKOLAH.nama });
   await g.goto(`${APP}/konfigurasi`); await tenang(g); await lewati(g);
-  await R.langkah({ aksi: "Platform admin, Mengelola · the new school, opens Konfigurasi", harap: "the school's page, with nothing set up yet", teramati: rata(await g.locator("main").innerText()).slice(0, 900), p: g });
+  await R.langkah({ aksi: "Platform admin, Mengelola · the new school, opens Konfigurasi", harap: "the school's page, with nothing set up yet", cocok: (await g.locator('#persiapan li[data-selesai="belum"]').count()) === 3, teramati: rata(await g.locator("main").innerText()).slice(0, 900), p: g });
   await g.goto(`${APP}/konfigurasi/roles#roles`); await tenang(g); await lewati(g);
   const bagian = g.locator("[data-admin-pertama]");
   await R.langkah({ aksi: "Peran & akses", harap: "«Menunjuk admin sekolah pertama» is offered", teramati: rata(await bagian.innerText().catch(() => "not offered")), cocok: (await bagian.count()) === 1, p: g });
@@ -120,16 +120,16 @@ try {
   for (const a of tautan) {
     await p.goto(new URL(a.h, APP + "/konfigurasi").href); await tenang(p); await lewati(p);
     const isiHalaman = (await teks(p)).slice(0, 350);
-    await R.langkah({ aksi: `Follows «${a.t}» from the checklist`, harap: "the place where it is done opens for this admin", teramati: `${new URL(p.url()).pathname}${new URL(p.url()).hash}: ${isiHalaman}`, p });
+    await R.langkah({ aksi: `Follows «${a.t}» from the checklist`, harap: "the place where it is done opens for this admin", cocok: new URL(p.url()).pathname === new URL(a.h, APP + "/konfigurasi").pathname && !/tidak ada|belum tersedia untuk|not found/i.test(isiHalaman), teramati: `${new URL(p.url()).pathname}${new URL(p.url()).hash}: ${isiHalaman}`, p });
   }
   // two things the checklist does not name: pass marks, and a sign-in on another browser
   await p.goto(`${APP}/konfigurasi`); await tenang(p); await lewati(p);
   await p.getByRole("link", { name: /^(Batas ketuntasan|Mastery thresholds|Passing)/ }).first().click(); await p.waitForURL(/ketuntasan|bagian=/).catch(() => {});
   await p.waitForFunction(() => !/Memuat halaman|Loading/.test(document.querySelector("main")?.innerText ?? "Memuat halaman")); await tenang(p); await lewati(p);
-  await R.langkah({ aksi: "Opens «Batas ketuntasan», which the checklist does not name", harap: "says which mark is in force for the new school, or that one must be set", teramati: rata(await p.locator("main").innerText()).slice(0, 700), p });
+  await R.langkah({ aksi: "Opens «Batas ketuntasan», which the checklist does not name", harap: "explains the pass mark and says this school has no lesson yet", cocok: /belum punya pelajaran|no lessons yet/i.test(await p.locator("main").innerText()), teramati: rata(await p.locator("main").innerText()).slice(0, 700), p });
   const lagi = await masuk({ email: ADMIN.email, password: ADMIN.sandi }, LEBAR);
   await R.langkah({ aksi: "Signs in on /masuk on a second browser with the address and the new password", harap: "back on the school's page", teramati: `${new URL(lagi.url()).pathname}: ${(await teks(lagi)).slice(0, 250)}`, cocok: new URL(lagi.url()).pathname === "/konfigurasi", p: lagi });
-  if (!tautan.length) await R.langkah({ aksi: "Looks for a way to each missing thing from the checklist", harap: "a link or a named place", teramati: "no link inside the checklist" });
+  if (!tautan.length) await R.langkah({ aksi: "Looks for a way to each missing thing from the checklist", harap: "a link or a named place", cocok: false, teramati: "no link inside the checklist" });
 } catch (e) {
   R.tulis(String(e.message ?? e).slice(0, 500));
   console.log("STOPPED:", e.message);

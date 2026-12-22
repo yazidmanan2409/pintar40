@@ -52,7 +52,7 @@ try {
   // ── people
   await a.goto(`${APP}/pendataan`); await siap(a);
   if (await a.locator("#pin-kode-isi").count()) {
-    await R.langkah({ aksi: "Pendataan of a new school", harap: "asks for the school's code first, in words", teramati: (await isi(a)).slice(0, 500), p: a });
+    await R.langkah({ aksi: "Pendataan of a new school", harap: "asks for the school's code first, in words", cocok: /Kode sekolah|School code/i.test(await isi(a)) && (await a.locator("#pin-kode-isi").count()) === 1, teramati: (await isi(a)).slice(0, 500), p: a });
     await a.locator("#pin-kode-isi").fill("SUP");
     await a.getByRole("button", { name: /^(Simpan kode|Save code)/ }).click();
     await a.locator("#pin-tempel").waitFor(); await siap(a);
@@ -84,12 +84,12 @@ try {
 
   // ── a lesson for the school: the PINTAR library's permission, then the school's pass mark
   await a.goto(`${APP}/konfigurasi/ketuntasan`); await siap(a);
-  await R.langkah({ aksi: "Batas ketuntasan before the school has any lesson", harap: "says there is no lesson yet, so no mark to set", teramati: (await isi(a)).slice(0, 450), p: a });
+  await R.langkah({ aksi: "Batas ketuntasan before the school has any lesson", harap: "says there is no lesson yet, so no mark to set", cocok: /belum punya pelajaran|no lessons yet/i.test(await isi(a)), teramati: (await isi(a)).slice(0, 450), p: a });
   // fixture: the world's library chapter (dua-sekolah) is made under development posture, which is then put back
   sql("update public.platform_environment set environment='development', local_fixtures_enabled=true");
   execFileSync(join("audit", "dunia", "muat.sh"), ["--fiksasi", "dua-sekolah"], { stdio: "pipe" });
   sql("update public.platform_environment set environment='production', local_fixtures_enabled=false");
-  await R.langkah({ oleh: "fixture", aksi: "The PINTAR library gets one published chapter (the world's dua-sekolah fixture)", harap: "one release the platform can permit", teramati: baca("select count(*)||' published library release(s)' from plp_releases p join institutions i on i.id=p.institution_id where i.tenant_kind='PLATFORM_CANONICAL' and p.status='PUBLISHED'"), cocok: true });
+  await R.langkah({ oleh: "fixture", aksi: "The PINTAR library gets one published chapter (the world's dua-sekolah fixture)", harap: "one release the platform can permit", teramati: baca("select count(*)||' published library release(s)' from plp_releases p join institutions i on i.id=p.institution_id where i.tenant_kind='PLATFORM_CANONICAL' and p.status='PUBLISHED'"), cocok: baca("select count(*) from plp_releases p join institutions i on i.id=p.institution_id where i.tenant_kind='PLATFORM_CANONICAL' and p.status='PUBLISHED'") === "1" });
   const P = await masuk(orang("pintar.admin1"), LEBAR); await lewati(P);
   await P.goto(`${APP}/`); await siap(P);
   const pintu = P.locator('[data-pemilih="konteks"] button[data-konteks]');

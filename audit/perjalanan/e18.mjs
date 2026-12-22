@@ -61,7 +61,7 @@ try {
   await G.goto(`${APP}/mengajar/${kelasId}`); await siap(G);
   const lampiran = join(R.dir, "lampiran.png");
   await G.screenshot({ path: lampiran });
-  await R.langkah({ aksi: "Teacher signs in and opens their class", harap: "the class page", teramati: `${(await isi(G)).slice(0, 200)} · reports in the database: ${baris()}`, p: G });
+  await R.langkah({ aksi: "Teacher signs in and opens their class", harap: "the class page", cocok: new URL(G.url()).pathname.startsWith("/mengajar/") && baris() === "no report", teramati: `${(await isi(G)).slice(0, 200)} · reports in the database: ${baris()}`, p: G });
   await lewatNav(G, /^(Laporkan masalah|Report a problem)/);
   await G.waitForURL(/\/lapor\?/); await siap(G);
   await R.langkah({ aksi: "«Laporkan masalah» from that page", harap: "the form, naming the page it happened on in words", teramati: (await isi(G)).slice(0, 600), cocok: (await G.locator("textarea").count()) === 3, p: G });
@@ -71,7 +71,7 @@ try {
   await G.locator('input[name="hentikan"]').check();
   await G.locator("#lapor-tangkapan").setInputFiles(lampiran);
   await G.waitForFunction(() => !!document.querySelector('input[name="tangkapan"]')?.value, null, { timeout: 30000 });
-  await R.langkah({ aksi: "Fills the three answers, marks that a class is stopped, adds a picture", harap: "the picture is said to be attached", teramati: rata(await G.locator(".pin-lapor-isian").last().innerText()), p: G });
+  await R.langkah({ aksi: "Fills the three answers, marks that a class is stopped, adds a picture", harap: "the picture is said to be attached", cocok: /terlampir|attached/i.test(await G.locator(".pin-lapor-isian").last().innerText()), teramati: rata(await G.locator(".pin-lapor-isian").last().innerText()), p: G });
   await G.getByRole("button", { name: /^(Kirim laporan|Send report)/ }).click();
   await G.waitForURL(/\/lapor\/saya/); await siap(G);
   const s1 = await isi(G);
