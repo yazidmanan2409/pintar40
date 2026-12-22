@@ -28,3 +28,5 @@ Table @ `9f6805e3833cdaa46ba155c147f4da9fa86e3cea` (one file added) and the D1 r
 **Table @ `4ad0c1ea674069a2687f98436b17dc143cc36e6f` (05:59Z):** one sentence added to row L-17 (the owner's heading decision). Confidentiality PASS.
 
 **Table @ `c45bccded33c72c333d57974551dd77811d4b612` (06:31Z): confidentiality PASS.**
+
+**Table @ `a62be4ef4711ec95fdaa9638623742a645cf5e8a` and D1 draft @ `2efd35082c9d2948217bfb9f8c031df1de098dfb` (06:35Z): confidentiality PASS.** Table: 40 closed, 15 in S4, 12 excepted. D1: row 32 one walk sentence, row 33 the 18 local failures.
