@@ -1,5 +1,5 @@
 {
- "sumber": "Stale «Mulai» refusal words first (Daisy, 22 Dec 2026; Sharon's MULAI-REFUSAL-UNIT-SPEC at 40ba68fd3; coordinator's rulings 23:19Z 21 Dec). New keys only; no heading addresses anybody, so no SD or participant row. tolak.arti is not touched.",
+ "sumber": "Stale «Mulai» refusal words (Daisy, 22 Dec 2026; agreed with Sharon, spec 07503f653). New keys only; no heading addresses anybody, so no SD or participant row. tolak.arti is not touched.",
  "kunci": {
   "mulai.tolak.jadwal": [
    "Asesmen ini tidak sedang dibuka.",
@@ -18,8 +18,8 @@
    "All attempts for this assessment have been used."
   ],
   "mulai.tolak.lain": [
-   "Asesmen ini tidak dapat dimulai sekarang.",
-   "This assessment can't be started now."
+   "Tidak ada asesmen yang dapat dimulai di sini.",
+   "There is no assessment to start here."
   ]
  }
 }

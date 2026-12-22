@@ -14,7 +14,7 @@ Sources: Sharon's `MULAI-REFUSAL-UNIT-SPEC.md` at 40ba68fd3 (verdict at 7a580dd5
 | `NO_ACTIVE_ENROLMENT`, `NO_ACTIVE_MEMBERSHIP` | `mulai.tolak.tidak_terdaftar` | Keikutsertaan dalam asesmen ini sudah berakhir. | Participation in this assessment has ended. | new |
 | `RELEASE_WITHDRAWN` | `mulai.tolak.materi_ditarik` | Materi ini sudah ditarik, jadi asesmen ini tidak dapat dimulai. | This material has been withdrawn, so this assessment can't be started. | new |
 | `PASSED_IN_FORCE`; maintenance codes | their existing words | unchanged | unchanged | unchanged |
-| `PERSON_SUSPENDED`, `NO_PERSON`, `UNKNOWN_ASSIGNMENT`, `ASSIGNMENT_DRAFT`, any reason added later | `mulai.tolak.lain` (the default line of this screen) | Asesmen ini tidak dapat dimulai sekarang. | This assessment can't be started now. | new |
+| `PERSON_SUSPENDED`, `NO_PERSON`, `UNKNOWN_ASSIGNMENT`, `ASSIGNMENT_DRAFT`, any reason added later | `mulai.tolak.lain` (the default line of this screen) | Tidak ada asesmen yang dapat dimulai di sini. | There is no assessment to start here. | new |
 
 The mode is not known where the refusal is said, so one attempt line serves every assessment; `siklus.habis.belum_judul` is not used here.
 
@@ -26,7 +26,7 @@ No new heading addresses anybody or holds «murid», «guru» or «kelas», so e
 ## 4. Not in this unit: goes to S4 (owner: Daisy)
 On a primary-school learner's refusal page the heading can say «Gurumu…» while the second line says «guru Anda» (K1 rule 1). See `S4-KATA-CATATAN.md`.
 
-## 5. PROPOSED (22 Dec, waits for Sharon's next spec version): the one neutral answer for a reader who may not be told why
+## 5. AGREED (22 Dec, spec 07503f653): the one neutral answer for a reader who may not be told why
 The coordinator's question, after the builder found that some reasons would tell a stranger the assessment exists.
 
 - **Text of `mulai.tolak.lain` changes** (one text for every register, no SD row): ID «Tidak ada asesmen yang dapat dimulai di sini.» | EN «There is no assessment to start here.» The agreed text said «sekarang» (a later start is not true for a withdrawn, ended or unknown assessment) and «Asesmen ini» (asserts there is one).
@@ -34,4 +34,4 @@ The coordinator's question, after the builder found that some reasons would tell
 - **No second line for anyone** on the neutral answer: it is then identical for every reader and every assessment.
 - **Named headings:** `tolak.arti` is not drawn for a participant (`tolak.arti` itself unchanged; its participant wording stays post-4.1). The participant switch may follow the assessment's class only where the reader is already entitled to the named reason, never on the neutral answer.
 
-`alat/armulai-harapan.json` keeps the agreed text until the spec takes the change.
+`alat/armulai-harapan.json` holds the new text. It replaces the §2 text of `mulai.tolak.lain`.
