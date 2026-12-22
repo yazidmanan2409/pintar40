@@ -5,8 +5,7 @@ import { currentLocale } from "@/lib/locale";
 import { tahapSaya } from "@/lib/tahap-saya";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
-import TolakMulai from "../../_components/TolakMulai";
+import PermukaanAsesmen, { TolakMulai } from "../../_components/PermukaanAsesmen";
 import { BENDERA_TOLAK } from "@/lib/tolak-mulai";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
@@ -39,10 +38,9 @@ export default async function Pemetaan({ params, searchParams }: { params: Promi
   // Daisy, X2-CATATAN-DESAIN.md): an assignment that is not the reader's answers «not found», as the assignment's own
   // page does, so «not yours» and «does not exist» are one answer; a failed read of their own stays the refusal page.
   // after a refused «Mulai», an assignment that is no longer in the reader's list reads the one neutral line, not «not found»
-  const daftar = await engine.myAssignments(db);
   const tolakNetral = <TolakMulai milik={null} locale={locale} stage={stage} kembali={{ href: "/belajar", key: "siklus.beranda" }} />;
-  if (ditolak && !daftar.some((a) => a.learning_assignment_id === tugas)) return tolakNetral;
-  const mine = await tugasSaya(db, tugas, { daftar });
+  if (ditolak && !(await engine.myAssignments(db)).some((a) => a.learning_assignment_id === tugas)) return tolakNetral;
+  const mine = await tugasSaya(db, tugas);
   const state = await engine.cycleState(db, tugas).catch(() => null);
   // W2.16 (DAISY-35 item 2): a refusal here speaks to the reader's own context (an educator reads as an educator)
   const persona = personaPembelajaran(await peranSaya());

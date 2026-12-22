@@ -133,13 +133,10 @@ export const PESAN_DIHENTIKAN = "PINTAR_DIHENTIKAN";
 export const PESAN_PEMELIHARAAN = "PINTAR_PEMELIHARAAN";
 export const PESAN_LULUS = "PASSED_IN_FORCE";
 export const PESAN_MULAI_DITOLAK = "MULAI_DITOLAK";
-/** The sentences by which the start itself refuses (start_learning_session and open_assessment_session); a fault is none of these. */
+/** The sentences by which start_learning_session refuses a press a learner can make; a fault is none of these. */
 const AWAL_TOLAK_MULAI = [
   "cannot start this assessment: ",
   "this quick assessment is over material this school cannot use right now",
-  "this assignment is over material that cannot begin a new attempt",
-  "the learning assignment is ",
-  "this assessment assignment is CLOSED",
 ] as const;
 /** the message an EngineError may carry: a contract token as it is, a pass in force as its token, anything else only the name of the function */
 export function pesanTertutup(fn: string, pesan: string | null | undefined): string {

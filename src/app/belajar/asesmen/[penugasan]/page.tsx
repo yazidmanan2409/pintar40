@@ -3,8 +3,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import { tahapSaya } from "@/lib/tahap-saya";
 import * as engine from "@/lib/assessment-engine";
-import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
-import TolakMulai from "../../_components/TolakMulai";
+import PermukaanAsesmen, { TolakMulai } from "../../_components/PermukaanAsesmen";
 import { currentViewer } from "@/lib/auth";
 import { BENDERA_TOLAK } from "@/lib/tolak-mulai";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -58,10 +57,9 @@ export default async function Asesmen({ params, searchParams }: { params: Promis
   const sesi = baris && baris.status !== "FINALIZED" ? baris.id : null;
 
   const milik = Boolean(ini || baris);
-  if (!ini && !sesi) {
-    if (!ditolak) notFound();
-    return <TolakMulai milik={milik ? penugasan : null} locale={locale} stage={stage} kembali={{ href: "/belajar", key: "siklus.beranda" }} />;
-  }
+  // after a refused «Mulai» the screen answers for itself; a direct visit is unchanged
+  if (!ini && !sesi && ditolak) return <TolakMulai milik={milik ? penugasan : null} locale={locale} stage={stage} kembali={{ href: "/belajar", key: "siklus.beranda" }} />;
+  if (!ini && !sesi) notFound();
 
   return (
     <PermukaanAsesmen
