@@ -1654,7 +1654,11 @@ async function main() {
     return;
   }
   // THE PRE-RUN CHECK (scripts/dev/periksa-awal.mjs): before the first row, for what the selected tests need
-  const perlu = new Set<string>(pickedDbRunners().length ? ["db"] : []);
+  // The database is needed when a selected test is a db test (or requires it, below), and when suites will really
+  // execute: a targeted run picks suites by id prefix, so a static id can pick one, which needs none without a database
+  const mintaDb = manifest.tests.some((t) => t.runner === "db" && (!only || only.includes(t.id)));
+  const jalanSuite = pickedDbRunners().length > 0 && Boolean(process.env.SUPABASE_DB_URL) && hasPsql();
+  const perlu = new Set<string>(mintaDb || jalanSuite ? ["db"] : []);
   for (const t of [...staticTests, ...appTests]) if (!only || only.includes(t.id)) for (const r of t.requires ?? []) perlu.add(r);
   const awal = await periksaAwal({ perlu: [...perlu], appPort: Number(process.env.SELFTEST_APP_PORT ?? 3999), sempit: Boolean(only) });
   for (const c of awal.catatan) log(`pre-run check: ${c}`);
