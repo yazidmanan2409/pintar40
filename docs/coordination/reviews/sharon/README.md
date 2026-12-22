@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Signed-out learner, held answers | **Criteria list** (existing only; no finding) | [SIGNED-OUT-ANSWERS-CRITERIA.md](SIGNED-OUT-ANSWERS-CRITERIA.md) |
 | 2026-12-22 | S4 spec, L-98 final | **SPEC final**: two keys, no line under the competency figure | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec, L-98 with Daisy's reading | **SPEC amended**: «murid» only; no line under the competency figure; the safety-gate figure needs its own words | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec: failed report send; letters | **SPEC amended**: no replaced function, walked instead; the owner's two rows are section I | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
