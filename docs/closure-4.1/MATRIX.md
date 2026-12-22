@@ -1179,6 +1179,27 @@ Rows for what they promise and no row above carried. AI drafting is not active (
 | CD-08 | The common-names rule stands only if its usability evidence passes; otherwise the question goes to the owner | `docs/completion-4.1/batches/C3W-1-DESIGN.md:210-211` | NOT ESTABLISHED: no record of that evidence found; with AD1-23, before any real provider | UNVERIFIED |
 | CD-09 | An unknown and a forbidden correction are answered alike in Studio | `docs/completion-4.1/batches/C3W-1-DESIGN.md:30` | PRESENT the sentence `src/lib/hle.ts:4888`; the one-answer behaviour NOT ESTABLISHED | UNVERIFIED |
 
+### The two batch plans: A2b with C2w, and A3 with C3w and Z (all 553 lines)
+
+Read by Pete line by line on 22 Dec. The plans gather THE PLAN, its addendum and the rulings per batch, so most of what they ask is already stated by rows above and is not repeated; entered here is what no row stated. The freeze sequence and who reads what bind the work, not the product. Z’s condition on the sixth journey’s drafting step is TP-41; Z was closed by ruling 89.
+
+| Id | Requirement | Source | What main shows | Status |
+|---|---|---|---|---|
+| PB-01 | Each warning stage reads the status again before it shows, once per stage and only while a window is announced; a failed read shows no new stage (R-B) | `docs/completion-4.1/PLAN-A2B-C2W.md:257-272` | PRESENT as test `A2B-B01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PB-02 | If that read fails while a warning is showing, the warning stays, its countdown stops and the start time from the last good read is shown (R-B) | `docs/completion-4.1/PLAN-A2B-C2W.md:274-282` | PRESENT as test `A2B-B01`, which asserts it on the banner’s source (`selftest/a2b-batas.test.ts`) | UNVERIFIED |
+| PB-03 | Before a window starts and while it runs, a refused start has its own code; neither leads to the pause page; a platform-wide window in its last 15 minutes redirects, a class or school window leaves the learner on the start screen (R-A) | `docs/completion-4.1/PLAN-A2B-C2W.md:232-254` | PRESENT as tests `A2B-K13`, `A2B-A01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PB-04 | Extend and resume early are for planned windows only, the refusal follows the new end at once, and an emergency ends only by its lift | `docs/completion-4.1/PLAN-A2B-C2W.md:69-70, 89-90` | PRESENT as tests `A2B-K06`, `A2B-K07`, `A2B-E03` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PB-05 | The request hook’s added cost stays within the reviewer’s limit, with and without a window (A12) | `docs/completion-4.1/PLAN-A2B-C2W.md:115` | PRESENT as a measured figure on 16 Nov (`docs/completion-4.1/STATUS-2026-11-16.md:67`); on the final version NOT ESTABLISHED | UNVERIFIED |
+| PB-06 | A note on a platform-library question is written by the platform’s content reviewers only; a receiving school’s teacher reads it in the class report | `docs/completion-4.1/PLAN-A2B-C2W.md:156, 171` | PRESENT as test `C2W-B6` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PZ-01 | Signing out and in on the same device needs a recovery: silent for low-stakes work, allowed by the teacher for Uji Penguasaan (D-2) | `docs/completion-4.1/PLAN-A3-C3W-Z.md:46` | PRESENT as tests `A3-P01`, `A3-P04` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PZ-02 | A recovery adds no time, uses no attempt and changes no answer | `docs/completion-4.1/PLAN-A3-C3W-Z.md:48` | PRESENT as test `A3-P05` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PZ-03 | A recovery of a running sitting is allowed inside a class or school planned window, and refused under a platform-wide window or an emergency (ruling 42) | `docs/completion-4.1/PLAN-A3-C3W-Z.md:56, 81` | PRESENT as test `A3-P15` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PZ-04 | A sitting already open when recovery arrived is claimed by its first write | `docs/completion-4.1/PLAN-A3-C3W-Z.md:80` | PRESENT as test `A3-C03` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| PZ-05 | Answer time is measured before and after the change to how answers are saved (A3-9) | `docs/completion-4.1/PLAN-A3-C3W-Z.md:83` | Proof incomplete; under review | UNVERIFIED |
+| PZ-06 | A provider counts as qualified only with a verified hard stop on spending at the provider | `docs/completion-4.1/PLAN-A3-C3W-Z.md:121` | PRESENT `supabase/migrations/20270122100000_an_ai_draft_attempt_is_reserved_then_settled_or_released.sql:65-67` | UNVERIFIED |
+| PZ-07 | Provider names appear in staff text only, never in learner text (ruling 40) | `docs/completion-4.1/PLAN-A3-C3W-Z.md:120` | Proof incomplete; under review | UNVERIFIED |
+| PZ-08 | Two requests at the edge of an allowance cannot both reach the provider, and one school never uses another’s allowance | `docs/completion-4.1/PLAN-A3-C3W-Z.md:154-155` | PRESENT as tests `C3W-C34`, `C3W-C35` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+
 ### Batch completion pages (15 pages, 3,098 lines)
 
 Read by Pete line by line on 22 Dec. Entered: what a page promised or left open that no row above states. What the plan or a ruling already gave is referenced, not entered twice: B0 (EP-01, OD-25); B1’s events and reader (OD-14, SR-20, SR-22, TP-02, AD1-09); B2 (OD-26, SR-23, SR-24, TP-08); the phone drawer (D-08); C1w (OD-22, OD-23); its correction passes (AD1-07, RU-04); C2w (SR-15, AD1-13, AD1-21, TP-25 to TP-27); suspension and anonymisation (AD1-02, AD1-04, AD1-05, RU-02); maintenance (SR-25, SR-33, AD1-12, AD1-16 to AD1-19, TP-19); recovery (SR-08, SR-09, SR-11, OD-02, OD-03, RU-06, RU-08); who approves another attempt (OD-16). One residual on the chosen-option figure is placed with the 4.5 statistics work, so it is not a row.
@@ -1296,7 +1317,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/design/ux-elevate/04-FINAL-RECOMMENDATIONS.md` | 146 | — | — | in part |
 | `docs/design/ux-elevate/blok/ADOPTION-PLAN.md` | 57 | — | — | in part |
 | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md` | 84 | Pete | 22 Dec | ZO-01 to ZO-04; an audit of another source, not a source of new requirements |
-| `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | — | — | named by the code and by Z-READINESS |
+| `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | Pete | 22 Dec | 14 rows added (PB-01 to PB-06, PZ-01 to PZ-08); the rest stated by earlier rows |
 | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | Pete | 22 Dec | CT-01 to CT-05 |
 | Other documents of `docs/completion-4.1/` that may carry approved requirements (corrections, `D2-CERTIFICATE-CONDITIONS-SPEC.md`, `STANDING-PRINCIPLE-ONE-SYSTEM.md`, later batch plans) | — | — | — | not yet listed one by one |
 

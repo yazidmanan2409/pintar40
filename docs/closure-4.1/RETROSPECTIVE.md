@@ -234,3 +234,5 @@ VERIFIED only where a record shows the test failing; a named test without such a
 Red first; freeze, then verify once; merges pinned to a sha; planted faults; one authority for a fix with every caller swept; the reviewer reads the build on its own frozen head; a reading is not a fact until walked.
 
 A correction of an old claim is itself a claim, and is written from the data, not from the first report.
+
+A batch was reported complete on the reviewer’s pass of the code, while its own list of required scenarios was never held against the tests by number.
