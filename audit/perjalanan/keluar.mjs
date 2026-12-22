@@ -14,7 +14,7 @@ import { APP, BAHASA, dunia, jalan, muatUlang } from "./lib.mjs";
 const AKAR = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT = process.env.AUDIT_OUT ?? "audit-out/keluar";
 const SIAPA = process.env.AUDIT_KELUAR_SIAPA ?? "smp";
-const SEMUA = ["semua-tekan", "semua-periksa", "tab-tekan", "tab-periksa", "tangguh-tekan", "tangguh-periksa", "semua-waktu", "semua-lain", "murid-lain", "jaringan"];
+const SEMUA = ["semua-tekan", "semua-periksa", "tab-tekan", "tab-periksa", "tangguh-tekan", "tangguh-periksa", "semua-waktu", "semua-lain", "murid-lain", "jaringan", "jaringan-waktu"];
 const PILIH = (process.env.AUDIT_KELUAR_KASUS ?? SEMUA.join(",")).split(",").filter(Boolean);
 let G;
 try { G = gerbang({ appDir: AKAR, out: OUT }); } catch (e) { console.error(e.message); process.exit(3); }
@@ -124,14 +124,14 @@ const izinkan = (who, sid) => { try { sebagai(who.guru, `select public.izinkan_l
 
 const kasus = async (id, f) => { if (!PILIH.includes(id)) return; try { await f(); } catch (e) { catat(id + "-GAGAL-SKRIP", { pesan: String(e.message).slice(0, 600) }); await page.screenshot({ path: join(j.out, id + "-gagal.png"), fullPage: true }).catch(() => {}); } await ctx.setOffline(false); };
 
-const NOMOR = { "semua-tekan": 1, "semua-periksa": 2, "tab-tekan": 3, "tab-periksa": 4, "tangguh-tekan": 5, "tangguh-periksa": 6, "semua-waktu": 7, "jaringan": 1, "semua-lain": 2, "murid-lain": 3 };
+const NOMOR = { "semua-tekan": 1, "semua-periksa": 2, "tab-tekan": 3, "tab-periksa": 4, "tangguh-tekan": 5, "tangguh-periksa": 6, "semua-waktu": 7, "jaringan": 1, "semua-lain": 2, "murid-lain": 3, "jaringan-waktu": 4 };
 let pertama = true;
 for (const id of SEMUA) {
-  if ((id === "semua-waktu" && SIAPA !== "smp") || (id === "murid-lain" && SIAPA !== "smp") || (id.startsWith("tangguh") && SIAPA === "kartu")) continue;
+  if (((id === "semua-waktu" || id === "jaringan-waktu") && SIAPA !== "smp") || (id === "murid-lain" && SIAPA !== "smp") || (id.startsWith("tangguh") && SIAPA === "kartu")) continue;
   await kasus(id, async () => {
     // one world per case for the SD learner and the participant (one person each); the class has a learner per case
     if ((SIAPA === "sd" || SIAPA === "pd") && !pertama) muat();
-    if (SIAPA !== "sd" && SIAPA !== "pd" && ["jaringan", "semua-lain", "murid-lain"].includes(id) && !pertama) muat();
+    if (SIAPA !== "sd" && SIAPA !== "pd" && ["jaringan", "jaringan-waktu", "semua-lain", "murid-lain"].includes(id) && !pertama) muat();
     // a class learner who has not finished the Pemetaan Awal finishes it first, through the product (dunia.duduk)
     if (SIAPA === "smp" || SIAPA === "bersama") { const bab = typeof D["mulai.bab"] === "string" ? JSON.parse(D["mulai.bab"]) : D["mulai.bab"]; const n = NOMOR[id];
       if (psql(`select count(*) from public.assessment_sessions where person_id = '${orang(`mulai.m${n}`).person}' and status::text = 'FINALIZED'`) === "0") psql(`select dunia.duduk('mulai.m${n}', '${bab.pa}')`); }
@@ -142,7 +142,7 @@ for (const id of SEMUA) {
     const who = profil(NOMOR[id]); const [cara, saat] = id.split("-");
     await masuk(who); await ke(who.path);
     let tutup = null;
-    if (id === "semua-waktu") { const la = who.path.split("/")[2]; sebagai("smp.admin", `select public.ubah_jadwal_penugasan('${la}', now() - interval '1 day', now() + interval '200 seconds', 'Sintetis: jadwal diubah untuk diperiksa')`); tutup = Date.now() + 200_000; await ke(who.path); }
+    if (id === "semua-waktu" || id === "jaringan-waktu") { const la = who.path.split("/")[2]; sebagai("smp.admin", `select public.ubah_jadwal_penugasan('${la}', now() - interval '1 day', now() + interval '200 seconds', 'Sintetis: jadwal diubah untuk diperiksa')`); tutup = Date.now() + 200_000; await ke(who.path); }
     await page.locator("main").getByRole("button", { name: MULAI }).first().click(); await tenang();
     const s = sitting(who, id);
     await pilih(); await simpanTekan(); await maju(); await pilih(); await simpanTekan(); await maju(); await s.rekam("dua-tersimpan", { daftar: await daftarSoal() });
