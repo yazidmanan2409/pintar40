@@ -104,3 +104,6 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   assert.equal(jalan(null), 2);
   assert.equal(jalan({ sheet: "no table here", record: "", matrix: "" }), 2);
 });
+test("a database change numbered ten or above is read", () => {
+  assert.ok(jenis(dunia((d) => { d.matrix.push(["DB-10-B", "a tenth change", "UNVERIFIED"]); })).includes("not-final"));
+});

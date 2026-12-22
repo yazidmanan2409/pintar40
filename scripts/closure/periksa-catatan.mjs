@@ -22,7 +22,7 @@ export const BUTIR = Object.entries(PER_BAGIAN).flatMap(([p, n]) => Array.from({
 const STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS"];
 const BELUM_SELESAI = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED"];
 const KOLOM_STATUS = ["Status", "Disposition", "Owner, 22 Dec (as relayed)"];
-const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}|DB-\d-[BMUC]|[A-L]\d\d)$/;
+const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}|DB-\d{1,2}-[BMUC]|[A-L]\d\d)$/;
 
 const tanpaCoret = (s) => s.replace(/~~[\s\S]*?~~/g, " ");
 const statusDalam = (s) => STATUS.filter((w) => new RegExp(`(?<![A-Za-z])${w}(?![A-Za-z])`).test(tanpaCoret(s)));

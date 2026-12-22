@@ -2,7 +2,7 @@
 
 **Owner of this sheet:** Pete. **Directive:** `docs/closure-4.1/DIRECTIVE.md` (branch `claude/quirky-meitner-a04smj` at `591bc3e6d`). **Candidate sha:** not yet fixed. **Every row is UNVERIFIED** until the named reviewer gives a verdict on the final sha, except F15 and F18, which show the reviewer’s FAIL on `35fac7b16` until a new verdict. A reviewer writes the status in the row and the evidence in `RECORD.md`.
 
-**Database changes:** the nine are in the last section, after L. Their rows are `DB-1-B` to `DB-9-U` in `MATRIX.md`.
+**Database changes:** the nine, and a tenth approved later the same day, are after L. Their rows are `DB-1-B` to `DB-10-C` in `MATRIX.md`.
 
 ## One exercise, seven runs, each once
 
@@ -344,3 +344,14 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | DB-9-B | T-01 | behaviour: publishing (held with the reviewer) | R2, R3 | UNVERIFIED |
 | DB-9-M | T-01 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
 | DB-9-U | T-01 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-10-B | C-74, the remainder | behaviour | R2, R3 | UNVERIFIED |
+| DB-10-M | C-74, the remainder | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-10-U | C-74, the remainder | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-10-C | C-74, the remainder | the privacy conditions, once given, demonstrated | R4 | UNVERIFIED |
+
+## Conditions on accepted exceptions
+
+| Id | Item | Evidence needed | Run | Status |
+|---|---|---|---|---|
+| C87-1 | C-87, the thirty forms | each form’s action refuses a bad value by itself (Second Eye) | R1 | UNVERIFIED |
+| C87-2 | C-87, the thirty forms | the browser’s message is reachable by keyboard and read aloud (Z-UX) | R2 | UNVERIFIED |
