@@ -357,17 +357,9 @@
    "dari {n} murid",
    "from {n} students"
   ],
-  "pimpinan.bukti.dari_peserta": [
-   "dari {n} peserta",
-   "from {n} participants"
-  ],
   "pimpinan.bukti.dari_pengerjaan": [
    "dari pengerjaan {n} murid",
    "from the sittings of {n} students"
-  ],
-  "pimpinan.bukti.dari_pengerjaan_peserta": [
-   "dari pengerjaan {n} peserta",
-   "from the sittings of {n} participants"
   ],
   "config.pemeliharaan.batalkan": [
    "Batalkan pemeliharaan",
