@@ -1,0 +1,25 @@
+{
+ "sumber": "S4 words first (Daisy, 22 Dec 2026, main a10b84ae9): the key-correction impact table, and the shared refusal page's second line. Draft until Sharon's S4 spec takes them.",
+ "kunci": {
+  "studio.kunci.dampak.kolom.target": [
+   "Target dan soal penting",
+   "Target and important questions"
+  ],
+  "studio.kunci.dampak.tercapai": [
+   "terpenuhi",
+   "met"
+  ],
+  "studio.kunci.dampak.belum": [
+   "belum terpenuhi",
+   "not met"
+  ],
+  "studio.kunci.dampak.bila": [
+   "Bila kunci diperbaiki: {a} hasil berubah · {b} keputusan «target dan soal penting» berubah · {c} sertifikat akan ditinjau sekolahnya · {d} sertifikat baru dapat diterbitkan.",
+   "If the key is corrected: results that change: {a} · decisions on target and important questions that change: {b} · certificates their schools will review: {c} · new certificates that can be issued: {d}."
+  ],
+  "tolak.arti": [
+   "Jika ini keliru, tanyakan kepada guru.",
+   "If you think this is a mistake, ask your teacher."
+  ]
+ }
+}
