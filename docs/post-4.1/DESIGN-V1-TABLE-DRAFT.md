@@ -1,28 +1,49 @@
 # Design Rules Version 1 · the compliance table (step 3, first pass)
 
-**Not the closure evidence yet.** This pass is a **code reading** of main `b6a7f2a90`; no screen has been judged. Z-UX's screens confirm, change or remove each row, and only then can a page be called «Complies». **Nothing is built from it** before Bob has the whole table and the owner has seen it. Lines refer to `DESIGN-V1-CHECKLIST-DRAFT.md`; page numbers to `DESIGN-V1-INVENTORY-DRAFT.md`.
+**Not the closure evidence yet.** This pass is a **code reading** of main `b6a7f2a90` (`src` unchanged at `35fac7b16`); no screen has been judged. Z-UX's screens confirm, change or remove each row, and only then can a page be called «Complies». **Nothing is built from it** before Bob has the whole table and the owner has seen it. Lines refer to `DESIGN-V1-CHECKLIST-DRAFT.md`; page numbers to `DESIGN-V1-INVENTORY-DRAFT.md`.
 
-## Findings so far (one per cause)
+**How a line is judged (Bob, 22 Dec):** what the person is **told** today against what the block **says**, not whether a component exists. Two components that look and read alike, or one card not yet shared by three kinds, are uniformity and no finding. «After 4.1» is not a class.
 
-| # | Pages · role and state | Class (proposed) | What is wrong | Line | Size | S4 or ended-session unit |
+## A · Each rule of Version 1
+
+| Rule | What it asks | What the person gets today (code reading) | Class | Correction |
+|---|---|---|---|---|
+| 01 «Menunggu Anda» | What waits, first, a count and a place | The block on Kelas, Pimpinan, Konfigurasi and Studio, before any suggestion | Complies | — |
+| 01 the three names | Each card carries its meaning's name | «Menunggu Anda», «Layak dikerjakan lebih dulu», «Langkah berikutnya». One component for all three would be uniformity only | Complies | — |
+| 02 learner's tally | How many, never which | `hasil.tepat_dari` and one bar | Complies | — |
+| 02 participation | How many | «Belum mengumpulkan: {n} dari {m} murid.» or «Yang mengumpulkan: {n} dari {m} murid.» (`mengajar.kelas.kepala.*`) and one bar. **The block page draws one dot per learner; the page draws one bar** (S3a spec) | Complies, by those sentences. Said here so the owner can rule otherwise | — |
+| 02 numbered square | Where one question is picked by number | I found no place in Studio where a question is picked by number | Not applicable (confirm on screen) | — |
+| 03 the one phrase | «Belum dapat disimpulkan.», then the distance where allowed | Leaders: yes. Teacher: **no** on the older withheld card and on the held class report | Does not comply | T3 |
+| 04 basis | What it rests on, how many, when counted | Source and count are told on the figures. When counted is told on the two report pages only | Does not comply in part | T1 |
+| 05 pass conditions | The conditions, and which are met | Learner: the block; «Target tercapai» is gone. Teacher: the verdict with the target, and «Soal penting belum tepat.» where that condition is unmet | Complies (confirm on screen) | — |
+| R1 class headline | One sentence, one main action | Built | Complies (C4 on screen) | — |
+| R2 withheld said once | One sentence for the block | Built on the leader pages | Complies (confirm on screen) | — |
+| R4 sections | Look and nest the same | The shared section on main pages; older markup on some | To judge on screen: a finding only where a person sees a difference. Account is S4's | — |
+| R5 row links | Chevron, whole row | Most pages; two Studio lists without the chevron | Does not comply | T4 |
+| R6, R8, R9 | Neutral readiness; the admin's waiting rows in the card; lowest band outlined | Built | Complies | — |
+
+## B · Findings (one per cause)
+
+| # | Pages · role and state | Class (proposed) | What is wrong | Line | Smallest correction | S4 or ended-session unit |
 |---|---|---|---|---|---|---|
-| T1 | Evidence pages (30–35, 40, 42–47) · staff, filled | Instrument and count: does not comply, correct in 4.1. Date where no server time is read: exception proposed | No shown figure has a «Dasar:» line under it: what it rests on, how many, when counted. The block said at approval it was not built (F5); it was placed in S2b and S3a, and neither built it. | B13 | M: one shared line, Daisy's words | No |
-| T2 | 31 `/mengajar/[kelas]` · Guru, assessment open or closed | **Exception proposed** | Participation is a sentence and one bar; the block draws one dot per learner at 1280. The S3a spec chose the bar; I found no owner approval of that in the repository. | B4 | none as an exception; M to draw dots | No |
-| T3 | 42 `/edukator/ringkasan` · any reader, whole class withheld | Does not comply, correct in 4.1 | The page says «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.» and not «Belum dapat disimpulkan.» | B7, B8, A1 | S: one component, Daisy's words | No |
-| T4 | 52 `/studio`, 55 `/studio/tinjau` · Studio, filled | Does not comply, correct in 4.1 | Rows that lead somewhere are whole-row links with no chevron, unlike the same kind of row elsewhere. | C7 | S: use the existing row link | No |
-| T5 | 34 `/mengajar/[kelas]/bukti` · Guru, any | **To judge on screen** | A paragraph about what a withheld result means stands at the top of the page. S3a kept it and changed its words. | B14 | S if moved to the foot | No |
+| T1 | 34 bukti (Guru); 44, 45 Pimpinan (Kadep/Dekan) · figures shown. To confirm on screen: 33, 35, 40 | Does not comply, correct in 4.1 | The reader is told what a figure rests on and how many, and **not when it was counted**. | B13 | One sentence per page with the server's time of reading, as 42 and 43 already say (`laporan.cakupan.*`); Daisy's words where the scope differs. S | No |
+| T3 | 33, 34 (Guru, a figure with too little evidence); 42 (whole class withheld) | Does not comply, correct in 4.1 | They say «Belum cukup data untuk menampilkan angka ini.» or «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.», without «Belum dapat disimpulkan.» | B7, B8, A1 | The approved phrase first, in the two components, from the existing key. S | No |
+| T4 | 52 `/studio`, 55 `/studio/tinjau` · filled | Does not comply, correct in 4.1 | Rows that lead somewhere have no chevron, unlike the same kind of row elsewhere. | C7 | Use the existing row link. S | No |
+| T5 | 34 bukti · Guru | **To judge on screen** | A paragraph about what a withheld result means stands at the top of the page. | B14 | Move to the foot. S | No |
 
-**On T1:** the line stands under a shown figure only; a withheld one gets no count and no basis. On leader pages nothing is added before Sharon has read what it shows. «When counted» has no source on the leader's pages today (the S2b spec records it as after 4.1), and a device time is forbidden. So a full basis line needs a new read. My recommendation: add instrument and count in 4.1 where the page already holds them, and ask the owner to except the date where no server time is read.
+**On T1:** my first pass said the date had no source on leader pages and proposed an exception. That was wrong: the report pages take the server's time at reading, and the other pages can do the same with no new read. A basis stands under a shown figure only; nothing is added for a withheld one, and the leader pages go to Sharon's read first.
 
-**On T2:** my recommendation is the exception. The sentence already carries the count, the bar reads at every width, and dots for a small class sit closer to identifying a learner.
+## C · Placed later in the approved document (not findings)
 
-## Met by the code reading, still to be seen on screen
+| Item | Placed | Source (`04-FINAL-RECOMMENDATIONS.md`) |
+|---|---|---|
+| R10, one rhythm for the sign-in exceptions | «Later (M1 is merged; a spacing-only change, its own small unit)» | row R10 |
+| R11, the context switcher shows the full role and school | «Later, with S3a's chrome if it is cheap»; the S3a spec left it and said so | row R11 |
+| R12, the suggestion with «Lewati» | «Later (4.5); owner to confirm placement» | row R12 |
 
-B1 (`/mengajar`, `/pimpinan`: «Menunggu Anda» comes before any suggestion) · B3 (no «Giliran Anda») · B17 (no «Target tercapai» in the dictionary) · C8 (neutral «Kesiapan bukti») · C9 (no «Yang menunggu»; Konfigurasi draws «Menunggu Anda») · C10 (the lowest band's outline, with a test).
+## D · Not yet judged
 
-## Not yet judged
-
-Everything that needs a screen: A1–A8, A10–A12, B2, B5, B6, B9–B12, B15, B16, C1–C6, D1–D5. A9 is judged from code and is still to do. All of parts B and C of the inventory.
+Everything that needs a screen: A1–A8, A10–A12, B2, B9–B12, B16, C1–C6, D1–D5. A9 is judged from code and is still to do. All of parts B and C of the inventory.
 
 ## Not counted as a finding
 
