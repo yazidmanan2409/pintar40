@@ -834,11 +834,13 @@ commit;`).join(" ");
   return /\([0-9a-f-]{36},([0-9a-f-]{36})\)/.exec(keluaran)?.[1] ?? "";
 }
 /** «question:number:position:final» of every answer row of this person's sitting of `q`, in the order written. */
-const baris = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || r.client_seq || ':' || (r.value->>'posisi') || ':' || case when r.is_final then 'f' else 'n' end, ' ' order by x.position, r.generasi, r.client_seq), '')
+const baris = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || r.client_seq || ':' || (r.value->>'pilihan') || ':' || case when r.is_final then 'f' else 'n' end, ' ' order by x.position, r.generasi, r.client_seq), '')
   from public.responses r join public.presented_items x on x.id = r.presented_item_id join public.assessment_sessions s on s.id = x.session_id
   join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)}`);
-/** The counted answer's position for question `n`, as scoring reads it. */
-const dihitung = (q, email, n) => sql(`select coalesce((select fr.value->>'posisi' from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id,
+/** Whether `baris` holds a row of question 2: matched where an entry starts, never inside another number. */
+const adaSoal2 = (t) => /(^| )2:/.test(t);
+/** The counted answer's letter for question `n`, as scoring reads it. */
+const dihitung = (q, email, n) => sql(`select coalesce((select fr.value->>'pilihan' from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id,
   lateral public.session_final_responses(s.id) fr join public.presented_items x on x.id = fr.presented_item_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)} and x.position = ${n}), '')`);
 const tertahan = (page) => page.evaluate(() => Object.keys(window.localStorage).filter((k) => k.startsWith("pintar.outbox.")).length);
 const adaSoal = (page) => page.locator("h2.pin-stem").first().waitFor({ state: "visible", timeout: SLOW });
@@ -900,7 +902,7 @@ async function keluar(page) {
   const lewati = page.getByRole("button", { name: /Lewati tur|Lewati|Tutup tur/ }).first();
   if (await lewati.isVisible().catch(() => false)) await lewati.click().catch(() => {});
   await page.getByRole("button", { name: "Keluar", exact: true }).first().click();
-  await page.waitForURL((u) => u.pathname === "/masuk", { timeout: SLOW });
+  await page.waitForURL((u) => u.pathname === "/", { timeout: SLOW });   // the sign-out route answers with the first page
 }
 const lihat = (page) => page.evaluate(() => { window.dispatchEvent(new Event("focus")); document.dispatchEvent(new Event("visibilitychange")); });
 const layar = async (page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
@@ -916,7 +918,7 @@ await step("SESI-J1", "two devices: an answer held on the first is not sent over
   await putus(d1.page);
   await simpan(d1.page, 0);
   await d1.page.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
-  harus(rec, (await tertahan(d1.page)) === 1 && !baris(q, MURID.email).includes(" 2:"), `question 2 held on the first device, no row (${baris(q, MURID.email)})`);
+  harus(rec, (await tertahan(d1.page)) === 1 && !adaSoal2(baris(q, MURID.email)), `question 2 held on the first device, no row (${baris(q, MURID.email)})`);
   await bukaPemain(d2.page, q);   // opens at question 2, the first without a saved answer
   await simpan(d2.page, 1);
   harus(rec, await tersimpanTampil(d2.page), "question 2 saved on the second device, another answer");
@@ -924,7 +926,7 @@ await step("SESI-J1", "two devices: an answer held on the first is not sent over
   await sambung(d1.page);
   const kabar = d1.page.locator("[data-diganti]");
   harus(rec, await kabar.waitFor({ timeout: SLOW }).then(() => true, () => false), "the first device says a later answer is saved");
-  harus(rec, (await kabar.innerText().catch(() => "")).includes(": 2."), `and names question 2 («${(await kabar.innerText().catch(() => "")).slice(0, 160)}»)`);
+  harus(rec, (await kabar.innerText().catch(() => "")).includes("Soal 2:"), `and names question 2 («${(await kabar.innerText().catch(() => "")).slice(0, 160)}»)`);
   harus(rec, (await tertahan(d1.page)) === 0 && dihitung(q, MURID.email, 2) === benar, `the newer answer is still the one counted (${baris(q, MURID.email)})`);
   await shot(d1.page, rec, "jawaban-lebih-baru");
   // taken back on the first device: the notice is still there, the server's answer is the one shown
@@ -984,12 +986,12 @@ await step("SESI-J3", "the session ended under the open page (class card): the p
   harus(rec, (await page.locator("h2.pin-stem, ul.pin-opsi").count()) === 0, "no question stays on screen");
   await page.keyboard.press("b");
   await page.waitForTimeout(1500);
-  harus(rec, (await tertahan(page)) === 1 && !baris(q, KARTU.email).includes("2:"), `nothing is taken or sent; the held answer stays (${baris(q, KARTU.email)})`);
+  harus(rec, (await tertahan(page)) === 1 && !adaSoal2(baris(q, KARTU.email)), `nothing is taken or sent; the held answer stays (${baris(q, KARTU.email)})`);
   await shot(page, rec, "sesi-berakhir");
   await masukKartu(lain);
   await bukaPemain(lain, q);
   await lain.waitForFunction(() => !Object.keys(window.localStorage).some((k) => k.startsWith("pintar.outbox.")), null, { timeout: SLOW }).catch(() => {});
-  harus(rec, baris(q, KARTU.email).includes("2:") && (await tertahan(lain)) === 0, `after signing in again on this device the held answer is written (${baris(q, KARTU.email)})`);
+  harus(rec, adaSoal2(baris(q, KARTU.email)) && (await tertahan(lain)) === 0, `after signing in again on this device the held answer is written (${baris(q, KARTU.email)})`);
   await context.close();
 });
 
@@ -1024,7 +1026,7 @@ for (const [nama, sebagaiA, sebagaiB, emailA] of [
     harus(rec, !teks.includes(soalA) && (await a.locator("h2.pin-stem, ul.pin-opsi, [data-belum-tersimpan], [data-perlu-izin]").count()) === 0, "with no question, count or permission line");
     await a.evaluate(() => window.dispatchEvent(new Event("online")));
     await a.waitForTimeout(1500);
-    harus(rec, baris(q, emailB) === "" && !baris(q, emailA).includes("2:") && (await tertahan(a)) === 1, `nothing is written for either of them, and the held answer stays (${baris(q, emailA)} | ${baris(q, emailB)})`);
+    harus(rec, baris(q, emailB) === "" && !adaSoal2(baris(q, emailA)) && (await tertahan(a)) === 1, `nothing is written for either of them, and the held answer stays (${baris(q, emailA)} | ${baris(q, emailB)})`);
     await shot(a, rec, "bukan-milik");
     await b.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await b.waitForTimeout(1500);
@@ -1033,7 +1035,7 @@ for (const [nama, sebagaiA, sebagaiB, emailA] of [
     await sebagaiA(b);
     await bukaPemain(b, q);
     await b.waitForFunction(() => !Object.keys(window.localStorage).some((k) => k.startsWith("pintar.outbox.")), null, { timeout: SLOW }).catch(() => {});
-    harus(rec, baris(q, emailA).includes("2:") && baris(q, emailB) === "", `the first learner signs in again and the held answer is written (${baris(q, emailA)})`);
+    harus(rec, adaSoal2(baris(q, emailA)) && baris(q, emailB) === "", `the first learner signs in again and the held answer is written (${baris(q, emailA)})`);
     await context.close();
   });
 }
@@ -1065,10 +1067,12 @@ await step("SESI-J5", "handed in on another device: the first browser says once 
   const b = await d1.context.newPage();
   await keluar(b);
   await masukKartu(b);
-  await lagi.locator('a[href="/belajar/hasil"], a[href="/belajar"]').first().click();
-  await lagi.waitForLoadState("networkidle");
+  const lain = lagi.locator('a[href^="/belajar/"]:visible').first();   // another page: a link to this one would not navigate
+  const tujuan = await lain.getAttribute("href");
+  await lain.click();
+  await lagi.waitForURL((u) => u.pathname === tujuan?.split("?")[0], { timeout: SLOW });
   await lagi.waitForTimeout(1500);
-  harus(rec, (await lagi.locator("[data-sisa-jawaban]").count()) === 0, "after another learner signs in, the line is gone and nothing is said");
+  harus(rec, (await lagi.locator("[data-sisa-jawaban]").count()) === 0, `after another learner signs in, the line is gone on the next page (${tujuan})`);
   await d1.context.close(); await d2.context.close();
 });
 
