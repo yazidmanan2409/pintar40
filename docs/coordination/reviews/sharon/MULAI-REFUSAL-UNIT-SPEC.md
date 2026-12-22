@@ -15,7 +15,8 @@ So:
    **How it is carried:** `mulaiAsesmen` adds the fixed `?mulai=ditolak` to `kembali`. It holds no reason and no id. A screen reads it only where it would otherwise show «not found» or the general account refusal (the standalone screen with nothing to show; Pemetaan and Uji Penguasaan with no current assignment). It never turns the neutral answer into a named one, so a forged flag tells nothing. A direct visit without it is unchanged.
    **A teacher ending the assignment while the learner stands on the screen** is one of the tested cases.
 3. **A line no product route reaches is dropped** from the spec and the tests and listed here with why; no fixture forces one. So far: PRE_TEST_NOT_FINALIZED (the screen redirects first, and no product act un-finishes a Pemetaan Awal). The builder adds any other row it cannot reach. The replaced-function case stays: it proves that the never-named and unlisted rules can fail.
-4. **No second line for a professional-learning participant** under these new lines (the «guru» sentence is not drawn for them; Daisy is being asked).
+4. **No second line for a professional-learning participant** under these new lines (the «guru» sentence is not drawn for them; ~~Daisy is being asked~~).
+5. **The neutral answer** (Daisy, agreed 22 Dec; `ARMULAI-KATA.md` §5 @ 94f43b104): `mulai.tolak.lain` reads «Tidak ada asesmen yang dapat dimulai di sini.» / «There is no assessment to start here.», the same for school and primary school; **no second line for anyone**; the way back is «Kembali ke Belajar» (`/belajar`) for everyone, so the page is identical whoever asks and whatever the id. On a **named** line the second line stays (the SD row for primary school; none for a participant). `HalamanPenolakan` takes an opt-out for the second line that defaults to today's behaviour; no other page changes.
 
 ~~**Cases that do not meet the plan's line («a refusal at press time is shown by name», AR-E)**, for the owner before the build:~~ (decided: see the accepted exception at the top)
 - A. Standalone screen, no sitting of the learner's own (closed, window ended, withdrawn): the neutral line.
@@ -72,7 +73,7 @@ The refusal screen is the existing `HalamanPenolakan`: the line, «tolak.arti»,
 | **PERSON_SUSPENDED, NO_PERSON** | **never named** (rulings 17, 98): the default line |
 | UNKNOWN_ASSIGNMENT, ASSIGNMENT_DRAFT, and any reason added later | the default line (standalone: not found, for UNKNOWN_ASSIGNMENT) |
 
-~~The default line is the one that exists today (`auth.not_yet`).~~ The default line on this screen is Daisy's `mulai.tolak.lain` («Asesmen ini tidak dapat dimulai sekarang.»). New words only for the named rows: **Daisy**, ID and EN, every register that can see them.
+~~The default line is the one that exists today (`auth.not_yet`).~~ The default line on this screen is Daisy's `mulai.tolak.lain` (~~«Asesmen ini tidak dapat dimulai sekarang.»~~ text as in version 3, point 5). New words only for the named rows: **Daisy**, ID and EN, every register that can see them.
 
 Where a page's own wrapper draws or redirects before `PermukaanAsesmen` (for example Uji Penguasaan without a finished Pemetaan Awal goes to the lesson page; a learner with no current assignment gets the default refusal), that stands. The test records what is drawn; no wrapper is changed to force a line.
 
