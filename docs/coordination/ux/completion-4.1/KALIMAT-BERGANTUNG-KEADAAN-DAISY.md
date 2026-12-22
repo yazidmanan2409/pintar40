@@ -139,6 +139,14 @@ These replace the wording given for the same rows above.
 
 The list is `alat/kalimat-814.md`: each key with the line that draws it and TRUE, IMPRECISE or MISLEADS. Its head carries the count read and unread after each part. The 1,123 came from a word search, so the other rows of the dictionary are not cleared of claims about a state (row 21 is not among the 1,123).
 
+All 814 are read. What it found that misleads: three sentences by message, and row 23.
+
+| # | Sentence (ID), key | Untrue when | What the person does or wrongly believes; how often | Smallest true ID / EN | Class |
+|---|---|---|---|---|---|
+| 23 | «Banyaknya sertifikat yang berlaku dan dapat diperiksa publik.» `metrik.kredensial.arti`; the same figure in «{v} dari {n} yang pernah terbit; {d} dicabut.» `laporan.sekolah.dasar_sertifikat` | a certificate has been replaced, or prepared and not yet issued: the count takes every certificate that is not revoked | a school's leader reads more valid certificates than exist; after any replacement | Words cannot mend this one: the figure should count issued certificates only (`status = 'ISSUED'`). If the figure stays: «Banyaknya catatan sertifikat yang tidak dicabut, termasuk yang sudah digantikan.» / “Certificate records that are not revoked, including replaced ones.” | MISLEADS |
+
+Evidence: (23) `calc_institution_verified_credentials` counts `revoked_at is null` over `scoped_certificates`; a replacement sets the old certificate to `SUPERSEDED` and leaves `revoked_at` empty, and a row starts as `ELIGIBLE`. It may be one of the figure corrections already recorded; I could not tell from what I hold.
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.

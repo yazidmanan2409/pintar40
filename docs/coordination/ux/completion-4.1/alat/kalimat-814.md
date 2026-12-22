@@ -4,7 +4,7 @@ Read on `origin/main` @ `7ced3343c`, by reading only; nothing run or rendered. E
 
 How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawing line or the mapping from the database code, and the database rule where the sentence depends on one that could fail it; for a heading, label or status word, that it is drawn beside its own state. No refusal was provoked and no page was opened.
 
-**Read: 625 of 814. Unread: 189 (UNVERIFIED).**
+**Read: 814 of 814. Unread: 0 (UNVERIFIED).**
 
 ## (a) What a learner is told before, during and after an assessment
 
@@ -41,7 +41,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 
 ## (b) What a teacher is told on a form or confirmation that changes something for learners
 
-289 of 289 read: 261 TRUE, 17 IMPRECISE, 8 NOT DRAWN, 3 RECORDED.
+289 of 289 read: 258 TRUE, 20 IMPRECISE, 8 NOT DRAWN, 3 RECORDED.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -229,7 +229,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `mengajar.sedia.kode.assign_release_not_published` | `lib/penugasan-kontrak.ts:93` (built name) | TRUE |
 | `studio.langkah.terbit.nanti` | `components/studio/LangkahTerbit.tsx:411` | TRUE |
 | `studio.konten.kode.content_reviewer_required` | `lib/galat-kontrak.ts:476` (built name) | TRUE |
-| `studio.unggah.mudah_penjelasan` | `app/studio/unggah/page.tsx:162` | TRUE |
+| `studio.unggah.mudah_penjelasan` | `app/studio/actions.ts:460` | IMPRECISE: the upload itself is kept as a batch when rows fail; no draft package is made |
 | `studio.templat.cara.3` | `components/unggah/templat.ts:279` | TRUE |
 | `studio.integritas.rujukan.lanjut.NO_FURTHER_ACTION` | `lib/integritas-kontrak.ts:30` (built name) | TRUE |
 | `studio.temuan.akui_semua` | `components/studio/TemuanKelompok.tsx:70` | TRUE |
@@ -276,7 +276,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `studio.kunci.selesai.satu` | `app/studio/tinjau/kunci/[koreksi]/page.tsx:102` | TRUE |
 | `studio.kunci.tidak_dapat_dibuka` | `app/studio/tinjau/kunci/[koreksi]/page.tsx:53` | TRUE |
 | `studio.unggah.templat_arti` | `components/unggah/PanelUnggah.tsx:219` | TRUE |
-| `studio.unggah.masalah_judul` | `components/unggah/PanelUnggah.tsx:415` | TRUE |
+| `studio.unggah.masalah_judul` | `app/studio/actions.ts:460` | IMPRECISE: the upload itself is kept as a batch when rows fail; no draft package is made |
 | `mengajar.murid.sub` | `app/mengajar/[kelas]/page.tsx:336` | TRUE |
 | `mengajar.bukti.intro` | `app/mengajar/[kelas]/bukti/page.tsx:133` | IMPRECISE: its second sentence, about counts held and needed, is drawn also when the figures are shown |
 | `mengajar.sedia.kode.assign_exposed_content` | `lib/penugasan-kontrak.ts:93` (built name) | TRUE |
@@ -324,7 +324,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `studio.state.explain.MENUNGGU` | `app/studio/paket/[course]/page.tsx:413` | TRUE |
 | `mengajar.soal.terkumpul` | `app/mengajar/[kelas]/soal/page.tsx:112` | IMPRECISE: the count includes sittings closed by time (row 22 family) |
 | `kesempatan.gugur_lulus` | `lib/pengerjaan-tampil.ts:89` | TRUE |
-| `studio.unggah.buku.arti` | `app/studio/unggah/page.tsx:144` | TRUE |
+| `studio.unggah.buku.arti` | `app/studio/actions.ts:460` | IMPRECISE: the upload itself is kept as a batch when rows fail; no draft package is made |
 | `kesempatan.gugur_lulus_diminta` | `lib/pengerjaan-tampil.ts:83` | TRUE |
 | `pengerjaan.galat.sitting_end_kind_invalid` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
 | `studio.bucket.RELEASE_STEP` | `app/studio/page.tsx:122` (built name) | TRUE |
@@ -651,3 +651,199 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `audit.aksi.CERTIFICATE_TEMPLATE_SAVED` | `lib/jejak-audit.ts:19` (built name) | TRUE |
 | `kenaikan.selesai.ok` | `components/kenaikan/KenaikanKelas.tsx:149` | TRUE |
 | `sertifikat.ganti.gagal.cert_not_issued` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
+
+## (d) The rest
+
+189 of 189 read: 182 TRUE, 3 NOT DRAWN, 2 MISLEADS, 1 IMPRECISE, 1 RECORDED.
+
+| Key | Drawn at | Verdict |
+|---|---|---|
+| `laporan.cetak.kaki.peramban` | `lib/kaki-cetak.ts:15` | TRUE |
+| `galat.maintenance_stop_ended` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.komposisi.topik_tertahan.satu` | `components/laporan/KomposisiKelas.tsx:196` | TRUE |
+| `laporan.komposisi.topik_semua` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `laporan.komposisi.topik_di_bawah_banyak_sebagian` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `kisi.kenaikan.banyak_alasan` | `components/laporan/KisiTopik.tsx:178` | TRUE |
+| `pimpinan.belum_ada_pemutus_lain` | `components/pimpinan/KartuKeputusan.tsx:115` | TRUE |
+| `laporan.muncul.penilaian` | `components/bukti/muncul.ts:58` (built name) | TRUE |
+| `tur.pg.2.isi` | `lib/tur.ts:130` | TRUE |
+| `laporan.metrik.tidak_dikenal` | `app/_intel.ts:35` | TRUE |
+| `pimpinan.soal.dikerjakan.satu` | `app/pimpinan/[simpul]/soal/page.tsx:128` | TRUE |
+| `galat.place_not_this_school` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.lingkup.semua` | drawn nowhere found | NOT DRAWN: no drawing site found |
+| `galat.ai_paket_lolos_periksa` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `email.aman.ditangguhkan.judul` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `lapor.kode.report_failed` | `lib/lapor-masalah-kontrak.ts:36` (built name) | IMPRECISE: also the fallback for a lost reply, where the report may have been saved |
+| `pimpinan.lingkup.kosong` | drawn nowhere found | NOT DRAWN: no drawing site found |
+| `umpanbalik.guru.intro` | `app/mengajar/[kelas]/umpan-balik/page.tsx:85` | TRUE |
+| `galat.role_input_incomplete` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `umpanbalik.tutup.subjek` | `lib/umpanbalik-kontrak.ts:389` | TRUE |
+| `pimpinan.bukti.di_kelas` | `app/pimpinan/page.tsx:225` | TRUE |
+| `galat.distribution_withdrawn` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `emailuji.galat.sesi` | `components/email-uji/hasil.ts:70` | TRUE |
+| `umpanbalik.tutup.akhir` | `components/umpanbalik/TutupPutaran.tsx:97` | TRUE |
+| `galat.enrol_not_live` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.kesiapan.belum_cukup` | `lib/pimpinan-kontrak.ts:69` | TRUE |
+| `pimpinan.rantai.belum` | `components/pimpinan/KartuKeputusan.tsx:87` | TRUE |
+| `umpanbalik.kelas.kosong` | `app/pimpinan/[simpul]/umpan-balik/page.tsx:125` | TRUE |
+| `pimpinan.rantai.program.didukung` | `lib/pimpinan-kontrak.ts:208` | TRUE |
+| `galat.maintenance_place` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.transfer_enrollment_not_active` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.maintenance_stop_not_in_force` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.muncul.sertifikat` | `components/bukti/muncul.ts:58` (built name) | TRUE |
+| `galat.enrol_not_correctable` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.pass_mark_missing` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.transfer_already_enrolled` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.notice_not_open` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `emailuji.r.arti` | `components/email-uji/RiwayatEmail.tsx:34` | TRUE |
+| `email.aman.ditangguhkan.subjek_admin` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `email.aman.ditangguhkan.isi_admin` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `galat.ai_jatah_habis` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.sekolah.ranah_tertahan_semua` | `components/laporan/KomposisiSekolah.tsx:238` | TRUE |
+| `laporan.belum_dapat_disimpulkan` | `components/bukti/BelumDapat.tsx:37` | TRUE |
+| `laporan.muncul.akhir` | `components/bukti/muncul.ts:58` (built name) | TRUE |
+| `galat.promo_run_incomplete` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `email.kode.berlaku` | `components/email/identitas.ts:41` | TRUE |
+| `kisi.tes.catatan` | `components/laporan/KisiTopik.tsx:165` | TRUE |
+| `metrik.kredensial.arti` | `calc_institution_verified_credentials` | MISLEADS: replaced certificates, and ones not yet issued, are counted as valid (row 23) |
+| `pimpinan.rincian.belum` | `app/pimpinan/[simpul]/murid/[orang]/page.tsx:158` | TRUE |
+| `laporan.komposisi.topik_semua_sebagian` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `galat.ai_keluaran_tidak_sah` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.ai_draf_tidak_terbuka` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.maintenance_not_allowed` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.soal.arti` | `app/pimpinan/[simpul]/soal/page.tsx:104` | TRUE |
+| `umpanbalik.tutup.selesai` | `app/pimpinan/[simpul]/umpan-balik/[siklus]/page.tsx:119` | TRUE |
+| `laporan.sekolah.angkatan_tak_tercatat` | `components/bukti/NilaiLaporan.tsx:47` | TRUE |
+| `koleksi.kosong.kueri` | `components/koleksi/Koleksi.tsx:227` | TRUE |
+| `galat.maintenance_stopped` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `email.aman.terkunci.subjek` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `emailuji.t.kosong` | `components/email-uji/EmailTertahan.tsx:26` | TRUE |
+| `laporan.kisi.kunci_sebagian` | `components/laporan/KisiTopik.tsx:105` | TRUE |
+| `emailuji.r.hasil.PENDING` | `components/email-uji/status.ts:15` | TRUE |
+| `umpanbalik.pimpinan.kosong` | `app/pimpinan/[simpul]/umpan-balik/kelas/[kelas]/page.tsx:112` | TRUE |
+| `laporan.templat.kosong` | `app/konfigurasi/page.tsx:2443` | TRUE |
+| `laporan.metrik.tanpa_nama` | `components/bukti/label.ts:12` | TRUE |
+| `emailuji.intro` | `app/konfigurasi/email-uji/page.tsx:55` | TRUE |
+| `laporan.cetak.gagal` | `lib/kaki-cetak.ts:16` | TRUE |
+| `umpanbalik.guru.kosong` | `app/mengajar/[kelas]/umpan-balik/page.tsx:89` | TRUE |
+| `galat.maintenance_emergency_lift_only` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `tur.pg.6.isi` | `lib/tur.ts:138` | TRUE |
+| `galat.distribution_granted` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.cakupan.kelas` | `app/edukator/ringkasan/page.tsx:144` | TRUE |
+| `lapor.triase.kosong` | `app/konfigurasi/page.tsx:1372` | TRUE |
+| `galat.review_recorded` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.kelas.arti` | `app/pimpinan/page.tsx:273` | TRUE |
+| `metrik.kenaikan_institusi.arti` | drawn nowhere found | TRUE |
+| `galat.promo_undecided` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `kisi.tes.banyak_alasan` | `components/laporan/KisiTopik.tsx:243` | TRUE |
+| `email.aman.terkunci.bukan_anda` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `galat.enrol_date_invalid` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.kosong` | `app/dekan/ringkasan/page.tsx:120` | TRUE |
+| `laporan.kisi.arti` | `components/laporan/KisiTopik.tsx:104` | TRUE |
+| `galat.transfer_period_missing` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.muncul.awal_akhir` | `components/bukti/muncul.ts:58` (built name) | TRUE |
+| `laporan.metrik.belum_ada_bukti` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `emailuji.r.hasil.PENDING_LAMA` | `components/email-uji/status.ts:15` | TRUE |
+| `laporan.kisi.kunci` | `components/laporan/KisiTopik.tsx:105` | TRUE |
+| `laporan.sekolah.dasar_gerbang_tidak_berlaku` | `components/bukti/KartuKetiadaan.tsx:78` | TRUE |
+| `galat.maintenance_extend_reason` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `tur.pg.2.kosong` | `lib/tur.ts:130` | TRUE |
+| `laporan.komposisi.topik_tertahan.banyak` | `components/laporan/KomposisiKelas.tsx:196` | TRUE |
+| `galat.maintenance_lift_not_done` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.aksi.gagal` | `app/pimpinan/page.tsx:201` | RECORDED: C-53, sent to the builder |
+| `galat.sendback_not_in_review` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.metrik.belum_cukup_data` | `components/bukti/KartuKetiadaan.tsx:46` | TRUE |
+| `entry.kosong` | `app/page.tsx:134` | TRUE |
+| `lapor.kode.report_input_invalid` | `lib/lapor-masalah-kontrak.ts:36` (built name) | TRUE |
+| `galat.role_scope_required` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `kisi.tes.banyak_sr` | `components/laporan/KisiTopik.tsx:72` | TRUE |
+| `tanggal.belum` | `components/bentuk/TanggalDenganGema.tsx:90` | TRUE |
+| `email.aman.terkunci.isi_admin` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `laporan.komposisi.awal_akhir_tidak` | `components/laporan/KomposisiKelas.tsx:464` | TRUE |
+| `galat.ai_hak_sumber` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `umpanbalik.tutup.belum` | `lib/umpanbalik-kontrak.ts:390` | TRUE |
+| `umpanbalik.tutup.sudah` | `lib/umpanbalik-kontrak.ts:387` | TRUE |
+| `pimpinan.kesiapan.belum_ada` | `lib/pimpinan-kontrak.ts:68` | TRUE |
+| `laporan.sekolah.perhatian_banyak` | `components/laporan/KomposisiSekolah.tsx:165` | TRUE |
+| `galat.ai_tidak_tersedia` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `tidak_ada.judul` | `app/not-found.tsx:22` | TRUE |
+| `galat.maintenance_extend_not_later` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `umpanbalik.tutup.bukan_wewenang` | `lib/umpanbalik-kontrak.ts:388` | TRUE |
+| `metrik.gerbang_keselamatan.arti` | drawn nowhere found | TRUE |
+| `pimpinan.rantai.integritas.didukung` | `lib/pimpinan-kontrak.ts:198` | TRUE |
+| `pimpinan.bukti.kosong` | `app/pimpinan/[simpul]/page.tsx:95` | TRUE |
+| `laporan.komposisi.keliru_belum` | `app/mengajar/[kelas]/bukti/page.tsx:226` | TRUE |
+| `kisi.tanggal.selesai_rentang` | `lib/kisi-sel.ts:103` | TRUE |
+| `galat.role_reason_required` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `laporan.sekolah.berikutnya_kesiapan` | `components/laporan/KomposisiSekolah.tsx:322` | TRUE |
+| `email.aman.ditangguhkan.subjek` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `laporan.kisi.tanpa_target` | `components/laporan/KisiTopik.tsx:105` | TRUE |
+| `galat.pass_mark_set` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `menunggu.kosong` | `components/menunggu/MenungguAnda.tsx:44` | TRUE |
+| `laporan.tak_ada_angka` | `app/dekan/ringkasan/page.tsx:128` | TRUE |
+| `koleksi.kosong.judul` | `app/studio/bank/page.tsx:178` | TRUE |
+| `laporan.kisi.tanpa_pola` | `components/laporan/KisiTopik.tsx:125` | TRUE |
+| `laporan.metrik.tidak_berlaku` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `laporan.kisi.arti_tanpa_target` | `components/laporan/KisiTopik.tsx:104` | TRUE |
+| `laporan.kisi.arti_sebagian` | `components/laporan/KisiTopik.tsx:104` | TRUE |
+| `galat.findings_acknowledged` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `umpanbalik.tutup.tertutup` | `lib/umpanbalik-kontrak.ts:386` | TRUE |
+| `laporan.komposisi.keliru_tertahan` | `app/mengajar/[kelas]/bukti/page.tsx:106` | TRUE |
+| `laporan.komposisi.soal_wajib_belum` | `components/laporan/KomposisiKelas.tsx:548` | TRUE |
+| `laporan.komposisi.titik_arti` | `components/laporan/KomposisiKelas.tsx:405` | TRUE |
+| `pimpinan.kelas.kosong` | `app/pimpinan/page.tsx:275` | TRUE |
+| `tur.pg.1.isi` | `lib/tur.ts:128` | TRUE |
+| `laporan.komposisi.topik_tertahan_semua` | `components/laporan/KomposisiKelas.tsx:201` | TRUE |
+| `laporan.komposisi.penguatan_nihil` | `components/laporan/KomposisiKelas.tsx:530` | TRUE |
+| `laporan.kisi.pola_banyak` | `components/laporan/KisiTopik.tsx:124` | TRUE |
+| `galat.transfer_not_open` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `email.aman.ditangguhkan.bukan_anda` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `galat.place_no_year` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.enrol_year_closed` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.soal.kosong` | `app/pimpinan/[simpul]/soal/page.tsx:114` | TRUE |
+| `laporan.komposisi.keliru_kosong` | `app/mengajar/[kelas]/bukti/page.tsx:226` | TRUE |
+| `galat.maintenance_not_open` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.pass_mark_unchanged` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.hasil.tidak_ada` | `lib/pimpinan-kontrak.ts:168` | TRUE |
+| `umpanbalik.pertanyaan.aman_mengaku_belum_paham` | `built from feedback_questions.label_key` | TRUE: a question of the published set |
+| `galat.enrol_sitting_open` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.enrol_not_ended` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `lapor.saya.arti` | `app/lapor/saya/page.tsx:43` | TRUE |
+| `email.uji.tenang` | `components/email/uji.ts:27` | TRUE |
+| `galat.assignment_moved` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `umpanbalik.buka.bukan_pengajar` | `lib/umpanbalik-kontrak.ts:467` | TRUE |
+| `galat.maintenance_place_sekolah` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `lingkup.kosong` | `components/PemilihLingkup.tsx:35` | TRUE |
+| `galat.action_not_found` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `umpanbalik.buka.kosong` | `components/umpanbalik/MulaiPutaran.tsx:72` | TRUE |
+| `galat.notice_input_invalid` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.promo_stopped` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `email.aman.terkunci.subjek_admin` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `galat.move_not_current` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.murid.kosong` | `app/pimpinan/[simpul]/murid/page.tsx:79` | TRUE |
+| `emailuji.pengaturan.tidak_aman` | `components/email-uji/hasil.ts:68` | TRUE |
+| `pimpinan.perlu_diketahui.sub` | `app/pimpinan/page.tsx:287` | TRUE |
+| `email.aman.terkunci.judul` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `galat.maintenance_place_kelas` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `tur.pg.5.isi` | `lib/tur.ts:136` | TRUE |
+| `laporan.cetak.kaki.pendek` | `lib/kaki-cetak.ts:15` | TRUE |
+| `email.aman.terkunci.isi` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `pimpinan.kesiapan.catatan` | `components/pimpinan/KesiapanMapel.tsx:33` | TRUE |
+| `pimpinan.aksi.tercatat` | `app/pimpinan/page.tsx:201` | TRUE |
+| `pimpinan.soal.dikerjakan.banyak` | `app/pimpinan/[simpul]/soal/page.tsx:128` | TRUE |
+| `laporan.bab.belum` | `components/laporan/KomposisiKelas.tsx:341` | TRUE |
+| `sesi.menu.semua` | `components/sesi/MenuAkun.tsx:84` | TRUE |
+| `galat.maintenance_active` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `lapor.saya.kosong` | `app/lapor/saya/page.tsx:47` | TRUE |
+| `kisi.topik.belum_ditentukan` | `components/laporan/KisiTopik.tsx:95` | TRUE |
+| `galat.action_unchanged` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `pimpinan.batas` | `app/pimpinan/page.tsx:149` | TRUE |
+| `laporan.murid_seluruh_sekolah` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `lingkup.semua` | `components/PemilihLingkup.tsx:55` | TRUE |
+| `tindakan.lanjut` | drawn nowhere found | NOT DRAWN: no drawing site found |
+| `laporan.komposisi.tertahan` | `components/laporan/KomposisiKelas.tsx:281` | TRUE |
+| `laporan.sekolah.dasar_sertifikat` | `components/laporan/KomposisiSekolah.tsx:200` | MISLEADS: the same count (row 23) |
+| `umpanbalik.tutup.tak_pasti` | `lib/umpanbalik-kontrak.ts:391` | TRUE |
+| `pimpinan.rincian.alasan.ENROLLMENT_ENDED` | `app/pimpinan/[simpul]/murid/[orang]/page.tsx:139` (built name) | TRUE |
+| `email.aman.ditangguhkan.isi` | `components/email/keamanan.ts:23` (built name) | TRUE |
+| `laporan.komposisi.topik_di_bawah_banyak` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
