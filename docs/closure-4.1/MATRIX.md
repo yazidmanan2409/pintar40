@@ -57,6 +57,28 @@ Spec: `docs/post-4.1/S3A-SPEC.md` at `865b5eba3`, written by Pete. Tests: `selft
 | S3a-13 | No leader reads a teacher-only figure or count; the educator guard stays the door | S2b rulings carried | Yes (8 to 10) | Yes | S3A-U06, route tests, walk | UNVERIFIED | — |
 | S3a-14 | 320 px checks on the teacher chrome, both languages | PoR 9 Dec 22:20Z | Yes (§4) | — | walk `ea255814`, `daedc2f3`, `4cf698d1` | UNVERIFIED | — |
 
-## S3b, S4
+## S3b · Learner and certificate pages (PR #148, head `89a42771`)
 
-Next, in this order.
+Spec: `docs/post-4.1/S3B-SPEC.md` at `9c52a1840`, written by Pete. Tests: `selftest/s3b-*.test.ts`.
+
+| # | Requirement as approved | Authority | In spec | Built (code read) | Evidence | Status | Finding |
+|---|---|---|---|---|---|---|---|
+| S3b-01 | The «Belum lulus» result has no amber box | Owner 17 Dec 07:20Z («the amber box goes»); the live cases shown to the owner; the warm colour means only «di bawah target» | No | **No**: the box is still drawn in the warm colour (`HasilBersertifikasi.tsx` 78; `belajar/[tugas]/hasil/page.tsx` 266) | none | UNVERIFIED | **omitted** |
+| S3b-02 | Each pass condition carries its state in words, never a tick or colour alone | Owner 17 Dec 07:20Z; block 05 | Yes (1) | Yes | S3B-U01, U03; walk `381459fb` | UNVERIFIED | — |
+| S3b-03 | The two conditions drawn the same way wherever a learner's result is explained | FR §4.3 S3b (F8); block 05 | Learner pages | Learner pages; teacher pages say it in words | S3B-U01 | UNVERIFIED | narrowed: teacher pages (design table: complies by words) |
+| S3b-04 | Order: result, how many unmet, conditions, count sentence, what to do | Block 05 (owner, 17 Dec) | Partly (1) | On a certifying result the counts follow what to read again (ruling 74b) | design table T6 | EXCEPTION PROPOSED | narrowed |
+| S3b-05 | The learner's result reads as one total: the sentence and at most one bar, no boxes | Owner 17 Dec 07:55Z (3) | Yes (2) | Yes | S3B-U04 | UNVERIFIED | — |
+| S3b-06 | Primary-school learners read «kamu»; «Anda» stays where ruled | K1 decision; FR R3 | Yes (3, 4) | Yes | S3B-U08, walk | UNVERIFIED | — |
+| S3b-07 | On the certificate page the confirmed line comes first, one fact per line (O-1) | AR-79 plan AR-G, carried from AR-A | Yes (8) | **No**: one fact per line, but «confirmed» is drawn after the two figures (`sertifikat/page.tsx` 253 to 305) | no test names O-1 | UNVERIFIED | **omitted** in the build |
+| S3b-08 | Each row of the learner's certificate list shows its number (O-2) | AR-79 plan AR-G | Put «LATER» by Sharon | No | — | EXCEPTION PROPOSED | **deferred** on a reviewer's ruling, no owner decision found |
+| S3b-09 | O-3, the unlabelled new number, left unless O-2 is taken | AR-79 plan | Yes (8) | Yes | — | NOT APPLICABLE | — |
+| S3b-10 | The two certificate forms on the shared form wrapper, a refusal keeping the typed reason | PoR (certificate forms moved to S3b); AR-F | Yes (9) | Yes | S3B-U07, re-walk `d08ea53a` | UNVERIFIED | — |
+| S3b-11 | Lists through the row link, sections through the one primitive | FR R4, R5; §4.3 | Yes (5) | Yes on the pages listed | S3B-U06 | UNVERIFIED | — |
+| S3b-12 | A professional-learning participant is addressed as one | Daisy PD-1 (21 Dec), placed in S3b | Yes | Yes | S3B-U12 | UNVERIFIED | — |
+| S3b-13 | Certifying sittings disclose counts only, never which question | Ruling 74; block 05 «Never» | Yes | Yes | S3B-U02, U11 | UNVERIFIED | — |
+| S3b-14 | The same learner traced through home, test, results and certificate | PoR (S3b learner experience) | Partly | — | journeys and walk | UNVERIFIED | to be established on the candidate |
+| S3b-15 | L-34, L-49, L-65, L-146 on these pages | AR-79 plan AR-G | — | — | ledger reconciliation | UNVERIFIED (L-34, L-49, L-65); EXCEPTION ACCEPTED (L-146, owner 22 Dec) | moved to S4 (owner 22 Dec) |
+
+## S4
+
+Next.
