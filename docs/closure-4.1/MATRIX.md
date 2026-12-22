@@ -955,6 +955,22 @@ Placed after 4.1 by these entries, so not rows: the wider design refinement and 
 | PoR-22 | Audit 79 ends with one consolidated closure report: findings and dispositions, causes and resolutions, CI-1 and CI-2, independent verification, what is outstanding, why earlier verification missed the significant findings, and lessons (ruling 99) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:270`; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:23` | ABSENT: no `docs/post-4.1/AUDIT-79-CLOSURE-REPORT.md` on main; it is due at closure | UNVERIFIED |
 | PoR-23 | Four reviewer’s notes placed into later units on 30 Nov: the readiness row’s «tempatkan di Pindah» shortens the section’s name; the learner’s bar takes three rows at 320; the import preview’s «Peran» block; a doubled search line | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:557`; `ARB-KATA.md:507` (branch `ux-1/daisy-experience`) | The words are unchanged `src/lib/hle.ts:5453`; the three layout notes NOT ESTABLISHED | UNVERIFIED |
 
+### Batch completion pages (15 pages, 3,098 lines)
+
+Read by Pete line by line on 22 Dec. Entered: what a page promised or left open that no row above states. What the plan or a ruling already gave is referenced, not entered twice: B0 (EP-01, OD-25); B1’s events and reader (OD-14, SR-20, SR-22, TP-02, AD1-09); B2 (OD-26, SR-23, SR-24, TP-08); the phone drawer (D-08); C1w (OD-22, OD-23); its correction passes (AD1-07, RU-04); C2w (SR-15, AD1-13, AD1-21, TP-25 to TP-27); suspension and anonymisation (AD1-02, AD1-04, AD1-05, RU-02); maintenance (SR-25, SR-33, AD1-12, AD1-16 to AD1-19, TP-19); recovery (SR-08, SR-09, SR-11, OD-02, OD-03, RU-06, RU-08); who approves another attempt (OD-16). One residual on the chosen-option figure is placed with the 4.5 statistics work, so it is not a row.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| CP-01 | The class’s teacher sees each learner’s sitting; gives extra time; ends one sitting as scored or as not counted, with no default and a reason; changes the window; each act is recorded, and another class’s teacher is refused (A1) | `docs/completion-4.1/batches/A1-COMPLETION.md:18-28` | PRESENT as tests A1-S01, A1-S06, A1-A01 `selftest/manifest.json:6359`, `6384`, `6399` | UNVERIFIED |
+| CP-02 | The learner is told which ending happened (scored, not counted, deadline passed, assignment ended), never «not scored» for a scored one, and never the reason (A1) | `docs/completion-4.1/batches/A1-COMPLETION.md:76` | PRESENT as tests A1-S02, A1-A03 `selftest/manifest.json:6364`, `6409` | UNVERIFIED |
+| CP-03 | A scored ending by the teacher is a hand-in that records who and why; no terminated sitting ever has a result (A1) | `docs/completion-4.1/batches/A1-COMPLETION.md:88` | PRESENT as test A1-S02 `selftest/manifest.json:6364` | UNVERIFIED |
+| CP-04 | No assignment is left open across school years: the year’s closure ends every one, or the gap is closed (A1, the owner’s ruling on abandoned sittings) | `docs/completion-4.1/batches/A1-COMPLETION.md:96` | NOT ESTABLISHED: no confirmation found | UNVERIFIED |
+| CP-05 | A stop on one class affects that class and nobody else, through every reader of a window; a wrong class is refused with its own code (A2a, the reviewer’s required changes 1 and 2) | `docs/completion-4.1/batches/A2A-COMPLETION.md:20-55` | PRESENT `supabase/migrations/20270119120000_an_emergency_stop_can_cover_one_class.sql:28-46`; test `selftest/manifest.json:6847` | UNVERIFIED |
+| CP-06 | The time to save an answer (p50 and p95, 30 learners at once) is measured before and after the one-writer lock (A3-9) | `docs/completion-4.1/batches/A3-COMPLETION.md:166` | NOT ESTABLISHED: the page reads «Baseline not yet taken» and no later figure was found | UNVERIFIED |
+| CP-07 | Before sign-in links are switched on, a successful link sign-in is proven by a controlled test (B1, a condition of the reviewer) | `docs/completion-4.1/batches/B1-COMPLETION.md:129-130` | ABSENT: the suite drives the failed link only `selftest/b1-layar.test.ts:126-134`; links are off | UNVERIFIED |
+| CP-08 | The hosted sign-in service is observed for a locked account on staging (put off to the first promotion that carried the correction) | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:145-146` | NOT ESTABLISHED: no observation found | UNVERIFIED |
+| CP-09 | A person closed and then reopened has no school-assisted PIN reset until a school grants a role again: recorded as a consequence to confirm | `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md:189-191` | NOT ESTABLISHED: no confirmation found | UNVERIFIED |
+
 ## Approved sources
 
 A source without a reader and a date is not read, and the checker refuses a final GO while one is open.
@@ -971,21 +987,21 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/OWNER-RULINGS-4.1.md` | 315 | Pete | 22 Dec | 24 rows, RU-01 to RU-24 |
 | `docs/completion-4.1/ACTIVE-GOVERNANCE.md` | 327 | — | — | in part |
 | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | — | — | in part |
-| `docs/completion-4.1/batches/A1-COMPLETION.md` | 111 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/A2A-COMPLETION.md` | 239 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/A2B-COMPLETION.md` | 288 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/A3-COMPLETION.md` | 200 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/ANONYMISED-TERMINAL-COMPLETION.md` | 321 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md` | 220 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/B0-COMPLETION.md` | 61 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/B1-COMPLETION.md` | 228 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/B2-COMPLETION.md` | 404 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/C1W-COMPLETION.md` | 129 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/C1W-F1-COMPLETION.md` | 148 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/C2W-COMPLETION.md` | 167 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/F1R1B-COMPLETION.md` | 233 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/L1F2-COMPLETION.md` | 289 | — | — | completion page; a definition of done |
-| `docs/completion-4.1/batches/S1-PHONE-DRAWER-COMPLETION.md` | 60 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/A1-COMPLETION.md` | 111 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/A2A-COMPLETION.md` | 239 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/A2B-COMPLETION.md` | 288 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/A3-COMPLETION.md` | 200 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/ANONYMISED-TERMINAL-COMPLETION.md` | 321 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md` | 220 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/B0-COMPLETION.md` | 61 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/B1-COMPLETION.md` | 228 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/B2-COMPLETION.md` | 404 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/C1W-COMPLETION.md` | 129 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/C1W-F1-COMPLETION.md` | 148 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/C2W-COMPLETION.md` | 167 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/F1R1B-COMPLETION.md` | 233 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/L1F2-COMPLETION.md` | 289 | Pete | 22 Dec | completion page; a definition of done |
+| `docs/completion-4.1/batches/S1-PHONE-DRAWER-COMPLETION.md` | 60 | Pete | 22 Dec | completion page; a definition of done |
 | `docs/completion-4.1/batches/A3-PEMULIHAN.md` | 140 | — | — | a design, not a completion page; whether it is read is open |
 | `docs/completion-4.1/batches/C3W-1-DESIGN.md` | 217 | — | — | a design, not a completion page; whether it is read is open |
 | `docs/completion-4.1/batches/A2B-MAINTENANCE-INVENTORY.md` | 53 | «not a requirement source» | — | a record |
