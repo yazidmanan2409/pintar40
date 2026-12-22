@@ -80,5 +80,5 @@ The owner's condition: it must not leave an assessment unresolved for ever, with
 1. **N.** I propose 7 days. (The 14-day reassessment rule is post-4.1 and is a different thing.)
 2. **Nothing answered:** by default it ends as a time limit does today, a used attempt scored on nothing. Recording «not completed» with no score instead would be a new state.
 
-**Undo procedures, beyond the Chief Architect's line:** a recreated function opens to everyone by default, so each undo restores the grants and reads them back equal to before; the late-answer undo runs only under its release's own conditions (no assessment open, app and database together).
+**Undo procedures, beyond the Chief Architect's line:** a recreated function opens to everyone by default, so each undo restores the grants and reads them back equal to before. ~~(A second condition, on a held item.)~~ Held with the reviewer.
 
