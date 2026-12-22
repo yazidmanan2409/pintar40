@@ -37,9 +37,9 @@ const DB = arg("db-url") || process.env.DB_URL || "postgresql://postgres:postgre
   const tolakan = tolakanUrl(DB);
   if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
 }
-// the pre-run check, before any group: each case resets the database itself, and its steps start runners of their own
+// the pre-run check, before any group; it keeps no lock, because its steps start runners of their own
 {
-  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl: DB, akanReset: true, pegang: false });
+  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl: DB, pegang: false });
   if (salah.length) { process.stderr.write(`${kalimatVoid(salah).join("\n")}\n`); process.exit(3); }
 }
 const only = arg("group");

@@ -10,8 +10,10 @@
  *   F4 a process or session left behind       F8 another run holds this database
  *
  * F3 compares transaction ids: every row, function, trigger, policy or relation written after the reset is newer than
- * the reset's own last seed row (supabase_migrations.seed_files; a clone: pintar_dev.golden). NOT DETECTED: rows that
- * were only deleted, sequences that advanced, and cluster settings of roles.
+ * the reset's own last seed row (supabase_migrations.seed_files; a clone: pintar_dev.golden). A function restored to
+ * its own words is newer too. NOT DETECTED: rows that were only deleted, sequences that advanced, and cluster settings
+ * of roles. A NARROWED run (--only or a pattern) asks everything, but only warns about a function, by name, because two
+ * CI red cases replace one on purpose and then run their test (Sharon, 22 Dec).
  *
  * F8 is an advisory lock on the database, held by one idle session until the runner's process ends (it writes
  * nothing). A database reset ends that session, so the lock covers one runner's run. A caller that starts runners of
@@ -97,11 +99,11 @@ baru as (
 select apa || '|' || n from baru where n > 0 order by apa`;
 
 /**
- * `perlu`: the facilities the selected tests need ("db", "network", "mailsink", "app"). `segar`: whether F3 is asked.
+ * `perlu`: the facilities the selected tests need ("db", "network", "mailsink", "app"). `sempit`: a narrowed run.
  * `akanReset`: the caller resets the database itself before it reads it, so F2 and F3 are not asked. `pegang`: keep
  * the F8 lock while this process lives. Returns the faults (none: the run may start) and what to say.
  */
-export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABASE_DB_URL, appPort = 3999, segar = true, akanReset = false, pegang = true }) {
+export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABASE_DB_URL, appPort = 3999, sempit = false, akanReset = false, pegang = true }) {
   const salah = [];
   const catatan = [];
   const tolak = (kode, baris, obat) => salah.push({ kode, baris, obat });
@@ -170,7 +172,8 @@ export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABA
   // F4: a session holding locks or an open transaction
   const sesi = tanya(dbUrl, `select pid || '|' || state || '|' || coalesce(round(extract(epoch from now() - xact_start))::text, '?') from pg_stat_activity
     where datname = current_database() and pid <> pg_backend_pid()
-      and (state like 'idle in transaction%' or (backend_type = 'client backend' and xact_start < now() - interval '10 seconds'))`);
+      and ((state like 'idle in transaction%' and xact_start < now() - interval '3 seconds')
+        or (backend_type = 'client backend' and xact_start < now() - interval '10 seconds'))`);
   if (sesi.galat) tolak("F7", `the sessions could not be read: ${sesi.galat}`, "see the database's log");
   for (const b of sesi.baris ?? []) {
     const [pid, keadaan, detik] = b.split("|");
@@ -180,7 +183,7 @@ export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABA
   if (akanReset) catatan.push("this step resets the database itself: its state before the reset is not asked");
   // F2: the repository's migrations, exactly
   const terap = akanReset ? { baris: null } : tanya(dbUrl, "select version from supabase_migrations.schema_migrations order by version");
-  if (terap.galat) tolak("F7", `the migration history could not be read: ${terap.galat}`, "supabase db reset --local");
+  if (terap.galat) tolak("F7", `the migration history could not be read: ${terap.galat}`, "end a session that holds it, or: supabase db reset --local");
   else if (terap.baris) {
     const berkas = readdirSync(join(repo, "supabase", "migrations")).map((n) => /^(\d+)_.*\.sql$/.exec(n)?.[1]).filter(Boolean);
     const ada = new Set(terap.baris), mau = new Set(berkas);
@@ -191,17 +194,20 @@ export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABA
   }
 
   // F3: nothing written since the reset
-  if (akanReset) { /* said above */ }
-  else if (!segar) catatan.push("targeted run: whether the database is as reset was NOT checked");
-  else {
+  if (!akanReset) {
     const tanda = tanya(dbUrl, "select case when to_regclass('supabase_migrations.seed_files') is not null and exists (select 1 from supabase_migrations.seed_files) then 'supabase_migrations.seed_files' when to_regclass('pintar_dev.golden') is not null then 'pintar_dev.golden' else '' end");
     if (tanda.galat || !tanda.baris?.[0]) tolak("F3", `whether this database is as reset cannot be told (${tanda.galat ?? "no seed record and no golden stamp"})`, "supabase db reset --local, or npm run db:clone");
     else {
       const baru = tanya(dbUrl, SEGAR_SQL(tanda.baris[0]));
       if (baru.galat) tolak("F7", `what was written since the reset could not be read: ${baru.galat}`, "see the database's log");
-      else if (baru.baris.length) {
-        const sebut = baru.baris.slice(0, 4).map((b) => { const [apa, n] = b.split("|"); return apa.startsWith("function ") || n === "1" ? apa : `${apa} (${n} rows)`; });
-        tolak("F3", `the database is not as reset: ${baru.baris.length} thing(s) written since, such as ${sebut.join(", ")}`, "supabase db reset --local");
+      else {
+        const fungsi = (b) => sempit && b.startsWith("function ");
+        for (const b of baru.baris.filter(fungsi)) catatan.push(`WARNING: ${b.split("|")[0]} was written since the reset (a narrowed run does not refuse for a function)`);
+        const tolakan = baru.baris.filter((b) => !fungsi(b));
+        if (tolakan.length) {
+          const sebut = tolakan.slice(0, 4).map((b) => { const [apa, n] = b.split("|"); return apa.startsWith("function ") || n === "1" ? apa : `${apa} (${n} rows)`; });
+          tolak("F3", `the database is not as reset: ${tolakan.length} thing(s) written since, such as ${sebut.join(", ")}`, "supabase db reset --local");
+        }
       }
     }
   }
