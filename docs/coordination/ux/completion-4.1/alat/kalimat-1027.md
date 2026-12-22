@@ -15,9 +15,9 @@ Bob, 22 Dec 22:07Z: for what a learner, teacher or school administrator reads ab
 | Part | Rows | Rule opened | Line |
 |---|---|---|---|
 | 1. Refusal and result codes | 126 | 97 | 29 |
-| 2. Other rows, 1–93 by the file that draws them | 93 | 36 | 57 |
-| 3. Other rows, 94–186 by the file that draws them | 93 | 15 | 78 |
-| 4. Other rows, 187–279 by the file that draws them | 93 | 12 | 81 |
+| 2. Other rows, 1–93 by the file that draws them | 93 | 39 | 54 |
+| 3. Other rows, 94–186 by the file that draws them | 93 | 28 | 65 |
+| 4. Other rows, 187–279 by the file that draws them | 93 | 25 | 68 |
 
 Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `studio.kunci.tolak.ok`, `mengajar.cepat.tolak.konteks`, `studio.paket.masalah.workbook_course_rows_many`, `studio.paket.kode.package_failed`, `studio.terbitan.kode.release_failed`, `studio.konten.kode.content_review_not_allowed`, `studio.konten.kode.content_author_unknown`, `mengajar.sedia.kode.assign_failed`, `mengajar.cepat.tolak.menit`, `mengajar.cepat.tolak.izin`, `config.struktur.galat.tidak_berwenang`, `config.struktur.galat.simpul_tidak_sah`, `aktivasi.staf.gagal.DITOLAK`, `aktifkan.kode.PASSWORD_LEMAH.BOCOR`, `aktifkan.kode.PASSWORD_TERLALU_PANJANG`, `buka_kembali.galat.isian`, `buka_kembali.galat.isian_identitas`, `galat.maintenance_extended`, `galat.action_not_allowed`, `galat.definition_mix_total_baris`, `galat.check_run`, `galat.revision_created`, `galat.certificate_saved`, `emailuji.galat.ditolak`, `emailuji.galat.asal`, `email.kode.pratinjau`, `email.kode.isi`, `email.kode.ulang.isi`.
 
