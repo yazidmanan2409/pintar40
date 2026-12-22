@@ -1,0 +1,365 @@
+{
+ "sumber": "S4: AR-G remainder and the error page (Daisy, 22 Dec 2026, main 49201880c). Owner approved the twelve rows; the text of record is ARG-SISA-KATA.md.",
+ "kunci": {
+  "metrik.topik.label": [
+   "Penguasaan per tujuan pembelajaran",
+   "Mastery by learning objective"
+  ],
+  "metrik.topik.arti": [
+   "Rata-rata penguasaan kelas pada tiap tujuan pembelajaran.",
+   "The class's average mastery on each learning objective."
+  ],
+  "laporan.komposisi.topik_di_bawah": [
+   "{n} dari {m} tujuan pembelajaran masih di bawah target: {daftar}.",
+   "{n} of {m} learning objectives are still below target: {daftar}."
+  ],
+  "laporan.komposisi.topik_semua": [
+   "Semua tujuan pembelajaran sudah mencapai target {target}.",
+   "Every learning objective has reached the {target} target."
+  ],
+  "laporan.komposisi.topik_di_bawah_banyak": [
+   "{n} dari {m} tujuan pembelajaran masih di bawah target. Yang paling rendah: {nama} ({p}). Semua tujuan pembelajaran ada di daftar di bawah.",
+   "{n} of {m} learning objectives are still below target. The lowest: {nama} ({p}). Every learning objective is in the list below."
+  ],
+  "laporan.komposisi.topik_di_bawah_sebagian": [
+   "{n} dari {m} tujuan pembelajaran yang punya angka masih di bawah target: {daftar}.",
+   "{n} of the {m} learning objectives with a figure are still below target: {daftar}."
+  ],
+  "laporan.komposisi.topik_di_bawah_banyak_sebagian": [
+   "{n} dari {m} tujuan pembelajaran yang punya angka masih di bawah target. Yang paling rendah: {nama} ({p}). Semua tujuan pembelajaran ada di daftar di bawah.",
+   "{n} of the {m} learning objectives with a figure are still below target. The lowest: {nama} ({p}). Every learning objective is in the list below."
+  ],
+  "laporan.komposisi.topik_semua_sebagian": [
+   "Ke-{m} tujuan pembelajaran yang punya angka sudah mencapai target {target}.",
+   "All {m} learning objectives with a figure have reached the {target} target."
+  ],
+  "laporan.komposisi.topik_tertahan.satu": [
+   "1 tujuan pembelajaran lainnya belum dapat ditampilkan, jadi belum diketahui apakah sudah mencapai target.",
+   "1 more learning objective cannot be shown yet, so whether it has reached the target is not known."
+  ],
+  "laporan.komposisi.topik_tertahan.banyak": [
+   "{k} tujuan pembelajaran lainnya belum dapat ditampilkan, jadi belum diketahui apakah sudah mencapai target.",
+   "{k} more learning objectives cannot be shown yet, so whether they have reached the target is not known."
+  ],
+  "laporan.komposisi.topik_tertahan_semua": [
+   "Sudah ada hasil untuk {k} tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.",
+   "There are results for {k} learning objectives, but none can be shown yet."
+  ],
+  "laporan.komposisi.kolom_topik": [
+   "Tujuan pembelajaran",
+   "Learning objective"
+  ],
+  "laporan.kisi.pola_banyak": [
+   "{n} tujuan pembelajaran di bawah target di lebih dari separuh kelas yang punya angka dan target. Semua tujuan pembelajaran ada di tabel di bawah.",
+   "{n} learning objectives are below target in more than half the classes with a figure and a target. Every learning objective is in the table below."
+  ],
+  "laporan.kisi.tanpa_pola": [
+   "Tidak ada tujuan pembelajaran yang di bawah target di lebih dari separuh kelas yang punya angka dan target.",
+   "No learning objective is below target in more than half the classes with a figure and a target."
+  ],
+  "laporan.kisi.arti": [
+   "Setiap sel adalah angka «Penguasaan per tujuan pembelajaran» kelas itu sendiri, terhadap target kelas itu. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas.",
+   "Each cell is that class's own «Mastery by learning objective» figure, against that class's target. Read across for a pattern; read down for one class."
+  ],
+  "laporan.kisi.arti_tanpa_target": [
+   "Setiap sel adalah angka «Penguasaan per tujuan pembelajaran» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas.",
+   "Each cell is that class's own «Mastery by learning objective» figure. Read across for a pattern; read down for one class."
+  ],
+  "laporan.kisi.arti_sebagian": [
+   "Setiap sel adalah angka «Penguasaan per tujuan pembelajaran» kelas itu sendiri, terhadap target kelas itu di kelas yang targetnya dapat dibaca. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas.",
+   "Each cell is that class's own «Mastery by learning objective» figure, against that class's target where its target can be read. Read across for a pattern; read down for one class."
+  ],
+  "kisi.tes.banyak_alasan": [
+   "Sel «Lebih dari satu tes» tidak menampilkan angka: kelas itu mengerjakan lebih dari satu tes pada tujuan pembelajaran ini, dan angkanya tidak digabung.",
+   "A cell marked «More than one test» shows no figure: that class sat more than one test on this learning objective, and the figures are not combined."
+  ],
+  "kisi.topik.belum_ditentukan": [
+   "Tujuan pembelajaran belum dapat ditentukan",
+   "Learning objective cannot be determined yet"
+  ],
+  "kisi.topik.belum_ditentukan_dasar": [
+   "Hasil ini tidak digabung dengan tujuan pembelajaran lain.",
+   "These results are not combined with any other learning objective."
+  ],
+  "laporan.bab.beberapa_tes": [
+   "Lebih dari satu tes. Tujuan pembelajaran ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+   "More than one test. This learning objective was tested with more than one test, so the figures are not combined."
+  ],
+  "mengajar.bukti.bagian": [
+   "Penguasaan per tujuan pembelajaran",
+   "Mastery by learning objective"
+  ],
+  "mengajar.bukti.bagian_banyak_tes": [
+   "{nama}: Lebih dari satu tes. Tujuan pembelajaran ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+   "{nama}: More than one test. This learning objective was tested with more than one test, so the figures are not combined."
+  ],
+  "tindakan.lihat_topik": [
+   "Tujuan pembelajaran mana yang paling menurunkan angka ini: lihat Penguasaan per tujuan pembelajaran di bawah.",
+   "To see which learning objectives pull this figure down, see Mastery by learning objective below."
+  ],
+  "metrik.kompetensi.arti": [
+   "Rata-rata penguasaan pada tiap tujuan pembelajaran yang diukur.",
+   "The average mastery on each learning objective that was measured."
+  ],
+  "laporan.sekolah.semua_cukup": [
+   "Semua tujuan pembelajaran berada di 60% ke atas.",
+   "Every learning objective is at 60% or above."
+  ],
+  "laporan.sekolah.semua_cukup_sebagian": [
+   "Semua tujuan pembelajaran yang punya angka berada di 60% ke atas.",
+   "Every learning objective with a figure is at 60% or above."
+  ],
+  "laporan.komposisi.penguatan_arti": [
+   "Murid kelas ini di pita «{pita}», menurut abjad. Ini daftar tujuan pembelajaran yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
+   "This class's students in the «{pita}» band, in alphabetical order. It lists what to study again; it is not a judgement of the student."
+  ],
+  "laporan.komposisi.berikutnya_penguatan": [
+   "Mulai dari murid di bagian {huruf}: buka namanya untuk melihat hasil dan tujuan pembelajaran yang perlu dipelajari lagi.",
+   "Start with the students in section {huruf}: open a name to see their results and what to study again."
+  ],
+  "hasilbelajar.b": [
+   "Tujuan pembelajaran per bab",
+   "Learning objectives in each chapter"
+  ],
+  "config.ketuntasan.arti": [
+   "Nilai minimum kelulusan setiap materi di sekolah ini, dalam persen bulat dari 1 sampai 100. Guru baru bisa menyediakan sebuah materi untuk kelas setelah batasnya ditetapkan. Perubahan berlaku untuk materi yang disediakan sesudahnya; hasil dan sertifikat yang sudah ada tidak berubah.",
+   "The minimum passing mark for each material at this school, as a whole percentage from 1 to 100. A teacher can give material to a class only once its mark is set. A change applies to what is given afterwards; results and certificates that already exist do not change."
+  ],
+  "config.ketuntasan.kosong": [
+   "Sekolah ini belum punya materi.",
+   "This school has no materials yet."
+  ],
+  "galat.pass_mark_set": [
+   "Batas ketuntasan ditetapkan. Berlaku untuk materi yang disediakan mulai sekarang.",
+   "The pass mark is set. It applies to what is given from now on."
+  ],
+  "galat.pass_mark_missing": [
+   "Batas ketuntasan materi ini belum ditetapkan, jadi materi ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.",
+   "This material has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark."
+  ],
+  "mengajar.sedia.kode.assign_pass_mark_missing": [
+   "Batas ketuntasan materi ini belum ditetapkan, jadi materi ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.",
+   "This material has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark."
+  ],
+  "mengajar.cepat.tolak.ketuntasan": [
+   "Batas ketuntasan materi ini belum ditetapkan, jadi materi ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.",
+   "This material has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark."
+  ],
+  "mengajar.sedia.batas_belum": [
+   "Batas ketuntasan belum ditetapkan. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan; sampai itu, materi ini belum bisa disediakan.",
+   "No pass mark has been set. The school admin sets it in Configuration → Pass mark; until then this material cannot be given."
+  ],
+  "mengajar.sedia.kode.assign_exposed_content": [
+   "Soal Pemetaan Awal dan Uji Penguasaan materi ini pernah terbuka untuk umum, jadi tidak dapat dipakai sebagai asesmen di sekolah. Pilih terbitan lain yang soalnya sudah diganti; jika tidak ada, tanyakan kepada admin sekolah Anda.",
+   "This material's Initial Mapping and Mastery Check questions were once made public, so they cannot be used as an assessment in a school. Choose another release whose questions have been replaced; if there is none, ask your school admin."
+  ],
+  "mengajar.sedia.kode.assign_line_held": [
+   "Kelas ini sudah memakai terbitan lain dari materi yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.",
+   "This class already uses another release of the same material, so this release cannot be made available as well. To change release, move the existing assignment («Move an assignment to another release»); a class a student has started cannot be moved."
+  ],
+  "cycle.pemetaan.belum_ada": [
+   "Pemetaan Awal untuk bab ini belum disiapkan. Tanyakan kepada guru.",
+   "The Initial Mapping for this chapter is not ready yet. Ask the teacher."
+  ],
+  "cycle.penguasaan.belum_ada": [
+   "Uji Penguasaan untuk bab ini belum disiapkan. Tanyakan kepada guru.",
+   "The Mastery Check for this chapter is not ready yet. Ask the teacher."
+  ],
+  "jenis.mode.TEST": [
+   "Tes",
+   "Test"
+  ],
+  "jenis.mode.PUBLIC_DEMO": [
+   "Peragaan publik",
+   "Public Demonstration"
+  ],
+  "sertifikat.belum_ada": [
+   "Belum ada sertifikat untuk pengerjaan ini.",
+   "There is no certificate for this sitting yet."
+  ],
+  "studio.kanonik.ditarik": [
+   "Izin untuk paket ini sudah berakhir. Murid yang sedang mengerjakan tetap bisa menyelesaikannya; pengerjaan baru tidak dibuka lagi.",
+   "The permission for this package has ended. Students already working on it can finish; no new sitting opens."
+  ],
+  "siklus.catatan.judul": [
+   "Tentang catatan selama asesmen",
+   "About records kept during the assessment"
+  ],
+  "siklus.catatan.isi": [
+   "Selama asesmen, aktivitas tertentu dapat dicatat untuk menjaga integritas proses. Catatan ini merupakan observasi dan tidak menentukan hasil Anda secara otomatis.",
+   "During the assessment, certain activity may be recorded to support process integrity. These records are observations and do not automatically determine your result."
+  ],
+  "mengajar.langkah.f3w": [
+   "Untuk pengerjaan yang terputus atau alasan lain yang sah. Dicatat dengan alasan; tidak mengubah pengerjaan murid lain.",
+   "For an interrupted sitting or another legitimate reason. Recorded with a reason; other students' sittings are unchanged."
+  ],
+  "staf.tj.can_manage_sittings": [
+   "Mengatur pengerjaan asesmen murid",
+   "Managing students' assessment sittings"
+  ],
+  "pengerjaan.galat.sitting_not_allowed": [
+   "Anda tidak dapat mengatur pengerjaan murid di kelas ini.",
+   "You cannot manage students' sittings in this class."
+  ],
+  "pengerjaan.galat.sitting_already_ended": [
+   "Pengerjaan ini sudah berakhir sebelum perubahan Anda disimpan. Tidak ada yang diubah.",
+   "This sitting ended before your change was saved. Nothing was changed."
+  ],
+  "pengerjaan.galat.sitting_frozen": [
+   "Pengerjaan ini sedang ditahan. Lanjutkan atau akhiri lebih dulu.",
+   "This sitting is on hold. Resume it or end it first."
+  ],
+  "pengerjaan.galat.sitting_not_frozen": [
+   "Pengerjaan ini tidak sedang ditahan.",
+   "This sitting is not on hold."
+  ],
+  "pengerjaan.galat.sitting_learner_suspended": [
+   "Pengerjaan ini baru dapat dilanjutkan atau diakhiri setelah akun murid aktif kembali.",
+   "This sitting can be resumed or ended only after the student's account is active again."
+  ],
+  "pengerjaan.galat.sitting_extend_limit": [
+   "Pengerjaan ini sudah tiga kali diberi tambahan waktu.",
+   "This sitting has already been given extra time three times."
+  ],
+  "pengerjaan.galat.sitting_no_deadline": [
+   "Pengerjaan ini tidak memiliki batas waktu, jadi tidak ada waktu yang ditambah.",
+   "This sitting has no time limit, so there is no time to add."
+  ],
+  "pengerjaan.galat.attempt_sitting_open": [
+   "Murid ini masih memiliki pengerjaan yang terbuka. Akhiri atau lanjutkan dulu sebelum meminta kesempatan lagi.",
+   "This student still has an open sitting. End or resume it before requesting another attempt."
+  ],
+  "studio.koreksi.galat.correction_sitting_not_affected": [
+   "Pengerjaan ini tidak memuat soal yang dikoreksi, jadi hasilnya tidak dihitung ulang.",
+   "This sitting did not include the corrected question, so its result is not recalculated."
+  ],
+  "studio.koreksi.galat.correction_concurrent": [
+   "Koreksi lain sedang menghitung ulang pengerjaan yang sama. Tidak ada yang tersimpan; coba lagi.",
+   "Another correction was recalculating the same sitting. Nothing was saved; try again."
+  ],
+  "studio.koreksi.galat.result_not_visible": [
+   "Anda tidak dapat melihat hasil pengerjaan ini.",
+   "You cannot see this sitting's results."
+  ],
+  "mengajar.murid1.dikoreksi": [
+   "Hasil pengerjaan ini dihitung ulang. Hasil yang berlaku sekarang {baru}, juga di halaman hasil murid; hasil asli yang disegel ({asli}) tetap tersimpan.",
+   "This sitting's result was recalculated. The result in force is now {baru}, on the student's own result page too; the original sealed result ({asli}) is kept."
+  ],
+  "mengajar.murid1.dihitung_ulang": [
+   "Hasil pengerjaan ini dihitung ulang setelah disegel. Laporan memakai hasil terbaru ({baru}); hasil asli yang disegel ({asli}) tetap tersimpan dan tetap dipakai halaman hasil murid.",
+   "This sitting's result was recalculated after it was sealed. Reports use the latest result ({baru}); the original sealed result ({asli}) is kept, and the student's own result page still uses it."
+  ],
+  "atur.panel.tanpa_tindakan": [
+   "Tidak ada tindakan untuk pengerjaan ini sekarang.",
+   "There is nothing to do for this sitting right now."
+  ],
+  "atur.akhiri.judul": [
+   "Akhiri pengerjaan",
+   "End sitting"
+  ],
+  "atur.akhiri.legenda": [
+   "Bagaimana pengerjaan ini diakhiri?",
+   "How is this sitting ended?"
+  ],
+  "atur.akhiri.ok_nilai": [
+   "Pengerjaan {nama} diakhiri. Jawaban yang ada dinilai.",
+   "{nama}'s sitting was ended. The saved answers were scored."
+  ],
+  "atur.akhiri.ok_tidak": [
+   "Pengerjaan {nama} diakhiri tanpa dihitung. Tidak memakai kesempatan.",
+   "{nama}'s sitting was ended without counting. No attempt was used."
+  ],
+  "atur.lanjut.arti_tanpa_batas": [
+   "Murid melanjutkan pengerjaan ini. Pengerjaan ini tidak memiliki batas waktu, dan tidak ada waktu yang ditambah.",
+   "The student continues this sitting. It has no time limit, and no time is added."
+  ],
+  "atur.lanjut.ok": [
+   "Pengerjaan {nama} dilanjutkan dengan sisa waktu yang tersimpan.",
+   "{nama}'s sitting was resumed with the preserved time."
+  ],
+  "pimpinan.batas": [
+   "Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul.",
+   "What appears here needs authority, coordination, or a school-level reading. Nothing else appears."
+  ],
+  "pimpinan.hasil.diteruskan": [
+   "Diteruskan ke pihak sekolah",
+   "Escalated to the school"
+  ],
+  "laporan.templat.institusi": [
+   "Sekolah",
+   "School"
+  ],
+  "galat.template_input_incomplete": [
+   "Pilih sekolah, isi kunci judul, lalu pilih sedikitnya satu metrik.",
+   "Choose the school, fill in the title key, then choose at least one metric."
+  ],
+  "pimpinan.rantai.pembelajaran.langkah": [
+   "Membicarakannya dengan guru dalam lingkup ini, atau mengamati satu siklus lagi sebelum menyimpulkan apa pun.",
+   "Discussing it with the teachers here, or observing another cycle before concluding anything."
+  ],
+  "tur.nama.pengajar": [
+   "Tur untuk guru",
+   "Tour for teachers"
+  ],
+  "umpanbalik.pimpinan.sub": [
+   "Satu kelas dan guru yang mengajarnya.",
+   "One class and the teacher who taught it."
+  ],
+  "umpanbalik.kelas.sub": [
+   "Putaran umpan balik dimulai untuk satu kelas dan satu gurunya.",
+   "A feedback round is started for one class and one of its teachers."
+  ],
+  "umpanbalik.buka.sub": [
+   "Pilih guru yang akan ditanyakan kepada kelas ini.",
+   "Choose the teacher this class will be asked about."
+  ],
+  "umpanbalik.buka.kosong": [
+   "Tidak ada guru yang bisa ditanyakan untuk kelas ini.",
+   "There is no teacher this class can be asked about."
+  ],
+  "umpanbalik.buka.sudah_ada": [
+   "Kelas ini sudah punya putaran tentang guru itu pada periode ini.",
+   "This class already has a round about that teacher in this period."
+  ],
+  "umpanbalik.buka.bukan_pengajar": [
+   "Guru itu tidak lagi tercatat mengajar kelas ini.",
+   "That teacher is no longer recorded as teaching this class."
+  ],
+  "galat.ai_belum_diterima": [
+   "**{n} soal masih draf dari AI.** Setiap soal perlu diperiksa, lalu diterima atau dihapus, sebelum paket diajukan.",
+   "**{n} questions are still AI drafts.** Each needs to be checked, then accepted or deleted, before the package is submitted."
+  ],
+  "galat.ai_belum_diterima_satu": [
+   "**1 soal masih draf dari AI.** Soal ini perlu diperiksa, lalu diterima atau dihapus, sebelum paket diajukan.",
+   "**1 question is still an AI draft.** It needs to be checked, then accepted or deleted, before the package is submitted."
+  ],
+  "akun.tinggal.galat.account_learner_via_school": [
+   "Karena Anda murid, permintaan ini diajukan oleh sekolah bersama keluarga Anda. Sampaikan kepada wali kelas atau guru Anda.",
+   "As a student, this request is made by your school with your family. Tell your homeroom teacher or another teacher."
+  ],
+  "hasilbelajar.buka_arti": [
+   "Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang disarankan untuk dibaca lagi.",
+   "Every chapter you have worked on, on one page, with the parts suggested for reading again."
+  ],
+  "sync.offline": [
+   "Tidak tersambung ke internet. Jawaban Anda disimpan dan dikirim saat tersambung lagi.",
+   "You are offline. Your answers are saved and sent once you are back on."
+  ],
+  "config.empty": [
+   "Belum ada yang tercatat di sini.",
+   "Nothing is recorded here yet."
+  ],
+  "config.laporan.tanpa_kelas": [
+   "Belum ada Kelas aktif. Buat Kelas di Struktur sekolah; ringkasannya lalu muncul di sini.",
+   "There is no active class yet. Create one in School structure; its summary then appears here."
+  ],
+  "config.pemeliharaan.batalkan": [
+   "Batalkan pemeliharaan",
+   "Cancel maintenance"
+  ],
+  "galat.arti": [
+   "Coba lagi sebentar lagi. Jika masih terjadi, mintalah bantuan dan tunjukkan kode rujukan di bawah, bila ada.",
+   "Please try again in a moment. If it keeps happening, ask for help and show the reference below, if there is one."
+  ]
+ }
+}
