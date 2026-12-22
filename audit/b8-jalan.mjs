@@ -971,6 +971,28 @@ await step("SESI-J2", "two tabs: the newer answer stays, and the first tab never
   await d.context.close();
 });
 
+await step("SESI-J6", "two tabs: a choice on a tab that has not seen the newer answer takes a new number, does not replace it, and says so; chosen again, it counts", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d = await masuk(browser, MURID);
+  await bukaPemain(d.page, q);
+  const lain = await d.context.newPage();
+  await bukaPemain(lain, q);
+  await simpan(lain, 1);
+  harus(rec, await tersimpanTampil(lain), "the second tab saves an answer");
+  const benar = dihitung(q, MURID.email, 1);
+  harus(rec, (await terpilih(d.page)) === -1, "the first tab has not read it");
+  await simpan(d.page, 0);
+  harus(rec, await d.page.locator("[data-diganti]").waitFor({ timeout: SLOW }).then(() => true, () => false), "the first tab says a later answer is saved");
+  await d.page.waitForTimeout(1500);
+  harus(rec, (await terpilih(d.page)) === 1, "it shows the answer that is counted, not its own");
+  harus(rec, dihitung(q, MURID.email, 1) === benar && /(^| )1:2:[A-Z]:n/.test(baris(q, MURID.email)), `stored under a new number and not counted (${baris(q, MURID.email)})`);
+  await simpan(d.page, 0);
+  harus(rec, await tersimpanTampil(d.page), "chosen again over what is shown, it is saved");
+  harus(rec, dihitung(q, MURID.email, 1) !== benar, `and counted (${baris(q, MURID.email)})`);
+  await d.context.close();
+});
+
 await step("SESI-J3", "the session ended under the open page (class card): the page says so with the count, shows no question, and takes nothing", async (rec) => {
   const q = ujiCepatBaru();
   if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
