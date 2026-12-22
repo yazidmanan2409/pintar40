@@ -6,6 +6,8 @@
 
 **Correction ids, the same as in `docs/closure-4.1/MATRIX.md`:** T1 = C-03 · T2 = C-09 · T3 = C-04 · T4 = C-15 · T5 = C-19 · T6 = C-12 · T7 = C-18 · T8 = C-01.
 
+**Owner, 22 Dec (as relayed by the Chief Architect), by correction id:** C-09 (T2) exception accepted; C-22 (R11) exception accepted provided people can tell their roles and schools apart; C-12 (T6) not accepted, to be corrected in 4.1; C-03 (T1), C-04 (T3), C-15 (T4), C-19 (T5, where the screen confirms it) and C-01 (T8) to be corrected in 4.1; C-18 (T7) first establish whether the calculation is wrong. Approval to correct is not a pass.
+
 ## A · Each rule of Version 1
 
 | Rule | What it asks | What the person gets today (code reading) | Class | Correction |
