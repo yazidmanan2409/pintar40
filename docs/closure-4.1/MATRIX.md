@@ -205,12 +205,12 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed | correct in 4.1 |
 | C-22 | A person with two roles may see their role and school cut off in the switcher. Looked in part (Z-UX): the school name is whole; the signed-in name is cut at 1280; the switcher shows the place, not a role title. **UNVERIFIED** until a person with two roles, in one school and in two, has been looked at: the owner’s acceptance has that condition. | S3a-09 | — | ~~exception proposed~~ ~~for the owner: placed «Later» by the approval~~ exception proposed | exception accepted «provided users can distinguish their roles and institutions» (to be seen on screen) |
 | C-50 | Possibly a refusal read out twice, and «Keluar» styled differently on a wide screen; neither was measured. **Not reproduced** (Z-UX) on three refusals; the original screen is unknown; «Keluar» on a wide screen is still unmeasured. | H1-02 | — | evidence missing | correct in 4.1 where the screen confirms it |
-| C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. **Seen** (Z-UX): the tour notice runs off the left edge at 1280; one held row says the sentence twice. The link landing is **not reproduced** at six widths. The tour sheet at 320 covers half the page and can be skipped: to be judged under the grammar. | H1-03 | — | evidence missing | correct in 4.1 where the screen confirms it |
+| C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. **Seen** (Z-UX): the tour notice runs off the left edge at 1280; one held row says the sentence twice. The link landing is **not reproduced** at six widths. The tour sheet at 320 covers half the page and can be skipped: to be judged under the grammar. The tour notice off the left edge is also ledger finding L-110, listed as closed. | H1-03 | — | evidence missing | correct in 4.1 where the screen confirms it |
 | C-52 | A person with two wrong fields is told one at a time, and no line says the typing was kept. | W-02 | — | omitted | accepted: one error at a time |
 | C-53 | A button that cannot say in advance whether it will work, or that is refused because things changed, gives no word about that. | W-05, W-06 | — | omitted | not yet decided: «verify compliance with existing refusal-message requirements» |
 | C-54 | A greyed date in a release move may give no reason. | W-08 | — | omitted, to confirm on screen | correct in 4.1 where the screen confirms it |
 | C-55 | English says «Educators’» where the retired word was replaced by school or teacher. Two strings. | F15 (2); L-24, which the owner moved to S4 | — | omitted until S4 is seen | correct in 4.1 |
-| C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». | F15 (3) | — | omitted | correct in 4.1 |
+| C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». The same retired word is also in the Studio’s correction preview (L-74). | F15 (3) | — | omitted | correct in 4.1 |
 | C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding | own unit, approved (professional learning, with PL-01): «preserve historical evidence and existing assessment governance» |
 | C-58 | ~~Held until the reviewer has read it.~~ The revocation confirmation says a new certificate can be issued; for that result it cannot. **Seen** (Z-UX): the table’s confirmation says it; the review card’s does not (C-71). | F18 row 2 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
 | C-59 | ~~Held until the reviewer has read it.~~ A Studio setting for working offline is saved and has no effect. (confirmed by reading) | F18 row 3 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
@@ -228,12 +228,67 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-71 | Revoking from the review card warns only that the certificate will be called revoked, not that it cannot be undone, as the table does. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | with the owner |
 | C-72 | On /mengajar at 1280 the running rows are run together («8Adibuka», «20272/6 mengumpulkanLihat murid»). **Seen** (Z-UX, in passing). | walk of 22 Dec | — | a fault | sweep finding: corrected if a genuine breach of the grammar |
 | C-73 | The class figure on recurring misunderstandings counts every saved answer: a choice the learner changed before finishing, a late answer kept but not counted, and a sitting ended as not counted. A learner who corrected themselves is still in it. **MATERIAL, FAIL by reading; not walked.** Seen by teachers in the class report and class figures. A database change. | reviewer’s item (`CLOSURE-B-FIGURES-READ.md`, `839c874bb`) | — | a fault | for the owner, on the database sheet |
+| C-74 | A receiving administrator’s transfer row shows «— →»: the sending school is named only while the request is new. (re-read) | L-38 | — | omitted, listed as closed | new: for the list |
+| C-75 | «Masuk sebagai» still cuts the signed-in name with «…» (also seen on 22 Dec). (re-read) | L-40 | — | omitted, listed as closed | new: for the list |
+| C-76 | One school year reads «2026/27» in one place and «2026/2027» in another. (re-read) | L-89 | — | omitted, listed as closed | new: for the list |
+| C-77 | On their own staff page (reached by its address) the last administrator is offered «Lepaskan» and told another administrator does it. (helper’s reading) | L-152 | — | omitted, listed as closed | new: for the list |
+| C-78 | A refused upload can be announced twice to a screen reader. (helper’s reading) | L-06 | — | omitted, listed as closed | new: for the list |
+| C-79 | «Every finished chapter» can be said while a finished chapter is uncounted or has no official result (the row 5b choice of AR-C may mean this). (re-read) | L-14 | — | omitted, listed as closed | new: for the list |
+| C-80 | The English activity log says «Section», «Grade», «Class created». (re-read) | L-20 | — | omitted, listed as closed | new: for the list |
+| C-81 | The teacher’s list numbers only open attempts; a handed-in or ended retake says «extra attempt» with no number. (re-read) | L-43 | — | omitted, listed as closed | new: for the list |
+| C-82 | A «not yet» result that does not certify still shows «Sudah kuat» cards beside it. (re-read) | L-59 | — | omitted, listed as closed | new: for the list |
+| C-83 | The locked-screen and device pages still have no side panel like the other sign-in pages. (helper’s reading) | L-115 | — | omitted, listed as closed | new: for the list |
+| C-84 | The integrity list shows a quick test’s stored title and time beside the school’s time. (helper’s reading) | L-121 | — | omitted, listed as closed | new: for the list |
+| C-85 | Assessment rules show the full form at a school with no package, with no link to make one. (helper’s reading) | L-132 | — | omitted, listed as closed | new: for the list |
+| C-86 | After a key correction the class page shows «Siap» for a release of a chapter the class already holds; Siapkan then refuses it. (re-read) | AR-E button 9 (B-02) | — | not built | new: for the list |
+| C-87 | Several plain forms still use the browser’s bubble instead of PINTAR’s own line. (re-read in four) | AR-F (B-04) | — | narrowed by a reviewer’s note; no owner decision found | new: for the list |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
-## The other 131 ledger findings: UNVERIFIED, not closed
+## The other 131 ledger findings, re-read (22 Dec)
 
-They were counted as closed because a test, walk record or pull request names them. Naming is not holding (L-145 showed it). Until each is shown to be held by a test or capture, or given its own row, **all 131 stand as UNVERIFIED in the counts.** The re-reading is in progress.
+~~All 131 stand as UNVERIFIED; re-reading in progress.~~ Two read-only helpers read the code for every row, then named the test or capture that **holds** each fixed one; Pete read each cited test’s assertions (not every test in full) and overturned eight. **Nothing was run or walked, and no fix was undone to see its test fail: «held» is a reading.**
+
+| Outcome | Count |
+|---|---|
+| Held by a test or capture | 64 |
+| Right by reading, nothing holds it: UNVERIFIED | 9 |
+| The product does not do it | 15 |
+| Cannot be told by reading: UNVERIFIED | 7 |
+| Not claimed closed (accepted exception, the last unit S4, placed in 4.5, ruled or withdrawn) | 36 |
+| **Total** | **131** |
+
+**Right by reading, nothing holds it**
+
+| Finding | Why nothing holds it |
+|---|---|
+| L-07 | the capture cited predates the build; look at «Laporkan masalah» at 320 |
+| L-39 | the test holds the shared row, not that the Konfigurasi menu keeps using it |
+| L-47 | the test holds the words and the formatter, not that the home passes them |
+| L-53 | the border is held, the «ID / EN» half is not |
+| L-130 | nothing asserts the shared form’s own setting that stops the browser’s bubble |
+| L-135 | the cited test says it does not check hard-coded words |
+| L-136 | as L-135 |
+| L-140 | as L-135 |
+| L-150 | as L-130 |
+
+**Cannot be told by reading: the look that would tell**
+
+| Finding | Look at |
+|---|---|
+| L-03 | long staff and learner page titles at 320 px |
+| L-08 | three empty states and the Studio package page |
+| L-11 | the integrity count with notes waiting in another department |
+| L-12 | a class page holding an untitled assignment |
+| L-52 | the step dots on a phone: their names are hidden by design in the style sheet |
+| L-111 | the leader grid’s footer at 1280 |
+| L-159 | tour step 5 at 320: whether text is under the pinned buttons |
+
+**The product does not do it:** C-74 to C-85 above (L-38, L-40, L-89, L-152, L-06, L-14, L-20, L-43, L-59, L-115, L-121, L-132); L-33 and L-74 are in C-56; L-110 is in C-51.
+
+**Held, with the holding test** (`selftest/<file>.test.ts:line`): L-01 h1-tautan:51 H1-L01; L-02 arb-masuk:237 L115-S01; L-04 h1-posisi:80 H1-L04; L-16 ara:132 ARA-A01; L-21 arc-kata:94 ARC-K01; L-23 arc-kata:94 ARC-K01; L-31 d2r:462 D2R-L01; L-37 z-ux:194 Z-K04-01; L-41 h1-keluar:32 H1-K03; L-42 capture 49201880 s4led-ledger 05; L-44 ara:117 ARA-A01; L-45 ard-menunggu-app:205 ARD-A04; L-46 arc-c3:188 ARC-C302; L-48 arc-kata:190 ARC-K02; L-50 h1-hasil:31 H1-L50; L-51 h1-posisi:106 H1-L51; L-54 arc-c2:82 ARC-C201; L-55 arc-c2:246 ARC-C204; L-56 arc-c3:174 ARC-C302; L-57 arc-c2:151 ARC-C202; L-58 ard-menunggu-app:213 ARD-A04; L-61 arc-kata:190 ARC-K02; L-63 arc-c4:194 ARC-C404; L-64 arc-c3:181 ARC-C302; L-66 ara:453 ARA-A01; L-67 ci1:149 CI1-S02; L-68 ara:48 ARA-K01; L-69 ard-menunggu-app:217 ARD-A04; L-70 ara:54 ARA-K01; L-71 e7-app:53 E7-A01; L-76 arb-masuk:105 L76-S01; L-77 m1-form:68 M1-F01; L-78 ci2:791 CI2-Z01; L-82 ara:43 ARA-K01; L-83 ard-menunggu-app:280 ARD-A07 (source); L-84 s1-terima:31 S1-A01; L-86 ara:87 ARA-A01; L-87 h1-posisi:57 H1-L87; L-90 s2a-struktur:32 S2A-S01; L-99 arb-l99:25 L99-S01; L-103 ara:149 ARA-A01; L-105 ci1b:205 CI1B-A01; L-106 ara:316 ARA-A01; L-108 ara:87 ARA-A01; L-109 ara:87 ARA-A01; L-112 arb:57 ARB-L112-S01; L-113 arb-masuk:293 L113-A01; L-114 arb:57 ARB-L112-S01 (source); L-116 arb-masuk:242 L116-S01; L-117 arb-masuk:176 L117-S01 (source); L-118 arc-c4:258 ARC-C407; L-119 arc-c4:227 ARC-C406; L-120 f1-bentuk:189 F1-B02; L-125 s1-hak:37 S1-R01; L-126 arb-l126:147 L126-D01; L-127 arb-l127:183 L127-D02; L-131 arb-l142-layar:142 L142-S04 (source); L-134 arb-l134-layar:36 L134-S01; L-142 arb-l142:129 L142-S01 (source); L-147 arb-masuk:69 L147-S01; L-151 arb-l151:158 L151-D03; L-154 arb-l155-layar:91 L155-S04 (source); L-155 arb-l155:157 L155-D02; L-160 arb-masuk:271 L160-S01 (source).
+
+One further thing seen on the way, not checked: the learner home’s «ready for the Mastery Check» list may not leave out a chapter already handed in or ended.
 
 ## Audit 79 findings with nothing showing they were closed
 
