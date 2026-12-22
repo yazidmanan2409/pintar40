@@ -1,5 +1,7 @@
 -- Undo of 20270203100000 (an answer is recorded with what it was chosen over). Run by hand, never by the migration
 -- runner, together with the app build that does not send p_dilihat and p_sendiri.
+-- ONLY UNDER THE CONDITIONS OF THE RELEASE: no assessment open and none able to start until database and app are both
+-- back (a platform maintenance window); database and app go back together or neither does.
 --
 -- record_answer is restored to its previous signature and body. session_answers is restored to its previous signature
 -- and KEEPS returning the counted row only: answers kept uncounted while the migration was live stay in the table as
