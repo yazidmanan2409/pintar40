@@ -1099,6 +1099,25 @@ Entered: what it asks of 4.1’s product. Its other rows are conditions for prod
 | RG-01 | Every refusal of an AI request is recorded with its reason (PR-24) | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md:59` | PRESENT as tests `L126-D01`, `L126-S01` (statement in `selftest/manifest.json`; body not read); the register still says «Not met» | UNVERIFIED |
 | RG-02 | No screen promises a response time: the two «Laporkan masalah» lines are softened (ruling 90) | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md:174-181` | PRESENT as test `D2R-L01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 
+### The AR-79 correction plan (all 355 lines)
+
+Its findings L-1 to L-160 are in `LEDGER-TABLE.md`. Entered here: what the plan adds beyond a finding. O-1 to O-3 are already C-10, S3b-07 to S3b-09 and C-11. Not entered: the order, unit cuts and acceptance routine (§2a, §2b, §4), and §3’s placements, which the ledger table carries.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| AR-01 | R-1: the chapter shown under «Langkah berikutnya» keeps only its title and one status line in the list below | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:39` | PRESENT as test `ARC-C302` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AR-02 | R-2: each running assessment is listed once on the teacher’s pages, its date labelled with «ditutup» | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:40, 139` | PRESENT for the label `src/lib/berjalan-tampil.ts:21`; «listed once» NOT ESTABLISHED | UNVERIFIED |
+| AR-03 | R-3: empty sections on the leader’s and Dekan’s pages are short; no figure, threshold or withheld reason moves | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:41, 183` | NOT ESTABLISHED: no test or before-and-after record found by that name | UNVERIFIED |
+| AR-04 | The learner’s top bar at 320 px is checked and no longer takes about a third of the screen | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:42, 190` | NOT ESTABLISHED: walker’s work on the final version | UNVERIFIED |
+| AR-05 | Under review, «Periksa keaslian» no longer says the certificate is still valid | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:63` | PRESENT `src/lib/hle.ts:5141` | UNVERIFIED |
+| AR-06 | After a recalculation the holder, the administrator and the public check agree; after a reissue «Lihat sertifikat» opens the new one | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:66-68` | PRESENT as tests `CI1-V01`, `CI1-V02`, `ARA-A01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AR-07 | Each of the two reading blocks is read with its own sitting, labelled with its source, and neither is computed from the other | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:111-116` | PRESENT as tests `ARC-C501`, `ARC-C503`, `ARC-C504`, `ARC-C505` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| AR-08 | Retired words are held out of the product by a test over every string | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:127-130` | PRESENT as test `ARC-K01` over `selftest/kata-terlarang.json` (statement in `selftest/manifest.json`; body not read); its plant not read | UNVERIFIED |
+| AR-09 | The note on a recalculated result claims no number of corrected questions | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:131` | PRESENT `src/lib/hle.ts:4700` | UNVERIFIED |
+| AR-10 | The plan’s journey checks, one per cause (after the lock, a closed account, the reviewed sitting, waiting requests, the nine buttons), hold on the final version | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:87-90, 121-125, 137-139, 157-159` | NOT ESTABLISHED: owed on the final version | UNVERIFIED |
+| AR-11 | Every form field left empty or out of range gets PINTAR’s own announced line, which survives a scroll | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:165` | NOT ESTABLISHED app-wide; four of its approved lines are not in the product (W-01 to W-06 list) | UNVERIFIED |
+| AR-12 | Each changed screen passes a screen reader, with captures at 320, 390 and 1280 | `docs/post-4.1/AUDIT-79-AR79-PLAN.md:187-191` | NOT ESTABLISHED: a screen-reader pass on the final version is owed | UNVERIFIED |
+
 ### Two approved designs that were built from (A3 recovery, C3w-1 drafting)
 
 Rows for what they promise and no row above carried. AI drafting is not active (a local stub; every school reads «belum tersedia»): the CD rows bear on the step before any real provider.
@@ -1183,7 +1202,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/batches/c3w-1-RESUME.md` | 4 | «not a requirement source» | — | a record |
 | `docs/completion-4.1/batches/c3w-1-layar/CATATAN.txt` | — | «not a requirement source» | — | a record |
 | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | Pete | 22 Dec | ~~in part; December decisions traced by a helper~~ 23 rows, PoR-01 to PoR-23 |
-| `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | — | — | in part; criteria traced by a helper |
+| `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | Pete | 22 Dec | 12 rows, AR-01 to AR-12; its findings are in `LEDGER-TABLE.md` |
 | `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | Pete | 22 Dec | ~~in part; findings traced by helpers~~ read in full; every id has a line in `LEDGER-TABLE.md` (170), which the checker compares with the ledger. Where a line stands rests on the re-reading’s lists, not on a new look |
 | `docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236` | 131 | Pete | 22 Dec | read in full; the comparison itself is the words owner’s, not repeated |
 | Unit specifications S2a, S2b, S3a, S3b, S4, D2, H1, W1, K1 | — | — | — | in part |
