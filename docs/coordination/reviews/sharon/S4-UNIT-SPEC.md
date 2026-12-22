@@ -6,7 +6,9 @@ Independence: I wrote this, so my later read of the build is not an independent 
 
 Code readings here are readings, not walks.
 
-**Accepted by the Chief Architect, 22 Dec 04:57Z, all three strikes included.** Added after: section E2.
+**Accepted by the Chief Architect, 22 Dec 04:57Z, all three strikes included.** Added after: sections E2 and G.
+
+**CLOSED 22 Dec 06:10Z, for Second Eye's challenge.** What is built: rows A (with A2 to A4), B, C, E2 (the two confirmed forms and L-88b), F only if style only, and G. E is a record. Struck: D. Where a later paragraph in a part says otherwise than an earlier one, the later governs. Nothing is added without the owner.
 
 ## What I would strike
 
@@ -110,13 +112,13 @@ Verbatim: «Approved: the 12 fixes plus the error-page sentence go into S4. Appl
 
 #### G · rows (Daisy's table, 05:45Z)
 
-**Words of record:** `docs/coordination/ux/completion-4.1/ARG-SISA-KATA.md` with `alat/args-harapan.json` (90 keys) and `alat/args-sd-harapan.json` (2 primary-school rows), `lane-daisy-k1-prep` @ ~~`8a780d1c0`~~ `f78f62730` (only change: the two waiting keys are marked, so **88 keys to build**). Applied key by key, never by search and replace. Page, audience and reason per key, and every key left unchanged with its reason, are in that file: acceptance (a) is met by it.
+**Words of record:** `docs/coordination/ux/completion-4.1/ARG-SISA-KATA.md` with `alat/args-harapan.json` (90 keys) and `alat/args-sd-harapan.json` (2 primary-school rows), `lane-daisy-k1-prep` @ ~~`8a780d1c0`~~ ~~`f78f62730` (only change: the two waiting keys are marked, so **88 keys to build**)~~ **`e9934ae7c`, final: 90 keys and 2 primary-school rows, none waits**. Applied key by key, never by search and replace. Page, audience and reason per key, and every key left unchanged with its reason, are in that file: acceptance (a) is met by it.
 
-Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ 88 differ (red) and the two waiting keys hold today's words, no placeholder is lost or added. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
+Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ ~~88 differ (red) and the two waiting keys hold today's words~~ all 90 differ (red, checked again on `e9934ae7c`), no placeholder is lost or added. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
 
 | Row | Pages | Audience | Keys | Red on the old code, beyond the expected-words check |
 |---|---|---|---|---|
-| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | ~~30~~ 28 | a 320 px look at the grid's first column and the headings (Z-UX), on the pre-freeze walk (ruled 05:48Z) |
+| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | ~~30~~ ~~28~~ 30 | a 320 px look at the grid's first column and the headings (Z-UX), on the pre-freeze walk (ruled 05:48Z) |
 | L-18 the unit with the pass mark | `/konfigurasi`, `/mengajar` refusals, `/belajar/[tugas]` not-ready lines | admin, teacher («materi»); learner («bab») | 11 | — |
 | L-19, L-24, L-25 names of modes, school, teacher | `/pimpinan`, report templates, tour menu, feedback, `/akun` refusal | staff; learner for L-25 | 2, 14, 1 | — |
 | L-22 a sitting is not a «sesi» | sitting controls, correction refusals, assessment start | teacher, admin, Studio staff, learner | 26 | «sesi» stays for sign-ins |
@@ -130,7 +132,7 @@ Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ 88 dif
 2. ~~`metrik.kompetensi.arti`, `laporan.sekolah.semua_cukup` and `…_sebagian` come **out** and stay as they are: PINTAR records no institution type, so no page can choose between the two terms.~~ **Reversed (the Chief Architect, 22 Dec 06:03Z):** the three go back in, as Daisy first wrote them: every reader today is a school, and the ruling gives schools «tujuan pembelajaran». `metrik.kompetensi.label` «Capaian kompetensi» stays, so the measure keeps «Kompetensi». They were in the approved twelve, so nothing is added to S4.
 3. **Acceptance:** no calculation, metric id, threshold or query changes. Part G's diff touches words, L-34's line and tests only.
 4. `konfigurasi/page.tsx:1087` stays out, after 4.1.
-The words of record move to Daisy's revised table; its sha closes this part.
+The words of record move to Daisy's revised table; its sha closes this part. **Done: `e9934ae7c`.** `mengajar.bukti.bagian` is «Capaian Pembelajaran» / «Learning Outcomes»; `B5C-BUKTI-K01` is restated with its comment and its `selftest/manifest.json` description.
 
 **Two things that are not yet in S4, for the Chief Architect:**
 1. ~~**`mengajar.bukti.bagian` and `tindakan.lihat_topik`** change a frozen term (D-068, D-157(a); UX-41 recorded open) and `B5C-BUKTI-K01` asserts it. Built only once the owner confirms that the 22 Dec approval answers UX-41; otherwise both keys and that test stay.~~ **Ruled (the Chief Architect, 22 Dec 05:48Z):** both keys **wait** until the owner brings Dr Gladys's answer. With none by the freeze, they stay and the closure record lists them as open with Dr Gladys; S4 does not wait. `audit/journey.mjs:2444` and `B5C-BUKTI-K01` change only together with them.

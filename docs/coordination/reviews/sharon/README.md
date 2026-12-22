@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | S4 specification closed on Daisy's final words | **SPEC closed**, for Second Eye's challenge | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec part G (Daisy's words for the twelve rows and the error page) | **SPEC amended**; two items await the Chief Architect and the owner | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | Ledger reconciliation @ 9f6805e3 and D1 row @ 29b54a70; finding L-85 | **Confidentiality PASS**; L-85 **ruled: not in 4.1** | [LEDGER-RECON-PUSH-OK.md](LEDGER-RECON-PUSH-OK.md) |
 | 2026-12-22 | Ledger reconciliation (Pete): publish the D1 row and closure table | **OK with conditions**, on his summary; read after the push | [LEDGER-RECON-PUSH-OK.md](LEDGER-RECON-PUSH-OK.md) |
