@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
+import { letakSamping } from "./letak";
 
 /**
  * THE ONE TIP THE TOUR OWNS — shown once, after the tour closes, anchored to
@@ -51,22 +52,7 @@ export default function TipSetelahTutup({
         setKotak(null);
         return;
       }
-      const r = el.getBoundingClientRect();
-      // A control kept in a closed menu has no box to stand beside: the card waits at the right, under the header.
-      if (r.width === 0) {
-        setKotak({ right: 8 });
-        return;
-      }
-      // DC-44: «Bantuan» stands top right for a pupil and at the foot of the left column for staff. The card opens from
-      // the edges the control is nearest, towards the middle, so it lies wholly inside the window wherever that is.
-      const kiri = r.left + r.width / 2 < window.innerWidth / 2;
-      const samping = Math.max(8, kiri ? r.left : window.innerWidth - r.right);
-      const atas = r.top + r.height / 2 <= window.innerHeight / 2;
-      setKotak({
-        ...(kiri ? { left: samping } : { right: samping }),
-        ...(atas ? { top: r.bottom + 8 } : { top: "auto", bottom: window.innerHeight - r.top + 8 }),
-        maxWidth: `calc(100% - ${samping + 8}px)`,
-      });
+      setKotak(letakSamping(el.getBoundingClientRect(), window.innerWidth, window.innerHeight).kotak);
     }
     ukur();
     window.addEventListener("resize", ukur);
