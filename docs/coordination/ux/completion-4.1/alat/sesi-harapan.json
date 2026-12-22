@@ -1,29 +1,25 @@
 {
- "sumber": "SESI-BERAKHIR-KATA.md (Daisy, 22 Dec 2026, main b6a7f2a90).",
+ "sumber": "SESI-BERAKHIR-KATA.md (Daisy, 22 Dec 2026, to SESSION-ENDED-UNIT-SPEC 4f9a8b5b9).",
  "kunci": {
   "pengerjaan.berakhir.judul": [
    "Sesi di perangkat ini sudah berakhir.",
    "Your session on this device has ended."
   ],
-  "pengerjaan.berakhir.kosong": [
-   "Tidak ada jawaban yang menunggu dikirim.",
-   "No answers are waiting to be sent."
-  ],
   "pengerjaan.berakhir.belum": [
    "{n} jawaban belum sampai ke PINTAR.",
    "Answers that have not reached PINTAR yet: {n}."
+  ],
+  "pengerjaan.berakhir.tak_disimpan": [
+   "{m} pilihan jawaban belum disimpan dan tidak tercatat.",
+   "Choices made but not saved, and not recorded: {m}."
   ],
   "pengerjaan.berakhir.masuk": [
    "Masuk lagi di perangkat ini.",
    "Sign in again on this device."
   ],
   "pengerjaan.berakhir.izin": [
-   "Untuk melanjutkan Uji Penguasaan ini, guru Anda perlu mengizinkannya.",
-   "To continue this Mastery Check, your teacher needs to allow it."
-  ],
-  "pengerjaan.berakhir.izin_peserta": [
-   "Untuk melanjutkan Uji Penguasaan ini, fasilitator Anda perlu mengizinkannya.",
-   "To continue this Mastery Check, your facilitator needs to allow it."
+   "Untuk melanjutkan Uji Penguasaan ini, Anda memerlukan izin.",
+   "To continue this Mastery Check, you need permission."
   ],
   "pengerjaan.berakhir.tombol": [
    "Masuk lagi",
