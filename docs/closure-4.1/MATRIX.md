@@ -98,6 +98,28 @@ Spec: `docs/coordination/reviews/sharon/S4-UNIT-SPEC.md` (branch `claude/graciou
 
 The list is closed: anything this matrix finds reaches S4 only through the owner.
 
-## Units not yet reconciled
+## The other units (scope from the 14 Dec approval, the 9 Dec restructure and the design approval)
 
-P1, W1, F1, H1, K1, M1, S1, CI-T3, L1, S2a, L2, the guard unit, D1, D2, unit 19, and the corrections added since.
+First pass: the unit's approved scope against its tests and merge record. The audit findings each unit carried are traced row by row in the next section.
+
+| Unit | Approved scope | Evidence found | Status | Finding |
+|---|---|---|---|---|
+| P1 | Learner answers readable only by those entitled, with the role matrix | P1-D01 to D05 | UNVERIFIED | the review's owner residual belongs to section D (Sharon) |
+| W1 | One fill helper with its static ban; the lookup check and the fixed Konfigurasi text; a whole-table words check | ARC-K01, W1 tests; PR #82 | UNVERIFIED | — |
+| F1 | Eight randomisation proofs; the shared form-error line with one form | RAND-F1 to F4C, RAND-GOLD, POS, SEED; F1-B01 to B05 | UNVERIFIED | a release step (run RAND-GOLD before a database major upgrade) is in the readiness register |
+| H1 | Shared layout parts; pill classes once; every colour has a text twin | H1 walk `f81e98c3`, H1-PILL-TEKS | UNVERIFIED | ten layout findings «did not reproduce» (see below) |
+| K1 | «kamu» for primary-school learners with its guard; «gurumu» | K1 guard and words records | UNVERIFIED | — |
+| M1 | Sign-in and recovery screens, L-76 and L-78 words | M1-F01 to F04; PR #89 | UNVERIFIED | — |
+| S1 | Studio | S1 tests; PR #93 | UNVERIFIED | — |
+| CI-T3 | The mail sink pulled from the pinned mirror | PR #95 | UNVERIFIED | — |
+| L1 | No log carries the database or sign-in service message | app-wide static test; PR #94 | UNVERIFIED | — |
+| S2a | Konfigurasi: refusal at the form, typed text kept, page in the reader's language | S2A tests; PR #105 | UNVERIFIED | the transfer request does not restore its typed reason (a named limit in the knowledge base): narrowed, no owner decision found |
+| L2 | The engine's thrown database message closed | PR #107; L1-N01 allow-list empty | UNVERIFIED | — |
+| Guard unit | Test floors, strict CI, static preflight, identifier and log rules | PR #109 | UNVERIFIED | two runners are not in CI; the workflow request to the owner is open |
+| D1 | Tokens listed once, row link, section, guarantee harness, annotation scan | PR #116; D1B, D1P | UNVERIFIED | — |
+| D2 | One decision card with three kinds; the admin's waiting rows; the grid and report words for the one phrase | PR #120; D2-U01 to U07 | UNVERIFIED | **omitted**: the class report's held sentence was not changed to the one phrase (see S3a-05) |
+| Unit 19 | Who may start a sitting, refused by the database | U19-K00 to K04; PR #127 | UNVERIFIED | — |
+
+## Still to reconcile
+
+The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), the owner rulings (A04), and the audit findings (A05).
