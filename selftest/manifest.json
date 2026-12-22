@@ -9840,6 +9840,11 @@
       "proves": "AR-79 guard unit Part C (Sharon's conditions G1-G4), selftest/guard-unit.test.ts reads selftest/floor.ts, selftest/run.ts and scripts/dev/selftest-db.mjs and runs the pure checks: in strict mode (every CI run) a test lost by turning into a skip is a problem of the floor check itself; main's floor missing or unreadable is a problem under CI or --strict and a printed line otherwise; selftest:db counts the rows that are not ok and exits non-zero on one (a plant that removes the call is red); the output of selftest:db and of npm run floor say which floors CI enforces and which only a local run does"
     },
     {
+      "id": "GU-T09",
+      "runner": "static",
+      "proves": "the owner's workflow change (required tests by name), selftest/guard-unit.test.ts reads .github/workflows/ci.yml, .github/workflows/audit-journeys.yml and selftest/floor.json and executes scripts/dev/nama-wajib.mjs and the floor's fall rule: each red-case step and each journey check is required by name, the jobs run that check after their runs, and one skipped, removed, swapped for another or never run is refused and named"
+    },
+    {
       "id": "L2-M01",
       "runner": "static",
       "proves": "AR-79 L2 (Sharon's spec 9ccc560d), selftest/l2-pesan.test.ts executes the engine's call() (through myAssignments) on a stub client: a database error carrying a canary in its message, details and hint comes out as «my_learning_assignments failed» with its code intact and its «Key (col)=(value)» detail dropped to null, while a closed token and a number arrive; a plant that returns the details raw is red; PINTAR_DIHENTIKAN and PINTAR_PEMELIHARAAN under PT503 arrive and route as EMERGENCY and PLANNED, a message containing PASSED_IN_FORCE arrives as exactly that; reads the source of every file under src: no file but pemeliharaan-kontrak.ts reads a contract token out of a message; two plants (a regex in a new file, a comparison in a new file) are red"

@@ -400,6 +400,7 @@ jobs:
           esac
           done
       - name: Static contract must go red for the right reason
+        id: red-static-permissive-policy
         if: ${{ !cancelled() && contains(matrix.cases, ' static-permissive-policy ') }}
         run: |
           set +e
@@ -417,6 +418,7 @@ jobs:
       # failing -- a derived check that has never rejected anything is the same
       # unverified guarantee the lists were.
       - name: The FABLE-06 derived checks must each catch their own defect
+        id: red-static-fable06-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' static-fable06-gates ') }}
         run: |
           set -e
@@ -486,6 +488,7 @@ jobs:
           grep -F 'the intake offers a hidden node: ["SD · Reguler","SMA · Reguler"]' r7.txt
           git checkout -- src/lib/struktur-kontrak.ts
       - name: The INV-20 lint must catch a planted raw-evidence read
+        id: red-static-raw-evidence-read
         if: ${{ !cancelled() && contains(matrix.cases, ' static-raw-evidence-read ') }}
         run: |
           set +e
@@ -501,6 +504,7 @@ jobs:
       # knows works, so this plants a route that scores a session without
       # going through the engine and requires F03-S01 to catch it by name.
       - name: The INV-26 check must catch a second engine
+        id: red-static-duplicate-engine
         if: ${{ !cancelled() && contains(matrix.cases, ' static-duplicate-engine ') }}
         run: |
           set +e
@@ -515,6 +519,7 @@ jobs:
       # A second page that also verifies is the defect the invariant names, and
       # a check that has never been watched fail is a check nobody knows works.
       - name: The INV-38 check must catch a second verification route
+        id: red-static-second-verification-route
         if: ${{ !cancelled() && contains(matrix.cases, ' static-second-verification-route ') }}
         run: |
           set +e
@@ -530,6 +535,7 @@ jobs:
         id: stack
         uses: ./.github/actions/local-stack
       - name: DB contract must go red on F01-T13 (schema lint)
+        id: red-db-table-without-rls
         if: ${{ !cancelled() && contains(matrix.cases, ' db-table-without-rls ') }}
         env:
           DB_URL: ${{ steps.stack.outputs.db-url }}
@@ -548,6 +554,7 @@ jobs:
         id: gates
         uses: ./.github/actions/local-stack
       - name: Each planted FABLE-04 defect must turn its own gate red
+        id: red-db-fable04-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-fable04-gates ') }}
         env:
           DB_URL: ${{ steps.gates.outputs.db-url }}
@@ -648,6 +655,7 @@ jobs:
         id: gates05
         uses: ./.github/actions/local-stack
       - name: Each planted FABLE-05 defect must turn its own gate red
+        id: red-db-fable05-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-fable05-gates ') }}
         env:
           DB_URL: ${{ steps.gates05.outputs.db-url }}
@@ -774,6 +782,7 @@ jobs:
         id: gatesT1
         uses: ./.github/actions/local-stack
       - name: Each planted ADR-0018 defect must turn its own gate red
+        id: red-db-task1-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-task1-gates ') }}
         env:
           DB_URL: ${{ steps.gatesT1.outputs.db-url }}
@@ -863,6 +872,7 @@ jobs:
         id: gatesT2
         uses: ./.github/actions/local-stack
       - name: Each planted ADR-0020 defect must turn its own gate red
+        id: red-db-task2-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-task2-gates ') }}
         env:
           DB_URL: ${{ steps.gatesT2.outputs.db-url }}
@@ -952,6 +962,7 @@ jobs:
         id: gatesF06
         uses: ./.github/actions/local-stack
       - name: Each planted FABLE-06 defect must turn its own gate red
+        id: red-db-fable06-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-fable06-gates ') }}
         env:
           DB_URL: ${{ steps.gatesF06.outputs.db-url }}
@@ -1246,6 +1257,7 @@ jobs:
         id: gatesTour
         uses: ./.github/actions/local-stack
       - name: Each planted tour defect must turn its own gate red
+        id: red-db-tour-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-tour-gates ') }}
         env:
           DB_URL: ${{ steps.gatesTour.outputs.db-url }}
@@ -1446,6 +1458,7 @@ jobs:
         id: gatesWp1
         uses: ./.github/actions/local-stack
       - name: Each planted boundary defect must turn F06-P10 red for its own reason
+        id: red-db-wp1-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-wp1-gates ') }}
         env:
           DB_URL: ${{ steps.gatesWp1.outputs.db-url }}
@@ -1804,6 +1817,7 @@ jobs:
         id: gatesWp7
         uses: ./.github/actions/local-stack
       - name: Each planted anonymity defect must turn its own F07 test red
+        id: red-db-wp7-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-wp7-gates ') }}
         env:
           DB_URL: ${{ steps.gatesWp7.outputs.db-url }}
@@ -1821,6 +1835,7 @@ jobs:
         id: gatesWp8
         uses: ./.github/actions/local-stack
       - name: Each planted WP8 defect must turn its own F08 test red
+        id: red-db-wp8-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-wp8-gates ') }}
         env:
           DB_URL: ${{ steps.gatesWp8.outputs.db-url }}
@@ -1834,6 +1849,7 @@ jobs:
         id: gatesR1
         uses: ./.github/actions/local-stack
       - name: Each planted systemic-repair defect must turn its own F09 test red
+        id: red-db-r1-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-r1-gates ') }}
         env:
           DB_URL: ${{ steps.gatesR1.outputs.db-url }}
@@ -1843,6 +1859,7 @@ jobs:
       # fresh-connection test F09-C01: green before, red with the defect
       # restored (for the declared reason), green again after restoration.
       - name: NEW-1 restored must turn the fresh-connection test F09-C01 red
+        id: red-db-r1-gates-2
         if: ${{ !cancelled() && contains(matrix.cases, ' db-r1-gates ') }}
         env:
           SUPABASE_DB_URL: ${{ steps.gatesR1.outputs.db-url }}
@@ -1868,6 +1885,7 @@ jobs:
         id: gatesBob01
         uses: ./.github/actions/local-stack
       - name: Each planted school-structure defect must turn its own F10 test red
+        id: red-db-bob01-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob01-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob01.outputs.db-url }}
@@ -1877,6 +1895,7 @@ jobs:
       # F10-C01: green before, red with the stale-row defect (for the declared
       # reason), green again after restoration.
       - name: The stale-row defect must turn the race test F10-C01 red
+        id: red-db-bob01-gates-2
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob01-gates ') }}
         env:
           SUPABASE_DB_URL: ${{ steps.gatesBob01.outputs.db-url }}
@@ -1902,6 +1921,7 @@ jobs:
         id: gatesBob02
         uses: ./.github/actions/local-stack
       - name: Each planted lesson-package defect must turn its own F11 test red
+        id: red-db-bob02-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob02-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob02.outputs.db-url }}
@@ -1915,6 +1935,7 @@ jobs:
         id: gatesBob03
         uses: ./.github/actions/local-stack
       - name: Each planted release-path defect must turn its own F12 test red
+        id: red-db-bob03-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob03-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob03.outputs.db-url }}
@@ -1928,6 +1949,7 @@ jobs:
         id: gatesBob04
         uses: ./.github/actions/local-stack
       - name: Each planted learning-cycle defect must turn its own F13 test red
+        id: red-db-bob04-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob04-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob04.outputs.db-url }}
@@ -1941,6 +1963,7 @@ jobs:
         id: gatesBob06
         uses: ./.github/actions/local-stack
       - name: Each planted standard-report defect must turn its own F14 test red
+        id: red-db-bob06-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob06-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob06.outputs.db-url }}
@@ -1955,6 +1978,7 @@ jobs:
         id: gatesBob12
         uses: ./.github/actions/local-stack
       - name: Each planted card-cooldown defect must turn its own F15 test red
+        id: red-db-bob12-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob12-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob12.outputs.db-url }}
@@ -1971,6 +1995,7 @@ jobs:
         id: gatesBob24
         uses: ./.github/actions/local-stack
       - name: Each planted identity-foundation defect must turn its own F16 test red
+        id: red-db-bob24-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob24-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob24.outputs.db-url }}
@@ -1985,6 +2010,7 @@ jobs:
         id: gatesBob35
         uses: ./.github/actions/local-stack
       - name: Each planted session-provenance defect must turn its own F05 test red
+        id: red-db-bob35-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob35-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob35.outputs.db-url }}
@@ -1994,6 +2020,7 @@ jobs:
         id: gatesBob36
         uses: ./.github/actions/local-stack
       - name: Each planted Uji Cepat rule defect must turn its own F04 test red
+        id: red-db-bob36-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob36-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob36.outputs.db-url }}
@@ -2005,6 +2032,7 @@ jobs:
         id: gatesBob39
         uses: ./.github/actions/local-stack
       - name: The planted integrity-referral defect must turn F06-P22 red
+        id: red-db-bob39-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob39-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob39.outputs.db-url }}
@@ -2016,6 +2044,7 @@ jobs:
         id: gatesBob37
         uses: ./.github/actions/local-stack
       - name: Each planted per-topic mastery defect must turn F06-P23 red
+        id: red-db-bob37-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob37-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob37.outputs.db-url }}
@@ -2027,6 +2056,7 @@ jobs:
         id: gatesL1f4
         uses: ./.github/actions/local-stack
       - name: Each planted registry defect must turn L1F4-E01 red
+        id: red-db-l1f4-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-l1f4-gates ') }}
         env:
           DB_URL: ${{ steps.gatesL1f4.outputs.db-url }}
@@ -2038,6 +2068,7 @@ jobs:
         id: gatesB2
         uses: ./.github/actions/local-stack
       - name: Each planted content-rule defect must turn B2-D01 red
+        id: red-db-b2-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-b2-gates ') }}
         env:
           DB_URL: ${{ steps.gatesB2.outputs.db-url }}
@@ -2049,6 +2080,7 @@ jobs:
         id: gatesL1f2
         uses: ./.github/actions/local-stack
       - name: Each planted permit defect must turn L1R2-S01 red
+        id: red-db-l1f2-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-l1f2-gates ') }}
         env:
           DB_URL: ${{ steps.gatesL1f2.outputs.db-url }}
@@ -2060,6 +2092,7 @@ jobs:
         id: gatesL1f4t
         uses: ./.github/actions/local-stack
       - name: Each planted closure defect must turn L1F4-K09, K10 or K11 red
+        id: red-db-l1f4-tutup-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-l1f4-tutup-gates ') }}
         env:
           DB_URL: ${{ steps.gatesL1f4t.outputs.db-url }}
@@ -2071,6 +2104,7 @@ jobs:
         id: gatesBob25
         uses: ./.github/actions/local-stack
       - name: Each planted send-log or limit defect must turn its own F17 test red
+        id: red-db-bob25-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob25-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob25.outputs.db-url }}
@@ -2080,6 +2114,7 @@ jobs:
         id: gatesBob26
         uses: ./.github/actions/local-stack
       - name: Each planted activation defect must turn its own F18 test red
+        id: red-db-bob26-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob26-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob26.outputs.db-url }}
@@ -2091,6 +2126,7 @@ jobs:
         id: gatesBob50
         uses: ./.github/actions/local-stack
       - name: Each planted Uji Cepat certificate defect must turn its own F19 test red
+        id: red-db-bob50-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-bob50-gates ') }}
         env:
           DB_URL: ${{ steps.gatesBob50.outputs.db-url }}
@@ -2102,6 +2138,7 @@ jobs:
         id: gatesD2r
         uses: ./.github/actions/local-stack
       - name: Each planted D2-R defect must turn its own D2R test red
+        id: red-db-d2r-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-d2r-gates ') }}
         env:
           DB_URL: ${{ steps.gatesD2r.outputs.db-url }}
@@ -2113,10 +2150,19 @@ jobs:
         id: gatesZr1
         uses: ./.github/actions/local-stack
       - name: The planted R-1 defect must turn its own R1 test red
+        id: red-db-zr1-gates
         if: ${{ !cancelled() && contains(matrix.cases, ' db-zr1-gates ') }}
         env:
           DB_URL: ${{ steps.gatesZr1.outputs.db-url }}
         run: node scripts/dev/plants.mjs run --gate=db-zr1-gates
+
+      # the required red cases BY NAME (selftest/floor.json): each step of each case of this group ran and succeeded
+      - name: Every required red case of this group ran and succeeded
+        if: ${{ !cancelled() }}
+        env:
+          CASES: ${{ matrix.cases }}
+          STEPS: ${{ toJSON(steps) }}
+        run: node scripts/dev/nama-wajib.mjs redcase
 
   baseline-parity:
     name: baseline · frozen documents are what they say they are

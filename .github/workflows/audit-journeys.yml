@@ -265,6 +265,11 @@ jobs:
           APP_DIR: ${{ github.workspace }}/app
           OUT_DIR: ${{ github.workspace }}/audit-out/b8-jalan
         run: node b8-jalan.mjs
+      # the required steps of this job BY NAME (selftest/floor.json): each ran and passed; a walk skipped or a step gone is red
+      - name: Every required journey step of job A ran and passed
+        if: ${{ !cancelled() }}
+        working-directory: harness
+        run: node scripts/dev/nama-wajib.mjs jalan A "$GITHUB_WORKSPACE/audit-out"
       - name: Server log (errors only)
         if: always()
         run: grep -iE 'error|exception|fail' "$RUNNER_TEMP/app.log" | grep -v 'evaluation_state' | head -80 || true
@@ -384,6 +389,11 @@ jobs:
           APP_DIR: ${{ github.workspace }}/app
           OUT_DIR: ${{ github.workspace }}/audit-out/journey
         run: node journey.mjs
+      # the required steps of this job BY NAME (selftest/floor.json): each ran and passed; a walk skipped or a step gone is red
+      - name: Every required journey step of job B ran and passed
+        if: ${{ !cancelled() }}
+        working-directory: harness
+        run: node scripts/dev/nama-wajib.mjs jalan B "$GITHUB_WORKSPACE/audit-out"
       - name: Server log (errors only)
         if: always()
         run: grep -iE 'error|exception|fail' "$RUNNER_TEMP/app.log" | grep -v 'evaluation_state' | head -80 || true

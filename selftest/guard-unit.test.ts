@@ -19,6 +19,9 @@
  *           run (the check is wired: a plant that removes the call is red); the pure check fails with the runner, the floor and the count when a runner runs fewer tests (a test removed from file and manifest together),
  *           runs zero tests, has a floor of zero, or has a stale floor; and a floor that FELL against the previous committed one needs one reasoned removal per lost test. The failure message is asserted, not only the exit.
  *
+ *   GU-T09  (the owner's workflow change, 22 Dec) the red cases of ci.yml and the journey steps of audit-journeys.yml are required BY NAME (floor.json «names», npm run floor): each job runs
+ *           scripts/dev/nama-wajib.mjs; a required one skipped, gone, swapped for another or never run is red and named.
+ *
  *   GU-L01  (Part E) selftest/ikatan.ts, by binding (TypeScript compiler API): a log call that passes a bound error whole or as text is red whatever the name: a catch clause bound as `ex` and as `exception` logged whole,
  *           an `error` destructured and renamed on the way, the error interpolated into a template literal, String(e), `e + ""`, JSON.stringify(e), e.toString(), inside an array, a spread, an object literal
  *           (shorthand or not), a promise `.catch((x) => log(x))`, a `.catch(console.error)`, the `.reason` of a rejected allSettled result; the failure message names the file, the line and the call. Controls that stay
@@ -419,6 +422,80 @@ export const guardUnitTests: SelfTest[] = [
       c.expect(dalamPohon.length === 0, `the tree holds ${dalamPohon.length} platform identifier(s): ${dalamPohon.slice(0, 3).map((t) => t.path).join(", ")}`);
       c.expect(kena("selftest/guard-unit.test.ts", readFileSync(join(repoRoot, "selftest/guard-unit.test.ts"), "utf8")).length === 0, "this test file itself carries an identifier");
       return c.verdict(`runs scripts/guard/sensitive-scan.mjs on planted text: for each of the six prefixes (${AWALAN.join(", ")}) an identifier in plain text, a code block, a table cell, JSON, a comment and quotes or brackets is refused; a tail of twenty is refused, nineteen is not; a prefix at the end of a longer name, a tail that begins with a letter, a snake_case word tail, a short tail, a UUID, a bare hash and a digits-only run id stay clean; a line break at the underscore is not caught (a known limit); the tree scan finds none and this file passes the rule`);
+    },
+  },
+  {
+    id: "GU-T09",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      type Alur = { jobs: Record<string, { strategy: { matrix: { include: Array<{ group: string; cases: string }> } }; steps: Array<{ id?: string; name?: string; if?: string; run?: string; env?: Record<string, string>; "working-directory"?: string }> }> };
+      const m = (await import(pathToFileURL(join(repoRoot, "scripts/dev/nama-wajib.mjs")).href)) as {
+        namaRedcase: (w: Alur) => { nama: string[]; tanpaId: string[] }; skripJalan: (w: Alur) => Record<string, string[]>;
+        periksaRedcase: (wajib: string[], kasus: string, steps: Record<string, { conclusion: string }>) => string[];
+        periksaJalan: (wajib: Record<string, string[]>, hasil: Record<string, unknown>) => string[] };
+      const yaml = (await import("node:module")).createRequire(join(repoRoot, "package.json"))("js-yaml") as { load: (t: string) => Alur };
+      const alur = (n: string) => yaml.load(readFileSync(join(repoRoot, ".github/workflows", n), "utf8"));
+      const ci = alur("ci.yml"), aj = alur("audit-journeys.yml");
+      const f = bacaFloor(repoRoot);
+      const nama = f.names;
+      if (!nama) { c.expect(false, "selftest/floor.json has no required names: run npm run floor"); return c.verdict(""); }
+      const beda = (a: string[], b: string[]) => a.filter((x) => !b.includes(x));
+
+      // the record equals what the workflows declare
+      const red = m.namaRedcase(ci);
+      c.expect(red.tanpaId.length === 0, `red case(s) that cannot be required by name: ${red.tanpaId.join("; ")}`);
+      c.expect(beda(red.nama, nama.redcase).length === 0 && beda(nama.redcase, red.nama).length === 0,
+        `the required red cases differ from ci.yml: only in ci.yml ${beda(red.nama, nama.redcase).join(", ") || "none"}; only on record ${beda(nama.redcase, red.nama).join(", ") || "none"}: run npm run floor`);
+      const skrip = m.skripJalan(aj);
+      for (const job of ["A", "B"]) {
+        const ada = Object.keys(nama.jalan[job] ?? {});
+        c.expect(skrip[job]!.length > 0 && beda(skrip[job]!, ada).length === 0 && beda(ada, skrip[job]!).length === 0,
+          `job ${job}'s journey scripts differ from the record: workflow ${skrip[job]!.join(", ")}; record ${ada.join(", ")}`);
+        for (const [s, l] of Object.entries(nama.jalan[job] ?? {})) c.expect(l.length > 0, `journey «${s}» has no required step on record`);
+      }
+
+      // each job ends with its check, which runs even after a failed step
+      const akhir = (w: Alur, job: string) => w.jobs[job]!.steps.at(-1)!;
+      const r = akhir(ci, "red-case");
+      c.expect(r.run === "node scripts/dev/nama-wajib.mjs redcase" && r.if === "${{ !cancelled() }}" && r.env?.STEPS === "${{ toJSON(steps) }}" && r.env?.CASES === "${{ matrix.cases }}",
+        "the red-case job does not end with the check of its required cases");
+      for (const [huruf, job] of [["A", "seeded-world"], ["B", "production-posture"]]) {
+        const langkah = aj.jobs[job!]!.steps;
+        const i = langkah.findIndex((l) => l.run === `node scripts/dev/nama-wajib.mjs jalan ${huruf} "$GITHUB_WORKSPACE/audit-out"` && l.if === "${{ !cancelled() }}" && l["working-directory"] === "harness");
+        const terakhirJalan = langkah.map((l) => /^node [\w./-]+\.mjs$/.test(l.run ?? "")).lastIndexOf(true);
+        c.expect(i > terakhirJalan && terakhirJalan >= 0, `the journeys job ${huruf} does not check its required steps after its last walk`);
+      }
+
+      const tolak = (kata: string, hasil: string[], kunci: RegExp) => c.expect(hasil.length > 0 && kunci.test(hasil.join(" | ")), `plant not caught: ${kata} (got: ${hasil.join(" | ") || "nothing"})`);
+      // red cases, executed on the record itself
+      const grup = ci.jobs["red-case"]!.strategy.matrix.include.find((g) => g.cases.includes(" db-bob01-gates "))!.cases;
+      const lulus = Object.fromEntries(nama.redcase.map((n) => [n.slice(n.indexOf("/") + 1), { conclusion: "success" }]));
+      const satu = "db-bob01-gates/red-db-bob01-gates";
+      c.expect(m.periksaRedcase(nama.redcase, grup, lulus).length === 0, "the control: every required step succeeded");
+      tolak("a red case's step skipped", m.periksaRedcase(nama.redcase, grup, { ...lulus, "red-db-bob01-gates": { conclusion: "skipped" } }), new RegExp(`«${satu}» was skipped`));
+      const tanpa = Object.fromEntries(Object.entries(lulus).filter(([k]) => k !== "red-db-bob01-gates"));
+      tolak("a red case's step gone", m.periksaRedcase(nama.redcase, grup, tanpa), new RegExp(`«${satu}» has no step`));
+      tolak("a case nobody recorded", m.periksaRedcase(nama.redcase, `${grup} db-baru-gates `, lulus), /«db-baru-gates» runs and is not in the required set/);
+      const tukar = [...nama.redcase.filter((n) => n !== satu), "db-bob01-gates/red-lain"];
+      tolak("one required step removed and another added, the record rewritten", periksaTurun(f, { ...f, names: { ...nama, redcase: tukar } }), new RegExp(`«redcase»: «${satu}» is gone`));
+      c.expect(periksaTurun(f, { ...f, names: { ...nama, redcase: tukar }, removed: [{ runner: "redcase", id: satu, reason: "moved", unit: "u", date: "d" }] }).length === 0,
+        "the control: a removal on record is accepted");
+
+      // journeys, executed on results built from the record
+      const wajib = nama.jalan.B!;
+      const id = wajib.journey![1]!;
+      const baris = (ids: string[], verdict = "PASS") => ({ steps: ids.map((x) => ({ id: x, verdict })) });
+      c.expect(m.periksaJalan(wajib, { journey: baris(wajib.journey!) }).length === 0, "the control: every required step ran and passed");
+      tolak("a required step gone", m.periksaJalan(wajib, { journey: baris(wajib.journey!.filter((x) => x !== id)) }), new RegExp(`required step «${id}» did not run`));
+      const ganti = m.periksaJalan(wajib, { journey: baris([...wajib.journey!.filter((x) => x !== id), "S999"]) });
+      tolak("one step removed and another added", ganti, new RegExp(`«${id}» did not run.*«S999» ran and is not in the required set`));
+      tolak("a required step skipped", m.periksaJalan(wajib, { journey: { steps: wajib.journey!.map((x) => ({ id: x, verdict: x === id ? "SKIP" : "PASS" })) } }), new RegExp(`«${id}» did not pass \\(SKIP\\)`));
+      tolak("the walk itself not run", m.periksaJalan(wajib, {}), new RegExp(`«journey» left no result: its ${wajib.journey!.length} required step\\(s\\) did not run`));
+      tolak("a journey name removed, the record rewritten", periksaTurun(f, { ...f, names: { ...nama, jalan: { ...nama.jalan, B: { journey: wajib.journey!.filter((x) => x !== id) } } } }), new RegExp(`«jalan:B:journey»: «${id}» is gone`));
+
+      return c.verdict(`reads ci.yml and audit-journeys.yml against selftest/floor.json: ${nama.redcase.length} required red-case steps and ${Object.values(nama.jalan).flatMap((x) => Object.values(x)).reduce((n, l) => n + l.length, 0)} required journey checks by name, `
+        + "each job checking them with scripts/dev/nama-wajib.mjs after its runs; executes it and the floor's own fall rule: a required one skipped, gone, swapped for another or never run is refused and named, and all present is accepted");
     },
   },
 ];

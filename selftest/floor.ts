@@ -8,9 +8,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 export type Pencabutan = { runner: string; id: string; reason: string; unit: string; date: string };
-export type Floor = { floor: Record<string, number>; other?: Record<string, number>; removed: Pencabutan[] };
+/** the red cases and journey steps BY NAME (scripts/dev/nama-wajib.mjs checks a run against them) */
+export type Nama = { redcase: string[]; jalan: Record<string, Record<string, string[]>> };
+export type Floor = { floor: Record<string, number>; other?: Record<string, number>; names?: Nama; removed: Pencabutan[] };
 export type Hitung = Record<string, { executed: number; skipped: number }>;
 
 const PERINTAH = "npm run floor";
@@ -57,7 +60,21 @@ export function periksaTurun(sebelum: Floor | null, sekarang: Floor): string[] {
       if (dicatat < batas - baru) salah.push(`runner «${runner}»: the floor fell from ${batas} to ${baru} without a removal on record (${dicatat} new removal(s) for ${batas - baru} test(s))`);
     }
   }
+  // a floor with no names at all is GU-T09's finding; here, each name the earlier floor required is still there or removed on record
+  const kini = datar(sekarang.names);
+  for (const [runner, lama] of Object.entries(sekarang.names ? datar(sebelum.names) : {})) {
+    for (const id of lama) {
+      if ((kini[runner] ?? []).includes(id)) continue;
+      if (!sekarang.removed.some((p) => p.runner === runner && p.id === id)) salah.push(`runner «${runner}»: «${id}» is gone from the required names without a removal on record`);
+    }
+  }
   return salah;
+}
+
+/** the required names as one list per runner: «redcase», «jalan:A:<script>» */
+function datar(n?: Nama): Record<string, string[]> {
+  if (!n) return {};
+  return Object.fromEntries([["redcase", n.redcase], ...Object.entries(n.jalan).flatMap(([job, skrip]) => Object.entries(skrip).map(([s, l]) => [`jalan:${job}:${s}`, l]))]);
 }
 
 /** main's copy of the floor (`git show origin/main:selftest/floor.json`): the problems it leads to, and the line to print when it could not be had. Strict (CI, or --strict): a copy that is missing or unreadable is a PROBLEM; otherwise it is skipped with a printed line. */
@@ -77,7 +94,7 @@ const FILE = "selftest/floor.json";
 export function bacaFloor(root: string): Floor { return JSON.parse(readFileSync(join(root, FILE), "utf8")) as Floor; }
 
 /** `npm run floor`: writes the floor from the manifest's counts (a whole green run executes every entry) and prints the difference */
-export function tulisFloor(root: string): void {
+export async function tulisFloor(root: string, jalan: string[] = []): Promise<void> {
   const manifest = JSON.parse(readFileSync(join(root, "selftest", "manifest.json"), "utf8")) as { tests: Array<{ runner: string }> };
   const hitung: Record<string, number> = {};
   for (const t of manifest.tests) hitung[t.runner] = (hitung[t.runner] ?? 0) + 1;
@@ -91,7 +108,18 @@ export function tulisFloor(root: string): void {
   const blok = readFileSync(join(root, "audit", "blok.mjs"), "utf8");
   const browserCek = new Set([...blok.matchAll(/catat\("(D1-B0\d)"/g)].map((m) => m[1])).size;
   const browserTanam = [...(/const TANAM = \{([^}]*)\}/.exec(blok)?.[1] ?? "").matchAll(/"[A-Z0-9-]+[a-z-]+":\s*"D1-B0\d"/g)].length;
-  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), other: { ...lama.other, plants, redcase, "browser-checks": browserCek, "browser-plants": browserTanam }, removed: lama.removed };
+  // by name: the red cases from ci.yml; the journey steps from the results of a run (`--jalan=<audit-out>`), else as before
+  const wajib = (await import(pathToFileURL(join(root, "scripts", "dev", "nama-wajib.mjs")).href)) as {
+    namaRedcase: (w: unknown) => { nama: string[]; tanpaId: string[] }; skripJalan: (w: unknown) => Record<string, string[]>;
+    namaHasil: (isi: unknown) => Array<{ id: string }>; bacaHasil: (dir: string, skrip: string[]) => Record<string, unknown> };
+  const red = wajib.namaRedcase(yaml.load(readFileSync(join(root, ".github", "workflows", "ci.yml"), "utf8")));
+  if (red.tanpaId.length) throw new Error(`a red case cannot be required by name: ${red.tanpaId.join("; ")}`);
+  const skrip = wajib.skripJalan(yaml.load(readFileSync(join(root, ".github", "workflows", "audit-journeys.yml"), "utf8")));
+  const names: Nama = { redcase: red.nama, jalan: Object.fromEntries(Object.entries(skrip).map(([job, daftar]) => {
+    const hasil = Object.assign({}, ...jalan.map((dir) => wajib.bacaHasil(dir, daftar))) as Record<string, unknown>;
+    return [job, Object.fromEntries(daftar.map((s) => [s, s in hasil ? [...new Set(wajib.namaHasil(hasil[s]).map((x) => x.id))] : lama.names?.jalan[job]?.[s] ?? []]))];
+  })) };
+  const baru: Floor = { floor: Object.fromEntries(Object.keys(hitung).sort().map((k) => [k, hitung[k]!])), other: { ...lama.other, plants, redcase, "browser-checks": browserCek, "browser-plants": browserTanam }, names, removed: lama.removed };
   writeFileSync(join(root, FILE), `${JSON.stringify(baru, null, 2)}\n`);
   console.log("CI enforces: the manifest floors (db, static, app: at the end of every whole run), the plants count against plants.json and the red-case count against the ci.yml matrix (GU-T02, static). Only a local run enforces: the plants harness's own run, redcase-local, and the row count of the nine SQL suites of npm run selftest:db (CI has no such step; adding one is a workflow change, the owner's).");
   for (const k of [...Object.keys({ ...lama.floor, ...baru.floor }), ...Object.keys({ ...lama.other, ...baru.other }).map((x) => `other:${x}`)]) {
@@ -101,4 +129,4 @@ export function tulisFloor(root: string): void {
   }
 }
 
-if (process.argv[1] && process.argv[1].endsWith("floor.ts") && process.argv.includes("--tulis")) tulisFloor(process.cwd());
+if (process.argv[1] && process.argv[1].endsWith("floor.ts") && process.argv.includes("--tulis")) void tulisFloor(process.cwd(), process.argv.filter((a) => a.startsWith("--jalan=")).map((a) => a.slice("--jalan=".length)));
