@@ -1,4 +1,6 @@
 # S4 wording lines (owner of each: Daisy)
 
-## S4-K1 · «kamu» and «Anda» on one refusal page (found 22 Dec by reading; not walked)
+## S4-K1 · «kamu» and «Anda» on one refusal page (found 22 Dec by reading; CONFIRMED by Z-UX's walk)
 K1 rule 1 is broken on the shared refusal page for a primary-school learner: the heading has an SD form, its second line `tolak.arti` has none. Seen case: a held sitting (`PermukaanAsesmen`, `keadaan.ditahan`, on `/belajar/[tugas]/pemetaan`, `/penguasaan` and `/belajar/asesmen/[penugasan]`): «Asesmen ini ditahan. Gurumu yang memutuskan kelanjutannya.» above «Jika ini keliru, tanyakan kepada guru Anda.» Proposed fix: an SD row on `tolak.arti`, «Jika ini keliru, tanyakan kepada gurumu.» (EN unchanged), then a sweep of every SD-learner page that draws the shared refusal, since a row there changes all of them.
+
+**Walked (Z-UX, 22 Dec, main a10b84ae9, ID and EN, 1280/320; record `claude/audit-79-world` a9c098c48, `audit/79/tangkapan/a10b84ae/s4k1-held/`):** a primary-school learner's held Pemetaan Awal on `/belajar/[tugas]/pemetaan` and `/belajar/asesmen/[penugasan]` shows both registers. The header's «Bukan akun Anda?» is deliberate (K1 keeps it «Anda») and is not part of this fix. The learner reads «kamu» only where a school or level name says SD. A held Uji Penguasaan was not walked. Seen on the same walk, not a wording line and reported by Z-UX to the coordinator: the chapter page shows no hold and offers «Lanjutkan Pemetaan Awal», which opens the held page.
