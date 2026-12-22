@@ -19,7 +19,13 @@ export type Answer = { posisi: number } | { posisi: number[] };
 export type Pilihan = { stempel?: string; dilihat?: string | null; sendiri?: string[] };
 
 /** One answer the learner took and the server has not yet acknowledged. `dasar`: the highest seq PINTAR held for its question when it was taken (absent: none). */
-export type Entry = { presentedItemId: string; clientSeq: number; value: Answer; dasar?: number } & Pilihan;
+export type Entry = { presentedItemId: string; clientSeq: number; value: Answer; dasar?: number; dikirim?: boolean } & Pilihan;
+
+/**
+ * Whether a held answer certainly never left the device: `dikirim` is false from the moment it is taken until just before
+ * it is first sent. An entry without the mark (left by an earlier build) counts as sent.
+ */
+export const tidakPernahDikirim = (e: Entry) => e.dikirim === false;
 
 export function sameAnswer(a: Answer | undefined, b: Answer | undefined): boolean {
   if (!a || !b) return false;

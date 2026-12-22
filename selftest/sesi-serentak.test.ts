@@ -15,7 +15,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
-import { belumDisimpan, masihTerbaru, ringkasJawaban, sameAnswer, sesudahBaca, type Entry, type Layar } from "../src/lib/kumpulkan";
+import { belumDisimpan, masihTerbaru, ringkasJawaban, sameAnswer, sesudahBaca, tidakPernahDikirim, type Entry, type Layar } from "../src/lib/kumpulkan";
 import { Checks, type SelfTest } from "./lib";
 
 const db = () => process.env.SUPABASE_DB_URL!;
@@ -173,8 +173,10 @@ function meja(s: string, u: string) {
  * SESI-T01 · WHAT BECOMES OF THE CHOICE ON SCREEN AND OF THE HELD ONE WHEN PINTAR'S ANSWER IS READ, one table. Each
  * cell is one sitting of one learner. `a` is what PINTAR counted when the page loaded, `b` the learner's choice, `c` another
  * tab's or device's, `d` a second choice made while `b` was on its way. A cell is «shown/counted/said»: the option on
- * screen, the option PINTAR counts, and what the page says (`lama`: an earlier choice was not sent; `tolak`: stored and
- * not scored, a newer answer was saved; `telat`: stored after time was up). The four columns: after the read («looks
+ * screen, the option PINTAR counts, and what the page says (`lama`: an earlier choice was not sent; `tolak`: it was not
+ * used, a newer answer was saved; `telat`: stored after time was up). A held `b` was sent (`balasan_hilang`: it arrived;
+ * `tertahan`: it did not), certainly never left the device (`belum_terkirim`), or was left by an earlier build, which
+ * marked nothing and so counts as sent (`tanpa_tanda`). The four columns: after the read («looks
  * again»), then after «Simpan», after «Kumpulkan», and after a reload, each from the read.
  *
  * THE KINDS. Where a tap saves at once (Pemetaan Awal) a choice is never «chosen, not saved»: those rows are «Simpan»
@@ -183,9 +185,11 @@ function meja(s: string, u: string) {
  * The read, `sesudahBaca`, `belumDisimpan`, `masihTerbaru` and the database are the real ones. What the player does with
  * them when it sends is restated here in `kirim` and `ulang`; the player itself is walked in audit/b8-jalan.mjs.
  */
-type Halaman = "tanpa" | "belum" | "balasan_hilang" | "tertahan" | "kedua";
+type Halaman = "tanpa" | "belum" | "balasan_hilang" | "tertahan" | "belum_terkirim" | "tanpa_tanda" | "kedua";
 type Temuan = "kosong" | "sama" | "lama" | "baru" | "telat" | "tolak" | "sendiri";
-const JENIS: Record<Halaman, "keduanya" | "simpan"> = { tanpa: "keduanya", belum: "simpan", balasan_hilang: "keduanya", tertahan: "keduanya", kedua: "simpan" };
+const JENIS: Record<Halaman, "keduanya" | "simpan"> = {
+  tanpa: "keduanya", belum: "simpan", balasan_hilang: "keduanya", tertahan: "keduanya", belum_terkirim: "simpan", tanpa_tanda: "keduanya", kedua: "simpan",
+};
 /** Cells that cannot happen: PINTAR has the choice whose reply was lost, so it holds something and something newer than `a`. */
 const TAK_MUNGKIN = ["balasan_hilang|kosong", "balasan_hilang|lama"];
 const TABEL: Record<string, [string, string, string, string]> = {
@@ -202,18 +206,25 @@ const TABEL: Record<string, [string, string, string, string]> = {
   "belum|telat": ["b/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
   "belum|tolak": ["c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
   "balasan_hilang|sama": ["b/b/", "b/b/", "b/b/", "b/b/"],
-  "balasan_hilang|baru": ["b/c/", "c/c/tolak", "c/c/lama", "c/c/lama"],
+  "balasan_hilang|baru": ["b/c/", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
   "balasan_hilang|telat": ["b/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
   "balasan_hilang|tolak": ["b/c/tolak", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
   "tertahan|kosong": ["b/-/", "b/b/", "b/b/", "b/b/"],
   "tertahan|sama": ["b/b/", "b/b/", "b/b/", "b/b/"],
   "tertahan|lama": ["b/a/", "b/b/", "b/b/", "b/b/"],
-  "tertahan|baru": ["b/c/", "c/c/tolak", "c/c/lama", "c/c/lama"],
+  "tertahan|baru": ["b/c/", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
   "tertahan|telat": ["b/a/telat", "a/a/telat", "a/a/telat", "a/a/telat"],
-  "tertahan|tolak": ["b/c/tolak", "c/c/tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
+  "tertahan|tolak": ["b/c/tolak", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
+  "belum_terkirim|kosong": ["b/-/", "b/b/", "b/b/", "b/b/"],
+  "belum_terkirim|sama": ["b/b/", "b/b/", "b/b/", "b/b/"],
+  "belum_terkirim|lama": ["b/a/", "b/b/", "b/b/", "b/b/"],
+  "belum_terkirim|baru": ["b/c/", "c/c/tolak", "c/c/lama", "c/c/lama"],
+  "belum_terkirim|telat": ["b/a/telat", "a/a/telat", "a/a/lama+telat", "a/a/lama+telat"],
+  "belum_terkirim|tolak": ["b/c/tolak", "c/c/tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
+  "tanpa_tanda|baru": ["b/c/", "c/c/tolak", "c/c/tolak", "c/c/tolak"],
   "kedua|lama": ["d/a/", "d/d/", "d/d/", "b/b/"],
   "kedua|sendiri": ["d/b/", "d/d/", "d/d/", "b/b/"],
-  "kedua|baru": ["c/c/lama", "c/c/lama", "c/c/lama", "c/c/lama"],
+  "kedua|baru": ["c/c/lama", "c/c/lama", "c/c/lama+tolak", "c/c/lama+tolak"],
   "kedua|tolak": ["c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak", "c/c/lama+tolak"],
 };
 const HURUF = ["-", "a", "b", "c", "d"];
@@ -230,7 +241,7 @@ function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, te
   let diterima: { posisi: number } | undefined;
   let idDihitung: string | null = null;
   const kata = new Set<string>();
-  const simpanan = new Set<string>();   // the device keeps «not sent» over a reload, until «Mengerti»
+  const simpanan = new Set<string>();   // the device keeps «not sent» and «not used» over a reload, until «Mengerti»
   let seqServer = 0;
   let terkirim = 0;                     // the highest number the device has had acknowledged
   const catat = (seq: number, h: string, d: { stempel: string; dilihat?: string | null; sendiri?: string[] }) => m.kirim(sesi, seq, posisi(h), d);
@@ -265,12 +276,13 @@ function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, te
   /** the player takes a choice: its number, its stamp, and what it was chosen over */
   const ambil = (nilai: { posisi: number }, dilihat: string | null): Entry => {
     const nomor = 1 + Math.max(seqServer, ...antre.map((e) => e.clientSeq));
-    const e: Entry = { presentedItemId: butir, clientSeq: nomor, value: nilai, dasar: seqServer, stempel: stempel(), dilihat, sendiri: [...layarSendiri] };
+    const e: Entry = { presentedItemId: butir, clientSeq: nomor, value: nilai, dasar: seqServer, stempel: stempel(), dilihat, sendiri: [...layarSendiri], dikirim: false };
     layarSendiri.push(e.stempel!);
     antre.push(e);
     return e;
   };
   const kirim = (e: Entry) => {
+    e.dikirim = true;
     let r = catat(e.clientSeq, huruf(e.value), { stempel: e.stempel!, dilihat: e.dilihat, sendiri: e.sendiri });
     if (r.hasil === "PR001") {
       e.clientSeq = 1 + baca().tertinggi[butir].seq;
@@ -280,7 +292,7 @@ function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, te
     seqServer = Math.max(seqServer, e.clientSeq);
     terkirim = Math.max(terkirim, e.clientSeq);
     if (r.hasil.endsWith("+retained_unscored")) { kata.add("telat"); buang(e); }
-    else if (r.hasil.endsWith("+superseded")) { if (!antre.some((x) => x.clientSeq > e.clientSeq)) { kata.add("tolak"); buang(e); } else antre = antre.filter((x) => x !== e); }
+    else if (r.hasil.endsWith("+superseded")) { if (!antre.some((x) => x.clientSeq > e.clientSeq)) { simpanan.add("tolak"); buang(e); } else antre = antre.filter((x) => x !== e); }
     else { antre = antre.filter((x) => x !== e); idDihitung = r.id; diterima = e.value as { posisi: number }; }
   };
   /** the held choices, sent again only while each is still the latest */
@@ -289,10 +301,8 @@ function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, te
       const r = baca();
       const server = r.tertinggi[butir];
       if (masihTerbaru(e, server, terkirim)) { kirim(e); continue; }
-      const tiba = server?.seq === e.clientSeq;
-      if (tiba && r.ditolak?.includes(butir)) kata.add("tolak");
-      else if (tiba && r.tidakDihitung.includes(butir)) kata.add("telat");
-      else simpanan.add("lama");
+      if (server?.seq === e.clientSeq && !tidakPernahDikirim(e) && r.tidakDihitung.includes(butir)) kata.add("telat");
+      else simpanan.add(tidakPernahDikirim(e) ? "lama" : "tolak");
       buang(e);
     }
     lihat();
@@ -307,8 +317,13 @@ function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, te
   lihat();
   const idA = idDihitung;
   if (halaman === "belum") layar = { nilai: { posisi: 2 }, dilihat: idA };
-  if (halaman === "balasan_hilang" || halaman === "tertahan") { layar = { nilai: { posisi: 2 }, dilihat: idA }; ambil(layar.nilai as { posisi: number }, idA); }
-  if (halaman === "kedua") { ambil({ posisi: 2 }, idA); layar = { nilai: { posisi: 4 }, dilihat: idA }; }
+  if (halaman === "balasan_hilang" || halaman === "tertahan" || halaman === "belum_terkirim" || halaman === "tanpa_tanda") {
+    layar = { nilai: { posisi: 2 }, dilihat: idA };
+    const e = ambil(layar.nilai as { posisi: number }, idA);
+    if (halaman === "tertahan") e.dikirim = true;          // its send threw
+    if (halaman === "tanpa_tanda") delete e.dikirim;
+  }
+  if (halaman === "kedua") { ambil({ posisi: 2 }, idA).dikirim = true; layar = { nilai: { posisi: 4 }, dilihat: idA }; }
 
   // what PINTAR comes to hold before the next read
   if (halaman === "balasan_hilang") {
@@ -316,9 +331,9 @@ function sel(c: Checks, s: string, u: string, sesi: string, halaman: Halaman, te
     if (temuan === "tolak") lain("c", idA);
     kirim(antre[0]);
     // the reply never came: the page knows only that it sent
-    const e: Entry = { presentedItemId: butir, clientSeq: seqServer, value: { posisi: 2 }, dasar: idA ? 1 : 0, stempel: layarSendiri[0], dilihat: idA, sendiri: [] };
+    const e: Entry = { presentedItemId: butir, clientSeq: seqServer, value: { posisi: 2 }, dasar: idA ? 1 : 0, stempel: layarSendiri[0], dilihat: idA, sendiri: [], dikirim: true };
     antre = [e]; layar = { nilai: e.value, dilihat: idA }; diterima = idA ? { posisi: 1 } : undefined; idDihitung = idA; seqServer = idA ? 1 : 0;
-    kata.clear();
+    kata.clear(); simpanan.clear();
     if (temuan === "baru") lain("c", sekarang(`select r.id from public.responses r where r.presented_item_id = '${butir}' and r.is_final order by r.generasi desc, r.client_seq desc limit 1`).out);
   } else if (halaman === "kedua" && temuan === "sendiri") {
     catat(antre[0].clientSeq, "b", { stempel: antre[0].stempel!, dilihat: idA });
@@ -666,7 +681,7 @@ export const sesiSerentakTests: SelfTest[] = [
       const c = new Checks();
       const dunia = siapkan(c, repoRoot);
       if (!dunia) return c.verdict("");
-      const halamanSemua: Halaman[] = ["tanpa", "belum", "balasan_hilang", "tertahan", "kedua"];
+      const halamanSemua: Halaman[] = ["tanpa", "belum", "balasan_hilang", "tertahan", "belum_terkirim", "kedua"];
       const temuanSemua: Temuan[] = ["kosong", "sama", "lama", "baru", "telat", "tolak"];
       // every cell of the product is in the table or named as one that cannot happen
       for (const h of halamanSemua.filter((x) => x !== "kedua")) for (const t of temuanSemua) {

@@ -12,6 +12,8 @@ export const halamanBelajar = (jalur: string) => jalur === "/belajar" || jalur.s
 export const kunciTerkirim = (sesi: string, butir: string) => `pintar.terkirim.${sesi}.${butir}`;
 /** Questions whose held answer was not sent because a later one is saved, until «Mengerti». */
 export const kunciDiganti = (sesi: string) => `pintar.diganti.${sesi}`;
+/** Questions with a choice that was sent, or may have been, and is not used because a newer answer is saved, until «Mengerti». */
+export const kunciTidakDipakai = (sesi: string) => `pintar.tidakdipakai.${sesi}`;
 /** Questions whose held answer PINTAR refused because the sitting is over. */
 export const kunciDitolak = (sesi: string) => `pintar.ditolak.${sesi}`;
 /** «Mengerti» on the line shown once a sitting is over. */
