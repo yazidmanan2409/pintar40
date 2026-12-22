@@ -473,45 +473,40 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 | `metrik.miskonsepsi.arti` | patterns of mistaken answers shared by many students | mixes answers given before teaching, after it and in quick checks | D-11 |
 | `docs/knowledge-base/D-functional.md` line 52 | school figures never pool across tests; a mixed-test cell never combines | holds by test definition, not by recorded version | D-04 |
 
-## The nine database changes approved for building and testing (owner, 22 Dec, about 12:07Z)
+## The nine database changes approved for building and testing (owner, 22 Dec)
 
-The owner’s answer, word for word as relayed by the Chief Architect:
+«Owner, 22 Dec 2026: nine database changes and the Chief Architect's four recommendations approved for building and testing only. Staging and production each need separate explicit approval. Conditions: "exhausting the one «Tidak dihitung» allowance must not recreate an indefinitely unresolved assessment. Sharon must establish an authorised resolution path without permitting abuse or introducing unrestricted additional attempts." "The approved 14-day reassessment policy remains post-4.1." "Preserve historical evidence. Verify migration compatibility and recovery procedures, including preservation of records created after the migration." "All changes remain subject to the comprehensive closure directive and independent verification." Two further conditions, on two of the nine, are held in the private record until the corrections are verified and the reviewer has cleared them; they bind the build and its verification now.»
 
-> «Approved for building and testing all nine database changes, together with your four recommendations. One condition on professional learning: exhausting the one «Tidak dihitung» allowance must not recreate an indefinitely unresolved assessment. Sharon must establish an authorised resolution path without permitting abuse or introducing unrestricted additional attempts. The approved 14-day reassessment policy remains post-4.1. [one sentence held] For publishing, ensure validation applies to the exact content being published and cannot rely on an outdated validation result. Preserve historical evidence. Verify migration compatibility and recovery procedures, including preservation of records created after the migration. All changes remain subject to the comprehensive closure directive and independent verification. This approval authorises development and testing only. Staging and production require separate explicit approval. Proceed.»
-
-**The four recommendations approved** (as relayed): a chapter with two tests keeps its combined figure withheld in 4.1, and linking versions by a confirmed key correction is recorded for after 4.1; the misunderstanding list is after teaching only, with a link to every mapping’s question page; the two facilitator acts; C-69, C-70 and C-71 are «correct in 4.1».
-
-**Three rows of evidence for each change.** «Behaviour»: what a person meets. «Existing records»: the migration run over records that already exist, historical evidence preserved. «Undo»: the recovery procedure carried out with records created after the migration present, and those records preserved. Nothing here is built or run yet.
-
-| Id | Item | Rows | Evidence needed | Status |
+| Id | Item | Evidence needed | Verdict | Status |
 |---|---|---|---|---|
-| DB-1-B | 1 | (held) | Behaviour: a held answer is sent only while it is still the learner’s latest | UNVERIFIED |
-| DB-1-M | 1 | (held) | Existing records: the migration on them | UNVERIFIED |
-| DB-1-U | 1 | (held) | Undo, with later records present | UNVERIFIED |
-| DB-2-B | 2 | C-57 / PL-01 | Behaviour: a professional-learning participant shut out during a Mastery Check can be resolved by an authorised path; using up the one «Tidak dihitung» leaves no assessment open without end; no abuse and no unrestricted further attempts | UNVERIFIED |
-| DB-2-M | 2 | C-57 / PL-01 | Existing records: the migration on them | UNVERIFIED |
-| DB-2-U | 2 | C-57 / PL-01 | Undo, with later records present | UNVERIFIED |
-| DB-3-B | 3 | C-38 | Behaviour: a review mark is refused while an AI draft is undecided | UNVERIFIED |
-| DB-3-M | 3 | C-38 | Existing records: the migration on them | UNVERIFIED |
-| DB-3-U | 3 | C-38 | Undo, with later records present | UNVERIFIED |
-| DB-4-B | 4 | C-28 | Behaviour: a class promotion cannot silently invalidate an open school transfer | UNVERIFIED |
-| DB-4-M | 4 | C-28 | Existing records: the migration on them | UNVERIFIED |
-| DB-4-U | 4 | C-28 | Undo, with later records present | UNVERIFIED |
-| DB-5-B | 5 | C-16 | Behaviour: during an emergency stop a person with no assessment under way reads no line about one | UNVERIFIED |
-| DB-5-M | 5 | C-16 | Existing records: the migration on them | UNVERIFIED |
-| DB-5-U | 5 | C-16 | Undo, with later records present | UNVERIFIED |
-| DB-6-B | 6 | C-23 | Behaviour: a teacher is told why a schedule cannot be changed | UNVERIFIED |
-| DB-6-M | 6 | C-23 | Existing records: the migration on them | UNVERIFIED |
-| DB-6-U | 6 | C-23 | Undo, with later records present | UNVERIFIED |
-| DB-7-B | 7 | D-04, D-11 to D-15 | Behaviour: each report figure does what the three educational decisions and its label say | UNVERIFIED |
-| DB-7-M | 7 | D-04, D-11 to D-15 | Existing records: the migration on them | UNVERIFIED |
-| DB-7-U | 7 | D-04, D-11 to D-15 | Undo, with later records present | UNVERIFIED |
-| DB-8-B | 8 | C-26 | Behaviour: material with no pass mark is not offered as ready, and the offer and the refusal agree | UNVERIFIED |
-| DB-8-M | 8 | C-26 | Existing records: the migration on them | UNVERIFIED |
-| DB-8-U | 8 | C-26 | Undo, with later records present | UNVERIFIED |
-| DB-9-B | 9 | T-01 | Behaviour: publishing checks the exact content being published, never an outdated result | UNVERIFIED |
-| DB-9-M | 9 | T-01 | Existing records: the migration on them | UNVERIFIED |
-| DB-9-U | 9 | T-01 | Undo, with later records present | UNVERIFIED |
+| DB-1-B | held item, assessment continuity | behaviour | Sharon | UNVERIFIED |
+| DB-1-M | held item, assessment continuity | the migration on existing records | Sharon | UNVERIFIED |
+| DB-1-U | held item, assessment continuity | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-1-C | held item, assessment continuity | both held conditions demonstrated | Sharon | UNVERIFIED |
+| DB-2-B | C-57 with PL-01 | behaviour | Sharon | UNVERIFIED |
+| DB-2-M | C-57 with PL-01 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-2-U | C-57 with PL-01 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-3-B | C-38 | behaviour | Sharon | UNVERIFIED |
+| DB-3-M | C-38 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-3-U | C-38 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-4-B | C-28 | behaviour | Sharon | UNVERIFIED |
+| DB-4-M | C-28 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-4-U | C-28 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-5-B | C-16 | behaviour | Sharon | UNVERIFIED |
+| DB-5-M | C-16 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-5-U | C-16 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-6-B | C-23 | behaviour | Sharon | UNVERIFIED |
+| DB-6-M | C-23 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-6-U | C-23 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-7-B | D-04, D-11 to D-15 | behaviour | Sharon | UNVERIFIED |
+| DB-7-M | D-04, D-11 to D-15 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-7-U | D-04, D-11 to D-15 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-8-B | C-26 | behaviour | Sharon | UNVERIFIED |
+| DB-8-M | C-26 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-8-U | C-26 | the undo with records made after the migration present | Sharon | UNVERIFIED |
+| DB-9-B | T-01 | behaviour | Sharon | UNVERIFIED |
+| DB-9-M | T-01 | the migration on existing records | Sharon | UNVERIFIED |
+| DB-9-U | T-01 | the undo with records made after the migration present | Sharon | UNVERIFIED |
 
 ## Acceptance rows owed on the final version
 
@@ -575,7 +570,7 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 
 | Ref | Requirement |
 |---|---|
-| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) **Now a finding** (database item 9 below): publishing reads the stored result and does not run the check again. UNVERIFIED. |
+| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) |
 | T-02 | A draft added after the mark makes it stale |
 | T-03 | The PIN is never in the address, history or storage, or sent twice (only a walk script, not in CI) |
 | T-04 | A lapsed role keeps e-mail sign-in |

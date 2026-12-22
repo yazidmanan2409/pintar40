@@ -312,18 +312,35 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 
 ## Database changes (approved for building and testing only)
 
-**Verdict (proposed, the directive names no section for them):** Second Eye; Sharon reviews. No run touches staging or production.
+**Verdict:** Sharon. No run touches staging or production. «R1 upgrade path» is the CI job that applies the new migrations over the previous schema with synthetic data. The undo is rehearsed on the local world after R2 to R4 have finished with it.
 
-«R1 upgrade path» is the CI job that applies the new migrations over the previous schema with synthetic data. The undo is rehearsed on the local world after R2 to R4 have finished with it, with records created after the migration present.
-
-| Item | Matrix rows | Behaviour (`-B`) | Existing records (`-M`) | Undo (`-U`) | Status |
-|---|---|---|---|---|---|
-| 1 | (held) | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 2 | C-57 / PL-01 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 3 | C-38 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 4 | C-28 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 5 | C-16 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 6 | C-23 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 7 | D-04, D-11 to D-15 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 8 | C-26 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
-| 9 | T-01 | R2, R3; refusals in R4 | R1 upgrade path, then R3 | end of R3 | UNVERIFIED |
+| Id | Item | Evidence needed | Run | Status |
+|---|---|---|---|---|
+| DB-1-B | held item, assessment continuity | behaviour | R2, R3 | UNVERIFIED |
+| DB-1-M | held item, assessment continuity | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-1-U | held item, assessment continuity | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-1-C | held item, assessment continuity | both held conditions demonstrated | R3 | UNVERIFIED |
+| DB-2-B | C-57 with PL-01 | behaviour | R2, R3 | UNVERIFIED |
+| DB-2-M | C-57 with PL-01 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-2-U | C-57 with PL-01 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-3-B | C-38 | behaviour | R2, R3 | UNVERIFIED |
+| DB-3-M | C-38 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-3-U | C-38 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-4-B | C-28 | behaviour | R2, R3 | UNVERIFIED |
+| DB-4-M | C-28 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-4-U | C-28 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-5-B | C-16 | behaviour | R2, R3 | UNVERIFIED |
+| DB-5-M | C-16 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-5-U | C-16 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-6-B | C-23 | behaviour | R2, R3 | UNVERIFIED |
+| DB-6-M | C-23 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-6-U | C-23 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-7-B | D-04, D-11 to D-15 | behaviour | R2, R3 | UNVERIFIED |
+| DB-7-M | D-04, D-11 to D-15 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-7-U | D-04, D-11 to D-15 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-8-B | C-26 | behaviour | R2, R3 | UNVERIFIED |
+| DB-8-M | C-26 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-8-U | C-26 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
+| DB-9-B | T-01 | behaviour | R2, R3 | UNVERIFIED |
+| DB-9-M | T-01 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
+| DB-9-U | T-01 | the undo with records made after the migration present | end of R3 | UNVERIFIED |
