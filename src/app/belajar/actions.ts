@@ -12,6 +12,7 @@ import * as engine from "@/lib/assessment-engine";
 import type { LearnerAnswer } from "@/lib/assessment-engine";
 import { galatPemeliharaan, HALAMAN_PEMELIHARAAN, arahTolakMulai, PESAN_LULUS, PESAN_MULAI_DITOLAK } from "@/lib/pemeliharaan-kontrak";
 import { arahDitolak } from "@/lib/tolak-mulai";
+import { bacaJawaban } from "@/lib/jawaban-server";
 import { kodePengerjaanDariGalat, type HasilPulih, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 async function db() {
@@ -119,11 +120,24 @@ export async function keadaanSesi(sessionId: string) {
   try {
     const c = (await supabaseServer({ tulisJikaBerubah: true })) as unknown as { rpc: (f: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> };
     const { data, error } = await c.rpc("pengerjaan_saya", { p_session: sessionId });
-    if (error || !data) return { ok: false as const };
+    // the refusal's code crosses, never its text (X.8): «not yours» is SITTING_NOT_ALLOWED; a failed request has none
+    if (error || !data) return { ok: false as const, kode: error ? kodePengerjaanDariGalat(error as { code?: string; details?: string }) : null };
     // Sharon C-R3-G3: the server's now, so the player judges the deadline on the server's clock
     return { ok: true as const, keadaan: data as PengerjaanSaya, sekarang: Date.now() };
   } catch {
-    return { ok: false as const };
+    return { ok: false as const, kode: null };
+  }
+}
+
+/**
+ * What PINTAR holds for the sitting's answers, read before a held answer is sent again. PR081 (a finished certifying
+ * sitting reads no answers) crosses as its code: it is not «nothing is held».
+ */
+export async function jawabanTersimpan(sessionId: string) {
+  try {
+    return { ok: true as const, ringkasan: await bacaJawaban(await supabaseServer({ tulisJikaBerubah: true }), sessionId) };
+  } catch (e) {
+    return { ok: false as const, kode: (e as Partial<engine.EngineError>).code ?? null };
   }
 }
 

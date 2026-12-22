@@ -26,15 +26,18 @@
  * the server says the configured window has passed. Offline, the ask fails and
  * nothing is offered — which is the required behaviour, not a degradation.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { PaperEntry, AssistanceState, AssistanceLevel } from "@/lib/assessment-engine";
 import { TeksBaris } from "@/components/teks/Teks";
-import { belumDisimpan, sameAnswer, soalAwal, type Answer, type Entry } from "@/lib/kumpulkan";
+import { belumDisimpan, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type RingkasanJawaban } from "@/lib/kumpulkan";
+import { PERISTIWA_BERAKHIR, sesiSudahBerakhir, statusSesi } from "@/lib/sesi-berakhir";
+import { bacaDaftar, bacaTerkirim, catatTerkirim, kunciDiganti, kunciDitolak, tambahDaftar, tulisNilai } from "@/lib/peti";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
 import AlasanNonaktif from "@/components/AlasanNonaktif";
+import PanelSesiBerakhir from "@/components/sesi/PanelSesiBerakhir";
 import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, kalimatSisaJadwal, kunciLewat, perluSisaLima, selisihJam, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 import { isi } from "@/lib/isi";
 
@@ -45,6 +48,10 @@ export type ItemPlayerProps = {
   accepted: Record<string, Answer>;
   /** Highest client_seq the server has per presented item. */
   seqs: Record<string, number>;
+  /** Lines about this sitting above the player; they leave the screen with it. */
+  children?: ReactNode;
+  /** Questions with an answer PINTAR stored after time was up, and does not count. */
+  tidakDihitung?: string[];
   mode: "PEMETAAN" | "PENGUASAAN";
   /**
    * BOB-50 (D-082(d)): whether this session is the cycle's Uji Penguasaan
@@ -86,7 +93,9 @@ export type ItemPlayerProps = {
     finishSession: (sessionId: string, manifest: Record<string, number>) =>
       Promise<{ ok: true; resultId: string } | { ok: false; code: string | null; detail: string | null }>;
     /** A1 (A1-R1): how the sitting stands now, as the database tells its learner (pengerjaan_saya); never a reason. */
-    keadaanSesi?: (sessionId: string) => Promise<{ ok: true; keadaan: PengerjaanSaya; sekarang?: number } | { ok: false }>;
+    keadaanSesi?: (sessionId: string) => Promise<{ ok: true; keadaan: PengerjaanSaya; sekarang?: number } | { ok: false; kode?: string | null }>;
+    /** What PINTAR holds, read before a held answer is sent again. */
+    jawabanTersimpan?: (sessionId: string) => Promise<{ ok: true; ringkasan: RingkasanJawaban } | { ok: false; kode: string | null }>;
   };
 };
 
@@ -148,13 +157,17 @@ function readEntries(sessionId: string): Entry[] {
       : a.presentedItemId < b.presentedItemId ? -1 : 1);
 }
 
+/** For each number this page issued, the highest seq PINTAR held for the question then (`Entry.dasar`). */
+const dasarNomor = new Map<string, number>();
+
 function putEntry(sessionId: string, e: Entry) {
   const k = entryKey(sessionId, e);
+  const isi: Entry = { ...e, dasar: e.dasar ?? dasarNomor.get(k) ?? 0 };
   try {
-    window.localStorage.setItem(k, JSON.stringify(e));
+    window.localStorage.setItem(k, JSON.stringify(isi));
     memory.delete(k);
   } catch {
-    memory.set(k, e);
+    memory.set(k, isi);
   }
 }
 
@@ -166,7 +179,10 @@ function dropEntry(sessionId: string, e: Entry) {
 
 /** What one delivery attempt came to. */
 // A3 (D12): "lain", the sitting continues on another session; terminal for this page, never retried (Daisy §2.4)
-type Delivery = "acked" | "pending" | "offline" | "closed" | "lain";
+// "diganti": a later answer is saved, so the held one is not sent. "putus": the page is over (see `putus`)
+type Delivery = "acked" | "pending" | "offline" | "closed" | "lain" | "diganti" | "putus";
+/** Why the page is over: its session ended, or the sitting is not the signed-in person's. */
+type Putus = "berakhir" | "bukan_milik";
 
 export default function ItemPlayer(props: ItemPlayerProps) {
   const { sessionId, paper, mode, stage, allowsPause, actions, finishHref, memintaSertifikat } = props;
@@ -212,6 +228,56 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   useEffect(() => {
     if (!asking && balikKumpulkan.current) { balikKumpulkan.current = false; kumpulkan.current?.focus(); }
   }, [asking]);
+  // THE PAGE IS OVER (SESSION-ENDED-UNIT-SPEC §2): nothing more is taken, sent or checked, and no question stays on
+  // screen. Held entries stay on the device. «not yours» outranks «ended», never the other way
+  const [putus, setPutus] = useState<Putus | null>(null);
+  const putusRef = useRef<Putus | null>(null);
+  const putuskan = useCallback((sebab: Putus) => {
+    if (putusRef.current === sebab || putusRef.current === "bukan_milik") return;
+    putusRef.current = sebab;
+    setPutus(sebab);
+    setAsking(false);
+  }, []);
+  // asked only after a server call failed (§1): only a 401 ends the page
+  const periksaBerakhir = useCallback(async () => {
+    if (putusRef.current) return;
+    if (sesiSudahBerakhir(await statusSesi())) putuskan("berakhir");
+  }, [putuskan]);
+  // on a shared computer or a card the heartbeat's 401 would reload the page before it said anything
+  useEffect(() => {
+    const tangkap = (e: Event) => { e.preventDefault(); putuskan("berakhir"); };
+    window.addEventListener(PERISTIWA_BERAKHIR, tangkap);
+    return () => window.removeEventListener(PERISTIWA_BERAKHIR, tangkap);
+  }, [putuskan]);
+  // Is the sitting the signed-in person's? false only on the database's own refusal; null when it could not be asked
+  const milikSendiri = useCallback(async (): Promise<boolean | null> => {
+    if (!actions.keadaanSesi) return true;
+    try {
+      const r = await actions.keadaanSesi(sessionId);
+      return r.ok ? true : r.kode === "SITTING_NOT_ALLOWED" ? false : null;
+    } catch {
+      return null;
+    }
+  }, [actions, sessionId]);
+  // whose sitting it is, asked again each time this tab is looked at
+  useEffect(() => {
+    const periksa = () => {
+      if (document.visibilityState !== "visible") return;
+      void milikSendiri().then((m) => { if (m === false) putuskan("bukan_milik"); });
+    };
+    window.addEventListener("focus", periksa);
+    document.addEventListener("visibilitychange", periksa);
+    return () => {
+      window.removeEventListener("focus", periksa);
+      document.removeEventListener("visibilitychange", periksa);
+    };
+  }, [milikSendiri, putuskan]);
+  // held answers not sent because a later one is saved (kept over a reload until «Mengerti»), those refused because the
+  // sitting is over, and those PINTAR stored too late to count
+  const [diganti, setDiganti] = useState<string[]>(() => bacaDaftar(kunciDiganti(sessionId)));
+  const [ditolak, setDitolak] = useState<string[]>(() => bacaDaftar(kunciDitolak(sessionId)));
+  const [terlambat, setTerlambat] = useState<string[]>(props.tidakDihitung ?? []);
+  const pemberitahuanGanti = useRef<HTMLDivElement>(null);
   // A1 (Daisy, A1-B1): THREE ENDINGS, THREE NOTICES. A sitting the teacher handed in is scored; one ended as not counted
   // is not; one ended with its assignment keeps 4.0's notice. Each says its own sentence, told apart by the refusal's
   // code and by pengerjaan_saya, and each ends the sitting on this page exactly as the school's close does.
@@ -249,9 +315,12 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     if (!actions.keadaanSesi) return;
     let r: Awaited<ReturnType<NonNullable<typeof actions.keadaanSesi>>>;
     const t0 = Date.now();
-    try { r = await actions.keadaanSesi(sessionId); } catch { return; }
+    try { r = await actions.keadaanSesi(sessionId); } catch { void periksaBerakhir(); return; }
     const t1 = Date.now();
-    if (!r.ok) return;
+    if (!r.ok) {
+      if (r.kode === "SITTING_NOT_ALLOWED") putuskan("bukan_milik"); else void periksaBerakhir();
+      return;
+    }
     if (typeof r.sekarang === "number") selisih.current = selisihJam(r.sekarang, t0, t1);
     const a = akhirDariKeadaan(r.keadaan);
     if (a) { akhiri(a); return; }
@@ -260,13 +329,14 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     if (lama && baru && Date.parse(baru) > Date.parse(lama)) setTambahan(Math.round((Date.parse(baru) - Date.parse(lama)) / 60_000));
     tenggat.current = baru;
     setJamSesi({ tenggat: baru, ditahan: r.keadaan.ditahan, berbatas_waktu: r.keadaan.berbatas_waktu });
-  }, [actions, akhiri, sessionId]);
+  }, [actions, akhiri, periksaBerakhir, putuskan, sessionId]);
   useEffect(() => {
+    if (putus) return;
     if (diakhiri || lain) return;
     const awal = window.setTimeout(() => { void periksaKeadaan(); }, 0);
     const jeda = window.setInterval(() => { void periksaKeadaan(); }, 45_000);
     return () => { window.clearTimeout(awal); window.clearInterval(jeda); };
-  }, [diakhiri, lain, periksaKeadaan]);
+  }, [diakhiri, lain, putus, periksaKeadaan]);
   // A3: once the sitting continues elsewhere nothing is sent from here again: no replay, no probe, no online flush
   const lainRef = useRef(false);
   useEffect(() => { lainRef.current = lain; }, [lain]);
@@ -288,10 +358,31 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const nextSeq = useCallback((item: string) => {
     const n = 1 + Math.max(serverSeqs.current[item] ?? 0, issued.current[item] ?? 0, outboxMax(item));
     issued.current[item] = n;
+    dasarNomor.set(entryKey(sessionId, { presentedItemId: item, clientSeq: n }), serverSeqs.current[item] ?? 0);
     return n;
-  }, [outboxMax]);
+  }, [outboxMax, sessionId]);
 
   // ------------------------------------------------------------- the outbox
+  /*
+   * A HELD ANSWER IS SENT ONLY WHILE IT IS STILL THE LEARNER'S LATEST. One that is not leaves the queue, the question
+   * keeps what PINTAR holds, and its number is said above the player until «Mengerti».
+   */
+  const gantikan = useCallback((e: Entry, seqServer: number, jawabanServer?: Answer) => {
+    const item = e.presentedItemId;
+    dropEntry(sessionId, e);
+    // the hand-in manifest carries what PINTAR holds, not the number this page had issued
+    serverSeqs.current[item] = seqServer;
+    issued.current[item] = seqServer;
+    setDraft((d) => {
+      if (!sameAnswer(d[item], e.value)) return d;
+      const sisa = { ...d };
+      delete sisa[item];
+      return sisa;
+    });
+    if (jawabanServer) setAccepted((a) => ({ ...a, [item]: jawabanServer }));
+    setDiganti(tambahDaftar(kunciDiganti(sessionId), item));
+  }, [sessionId]);
+
   /*
    * ONE DELIVERY, CLASSIFIED BY THE SERVER'S CODE (R1). Only an acknowledgement
    * or a terminal refusal removes an entry:
@@ -301,20 +392,55 @@ export default function ItemPlayer(props: ItemPlayerProps) {
    *   PR002    the session accepts nothing more   — removed, and said to the learner
    *   thrown   the request never arrived          — kept; offline
    *   other    a refusal we cannot interpret      — kept; tried again later
+   * A held answer is sent again only for its own learner and only while it is
+   * the latest; any refusal asks first whose sitting this is.
    */
   const deliver = useCallback(async (e: Entry, mode: "LIVE" | "REPLAYED"): Promise<Delivery> => {
     let cur = e;
+    const item = e.presentedItemId;
+    const takSampai = (): Delivery => { void periksaBerakhir(); return "offline"; };
+    if (putusRef.current) return "putus";
+    if (mode === "REPLAYED") {
+      const milik = await milikSendiri();
+      if (milik === false) { putuskan("bukan_milik"); return "putus"; }
+      if (milik === null) { void periksaBerakhir(); return "pending"; }
+      if (actions.jawabanTersimpan) {
+        let j: Awaited<ReturnType<NonNullable<typeof actions.jawabanTersimpan>>>;
+        try { j = await actions.jawabanTersimpan(sessionId); } catch { return takSampai(); }
+        // PR081 (a finished certifying sitting reads no answers) is not «nothing is held»: what this browser knows decides
+        if (!j.ok && j.kode !== "PR081") { void periksaBerakhir(); return "pending"; }
+        const server = j.ok ? j.ringkasan.tertinggi[item] : undefined;
+        const terkirim = bacaTerkirim(sessionId, item);
+        if (!masihTerbaru(cur, server, terkirim)) {
+          gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan.diterima[item] : undefined);
+          return "diganti";
+        }
+      }
+    }
     for (let attempt = 0; attempt < 4; attempt++) {
+      if (putusRef.current) return "putus";
       let r: Awaited<ReturnType<typeof actions.submitAnswer>>;
       try {
         r = await actions.submitAnswer(cur.presentedItemId, cur.clientSeq, cur.value, mode);
       } catch {
-        return "offline";
+        return takSampai();
       }
       if (r.ok) {
         dropEntry(sessionId, cur);
-        const item = cur.presentedItemId;
+        catatTerkirim(sessionId, item, cur.clientSeq);
         serverSeqs.current[item] = Math.max(serverSeqs.current[item] ?? 0, cur.clientSeq);
+        // stored after time was up: not counted, so never shown as saved; the earlier answer stays
+        if (r.outcome === "RECORDED+retained_unscored") {
+          const v = cur.value;
+          setDraft((d) => {
+            if (!sameAnswer(d[item], v)) return d;
+            const sisa = { ...d };
+            delete sisa[item];
+            return sisa;
+          });
+          setTerlambat((t) => (t.includes(item) ? t : [...t, item]));
+          return "acked";
+        }
         // shown as the learner's answer only if nothing newer was taken since
         if (cur.clientSeq >= Math.max(issued.current[item] ?? 0, outboxMax(item))) {
           const v = cur.value;
@@ -322,18 +448,32 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         }
         return "acked";
       }
+      const milik = await milikSendiri();
+      if (milik === false) {
+        // the press that found it out is not kept; an entry already held is
+        if (mode === "LIVE") dropEntry(sessionId, cur);
+        putuskan("bukan_milik");
+        return "putus";
+      }
+      if (milik === null) { void periksaBerakhir(); return "pending"; }
       if (r.code === "PR001") {
         const held = Number(r.detail);
-        if (Number.isFinite(held)) {
-          serverSeqs.current[cur.presentedItemId] = Math.max(serverSeqs.current[cur.presentedItemId] ?? 0, held);
+        const ada = Number.isFinite(held) ? held : 0;
+        // checked again before renumbering: a held answer never takes a new number over a later one
+        if (mode === "REPLAYED" && !masihTerbaru(cur, { seq: ada }, bacaTerkirim(sessionId, item))) {
+          gantikan(cur, ada);
+          return "diganti";
         }
+        serverSeqs.current[item] = Math.max(serverSeqs.current[item] ?? 0, ada);
         dropEntry(sessionId, cur);
-        cur = { ...cur, clientSeq: nextSeq(cur.presentedItemId) };
+        // a fresh press is the latest: what it now stands on is what PINTAR holds
+        cur = { ...cur, clientSeq: nextSeq(item), dasar: Math.max(cur.dasar ?? 0, ada) };
         putEntry(sessionId, cur);
         continue;
       }
       if (r.code === "PR002") {
         dropEntry(sessionId, cur);
+        setDitolak(tambahDaftar(kunciDitolak(sessionId), item));
         // A1: an answer into a sitting the teacher ended is told which ending it was
         const a = akhirDariGalat(r.code, r.detail);
         if (a === "dinilai" || a === "tidak_dihitung") akhiri(a);
@@ -341,19 +481,22 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       }
       // A3: another session controls the sitting; the entry stays held (counted on the panel), and nothing retries it
       if (r.code === "PR170" && r.detail === "SITTING_NOT_CONTROLLER") return "lain";
+      void periksaBerakhir();
       return "pending";
     }
     return "pending";
-  }, [actions, akhiri, nextSeq, outboxMax, sessionId]);
+  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, sessionId]);
 
   /** Every entry still held, oldest first per item. Stops at the first lost request. */
   const flush = useCallback(async (): Promise<Delivery | "clear"> => {
+    if (putusRef.current) return "putus";
     if (lainRef.current) return "lain";
     let result: Delivery | "clear" = "clear";
     for (const e of readEntries(sessionId)) {
       const o = await deliver(e, "REPLAYED");
       if (o === "offline") { result = "offline"; break; }
       if (o === "lain") { setLain(true); break; }
+      if (o === "putus") { result = "putus"; break; }
       if (o === "closed") result = "closed";
       else if (o === "pending" && result === "clear") result = "pending";
     }
@@ -387,6 +530,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   }, [flush, pulihkan]);
 
   const send = useCallback(async (entry: PaperEntry, value: Answer) => {
+    if (putusRef.current) return;
     const item = entry.presentedItemId;
     const heldForItem = readEntries(sessionId).some((e) => e.presentedItemId === item);
     if (sameAnswer(accepted[item], value) && !heldForItem) return;
@@ -398,6 +542,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     setOnline(o !== "offline");
     if (o === "closed") setClosed(true);
     if (o === "lain") { setLain(true); return; }
+    if (o === "putus") return;
     // A1 (A1-R1): and on every send
     if (o !== "offline") void periksaKeadaan();
   }, [accepted, deliver, nextSeq, periksaKeadaan, sessionId]);
@@ -411,14 +556,21 @@ export default function ItemPlayer(props: ItemPlayerProps) {
    * not hold every one of them, whatever this page believed.
    */
   const finish = useCallback(async () => {
-    if (finishing) return;
+    if (finishing || putusRef.current) return;
+    // an unread notice about an answer that was not sent stops the hand-in here (never a deadline or a teacher's end)
+    if (bacaDaftar(kunciDiganti(sessionId)).length > 0) { pemberitahuanGanti.current?.focus(); return; }
     setFinishing(true);
     setNotice(null);
     try {
+      // asked before anything on screen is taken: nothing of this press is kept if the sitting is not the signed-in person's
+      if ((await milikSendiri()) === false) { putuskan("bukan_milik"); return; }
       for (const u of belumDisimpan(paper.map((p) => p.presentedItemId), draft, accepted, readEntries(sessionId))) {
         putEntry(sessionId, { presentedItemId: u.presentedItemId, clientSeq: nextSeq(u.presentedItemId), value: u.value });
       }
       const f = await flush();
+      if (f === "putus") return;
+      // found while sending: this press stops at the notice
+      if (bacaDaftar(kunciDiganti(sessionId)).length > 0) { setAsking(false); return; }
       if (f === "offline") { setNotice("sync.belum_terkirim"); return; }
       if (readEntries(sessionId).length > 0) { setNotice("sync.belum_tersimpan"); return; }
       const manifest: Record<string, number> = {};
@@ -431,7 +583,14 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         r = await actions.finishSession(sessionId, manifest);
       } catch {
         setNotice("sync.belum_terkirim");
+        void periksaBerakhir();
         return;
+      }
+      if (!r.ok) {
+        // asked before anything else, and before any certificate call
+        const milik = await milikSendiri();
+        if (milik === false) { putuskan("bukan_milik"); return; }
+        if (milik === null) { setNotice("sync.belum_terkirim"); void periksaBerakhir(); return; }
       }
       // defect (10 Nov): a sitting the school ended (akhiri_penugasan) is said as such, not as unsaved answers
       // A1 (A1-B1): the teacher ended this one sitting as not counted; its own notice, never the assignment's
@@ -456,7 +615,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     } finally {
       setFinishing(false);
     }
-  }, [accepted, actions, akhiri, draft, finishHref, finishing, flush, memintaSertifikat, nextSeq, paper, router, sessionId]);
+  }, [accepted, actions, akhiri, draft, finishHref, finishing, flush, memintaSertifikat, milikSendiri, nextSeq, paper, periksaBerakhir, putuskan, router, sessionId]);
 
   // ---------------------------------------- integrity observations (F-09)
   /*
@@ -471,7 +630,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const observe = useCallback((category: "VISIBILITY_CHANGE" | "RECONNECT" | "RAPID_OPTION_CHANGE",
                                observation: Record<string, number | string>) => {
     const now = Date.now();
-    if (now - (lastSignal.current[category] ?? 0) < 10_000) return;
+    if (putusRef.current || now - (lastSignal.current[category] ?? 0) < 10_000) return;
     lastSignal.current[category] = now;
     void actions.noteIntegrity(sessionId, category, observation).catch(() => undefined);
   }, [actions, sessionId]);
@@ -511,7 +670,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const diterima = useRef(accepted);
   useEffect(() => { diterima.current = accepted; }, [accepted]);
   useEffect(() => {
-    if (!current) return;
+    if (!current || putus) return;
     let alive = true;
     let timer: number | undefined;
     const itemId = current.presentedItemId;
@@ -531,6 +690,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       } catch {
         // the request never arrived: offline mode, and the probe below looks for the network
         if (alive) setOnline(false);
+        void periksaBerakhir();
         return;
       }
       if (!alive || ditutup.current.has(itemId)) return;
@@ -551,7 +711,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       tanyaBantuan.current = null;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [actions, current, jendelaBantuan, sessionId]);
+  }, [actions, current, jendelaBantuan, periksaBerakhir, putus, sessionId]);
 
   // an answer the server holds ends the hesitation: while help is on screen, ask once so the offer follows the server
   const terimaKini = current ? accepted[current.presentedItemId] : undefined;
@@ -565,6 +725,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // notice clears and the probe stops. Nothing runs while online. The probe is a static file the proxy does not
   // see: no session check, no database, no decision but the notice.
   useEffect(() => {
+    if (putus) return;
     if (online) return;
     // item 17: the first success takes the same recovery as the browser's `online`, sending the held answers
     return periksaSaatLuring(
@@ -572,7 +733,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       () => pulihkanRef.current(),
       5000,
     );
-  }, [online]);
+  }, [online, putus]);
 
   // counting up, never down (§4). The server owns the deadline; this is display.
   useEffect(() => {
@@ -647,6 +808,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!current || diakhiri) return;
+      if (putus) return;
       if (ditahan) return;
       if (lewat) return;
       const target = e.target as HTMLElement | null;
@@ -665,19 +827,41 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [choose, current, diakhiri, ditahan, go, index, lewat]);
+  }, [choose, current, diakhiri, ditahan, go, index, lewat, putus]);
+
+  // once, when the time runs out with answers still held (§1)
+  useEffect(() => {
+    if (lewat && readEntries(sessionId).length > 0) void periksaBerakhir();
+  }, [lewat, periksaBerakhir, sessionId]);
 
   if (!current) return null;
+  // no question, no name; nothing of this sitting is left on screen
+  if (putus) {
+    const tertahan = readEntries(sessionId);
+    return (
+      <PanelSesiBerakhir
+        sebab={putus} kata={kata} locale={props.locale}
+        tertahan={new Set(tertahan.map((e) => e.presentedItemId)).size}
+        takDisimpan={belumDisimpan(paper.map((p) => p.presentedItemId), draft, accepted, tertahan).length}
+        sudahSelesai={diakhiri || closed}
+        // a Uji Penguasaan is continued only with permission; not said once it is over or its time is up
+        izin={memintaSertifikat && !diakhiri && !closed && !lewat}
+      />
+    );
+  }
   // A3 (Daisy §1, §4 (c), §5): the old session's neutral panel, in place of the question area. Not an error colour and
   // not an alert: nothing went wrong for the learner. The answers still held here are counted; none is sent again
   if (lain) {
     return (
-      <section className="pin-pending" role="status" data-dilanjutkan-lain="">
+      <>
+      {props.children}
+      <section className="pin-pending" role="status" data-pemain="" data-dilanjutkan-lain="">
         <h2>{kata("pengerjaan.pulih.lain_judul")}</h2>
         <p>{kata("pengerjaan.galat.sitting_not_controller")}</p>
         {pending > 0 ? <p data-belum-tersimpan={pending}>{isi(kata("pengerjaan.pulih.belum_tersimpan"), { n: format.number(pending, props.locale) })}</p> : null}
         <div className="pin-actions"><Link className="pin-btn" href="/belajar" data-lain-kembali="">{kata("tolak.kembali")}</Link></div>
       </section>
+      </>
     );
   }
   const chosen = answerOf(current);
@@ -695,7 +879,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const opened = levels.itemId === itemId ? levels.opened : [];
 
   const openLevel = async (level: number) => {
-    const r = await actions.openAssistance(itemId, level);
+    let r: Awaited<ReturnType<typeof actions.openAssistance>>;
+    try { r = await actions.openAssistance(itemId, level); } catch { setOnline(false); void periksaBerakhir(); return; }
     if (r.ok) {
       setLevels((l) => (l.itemId === itemId
         ? { itemId, opened: [...l.opened, r.level] }
@@ -705,8 +890,32 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     }
   };
 
+  const urutanSoal = (daftar: string[]) => paper.flatMap((p, i) => (daftar.includes(p.presentedItemId) ? [i] : []));
+  const nomor = (daftar: number[]) => daftar.map((i) => format.number(i + 1, props.locale)).join(", ");
+  const soalDiganti = urutanSoal(diganti);
+  const soalTerlambat = urutanSoal(terlambat);
+  const jumlahDitolak = urutanSoal(ditolak).length;
+
   return (
-    <div className="pin-player">
+    <>
+    {props.children}
+    <div className="pin-player" data-pemain="">
+      {soalDiganti.length > 0 ? (
+        <div className="pin-pending" role="status" tabIndex={-1} ref={pemberitahuanGanti} data-diganti="">
+          <p>{isi(kata("pengerjaan.berakhir.lebih_baru"), { nomor: nomor(soalDiganti) })}</p>
+          {!diakhiri && !ditahan && !lewat ? <p>{kata("pengerjaan.berakhir.pilih_lagi")}</p> : null}
+          <div className="pin-actions">
+            <button disabled={diakhiri || ditahan || lewat} type="button" className="pin-btn" onClick={() => go(soalDiganti[0])}>
+              {isi(kata("pengerjaan.berakhir.buka_soal"), { n: format.number(soalDiganti[0] + 1, props.locale) })}
+            </button>
+            <button disabled={diakhiri || ditahan || lewat} type="button" className="pin-btn" onClick={() => { tulisNilai(kunciDiganti(sessionId), null); setDiganti([]); }}>
+              {kata("tur.tip.mengerti")}
+            </button>
+          </div>
+        </div>
+      ) : null}
+      {soalTerlambat.length > 0 ? <p className="pin-pending" role="status" data-tidak-dinilai="">{isi(kata("pengerjaan.berakhir.tidak_dinilai"), { nomor: nomor(soalTerlambat) })}</p> : null}
+      {jumlahDitolak > 0 ? <p className="pin-pending" role="status" data-terlambat="">{isi(kata("pengerjaan.berakhir.terlambat"), { n: format.number(jumlahDitolak, props.locale) })}</p> : null}
       {/* ---------------------------------------------------------- chrome */}
       <div className="pin-soalbar">
         {/* Daisy (a533ba7a): a held sitting shows its held state, never a running count */}
@@ -763,6 +972,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
                   else if ((await actions.pauseSession(sessionId)).ok) setPaused(true); else void periksaKeadaan();
                 } catch {
                   setOnline(false);
+                  void periksaBerakhir();
                 }
               }}
               className="pin-btn"
@@ -927,7 +1137,10 @@ export default function ItemPlayer(props: ItemPlayerProps) {
           </button>
         ) : formal ? (
           !asking && (
-            <button disabled={diakhiri || ditahan || lewat} ref={kumpulkan} type="button" onClick={() => { setNotice(null); setAsking(true); }}
+            <button disabled={diakhiri || ditahan || lewat} ref={kumpulkan} type="button"
+              // an unread notice about an answer that was not sent stops this press and takes the focus
+              onClickCapture={(e) => { if (soalDiganti.length > 0) { e.stopPropagation(); pemberitahuanGanti.current?.focus(); } }}
+              onClick={() => { setNotice(null); setAsking(true); }}
               className="pin-btn pin-primary">
               {kata("posttest.submit")}
             </button>
@@ -944,5 +1157,6 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         )}
       </nav>
     </div>
+    </>
   );
 }

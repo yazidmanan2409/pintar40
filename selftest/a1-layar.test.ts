@@ -497,7 +497,8 @@ rollback;
         ["sync.diakhiri_guru_tidak_dihitung", "learner", "Guru Anda mengakhiri asesmen ini. Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada."],
         ["sync.lihat_hasil", "learner", "Lihat hasil"],
         ["sync.waktu_ditambah", "learner", "Waktu Anda ditambah {n} menit."],
-        ["sync.waktu_habis", "learner", "Waktu habis. Jawaban yang sudah tersimpan sudah dinilai."],
+        // RESTATED (assessment continuity correction; Daisy's words). Was: «Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.»
+        ["sync.waktu_habis", "learner", "Waktu habis. Jawaban yang tersimpan sebelum waktu habis sudah dinilai."],
         ["siklus.kartu.ditahan", "learner", "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya."],
         ["sync.lanjut_sisa", "learner", "Lanjutkan · sisa {durasi}"],
         ["siklus.kartu.tidak_dihitung", "learner", "Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada."],
@@ -1034,7 +1035,7 @@ rollback;
         psql(`select public.pengerjaan_tutup_terjadwal(1000)`);
         const k4 = await kartu();
         c.expect(psql(`select status || '|' || closure_kind from public.assessment_sessions where id = ${lit(s2)}`) === "FINALIZED|DEADLINE"
-          && k4.length > 0 && k4.some((k) => teks(k).includes("Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.")) && !/Anda (sudah )?mengumpulkan/i.test(kata(k4)) && reasonFree(k4),
+          && k4.length > 0 && k4.some((k) => teks(k).includes("Waktu habis. Jawaban yang tersimpan sebelum waktu habis sudah dinilai.")) && !/Anda (sudah )?mengumpulkan/i.test(kata(k4)) && reasonFree(k4),
           `after the deadline's ending the card reads: ${kata(k4).slice(0, 300)}`);
 
         // ---- a request waiting and a request declined: nothing; an approval: «… dapat dikerjakan sekali lagi.» and «Mulai»
@@ -1066,7 +1067,7 @@ rollback;
         c.expect(rapi(hp).includes('name="penugasan"') && !rapi(hp).includes("pin-soal"), "the Uji Penguasaan does not open its orientation again after a not-counted ending");
         return c.verdict("as the learner on Belajar in the running app: a sitting the teacher ended as not counted says «Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda…» and its "
           + "instrument opens the orientation again; a held one says «Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.», offers no way in and cannot be entered by its address; "
-          + "once the teacher resumes it the card offers «Lanjutkan · sisa … menit»; one ended at its deadline says «Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.», never a "
+          + "once the teacher resumes it the card offers «Lanjutkan · sisa … menit»; one ended at its deadline says «Waktu habis. Jawaban yang tersimpan sebelum waktu habis sudah dinilai.», never a "
           + "hand-in; a waiting and a declined request say nothing; an approval says «… dapat dikerjakan sekali lagi.» with «Mulai» and the orientation; no reason is ever on the page");
       } finally {
         bersihkan();

@@ -19,6 +19,7 @@ import ItemPlayer from "./ItemPlayer";
 import LanjutkanDiSini from "./LanjutkanDiSini";
 import BarisLanjut from "./BarisLanjut";
 import { kiniPermintaan, pengerjaanSaya } from "@/lib/pengerjaan";
+import { denganDihitung } from "@/lib/jawaban-server";
 import { arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
 import { lewatTenggat } from "@/lib/pengerjaan-kontrak";
 import { isi } from "@/lib/isi";
@@ -217,12 +218,13 @@ export default async function PermukaanAsesmen({
   // Sharon 10:57Z (2): the request's own time, read as the rest of this page reads it, for the player's first-paint lock
   const kiniPemain = await kiniPermintaan();
 
-  const accepted: Record<string, { posisi: number } | { posisi: number[] }> = {};
+  // numbering reads every row PINTAR holds; what is shown as saved is what is counted
   const seqs: Record<string, number> = {};
   for (const row of prior) {
     seqs[row.presented_item_id] = Math.max(seqs[row.presented_item_id] ?? 0, row.client_seq);
-    if (row.posisi != null) accepted[row.presented_item_id] = { posisi: row.posisi } as never;
   }
+  const jawaban = await denganDihitung(await supabaseServer(), sesi, prior);
+  const accepted = jawaban.diterima;
 
   return (
     <>
@@ -230,21 +232,12 @@ export default async function PermukaanAsesmen({
           three ways out of a timed task is inviting the learner to take one. */}
       <CangkangPengalaman locale={locale} kind="focus" />
       <main id="isi" tabIndex={-1} className="pin-col">
-        {/* A2a, THE PLAN item 3: on reopening a sitting a stop held, once, until it is answered again */}
-        {keadaan?.dilepas_henti ? (
-          <p className="pin-mm" role="status" data-dilepas-henti="">
-            {keadaan.tenggat
-              ? isi(s("pengerjaan.dilepas_henti"), { durasi: format.sisa(detikTersisa(keadaan.tenggat), locale) })
-              : s("pengerjaan.dilepas_henti_tanpa")}
-          </p>
-        ) : null}
-        {/* A3 (Daisy §1, §2.3): after a recovery, its quiet line */}
-        <BarisLanjut sesi={sesi} izinDipakai={keadaan?.izin_dipakai === true} locale={locale} stage={stage} />
         <ItemPlayer
           sessionId={sesi}
           paper={paper}
           accepted={accepted}
           seqs={seqs}
+          tidakDihitung={jawaban.tidakDihitung}
           mode={mode}
           memintaSertifikat={session?.mode === "POST_TEST"}
           stage={session?.stage ?? null}
@@ -258,7 +251,18 @@ export default async function PermukaanAsesmen({
           locale={locale}
           tahapBelajar={stage}
           actions={actions}
-        />
+        >
+          {/* A2a, THE PLAN item 3: on reopening a sitting a stop held, once, until it is answered again */}
+          {keadaan?.dilepas_henti ? (
+            <p className="pin-mm" role="status" data-dilepas-henti="">
+              {keadaan.tenggat
+                ? isi(s("pengerjaan.dilepas_henti"), { durasi: format.sisa(detikTersisa(keadaan.tenggat), locale) })
+                : s("pengerjaan.dilepas_henti_tanpa")}
+            </p>
+          ) : null}
+          {/* A3 (Daisy §1, §2.3): after a recovery, its quiet line */}
+          <BarisLanjut sesi={sesi} izinDipakai={keadaan?.izin_dipakai === true} locale={locale} stage={stage} />
+        </ItemPlayer>
       </main>
     </>
   );

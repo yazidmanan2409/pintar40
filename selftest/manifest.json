@@ -4297,7 +4297,7 @@
     {
       "id": "ARC-C310",
       "runner": "static",
-      "proves": "AR-C row 3, Daisy c9c4d17f and Sharon 10:57Z (2), (3), red first, selftest/arc-c3.test.ts reads the copy table (pengerjaan.waktu_habis_kirim in Daisy's words) and ItemPlayer, PermukaanAsesmen, the home and the panel: «sedang dikirim» with no link while answers are queued past the deadline, then pengerjaan.waktu_habis with «Kembali ke Belajar»; the player locked from the route's own server read (lewatAwal, keadaanAwal); «Tersimpan» set only on the server's acknowledgement; the home and the panel pass the window to posisi"
+      "proves": "AR-C row 3, Daisy c9c4d17f and Sharon 10:57Z (2), (3), red first, selftest/arc-c3.test.ts reads the copy table (pengerjaan.waktu_habis_kirim in Daisy's words) and ItemPlayer, PermukaanAsesmen, the home and the panel: the line that PINTAR has not confirmed receiving every answer, with no link, while answers are queued past the deadline, then pengerjaan.waktu_habis with «Kembali ke Belajar»; the player locked from the route's own server read (lewatAwal, keadaanAwal); «Tersimpan» set only on the server's acknowledgement; the home and the panel pass the window to posisi"
     },
     {
       "id": "ARC-C311",
@@ -6408,7 +6408,7 @@
     {
       "id": "A1-A03",
       "runner": "app",
-      "proves": "A1 · sitting control, the screens (docs/completion-4.1/batches/A1-COMPLETION.md, «Pre-build review: outcome»; Daisy's review Q4, Q5, A1-B1, A1-R1), selftest/a1-layar.test.ts, through the running app as the learner on Belajar: a sitting the teacher ended as not counted says its own sentence and its instrument opens the orientation again; a held sitting says «Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.», offers no way in and cannot be entered by its address; once resumed the card offers «Lanjutkan · sisa … menit»; one ended at its deadline says «Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.», never a hand-in; a waiting and a declined request say nothing; an approval says «… dapat dikerjakan sekali lagi.» with «Mulai» and the orientation; no reason is ever on the learner's page"
+      "proves": "A1 · sitting control, the screens (docs/completion-4.1/batches/A1-COMPLETION.md, «Pre-build review: outcome»; Daisy's review Q4, Q5, A1-B1, A1-R1), selftest/a1-layar.test.ts, through the running app as the learner on Belajar: a sitting the teacher ended as not counted says its own sentence and its instrument opens the orientation again; a held sitting says «Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.», offers no way in and cannot be entered by its address; once resumed the card offers «Lanjutkan · sisa … menit»; one ended at its deadline says «Waktu habis. Jawaban yang tersimpan sebelum waktu habis sudah dinilai.», never a hand-in; a waiting and a declined request say nothing; an approval says «… dapat dikerjakan sekali lagi.» with «Mulai» and the orientation; no reason is ever on the learner's page"
     },
     {
       "id": "A1-J01",
@@ -10203,6 +10203,11 @@
       "id": "SESI-K02",
       "runner": "static",
       "proves": "a held answer is sent only while it is still the learner's latest (masihTerbaru in src/lib/kumpulkan.ts executed over each clause)"
+    },
+    {
+      "id": "SESI-K03",
+      "runner": "static",
+      "proves": "only an answer that counts is read as saved (ringkasJawaban in src/lib/kumpulkan.ts executed): the newest counted row wins, an uncounted row is never accepted, and a failed read claims nothing"
     },
     {
       "id": "MULAI-U07",

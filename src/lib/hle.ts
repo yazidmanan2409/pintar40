@@ -483,6 +483,19 @@ export type HleEvent =
   | "pengerjaan.pulih.perlu_izin_isi"
   | "pengerjaan.pulih.coba_lagi"
   | "pengerjaan.pulih.diperiksa"
+  | "pengerjaan.berakhir.judul"
+  | "pengerjaan.berakhir.belum"
+  | "pengerjaan.berakhir.tak_disimpan"
+  | "pengerjaan.berakhir.masuk"
+  | "pengerjaan.berakhir.izin"
+  | "pengerjaan.berakhir.tombol"
+  | "pengerjaan.berakhir.terlambat"
+  | "pengerjaan.berakhir.belum_dipastikan"
+  | "pengerjaan.berakhir.beri_tahu"
+  | "pengerjaan.berakhir.lebih_baru"
+  | "pengerjaan.berakhir.pilih_lagi"
+  | "pengerjaan.berakhir.buka_soal"
+  | "pengerjaan.berakhir.tidak_dinilai"
   | "pengerjaan.galat.sitting_failed"
   // C1w: the item workbench's refusals and problems (src/lib/soal-kontrak.ts)
   | "studio.soal.galat.draft_not_allowed"
@@ -4639,6 +4652,19 @@ const table: Table = {
   "pengerjaan.pulih.perlu_izin_isi": { default: "Karena Anda masuk lagi atau berganti perangkat, Uji Penguasaan ini hanya dapat dilanjutkan bila guru Anda mengizinkannya. Permintaan Anda tampil di daftar kelas guru Anda. Beri tahu guru Anda juga: {judul}. Setelah guru mengizinkan, pilih Coba lagi.", en: "Because you signed in again or changed device, this Mastery Check can only continue if your teacher allows it. Your request shows on your teacher's class list. Tell your teacher too: {judul}. Once your teacher allows it, choose Try again." },
   "pengerjaan.pulih.coba_lagi": { default: "Coba lagi", en: "Try again" },
   "pengerjaan.pulih.diperiksa": { default: "Diperiksa pukul {jam}.", en: "Checked at {jam}." },
+  "pengerjaan.berakhir.judul": { default: "Sesi di perangkat ini sudah berakhir.", en: "Your session on this device has ended." },
+  "pengerjaan.berakhir.belum": { default: "{n} jawaban belum pasti tersimpan di PINTAR.", en: "Answers that may not be saved in PINTAR: {n}." },
+  "pengerjaan.berakhir.tak_disimpan": { default: "{m} pilihan belum disimpan dengan «Simpan jawaban ini», jadi tidak tercatat.", en: "Choices not saved with «Save this answer», so not recorded: {m}." },
+  "pengerjaan.berakhir.masuk": { default: "Masuk lagi di perangkat ini.", en: "Sign in again on this device." },
+  "pengerjaan.berakhir.izin": { default: "Untuk melanjutkan Uji Penguasaan ini, Anda memerlukan izin.", en: "To continue this Mastery Check, you need permission." },
+  "pengerjaan.berakhir.tombol": { default: "Masuk lagi", en: "Sign in again" },
+  "pengerjaan.berakhir.terlambat": { default: "{n} jawaban di perangkat ini tidak bisa dikirim lagi, dan belum pasti tersimpan di PINTAR.", en: "Answers on this device that can no longer be sent and may not be saved in PINTAR: {n}." },
+  "pengerjaan.berakhir.belum_dipastikan": { default: "{n} jawaban di perangkat ini belum pasti tersimpan di PINTAR.", en: "Answers on this device that may not be saved in PINTAR: {n}." },
+  "pengerjaan.berakhir.beri_tahu": { default: "Beri tahu yang memberikan asesmen ini.", en: "Tell whoever gave you this assessment." },
+  "pengerjaan.berakhir.lebih_baru": { default: "Soal {nomor}: jawaban yang lebih baru sudah tersimpan, jadi pilihan sebelumnya di perangkat ini tidak dikirim.", en: "Questions with a later answer already saved: {nomor}. What was chosen earlier on this device was not sent." },
+  "pengerjaan.berakhir.pilih_lagi": { default: "Anda boleh memilih lagi.", en: "You can choose again." },
+  "pengerjaan.berakhir.buka_soal": { default: "Buka soal {n}", en: "Go to question {n}" },
+  "pengerjaan.berakhir.tidak_dinilai": { default: "Soal {nomor}: jawaban ini baru tersimpan setelah waktu habis, jadi tidak dinilai.", en: "Questions with an answer that arrived after time was up: {nomor}. An answer saved that late is not scored." },
   "pengerjaan.galat.sitting_failed": { default: "Perubahan belum tersimpan. Coba lagi.", en: "The change was not saved. Try again." },
   // C1w (O41-10, O41-11, O41-18, O41-19): the item workbench's refusals, said to the staff who meet them
   "studio.soal.galat.draft_not_allowed": { default: "Anda tidak dapat mengubah soal dalam draf ini.", en: "You cannot change the questions in this draft." },
@@ -4989,7 +5015,7 @@ const table: Table = {
   "sync.diakhiri_guru_tidak_dihitung": { default: "Guru Anda mengakhiri asesmen ini. Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.", en: "Your teacher ended this assessment. It is not counted and does not use one of your attempts. The answers already saved are kept." },
   "sync.lihat_hasil": { default: "Lihat hasil", en: "See the result" },
   "sync.waktu_ditambah": { default: "Waktu Anda ditambah {n} menit.", en: "You were given {n} more minutes." },
-  "sync.waktu_habis": { default: "Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.", en: "Time ran out. The answers already saved have been scored." },
+  "sync.waktu_habis": { default: "Waktu habis. Jawaban yang tersimpan sebelum waktu habis sudah dinilai.", en: "Time ran out. Answers saved before time was up have been scored." },
   "siklus.kartu.ditahan": { default: "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.", en: "This assessment is on hold. Your teacher will decide what happens next." },
   "sync.lanjut_sisa": { default: "Lanjutkan · sisa {durasi}", en: "Continue · {durasi} left" },
   "sync.lanjut_polos": { default: "Lanjutkan", en: "Continue" },
@@ -5805,9 +5831,9 @@ const table: Table = {
   "pengerjaan.sisa_lima": { default: "Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", en: "Less than 5 minutes left. Answers already saved are still scored." },
   // AR-C row 3, Sharon C-R3-G1 and Daisy R3-D (02dfed5f): the player past its deadline, before the close, in the clock's
   // slot, then «Kembali ke Belajar»; these words hold whatever the grace for late answers is
-  "pengerjaan.waktu_habis": { default: "Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.", en: "Time is up. Answers already saved will be scored." },
+  "pengerjaan.waktu_habis": { default: "Waktu sudah habis. Jawaban yang tersimpan sebelum waktu habis akan dinilai.", en: "Time is up. Answers saved before time was up will be scored." },
   // Daisy c9c4d17f: the same window while answers made before the deadline are still sending; no link; never «gagal» while a retry is pending
-  "pengerjaan.waktu_habis_kirim": { default: "Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.", en: "Time is up. Your answers are being sent. Keep this page open." },
+  "pengerjaan.waktu_habis_kirim": { default: "Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka.", en: "Time is up. PINTAR has not confirmed receiving all your answers. Keep this page open." },
   "pengerjaan.dilepas_henti": { default: "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {durasi}.", en: "This assessment was held during the stop. Your time left: {durasi}." },
   "pengerjaan.dilepas_henti_tanpa": { default: "Asesmen ini ditahan selama penghentian.", en: "This assessment was held during the stop." },
   // A2a, Daisy (A2A-DITUTUP-BERJALAN.md §2): the results stage while held sittings still run past the assignment's close
@@ -6292,7 +6318,7 @@ const table: Table = {
   "siklus.di.penguasaan_berjalan": { default: "Uji Penguasaan sedang berjalan", en: "The Mastery Check is in progress" },
   // AR-C row 3 (Daisy, ARC-KATA «Row 3: two more step states», 2536d42f): a short heading and a line under it; no verdict word
   "siklus.di.penguasaan_dikumpulkan": { default: "Uji Penguasaan sudah dikumpulkan", en: "The Mastery Check is handed in" },
-  "siklus.di.penguasaan_dikumpulkan_arti": { default: "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", en: "Its result is being prepared. You don't need to do anything." },
+  "siklus.di.penguasaan_dikumpulkan_arti": { default: "Hasilnya sedang disiapkan.", en: "Its result is being prepared." },
   "siklus.di.penguasaan_berakhir": { default: "Uji Penguasaan sudah berakhir", en: "The Mastery Check has ended" },
   "siklus.di.penguasaan_berakhir_arti": { default: "Tanyakan langkah berikutnya kepada guru Anda.", en: "Ask your teacher what comes next." },
   "siklus.di.penguasaan_waktu_habis": { default: "Waktu Uji Penguasaan sudah habis", en: "The Mastery Check's time is up" },
@@ -6376,8 +6402,8 @@ const table: Table = {
   "siklus.habis.belum_beranda": { default: "Hasil tiap bab tertulis di bawah. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "Each chapter's result is shown below. Ask your teacher whether an extra attempt can be requested." },
   "siklus.lihat_sertifikat": { default: "Lihat sertifikat", en: "See the certificate" },
 
-  "sync.offline": { default: "Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.", en: "You are offline. Your answers are saved and sent once you are back on." },
-  "sync.pending": { default: "Mengirim jawaban yang tertunda…", en: "Sending the answers that are waiting…" },
+  "sync.offline": { default: "Tidak tersambung ke internet. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Biarkan halaman ini terbuka; PINTAR mencoba mengirimnya saat tersambung lagi.", en: "You are offline. Answers that may not be saved in PINTAR are still on this device. Keep this page open; PINTAR tries to send them once you are back on." },
+  "sync.pending": { default: "Ada jawaban yang belum pasti tersimpan di PINTAR.", en: "Some answers may not be saved in PINTAR yet." },
   "studio.title": { default: "Studio", en: "Studio" },
   "evaluasi.judul": { default: "Ruang Peragaan", en: "Demonstration Room" },
   "evaluasi.intro": { default: "Lihat PINTAR dari sudut pandang orang yang berbeda di satu sekolah peragaan. Pilih satu sudut pandang untuk mulai.", en: "See PINTAR from the point of view of different people in one demonstration school. Choose a point of view to begin." },
@@ -6945,7 +6971,7 @@ const table: Table = {
   // learner gave is not yet on the server, and when an answer arrived after
   // the assessment had already closed. Neither blames the learner.
   "sync.belum_tersimpan": { default: "Ada jawaban yang belum tersimpan di server. Pastikan tersambung, lalu tekan sekali lagi.", en: "Some answers are not saved on the server yet. Make sure you are connected, then press again." },
-  "sync.belum_terkirim": { default: "Belum tersambung. Jawaban Anda tetap tersimpan di perangkat ini; coba lagi saat tersambung.", en: "Not connected yet. Your answers stay saved on this device; try again once you are connected." },
+  "sync.belum_terkirim": { default: "Asesmen ini belum pasti terkumpul. Coba lagi saat tersambung.", en: "This assessment may not be handed in yet. Try again once you are connected." },
   // F-01. The step after the intake: a provisioned person becomes someone
   // who can sign in. Plain words; the card PIN is shown once and said so.
   // BOB-51: «Kirim email uji», the platform admin's delivery proof (Daisy's words at the polish pass)
@@ -7817,7 +7843,7 @@ const table: Table = {
   // S-05 (Daisy's sweep): the hint states the rule the save applies
   "studio.definisi.petunjuk.komposisi": { default: "Kosongkan bila tingkat kesulitan soal tidak diatur. Jumlah ketiganya harus sama dengan Jumlah soal.", en: "Leave empty if the difficulty of the questions is not set. The three must add up to the Number of questions." },
   "studio.definisi.petunjuk.jeda": { default: "Murid boleh menyimpan, berhenti, lalu melanjutkan nanti.", en: "Students may save, stop and carry on later." },
-  "studio.definisi.petunjuk.luring": { default: "Murid boleh terus mengerjakan saat sinyal putus; jawabannya terkirim ketika tersambung lagi.", en: "Students may keep working when the signal drops; their answers are sent when it returns." },
+  "studio.definisi.petunjuk.luring": { default: "Murid boleh terus mengerjakan saat sinyal putus; PINTAR mencoba mengirim jawabannya saat tersambung lagi.", en: "Students may keep working when the signal drops; PINTAR tries to send their answers once they are back on." },
   "config.sekolah.sintetis": { default: "data uji", en: "test data" },
   "config.sekolah.aktif": { default: "aktif", en: "active" },
   "config.sekolah.nonaktif": { default: "nonaktif", en: "inactive" },
@@ -8659,6 +8685,12 @@ const table: Table = {
  * guessing at its reader.
  */
 const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; en: string }>>>> = {
+  "pengerjaan.berakhir.izin": {
+    SD: { id: "Untuk melanjutkan Uji Penguasaan ini, kamu perlu izin.", en: "To continue this Mastery Check, you need permission." },
+  },
+  "pengerjaan.berakhir.pilih_lagi": {
+    SD: { id: "Kamu boleh memilih lagi.", en: "You can choose again." },
+  },
   "siklus.kartu.ditahan": {
     SD: { id: "Asesmen ini ditahan. Gurumu yang memutuskan kelanjutannya.", en: "This assessment is on hold. Your teacher will decide what happens next." },
   },
@@ -8687,7 +8719,7 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
     SD: { id: "Pembelajaranmu", en: "Your learning" },
   },
   "siklus.di.penguasaan_dikumpulkan_arti": {
-    SD: { id: "Hasilnya sedang disiapkan. Kamu tidak perlu melakukan apa pun.", en: "Its result is being prepared. You don't need to do anything." },
+    SD: { id: "Hasilnya sedang disiapkan.", en: "Its result is being prepared." },
   },
   "siklus.di.penguasaan_berakhir_arti": {
     SD: { id: "Tanyakan langkah berikutnya kepada gurumu.", en: "Ask your teacher what comes next." },
@@ -8765,7 +8797,7 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
     SD: { id: "Karena kamu masuk lagi atau berganti perangkat, Uji Penguasaan ini hanya bisa dilanjutkan kalau gurumu mengizinkannya. Permintaanmu tampil di daftar kelas gurumu. Beri tahu gurumu juga: {judul}. Setelah gurumu mengizinkan, pilih Coba lagi.", en: "Because you signed in again or changed device, this Mastery Check can only continue if your teacher allows it. Your request shows on your teacher's class list. Tell your teacher too: {judul}. Once your teacher allows it, choose Try again." },
   },
   "pengerjaan.waktu_habis_kirim": {
-    SD: { id: "Waktu sudah habis. Jawabanmu sedang dikirim. Biarkan halaman ini terbuka.", en: "Time is up. Your answers are being sent. Keep this page open." },
+    SD: { id: "Waktu sudah habis. PINTAR belum memastikan menerima semua jawabanmu. Biarkan halaman ini terbuka.", en: "Time is up. PINTAR has not confirmed receiving all your answers. Keep this page open." },
   },
   "pengerjaan.dilepas_henti": {
     SD: { id: "Asesmen ini ditahan selama penghentian. Sisa waktumu: {durasi}.", en: "This assessment was held during the stop. Your time left: {durasi}." },
@@ -8780,10 +8812,10 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
     SD: { id: "Waktumu ditambah {n} menit.", en: "You were given {n} more minutes." },
   },
   "sync.offline": {
-    SD: { id: "Kamu sedang luring. Jawabanmu disimpan dan dikirim saat tersambung lagi.", en: "You are offline. Your answers are saved and sent once you are back on." },
+    SD: { id: "Tidak tersambung ke internet. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Biarkan halaman ini terbuka; PINTAR mencoba mengirimnya saat tersambung lagi.", en: "You are offline. Answers that may not be saved in PINTAR are still on this device. Keep this page open; PINTAR tries to send them once you are back on." },
   },
   "sync.belum_terkirim": {
-    SD: { id: "Belum tersambung. Jawabanmu tetap tersimpan di perangkat ini; coba lagi saat tersambung.", en: "Not connected yet. Your answers stay saved on this device; try again once you are connected." },
+    SD: { id: "Asesmen ini belum pasti terkumpul. Coba lagi saat tersambung.", en: "This assessment may not be handed in yet. Try again once you are connected." },
   },
   "sync.diakhiri_sekolah": {
     SD: { id: "Asesmen ini sudah ditutup dan tidak dinilai. Jawaban yang sudah tersimpan tetap ada. Kalau ada pertanyaan, tanyakan kepada gurumu.", en: "This assessment has been closed and is not scored. The answers already saved are kept. If you have a question, ask your teacher." },

@@ -65,3 +65,39 @@ export function masihTerbaru(e: Entry, server: { seq: number; value?: Answer } |
   if (tertinggi === e.clientSeq && server?.value && sameAnswer(server.value, e.value)) return true;
   return tertinggi <= Math.max(e.dasar ?? 0, terkirim) && terkirim <= e.clientSeq;
 }
+
+/** A row of `session_answers` (every answer of the sitting, its option as the learner saw it). */
+export type BarisJawaban = { presented_item_id: string; client_seq: number; posisi: unknown };
+/** The same answer as `responses` marks it, read by the learner themselves: which write it was and whether it is counted. */
+export type BarisDihitung = { presented_item_id: string; client_seq: number; generasi: number; is_final: boolean };
+export type RingkasanJawaban = {
+  /** per question, the highest seq PINTAR holds and the answer under it: what numbering and the newer-answer rule read */
+  tertinggi: Record<string, { seq: number; value?: Answer }>;
+  /** per question, the answer that is counted: the newest counted row (write, then seq). Only this is shown as saved. */
+  diterima: Record<string, Answer>;
+  /** questions with an answer PINTAR stored and does not count (it arrived after time was up) */
+  tidakDihitung: string[];
+};
+
+/** `dihitung` null: what is counted could not be read, so nothing is claimed as saved. */
+export function ringkasJawaban(jawaban: BarisJawaban[], dihitung: BarisDihitung[] | null): RingkasanJawaban {
+  const nilai = (posisi: unknown): Answer | undefined => (posisi == null ? undefined : ({ posisi } as Answer));
+  const tertinggi: RingkasanJawaban["tertinggi"] = {};
+  for (const b of jawaban) {
+    const ada = tertinggi[b.presented_item_id];
+    if (!ada || b.client_seq > ada.seq) tertinggi[b.presented_item_id] = { seq: b.client_seq, value: nilai(b.posisi) };
+  }
+  const menang: Record<string, BarisDihitung> = {};
+  const tidak = new Set<string>();
+  for (const b of dihitung ?? []) {
+    if (!b.is_final) { tidak.add(b.presented_item_id); continue; }
+    const ada = menang[b.presented_item_id];
+    if (!ada || b.generasi > ada.generasi || (b.generasi === ada.generasi && b.client_seq > ada.client_seq)) menang[b.presented_item_id] = b;
+  }
+  const diterima: Record<string, Answer> = {};
+  for (const [item, b] of Object.entries(menang)) {
+    const v = nilai(jawaban.find((j) => j.presented_item_id === item && j.client_seq === b.client_seq)?.posisi);
+    if (v) diterima[item] = v;
+  }
+  return { tertinggi, diterima, tidakDihitung: [...tidak] };
+}

@@ -3,6 +3,8 @@ import "./globals.css";
 import { t } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import EvaluationBanner from "./_evaluation-banner";
+import SisaJawaban from "@/components/sesi/SisaJawaban";
+import { keadaanSesi } from "@/app/belajar/actions";
 import PenjagaSesi from "@/components/PenjagaSesi";
 import FokusRute from "@/components/FokusRute";
 import PitaPemeliharaan from "@/components/pemeliharaan/PitaPemeliharaan";
@@ -46,6 +48,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* BOB-29: the inactivity clock of a shared computer or a class card; nothing for anybody else. W3.14: its
             warning stands at the top of the page, in the flow, so it never covers the work (Daisy, IdleWarning). */}
         <PenjagaSesi locale={locale} />
+        {/* held answers of a sitting that is over are never dropped unsaid (acts under /belajar only) */}
+        <SisaJawaban locale={locale} keadaanSesi={keadaanSesi} />
         {children}
       </body>
     </html>

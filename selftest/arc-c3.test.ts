@@ -200,7 +200,8 @@ export const arcC3Tests: SelfTest[] = [
       const c = new Checks();
       const kata: Array<[string, string, string]> = [
         ["siklus.di.penguasaan_dikumpulkan", "Uji Penguasaan sudah dikumpulkan", "The Mastery Check is handed in"],
-        ["siklus.di.penguasaan_dikumpulkan_arti", "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", "Its result is being prepared. You don't need to do anything."],
+        // RESTATED (assessment continuity correction; Daisy's words, Sharon's spec §8). Was: «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.» / «Its result is being prepared. You don't need to do anything.»
+        ["siklus.di.penguasaan_dikumpulkan_arti", "Hasilnya sedang disiapkan.", "Its result is being prepared."],
         ["siklus.di.penguasaan_berakhir", "Uji Penguasaan sudah berakhir", "The Mastery Check has ended"],
         ["siklus.di.penguasaan_berakhir_arti", "Tanyakan langkah berikutnya kepada guru Anda.", "Ask your teacher what comes next."],
         ["siklus.di.penguasaan_waktu_habis", "Waktu Uji Penguasaan sudah habis", "The Mastery Check's time is up"],
@@ -304,7 +305,8 @@ export const arcC3Tests: SelfTest[] = [
       }
       const wh = (telling("pengerjaan.waktu_habis" as HleEvent) ?? {}) as Record<string, string | undefined>;
       const kh = wh.default, ke = wh.en;
-      c.expect(kh === "Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai." && ke === "Time is up. Answers already saved will be scored.",
+      // RESTATED (same). Was: «Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.» / «Time is up. Answers already saved will be scored.»
+      c.expect(kh === "Waktu sudah habis. Jawaban yang tersimpan sebelum waktu habis akan dinilai." && ke === "Time is up. Answers saved before time was up will be scored.",
         `pengerjaan.waktu_habis is not Daisy's R3-D words: «${kh}» / «${ke}»`);
       return c.verdict("past the deadline every answering control and the keyboard are locked, the clock's slot says Daisy's pengerjaan.waktu_habis then «Kembali ke Belajar», and the outbox still sends; three plants caught");
     },
@@ -413,7 +415,8 @@ export const arcC3Tests: SelfTest[] = [
       const panel = baca("../src/app/belajar/[tugas]/page.tsx");
       const w = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
       const kirim = w("pengerjaan.waktu_habis_kirim");
-      c.expect(kirim.default === "Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka." && kirim.en === "Time is up. Your answers are being sent. Keep this page open.",
+      // RESTATED (same; the owner's sentence). Was: «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» / «Time is up. Your answers are being sent. Keep this page open.»
+      c.expect(kirim.default === "Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka." && kirim.en === "Time is up. PINTAR has not confirmed receiving all your answers. Keep this page open.",
         `pengerjaan.waktu_habis_kirim is not Daisy's words (c9c4d17f): «${kirim.default}» / «${kirim.en}»`);
       c.expect(/pending > 0 \? \(\s*<span className="pin-time" role="status" data-tenggat-lewat="kirim">\{kata\("pengerjaan\.waktu_habis_kirim"\)\}<\/span>/.test(pemain),
         "while answers are queued past the deadline the slot is not pengerjaan.waktu_habis_kirim alone (no link)");

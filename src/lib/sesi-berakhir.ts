@@ -4,6 +4,10 @@
  * keeps behaving as it does offline or on a server fault.
  */
 export const ALAMAT_SESI = "/api/belajar/sesi";
+/** Where the ended panel leads: the sign-in page, with no way back to this page asked for (D-132(e)). */
+export const ALAMAT_MASUK_LAGI = "/masuk?sesi=berakhir";
+/** Sent by the heartbeat on a 401; a page that says the ending itself prevents the reload. */
+export const PERISTIWA_BERAKHIR = "pintar:sesi-berakhir";
 
 export function sesiSudahBerakhir(status: number | null): boolean {
   return status === 401;

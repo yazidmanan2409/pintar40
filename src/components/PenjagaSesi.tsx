@@ -1,5 +1,6 @@
 "use client";
 
+import { PERISTIWA_BERAKHIR } from "@/lib/sesi-berakhir";
 import { useEffect, useRef, useState } from "react";
 import Ikon from "@/components/Ikon";
 import { t, type Locale } from "@/lib/hle";
@@ -86,7 +87,8 @@ export default function PenjagaSesi({ locale }: { locale: Locale }) {
       try {
         const r = await fetch("/api/sesi/detak", { method: "POST", cache: "no-store" });
         if (r.status === 423) void keTerkunci(false);
-        else if (r.status === 401) window.location.reload();
+        // an open assessment page says the ending itself; everywhere else the reload stays
+        else if (r.status === 401 && window.dispatchEvent(new CustomEvent(PERISTIWA_BERAKHIR, { cancelable: true }))) window.location.reload();
       } catch { /* offline: the next activity tries again */ }
     };
 
