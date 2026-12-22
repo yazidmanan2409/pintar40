@@ -49,7 +49,7 @@ Handlers (`/api/akun/foto`, `/api/akun/kartu`, `/api/assets/read-url`, `/api/ass
 
 | Row | Page | Key | State | Audience | Change | Red on the old code |
 |---|---|---|---|---|---|---|
-| C1 | every page that draws the shared refusal with the learner voice | `tolak.arti`, learner text only | any refusal | L; P | «Jika ini keliru, tanyakan kepada guru.» EN, staff and educator forms unchanged. No SD row | SD learner's held page: the second line carries no «Anda». Update the tests that hold the old learner sentence, not the staff one |
+| C1 | every page that draws the shared refusal with the learner voice | `tolak.arti`, learner text only | any refusal | L; P | «Jika ini keliru, tanyakan kepada guru.» EN, staff and educator forms unchanged. No SD row | SD learner's held page: the second line carries no «Anda». Update the tests that hold the old learner sentence, not the staff one (`selftest/mulai-tolak.test.ts` holds it too) |
 | C2 | `/studio/tinjau/kunci/[koreksi]`, `/studio/paket/[course]` (`DaftarDampak`) | `studio.kunci.dampak.kolom.target`, `.tercapai`, `.belum`, `.bila` (figure `{b}`) | correction preview; rows with and without a pass mark | S (question authors and reviewers) | Daisy's table word for word; rows with no pass mark keep «—» | `ars4-harapan.json`; `s1-kata` and `c1w-layar` hold the old sentence and change with it |
 
 ### E · route table (reconcile, do not re-audit)
