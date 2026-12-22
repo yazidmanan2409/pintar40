@@ -133,8 +133,8 @@ First pass: the unit's approved scope against its tests and merge record. The au
 | D2-04 | The class report's held sentence follows the one phrase | PoR 17 Dec 07:09Z | Z-UX saw it on screen | UNVERIFIED | **omitted** (C-04) |
 | S2a-01 | A refusal stays at the form and typed text comes back | AR-F; S2a scope | S2A-S01, B05 | UNVERIFIED | narrowed for the school-transfer request (C-20) |
 | H1-01 | Ten layout findings (L-02, 03, 07, 39, 40, 42, 52, 110, 111, 159) | AR-H | H1 walk: «did not reproduce» | UNVERIFIED | not shown fixed; one of the same group (L-153) reproduced later |
-| H1-02 | L-06 (refusal announced twice), L-41 at 1280 | AR-H | not measured | UNVERIFIED | evidence missing |
-| H1-03 | The tour notice at 320 and 1280, the doubled held-row sentence, the landing of a link at 321 to 389 px | PoR AR-D carries (7 Dec) | none found | UNVERIFIED | carried to «AR-H», then named in no unit after the 9 Dec restructure |
+| H1-02 | L-06 (refusal announced twice), L-41 at 1280 | AR-H | not measured | UNVERIFIED | evidence missing (C-50) |
+| H1-03 | The tour notice at 320 and 1280, the doubled held-row sentence, the landing of a link at 321 to 389 px | PoR AR-D carries (7 Dec) | none found | UNVERIFIED | carried to «AR-H», then named in no unit after the 9 Dec restructure (C-51) |
 | W1-01 | Every word on a page from the dictionary, in the reader's language | AR-G; W1 | `arc-lokal.test.ts` keeps two named exceptions | UNVERIFIED | narrowed: the lesson's fraction drawing is described in Indonesian only (C-21); the evaluator page is in S4 |
 
 ## Professional learning: added rows
@@ -155,8 +155,8 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-04 | A teacher reads two other sentences for «not enough evidence», not the approved one. | S3a-05, D2-04 | T3 | omitted |
 | C-05 | When an action is refused, the person has to type the reason or note again. | S2b-14, S3a-06 | — | omitted |
 | C-06 | An administrator whose same-name choice or «Nama ini benar» is refused is told nothing. | S2b-16 | — | narrowed |
-| C-07 | Nothing on screen: nobody can read which rule governs what a leader may see. | S2b-13 | — | narrowed |
-| C-08 | Nothing on screen: nothing proves a refused decision says the same thing every time. | S2b-17 | — | evidence missing |
+| C-07 | Nothing on screen: the rule that governs what a leader may see is not written down. Writing it closes this; no owner decision. | S2b-13 | — | document |
+| C-08 | Nothing on screen: the test that should hold a refused decision to one wording was never built (the reviewer confirms). | S2b-17 | — | evidence missing |
 | C-09 | A teacher sees one bar, not one dot per learner. | S3a-03 | T2 | exception proposed |
 | C-10 | On a recalculated certificate the learner reads two figures before being told it is still valid. | S3b-07 | — | omitted in the build |
 | C-11 | Two certificates of one chapter differ only by their label in the learner's list. | S3b-08 | — | deferred, needs the owner |
@@ -166,11 +166,13 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-15 | Two Studio lists have no arrow showing a row can be opened. | S4-01 | T4 | omitted |
 | C-16 | During an emergency stop, a person with no assessment under way reads lines about one. | S4-09 | — | exception proposed |
 | C-17 | Nothing known: the professional-learning record was not checked for heads of department or Dekan. | S3a-11 | — | evidence missing |
-| C-18 | A teacher can read «1 of 0 students have sat». | — (found on screen) | T7 | a fault |
+| C-18 | A teacher can read «1 of 0 students have sat». Seen on `/edukator/ringkasan`, by the class’s own teacher, class 8R in the local synthetic world, Indonesian and English, main `b6a7f2a9`. | — (found on screen) | T7 | a fault |
 | C-19 | Possibly a paragraph of explanation before the teacher's evidence (to judge on screen). | — | T5 | to judge |
 | C-20 | A refused school-transfer request loses the typed reason. | S2a-01 | — | narrowed |
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
 | C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | exception proposed |
+| C-50 | Possibly a refusal read out twice, and «Keluar» styled differently on a wide screen; neither was measured. | H1-02 | — | evidence missing |
+| C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. | H1-03 | — | evidence missing |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
