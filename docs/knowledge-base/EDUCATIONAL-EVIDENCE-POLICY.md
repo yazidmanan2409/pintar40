@@ -1,6 +1,6 @@
 # Educational policy: when evidence is enough, and what PINTAR says when it isn't
 
-**Owner: Bob** (accuracy), with Daisy for the words. This closes INVENTORY §3, gap 3. **It states no new rule.** It gathers in one place the approved rules on evidence sufficiency and uncertainty, which were scattered. **Each rule's source governs.** Where this page and a source differ, the source wins and this page is corrected.
+**Owner: Bob** (accuracy), with Daisy for the words. This closes INVENTORY §3, gap 3. ~~**It states no new rule.**~~ **It states no rule of its own:** §§1 to 5 gather rules decided elsewhere, and §6 records a policy approved for after 4.1. It gathers in one place the approved rules on evidence sufficiency and uncertainty, which were scattered. **Each rule's source governs.** Where this page and a source differ, the source wins and this page is corrected.
 
 ## 1 · The principle
 
@@ -37,7 +37,7 @@ They must stay distinct on every surface (owner, 1 Dec; Daisy's forbidden-word l
 | **Which assessment modes count as evidence?** | Each mode's completion and evidential standing | ADR-0006; ADR-0008; ADR-0011; ADR-0018 |
 | **How is a result scored?** | By the declared scoring policy. Pass mark 1–100%, with history never silently altered | ADR-0007; `docs/coordination/design/SCHOOL-PASS-MARK-ARCHITECTURE.md` (ruled); ruling 78 |
 | **When an answer key is corrected?** | Stale explanations are cleared, and a missing misconception link is never shown as evidence | ADR-0025; rulings 27–29 |
-| **Assistance and retakes?** | Certifying assistance, retakes and attempt limits (counted across versions; a reset needs authorisation) | `batches/verify-58/V1-…`; ACTIVE-GOVERNANCE §5 (46, 74) |
+| **Assistance and retakes?** | Certifying assistance, retakes and attempt limits (counted across versions; a reset needs authorisation) | `batches/verify-58/V1-…`; ACTIVE-GOVERNANCE §5 (46, 74). Professional learning after 4.1: §6 (approved, not built) |
 | **Reading before testing; question health; gain counts** | The reading gate, changed answers and question health, and gain measured on question counts | `batches/verify-58/V3-…`, `V4-…` and `V7-…` |
 | **Evidence that may never silently change** | Frozen assessment evidence is immutable; derived analytics never become source-of-truth evidence | `docs/rebuild/03-PINTAR-INVARIANTS.md`; `06-…EVIDENCE-AND-TELEMETRY-CONTRACT.md`; `07-…ASSESSMENT-ENGINE-CONTRACT.md`; `08-…CONTENT-VERSIONING-CONTRACT.md` (frozen baseline) |
 | **A sitting set aside for integrity** | A teacher never learns why (L-134). The person is told that something changed, within confidentiality | ACTIVE-GOVERNANCE §5; E · Security |
@@ -51,3 +51,20 @@ The learning cycle (pre-test diagnosis → personal reading → post-test master
 ## 5 · Known gap
 
 **There is no statement yet of minimum evidence quantities** (for example, how many items make a domain judgement sufficient) beyond what each mode's ADR and the D2 spec define. If one is needed, it is a product decision for the owner with Dr Gladys's educational input. **It is not to be invented in code.**
+
+## 6 · Professional-learning assessment policy — approved (22 Dec), NOT built
+
+**Status:** approved for implementation after 4.1. Until it is built, the product keeps today's rule and today's words.
+
+**Approval:** the owner, 22 Dec; and, by the owner's word the same day, endorsed by Dr Gladys: «We now have both owner approval and educational endorsement from Dr Gladys».
+
+**Purpose and reach** (owner, 22 Dec): «Professional-learning participants may repeat an assessment, subject to a minimum interval of 14 days between attempts. The purpose is to discourage repetitive trial-and-error attempts and encourage genuine learning, reflection and improvement before reassessment.» «Applies to teachers undertaking professional learning as learners. The 14-day waiting period begins upon completion of the previous attempt. PINTAR displays the earliest date the participant may attempt the assessment again. The restriction must be enforced by the database, not merely by disabling the button. Existing certificate integrity and assessment rules remain unchanged. Implementation is post-4.1, with no expansion of current development scope.»
+
+**The policy, verbatim:**
+- «Minimum 14-day interval between formal assessment attempts.»
+- «No fixed maximum number of attempts.»
+- «No additional approval solely for a repeat, subject to existing assessment governance.»
+- «Voluntary practice after passing, without altering certified achievement.»
+- «Ordinary practice and self-directed learning remain unrestricted by the waiting period.»
+- «Database-enforced eligibility, with the next available assessment date clearly displayed.»
+- «No change to the current closure scope.»

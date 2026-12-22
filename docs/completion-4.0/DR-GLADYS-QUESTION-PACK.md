@@ -55,7 +55,7 @@ Note that «Peserta» also means a professional-learning participant elsewhere.
 | (b) **the longer labels** (recommended) | no clash with professional-learning «peserta»; says which level |
 | (c) your wording | |
 
-### A3 · The heading of a teacher's evidence rows (UX-41)
+### A3 · The heading of a teacher's evidence rows (UX-41) *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)*
 
 The rows are now each named by their learning objective. The heading is **«Penguasaan per bagian»**.
 
