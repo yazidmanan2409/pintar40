@@ -1,5 +1,7 @@
 # S3a build (PR #140) · FINAL at 4cf698d1
 
+> **Note added 22 Dec:** «U15 guards every audit line» is wider than the test: it has a fixed list of the classes S3a removed, so a later removal is not caught.
+
 Unit @ sha: **S3a #140 @ 4cf698d192c43f6f85e58cbb50929e02297318ec**, base main 0f70da9d2 (0 behind); no guarded path (supabase, .github, .claude, CLAUDE.md, scripts/guard, .githooks, src/lib/supabase, package files: none). Spec: S3A-SPEC-FINAL-429e152e (+ the zones amendment 865b5eba). Read 2026-12-21.
 
 ## Evidence (API conclusions, one attempt)

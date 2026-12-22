@@ -1,5 +1,7 @@
 # AR-D3 sweep review: completeness and the owner's three bounds (Sharon, 2026-12-07 ~18:10Z)
 
+> **Note added 22 Dec:** «Nothing is missing» and «complete» below are my own reading of the calculators and `src/`, never tested; the head of this record says every rating is a hypothesis.
+
 **Read:** `ARD3-SWEEP.md` on `ar79/ar-d3` at 8e48ef376bffd7f0f33aacc045424c755b3623e0 (docs only, on main 18e238b9). Like the sweep, my reading is **code, not tests**: every rating below is a hypothesis until a test settles it.
 **The owner's bounds (17:40Z).** A sweep YES joins AR-D3 only when all three hold: (1) the same confirmed root cause, a figure aggregating sittings across more than one test definition; (2) the fix is AR-D2's existing rule; (3) no new calculation rule, architectural change or scope expansion. Anything else is recorded for the owner.
 

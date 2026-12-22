@@ -1,5 +1,7 @@
 # E5 content review on 4647d18b5c1821fee6f033ac85cc94c0d2c9aff2 (draft PR #75) · Sharon, 2026-12-11 09:19Z
 
+> **Note added 22 Dec:** this verdict judged my checklist (the one rule for a closed source, the receiver told only yes or no), not the whole of L-38. The sending school's name on the receiver's row, also in that finding, was not built (matrix C-74).
+
 One pass, as the owner asked. Read: head 4647d18b (7 ahead of main ece3bd9f, 0 behind; 9 files, +532/-6); the migration 20270131170000 in full; the src diff (konfigurasi page, galat-kontrak, hle); e5-app in full; e5-db's structure and assertions. Against E5-CONTENT-CHECKLIST, E5-POINT4-RULING, E5-BUILD-TIME-NOTES.
 
 ## Verdict: content MET. No change to the code is asked. One ruling on a words point (below), no conditions on the build.

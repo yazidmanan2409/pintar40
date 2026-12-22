@@ -1,5 +1,7 @@
 # E6 (L-152, the dynamic plant on the last-administrator lock) FINAL on 76a9efd27231ce491432e9710a2576910d921f8c (PR #76) · Sharon, 2026-12-11 13:24Z
 
+> **Note added 22 Dec:** this verdict proved the database lock by removing it. It did not look at the page: the last administrator is still offered «Lepaskan» there (matrix C-77), so L-152 was not closed by it.
+
 Test-only. Content was ruled at build time (E6-BUILD-TIME-NOTES.md: (a) both school locks plant, single removals reported not registered; (b) the paths table; conditions 1 to 5; F-1 reading confirmed with the refinement; F-2 to E6b; F-3 reassessed by me at the 4.1 close; F-4 and F-5 as settled).
 
 ## Read from the API and git at 13:24Z
