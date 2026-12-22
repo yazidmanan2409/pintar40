@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+/**
+ * Refuses to call the closure record complete (retrospective measure O1), and counts the dashboard.
+ * Reads VERIFICATION-SHEET.md (the directive's items), MATRIX.md (requirements and corrections) and RECORD.md (one
+ * ten-field record per id). Writes nothing. What it cannot read, it refuses.
+ *
+ *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--all]
+ *   exit 0 complete · 1 refused · 2 could not read
+ *
+ * It checks that the record is filled in and consistent. It cannot tell whether what is written is true.
+ */
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+/** the directive's items, as approved (its commit 591bc3e6d) */
+const PER_BAGIAN = { A: 11, B: 16, C: 20, D: 16, E: 20, F: 20, G: 16, H: 14, I: 11, J: 14, K: 13, L: 12 };
+export const BUTIR = Object.entries(PER_BAGIAN).flatMap(([p, n]) => Array.from({ length: n }, (_, i) => p + String(i + 1).padStart(2, "0")));
+
+/** worst first: an id with several status words counts as the worst of them */
+const STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS"];
+const BELUM_SELESAI = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED"];
+const KOLOM_STATUS = ["Status", "Disposition", "Owner, 22 Dec (as relayed)"];
+const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}|DB-\d-[BMUC]|[A-L]\d\d)$/;
+
+const tanpaCoret = (s) => s.replace(/~~[\s\S]*?~~/g, " ");
+const statusDalam = (s) => STATUS.filter((w) => new RegExp(`(?<![A-Za-z])${w}(?![A-Za-z])`).test(tanpaCoret(s)));
+const sel = (baris) => baris.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim());
+const kosong = (s) => !tanpaCoret(s ?? "").replace(/[—\-\s]/g, "");
+
+/** every markdown table as { head, rows } */
+function tabel(teks) {
+  const l = teks.split("\n"), out = [];
+  for (let i = 0; i + 1 < l.length; i++) {
+    if (!l[i].startsWith("|") || !/^\|[-| :]+\|\s*$/.test(l[i + 1])) continue;
+    const t = { head: sel(l[i]), rows: [] };
+    for (i += 2; i < l.length && l[i].startsWith("|"); i++) t.rows.push({ sel: sel(l[i]), teks: l[i] });
+    out.push(t);
+  }
+  return out;
+}
+
+/** id → { statuses, text } over every table that carries that id (the unit table names its ids «Unit») */
+function kumpul(teks) {
+  const ids = new Map();
+  for (const t of tabel(teks)) for (const r of t.rows) {
+    const id = r.sel[0];
+    if (!ID.test(id) && !(t.head[0] === "Unit" && t.head.includes("Status"))) continue;
+    const x = ids.get(id) ?? { statuses: new Set(), teks: "" };
+    t.head.forEach((h, k) => { if (KOLOM_STATUS.includes(h)) statusDalam(r.sel[k] ?? "").forEach((s) => x.statuses.add(s)); });
+    x.teks += r.teks;
+    ids.set(id, x);
+  }
+  return ids;
+}
+
+/** reusable observed evidence, and the condition under which it still holds; expectations and plans are not evidence */
+export const PAKAI_ULANG = ["E2", "E3", "E4"];
+
+export function periksa({ sheet, record, matrix, sha, reuse }) {
+  const refusals = [];
+  const tolak = (kind, id, why) => refusals.push({ kind, id, why });
+  const S = kumpul(sheet), M = kumpul(matrix);
+  const R = new Map();
+  for (const t of tabel(record)) {
+    if (t.head[0] !== "Reference") continue;
+    const k = (n) => t.head.indexOf(n);
+    for (const r of t.rows) R.set(r.sel[0].split(" ")[0], {
+      evidence: r.sel[k("Evidence")], sha: r.sel[k("Candidate SHA")], reviewer: r.sel[k("Independent reviewer")],
+      statuses: new Set(statusDalam(r.sel[k("Disposition")] ?? "")), teks: r.teks,
+    });
+  }
+  for (const id of BUTIR) if (!S.has(id)) tolak("sheet-missing", id, "a directive item is not in the sheet");
+
+  const perlu = new Set([...S.keys(), ...M.keys(), ...BUTIR]);
+  for (const id of perlu) {
+    const s = S.get(id), m = M.get(id), r = R.get(id);
+    for (const [nama, x] of [["sheet", s], ["matrix", m]]) {
+      if (!x) continue;
+      if (!x.statuses.size) tolak("no-status", id, `${nama}: no status from the allowed list`);
+      const belum = [...x.statuses].filter((w) => BELUM_SELESAI.includes(w));
+      if (belum.length) tolak("not-final", id, `${nama}: ${belum.join(", ")}`);
+    }
+    const semua = (s?.teks ?? "") + (m?.teks ?? "") + (r?.teks ?? "");
+    if ([s, m, r].some((x) => x?.statuses.has("EXCEPTION ACCEPTED")) && !(/owner/i.test(semua) && /«[^»]+»/.test(semua)))
+      tolak("exception-no-owner", id, "an accepted exception quotes no owner decision");
+    if (!r) { tolak("no-record", id, "no record, so no verdict, evidence or sha"); continue; }
+    if (kosong(r.reviewer)) tolak("no-verdict", id, "no reviewer");
+    if (kosong(r.evidence)) tolak("no-evidence", id, "no evidence");
+    const tulis = tanpaCoret(r.sha ?? "").replace(/[`\s]/g, "");
+    if (kosong(tulis)) tolak("no-sha", id, "no candidate sha");
+    else if (!(tulis.length >= 7 && sha.startsWith(tulis))) {
+      const id2 = (r.evidence ?? "").match(/\bE\d\b/g) ?? [];
+      if (!id2.some((e) => PAKAI_ULANG.includes(e) && reuse(e))) tolak("stale-evidence", id, `evidence at ${tulis}, and no reuse id covers it`);
+    }
+    if (!r.statuses.size) tolak("no-status", id, "record: no status from the allowed list");
+    if (s && [...s.statuses].sort().join() !== [...r.statuses].sort().join()) tolak("disagree", id, "the sheet and the record give different statuses");
+  }
+
+  const hitung = () => Object.fromEntries([...STATUS, "NO STATUS"].map((w) => [w, 0]));
+  const terburuk = (x) => STATUS.find((w) => x.statuses.has(w)) ?? "NO STATUS";
+  const counts = Object.fromEntries(Object.keys(PER_BAGIAN).map((p) => [p, hitung()]));
+  for (const id of BUTIR) if (S.has(id)) counts[id[0]][terburuk(S.get(id))]++;
+  counts.matrix = hitung();
+  for (const x of M.values()) counts.matrix[terburuk(x)]++;
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size } };
+}
+
+const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+/** E2 to E4 of the sheet, checked against the candidate; anything git cannot answer does not hold */
+function masihBerlaku(sha) {
+  const halaman = (c) => git("ls-tree", "-r", "--name-only", c, "src/app").split("\n").filter((f) => f.endsWith("page.tsx")).join();
+  const uji = {
+    E2: () => halaman("9f94313109167ff363a22b11c22da50a6d8213c5") === halaman(sha),
+    E3: () => git("diff", "--name-only", "c332d8f8f", sha, "--", "scripts/dev/periksa-awal.mjs") === "",
+    E4: () => git("diff", "--name-only", "b6a7f2a90", sha, "--", "src", "supabase") === "",
+  };
+  const ingat = {};
+  return (e) => { try { return (ingat[e] ??= uji[e]()); } catch { return false; } };
+}
+
+function utama(argv) {
+  const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
+  const sha = arg("--sha", ""), dir = arg("--dir", "docs/closure-4.1");
+  let baca;
+  try {
+    if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
+    const f = (n) => readFileSync(join(dir, n), "utf8");
+    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md") };
+  } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
+  const { refusals, counts, ukuran } = periksa({ ...baca, sha, reuse: masihBerlaku(sha) });
+  if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
+
+  const kolom = ["VERIFIED PASS", "FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "NO STATUS"];
+  console.log(`DASHBOARD for ${sha}\n| Area | ${kolom.join(" | ")} |\n|---|${kolom.map(() => "---").join("|")}|`);
+  const nama = { A: "Requirements reconciliation", B: "Educational correctness", C: "Assessment continuity", D: "Security and privacy", E: "Human journeys", F: "Design Grammar", G: "Test integrity", H: "Engineering infrastructure", I: "Environment and release state", J: "Knowledge base", K: "Retrospective", L: "Acceptance and handover", matrix: "Matrix requirement rows" };
+  for (const [p, c] of Object.entries(counts)) console.log(`| ${nama[p]} | ${kolom.map((k) => c[k]).join(" | ")} |`);
+
+  if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
+  const per = Map.groupBy(refusals, (r) => r.kind);
+  console.log(`\nREFUSED: the record is not complete (${refusals.length} refusals)`);
+  for (const [kind, xs] of per) {
+    console.log(`  ${kind}: ${xs.length} · ${xs[0].why}`);
+    console.log(`    ${(argv.includes("--all") ? xs : xs.slice(0, 12)).map((x) => x.id).join(", ")}${!argv.includes("--all") && xs.length > 12 ? ", …" : ""}`);
+  }
+  return 1;
+}
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) process.exitCode = utama(process.argv.slice(2));
