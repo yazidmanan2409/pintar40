@@ -108,8 +108,8 @@ Her words are the words of record for this unit.
 |---|---|---|
 | **Received** | The server acknowledged it; the entry is removed | «Tersimpan», «Sudah dijawab» (unchanged) |
 | **Held** (awaiting transmission) | An entry is in the outbox and the sitting is not known to be over | Network lost: `sync.offline`. Session ended: the panel's {n}. Being sent or stuck while online: `sync.pending`. Continued elsewhere: the existing panel. After sign-in, before the sitting is opened again: no line |
-| **Too late** (can no longer be submitted) | `keadaanSesi`: `SUBMITTED`, `FINALIZED` or `TERMINATED`; or `EXPIRED` with `di_sesi_ini` false (that session cannot write and an expired sitting is not recovered). Or the server refuses the entry as over (`PR002`) | The §5a line, **saying both:** these answers can no longer be sent, and PINTAR never confirmed receiving them. On a §5a page, or in the player when the refusal arrives there |
-| **Cannot be known** | Time up with no network; or `EXPIRED` with this session still the writer (the late window may be open, and the page is not told its length) | The words say it is not yet known, and claim neither. §5a shows only «never confirmed» |
+| **Too late** (can no longer be submitted) | `keadaanSesi`: ~~`SUBMITTED`,~~ `FINALIZED` or `TERMINATED`; or `SUBMITTED` or `EXPIRED` with `di_sesi_ini` false (that session cannot write, and such a sitting is not recovered). Or the server refuses the entry as over (`PR002`) | The §5a line, **saying both:** these answers can no longer be sent, and PINTAR never confirmed receiving them. On a §5a page, or in the player when the refusal arrives there |
+| **Cannot be known** | Time up with no network; or `SUBMITTED` or `EXPIRED`, not yet scored, with this session still the writer (the late window may be open, and the page is not told its length) | The words say it is not yet known, and claim neither. §5a shows only «never confirmed» |
 
 **Rulings on the other lines** (words only, both registers; Daisy):
 - `pengerjaan.waktu_habis_kirim`: **misstates** whenever nothing is in flight, online too (a refused send is not retried). One sentence for every case: time is up, some answers have not reached PINTAR, it is not yet known whether they can still be sent; keep the page open. `sync.offline` is **not drawn beside it** (it promises a send): one condition in the player.
@@ -117,3 +117,10 @@ Her words are the words of record for this unit.
 - `sync.pending` («Mengirim …»): **misstates** after a refused send, when nothing is retrying. New meaning: some answers have not reached PINTAR yet.
 
 **Tests added:** offline at time-up reads neither «sedang dikirim» nor «dikirim saat tersambung»; a hand-in whose request fails after every answer was received claims nothing about the device; a too-late line after a hand-in elsewhere says both things. Red on `main`. No scoring, time-limit or rule change.
+
+## 10. Daisy `e783ca074`, ruled
+
+A sitting that is handed in or expired but not yet scored still takes a late answer from the session that writes it (`record_answer`, `enforce_response_write`; Daisy's reading, checked). §9's table is corrected above.
+
+- **Agreed:** the time-up line (one for online and offline: it says neither sent nor saved, so it is true in both, and while answers are in flight); `sync.offline`; `sync.pending`; the «belum pasti tersimpan» and «tidak bisa dikirim lagi» lines, the second drawn exactly for §9's «too late»; «Beri tahu …».
+- **One change:** `sync.belum_terkirim` must say that the hand-in is not confirmed. As drafted it speaks of answers on the device when there may be none, and not of the hand-in.
