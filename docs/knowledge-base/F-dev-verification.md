@@ -72,6 +72,7 @@
 - **`audit-journeys.yml` audits the version given as input;** confirm `RELEASE_SHA` in its log before citing it.
 - **A job is re-run once, and only if it died before any test body ran;** diagnose a repeated failure first (J · Lessons 6, 18). The CI proof-reuse gate was repaired in #80 (14 Dec).
 - **The 1 Dec test-drive corrections above** have not been confirmed applied (see DEV-SETUP and GAPS).
+- **The pre-run check** (22 Dec, `scripts/dev/periksa-awal.mjs`, PR #155, merged): every runner that reads the database asks it before the first row. A broken test world is refused with exit 3, `PRE-RUN CHECK: VOID` and one line per fault with its remedy; no PASS or FAIL row is produced. **A VOID run is never evidence.** It reads only, repairs nothing and has no skip switch. It covers: database up and the right one, migrations as in the repository, nothing written since the reset, app port and stuck sessions, services and needed variables, readable answers, and one run at a time on a database. **Limits:** rows only deleted, sequences that advanced and role settings are not detected; a targeted run (`--only` or a pattern) prints what was written since the reset and goes on, and **is never acceptance evidence for a head**. **One follow-up is open, for S4:** `runDb` still loads the suites’ definitions when no database test was picked, so a targeted run of static tests with a database set can fail red; it cannot pass falsely.
 
 ## 3 · Known infrastructure faults and their handling (gap 5)
 

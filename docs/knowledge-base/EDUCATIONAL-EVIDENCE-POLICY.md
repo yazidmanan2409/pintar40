@@ -68,3 +68,19 @@ The learning cycle (pre-test diagnosis → personal reading → post-test master
 - «Ordinary practice and self-directed learning remain unrestricted by the waiting period.»
 - «Database-enforced eligibility, with the next available assessment date clearly displayed.»
 - «No change to the current closure scope.»
+
+## How a sitting ends, and whether it uses an attempt (22 Dec)
+
+The owner asked to distinguish authorised termination from ordinary expiry and voluntary submission: an authorised termination uses no attempt. What the code does was read by the reviewer on main `35fac7b16`; a test or walk is named where one was found.
+
+| How it ends | Attempt used | Scored | Held by |
+|---|---|---|---|
+| The learner hands it in | yes | yes | none identified |
+| Time runs out | yes | yes, what was saved | `a1.test.ts` A1-S03 (school class) |
+| The teacher ends it «Dinilai» | yes | yes | `a1.test.ts` A1-S02 |
+| The teacher ends it «Tidak dihitung», a held sitting included | no | no | `a1.test.ts` A1-S02, A1-S04 |
+| The assignment is ended or withdrawn | no | no | none found |
+| The class is moved up or kept back | no | no | none found |
+| The learner transfers or leaves | no | no | none found |
+
+In the last three rows, a sitting already past its deadline ends by time instead. The record keeps the kinds apart (status, closure kind, termination cause); some screens do not (the «handed in» wording). The table covers endings a person causes through a screen; the reviewer's record holds the rest.

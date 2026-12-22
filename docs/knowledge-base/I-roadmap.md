@@ -5,6 +5,7 @@
 ## 1 · Where PINTAR is going
 
 - **Sequence:** 4.1 → 4.5 → 5.0. The comprehensive walkthrough with real users comes after 5.0 (ACTIVE-GOVERNANCE §6; rulings 71 and 72).
+- **4.5’s richer comparative analytics** come later and are bound by the [three educational decisions of 22 December](DECISIONS-AND-REASONS.md#comparable-versions-before-and-after-teaching-equal-weight-of-learners-owner-22-dec-2026): they are not permission to combine versions, to merge before and after teaching, or to show an average as overall mastery.
 - **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, **Revision 3.3** (16 Nov). It is read together with the owner decisions approved since, which prevail where they differ:
   - the rationalisation milestone (ruling 54);
   - one continuous sequence to 5.0 (ruling 71);
