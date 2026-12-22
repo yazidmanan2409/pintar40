@@ -292,7 +292,8 @@ export const b5aTests: SelfTest[] = [
           "the target is still labelled on the scale, or the key does not name it, or the 60% tick is gone");
         // C, D, letters, the next step, the action sentence (S-3)
         c.expect(t1.includes("+20 poin") && t1.includes("Dihitung dari 29 murid yang mengerjakan Pemetaan Awal dan Uji Penguasaan bab yang sama."), "the gain or its base is missing");
-        c.expect(t1.includes("13 kali") && /class="pin-lk-saran">Saran penanganan: Samakan penyebut dulu\.</.test(isi) && t1.includes("Saran penanganan untuk pemahaman keliru ada di bagian D."), "the misunderstanding, its labelled remedy (#8) or the pointer to it is missing");
+        // RESTATED, Daisy's words for MC-11; OLD: «Saran penanganan untuk pemahaman keliru ada di bagian D.» (the list is of what is still wrong)
+        c.expect(t1.includes("13 kali") && /class="pin-lk-saran">Saran penanganan: Samakan penyebut dulu\.</.test(isi) && t1.includes("Saran penanganan untuk jawaban yang masih keliru ada di bagian D."), "the misunderstanding, its labelled remedy (#8) or the pointer to it is missing");
         // KESETIAAN #4/#4b: every section lettered A–E with the letter read («Bagian A»), each heading outside its card;
         // #9: no «Peserta» tile repeats B's population line
         c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D<[\s\S]*>E</.test(isi) && !/>F</.test(isi) && /href="\/mengajar\/k\/bukti"/.test(isi), "the sections are not lettered A–E, or «Lihat bukti» is not linked");

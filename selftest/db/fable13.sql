@@ -252,7 +252,9 @@ revoke all on function selftest.f13_kunci_label(uuid, text) from public;
 grant execute on function selftest.f13_kunci_label(uuid, text) to authenticated;
 
 -- One learner sits one test of the class: X answered with p_x, every other question rightly; handed in.
-create or replace function selftest.f13_kunci_duduk(p_uid uuid, p_aa uuid, p_x uuid, p_x_label text)
+drop function if exists selftest.f13_kunci_duduk(uuid, uuid, uuid, text);
+-- p_z: a second question answered B (wrong), for the mapping's own misconception
+create or replace function selftest.f13_kunci_duduk(p_uid uuid, p_aa uuid, p_x uuid, p_x_label text, p_z uuid default null)
 returns uuid language plpgsql set search_path = public, pg_temp as $$
 declare v_s uuid; r record;
 begin
@@ -260,13 +262,15 @@ begin
   v_s := public.start_learning_session(p_aa);
   for r in select p.id, p.item_id from public.presented_items p where p.session_id = v_s order by p.position loop
     perform public.record_answer(r.id, 1,
-      case when r.item_id = p_x then selftest.f13_kunci_label(r.id, p_x_label) else selftest.f09_answer(r.id, true) end);
+      case when r.item_id = p_x then selftest.f13_kunci_label(r.id, p_x_label)
+           when r.item_id = p_z then selftest.f13_kunci_label(r.id, 'B')
+           else selftest.f09_answer(r.id, true) end);
   end loop;
   perform public.finish_my_session(v_s);
   perform selftest.as_owner();
   return v_s;
 end $$;
-revoke all on function selftest.f13_kunci_duduk(uuid, uuid, uuid, text) from public;
+revoke all on function selftest.f13_kunci_duduk(uuid, uuid, uuid, text, uuid) from public;
 
 -- What each view answers, as one comparable text per view (rows sorted where the view has no order of its own).
 create or replace function selftest.f13_kunci_baca(p_kelas uuid, p_aa uuid, p_guru uuid, p_sesi jsonb, p_x uuid)
@@ -317,12 +321,16 @@ revoke all on function selftest.f13_kunci_sidik(uuid, uuid[]) from public;
 -- p_cn (F13-K24, restated for Daisy's teacher marker): the last p_cn learners choose C on X (default none)
 drop function if exists selftest.f13_kunci_dunia(int, int);
 drop function if exists selftest.f13_kunci_dunia(int, int, text);
-create or replace function selftest.f13_kunci_dunia(p_n int default 11, p_b int default 6, p_c text default null, p_cn int default 0)
+drop function if exists selftest.f13_kunci_dunia(int, int, text, int);
+-- p_peta (F13-K, restated for MC-11): the first Uji Penguasaan question Y has X's two options and codes, so the class
+-- figures read it; the Pemetaan Awal keeps X and gains a misconception of its own, F13K-P, on its second question,
+-- chosen by learners 2 to 6
+create or replace function selftest.f13_kunci_dunia(p_n int default 11, p_b int default 6, p_c text default null, p_cn int default 0, p_peta boolean default false)
 returns jsonb language plpgsql set search_path = public, pg_temp as $$
 declare
   f record; v_tag text := substr(md5(random()::text), 1, 8); v_inst uuid; v_k5 uuid; v_par uuid; v_per uuid; v_prog uuid;
   v_kelas uuid; v_guru uuid; v_guru_p uuid; v_b uuid; v jsonb; v_course uuid; v_rel uuid; v_la uuid; v_pre uuid; v_post uuid;
-  v_x uuid; v_u uuid; v_p uuid; v_e uuid; i int; v_sesi jsonb := '{}'::jsonb; v_semua uuid[] := '{}'; v_s uuid;
+  v_x uuid; v_y uuid; v_z uuid; v_u uuid; v_p uuid; v_e uuid; i int; v_sesi jsonb := '{}'::jsonb; v_semua uuid[] := '{}'; v_s uuid;
 begin
   perform selftest.as_owner();
     select * into f from selftest.boot_fixture();
@@ -363,6 +371,13 @@ begin
              || jsonb_build_array(jsonb_build_object('label', 'C', 'body', 'Pilihan ketiga', 'is_correct', false, 'rationale', 'Ini juga belum tepat.')
                                   || case when p_c = '-' then '{}'::jsonb else jsonb_build_object('misconception_code', p_c) end));
     end if;
+    if p_peta then
+      v := jsonb_set(v, '{misconceptions}', (v -> 'misconceptions') || jsonb_build_array(
+             jsonb_build_object('code', 'F13K-P', 'label', 'Keliru P', 'description', 'Hanya di Pemetaan Awal.', 'remediation', 'Ulangi bagian P.')));
+      v := jsonb_set(v, '{courses,0,modules,0,lessons,0,items,1,options,1,misconception_code}', '"F13K-P"');
+      v := jsonb_set(v, '{courses,0,modules,0,lessons,0,items,3,options,0,misconception_code}', '"F13K-A"');
+      v := jsonb_set(v, '{courses,0,modules,0,lessons,0,items,3,options,1,misconception_code}', '"F13K-B"');
+    end if;
     perform selftest.as_user('boot-guru@bootstrap.pintar.test');
     v_b := selftest.f11_batch(v_inst, 'STRUCTURED_PACKAGE', v);
     perform public.prepare_ingest_batch(v_b);
@@ -391,6 +406,12 @@ begin
        is distinct from (case when p_c is null then 'A:true:F13K-A,B:false:F13K-B' else 'A:true:F13K-A,B:false:F13K-B,C:false:' || p_c end) then
       raise exception 'X is not the question this suite needs';
     end if;
+    if p_peta then
+      select i2.id into v_y from public.items i2 join public.lessons l on l.id = i2.lesson_id join public.modules m2 on m2.id = l.module_id
+       where m2.course_id = v_course and i2.stem like 'Pertanyaan akhir nomor 1%';
+      select i2.id into v_z from public.items i2 join public.lessons l on l.id = i2.lesson_id join public.modules m2 on m2.id = l.module_id
+       where m2.course_id = v_course and i2.stem like 'Pertanyaan awal nomor 2%';
+    end if;
     perform selftest.as_user_uid(v_guru);
     v := public.assign_release(v_rel, v_kelas, now(), null);
     perform selftest.as_owner();
@@ -399,7 +420,8 @@ begin
     -- the class sits: the first p_b learners choose B on X, the last p_cn choose C, the rest choose A
     for i in 1..p_n loop
       v_u := (v_sesi ->> ('u' || i))::uuid;
-      v_s := selftest.f13_kunci_duduk(v_u, v_pre, v_x, case when i <= p_b then 'B' when i > p_n - p_cn then 'C' else 'A' end);
+      v_s := selftest.f13_kunci_duduk(v_u, v_pre, v_x, case when i <= p_b then 'B' when i > p_n - p_cn then 'C' else 'A' end,
+                                      case when p_peta and i between 2 and 6 then v_z end);
       v_sesi := v_sesi || jsonb_build_object('s' || i, v_s);
       v_semua := v_semua || v_s;
     end loop;
@@ -408,9 +430,9 @@ begin
     end if;
 
   return jsonb_build_object('inst', v_inst, 'kelas', v_kelas, 'guru', v_guru, 'course', v_course, 'rel', v_rel, 'la', v_la,
-                            'pre', v_pre, 'post', v_post, 'x', v_x, 'sesi', v_sesi, 'semua', to_jsonb(v_semua));
+                            'pre', v_pre, 'post', v_post, 'x', v_x, 'y', v_y, 'sesi', v_sesi, 'semua', to_jsonb(v_semua));
 end $$;
-revoke all on function selftest.f13_kunci_dunia(int, int, text, int) from public;
+revoke all on function selftest.f13_kunci_dunia(int, int, text, int, boolean) from public;
 
 create or replace function selftest.f13_kunci()
 returns table (id text, ok boolean, detail text)
@@ -420,20 +442,29 @@ declare
   v_inst uuid; v_kelas uuid; v_guru uuid; v jsonb; v_course uuid; v_pre uuid; v_x uuid; i int;
   v_sesi jsonb := '{}'::jsonb; v_semua uuid[] := '{}'; v_k uuid; v_cat text; v_sebelum jsonb; v_sebelum_segel jsonb; v_sesudah jsonb; v_sesudah_segel jsonb; v_sidik text;
   v_probs jsonb := '{}'::jsonb; v_fatal text := ''; v_t text; v_q jsonb; n int; m int; v_fig jsonb;
-  v_rem_a text; v_rem_b text;
+  v_rem_a text; v_rem_b text; v_y uuid;
 begin
   perform selftest.as_owner();
   begin
-    v := selftest.f13_kunci_dunia(11, 6);
+    -- RESTATED FOR MC-11 (20270203110000; the class figures and the question statistics read the latest finished Mastery
+    -- Check, never a Pemetaan Awal), every expected number kept; OLD: f13_kunci_dunia(11, 6), its Pemetaan Awal alone,
+    -- read by K01 and K05 on X. Now the class also sits its Uji Penguasaan, the same choices on Y, and K01 and K05 read Y;
+    -- the Pemetaan Awal stays beside it with F13K-P of its own, which K01 would list, and B's count would double, if the
+    -- mapping were counted
+    v := selftest.f13_kunci_dunia(11, 6, p_peta => true);
+    v_y := (v ->> 'y')::uuid;
     v_inst := (v ->> 'inst')::uuid; v_kelas := (v ->> 'kelas')::uuid; v_guru := (v ->> 'guru')::uuid; v_course := (v ->> 'course')::uuid;
     v_pre := (v ->> 'pre')::uuid; v_x := (v ->> 'x')::uuid; v_sesi := v -> 'sesi';
     v_semua := array(select jsonb_array_elements_text(v -> 'semua')::uuid);
+    for i in 1..11 loop
+      perform selftest.f13_kunci_duduk((v_sesi ->> ('u' || i))::uuid, (v ->> 'post')::uuid, v_y, case when i <= 6 then 'B' else 'A' end);
+    end loop;
 
     -- ── the uncorrected world: each view as it reads now, and as the sealed key reads it
-    v_sebelum := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_x);
+    v_sebelum := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_y);
     begin
       perform selftest.f13_kunci_segel();
-      v_sebelum_segel := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_x);
+      v_sebelum_segel := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_y);
       raise exception 'F13K_SEGEL_UNDO';
     exception when others then
       perform selftest.as_owner();
@@ -451,10 +482,20 @@ begin
       raise exception 'the correction did not recalculate the eleven sittings: %', left(v::text, 200);
     end if;
 
-    v_sesudah := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_x);
+    -- the same correction on Y, whose sittings the class figures read
+    perform selftest.as_user('boot-admin@bootstrap.pintar.test');
+    v_k := (public.ajukan_koreksi_kunci(v_y, array['B'], 'uji F13K: kunci jawaban soal ini keliru') ->> 'koreksi')::uuid;
+    perform selftest.as_user('boot-kaprodi@bootstrap.pintar.test');
+    v := public.tegaskan_koreksi_kunci(v_k);
+    perform selftest.as_owner();
+    if (v ->> 'ok')::boolean is not true or (v ->> 'dihitung_ulang')::int <> 11 then
+      raise exception 'the correction of Y did not recalculate the eleven sittings: %', left(v::text, 200);
+    end if;
+
+    v_sesudah := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_y);
     begin
       perform selftest.f13_kunci_segel();
-      v_sesudah_segel := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_x);
+      v_sesudah_segel := selftest.f13_kunci_baca(v_kelas, v_pre, v_guru, jsonb_build_object('w', v_sesi -> 's1', 'r', v_sesi -> 's7'), v_y);
       raise exception 'F13K_SEGEL_UNDO';
     exception when others then
       perform selftest.as_owner();
@@ -603,7 +644,11 @@ begin
       (select md5(string_agg(m.source_relation, ',' order by m.source_relation)) from public.metric_sources m where m.catalogue_version = v_cat),
       (select md5(pg_get_functiondef(p.oid)) from pg_proc p where p.oid = 'public.calc_class_misconceptions(uuid,uuid,text)'::regprocedure),
       (select s.governing_scope from public.metric_calculator_scope s where s.calculation_key = 'class_misconceptions'));
-    if v_t is distinct from 'MC-10|49285ccb34bdf1a65dd9059947050e5a|10|eed6175b42734f186a794517dd5d14c9|b3eb73c41195fa0c685f878cc5ee504f|NODE' then
+    -- RESTATED FOR MC-11 (20270203110000); OLD: 'MC-10|49285ccb34bdf1a65dd9059947050e5a|10|eed6175b42734f186a794517dd5d14c9|b3eb73c41195fa0c685f878cc5ee504f|NODE'.
+    -- Moved: the version (MC-10 to MC-11); the rows (MC-11's added, every earlier row the same); the count of versions (10 to
+    -- 11); the sources (service_results_in_force added, the earlier ones the same); the calculator (the population counted
+    -- is who sat). Not moved: the scope
+    if v_t is distinct from 'MC-11|7fdbe3bc7e1f9347e52a8c78a62f7c9f|11|0848f4e698c70f1cfee0d79ba8a02f6d|ca908eddd0d7ae4d9133b8137aeba5e3|NODE' then
       v_probs := selftest.f11_note(v_probs, 'F13-K12', 'class.misconceptions'' catalogue rows, version, sources or calculator moved: ' || v_t);
     end if;
 

@@ -701,7 +701,11 @@ export const c1wLayarTests: SelfTest[] = [
       const remA = `Ulangi bacaan tentang pilihan A ${tag}.`, remB = `Ulangi bacaan tentang pilihan B ${tag}.`;
       muat(ctx.repoRoot);
       // the package: «Pertanyaan awal nomor 1» (X, a Pemetaan Awal question, so its remediation is the learner's reading map)
-      // keyed A where B is right; each of its options names a misconception of the package's own; the lesson has an objective
+      // keyed A where B is right; each of its options names a misconception of the package's own; the lesson has an objective.
+      // RESTATED FOR MC-11 (20270203110000: the class figure reads the latest finished Mastery Check, never a Pemetaan
+      // Awal), every expected number kept; OLD: the class sat the Pemetaan Awal alone. Now «Pertanyaan akhir nomor 1» (Y)
+      // has X's two options and codes and ten of the class also sit its Uji Penguasaan; the mapping's own wrong answers
+      // stay beside it, so counting them would double the figure
       const paket = `jsonb_set(jsonb_set(jsonb_set(jsonb_set(selftest.f13_paket(${lit(`C1W layar f1 ${tag}`)}, 3, 2, false),
           '{misconceptions}', jsonb_build_array(
             jsonb_build_object('code', ${lit(kodeA)}, 'label', ${lit(`Keliru A ${tag}`)}, 'description', 'Memilih A pada soal ini.', 'remediation', ${lit(remA)}),
@@ -709,7 +713,10 @@ export const c1wLayarTests: SelfTest[] = [
           '{courses,0,modules,0,lessons,0,objective}', '{"statement": "Memahami pecahan senilai."}'),
           '{courses,0,modules,0,lessons,0,items,0,options,0,misconception_code}', to_jsonb(${lit(kodeA)}::text)),
           '{courses,0,modules,0,lessons,0,items,0,options,1,misconception_code}', to_jsonb(${lit(kodeB)}::text))`;
-      const d0 = dunia(tag, `C1W layar f1 ${tag}`, BOOT, paket);
+      const paketDuaUji = `jsonb_set(jsonb_set(${paket},
+          '{courses,0,modules,0,lessons,0,items,3,options,0,misconception_code}', to_jsonb(${lit(kodeA)}::text)),
+          '{courses,0,modules,0,lessons,0,items,3,options,1,misconception_code}', to_jsonb(${lit(kodeB)}::text))`;
+      const d0 = dunia(tag, `C1W layar f1 ${tag}`, BOOT, paketDuaUji);
       if (!c.expect(typeof d0 !== "string", String(d0))) return c.verdict("");
       const d = d0 as Dunia;
       // ten more learners of the class: the first five more (with the fixture's own) choose B on X, the rest choose A
@@ -726,9 +733,10 @@ export const c1wLayarTests: SelfTest[] = [
         const rel = terbitkan(d.course, BOOT);
         c.expect(psql(`select status from public.plp_releases where id = ${lit(rel)}`) === "PUBLISHED", "the package was not published");
         const X = soalDi(d.course, "Pertanyaan awal nomor 1");
-        const v = sebagai(BOOT_GURU.identitas, `select 'LA=' || (x ->> 'learning_assignment') || '|PRE=' || (x ->> 'pre_assignment')
+        const Y = soalDi(d.course, "Pertanyaan akhir nomor 1");
+        const v = sebagai(BOOT_GURU.identitas, `select 'LA=' || (x ->> 'learning_assignment') || '|PRE=' || (x ->> 'pre_assignment') || '|POST=' || (x ->> 'post_assignment')
           from public.assign_release(${lit(rel)}, ${lit(d.kelas)}, now(), null) x`);
-        const pre = pertama(v, "PRE"), la = pertama(v, "LA");
+        const pre = pertama(v, "PRE"), la = pertama(v, "LA"), post = pertama(v, "POST");
         // the class sits its Pemetaan Awal: learners 0-5 choose B on X, 6-10 choose A; every other answer right
         const sesi = uid.map((u, i) => pertama(sebagaiUid(u, `do $m$ declare s uuid; r record; begin
             s := public.start_learning_session(${lit(pre)});
@@ -741,6 +749,19 @@ export const c1wLayarTests: SelfTest[] = [
             perform set_config('c1l.sesi', s::text, false);
           end $m$`, "select 'S=' || current_setting('c1l.sesi')"), "S"));
         c.expect(sesi.every((s) => /^[0-9a-f-]{36}$/.test(s)), `the class's sittings: ${sesi.join(",")}`);
+        // the first learner, whose «Peta Bacaan» step 5 reads, sits the mapping alone: a passed Uji Penguasaan hides the
+        // Pemetaan Awal block there. The other ten sit it, five choosing B and five A, the floor of the class figure
+        const sesiUji = uid.slice(1).map((u, k) => ({ u, i: k + 1 })).map(({ u, i }) => pertama(sebagaiUid(u, `do $m$ declare s uuid; r record; begin
+            s := public.start_learning_session(${lit(post)});
+            for r in select p.id, p.item_id from public.presented_items p where p.session_id = s order by p.position loop
+              perform public.record_answer(r.id, 1, case when r.item_id = ${lit(Y)}
+                then selftest.f13_kunci_label(r.id, ${lit(i <= 5 ? "B" : "A")})
+                else selftest.f09_answer(r.id, true) end);
+            end loop;
+            perform public.finish_my_session(s);
+            perform set_config('c1l.sesi', s::text, false);
+          end $m$`, "select 'S=' || current_setting('c1l.sesi')"), "S"));
+        c.expect(sesiUji.every((s) => /^[0-9a-f-]{36}$/.test(s)), `the class's Uji Penguasaan sittings: ${sesiUji.join(",")}`);
         const guru0 = await masuk(asal, BOOT_GURU, `MENGAJAR:${d.inst}`);
         if (!c.expect(typeof guru0 !== "string", String(guru0))) return c.verdict("");
         const guru = guru0 as Komputer;
@@ -767,6 +788,10 @@ export const c1wLayarTests: SelfTest[] = [
           const rk = await kadep.kirim(`/studio/tinjau/kunci/${koreksi}`, { form: fk as Record<string, string> });
           c.expect(/hasil=ok/.test(ke(rk)), `the confirmation: ${rk.status} ${ke(rk)}`);
         }
+        // Y, whose sittings the class figure reads, is corrected the same way (the screens' path is walked on X above)
+        sebagai(BOOT_ADMIN.identitas, `select public.ajukan_koreksi_kunci(${lit(Y)}, array['B'], ${lit(ALASAN)})`);
+        const koreksiY = psql(`select id from public.key_corrections where asked_item_id = ${lit(Y)} and status = 'PENDING'`);
+        sebagai(BOOT_KADEP.identitas, `select public.tegaskan_koreksi_kunci(${lit(koreksiY)})`);
 
         // 2. the result in force: every sitting superseded once; the six who chose B now 100%, the five who chose A 67%
         const kini = psql(`select string_agg((select r.mastery::text from public.assessment_results r where r.id = public.hasil_terkini_id(s.id))
@@ -812,8 +837,8 @@ export const c1wLayarTests: SelfTest[] = [
         const asli = psql(`select string_agg(r.mastery::text, ',' order by r.mastery) from public.assessment_results r
           where r.supersedes_result_id is null and r.session_id in (${lit(sesi[0])}, ${lit(sesi[6])})`);
         c.expect(asli === "0.6667,1.0000", `the sealed results kept: ${asli}`);
-        const vonis = "§8.5 journey 3 across the views F-1 corrects, through the running app: a class of eleven sits a Pemetaan Awal whose X is keyed A "
-          + "where B is right (six choose B, five A); before, the teacher's class page names B's misconception; the school's administrator proposes B and "
+        const vonis = "§8.5 journey 3 across the views F-1 corrects, through the running app: a class of eleven sits a Pemetaan Awal and an Uji Penguasaan, "
+          + "each with a question keyed A where B is right (six choose B, five A; in the Uji Penguasaan, which ten sit, five and five); before, the teacher's class page names B's misconception; the school's administrator proposes B and "
           + "the head of department confirms on the screens; every sitting gains one result in force (six 100%, five 67%), the sealed ones kept; the "
           + "class page then names A's misconception with its remediation and not B's; «Lihat per soal» counts X right for the six, marks B as the key "
           + "and says the original key was A, and names the five who chose A as needing help; the reading map of a learner who chose B sends them to "

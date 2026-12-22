@@ -2564,7 +2564,8 @@ await step("S22m", "the teacher reads the misunderstandings that recur in Kelas 
   const tertahan = kurang === 0 || teksHalaman.includes(norm(`${kurang} pola lain baru dialami kurang dari ${minimum} murid`));
   const ok = minimum > 0 && perKode.length > 0 && baris.length === cukup && tertahan && tanpaNama
     && (cukup > 0
-      ? judul === "Pemahaman keliru yang berulang di kelas ini" && dikenal && urut && jumlah > 0 && jumlah <= dasar
+      // RESTATED, Daisy's words for MC-11; OLD: «Pemahaman keliru yang berulang di kelas ini» (it now reads the Uji Penguasaan only)
+      ? judul === "Yang masih keliru di kelas ini setelah pembelajaran" && dikenal && urut && jumlah > 0 && jumlah <= dasar
       : teksHalaman.includes(norm("Belum ada pola jawaban keliru yang dialami cukup banyak murid untuk disebut pola kelas.")));
   if (!ok) rec.verdict = "FAIL";
   return `the figure «${judul}»: ${baris.length} row(s) ${JSON.stringify(baris.map((b) => `${b.label} · ${b.kali}`))} for ${cukup} code(s) shared by at least ${minimum} learners; ` +

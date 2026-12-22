@@ -137,7 +137,9 @@ export const d088gTests: SelfTest[] = [
       // their objectives); the bands are unchanged
       // RESTATED FOR THE OWNER'S WITHDRAWN RULING (10 Nov): MC-10 is MC-9 copied forward (a withdrawn assignment not
       // counted); the topics are unchanged
-      c.expect(kelas.katalog === "MC-10" && h?.catalogue_version === "MC-10", `the live catalogue is ${kelas.katalog}; expected MC-10`);
+      // RESTATED FOR MC-11 (20270203110000), the number only (OLD: MC-10): MC-11 is MC-10 copied forward with the
+      // misunderstanding list and the question statistics on the results in force; the topics are unchanged
+      c.expect(kelas.katalog === "MC-11" && h?.catalogue_version === "MC-11", `the live catalogue is ${kelas.katalog}; expected MC-11`);
       c.expect(h?.status === "ok", `the class's per-topic mastery did not show for ten learners: ${JSON.stringify(h)}`);
       const baris = (Array.isArray(h?.value) ? h.value : []) as Array<{ objective_id: string | null; code: string; competency: string; mean_score: number; learners: number }>;
       const [o1, o2] = kelas.objektif as string[];
