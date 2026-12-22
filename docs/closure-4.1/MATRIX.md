@@ -211,7 +211,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-54 | A greyed date in a release move may give no reason. | W-08 | — | omitted, to confirm on screen | correct in 4.1 where the screen confirms it |
 | C-55 | English says «Educators’» where the retired word was replaced by school or teacher. Two strings. | F15 (2); L-24, which the owner moved to S4 | — | omitted until S4 is seen | correct in 4.1 |
 | C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». The same retired word is also in the Studio’s correction preview (L-74). | F15 (3) | — | omitted | correct in 4.1 |
-| C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding | own unit, approved (professional learning, with PL-01): «preserve historical evidence and existing assessment governance» |
+| C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. **In the reviewer’s words** (22 Dec; code reading, nothing tested): «In professional learning, a participant who is shut out mid-assessment can’t get back in. With a time limit or closing date they are scored on what was saved and use an attempt; without one it stays open and unscored. Where only one attempt is allowed they get no second try, and no extra attempt can be requested in professional learning.» | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding | own unit, approved (professional learning, with PL-01): «preserve historical evidence and existing assessment governance» |
 | C-58 | ~~Held until the reviewer has read it.~~ The revocation confirmation says a new certificate can be issued; for that result it cannot. **Seen** (Z-UX): the table’s confirmation says it; the review card’s does not (C-71). | F18 row 2 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
 | C-59 | ~~Held until the reviewer has read it.~~ A Studio setting for working offline is saved and has no effect. (confirmed by reading) | F18 row 3 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
 | C-60 | ~~Held until the reviewer has read it.~~ A line promises reopening with a PIN; not every account can. | F18 row 4 (reviewer’s words) | — | wording finding | correct in 4.1 |
@@ -242,6 +242,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-85 | Assessment rules show the full form at a school with no package, with no link to make one. (helper’s reading) | L-132 | — | omitted, listed as closed | new: for the list |
 | C-86 | After a key correction the class page shows «Siap» for a release of a chapter the class already holds; Siapkan then refuses it. (re-read) | AR-E button 9 (B-02) | — | not built | new: for the list |
 | C-87 | Several plain forms still use the browser’s bubble instead of PINTAR’s own line. (re-read in four) | AR-F (B-04) | — | narrowed by a reviewer’s note; no owner decision found | new: for the list |
+| C-88 | Two places say nothing after a failed read; a failed read is to be said as a failure (the ruling behind K-03). One: the receiving school’s library page leaves a class’s move block off. The other: held, with the reviewer. | C-53 check | — | does not comply | with the owner |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -301,7 +302,7 @@ One further thing seen on the way, not checked: the learner home’s «ready for
 | C-23 | L-13 | A teacher is told a schedule cannot be changed, not why. |  | | sweep item S-06 (ledger; `SAPU-VERIFIED.md`); no journey capture found | nothing found | CONVENIENCE | correct in 4.1 |
 | C-24 | L-36, L-156 | The last platform administrator sees no «Lepaskan» and no reason why. | yes | | L-36: J12 step 6 (ledger); L-156: `AUDIT-79-TEMUAN-J12.md` line 89 | nothing found | CONVENIENCE | correct in 4.1 |
 | C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  | | `AUDIT-79-TEMUAN-J3.md` line 32 | ~~nothing found~~ EXCEPTION ACCEPTED (owner, 22 Dec) | CONVENIENCE | exception accepted |
-| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. By reading: the database’s readiness rule (`assign_readiness`) does not include the pass mark, which is refused only at the press; and the class page’s «Siap» mark does not ask the rule at all. | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found | SHOULD | correct in 4.1 |
+| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. By reading: the database’s readiness rule (`assign_readiness`) does not include the pass mark, which is refused only at the press; and the class page’s «Siap» mark does not ask the rule at all. To Second Eye with both halves (Chief Architect, 22 Dec). | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found | SHOULD | correct in 4.1 |
 | C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE | correct in 4.1 |
 | C-28 | L-94 | ~~The year-end promotion review does not mention an open transfer, and promoting strands it. By the reviewer’s reading, moving a class up keeps the enrolment; a transfer fails only where the enrolment ends, and is then refused by name. The J9 walk record (line 15) says the request can never be carried out after the promotion: to be walked again.~~ The year-end promotion review does not name a learner with an open transfer, and promoting makes that request impossible to carry out. The row in the list carries the tag «sedang pindah» and the bulk action leaves such learners out (by code); the final review says nothing. Read at `35fac7b16` by the Chief Architect: a move up or a repeat ends the old enrolment, and a transfer whose source enrolment is closed is refused. |  | | `AUDIT-79-TEMUAN-J9.md` line 15 | nothing found | ~~SHOULD~~ MATERIAL | correct in 4.1: «ensure promotion cannot silently invalidate an outstanding school transfer.» |
 | C-29 | L-96 | «Waiting for the other party» does not name the school. |  | | `AUDIT-79-TEMUAN-J9.md` line 22 | nothing found | CONVENIENCE | correct in 4.1 |
@@ -327,7 +328,7 @@ One further thing seen on the way, not checked: the learner home’s «ready for
 **Material (safety of a sitting, or the learner's record)**
 | Row | Why |
 |---|---|
-| C-30 (L-101) | «Mulai sekarang» asks no confirmation, and by code reading it is the form's first button, so the Enter key in the reason field would start it. Needs a walk of the keyboard path |
+| C-30 (L-101) | «Mulai sekarang» asks no confirmation, and by code reading it is the form's first button, so the Enter key in the reason field would start it. Needs a walk of the keyboard path *(Since seen by Z-UX: SEEN, FAIL; no longer «by reading».)* |
 | C-34 (L-128) | row numbers off by one and no names: a correction can be made to the wrong person |
 
 **Should be fixed (approved as significant, or an acceptance condition), not an integrity fault**
@@ -448,10 +449,12 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 | «Sediakan», Siapkan | `assign_readiness` (no pass mark in it) | drawn open | yes, the pass mark included |
 | «Laksanakan», transfer | `transfer_actions` | drawn open | yes for its own codes |
 | «Mulai» Uji Cepat | the school’s pass-mark check | drawn open | yes |
-| «Konfirmasi berlaku», certificate review | the review list | **the list is read as empty, and nothing is said** | named codes; an unknown error gets a general line with a reference |
+| A second place | held: with the reviewer | held | held |
 | «Terima», transfer | none | — | yes |
 
 **Who agreed the two words of 7 Dec:** Daisy, as words owner (`ARE3-KATA.md`; the plan of record has Daisy supply a unit’s keys before its build). The owner approved the execution plan that day; **no record found that the owner saw or agreed the words.** By reading, then, nothing the owner agreed is omitted.
+
+**As it goes to the owner** (Chief Architect, 22 Dec): the buttons that explain on the press comply, and the two agreed words of 7 Dec are no omission of the owner’s; the two places that say nothing after a failed read do not comply (C-88).
 
 ## Deferred AI capabilities (C-46 to C-48), one by one (owner, 22 Dec)
 
