@@ -5,6 +5,7 @@ import { muatUlang, baca } from "./lib.mjs";
 import { APP, BAHASA, orang, browser, tenang, teks, halaman, masuk, perangkat, lewati } from "./bantu.mjs";
 import { rekam } from "./rekam.mjs";
 import { aktifkan, tur, jumlahSurel } from "./aktivasi.mjs";
+import { catatOrang } from "./pendataan.mjs";
 
 const LEBAR = Number(process.env.AUDIT_LEBAR ?? 1280);
 const rata = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -26,42 +27,12 @@ const siap = async (p) => {
 const isi = async (p) => rata(await p.locator("main").innerText());
 const orangDb = (nama) => baca(`select count(*)||' person(s); accounts '||(select count(*) from accounts a join persons q on q.id=a.person_id where q.display_name='${nama}')||'; roles '||coalesce((select string_agg(r.role::text||' at '||n.name, ', ') from role_assignments r join persons q on q.id=r.person_id join org_nodes n on n.id=r.scope_node_id where q.display_name='${nama}' and r.revoked_at is null),'none') from persons p where p.display_name='${nama}'`);
 
-async function catatOrang(a, nama, { kelas }) {
-  await a.goto(`${APP}/pendataan`); await siap(a);
-  await a.locator("#pin-tempel").fill(`nama\n${nama}`);
-  await a.locator("#pin-medan-node_id").waitFor();
-  if (kelas) {
-    const opsi = await a.locator("#pin-medan-node_id option").evaluateAll((os) => os.map((o) => ({ v: o.value, t: (o.textContent ?? "").trim() })));
-    await a.locator("#pin-medan-node_id").selectOption(opsi.find((o) => o.v.startsWith("t:") && o.t.includes(kelas)).v);
-    await a.locator("#pin-medan-role").selectOption("t:STUDENT");
-  } else {
-    await a.getByLabel(/Ini daftar guru atau staf|This is a list of teachers/).check();
-  }
-  await a.getByRole("button", { name: /^(Lanjut ke pemeriksaan|Continue to the check)/ }).click();
-  await a.waitForURL((u) => /^\/pendataan\/[^/]+$/.test(u.pathname)); await siap(a);
-  await a.getByRole("button", { name: /^(Periksa daftar ini|Check this list)/ }).click();
-  const ya = a.getByRole("button", { name: /^(Ya, catat orang-orang ini|Yes, record these people)/ });
-  await ya.waitFor();
-  await R.langkah({ aksi: `Pendataan: ${nama}, ${kelas ? `class ${kelas}, pupil` : "a staff list, no class"}; checked before anything is recorded`, harap: "the preview names the person and what will be made", teramati: (await isi(a)).slice(0, 450), cocok: (await isi(a)).includes(nama), p: a });
-  await ya.click();
-  for (let i = 0; i < 60; i++) {
-    await tenang(a);
-    if (/· (Selesai|Done)\b/.test(await isi(a))) break;
-    for (const t of [/^Sudah saya periksa, lanjutkan sisanya/, /^Mulai mencatat/, /^Lanjutkan$/]) {
-      const b = a.getByRole("button", { name: t });
-      if ((await b.count()) && (await b.first().isEnabled())) { await b.first().click(); break; }
-    }
-    await a.waitForTimeout(1000);
-  }
-  await R.langkah({ aksi: `«Ya, catat orang-orang ini»`, harap: "recorded, with no account yet", teramati: `${(await isi(a)).slice(0, 400)} · database: ${orangDb(nama)}`, cocok: /^1 person\(s\); accounts 0/.test(orangDb(nama)), p: a });
-}
-
 try {
   muatUlang("mulai-kelas");
   const a = await masuk(orang("sd.admin"), LEBAR); await siap(a);
   await R.langkah({ oleh: "fixture", aksi: "Neither person is recorded", harap: "0 of each", teramati: `${orangDb(GURU.nama)} / ${orangDb(MURID.nama)}`, cocok: /^0 /.test(orangDb(GURU.nama)) && /^0 /.test(orangDb(MURID.nama)) });
-  await catatOrang(a, GURU.nama, { kelas: null });
-  await catatOrang(a, MURID.nama, { kelas: "4A" });
+  await catatOrang(R, a, GURU.nama, { kelas: null }, orangDb);
+  await catatOrang(R, a, MURID.nama, { kelas: "4A" }, orangDb);
 
   // ── the teacher's account, by email; the pupil's, by class card
   await a.goto(`${APP}/aktivasi`); await siap(a);
