@@ -1141,6 +1141,22 @@ Entered: what a specification promises that no S2b, S3a, S3b, S4 or D2 row state
 |---|---|---|---|---|
 | TL-01 | A run in which no test passed is never green: it says «NOTHING RUN» and fails, targeted or whole, local or CI; a run with justified skips says how many were not run beside its result (T-LOCAL-ZERO) | the Chief Architect, 22 Dec; `docs/post-4.1/AUDIT-79-LEDGER.md:865-869` | Not built: by reading `selftest/run.ts:1838` still answers green with 0 passed and only justified skips. Second Eye builds, the reviewer reviews | FAIL |
 
+### The certificate conditions specification, and what the Z closure audit left open
+
+From `D2-CERTIFICATE-CONDITIONS-SPEC.md`: what no ruling row states (RU-09 to RU-11, ZR-16 and ZR-19 carry the rest). From the Z closure audit (a read-only check, 374 and 84 lines): its open lines with no row elsewhere (R-1 is ZR-20; R-5 TP-24; R-13 EP-03; the 320 px titles L-03; the R-28 leftovers each appear in the audit ledger).
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| CT-01 | Extra time given to a learner is recorded with the result, seen by staff only, on no public surface (R-e) | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:181, 221` | PRESENT as test `D2R-E01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| CT-02 | Activities that certify nothing (lessons, practice, Pemetaan Awal, Uji Cepat) keep the help they had (the owner’s condition) | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:213-214` | PRESENT as tests `D2R-D06`, `D2R-H12` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| CT-03 | The chapter page offers Uji Penguasaan once Pemetaan Awal is done, with one line advising to read first (R-g) | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:183, 222` | PRESENT as test `D2R-G01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| CT-04 | A «Lulus» result says whether a certificate follows and leads to it | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:353, 367` | PRESENT as tests `D2R-C05`, `D2R-C06` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| CT-05 | A certifying result below the mark in a section lists it to read again, with the note that this is no judgement of mastery, whether or not the result passes | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md:349-351` | PRESENT as test `D2R-H21` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
+| ZO-01 | Two refused acts at the same moment do not each write an audit row (R-2: triage never recorded) | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md:17, 74` | NOT ESTABLISHED. **The reviewer’s** triage is missing | UNVERIFIED |
+| ZO-02 | The person-level start branch reads the wall clock, not the transaction’s (R-3: triage never recorded) | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md:18, 75` | NOT ESTABLISHED by this reading. **The reviewer’s** triage is missing | UNVERIFIED |
+| ZO-03 | A2B-R3 (R-4): deferred on condition of the reviewer’s assessment, which was never recorded | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md:19, 76` | Unchanged `src/lib/konteks-server.ts:198`. NOT ESTABLISHED whether that matters. **The reviewer’s** | UNVERIFIED |
+| ZO-04 | The two assignment tables take their place in the one lock order (A3-R3, «registered for Z»; R-6) | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md:21, 78` | ABSENT by reading: neither table is ranked in `selftest/a2a-l01.test.ts:40-63`; a pairwise check stands in (`A3-L1P`). No deferral recorded | UNVERIFIED |
+
 ### Two approved designs that were built from (A3 recovery, C3w-1 drafting)
 
 Rows for what they promise and no row above carried. AI drafting is not active (a local stub; every school reads «belum tersedia»): the CD rows bear on the step before any real provider.
@@ -1279,9 +1295,9 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | Design Rules Version 1, block pages 00 and 01 | 84 | — | — | in part |
 | `docs/design/ux-elevate/04-FINAL-RECOMMENDATIONS.md` | 146 | — | — | in part |
 | `docs/design/ux-elevate/blok/ADOPTION-PLAN.md` | 57 | — | — | in part |
-| `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md` | 84 | — | — | named by Z-READINESS |
+| `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md` | 84 | Pete | 22 Dec | ZO-01 to ZO-04; an audit of another source, not a source of new requirements |
 | `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | — | — | named by the code and by Z-READINESS |
-| `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | — | — | named by Z-READINESS |
+| `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | Pete | 22 Dec | CT-01 to CT-05 |
 | Other documents of `docs/completion-4.1/` that may carry approved requirements (corrections, `D2-CERTIFICATE-CONDITIONS-SPEC.md`, `STANDING-PRINCIPLE-ONE-SYSTEM.md`, later batch plans) | — | — | — | not yet listed one by one |
 
 ## The walker’s claims that were wider than their evidence (22 Dec, as Z-UX wrote them)
