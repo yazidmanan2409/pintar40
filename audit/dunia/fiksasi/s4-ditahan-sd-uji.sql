@@ -17,7 +17,6 @@ begin
     join public.institutions i on i.id = n.institution_id
    where i.name = 'Sekolah Sintetis Siklus' and n.name = '5S' and d.title like 'Pemetaan Awal%' and x.status::text = 'OPEN' limit 1;
   if aa is null then raise exception 'S4-ditahan-sd-uji: no open Pemetaan Awal for 5S'; end if;
-  perform dunia.simpan('sd.penugasan', uji::text);
   -- the product calls a learner «SD» only on affirmative evidence in a name (src/lib/tahap-belajar.ts): the school admin renames the Tingkat, by the product's own function
   select a.person_id, u.id into adm, aadm from auth.users u join public.accounts a on a.auth_user_id = u.id where u.email = 'siklus-admin@synthetic.pintar.test';
   perform dunia.simpan('s4.admin', jsonb_build_object('email', 'siklus-admin@synthetic.pintar.test', 'person', adm, 'auth', aadm)::text);
@@ -31,6 +30,7 @@ begin
     join public.institutions i on i.id = n.institution_id
    where i.name = 'Sekolah Sintetis Siklus' and n.name = '5S' and d.title like 'Uji Penguasaan%' and x.status::text = 'OPEN' limit 1;
   if uji is null then raise exception 'S4-ditahan-sd-uji: no open Uji Penguasaan for 5S'; end if;
+  perform dunia.simpan('sd.penugasan', uji::text);
   perform dunia.duduk('sd.murid', aa);
   s := dunia.duduk('sd.murid', uji, '{}', 1);
   perform dunia.sebagai('pintar.admin1');
