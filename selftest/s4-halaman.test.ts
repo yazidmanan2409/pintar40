@@ -488,7 +488,11 @@ export const s4HalamanTests: SelfTest[] = [
       const c = new Checks();
       c.expect(/<span key="e" className="pin-num pin-alamat">\{o\.email\}<\/span>/.test(baca(repoRoot, "src/app/aktivasi/orang/page.tsx")), "the address in «Koreksi data orang» cannot fold");
       c.expect(ada(gaya(repoRoot), ".pin-alamat", /overflow-wrap:\s*anywhere/), "a long address still holds its column wide");
-      return c.verdict("the source of the correction table and the stylesheet: a long address folds, so the act after it stays inside the table");
+      // six columns share what the page leaves: the table's cells give up padding so that an address is not cut into strips
+      for (const sel of ["th", "td"]) {
+        c.expect(ada(gaya(repoRoot), `.pin-tabel:has(.pin-alamat) ${sel}`, /padding-inline:\s*var\(--space-3\)/), `the ${sel} cells of the table with addresses keep the wide padding`);
+      }
+      return c.verdict("the source of the correction table and the stylesheet: a long address folds, so the act after it stays inside the table, and the table's cells are narrowed so the address has room to be read");
     },
   },
   {
