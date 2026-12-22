@@ -1,0 +1,6 @@
+S4-K1 (Daisy): a primary-school learner's HELD sitting, main @ a10b84ae9 (head the same at start and end), ID and EN, 1280 and 320.
+World: fiksasi s4-ditahan-sd. The seed's 5S learner; the school admin renames the Tingkat «Kelas 5 SD» (rename_school_node), which is what makes the product treat the learner as SD; the learner answers one question of the Pemetaan Awal; Admin PINTAR suspends and reactivates the account (the sitting stays held); the learner recovers the password by «Lupa kata sandi».
+Two earlier attempts are not evidence of the SD state: one failed to sign in (the reactivation rotates the password), one drew the non-SD words (no «SD» in any name).
+1. Held page (/belajar/<tugas>/pemetaan and /belajar/asesmen/<id>): h1 «Asesmen ini ditahan. Gurumu yang memutuskan kelanjutannya.», then «Jika ini keliru, tanyakan kepada guru Anda.» Both registers on one page. Header also says «Bukan akun Anda?». EN: «…Your teacher will decide what happens next.» / «If you think this is a mistake, ask your teacher.»
+2. The chapter page (/belajar/<tugas>) shows no hold: «Mulai dari Pemetaan Awal» with the button «Lanjutkan Pemetaan Awal», which opens the held page. The home card does say it is held.
+Not walked: a held Uji Penguasaan (only the Pemetaan Awal is held here; /penguasaan returns the chapter page).
