@@ -20,6 +20,7 @@
  */
 import type { CycleState } from "@/lib/assessment-engine";
 import type { AssignmentEntry, LessonEntry, Outcome } from "@/lib/assessment-engine/types";
+import { kataAnggota, type JenisAnggota } from "@/lib/mengajar";
 
 import { isi } from "@/lib/isi";
 /** The five steps of one learning cycle, in the order they happen. */
@@ -408,6 +409,21 @@ export function alasanBelum(o: Pick<Outcome, "lulus" | "diagnostik" | "gerbang_k
 }
 
 /**
+ * S3b · BLOCK 05, THE TWO PASS CONDITIONS OF A CERTIFYING RESULT, READ FROM THE SEALED RESULT AND NOTHING ELSE (spec S3B-U01/U02; Sharon, ruling 74 / O-7).
+ * `persen`: the mastery percentage meets the target; `gerbang`: every important (must-be-right) question was answered correctly. Each is yes, no, or null (not read: the component then draws
+ * nothing for it and claims nothing). The gate is a BOOLEAN: how many important questions were missed, and which, are never read here. A pass is both met; a not-pass names its reason through
+ * alasanBelum (the one authority: GERBANG = the percentage meets the mark and the gate was missed; DI_BAWAH = the percentage is below the mark, the gate then being what the result says of it).
+ */
+export function syaratLulus(o: Pick<Outcome, "lulus" | "diagnostik" | "gerbang_keselamatan" | "penguasaan" | "ambang" | "keadaan"> | null | undefined): { persen: boolean | null; gerbang: boolean | null } {
+  const k = ketuntasan(o);
+  if (!o || k === null) return { persen: null, gerbang: null };
+  if (k === "TERCAPAI") return { persen: true, gerbang: true };
+  const alasan = alasanBelum(o);
+  if (alasan === "GERBANG") return { persen: true, gerbang: false };
+  return { persen: false, gerbang: typeof o.gerbang_keselamatan === "boolean" ? o.gerbang_keselamatan : null };
+}
+
+/**
  * M3: below target, PINTAR points at what to review. The objectives whose own mastery is under the sealed mark, lowest
  * first, each with its name and the lesson the reading map ties it to. Pure; nothing is invented: an objective the map
  * does not name keeps its code and no lesson.
@@ -541,13 +557,14 @@ export function habisBoleh(adaSesuatu: boolean, target: Putusan | null | undefin
 export function belumLulus(target: Putusan | null | undefined): boolean {
   return target === "BELUM" || target === "BELUM_CAPAI";
 }
-/** The honest end on `/lanjut`: its heading and line. A chapter not passed says it cannot be taken again yet; every other keeps the old words. */
-export function kataHabis(target: Putusan | null | undefined): { judul: string; isi: string } {
-  return belumLulus(target) ? { judul: "siklus.habis.belum_judul", isi: "siklus.habis.belum_isi" } : { judul: "siklus.habis.judul", isi: "siklus.habis.isi" };
+/** The honest end on `/lanjut`: its heading and line. A chapter not passed says it cannot be taken again yet; every other keeps the old words. S3b (owner decision 21 Dec): for a professional-learning participant the line
+ *  says that no extra attempt is on offer and asks no one (the participant key, through kataAnggota); the heading and every other state are the same for both. */
+export function kataHabis(target: Putusan | null | undefined, jenis: JenisAnggota = "LEARNER"): { judul: string; isi: string } {
+  return belumLulus(target) ? { judul: "siklus.habis.belum_judul", isi: kataAnggota("siklus.habis.belum_isi", jenis) } : { judul: "siklus.habis.judul", isi: "siklus.habis.isi" };
 }
-/** The honest end on the home: the line (the heading stays): the chapters' results are below when any is not passed. */
-export function barisHabisBeranda(capaian: Iterable<Putusan | null | undefined>): string {
-  for (const c of capaian) if (belumLulus(c)) return "siklus.habis.belum_beranda";
+/** The honest end on the home: the line (the heading stays): the chapters' results are below when any is not passed. The participant form is the same switch (S3b). */
+export function barisHabisBeranda(capaian: Iterable<Putusan | null | undefined>, jenis: JenisAnggota = "LEARNER"): string {
+  for (const c of capaian) if (belumLulus(c)) return kataAnggota("siklus.habis.belum_beranda", jenis);
   return "siklus.habis.isi";
 }
 

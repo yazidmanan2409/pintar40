@@ -65,9 +65,13 @@ export const b5Tests: SelfTest[] = [
       c.expect(!/service_role|SERVICE_ROLE|supabaseAdmin|createClient\(/.test(halaman), "the page reaches for the service key");
 
       const form = kode(baca(ctx.repoRoot, "src/components/sertifikat/FormCabut.tsx"));
-      c.expect(/action=\{cabutSertifikatAksi\}/.test(form), "the form does not post to cabutSertifikatAksi");
-      c.expect(/<textarea id="cabut-alasan" name="alasan"[^>]*required/.test(form), "the reason is not a required field of the form");
-      c.expect(/onClick=\{\(\) => \{ if \(form\.current\?\.reportValidity\(\)\) setYakin\(true\); \}\}/.test(form) && /type="button"[^>]*className="pin-btn pin-bahaya"/.test(form), // restated for Daisy F2 (8 Nov): the opener of a destructive act is red words, «red twice»
+      // S3b, an honest restatement (markup only; Bob 21 Dec, Sharon's ruling S3B-FORMS-DESIGN-RULING): the form is FormAksi and the reason is TeksAksi. OLD: <form … action={cabutSertifikatAksi}> and <textarea id="cabut-alasan" name="alasan" … required>;
+      // NEW: <FormAksi aksi={cabutSertifikatAksi} awalan="cabut" …> and <TeksAksi nama="alasan" textarea required …> (the field keeps its id cabut-alasan by the wrapper's rule). WHY: S3B-U07 puts the two certificate forms on the shared wrapper.
+      // The assertions are unchanged: the form posts to cabutSertifikatAksi and the reason is a required field.
+      c.expect(/<FormAksi aksi=\{cabutSertifikatAksi\} awalan="cabut"/.test(form), "the form does not post to cabutSertifikatAksi");
+      c.expect(/<TeksAksi nama="alasan" textarea required[^>]*maxLength=\{500\}/.test(form), "the reason is not a required field of the form");
+      // S3b (same restatement): the button asks the form it sits in (lanjut.current.form) instead of a ref of its own; the gate is the same: the confirmation shows only once the reason is written
+      c.expect(/onClick=\{\(\) => \{ if \(lanjut\.current\?\.form\?\.reportValidity\(\)\) setYakin\(true\); \}\}/.test(form) && /type="button"[^>]*className="pin-btn pin-bahaya"/.test(form), // restated for Daisy F2 (8 Nov): the opener of a destructive act is red words, «red twice»
         "«Lanjutkan» is not a plain button that only shows the confirmation once the reason is written");
       c.expect(/className="pin-konfirmasi pin-konfirmasi-bahaya" role="group" aria-labelledby="cabut-tanya"/.test(form),
         "the confirmation is not the destructive in-page Confirmation, named by its question");
@@ -207,8 +211,10 @@ export const b5Tests: SelfTest[] = [
         "the seal is not service-only");
       // the panel: the form only where something differs, the reason 10–300, «Digantikan oleh» on a replaced certificate
       const panel = baca(ctx.repoRoot, "src/components/sertifikat/FormTerbitUlang.tsx");
-      c.expect(/pratinjau\.berubah \? \(\s*<form method="post" action="\/api\/sertifikat\/ganti"/.test(panel), "the form is not offered only where something differs");
-      c.expect(/name="alasan"[^>]*minLength=\{10\} maxLength=\{300\}/.test(panel), "the reason is not 10–300 characters");
+      // S3b, an honest restatement (markup only; Bob 21 Dec, Sharon's ruling S3B-FORMS-DESIGN-RULING): OLD: <form method="post" action="/api/sertifikat/ganti"> and name="alasan" … minLength={10} maxLength={300}; NEW: <FormAksi aksi={{ url: "/api/sertifikat/ganti" }}> (a native
+      // post, method post, by the wrapper's URL variant) and <TeksAksi nama="alasan" … minLength={10} maxLength={300}>. WHY: S3B-U07 puts the form on the shared wrapper. The assertions are unchanged: the form is offered only where something differs, and the reason is 10–300 characters.
+      c.expect(/pratinjau\.berubah \? \(\s*<FormAksi aksi=\{\{ url: "\/api\/sertifikat\/ganti" \}\}/.test(panel), "the form is not offered only where something differs");
+      c.expect(/nama="alasan"[^>]*minLength=\{10\} maxLength=\{300\}/.test(panel), "the reason is not 10–300 characters");
       const halaman = kode(baca(ctx.repoRoot, "src/app/konfigurasi/sertifikat/page.tsx"));
       c.expect(/rpc\("sertifikat_koreksi_pratinjau", \{ p_certificate: dipilih\.id \}\)/.test(halaman), "the panel does not read the database's preview");
       c.expect(/<FormTerbitUlang /.test(halaman) && /sertifikat\.ganti\.digantikan_oleh/.test(halaman), "the panel does not offer «Terbitkan ulang» or say what replaced a certificate");

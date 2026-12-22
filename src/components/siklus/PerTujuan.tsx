@@ -1,3 +1,4 @@
+import Bagian from "@/components/blok/Bagian";
 import { t, format, type Locale } from "@/lib/hle";
 import type { Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
 import { TeksBaris } from "@/components/teks/Teks";
@@ -33,8 +34,7 @@ export default function PerTujuan({
   if (baris.length === 0) return null;
   const nama = namaTujuan(peta);
   return (
-    <section className="pin-sec">
-      <h2>{t("hasil.domain", "learner", { locale })}</h2>
+    <Bagian id="pin-hasil-tujuan" tingkat={2} judul={t("hasil.domain", "learner", { locale })}>
       <div className="pin-domain">
         {baris.map(([kode, d]) => (
           <div className="pin-drow" key={kode} data-tujuan={kode}>
@@ -45,7 +45,7 @@ export default function PerTujuan({
           </div>
         ))}
       </div>
-    </section>
+    </Bagian>
   );
 }
 

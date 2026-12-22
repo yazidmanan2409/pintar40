@@ -72,11 +72,11 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
           {adaPetaAwal ? <p className="pin-intro">{s("map.intro")}</p> : null}
         </div>
 
-        <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} />
+        <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} tingkat={2} />
         {/* O-B3: the note about the corrected key belongs to the Pemetaan Awal's map, so it sits directly beside it, and only
             while that block is drawn (AR-C row 5: beside a certifying result an all-KUAT block is not drawn) */}
         {dihitungUlang && adaPetaAwal ? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">{s("map.kunci_terkini")}</p> : null}
-        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} />
+        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} tingkat={2} />
 
         {/* R2-KOSONG-01: an empty state is the shared Empty state (Kosong, «belum»), never a bare line */}
         {!adaPetaAwal && !adaSaranUji ? <Kosong jenis="belum" kalimat={s("map.kosong")} /> : null}

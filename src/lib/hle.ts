@@ -941,6 +941,21 @@ export type HleEvent =
   | "hasil.dijawab_tepat"
   | "hasil.tidak_ditampilkan"
   | "hasil.percobaan_ke"
+  | "hasil.syarat.persen"
+  | "hasil.syarat.gerbang"
+  | "hasil.syarat.terpenuhi"
+  | "hasil.syarat.belum"
+  | "hasil.syarat.persen_belum_arti"
+  | "hasil.syarat.gerbang_belum_arti"
+  | "hasil.syarat.satu_belum"
+  | "hasil.syarat.dua_belum"
+  | "hasil.tepat_dari"
+  | "hasil.tepat_dari.catatan"
+  | "hasil.target.belum_arti_peserta"
+  | "hasil.ulang_boleh_peserta"
+  | "hasil.target.belum_gerbang_peserta"
+  | "siklus.habis.belum_isi_peserta"
+  | "siklus.habis.belum_beranda_peserta"
   | "sertifikat.tanggal"
   | "sertifikat.periksa.judul"
   | "sertifikat.periksa.arti"
@@ -5104,6 +5119,22 @@ const table: Table = {
   "hasil.tidak_ditampilkan": { default: "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.", en: "In a Mastery Check, the right answers and the result of each question are not shown." },
   // D2-R R-f: PROVISIONAL, for Daisy (no string of record yet): the attempt ordinal on the learner's result
   "hasil.percobaan_ke": { default: "Kesempatan ke-{n}", en: "Attempt {n}" },
+  // S3b (Daisy, S3B-KATA.md): block 05 (two pass conditions, a text status each), the tally, and the participant forms drawn through kataAnggota
+  "hasil.syarat.persen": { default: "Persentase penguasaan memenuhi target", en: "Mastery percentage meets the target" },
+  "hasil.syarat.gerbang": { default: "Soal penting dijawab tepat", en: "Important questions answered correctly" },
+  "hasil.syarat.terpenuhi": { default: "Terpenuhi.", en: "Met." },
+  "hasil.syarat.belum": { default: "Belum terpenuhi.", en: "Not met yet." },
+  "hasil.syarat.persen_belum_arti": { default: "Persentase penguasaan Anda masih di bawah target.", en: "Your mastery percentage is still below the target." },
+  "hasil.syarat.gerbang_belum_arti": { default: "Masih ada soal penting yang belum Anda jawab dengan tepat.", en: "An important question has not been answered correctly yet." },
+  "hasil.syarat.satu_belum": { default: "Satu dari dua syarat belum terpenuhi.", en: "One of the two conditions is not met yet." },
+  "hasil.syarat.dua_belum": { default: "Dua syarat belum terpenuhi.", en: "Neither condition is met yet." },
+  "hasil.tepat_dari": { default: "{n} dari {m} soal dijawab tepat.", en: "Questions answered correctly: {n} of {m}." },
+  "hasil.tepat_dari.catatan": { default: "Kesempatan ke-{n}. Ini jumlah keseluruhan, bukan hasil tiap soal.", en: "Attempt {n}. This is the overall number, not the result of each question." },
+  "hasil.target.belum_arti_peserta": { default: "Bab ini sudah selesai dikerjakan, tetapi penguasaannya masih di bawah target. Pelajari lagi bagian di bawah ini, lalu tanyakan kepada fasilitator langkah berikutnya.", en: "This chapter is finished, but its mastery is still below the target. Review the parts below, then ask the facilitator what comes next." },
+  "hasil.ulang_boleh_peserta": { default: "Uji Penguasaan ini belum dapat dikerjakan lagi.", en: "This Mastery Check can't be taken again yet." },
+  "hasil.target.belum_gerbang_peserta": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada fasilitator Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your facilitator about the next step." },
+  "siklus.habis.belum_isi_peserta": { default: "Belum ada kesempatan tambahan untuk Uji Penguasaan ini.", en: "There is no extra attempt for this Mastery Check yet." },
+  "siklus.habis.belum_beranda_peserta": { default: "Hasil tiap bab tertulis di bawah. Belum ada kesempatan tambahan untuk Uji Penguasaan.", en: "Each chapter's result is shown below. There is no extra attempt for the Mastery Check yet." },
   "sertifikat.tanggal": { default: "Tanggal terbit", en: "Issue date" },
   "sertifikat.periksa.judul": { default: "Periksa keaslian", en: "Check it is genuine" },
   "sertifikat.periksa.arti": { default: "Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang.", en: "Scan this code or open the link. That page shows whether this certificate was genuinely issued and what its status is now." },
@@ -8749,6 +8780,18 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
   },
   "sync.diakhiri_sekolah": {
     SD: { id: "Asesmen ini sudah ditutup dan tidak dinilai. Jawaban yang sudah tersimpan tetap ada. Kalau ada pertanyaan, tanyakan kepada gurumu.", en: "This assessment has been closed and is not scored. The answers already saved are kept. If you have a question, ask your teacher." },
+  },
+  "hasil.syarat.terpenuhi": {
+    SD: { id: "Sudah terpenuhi.", en: "Met." },
+  },
+  "hasil.syarat.persen_belum_arti": {
+    SD: { id: "Persentase penguasaanmu masih di bawah target.", en: "Your mastery percentage is still below the target." },
+  },
+  "hasil.syarat.gerbang_belum_arti": {
+    SD: { id: "Masih ada soal penting yang belum kamu jawab dengan tepat.", en: "An important question has not been answered correctly yet." },
+  },
+  "hasil.tepat_dari.catatan": {
+    SD: { id: "Kesempatan ke-{n}. Ini jumlah semuanya, bukan hasil tiap soal.", en: "Attempt {n}. This is the overall number, not the result of each question." },
   },
   "hasil.baca_lagi_arti": {
     SD: { id: "Bagian ini sebaiknya dibaca lagi. Ini saran, bukan nilai atas penguasaanmu di bagian ini.", en: "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them." },

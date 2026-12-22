@@ -128,6 +128,16 @@ export function periksaKlasifikasi(nama: Iterable<string>, pulih: readonly strin
  * mounts, is red until it is listed here, which is where Sharon's line is given. file → [number of mounts, the eligible names the file draws]
  */
 export const PEMASANGAN: Record<string, [number, string[]]> = {
+  // S3b, listed as the test asks (Sharon's line is given by listing it; her ruling S3B-FORMS-DESIGN-RULING, condition 3): the two certificate forms of Konfigurasi · Sertifikat keep the typed REASON for one press and read it back once;
+  // two mounts, one per form, mounted whenever the certificate's panel is drawn so that the entry is read and removed after a success too. The names are the file's eligible ones («alasan» is the reason; «keputusan» is the review decision of
+  // the same page, which no mount here restores: SimpanIsian restores by its own form id).
+  "src/app/konfigurasi/sertifikat/page.tsx": [
+    2,
+    [
+      "alasan",
+      "keputusan"
+    ]
+  ],
   "src/app/konfigurasi/staf/page.tsx": [
     1,
     [

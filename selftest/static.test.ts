@@ -262,6 +262,14 @@ import { s2bBlokTests } from "./s2b-blok.test";
 import { s3aTangkapTests } from "./s3a-tangkap.test";
 import { s3aRuteTests } from "./s3a-rute.test";
 import { s3aSapuTests } from "./s3a-sapu.test";
+import { s3bSapuTests } from "./s3b-sapu.test";
+import { s3bRuteTests } from "./s3b-rute.test";
+import { s3bKataTests } from "./s3b-kata.test";
+import { s3bBlokTests } from "./s3b-blok.test";
+import { s3bKunciTests } from "./s3b-kunci.test";
+import { s3bBlok05Tests } from "./s3b-blok05.test";
+import { s3bBentukTests } from "./s3b-bentuk.test";
+import { s3bHabisTests } from "./s3b-habis.test";
 import { s3aKepalaTests } from "./s3a-kepala.test";
 import { s3aBlokTests } from "./s3a-blok.test";
 import { s3aPdTests } from "./s3a-pd.test";
@@ -2540,6 +2548,14 @@ export const staticTests: SelfTest[] = [
   ...s2bBlokTests,
   ...s3aTangkapTests,
   ...s3aSapuTests,
+  ...s3bSapuTests,
+  ...s3bKataTests,
+  ...s3bBlokTests,
+  ...s3bKunciTests,
+  ...s3bBlok05Tests,
+  ...s3bBentukTests.filter((x) => x.id === "S3B-U07"),
+  ...s3bHabisTests,
+  ...s3bRuteTests.filter((x) => x.id === "S3B-U05s"),
   ...s3aKepalaTests,
   ...s3aBlokTests,
   ...s3aPdTests.filter((x) => x.id === "S3A-U14" || x.id === "S3A-U15"),

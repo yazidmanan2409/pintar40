@@ -10115,6 +10115,86 @@
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md section 0 and U10), selftest/s3a-sapu.test.ts runs S2B-U12's sweep by import and by call over the source files under src/app and src/components with the educator-only allowlist switched off: the held result is exactly four hits, all in the source file src/app/mengajar/[kelas]/bukti/page.tsx (the educator's own withheld lines and class population line, behind the educator guard), nothing in the other pages of /mengajar, a component or a leader page; every class page under /mengajar opens with the educator guard; plants: a withheld count key on another educator page, a count sentence in a leader page, and a hit lost from the bukti page are each red."
     },
     {
+      "id": "S3B-U01",
+      "runner": "static",
+      "proves": "S3b · block 05 «Syarat lulus» for each state (docs/post-4.1/S3B-SPEC.md S3B-U01), selftest/s3b-blok05.test.ts renders the source file src/components/blok/SyaratLulus.tsx in ID, EN and for a primary-school reader: the title the same met or not, the state in words, the unmet line open by default, the aggregate sentence true, an unread gate not drawn; plants are each red"
+    },
+    {
+      "id": "S3B-U02",
+      "runner": "static",
+      "proves": "S3b · the gate reaches block 05 as a boolean and the component has no input for a count or a question (docs/post-4.1/S3B-SPEC.md S3B-U02), selftest/s3b-blok05.test.ts reads the source file src/components/blok/SyaratLulus.tsx and renders it with a count and a list of questions handed to it: nothing of them is drawn"
+    },
+    {
+      "id": "S3B-U03",
+      "runner": "static",
+      "proves": "S3b · block 05's unmet mark is neutral: an ink ring, no amber, no alert mark, kept in forced colours, rows that wrap at 320 (docs/post-4.1/S3B-SPEC.md S3B-U03), selftest/s3b-blok05.test.ts renders the source file src/components/blok/SyaratLulus.tsx and reads the stylesheet rules"
+    },
+    {
+      "id": "S3B-U04p",
+      "runner": "static",
+      "proves": "S3b · the source stylesheet src/app/experience.css declares the condition's mark and the tally's bar with its fill to print with their colours (print-color-adjust: exact), as S3a's bar does; each declaration removed turns the check red"
+    },
+    {
+      "id": "S3B-U04",
+      "runner": "static",
+      "proves": "S3b · block 02's tally on the learner's result page (docs/post-4.1/S3B-SPEC.md S3B-U04), selftest/s3b-blok05.test.ts renders the source file src/components/blok/TallyTepat.tsx in ID and EN at 1, 5 and 25: the sentence first, at most one decorative bar (aria-hidden, no role), no row of boxes, counts only"
+    },
+    {
+      "id": "S3B-U07",
+      "runner": "static",
+      "proves": "S3b · the two certificate forms on the shared form wrapper (docs/post-4.1/S3B-SPEC.md row 9, S3B-U07; Sharon's ruling S3B-FORMS-DESIGN-RULING), selftest/s3b-bentuk.test.ts reads the source files of FormCabut, FormTerbitUlang, the certificate action, the replacement route and the Konfigurasi page and renders the two form components: on FormAksi and TeksAksi, the URL action used only by FormTerbitUlang, the same method, target, fields and limits, no field in an address, a refusal by the field, no submit in the first state, a closed field map in the redirect, SimpanIsian for each form whenever the panel is drawn; plants are each red"
+    },
+    {
+      "id": "S3B-U07o",
+      "runner": "app",
+      "proves": "S3b · the replacement route's same-origin check stays (docs/post-4.1/S3B-SPEC.md S3B-U07; Sharon's condition 1), selftest/s3b-bentuk.test.ts through the running app: a post to /api/sertifikat/ganti from a foreign origin is refused with a 303 to the panel, never a success, and the typed reason is not in the address"
+    },
+    {
+      "id": "S3B-U14",
+      "runner": "static",
+      "proves": "S3b · the honest end of a chapter not passed says no extra attempt to a professional-learning participant (owner decision 21 Dec; Daisy's S3B-KATA §8), selftest/s3b-habis.test.ts calls the functions of the source file src/lib/siklus.ts and reads the source files of the next-step page and the home: the participant key for a participant, the existing key for everyone else, the answer handed in by both pages; plants are each red"
+    },
+    {
+      "id": "S3B-U05s",
+      "runner": "static",
+      "proves": "S3b · the learner pages keep their own door (docs/post-4.1/S3B-SPEC.md S3B-U05), selftest/s3b-rute.test.ts reads the source files of the thirteen pages under src/app/belajar: each asks its own guard (chapter guard, viewer, flag, not-mine stop) in source order before it reads data; plants are each red"
+    },
+    {
+      "id": "S3B-U12",
+      "runner": "app",
+      "proves": "S3b · the professional-learning participant's assessment journey (selftest/s3b-peserta.test.ts), through the running app, the rendered page and the product's own functions: a Guru placed by enrol_for_professional_learning sits the Pemetaan Awal and the Uji Penguasaan and uses the one attempt, every way to an extra attempt is refused for the school's admin and for the facilitator, and the learner pages read in the participant's forms in ID and EN"
+    },
+    {
+      "id": "S3B-U05",
+      "runner": "app",
+      "proves": "S3b · the readers on the thirteen learner pages (docs/post-4.1/S3B-SPEC.md S3B-U05 and 0a), selftest/s3b-rute.test.ts, through the running app, the rendered page in ID and EN with the streamed content resolved: the learner, a teacher with no enrolment (307 to the chooser, identical to a nonexistent id), a head of department (his own pages; the not-found answer of a nonexistent id), a Guru enrolled as a participant by the product function in both contexts, and another person's chapter"
+    },
+    {
+      "id": "S3B-U11",
+      "runner": "app",
+      "proves": "S3b · a certifying sitting is shown in counts only on the learner result pages (docs/post-4.1/S3B-SPEC.md S3B-U11, ruling 74 / O-7), selftest/s3b-sertifikasi.test.ts, through the running app: the rendered learner pages of the chapter result, the results list, the chapter page, the next step, the map and the certificate in ID and EN show no per-question and no per-objective verdict line"
+    },
+    {
+      "id": "S3B-U06",
+      "runner": "static",
+      "proves": "S3b · the learner pages draw their sections through Bagian and their lists of destinations through BarisTautan (docs/post-4.1/S3B-SPEC.md row 5, S3B-U06), selftest/s3b-blok.test.ts reads the source files of the converted learner pages and components and of the pages named «no change»: no section built by hand (pin-sec), no whole-row link built by hand (Link.pin-row); plants are each red"
+    },
+    {
+      "id": "S3B-U08",
+      "runner": "static",
+      "proves": "S3b · the certificate list draws no number, link or QR and keeps its ten columns, and the places K1 keeps «Anda» still read «Anda» (docs/post-4.1/S3B-SPEC.md S3B-U08), selftest/s3b-kata.test.ts reads the source files src/app/belajar/sertifikat/page.tsx, src/lib/hle.ts and src/lib/sertifikat-kontrak.ts; plants are each red"
+    },
+    {
+      "id": "S3B-U09",
+      "runner": "static",
+      "proves": "S3b · Daisy's fifteen keys for block 05, the tally and the participant forms exist with her exact text in ID and EN (docs/post-4.1/S3B-SPEC.md S3B-U09), selftest/s3b-kunci.test.ts reads the copy table src/lib/hle.ts through the lookup: her four primary-school rows read as hers, the four certificate-list keys carry no primary-school row, the standard rows hold no murid, kelas or kamu; plants are each red"
+    },
+    {
+      "id": "S3B-U10",
+      "runner": "static",
+      "proves": "S3b · the leader-surface check by call and by import and the day-one inventory (docs/post-4.1/S3B-SPEC.md section 0, 0a), selftest/s3b-sapu.test.ts, over the source files under src/app, src/components and src/lib: the sweep with the learner allowlist off finds no hit; the page files under src/app/belajar are exactly the thirteen of the inventory; each learner component has exactly its day-one importers; plants are each red"
+    },
+    {
       "id": "S3A-U07b",
       "runner": "app",
       "proves": "AR-79 S3a (spec docs/post-4.1/S3A-SPEC.md row 6 (2) and U07), selftest/s3a-kelas.test.ts, in the running app, on the rendered class page /mengajar/<class> (ID and EN, the streamed page) with one lesson assignment in each state: ACTIVE and open (the Akhiri and Ubah jadwal links, the state word Tersedia, each link opening its own panel), scheduled (both links, the word Dijadwalkan, never Tersedia), ended and withdrawn (no act left on the row; one row in the closed disclosure with its own data-materi-jenis), and ACTIVE in a professional-learning class (Akhiri yes, Ubah jadwal never, and a jadwal request opens no panel); captured before the page is rewritten, so that the rewrite must keep every one."

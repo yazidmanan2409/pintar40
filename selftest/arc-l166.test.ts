@@ -122,8 +122,10 @@ export const arcL166Tests: SelfTest[] = [
         c.expect(/data-ulang-dalam-batas=""[\s\S]{0,400}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}/.test(baca(f)), `${f} draws no «Mulai Uji Penguasaan» under [data-ulang-dalam-batas]`);
       }
       const bc = baca("src/components/siklus/HasilBersertifikasi.tsx");
+      // S3b, an honest restatement (Bob 21 Dec): OLD: {s("hasil.ulang_boleh")}; NEW: {s(kataAnggota("hasil.ulang_boleh", jenis))}. WHY: a participant reads the participant form
+      // of the line (owner decision 11:50Z); the branch order is unchanged and is what this asserts.
       // the offer replaces «hasil.ulang_boleh» in that state: approval, else the offer, else the line (one branch each)
-      c.expect(/\) : ulangDalamBatas \? \(\s*<div className="pin-actions" data-ulang-dalam-batas="">[\s\S]{0,300}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}\) : <p data-ulang-boleh="">\{s\("hasil\.ulang_boleh"\)\}<\/p>\}/.test(bc),
+      c.expect(/\) : ulangDalamBatas \? \(\s*<div className="pin-actions" data-ulang-dalam-batas="">[\s\S]{0,300}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}\) : <p data-ulang-boleh="">\{s\(kataAnggota\("hasil\.ulang_boleh", jenis\)\)\}<\/p>\}/.test(bc),
         "the certifying result still says «Tanyakan kepada guru Anda kapan dapat mengulang» beside the offer, or does not take it");
       // L166-1: no surface recomputes the rule
       for (const f of [...PERMUKAAN, ...KOMPONEN]) {

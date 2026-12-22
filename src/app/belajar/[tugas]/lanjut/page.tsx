@@ -7,10 +7,12 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
+import type { JenisAnggota } from "@/lib/mengajar";
 import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kataHabis, kalimatKesempatan, teksKesempatan, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { kesempatanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 
@@ -48,6 +50,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
 
   const state = await engine.cycleState(db, tugas);
   if (!state.post_in_force) notFound();
+  // S3b (owner decision 21 Dec): the chapter's own professional-learning answer: a participant is told that no extra attempt is on offer, not to ask for one
+  const jenis: JenisAnggota = (await engine.isProfessionalLearning(db, tugas).catch(() => null)) === true ? "PARTICIPANT" : "LEARNER";
   // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here too (percobaan_saya)
   const disetujui = state.post_assignment && state.post_session === state.post_in_force ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
@@ -188,12 +192,11 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         ) : habisBoleh(adaSesuatu, target) ? (
           /* THE HONEST END. This state is designed, not an empty page. AR-C row 5b, Daisy R5-D: never beside a sitting
              the record does not count; its notice above is the whole page then */
-          <section className="pin-sec">
-            <h2>{s(kataHabis(target).judul as HleEvent)}</h2>
+          <Bagian id="pin-lanjut-habis" tingkat={2} judul={s(kataHabis(target, jenis).judul as HleEvent)}>
             <div className="pin-tugas">
-              <span className="pin-tstatus">{s(kataHabis(target).isi as HleEvent)}</span>
+              <span className="pin-tstatus">{s(kataHabis(target, jenis).isi as HleEvent)}</span>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         <KakiPintar />

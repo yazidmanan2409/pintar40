@@ -1920,7 +1920,7 @@ await step("S21f", "a student with every chapter finished and nothing else waiti
     await s.waitForURL((u) => u.pathname !== "/masuk", { timeout: SLOW });
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
-    const habis = norm(await s.locator("#pin-habis").innerText().catch(() => ""));
+    const habis = norm(await s.locator("[data-beranda-habis]").innerText().catch(() => ""));
     const kepala = norm(await s.locator(".pin-head").first().innerText().catch(() => ""));
     const panel = await s.locator("section.pin-lanjut").count();
     const kartu = norm(await s.locator('[data-tur="daftar"] .pin-tstatus').first().innerText().catch(() => ""));
@@ -2634,7 +2634,7 @@ await step("S22b", "the teacher asks the learner under the target to read two le
     await s.waitForURL((u) => u.pathname !== "/masuk", { timeout: SLOW });
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
-    const tautan = s.locator(`#pin-diminta a[href*="?ulang=${permintaan}"]`);
+    const tautan = s.locator(`[data-beranda-diminta] a[href*="?ulang=${permintaan}"]`);
     const ada = await tautan.count();
     rec.shots.push(await shot(s, "m3-ulang-beranda"));
     notes.push(`her home asks her to read ${ada} lesson(s) again`);
@@ -2656,7 +2656,7 @@ await step("S22b", "the teacher asks the learner under the target to read two le
       dibaca = sql(`select count(*) from public.lesson_review_items where request_id = '${permintaan}' and read_at is not null`).trim();
     }
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
-    const tandaBeranda = await s.locator(`#pin-diminta li[data-dibaca="ya"]`).count();
+    const tandaBeranda = await s.locator(`[data-beranda-diminta] li[data-dibaca="ya"]`).count();
     rec.shots.push(await shot(s, "m3-ulang-dibaca"));
     notes.push(`the lesson opened at "${awal}" and was read to "${akhir}"; marked read again: ${dibaca}; her home shows ${tandaBeranda} read`);
     // H1-r1 (L-51): the one position line: opens on the first page and ends on the last page of the same lesson
@@ -3933,7 +3933,9 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
     rec.shots.push(await shot(s, "ar7-hasil-berjalan"));
     notes.push(`learner: banner «${banner}», result «${ke}»`);
     const n = ar7.keBerlaku;   // the result in force is her n-th; the open one is the (n+1)-th
-    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}`) rec.verdict = "FAIL";
+    // S3b (block 02). Old: ke === `Kesempatan ke-${n}`. New: the whole approved primary-school sentence (hasil.tepat_dari.catatan),
+    // still exact. Why: the tally puts data-percobaan-ke on the line that carries both sentences; the attempt it names is unchanged.
+    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}. Ini jumlah semuanya, bukan hasil tiap soal.`) rec.verdict = "FAIL";
   } finally { await sc.close(); }
   const tc = await ctx(); const t = await tc.newPage();
   try {

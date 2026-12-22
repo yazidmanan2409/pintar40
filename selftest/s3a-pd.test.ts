@@ -46,7 +46,7 @@ export const BUKAN_HALAMAN_S3A: Array<[string, string, string]> = [
   ["audit/staging/golden-school-studio.mjs", '#paket a.pin-row', "the Studio's package list"],
   ["audit/staging/golden-school-studio.mjs", 'main a.pin-btn[href="/mengajar/', "the Studio's «way on» card link to the class, not a class page"],
   ["audit/staging/golden-school-studio.mjs", '.locator(".pin-row")', "the kept lesson rows of the class page (div.pin-row, unchanged) inside the Bagian «Materi untuk kelas ini»"],
-  ["audit/staging/journey.mjs", 'a.pin-row .pin-pill', "the learner's lesson page /belajar/[tugas] (S3b)"],
+  // S3b (an honest restatement of the list): the entry «a.pin-row .pin-pill» (the learner's lesson page, «S3b») is done: the lesson rows of /belajar/[tugas] are BarisTautan and the journey line reads a.pin-baris-tautan.
   ["audit/studio-ujung.mjs", '#paket a.pin-row', "the Studio's package list"],
   ["audit/studio-ujung.mjs", 'main a.pin-btn[href="/mengajar/', "the Studio's «way on» card link to the class, not a class page"],
   ["audit/studio-ujung.mjs", '.locator(".pin-row")', "the kept lesson rows of the class page (div.pin-row, unchanged) inside the Bagian «Materi untuk kelas ini»"],
