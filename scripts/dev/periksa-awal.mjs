@@ -202,7 +202,9 @@ export async function periksaAwal({ perlu, env = process.env, dbUrl = env.SUPABA
       if (baru.galat) tolak("F7", `what was written since the reset could not be read: ${baru.galat}`, "see the database's log");
       else {
         const fungsi = (b) => sempit && b.startsWith("function ");
-        for (const b of baru.baris.filter(fungsi)) catatan.push(`WARNING: ${b.split("|")[0]} was written since the reset (a narrowed run does not refuse for a function)`);
+        const diingatkan = baru.baris.filter(fungsi).map((x) => x.split("|")[0].slice("function ".length))
+          .sort((x, y) => Number(x.startsWith("selftest.")) - Number(y.startsWith("selftest.")));
+        if (diingatkan.length) catatan.push(`WARNING: ${diingatkan.length} function(s) written since the reset, such as ${diingatkan.slice(0, 4).join(", ")} (a narrowed run does not refuse for a function)`);
         const tolakan = baru.baris.filter((b) => !fungsi(b));
         if (tolakan.length) {
           const sebut = tolakan.slice(0, 4).map((b) => { const [apa, n] = b.split("|"); return apa.startsWith("function ") || n === "1" ? apa : `${apa} (${n} rows)`; });
