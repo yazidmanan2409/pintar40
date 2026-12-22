@@ -222,6 +222,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-65 | In every class, a sitting that ran out of time is shown to the teacher as handed in («Sudah mengumpulkan», «Yang mengumpulkan: n dari m», the pupil page, the professional record). Words only. | reviewer’s item (known-answer sets P05, P07) | — | to confirm on screen |
 | C-66 | A refused leader decision returns the submitted identifier in the address unchecked. Low. | S2b-21 | — | not built |
 | C-67 | A refused school code comes back in the address as typed. Low. | S2b-22 | — | for a decision: the S4 specification keeps it |
+| C-68 | A participant is told to ask a guru, who does not exist for them. | cycle.pemetaan.belum_ada_peserta, cycle.penguasaan.belum_ada_peserta, hasilbelajar.berikutnya_baca_lagi_peserta, hasilbelajar.berikutnya_ulang_peserta | — | owner, 22 Dec: correct in 4.1 |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -235,9 +236,9 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 |---|---|---|---|---|---|---|---|
 | C-23 | L-13 | A teacher is told a schedule cannot be changed, not why. |  | | sweep item S-06 (ledger; `SAPU-VERIFIED.md`); no journey capture found | nothing found | CONVENIENCE |
 | C-24 | L-36, L-156 | The last platform administrator sees no «Lepaskan» and no reason why. | yes | | L-36: J12 step 6 (ledger); L-156: `AUDIT-79-TEMUAN-J12.md` line 89 | nothing found | CONVENIENCE |
-| C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  | | `AUDIT-79-TEMUAN-J3.md` line 32 | nothing found | CONVENIENCE |
+| C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  | | `AUDIT-79-TEMUAN-J3.md` line 32 | nothing found | ~~CONVENIENCE |~~ EXCEPTION ACCEPTED (owner, 22 Dec)
 | C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. | yes | | `AUDIT-79-TEMUAN-J5.md` line 25 | nothing found | SHOULD |
-| C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | nothing found | CONVENIENCE |
+| C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE |
 | C-28 | L-94 | ~~The year-end promotion review does not mention an open transfer, and promoting strands it. By the reviewer’s reading, moving a class up keeps the enrolment; a transfer fails only where the enrolment ends, and is then refused by name. The J9 walk record (line 15) says the request can never be carried out after the promotion: to be walked again.~~ The year-end promotion review does not name a learner with an open transfer, and promoting makes that request impossible to carry out. The row in the list carries the tag «sedang pindah» and the bulk action leaves such learners out (by code); the final review says nothing. Read at `35fac7b16` by the Chief Architect: a move up or a repeat ends the old enrolment, and a transfer whose source enrolment is closed is refused. |  | | `AUDIT-79-TEMUAN-J9.md` line 15 | nothing found | SHOULD |
 | C-29 | L-96 | «Waiting for the other party» does not name the school. |  | | `AUDIT-79-TEMUAN-J9.md` line 22 | nothing found | CONVENIENCE |
 | C-30 | L-101 | «Mulai sekarang» starts maintenance early with no confirmation. | yes | | `AUDIT-79-TEMUAN-J12.md` line 31 | nothing found | MATERIAL |
@@ -245,15 +246,15 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 | C-32 | L-122 | A result link with a part missing says permission is refused. |  | | `AUDIT-79-TEMUAN-J5.md` line 68 | nothing found | CONVENIENCE |
 | C-33 | L-123 | During an emergency stop a teacher reads the learner’s instructions (near C-16). | yes | | `AUDIT-79-TEMUAN-J5.md` line 69 | nothing found | CONVENIENCE |
 | C-34 | L-128 | Intake errors give row numbers that are off by one, no names, and no way to start again. |  | | `AUDIT-79-TEMUAN-J8.md` line 67 | nothing found | MATERIAL |
-| C-35 | L-129 | A learner is offered a staff role, then told it is not your authority. |  | | `AUDIT-79-TEMUAN-J8.md` line 68 | nothing found | CONVENIENCE |
+| C-35 | L-129 | A learner is offered a staff role, then told it is not your authority. |  | | `AUDIT-79-TEMUAN-J8.md` line 68 | nothing found | ~~CONVENIENCE |~~ owner, 22 Dec: correct in 4.1
 | C-36 | L-133 | The last administrator’s refusal begins «This request was not filed». |  | | `AUDIT-79-TEMUAN-J8.md` line 72 | nothing found | CONVENIENCE |
 | C-37 | L-141 | «Minta membaca lagi» ticks every lesson in advance. | yes | | `AUDIT-79-TEMUAN-J5.md` line 106 | nothing found | SHOULD |
 | C-38 | L-143 | A draft nobody accepted can still be marked as checked; it is held only at submission. | yes | ~~narrowed by the reviewer’s ruling of 9 Dec; no owner decision found~~ EXCEPTION PROPOSED: the reviewer narrowed an approved binding and did not take it to the owner, and says so; the owner’s to decide | `AUDIT-79-TEMUAN-J6.md` line 94 | nothing found | SHOULD |
 | C-39 | L-144 | A keyboard or screen-reader user cannot reach the held «Ajukan» button. | yes | | `AUDIT-79-TEMUAN-J6.md` line 123 | nothing found | SHOULD |
 | C-40 | L-145 | One English page says both «handed in» and «submitted». | yes | my ledger reconciliation had this as closed; it was wrong | `AUDIT-79-TEMUAN-J5.md` line 131 | nothing found | CONVENIENCE |
-| C-41 | L-148 | A staff unit is offered as a class place, then refused with the learner’s sentence. |  | | `AUDIT-79-TEMUAN-J8.md` line 127 (local reproduction) | nothing found | CONVENIENCE |
+| C-41 | L-148 | A staff unit is offered as a class place, then refused with the learner’s sentence. |  | | `AUDIT-79-TEMUAN-J8.md` line 127 (local reproduction) | nothing found | ~~CONVENIENCE |~~ owner, 22 Dec: correct in 4.1
 | C-42 | L-157 | The button says «Lepaskan», the result says «Peran dicabut». | yes | | `AUDIT-79-TEMUAN-J12.md` line 90 | nothing found | CONVENIENCE |
-| C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed | `AUDIT-79-TEMUAN-J1.md` line 32 | nothing found | CONVENIENCE |
+| C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed | `AUDIT-79-TEMUAN-J1.md` line 32 | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE |
 
 **Found closed by the reading:** L-75 (withdrawn, the neutral line), L-104, L-107, L-124 (test E2A). **Questions, not defects:** L-09, L-10 (an H1 build record not on main; the answer is not written out).
 
@@ -283,7 +284,7 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 | D-01 | Silent loss of tests covered across all runners | Nothing on screen; two floors need a workflow change the owner has not made. | narrowed, open with the owner |
 | D-02 | Question counts exclude sittings still open | Nothing known; built, no test shows the exclusion. | evidence missing |
 | D-03 | Walk evidence gates (stale head, served commit, migrations) | Nothing on screen; built on the audit branch only, not on main. | evidence missing |
-| D-04 | One definition in two versions is still averaged (~~put to the owner 7 Dec~~ recorded on 7 Dec as an open question for the owner, `ARD3-SWEEP.md` line 40: «counting recorded versions, not only definition ids, as mixed (gap a).»; no record found that it was asked) | A class figure may pool two versions of one test. | awaiting an owner decision; none found |
+| D-04 | One definition in two versions is still averaged (~~put to the owner 7 Dec~~ recorded on 7 Dec as an open question for the owner, `ARD3-SWEEP.md` line 40: «counting recorded versions, not only definition ids, as mixed (gap a).»; no record found that it was asked) | A class figure may pool two versions of one test. | ~~awaiting an owner decision; none found~~ with the owner |
 | D-05 | The owner question recorded in the learner-answer review (P1) | Held by the reviewer (section D). | awaiting an owner decision |
 | D-06 | A finding accepted provisionally, to be reassessed at closure (E6, F-3) | — | due at closure |
 | D-07 | Operating policies and a safeguarding contact (16 Dec, 1 Dec) | Nothing before a real school; they bind at activation. | production prerequisite, not in the 4.1 build |
@@ -302,6 +303,22 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 | D-08 | 26: the phone drawer overflow | — | built, no test |
 | D-09 | 27 (one clause), 78 (S-01): the confirmation names affected explanations; editing one field keeps the others | — | built, no test |
 | D-10 | 99: rectify all confirmed audit findings in scope | See «Audit 79 findings» above: several are not closed. | not met by the reading |
+
+## The owner’s answers of 22 December (second answer, about 10:14Z, as relayed by the Chief Architect)
+
+- **EXCEPTION ACCEPTED:** C-25; the two school-wide forms `laporan.metrik.belum_ada_bukti.sekolah` and `ketiadaan.jumlah.murid.sekolah`.
+- **Correct in 4.1:** C-27, C-35, C-41, C-43; the four participant forms (C-68). The ruling of 21 Dec stands for what is purely terminology.
+- **Rulings, word for word:** «ensure that any displayed ratio uses a consistent population and relevant reporting period.» · «display the score with sufficient precision to explain the correct verdict.» · «distinguish assessment-version comparability, learner counting and metric definitions. A figure labelled as a share of students must measure students, not answers.» · «Bring the six previously uncommunicated educational questions together for review. We will consult Dr Gladys where educational judgement is required.»
+- **D-04 and D-11 to D-16:** with the owner. The six were marked for the owner’s eye on 7 Dec and never brought; the Chief Architect names that as the Chief Architect’s own.
+
+| Id | What the figure does today (read, `ARD3-SWEEP.md`, closing list) | Status |
+|---|---|---|
+| D-11 | Misconceptions are counted across every mode and release, so a wrong answer given before teaching can count a learner as «recurring». | with the owner |
+| D-12 | Item correctness counts answers, not students, under a label that says share of students; a retake counts again. | with the owner |
+| D-13 | Position effect gives a range over every paper the item sat in, under a label that says one paper. | with the owner |
+| D-14 | Cohort comparison and «Pemahaman» weight a learner by their number of chapters. | with the owner |
+| D-15 | After a key correction the class report shows the old and new release as two rows with one title, and the cohort mean counts a learner who sat both twice. | with the owner |
+| D-16 | Calculators outside the two guarded batches do not exclude ad-hoc definitions; only the mode filter does. | with the owner |
 
 ## Still to reconcile
 
