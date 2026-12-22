@@ -5595,6 +5595,9 @@ begin
       returning assessment_assignments.id into v_acad_aa;
       v_acad_sess := selftest.wp6_evidence_session(v_tmpl, c.la, c.cls_a, null, v_acad_aa);
       v_acad_pi := selftest.wp6_answer(v_acad_sess, v_item, c.inst, v_ok_opt, 1::smallint);
+      -- RESTATED FOR MC-11 (the figures read the latest finished Mastery Check), the fixture only: the control is a copy
+      -- of a finished sitting with its very times, so which of the two was «latest» fell to their ids. It finishes later
+      update public.assessment_sessions set finalized_at = finalized_at + interval '1 minute' where assessment_sessions.id = v_acad_sess;
       -- AND AN ACADEMIC CERTIFICATE, so the credential metric is reading
       -- something before the professional development arrives. Without it
       -- that reading would be 0 before and 0 after, and "unchanged" would

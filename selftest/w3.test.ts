@@ -65,7 +65,10 @@ export const w3Tests: SelfTest[] = [
       const ip = buang(readFileSync(join(ctx.repoRoot, "src", "app", "belajar", "_components", "ItemPlayer.tsx"), "utf8"));
       const fin = /const finish = useCallback\(async \(\) => \{([\s\S]*?)\n {2}\}, \[/.exec(ip)?.[1] ?? "";
       c.expect(fin.length > 0, "the player's finish() was not found");
-      const takeAt = fin.search(/for \(const u of belumDisimpan\(paper\.map\(\(p\) => p\.presentedItemId\), draft, accepted, readEntries\(sessionId\)\)\) \{\s*putEntry\(sessionId, \{ presentedItemId: u\.presentedItemId, clientSeq: nextSeq\(u\.presentedItemId\), value: u\.value \}\);/);
+      // RESTATED (assessment continuity correction), one addition allowed and nothing else. Was:
+      //   … value: u\.value \}\);/
+      // Now the entry also carries what the choice was made over: ...pilihan(u.presentedItemId)
+      const takeAt = fin.search(/for \(const u of belumDisimpan\(paper\.map\(\(p\) => p\.presentedItemId\), draft, accepted, readEntries\(sessionId\)\)\) \{\s*putEntry\(sessionId, \{ presentedItemId: u\.presentedItemId, clientSeq: nextSeq\(u\.presentedItemId\), value: u\.value, \.\.\.pilihan\(u\.presentedItemId\) \}\);/);
       const flushAt = fin.indexOf("await flush()");
       c.expect(takeAt >= 0 && flushAt > takeAt,
         "«Kumpulkan» does not take the unsaved choices into the outbox, with a fresh seq, before it replays and finishes");
