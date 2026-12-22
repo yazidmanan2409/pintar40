@@ -38,6 +38,7 @@ function bersamaan(sql: string): Promise<{ ok: boolean; out: string }> {
   });
 }
 
+/** Whether the connection marked `tanda` is holding its transaction. The marker leads the query: the activity view cuts a long one. */
 async function tidur(tanda: string): Promise<boolean> {
   for (let i = 0; i < 200; i++) {
     const n = sekarang(`select count(*) from pg_stat_activity where wait_event = 'PgSleep' and query like '%${tanda}%' and pid <> pg_backend_pid()`);
@@ -49,7 +50,7 @@ async function tidur(tanda: string): Promise<boolean> {
 
 /** Loads the fixture helpers once; a short tag that keeps this run's learners apart from any other. */
 function siapkan(c: Checks, repoRoot: string): string | null {
-  for (const f of ["fable01.sql", "fable03.sql", "fable06.sql", "fable09.sql"]) {
+  for (const f of ["fable01.sql", "fable03.sql", "fable04.sql", "fable06.sql", "fable09.sql"]) {
     const r = spawnSync("psql", [...ARG, "-1", "-f", join(repoRoot, "selftest", "db", f), db()], { encoding: "utf8" });
     if (!c.expect(r.status === 0, `selftest/db/${f} could not be loaded: ${(r.stderr ?? "").trim().split("\n")[0]}`)) return null;
   }
@@ -123,14 +124,17 @@ export const sesiSerentakTests: SelfTest[] = [
       if (!punya) return c.verdict("");
       const { s, u } = punya;
 
-      const soal = (n: number) => `(select p.id from public.presented_items p where p.session_id = '${s}' order by p.position offset ${n - 1} limit 1)`;
+      // single-choice questions only: which one stands second differs from sitting to sitting
+      const soal = (n: number) => `(select p.id from public.presented_items p join public.items i on i.id = p.item_id
+        where p.session_id = '${s}' and i.item_type = 'MCQ_SINGLE' order by p.position offset ${n - 1} limit 1)`;
       // the answer is built as the owner and handed to the learner's call, as the page hands its own
       const siapJawab = (n: number, benar: boolean) =>
         `select set_config('t.jawab', selftest.f09_answer(${soal(n)}, ${benar})::text, true), set_config('t.soal', ${soal(n)}::text, true);`;
       const catat = (seq: number) => `select outcome from public.record_answer(current_setting('t.soal')::uuid, ${seq}, current_setting('t.jawab')::jsonb);`;
       const kirim = (sesi: string, n: number, seq: number, benar: boolean) => `${siapJawab(n, benar)} ${masuk(u, sesi)} ${catat(seq)} reset role;`;
-      // «number:right?» of the answer that counts for question n
-      const akhir = (n: number) => sekarang(`select r.client_seq || ':' || (r.value = selftest.f09_answer(r.presented_item_id, true))
+      // «number:right?» of the answer that counts for question n; an answer is stored as the option's letter, not its place
+      const akhir = (n: number) => sekarang(`select r.client_seq || ':' || coalesce((select o.is_correct from public.item_options o
+          join public.presented_items q on q.item_id = o.item_id where q.id = r.presented_item_id and o.label = r.value->>'pilihan'), false)
         from public.session_final_responses('${s}') fr join public.responses r on r.presented_item_id = fr.presented_item_id and r.value = fr.value and r.is_final
         where fr.presented_item_id = ${soal(n)} order by r.generasi desc, r.client_seq desc limit 1`).out;
       const nomor = (n: number) => sekarang(`select coalesce(string_agg(client_seq::text, ',' order by client_seq), '') from public.responses where presented_item_id = ${soal(n)}`).out;
@@ -140,8 +144,8 @@ export const sesiSerentakTests: SelfTest[] = [
         c.expect(satu.ok && /RECORDED/.test(satu.out), `the first session's first answer: ${satu.out}`);
 
         // (a) the takeover holds its transaction open with the second session's answer in it
-        const ambil = bersamaan(`begin; ${siapJawab(1, false)} ${masuk(u, sesiB)} select public.lanjutkan_di_sini('${s}'); ${catat(2)}
-          select pg_sleep(2) /* sesi-c01-a */; commit;`);
+        const ambil = bersamaan(`/* sesi-c01-a */ begin; ${siapJawab(1, false)} ${masuk(u, sesiB)} select public.lanjutkan_di_sini('${s}'); ${catat(2)}
+          select pg_sleep(2); commit;`);
         c.expect(await tidur("sesi-c01-a"), "(a) the takeover was never observed holding its transaction");
         const lama = await bersamaan(`begin; ${kirim(sesiA, 1, 3, true)} commit;`);
         const baru = await ambil;
@@ -150,7 +154,7 @@ export const sesiSerentakTests: SelfTest[] = [
         c.expect(nomor(1) === "1,2" && akhir(1) === "2:false", `(a) numbers ${nomor(1)}, final ${akhir(1)} (expected the second session's, 2:false)`);
 
         // (b) one number, two sends of different answers, the first still uncommitted
-        const dulu = bersamaan(`begin; ${kirim(sesiB, 2, 1, true)} select pg_sleep(2) /* sesi-c01-b */; commit;`);
+        const dulu = bersamaan(`/* sesi-c01-b */ begin; ${kirim(sesiB, 2, 1, true)} select pg_sleep(2); commit;`);
         c.expect(await tidur("sesi-c01-b"), "(b) the first send was never observed holding its transaction");
         const kemudian = await bersamaan(`begin; ${kirim(sesiB, 2, 1, false)} commit;`);
         const pertama = await dulu;
