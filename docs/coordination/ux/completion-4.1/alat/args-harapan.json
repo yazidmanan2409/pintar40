@@ -369,14 +369,6 @@
    "dari pengerjaan {n} peserta",
    "from the sittings of {n} participants"
   ],
-  "pimpinan.bukti.paling_banyak": [
-   "paling banyak {n} murid per tujuan pembelajaran",
-   "at most {n} students per learning objective"
-  ],
-  "pimpinan.bukti.paling_banyak_peserta": [
-   "paling banyak {n} peserta per tujuan pembelajaran",
-   "at most {n} participants per learning objective"
-  ],
   "config.pemeliharaan.batalkan": [
    "Batalkan pemeliharaan",
    "Cancel maintenance"
