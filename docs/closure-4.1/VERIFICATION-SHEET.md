@@ -357,3 +357,17 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | C87-2 | C-87, the thirty forms | the browser’s message is reachable by keyboard and read aloud (Z-UX). As found on `b6a7f2a90` (MATRIX, «C87-2»): 23 pass, 3 cannot be sent wrong, 4 not marked invalid; no screen reader run | R2 | UNVERIFIED |
 | DC10-1 | DC-10, the card’s letters | every fact on the ID card read in normal text beneath it, on a phone (Z-UX, final version) | R2 | UNVERIFIED |
 | DC33-1 | DC-33, typed arrows, 4.1 only | the links read, reached and used with the keyboard and by accessible name (Z-UX, final version) | R2 | UNVERIFIED |
+
+## Behaviour the reconciliation could not establish
+
+Product behaviour, each with a named leader (the Chief Architect, 22 Dec).
+
+| Id | Item | Evidence needed | Run | Status |
+|---|---|---|---|---|
+| OD-05 | question identity stays stable across revisions | observed on the final version (Second Eye) | R1 | UNVERIFIED |
+| OD-11 | every affected school is told of a platform content correction | observed on the final version (Second Eye) | R3 | UNVERIFIED |
+| OD-13 | nothing new obstructs one person holding roles at two schools | observed on the final version (Second Eye) | R3 | UNVERIFIED |
+| OD-18 | pauses and extensions are respected when an abandoned sitting ends | observed on the final version (Second Eye) | R1 | UNVERIFIED |
+| OD-20 | a learner whose sitting closed with the assessment’s window is told why | observed on the final version (Z-UX) | R2 | UNVERIFIED |
+| OD-23 | two corrections confirmed at once cannot leave two current results | observed on the final version (Second Eye) | R5 | UNVERIFIED |
+| OD-26 | what each printed report itself carries to identify it | observed on the final version (Z-UX) | R2 | UNVERIFIED |
