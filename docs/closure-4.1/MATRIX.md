@@ -36,7 +36,22 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 
 **One further item on S2b is held in the restricted record.**
 
-**Independent verdict, S2b and S3a (Sharon):** Sharon’s list reached the Chief Architect on 22 Dec and its points are entered in the rows; the verdict text is to be entered word for word when relayed.
+**Independent verdict, S2b and S3a (Sharon), word for word** (`docs/coordination/reviews/sharon/CLOSURE-A-S2B-S3A-AND-AR-E.md`, branch `claude/gracious-lamport-0m1qjr` at `fe185a010`; code readings on main `35fac7b1`, nothing walked, so no row is passed):
+
+My list was sent to the Chief Architect before I opened the matrix (read at 75c076921); this is that list with the comparison.
+
+| Promise | Finding | Whose reading |
+|---|---|---|
+| Block 04, the basis line (which assessment, how many, when), S2b and S3a | in the approved plan for both units, in neither specification, not built in full; no owner deferral found | both |
+| R-3, empty sections shrink (S2b) | left out of the specification; the before-and-after test I asked for was never built. **My miss:** I passed the specification and the build without it | both |
+| A written precedence rule between the permission catalogue and the leader-page rules (S2b) | not found. **My miss:** it was my own ruling | matrix; agreed |
+| One identical answer for a refused leader decision, held by a test and walked (S2b) | the behaviour reads right; the test I asked for was not found. **My miss:** I passed the build without it | matrix; agreed |
+| Participation dots, block 02 (S3a) | narrowed by the specification to a sentence and one bar | matrix; agreed |
+| L-88b (S2b) | not done in S2b; moved to S4 by the owner | both |
+| L-120 (S3a) | the form was fixed in F1; S3a does not close it by name | both |
+| R11, the full role and school in the switcher (S3a) | not built. I do not agree with «not applicable»: it was placed in S3a on 17 December; name it to the owner | differ |
+| «Cara membaca» for method text (S2b) | resolved by the Chief Architect: only an empty section's method text goes | settled |
+| Items in the matrix not checked by me | S2b-14, S3a-05, S3a-06, S3a-11 | matrix |
 
 ## S3a · Mengajar and the teacher chrome (PR #140, head `4cf698d1`)
 
@@ -53,7 +68,7 @@ Spec: `docs/post-4.1/S3A-SPEC.md` at `865b5eba3`, written by Pete. Tests: `selft
 | S3a-06b | L-120: «Ubah jadwal»’s required reason is answered by PINTAR’s own line; S3a closes it after rewriting the page, tied to a before-and-after case | PoR (S3a: L-120); ledger L-120 | — | The form was converted in F1 | `selftest/f1-bentuk.test.ts`; **S3a neither names nor closes it** | UNVERIFIED | to verify on the final version |
 | S3a-07 | The scheduling rules captured before the rewrite and unchanged after | PoR (S3a scheduling) | Yes (6) | Yes | S3A-U07, walk C6 | UNVERIFIED | — |
 | S3a-08 | The lowest band reads at 3 : 1 on every drawing | FR R9 | Yes (4) | Yes | S3A-U08 | UNVERIFIED | — |
-| S3a-09 | The context switcher shows the full role and school | FR R11: «**Later**, with S3a’s chrome if it is cheap»; FR §4.3 lists R11 under S3a; placed in S3a by the Chief Architect, 17 Dec | Yes (5): left, named | No | — | ~~EXCEPTION PROPOSED~~ NOT APPLICABLE | one plain line to the owner, not a missed approval: the approval places it «Later», the placement of 17 Dec put it in S3a, and it was not built (C-22) |
+| S3a-09 | The context switcher shows the full role and school | FR R11: «**Later**, with S3a’s chrome if it is cheap»; FR §4.3 lists R11 under S3a; placed in S3a by the Chief Architect, 17 Dec | Yes (5): left, named | No | — | ~~EXCEPTION PROPOSED~~ ~~NOT APPLICABLE~~ EXCEPTION PROPOSED | one plain line to the owner: a conditional promise («if it is cheap», listed under S3a, placed there on 17 Dec) that nobody decided, and it was not built (C-22) |
 | S3a-10 | Sections through the one primitive; lists through the row link | FR R4, R5; §4.3 | Yes (3), the bukti page words only | Partly: bukti, soal, ulang keep older sections | S3A-U04 | UNVERIFIED | narrowed: left to the S4 sweep (see S4) |
 | S3a-11 | `/pengembangan/[simpul]` walked with head of department and Dekan | PoR 17 Dec 02:55Z; route list (S3a) | No | page unchanged | **no walk or test record found** | UNVERIFIED | evidence missing |
 | S3a-12 | Words: L-17, L-19, L-22, L-24, L-145 on these pages (L-120: S3a-06b) | AR-79 plan AR-G, AR-F | — | — | ledger reconciliation | UNVERIFIED | L-17, L-19, L-22, L-24 moved to S4 (owner 22 Dec) |
@@ -186,7 +201,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-19 | Possibly a paragraph of explanation before the teacher's evidence (to judge on screen). | — | T5 | to judge |
 | C-20 | A refused school-transfer request loses the typed reason. | S2a-01 | — | narrowed |
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
-| C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | ~~exception proposed~~ for the owner: placed «Later» by the approval |
+| C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | ~~exception proposed~~ ~~for the owner: placed «Later» by the approval~~ exception proposed |
 | C-50 | Possibly a refusal read out twice, and «Keluar» styled differently on a wide screen; neither was measured. | H1-02 | — | evidence missing |
 | C-51 | Possibly a clipped tour notice, a sentence shown twice on a held row, or a link landing under the header on some phones; no record of a fix. | H1-03 | — | evidence missing |
 | C-52 | A person with two wrong fields is told one at a time, and no line says the typing was kept. | W-02 | — | omitted |
@@ -202,6 +217,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-62 | Held until the reviewer has read it (F18 row 7). | F18 | — | held |
 | C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen |
 | C-64 | No written rule says whether an assignment ended during a sitting uses up an attempt. | reviewer’s item | — | for the owner: no rule |
+| C-65 | In every class, a sitting that ran out of time is shown to the teacher as handed in («Sudah mengumpulkan», «Yang mengumpulkan: n dari m», the pupil page, the professional record). Words only. | reviewer’s item (known-answer sets P05, P07) | — | to confirm on screen |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -236,6 +252,22 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 | C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed | `AUDIT-79-TEMUAN-J1.md` line 32 | nothing found |
 
 **Found closed by the reading:** L-75 (withdrawn, the neutral line), L-104, L-107, L-124 (test E2A). **Questions, not defects:** L-09, L-10 (an H1 build record not on main; the answer is not written out).
+
+**Reviewer’s grades for C-23 to C-43 (Sharon), word for word** (same record, code readings, nothing walked):
+
+**Material (safety of a sitting, or the learner's record)**
+| Row | Why |
+|---|---|
+| C-30 (L-101) | «Mulai sekarang» asks no confirmation, and by code reading it is the form's first button, so the Enter key in the reason field would start it. Needs a walk of the keyboard path |
+| C-34 (L-128) | row numbers off by one and no names: a correction can be made to the wrong person |
+
+**Should be fixed (approved as significant, or an acceptance condition), not an integrity fault**
+C-26 (the database refuses), C-28 (by reading, moving a class up keeps the enrolment; a transfer fails only where the enrolment ends, and is then refused by name), C-31 (no false statement, only no reason), C-37 (educational: it asks for every lesson to be read again), C-38 (below), C-39 (accessibility is an acceptance condition).
+
+**Convenience**
+C-23, C-24, C-25, C-27, C-29, C-32, C-33, C-35, C-36, C-40, C-41, C-42, C-43. In C-24 and C-35 the protection itself holds.
+
+**C-38 (L-143), and the reviewer’s own part:** The approved binding said a review mark with an undecided AI draft is refused. I accepted, in the E2a rulings (record E2A-FIXTURES-AND-RULINGS-0d6dc4e4), that only submission is held. **I narrowed an approved binding and did not take it to the owner.** By reading, nothing unaccepted can be submitted, approved or published. It needs the owner: accept as an exception, or a small database change. For the owner: «A package can be marked as checked while an AI draft is still undecided; it cannot be submitted, approved or published that way.»
 
 ## Owner decisions from 1 December, outside the design and the four units
 
