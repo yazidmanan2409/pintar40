@@ -1063,7 +1063,7 @@ Placed after 4.1 by these entries, so not rows: the wider design refinement and 
 | PoR-16 | Where a figure is missing, the page says why, wherever that reason may be shown | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5042` | NOT ESTABLISHED across pages; C-69 is one page that promises reasons and gives none | UNVERIFIED |
 | PoR-17 | Design Rules Version 1 is built, verified and documented across PINTAR before 4.1 closes, with no review annotations in production, existing functions and navigation kept, and desktop, mobile, accessibility and both languages checked | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5056` | NOT ESTABLISHED: S4 is not built. S2b-20 covers S2b only; the design table holds the known gaps | UNVERIFIED |
 | PoR-18 | Giving a package to a class is worded «menyediakan / disediakan», with no per-key exception (W214) | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5104` | PRESENT as a test with a planted fault `selftest/aturan.test.ts:355-364` | UNVERIFIED |
-| PoR-19 | The production release note tells the owner that approved packages have no content-check run (57 on staging), and that approving one again needs the author’s re-check or a send-back | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:2695` | ABSENT from `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` (no row found by searching its text; no other release note looked at) | UNVERIFIED |
+| PoR-19 | The production release note tells the owner that approved packages have no content-check run (57 on staging), and that approving one again needs the author’s re-check or a send-back | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:2695` | ABSENT from `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` (no row found by searching its text; no other release note looked at) **Entered in the register as PR-29** on this branch (Chief Architect, 22 Dec); not on main until a docs pull request. | UNVERIFIED |
 | PoR-20 | Items carried to the owner’s list on 11 Dec are on the list of work after 4.1, or closed | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:3074`, `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:3124` | NOT ESTABLISHED | UNVERIFIED |
 | PoR-21 | The CI port fault CI-W54322 stays open until the diagnostic shows what holds the port and a correction is tied to it; later green runs do not close it | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:4668` | PRESENT as open in `docs/knowledge-base/F-dev-verification.md:83`; it is carried into the closure record | UNVERIFIED |
 | PoR-22 | Audit 79 ends with one consolidated closure report: findings and dispositions, causes and resolutions, CI-1 and CI-2, independent verification, what is outstanding, why earlier verification missed the significant findings, and lessons (ruling 99) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:270`; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:23` | ABSENT: no `docs/post-4.1/AUDIT-79-CLOSURE-REPORT.md` on main; it is due at closure | UNVERIFIED |
@@ -1089,6 +1089,15 @@ Entered: the product commitments (§5) and the dated owner decisions (§7) that 
 | GV-12 | A learner’s score reads as one aggregate, at most one bar, no per-question boxes; each pass condition has a text status | `docs/completion-4.1/ACTIVE-GOVERNANCE.md:243` | NOT ESTABLISHED by this reading | UNVERIFIED |
 | GV-13 | A school administrator keeps reading their own school’s aggregate report | `docs/completion-4.1/ACTIVE-GOVERNANCE.md:245` | PRESENT as test `DAISY-07-LAPORAN-02` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 | GV-14 | Database and sign-in messages are logged through the one shared helper, held by an app-wide test with an empty allow-list | `docs/completion-4.1/ACTIVE-GOVERNANCE.md:235` | PRESENT as tests `L1-A01`, `L1-A02` (statement in `selftest/manifest.json`; body not read); the empty allow-list NOT ESTABLISHED | UNVERIFIED |
+
+### Production readiness register (all 181 lines)
+
+Entered: what it asks of 4.1’s product. Its other rows are conditions for production and for the first use: they stay in the register, under the owner, and are no part of this count (PR-22: its fix is AD1-02; PR-23: in `LEDGER-TABLE.md`, L-112). Its recovery and monitoring rows are held in the restricted repository.
+
+| Id | Requirement as approved | Source (file:line) | What main shows | Status |
+|---|---|---|---|---|
+| RG-01 | Every refusal of an AI request is recorded with its reason (PR-24) | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md:59` | PRESENT as tests `L126-D01`, `L126-S01` (statement in `selftest/manifest.json`; body not read); the register still says «Not met» | UNVERIFIED |
+| RG-02 | No screen promises a response time: the two «Laporkan masalah» lines are softened (ruling 90) | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md:174-181` | PRESENT as test `D2R-L01` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 
 ### Two approved designs that were built from (A3 recovery, C3w-1 drafting)
 
@@ -1143,7 +1152,7 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/Z-READINESS.md` | 169 | Pete | 22 Dec | 22 rows, ZR-01 to ZR-22 |
 | `docs/completion-4.1/OWNER-RULINGS-4.1.md` | 315 | Pete | 22 Dec | 24 rows, RU-01 to RU-24 |
 | `docs/completion-4.1/ACTIVE-GOVERNANCE.md` | 327 | Pete | 22 Dec | 14 rows, GV-01 to GV-14 |
-| `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | — | — | in part |
+| `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | Pete | 22 Dec | RG-01, RG-02; PR-29 added to it (PoR-19) |
 | `docs/completion-4.1/batches/A1-COMPLETION.md` | 111 | Pete | 22 Dec | completion page; a definition of done |
 | `docs/completion-4.1/batches/A2A-COMPLETION.md` | 239 | Pete | 22 Dec | completion page; a definition of done |
 | `docs/completion-4.1/batches/A2B-COMPLETION.md` | 288 | Pete | 22 Dec | completion page; a definition of done |
