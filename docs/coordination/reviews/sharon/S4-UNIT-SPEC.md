@@ -99,7 +99,7 @@ None of these needs more than a walk. Each route also has its test; the wizard's
 
 **D, «kelas lain»: no change.** Z-UX walked it on `49201880c`, ID and EN: true for a teacher of two classes and for a teacher who is also Kepala departemen. In the second case `/pimpinan` is refused too and the sentence does not say so. It claims no complete list: a note, not a change.
 
-### G · the owner's ruling of 22 Dec (relayed by the Chief Architect, 05:31Z). Rows come when Daisy's table does
+### G · the owner's ruling of 22 Dec (relayed by the Chief Architect, 05:31Z)
 Verbatim: «Approved: the 12 fixes plus the error-page sentence go into S4. Apply terminology according to the audience and institutional context, not through indiscriminate replacement. The five remaining items move to after 4.1 as accepted exceptions. Verify affected journey assertions before freezing S4. No further additions to S4 without my approval. Any newly discovered material security, integrity or educational correctness issue must still be escalated.»
 
 - **In:** L-17, L-18, L-19, L-22, L-24, L-25, L-34 (a line of code, its own red test), L-49, L-65, L-92, L-93, L-100, and the error page's learner sentence (the words half of L-32).
@@ -107,6 +107,29 @@ Verbatim: «Approved: the 12 fixes plus the error-page sentence go into S4. Appl
 - **Acceptance (a):** each changed key names its audience and why the word is right there; a key left unchanged on purpose is listed with its reason.
 - **Acceptance (b):** before the freeze, every journey and unit assertion holding an old text is listed and changed exactly, and **both** journeys parts are green on the candidate.
 - **The S4 list is closed by the owner.** Anything else, a row Z-UX finds still there included, goes to the Chief Architect, who takes it to the owner.
+
+#### G · rows (Daisy's table, 05:45Z)
+
+**Words of record:** `docs/coordination/ux/completion-4.1/ARG-SISA-KATA.md` with `alat/args-harapan.json` (90 keys) and `alat/args-sd-harapan.json` (2 primary-school rows), `lane-daisy-k1-prep` @ `8a780d1c0`. Applied key by key, never by search and replace. Page, audience and reason per key, and every key left unchanged with its reason, are in that file: acceptance (a) is met by it.
+
+Checked against main `49201880c` by script: all 90 keys exist, all 90 differ (red), no placeholder is lost or added. Read for disclosure: no new sentence gives a cause or a figure the old one did not. The S4-KATA words of part C still stand.
+
+| Row | Pages | Audience | Keys | Red on the old code, beyond the expected-words check |
+|---|---|---|---|---|
+| L-17 report rows are «tujuan pembelajaran» | class and school report, `/pimpinan` grid, `/mengajar/[kelas]/bukti`, `/belajar/hasil` section B | teacher, head, dean; learner on the result page | 30 | a 320 px look at the grid's first column and the headings (Z-UX) |
+| L-18 the unit with the pass mark | `/konfigurasi`, `/mengajar` refusals, `/belajar/[tugas]` not-ready lines | admin, teacher («materi»); learner («bab») | 11 | — |
+| L-19, L-24, L-25 names of modes, school, teacher | `/pimpinan`, report templates, tour menu, feedback, `/akun` refusal | staff; learner for L-25 | 2, 14, 1 | — |
+| L-22 a sitting is not a «sesi» | sitting controls, correction refusals, assessment start | teacher, admin, Studio staff, learner | 26 | «sesi» stays for sign-ins |
+| L-34 the subject once | `/belajar/[tugas]/lanjut` (line 166) | learner | none: use `namaBab` | a course title that begins with its subject is drawn once; old: twice |
+| L-49, L-65 | results card; offline line | learner, with the SD rows | 1, 1 | — |
+| L-92, L-93, L-100 | `/konfigurasi`, `/studio/definisi` | staff, admin | 1, 1, 1 | L-100 is the label only |
+| error page | every failed page | anyone | 1 (`galat.arti`) | — |
+
+**Two things that are not yet in S4, for the Chief Architect:**
+1. **`mengajar.bukti.bagian` and `tindakan.lihat_topik`** change a frozen term (D-068, D-157(a); UX-41 recorded open) and `B5C-BUKTI-K01` asserts it. Built only once the owner confirms that the 22 Dec approval answers UX-41; otherwise both keys and that test stay.
+2. **`konfigurasi/page.tsx:1087`** also joins title and subject by hand (Daisy). The ledger row is the learner's page; the approved change is one line. Not in S4 without the owner.
+
+**Acceptance (b):** Daisy's list of tests and journey scripts holding an old text is the starting list, not the proof. Each is changed exactly; the full database-up suite on the frozen commit and both journeys parts are.
 
 ### F · Siapkan overlap (only if style only)
 
