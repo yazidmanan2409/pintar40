@@ -1740,8 +1740,8 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     for (const kunci of ["smp.wakasek", "smp.admin"]) {
       await keluar(j).catch(() => {}); await masuk(j, kunci, tunggu);
       await j.langkah(`S4KW-${kunci}`, `${kunci}: the pending key correction's impact list`, async ({ foto, data }) => {
-        const kor = JSON.parse(String(dunia()["s4.koreksi"] ?? "null")); const id = kor?.koreksi ?? kor?.id;
-        const course = JSON.parse(String(dunia()["w3.bab"])).kursus;
+        const urai = (v) => (typeof v === "string" ? JSON.parse(v) : v); const kor = urai(dunia()["s4.koreksi"]); const id = kor?.koreksi ?? kor?.id ?? kor?.correction;
+        const course = urai(dunia()["w3.bab"]).kursus; data("kor", { id, kunci_hasil: Object.keys(kor ?? {}) });
         await ke(kunci === "smp.wakasek" ? "/studio/tinjau/kunci/" + id : "/studio/paket/" + course); await j.page.waitForTimeout(900);
         const r = await j.page.evaluate(() => { const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim(); const tabel = [...document.querySelectorAll("main table")].map((t) => [...t.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => rapi(c.textContent)).join(" | "))); const teks = rapi(document.querySelector("main")?.innerText); const k = [...teks.matchAll(/target|Lulus|kelulusan|75%|60%|60 ?%/gi)].map((m) => teks.slice(Math.max(0, m.index - 80), m.index + 60)).slice(0, 12); return { url: location.pathname, tabel, sekitar: k }; });
         data("hal", r); const det = j.page.locator("main table").first(); if (await det.count()) await det.scrollIntoViewIfNeeded().catch(() => {}); await foto("s4kw-" + kunci);
