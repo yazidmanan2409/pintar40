@@ -6,6 +6,18 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 
 **Read: 814 of 814. Unread: 0 (UNVERIFIED).**
 
+## Count per part
+
+| Part | Rows | Traced to a line that names the key | Traced only to a line that builds a family of names | By another route (database value) | NOT DRAWN |
+|---|---|---|---|---|---|
+| (a) | 26 | 25 | 0 | 0 | 1 |
+| (b) | 289 | 184 | 96 | 0 | 9 |
+| (c) | 310 | 207 | 101 | 0 | 2 |
+| (d) | 189 | 105 | 74 | 4 | 6 |
+| All | 814 | 521 | 271 | 4 | 18 |
+
+No row is marked unsettled. The weak spot is the second kind: the line builds the name from a value, and it was not proved for each key that its value ever reaches that line.
+
 ## (a) What a learner is told before, during and after an assessment
 
 26 of 26 read: 25 TRUE, 1 NOT DRAWN.
@@ -337,7 +349,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 
 ## (c) What an administrator is told about accounts, roles, transfers and certificates
 
-310 of 310 read: 283 TRUE, 23 IMPRECISE, 3 MISLEADS, 1 NOT DRAWN.
+310 of 310 read: 282 TRUE, 23 IMPRECISE, 3 MISLEADS, 2 NOT DRAWN.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -600,7 +612,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `keamanan.alasan_label` | `components/keamanan/PemulihanPin.tsx:85` | TRUE |
 | `lupa.pin.belum_aktif` | `components/aktifkan/jawaban.ts:196` | TRUE |
 | `aktifkan.sudah_selesai` | `components/aktifkan/WizardAktivasi.tsx:92` | TRUE |
-| `sertifikat.cetak.arti` | drawn nowhere found | TRUE |
+| `sertifikat.cetak.arti` | drawn nowhere found | NOT DRAWN: only `sertifikat.cetak` is drawn |
 | `peran.galat.role_renew_until_invalid` | `lib/galat-kontrak.ts:478` (built name) | TRUE |
 | `peran.saya.berakhir_sendiri` | `components/peran/PeranSayaBerakhir.tsx:30` | TRUE |
 | `auth.link_p_exp` | `components/masuk/TukarTautan.tsx:71` | TRUE |
@@ -654,7 +666,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 
 ## (d) The rest
 
-189 of 189 read: 182 TRUE, 3 NOT DRAWN, 2 MISLEADS, 1 IMPRECISE, 1 RECORDED.
+189 of 189 read: 179 TRUE, 6 NOT DRAWN, 2 MISLEADS, 1 IMPRECISE, 1 RECORDED.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -733,7 +745,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `lapor.triase.kosong` | `app/konfigurasi/page.tsx:1372` | TRUE |
 | `galat.review_recorded` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `pimpinan.kelas.arti` | `app/pimpinan/page.tsx:273` | TRUE |
-| `metrik.kenaikan_institusi.arti` | drawn nowhere found | TRUE |
+| `metrik.kenaikan_institusi.arti` | `components/pimpinan/AngkaTerkelola.tsx:52 (meaning_key)` | TRUE |
 | `galat.promo_undecided` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `kisi.tes.banyak_alasan` | `components/laporan/KisiTopik.tsx:243` | TRUE |
 | `email.aman.terkunci.bukan_anda` | `components/email/keamanan.ts:23` (built name) | TRUE |
@@ -769,7 +781,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `tidak_ada.judul` | `app/not-found.tsx:22` | TRUE |
 | `galat.maintenance_extend_not_later` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `umpanbalik.tutup.bukan_wewenang` | `lib/umpanbalik-kontrak.ts:388` | TRUE |
-| `metrik.gerbang_keselamatan.arti` | drawn nowhere found | TRUE |
+| `metrik.gerbang_keselamatan.arti` | `components/pimpinan/AngkaTerkelola.tsx:52 (meaning_key)` | TRUE |
 | `pimpinan.rantai.integritas.didukung` | `lib/pimpinan-kontrak.ts:198` | TRUE |
 | `pimpinan.bukti.kosong` | `app/pimpinan/[simpul]/page.tsx:95` | TRUE |
 | `laporan.komposisi.keliru_belum` | `app/mengajar/[kelas]/bukti/page.tsx:226` | TRUE |
@@ -812,7 +824,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `email.uji.tenang` | `components/email/uji.ts:27` | TRUE |
 | `galat.assignment_moved` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `umpanbalik.buka.bukan_pengajar` | `lib/umpanbalik-kontrak.ts:467` | TRUE |
-| `galat.maintenance_place_sekolah` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.maintenance_place_sekolah` | `lib/galat-kontrak.ts:479` (built name) | NOT DRAWN: no code forms this name |
 | `lingkup.kosong` | `components/PemilihLingkup.tsx:35` | TRUE |
 | `galat.action_not_found` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `umpanbalik.buka.kosong` | `components/umpanbalik/MulaiPutaran.tsx:72` | TRUE |
@@ -824,7 +836,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `emailuji.pengaturan.tidak_aman` | `components/email-uji/hasil.ts:68` | TRUE |
 | `pimpinan.perlu_diketahui.sub` | `app/pimpinan/page.tsx:287` | TRUE |
 | `email.aman.terkunci.judul` | `components/email/keamanan.ts:23` (built name) | TRUE |
-| `galat.maintenance_place_kelas` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.maintenance_place_kelas` | `lib/galat-kontrak.ts:479` (built name) | NOT DRAWN: no code forms this name |
 | `tur.pg.5.isi` | `lib/tur.ts:136` | TRUE |
 | `laporan.cetak.kaki.pendek` | `lib/kaki-cetak.ts:15` | TRUE |
 | `email.aman.terkunci.isi` | `components/email/keamanan.ts:23` (built name) | TRUE |
@@ -838,7 +850,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `kisi.topik.belum_ditentukan` | `components/laporan/KisiTopik.tsx:95` | TRUE |
 | `galat.action_unchanged` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `pimpinan.batas` | `app/pimpinan/page.tsx:149` | TRUE |
-| `laporan.murid_seluruh_sekolah` | `app/konfigurasi/page.tsx:181` (built name) | TRUE |
+| `laporan.murid_seluruh_sekolah` | `app/konfigurasi/page.tsx:181` (built name) | NOT DRAWN: no code forms this name |
 | `lingkup.semua` | `components/PemilihLingkup.tsx:55` | TRUE |
 | `tindakan.lanjut` | drawn nowhere found | NOT DRAWN: no drawing site found |
 | `laporan.komposisi.tertahan` | `components/laporan/KomposisiKelas.tsx:281` | TRUE |
