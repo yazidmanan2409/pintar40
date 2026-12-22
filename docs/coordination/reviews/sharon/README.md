@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | S4 spec, L-98 with Daisy's reading | **SPEC amended**: «murid» only; no line under the competency figure; the safety-gate figure needs its own words | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec: failed report send; letters | **SPEC amended**: no replaced function, walked instead; the owner's two rows are section I | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | S4 spec part H: the owner's ruling on the nine open rows | **SPEC closed** with H1 (L-153) and H2 (L-98, sample read per metric) | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
 | 2026-12-22 | L-97, on Pete's reading | **Answered by the owner's 17 Dec rulings; my escalation withdrawn**, no change in S4; table @ c45bccde passes | [LEDGER-RECON-PUSH-OK.md](LEDGER-RECON-PUSH-OK.md) |

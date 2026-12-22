@@ -170,11 +170,12 @@ The words of record move to Daisy's revised table; its sha closes this part. **D
 | `class.participants`, `institution.participants` | distinct learners | says learners |
 | `class.comprehension`, `class.net_gain`, `institution.net_gain`, `class.readiness_distribution` | distinct learners the figure is drawn from | says learners |
 | `institution.safety_gate_pass_rate` | distinct learners, **but the percentage is over sittings** | must not read as «of N learners»: words say it comes from the sittings of N learners |
-| `institution.competency_outcomes` | **the largest** number of learners on any one objective, not a base for the list | says «at most N», never a denominator for the rows |
+| `institution.competency_outcomes` | **the largest** number of learners on any one objective, not a base for the list | ~~says «at most N»,~~ **no line under this figure** (Daisy's preference; agreed): it is not a denominator, and each shown row carries its own count |
 
-- **Noun:** «murid»; «peserta» where the place is professional learning. The database admits professional-learning sittings only into a professional-learning place's own figures, so one figure never mixes the two.
+- ~~**Noun:** «murid»; «peserta» where the place is professional learning. The database admits professional-learning sittings only into a professional-learning place's own figures, so one figure never mixes the two.~~ **Corrected 06:43Z:** «murid» only. Professional-learning sittings enter a figure only inside `professional_learning_record`, which `/pimpinan` does not use, so no figure here counts participants. No «peserta» case.
+- **Words of record (L-98):** `b1073fff7` (91 keys, 2 primary-school rows): `pimpinan.bukti.dari` is «dari {n} murid» / «from {n} students» with the number inside. The safety-gate figure needs its own words; the sha that carries them replaces this one.
 - **Words:** Daisy's. No figure, threshold, query or privacy rule changes; no count appears that is not on the page today.
-- **Red:** a render of the component per row of the table, old code showing «dari N» with no noun; one professional-learning case reads «peserta».
+- **Red:** a render of the component per row of the table, old code showing «dari N» with no noun; ~~one professional-learning case reads «peserta».~~
 
 **L-97, no work now.** The owner suggests «No conclusion can be drawn yet» as a later English for «Belum dapat disimpulkan», which must not reveal why a figure is withheld, and asks me to confirm it suits every context. That is the after-4.1 review; Pete records it.
 
