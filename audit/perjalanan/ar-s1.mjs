@@ -1603,7 +1603,17 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     // Daisy S4-K1: what a primary-school learner's page shows for a HELD sitting (the seed's 5S learner; the sitting held by an account suspension that was lifted)
     const SD = { email: "siklus-email@synthetic.pintar.test", password: "Sintetis-SiklusEmail-84!" };
     const D4 = dunia(); const aa = String(D4["sd.penugasan"] ?? "").replace(/"/g, "");
-    await keluar(j).catch(() => {}); await masukEmail(j, SD, "pribadi"); await lewatiTur(j).catch(() => {});
+    // reactivation rotates the password (akun_kunci): the learner recovers by the product's own «Lupa kata sandi», the code read from the local mail sink
+    const MAIL = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324"; const BARU = "Sintetis-SiklusEmail-Pulih-85!"; const t0 = new Date(Date.now() - 1000);
+    await keluar(j).catch(() => {}); await j.page.goto(`${APP}/masuk/lupa`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu();
+    const jejak = [];
+    const catatLayar = async (n) => jejak.push({ n, url: new URL(j.page.url()).pathname, teks: (await j.page.locator("main").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 200) });
+    await j.page.locator("#nama").fill(SD.email); await j.page.locator("#nama").press("Enter"); await tunggu(); await catatLayar("kirim");
+    let kode = null; for (let i = 0; i < 20 && !kode; i++) { const r = await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:"${SD.email}"`)}`)).json().catch(() => ({})); const m = (r.messages ?? []).filter((x) => new Date(x.Created) > t0)[0]; if (m) { const d = await (await fetch(`${MAIL}/api/v1/message/${m.ID}`)).json(); kode = /class="pin-kode"[^>]*>([\d\s]+)</.exec(d.HTML ?? "")?.[1]?.replace(/\s+/g, "") ?? null; } if (!kode) await j.page.waitForTimeout(1000); }
+    if (kode) { await j.page.locator("#kode").fill(kode); await j.page.locator("#kode").press("Enter"); await tunggu(); await catatLayar("kode");
+      const sandi = j.page.locator("main input[type=password]"); const n = await sandi.count(); for (let i = 0; i < n; i++) await sandi.nth(i).fill(BARU); if (n) { await sandi.nth(n - 1).press("Enter"); await tunggu(); await j.page.waitForTimeout(1500); } await catatLayar("sandi"); }
+    await j.langkah("S4K1-pulih", "the reactivated learner recovers the password", async ({ data }) => { data("jejak", jejak); P.nyatakan("S4K1-pulih", "recovery code read and a new password set", !!kode, { jejak }); });
+    await keluar(j).catch(() => {}); await masukEmail(j, { email: SD.email, password: BARU }, "pribadi"); await lewatiTur(j).catch(() => {});
     const baca4 = async (alamat) => { await ke(alamat); await j.page.waitForTimeout(900); return j.page.evaluate(() => { const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim(); const m = document.querySelector("main") ?? document.body; return { url: location.pathname + location.search, judul: [...m.querySelectorAll("h1,h2,h3")].map((h) => "h" + h.tagName[1] + " " + rapi(h.textContent)), teks: rapi(m.innerText).slice(0, 700), tautan: [...m.querySelectorAll("a[href]")].map((a) => rapi(a.textContent).slice(0, 50) + " -> " + a.getAttribute("href")).slice(0, 8), tombol: [...m.querySelectorAll("button")].map((b) => rapi(b.textContent)).slice(0, 6) }; }); };
     await ke("/belajar"); await j.page.waitForTimeout(900);
     const tugas = await j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href]")].map((a) => (a.getAttribute("href").match(/^\/belajar\/([0-9a-f-]{36})/) ?? [])[1]).filter(Boolean))]);
