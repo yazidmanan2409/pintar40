@@ -1,0 +1,226 @@
+// «Mulai» walk (Z-UX): a press the database refuses, made in a real browser with JavaScript. Each case draws the
+// learner's «Mulai», changes the state with a product function, presses, and reads what is drawn, in ID and EN at
+// 1280, 390 and 320. It records facts; the verdict is read from the record and the captures. Candidate only.
+import { appendFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { gerbang, periksaMigrasi } from "./gerbang.mjs";
+import { APP, dunia, jalan, lewatiTur, masukEmail, muatUlang } from "./lib.mjs";
+
+const AKAR = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const OUT = process.env.AUDIT_OUT ?? "audit-out/mulai";
+let G;
+try { G = gerbang({ appDir: AKAR, out: OUT }); } catch (e) { console.error(e.message); process.exit(3); }
+if (process.env.AUDIT_TANPA_MUAT !== "1") muatUlang("mulai-kelas");
+G.migrasi = periksaMigrasi(AKAR);
+const D = dunia(); const bab = typeof D["mulai.bab"] === "string" ? JSON.parse(D["mulai.bab"]) : D["mulai.bab"];
+const psql = (sql) => execFileSync("psql", [process.env.SUPABASE_DB_URL, "-XAtq", "-v", "ON_ERROR_STOP=1", "-c", sql], { encoding: "utf8" }).trim();
+const sebagai = (k, sql) => psql(`begin; select dunia.sebagai('${k}'); ${sql}; commit;`);
+const orang = (k) => (typeof D[k] === "string" ? JSON.parse(D[k]) : D[k]);
+const sesi = (k) => psql(`select coalesce(string_agg(status::text, ',' order by created_at), '-') from public.assessment_sessions where person_id = '${orang(k).person}'`);
+const la = bab.tugas;
+const rilis = psql(`select plp_release_id from public.learning_assignments where id = '${la}'`);
+const jadwal = (dari, sampai) => sebagai("smp.admin", `select public.ubah_jadwal_penugasan('${la}', now() ${dari}, now() ${sampai}, 'Sintetis: jadwal diubah untuk diperiksa')`);
+
+const j = await jalan({ perjalanan: "mulai", lebar: 1280, nama: "«Mulai» yang ditolak", label: ["bukti SYNTHETIC, dunia audit + fiksasi mulai-kelas"] });
+const { page } = j; const ctx = page.context();
+const catat = (id, data) => { appendFileSync(join(j.out, "mulai.jsonl"), JSON.stringify({ id, ...data, waktu: new Date().toISOString() }) + "\n"); console.log("SAMPAI", id); };
+const tenang = async (p = page) => { await p.waitForLoadState("networkidle").catch(() => {}); await p.waitForTimeout(900); };
+const ke = async (path, p = page) => { await p.goto(APP + path, { waitUntil: "domcontentloaded" }).catch(() => {}); await tenang(p); };
+const bahasa = async (l) => { for (const h of ["127.0.0.1", "localhost"]) await ctx.addCookies([{ name: "pintar-lang", value: l, url: `http://${h}:3999` }]); };
+const masuk = async (k) => { await ctx.clearCookies(); await bahasa("id"); await page.setViewportSize({ width: 1280, height: 900 }); await ke("/masuk"); await masukEmail(j, orang(k)); await lewatiTur(j).catch(() => {}); };
+const tombolMulai = (p = page) => p.locator("main").getByRole("button", { name: /^(Mulai|Start|Begin)\b/ });
+const baca = (p = page) => p.evaluate(() => {
+  const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim(); const m = document.querySelector("main") ?? document.body;
+  const salin = m.cloneNode(true); salin.querySelectorAll("footer, nav").forEach((e) => e.remove());
+  return { url: location.pathname + location.search, judul_tab: document.title, h1: rapi(m.querySelector("h1")?.textContent), teks: rapi(salin.textContent).slice(0, 500),
+    tautan: [...m.querySelectorAll("section a[href], .pin-refusal a[href]")].map((a) => [rapi(a.textContent), a.getAttribute("href")]),
+    tombol: [...m.querySelectorAll("button")].filter((b) => b.offsetParent).map((b) => rapi(b.textContent)).filter(Boolean),
+    galat: /tidak bisa ditampilkan|couldn.t be shown|can.t be shown|Something went wrong|Application error/i.test(document.body.innerText),
+    geser: document.documentElement.scrollWidth > window.innerWidth,
+    fokus: document.activeElement?.tagName + (document.activeElement?.id ? "#" + document.activeElement.id : "") };
+});
+const tekan = async (p = page) => {
+  const jawaban = []; const dengar = (r) => { if (r.request().method() === "POST" || r.request().isNavigationRequest()) jawaban.push(r.status()); };
+  p.on("response", dengar); await tombolMulai(p).first().click(); await tenang(p); await p.waitForTimeout(800); p.off("response", dengar);
+  return { status: jawaban, segera: await baca(p) };
+};
+const gambar = async (nama) => {
+  const layar = {};
+  for (const l of ["id", "en"]) for (const w of [1280, 390, 320]) {
+    await bahasa(l); await page.setViewportSize({ width: w, height: 800 }); await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {}); await tenang();
+    layar[`${l}-${w}`] = await baca();
+    if ((l === "id" && w !== 390) || (l === "en" && w === 390)) await page.screenshot({ path: join(j.out, `${nama}-${l}-${w}.png`), fullPage: true });
+  }
+  await bahasa("id"); await page.setViewportSize({ width: 1280, height: 900 });
+  return layar;
+};
+const PILIH = (process.env.AUDIT_MULAI_KASUS ?? "").split(",").filter(Boolean);
+const kasus = async (id, f) => { if (PILIH.length && !PILIH.includes(id)) return; try { await f(); } catch (e) { catat(id + "-GAGAL-SKRIP", { pesan: String(e.message).slice(0, 600), di: await baca().catch(() => null) }); await page.screenshot({ path: join(j.out, id + "-gagal.png"), fullPage: true }).catch(() => {}); } };
+const gambarAwal = async (k, path) => { await masuk(k); await ke(path); const n = await tombolMulai().count(); if (!n) throw new Error(`«Mulai» was not drawn at ${path}: ${JSON.stringify(await baca())}`); return { sebelum: sesi(k), tombol: (await tombolMulai().first().textContent()).trim() }; };
+
+const PEMETAAN = `/belajar/${la}/pemetaan`, PENGUASAAN = `/belajar/${la}/penguasaan`;
+
+await kasus("C1-jadwal", async () => {
+  const a = await gambarAwal("mulai.m1", PEMETAAN);
+  jadwal("+ interval '1 day'", "+ interval '30 days'");
+  const t = await tekan(); const layar = await gambar("c1-jadwal");
+  catat("C1-jadwal", { ...a, ...t, sesudah: sesi("mulai.m1"), layar });
+  // Back to the drawn page, and a second press
+  await page.goBack({ waitUntil: "domcontentloaded" }).catch(() => {}); await tenang();
+  const mundur = await baca(); let lagi = null; if (await tombolMulai().count()) lagi = await tekan();
+  catat("C1-jadwal-mundur", { mundur, lagi, sesudah: sesi("mulai.m1") });
+  // the teacher's side reopens it; the learner reloads the refused page, then opens the screen directly
+  jadwal("- interval '1 day'", "+ interval '180 days'");
+  await ke(PEMETAAN + "?mulai=ditolak"); const muat_ulang = await baca(); await page.screenshot({ path: join(j.out, "c1-dibuka-lagi.png"), fullPage: true });
+  await ke(PEMETAAN); const langsung = await baca();
+  catat("C1-jadwal-dibuka-lagi", { may: psql(`begin; select dunia.sebagai('mulai.m1'); select public.may_start_assessment('${bab.pa}'); rollback;`), muat_ulang, langsung });
+});
+
+await kasus("C2-terpakai", async () => {
+  const a = await gambarAwal("mulai.m2", PENGUASAAN);
+  psql(`select dunia.duduk('mulai.m2', '${bab.up}')`);
+  const t = await tekan(); const layar = await gambar("c2-terpakai");
+  catat("C2-terpakai", { ...a, ...t, sesudah: sesi("mulai.m2"), layar });
+});
+
+await kasus("C2b-terpakai-gagal", async () => {
+  const a = await gambarAwal("mulai.m2", PENGUASAAN);
+  psql(`select dunia.duduk('mulai.m2', '${bab.up}', array['Berapakah x jika 2x + 3 = 11?','Harga 3 buku sama dengan Rp24.000. Jika harga satu buku b rupiah, persamaannya?'])`);
+  const t = await tekan(); const layar = await gambar("c2b-terpakai-gagal");
+  catat("C2b-terpakai-gagal", { ...a, ...t, sesudah: sesi("mulai.m2"), layar });
+});
+
+// a suspended learner's press, with the answers the browser got and what the page's own two buttons then do; the same
+// press of a control that is not «Mulai» (the language stays, the session strip's «Keluar») tells whether it is general
+await kasus("C4b-ditangguhkan-rinci", async () => {
+  const hasil = {};
+  for (const [nama, k, path, sasaran] of [["mulai", "mulai.m4", PEMETAAN, () => tombolMulai().first()], ["keluar", "mulai.m6", PEMETAAN, () => page.locator("button.pin-sesi-keluar").first()]]) {
+    const a = await gambarAwal(k, path);
+    sebagai("pintar.admin1", `select public.tangguhkan_akun('${orang(k).person}', 'SECURITY', 'Sintetis: ditangguhkan untuk diperiksa')`);
+    const jawaban = []; const dengar = (r) => { const q = r.request(); if (q.method() === "POST" || q.isNavigationRequest() || r.status() >= 300) jawaban.push([q.method(), new URL(r.url()).pathname.replace(/[0-9a-f-]{36}/, "<id>"), r.status(), r.headers()["content-type"]?.split(";")[0] ?? null, r.headers()["location"] ?? r.headers()["x-action-redirect"] ?? null]); };
+    const galatKonsol = []; const dengarG = (m) => { if (m.type() === "error") galatKonsol.push(m.text().slice(0, 200)); };
+    page.on("response", dengar); page.on("console", dengarG); await sasaran().click(); await tenang(); await page.waitForTimeout(1500); page.off("response", dengar); page.off("console", dengarG);
+    const segera = await baca(); await page.screenshot({ path: join(j.out, `c4b-${nama}.png`), fullPage: true });
+    let lanjut = null; const coba = page.getByRole("button", { name: /^(Coba lagi|Try again)$/ }).first();
+    if (await coba.count()) { await coba.click(); await tenang(); lanjut = { coba_lagi: await baca() }; const awal = page.getByRole("link", { name: /^(Ke halaman awal|Go to the start page|Back to the start)/i }).first(); if (await awal.count()) { await awal.click(); await tenang(); lanjut.ke_awal = await baca(); } else { await ke(path); lanjut.muat = await baca(); } }
+    hasil[nama] = { ...a, jawaban, konsol: galatKonsol, segera, lanjut, sesudah: sesi(k) };
+  }
+  catat("C4b-ditangguhkan-rinci", hasil);
+});
+
+// the same suspended press on a control of another kind, on a sitting already open: is the error page general?
+await kasus("C4c-simpan-jawaban", async () => {
+  await gambarAwal("mulai.m3", PENGUASAAN); await tekan();
+  await page.locator("main").getByRole("button", { name: /^B/ }).first().click(); await page.waitForTimeout(500);
+  sebagai("pintar.admin1", `select public.tangguhkan_akun('${orang("mulai.m3").person}', 'SECURITY', 'Sintetis: ditangguhkan untuk diperiksa')`);
+  const jawaban = []; const dengar = (r) => { const q = r.request(); if (q.method() === "POST" || q.isNavigationRequest()) jawaban.push([q.method(), new URL(r.url()).pathname.replace(/[0-9a-f-]{36}/, "<id>"), r.status()]); };
+  page.on("response", dengar); await page.getByRole("button", { name: /^(Simpan jawaban ini|Save this answer)/ }).first().click(); await tenang(); await page.waitForTimeout(1500); page.off("response", dengar);
+  const segera = await baca(); await page.screenshot({ path: join(j.out, "c4c-simpan.png"), fullPage: true });
+  catat("C4c-simpan-jawaban", { jawaban, segera });
+});
+
+// the same player after the learner signs out every device from a second browser (the product's own button on /akun):
+// what the first browser says on «Simpan jawaban», what reaches the database, and whether signing in again sends it
+await kasus("C4d-keluar-semua", async () => {
+  await gambarAwal("mulai.m2", PENGUASAAN); await tekan();
+  const jawabanDb = () => psql(`select (select count(*) from public.academic_responses r where r.session_id in (s.id))::text || '/' || s.status::text from public.assessment_sessions s where s.person_id = '${orang("mulai.m2").person}' and s.status::text <> 'FINALIZED'`);
+  const lain = await j.page.context().browser().newContext(); const p2 = await lain.newPage();
+  await p2.goto(APP + "/masuk"); await p2.waitForLoadState("networkidle").catch(() => {}); await p2.locator("#identitas").fill(orang("mulai.m2").email); await p2.locator("#password").fill(orang("mulai.m2").password); await p2.keyboard.press("Enter"); await p2.waitForURL((u) => !u.pathname.startsWith("/masuk"), { timeout: 30000 }); await tenang(p2);
+  await p2.goto(APP + "/akun"); await tenang(p2);
+  await p2.getByRole("button", { name: /^Lewati tur$/ }).first().click({ timeout: 2000 }).catch(() => {});
+  await p2.getByRole("button", { name: /Keluar dari semua perangkat/ }).first().click(); await p2.getByRole("button", { name: /^Keluar dari semua$/ }).first().click(); await tenang(p2); await lain.close();
+  const sebelum = jawabanDb();
+  await page.locator("main").getByRole("button", { name: /^B/ }).first().click(); await page.waitForTimeout(400);
+  await page.getByRole("button", { name: /^Simpan jawaban ini/ }).first().click(); await tenang(); await page.waitForTimeout(2500);
+  const segera = await baca(); await page.screenshot({ path: join(j.out, "c4d-simpan.png"), fullPage: true });
+  const sesudahSimpan = jawabanDb(); const antrean = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("pintar.outbox.")).length);
+  await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {}); await tenang(); const muat_ulang = await baca();
+  await masuk("mulai.m2").catch(() => {}); await ke(PENGUASAAN); await page.waitForTimeout(4000); const masuk_lagi = await baca();
+  await page.screenshot({ path: join(j.out, "c4d-masuk-lagi.png"), fullPage: true });
+  catat("C4d-keluar-semua", { jawaban_db: { sebelum, sesudah_simpan: sesudahSimpan, sesudah_masuk_lagi: jawabanDb() }, antrean_di_perangkat: antrean, segera, muat_ulang, masuk_lagi, sesi: sesi("mulai.m2") });
+});
+
+await kasus("C3-tab-kedua", async () => {
+  const a = await gambarAwal("mulai.m3", PENGUASAAN);
+  const dua = await ctx.newPage(); await ke(PENGUASAAN, dua); const t2 = await tekan(dua); await dua.close();
+  const t = await tekan(); await page.screenshot({ path: join(j.out, "c3-tab-kedua.png"), fullPage: true });
+  catat("C3-tab-kedua", { ...a, tab_kedua: t2.segera.url, ...t, sesudah: sesi("mulai.m3") });
+});
+
+await kasus("C4-ditangguhkan", async () => {
+  const a = await gambarAwal("mulai.m4", PEMETAAN);
+  sebagai("pintar.admin1", `select public.tangguhkan_akun('${orang("mulai.m4").person}', 'SECURITY', 'Sintetis: ditangguhkan untuk diperiksa')`);
+  const t = await tekan(); await page.screenshot({ path: join(j.out, "c4-ditangguhkan.png"), fullPage: true });
+  catat("C4-ditangguhkan", { ...a, ...t, sesudah: sesi("mulai.m4") });
+});
+
+await kasus("C5-keluar-sekolah", async () => {
+  const a = await gambarAwal("mulai.m5", PENGUASAAN);
+  const en = psql(`select id from public.enrollments where person_id = '${orang("mulai.m5").person}' and status = 'ACTIVE'`);
+  sebagai("smp.admin", `select public.akhiri_pendaftaran('${en}', 'TRANSFER_EXTERNAL', null, current_date)`);
+  const t = await tekan(); const layar = await gambar("c5-keluar-sekolah");
+  catat("C5-keluar-sekolah", { ...a, ...t, sesudah: sesi("mulai.m5"), layar });
+});
+
+// quick assessments from the class's own teacher
+const modul = bab.modul;
+const cepat = () => /\(([0-9a-f-]{36}),([0-9a-f-]{36})\)/.exec(sebagai("mulai.guru", `select public.launch_quick_assessment('${D["smp.kelas8m"]}', '${modul}', 3, 15)`))?.[2];
+let qa1, qa2;
+await kasus("C7-cepat-terpakai", async () => {
+  qa1 = cepat(); const path = `/belajar/asesmen/${qa1}`;
+  const a = await gambarAwal("mulai.m1", path);
+  psql(`select dunia.duduk('mulai.m1', '${qa1}')`);
+  const t = await tekan(); const layar = await gambar("c7-cepat-terpakai");
+  catat("C7-cepat-terpakai", { ...a, ...t, sesudah: sesi("mulai.m1"), layar });
+});
+
+await kasus("C8-cepat-tutup", async () => {
+  qa2 = cepat(); const path = `/belajar/asesmen/${qa2}`;
+  const a = await gambarAwal("mulai.m7", path);
+  psql(`update public.assessment_assignments set closes_at = now() where id = '${qa2}'`);   // time passing (no product act closes one)
+  const t = await tekan(); const layar = await gambar("c8-cepat-tutup");
+  catat("C8-cepat-tutup", { ...a, ...t, sesudah: sesi("mulai.m7"), layar });
+  const kembali = page.locator(".pin-refusal a").first(); if (await kembali.count()) { await kembali.click(); await tenang(); catat("C8-jalan-kembali", { di: await baca() }); }
+});
+
+await kasus("C9-id-asing", async () => {
+  const qa3 = cepat(); const asing = psql(`select a.id from public.assessment_assignments a where a.institution_id <> (select institution_id from public.learning_assignments where id = '${la}') limit 1`);
+  const hasil = {};
+  for (const [nama, id] of [["tak-ada", "11111111-2222-4333-8444-555555555555"], ["sekolah-lain", asing]]) {
+    await masuk("mulai.m7"); await ke(`/belajar/asesmen/${qa3}`);
+    const diganti = await page.evaluate(([lama, baru]) => { let n = 0; for (const i of document.querySelectorAll("main input[type=hidden]")) if (i.value.includes(lama)) { i.value = i.value.split(lama).join(baru); n++; } return n; }, [qa3, id]);
+    const t = await tekan(); await page.screenshot({ path: join(j.out, `c9-${nama}.png`), fullPage: true });
+    await ke(`/belajar/asesmen/${id}`); const langsung = await baca();
+    hasil[nama] = { diganti, ...t, sesudah: sesi("mulai.m7"), langsung };
+  }
+  catat("C9-id-asing", hasil);
+});
+
+await kasus("C10-staf", async () => {
+  await masuk("mulai.guru"); const hasil = {};
+  for (const [nama, path] of [["kosong", `/belajar/asesmen/${qa2}?mulai=ditolak`], ["murid-selesai", `/belajar/asesmen/${qa1}?mulai=ditolak`], ["pemetaan", PEMETAAN + "?mulai=ditolak"]]) { await ke(path); hasil[nama] = await baca(); }
+  await page.screenshot({ path: join(j.out, "c10-staf.png"), fullPage: true });
+  catat("C10-staf", hasil);
+});
+
+await kasus("C6-penugasan-diakhiri", async () => {
+  const a = await gambarAwal("mulai.m1", PEMETAAN);
+  sebagai("smp.admin", `select public.akhiri_penugasan('${la}', 'ENDED', 'Sintetis: diakhiri untuk diperiksa', true)`);
+  const t = await tekan(); const layar = await gambar("c6-diakhiri");
+  catat("C6-penugasan-diakhiri", { ...a, ...t, sesudah: sesi("mulai.m1"), layar });
+  const kembali = page.locator(".pin-refusal a").first(); if (await kembali.count()) { await kembali.click(); await tenang(); catat("C6-jalan-kembali", { di: await baca() }); }
+});
+
+await kasus("C11-materi-ditarik", async () => {
+  // a fresh assignment of the same chapter to 8M, since C6 ended the first one
+  const baru = JSON.parse(psql(`begin; select set_config('app.seed_intent', 'synthetic', true); select dunia.berikan(dunia.ambil('w3.bab')::jsonb, 'smp.kelas8m', 'smp.admin', 'mulai.bab2'); commit;`).split("\n").find((x) => x.startsWith("{")));
+  const a = await gambarAwal("mulai.m7", `/belajar/${baru.tugas}/pemetaan`);
+  sebagai("smp.admin", `select public.withdraw_release('${rilis}', 'Sintetis: materi ditarik untuk diperiksa')`);
+  const t = await tekan(); const layar = await gambar("c11-ditarik");
+  catat("C11-materi-ditarik", { ...a, ...t, sesudah: sesi("mulai.m7"), layar });
+});
+
+await j.selesai();
+process.exit(0);
