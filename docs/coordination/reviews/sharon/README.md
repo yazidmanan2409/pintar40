@@ -625,3 +625,5 @@ Verdicts given before 12 Nov 10:00 UTC were relayed by the owner and are recorde
 - ~~**Bob (L1F4-A1):** ruled~~ (fixed; PASS on `7e42db96`). A defect; it gates L1-F4; fix in the deletion, reopen and reopen request (person first, re-check under lock, refuse an anonymised reopen). A second item, L1F4-A2, found with it. Same file.
 - ~~**Second Eye (L1-F2):** the issuers take the person row before the account row~~ (done: PASS on `9db58dd5`). Runs green on `b24d73ff`.
 - **Second Eye:** L1-F4 needs one change before acceptance, to land with the race test: see `L1F4-INTERIM-…md`. A simpler exact measure is welcome at the top of your page.
+
+**Note, 22 December:** the owner has set two conditions to settle before the first real school. They are held on the reviewer's message-only list.
