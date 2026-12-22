@@ -63,7 +63,7 @@ export function soalAwal(urutan: string[], diterima: Record<string, Answer>): nu
 export function masihTerbaru(e: Entry, server: { seq: number; value?: Answer } | undefined, terkirim: number): boolean {
   const tertinggi = server?.seq ?? 0;
   if (tertinggi === e.clientSeq && server?.value && sameAnswer(server.value, e.value)) return true;
-  return tertinggi <= Math.max(e.dasar ?? 0, terkirim) && terkirim <= e.clientSeq;
+  return tertinggi <= Math.max(e.dasar ?? 0, terkirim) && terkirim < e.clientSeq;
 }
 
 /** A row of `session_answers` (every answer of the sitting, its option as the learner saw it). */

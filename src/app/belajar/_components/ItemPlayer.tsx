@@ -193,6 +193,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // W3: a reload opens the first question without a saved answer, not question 1
   const [index, setIndex] = useState(() => soalAwal(paper.map((p) => p.presentedItemId), props.accepted));
   const [accepted, setAccepted] = useState<Record<string, Answer>>(props.accepted);
+  const diterima = useRef(accepted);
+  useEffect(() => { diterima.current = accepted; }, [accepted]);
   const [draft, setDraft] = useState<Record<string, Answer>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
   const [pending, setPending] = useState<number>(() => readEntries(sessionId).length);
@@ -259,19 +261,6 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return null;
     }
   }, [actions, sessionId]);
-  // whose sitting it is, asked again each time this tab is looked at
-  useEffect(() => {
-    const periksa = () => {
-      if (document.visibilityState !== "visible") return;
-      void milikSendiri().then((m) => { if (m === false) putuskan("bukan_milik"); });
-    };
-    window.addEventListener("focus", periksa);
-    document.addEventListener("visibilitychange", periksa);
-    return () => {
-      window.removeEventListener("focus", periksa);
-      document.removeEventListener("visibilitychange", periksa);
-    };
-  }, [milikSendiri, putuskan]);
   // held answers not sent because a later one is saved (kept over a reload until «Mengerti»), those refused because the
   // sitting is over, and those PINTAR stored too late to count
   const [diganti, setDiganti] = useState<string[]>(() => bacaDaftar(kunciDiganti(sessionId)));
@@ -362,12 +351,60 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     return n;
   }, [outboxMax, sessionId]);
 
+  // WHAT PINTAR HOLDS NOW, taken onto the page: numbering, what is counted (the only thing shown as saved) and what
+  // was stored too late. A choice not yet saved is never touched; a read older than the page's own sends is ignored
+  const samakan = useCallback((r: RingkasanJawaban) => {
+    const baru: Record<string, Answer> = {};
+    for (const [item, t] of Object.entries(r.tertinggi)) {
+      if (t.seq < (serverSeqs.current[item] ?? 0)) continue;
+      serverSeqs.current[item] = t.seq;
+      if (r.diterima[item]) baru[item] = r.diterima[item];
+    }
+    const lama = diterima.current;
+    setDraft((d) => {
+      const sisa = { ...d };
+      for (const [item, v] of Object.entries(baru)) if (sameAnswer(d[item], lama[item]) && !sameAnswer(d[item], v)) delete sisa[item];
+      return sisa;
+    });
+    setAccepted((a) => ({ ...a, ...baru }));
+    setTerlambat(r.tidakDihitung);
+  }, []);
+  // asked when the tab is looked at again and beside the 45-second check: another device may have answered since
+  const selaraskan = useCallback(async () => {
+    if (putusRef.current || lainRef.current || !actions.jawabanTersimpan) return;
+    try {
+      const j = await actions.jawabanTersimpan(sessionId);
+      if (j.ok && !putusRef.current) samakan(j.ringkasan);
+    } catch {
+      void periksaBerakhir();
+    }
+  }, [actions, periksaBerakhir, samakan, sessionId]);
+  useEffect(() => {
+    if (putus || lain) return;
+    const jeda = window.setInterval(() => { void selaraskan(); }, 45_000);
+    return () => window.clearInterval(jeda);
+  }, [lain, putus, selaraskan]);
+
+  // whose sitting it is, asked again each time this tab is looked at
+  useEffect(() => {
+    const periksa = () => {
+      if (document.visibilityState !== "visible") return;
+      void milikSendiri().then((m) => { if (m === false) putuskan("bukan_milik"); else if (m) void selaraskan(); });
+    };
+    window.addEventListener("focus", periksa);
+    document.addEventListener("visibilitychange", periksa);
+    return () => {
+      window.removeEventListener("focus", periksa);
+      document.removeEventListener("visibilitychange", periksa);
+    };
+  }, [milikSendiri, putuskan, selaraskan]);
+
   // ------------------------------------------------------------- the outbox
   /*
    * A HELD ANSWER IS SENT ONLY WHILE IT IS STILL THE LEARNER'S LATEST. One that is not leaves the queue, the question
    * keeps what PINTAR holds, and its number is said above the player until «Mengerti».
    */
-  const gantikan = useCallback((e: Entry, seqServer: number, jawabanServer?: Answer) => {
+  const gantikan = useCallback((e: Entry, seqServer: number, ringkasan?: RingkasanJawaban) => {
     const item = e.presentedItemId;
     dropEntry(sessionId, e);
     // the hand-in manifest carries what PINTAR holds, not the number this page had issued
@@ -379,9 +416,9 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       delete sisa[item];
       return sisa;
     });
-    if (jawabanServer) setAccepted((a) => ({ ...a, [item]: jawabanServer }));
     setDiganti(tambahDaftar(kunciDiganti(sessionId), item));
-  }, [sessionId]);
+    if (ringkasan) samakan(ringkasan);
+  }, [samakan, sessionId]);
 
   /*
    * ONE DELIVERY, CLASSIFIED BY THE SERVER'S CODE (R1). Only an acknowledgement
@@ -412,7 +449,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         const server = j.ok ? j.ringkasan.tertinggi[item] : undefined;
         const terkirim = bacaTerkirim(sessionId, item);
         if (!masihTerbaru(cur, server, terkirim)) {
-          gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan.diterima[item] : undefined);
+          gantikan(cur, server?.seq ?? terkirim, j.ok ? j.ringkasan : undefined);
           return "diganti";
         }
       }
@@ -667,8 +704,6 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const jendelaBantuan = props.assistanceWindow;
   const ditutup = useRef<Set<string>>(new Set());
   const tanyaBantuan = useRef<(() => void) | null>(null);
-  const diterima = useRef(accepted);
-  useEffect(() => { diterima.current = accepted; }, [accepted]);
   useEffect(() => {
     if (!current || putus) return;
     let alive = true;

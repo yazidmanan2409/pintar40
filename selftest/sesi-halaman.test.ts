@@ -38,6 +38,8 @@ export const sesiHalamanTests: SelfTest[] = [
         ["this browser has since had a later answer acknowledged", e(2, 2, 1), { seq: 3, value: { posisi: 3 } }, 3, false],
         ["its own answer, the acknowledgement lost", e(1, 2), { seq: 1, value: { posisi: 2 } }, 0, true],
         ["the same seq with another answer", e(1, 2), { seq: 1, value: { posisi: 4 } }, 0, false],
+        ["this browser already had an answer acknowledged under this seq", e(2, 2, 1), undefined, 2, false],
+        ["the same, and PINTAR holds another answer under it", e(2, 2, 1), { seq: 2, value: { posisi: 3 } }, 2, false],
       ];
       for (const [nama, entry, server, terkirim, mau] of kasus) c.expect(masihTerbaru(entry, server, terkirim) === mau, `${nama}: ${mau ? "not sent" : "sent"}`);
       return c.verdict("executes masihTerbaru in src/lib/kumpulkan.ts over each clause: sent while PINTAR holds nothing later than the answer's own basis or this browser's last acknowledgement, or holds that very answer under its seq; otherwise not");
