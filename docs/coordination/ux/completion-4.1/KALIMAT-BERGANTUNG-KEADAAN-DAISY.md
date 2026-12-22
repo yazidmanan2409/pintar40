@@ -135,6 +135,10 @@ These replace the wording given for the same rows above.
 - The form that ends or withdraws keeps today's: «10 sampai 300 karakter. Tercatat di jejak audit sekolah dan terlihat oleh guru kelas ini.»
 - The sitting form and the schedule form: «10 sampai 300 karakter. Tercatat di jejak audit sekolah.» / “10 to 300 characters. Recorded in the school's audit trail.”
 
+## I. The 814, read in four parts
+
+The list is `alat/kalimat-814.md`: each key with the line that draws it and TRUE, IMPRECISE or MISLEADS. Its head carries the count read and unread after each part. The 1,123 came from a word search, so the other rows of the dictionary are not cleared of claims about a state (row 21 is not among the 1,123).
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
