@@ -103,6 +103,21 @@ A second pass, in that order of risk, over every other row of the whole dictiona
 
 Followed: `galat.move_other_year`, `mengajar.soal.arti`, `mengajar.siap.akibat.3`, `pengerjaan.pulih.perlu_izin_isi`, `peran.cabut.tanpa_admin`, `siklus.di.penguasaan_dikumpulkan_arti`, `config.struktur.konfirmasi.arti`, `config.kembali.arti`, `akun.perangkat.SHARED`, `perangkat.bersama.arti`, `laporan.komposisi.berikutnya_bukti`. Dates and deadlines, then figures, were not traced.
 
+## G. Dates and deadlines, then figures
+
+Read after section F, which had not traced them. 346 rows outside sections A to F mention a date, a time or a deadline, and 261 speak of a figure (49 are in both). I read them as sentences, learner and teacher rows first for dates, and followed **45** into code. Two that are not about the matters I report by message only:
+
+| # | Sentence (ID), key | Untrue when | What the person does or wrongly believes; how often | Smallest true ID / EN | Class |
+|---|---|---|---|---|---|
+| 21 | «… Murid yang sedang mengerjakan tetap memakai batas waktunya sendiri.» `jadwal.catatan`, `jadwal.ok` | a learner started while there was no closing date and has not finished: that sitting has no deadline of its own, so it follows the assignment's closing date as it now is, and is closed and scored then | a teacher adds a closing date believing those already working are not touched; a closing date is optional, so sittings without one are not unusual | «Murid yang sedang mengerjakan dengan batas waktu tetap memakai batas itu. Yang mulai tanpa batas waktu mengikuti jadwal tutup yang baru, dan saat itu jawabannya dinilai.» (`jadwal.ok` keeps «Jadwal diubah.» in front) / “Students working with a deadline keep it. Those who started without one follow the new closing time, and their answers are scored then.” | MISLEADS |
+| 22 | «… Yang mengumpulkan: {n} dari {m} murid.» `mengajar.kelas.kepala.ditutup`; «… Yang belum mengumpulkan, atau belum dinilai, tidak dihitung.» `mengajar.cepat.hasil.arti` | a learner never handed in and the time ran out: the sitting is scored, so they are counted as having handed in and their score is in the average | a teacher believes those learners handed in; ordinary where there is a closing date | «Asesmen sudah ditutup. Yang selesai: {n} dari {m} murid.» and «Rata-rata nilai yang sudah ada. Murid yang belum selesai atau belum dinilai tidak dihitung.» / “The assessment is closed. Finished: {n} of {m} students.” and “The average of the scores so far. Students who have not finished, or are not yet scored, are not counted.” | IMPRECISE |
+
+Evidence: (21) `start_learning_session` sets a sitting's deadline only when the assignment has a closing date; `pengerjaan_tenggat_efektif` and `pengerjaan_tutup_calon` fall back to the assignment's current `closes_at`; `ubah_jadwal_penugasan` writes it, and its note about sittings left open does not tell the two kinds apart. (22) `lib/pengajar.ts` `pilihBerjalan` counts `SUBMITTED` and `FINALIZED`; a sitting ended by its deadline is scored and becomes `FINALIZED` (`pengerjaan_putus_tenggat`); the Uji Cepat average takes each learner's official result (`mengajar/[kelas]/uji-cepat/hasil`).
+
+Followed and true by reading, among others: the figure per chapter counts each student once (`calc_class_chapter_mastery`); the gain takes the first Pemetaan Awal and the latest Uji Penguasaan of the same release (`calc_class_net_gain`); the bands use each student's latest Uji Penguasaan from any chapter (`calc_class_readiness_distribution`); «60% ke atas», at most 12 metrics, the 30-day role notice and the 4 and 5 minute screen lock match the code.
+
+**Stopped here. Not read against the code by anybody, as far as my record goes: 814 of the 1,123** state-claim sentences. Of the whole dictionary of 4,360 rows, 4,022 have not been followed into code, these 814 among them; most of the rest are rows the first search did not pick up as claiming a state. All of these are UNVERIFIED.
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
