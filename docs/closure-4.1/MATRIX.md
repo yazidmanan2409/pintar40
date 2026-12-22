@@ -107,11 +107,11 @@ Spec: `docs/coordination/reviews/sharon/S4-UNIT-SPEC.md` (branch `claude/graciou
 |---|---|---|---|---|---|
 | S4-01 | The shared section and row link on every page left (Konfigurasi, the Pendataan lists, error pages and the rest) | FR §4.3 S4 («the primitives on whatever remains», R4 and R5 sweeps); PoR 9 Dec («everything left») | `/akun` only (A1) and one style fix (L-153) | UNVERIFIED | **omitted**: aktivasi, konfigurasi sections, the intake job page, Pimpinan's sub-pages, the teacher's evidence, questions and re-read pages, two Studio lists |
 | S4-02 | L-31 and the report form keeping what was typed | PoR 9 Dec; AR-F | Yes (A2, A3, E) | UNVERIFIED | — |
-| S4-03 | The account page's six sections; the evaluator page in both languages; the held chapter page; the refusal sentence | Spec A1, A4, B, C | Yes | UNVERIFIED | — |
+| S4-03 | The account page's six sections; the evaluator page in both languages; the held chapter page; the refusal sentence. The owner’s condition on the sixth section: «provided its functionality and security behaviour remain unchanged» (22 Dec) | Spec A1, A4, B, C | Yes | UNVERIFIED | — |
 | S4-04 | «Catat keputusan», `/aktivasi/orang` and the school code keep what was typed | AR-F; L-88b | Yes (E2) | UNVERIFIED | — |
-| S4-05 | The 13 approved ledger fixes and the error page sentence | Owner 22 Dec | Yes (G) | UNVERIFIED | — |
+| S4-05 | The 13 approved ledger fixes and the error page sentence. The owner’s condition: «Apply terminology according to the audience and institutional context, not through indiscriminate replacement.» (22 Dec) | Owner 22 Dec | Yes (G) | UNVERIFIED | — |
 | S4-06 | «Capaian Pembelajaran» / «Learning Outcomes», rows named as learning objectives | Owner and Dr Gladys, 22 Dec | Yes (G) | UNVERIFIED | — |
-| S4-07 | The noun under a management figure (L-98); no line under the competency list | Owner 22 Dec | Yes (I2) | UNVERIFIED | — |
+| S4-07 | The noun under a management figure (L-98); no line under the competency list. The owner’s condition on L-98: «confirming the denominator and appropriate terminology» (22 Dec) | Owner 22 Dec | Yes (I2) | UNVERIFIED | — |
 | S4-08 | The role card at all widths (L-153); the Siapkan overlap | Owner 22 Dec | Yes (I1, F) | UNVERIFIED | — |
 | S4-09 | The two maintenance lines for a person with no sitting under way | The S4 list as first proposed | Struck: needs a database change | ~~EXCEPTION PROPOSED~~ UNVERIFIED | struck by the reviewer and Chief Architect to «after 4.1»; not accepted by the owner, 22 Dec: correct in 4.1 (C-16) |
 | S4-10 | L-15, L-32 (link), L-72, L-85, L-146; L-97, L-138, L-05, L-73, L-95, L-137, L-139 | Owner 22 Dec | — | EXCEPTION ACCEPTED · L-15, L-32 (link), L-72, L-85, L-146: owner, 22 Dec: «The five remaining items move to after 4.1 as accepted exceptions.» L-97, L-138, L-05, L-73, L-95, L-137, L-139: owner, 22 Dec: «Approve both additions to S4 and defer the other seven.» | — |
