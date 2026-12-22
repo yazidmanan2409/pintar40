@@ -4,6 +4,8 @@
 
 **How a line is judged (Bob, 22 Dec):** what the person is **told** today against what the block **says**, not whether a component exists. Two components that look and read alike, or one card not yet shared by three kinds, are uniformity and no finding. «After 4.1» is not a class. **Judged against the checklist at `755b91210`.**
 
+**Correction ids, the same as in `docs/closure-4.1/MATRIX.md`:** T1 = C-03 · T2 = C-09 · T3 = C-04 · T4 = C-15 · T5 = C-19 · T6 = C-12 · T7 = C-18 · T8 = C-01.
+
 ## A · Each rule of Version 1
 
 | Rule | What it asks | What the person gets today (code reading) | Class | Correction |
