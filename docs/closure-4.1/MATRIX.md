@@ -219,6 +219,21 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 | D-06 | A finding accepted provisionally, to be reassessed at closure (E6, F-3) | — | due at closure |
 | D-07 | Operating policies and a safeguarding contact (16 Dec, 1 Dec) | Nothing before a real school; they bind at activation. | production prerequisite, not in the 4.1 build |
 
+## Owner rulings 1 to 117 (`docs/completion-4.1/OWNER-RULINGS-4.1.md`)
+
+124 rulings, sorted by a read-only helper: 49 require something of the product or its verification, 60 are process or one-off, 13 are placed after 4.1, 2 superseded. Code readings, no test run; most tests were judged by their description. Below are the 49 that are **not** built with a test; the helper found the rest built with a named test. Owner rulings recorded from 1 December are in the section above.
+
+| Id | Ruling | What a person misses today | Class |
+|---|---|---|---|
+| C-45 | 16a: a sixth whole journey (suspend, sign-in, reinstate, close, delete, never re-attach) | Nothing on screen; the legs are tested one by one, the journey was never walked whole. | omitted |
+| C-46 | 40: a school chooses its AI from the qualified options, with price, before activation | A school cannot choose; no provider has been qualified yet. | not built, needs the owner |
+| C-47 | 38, 39: AI as a paid add-on activated per school | Nobody can activate it on a screen; only directly in the database. | narrowed (arguable), needs the owner |
+| C-48 | 41: own-AI import with sample prompts, the outside AI recorded, a warning about learner data | An author is shown no prompts and no warning inside PINTAR, and the outside AI is not recorded. | narrowed, needs the owner |
+| C-49 | 74b: with enough evidence name what to learn; with thin evidence advise revisiting | Every section gets the same advice wording. The specification accepts this because no threshold is approved. | narrowed |
+| D-08 | 26: the phone drawer overflow | — | built, no test |
+| D-09 | 27 (one clause), 78 (S-01): the confirmation names affected explanations; editing one field keeps the others | — | built, no test |
+| D-10 | 99: rectify all confirmed audit findings in scope | See «Audit 79 findings» above: several are not closed. | not met by the reading |
+
 ## Still to reconcile
 
-The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), the owner rulings (A04), and the audit findings (A05).
+The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.
