@@ -151,6 +151,13 @@ Evidence: (23) `calc_institution_verified_credentials` counts `revoked_at is nul
 
 `kesehatan.catatan_paparan` is NOT DRAWN: no screen draws the key. The wording proposed in row 18 is withdrawn, and would not always be true: required questions are drawn first, but only as many as the rule asks. If a screen ever draws the key, it gets words then. Section E's count of one untrue sentence among the thirty followed is therefore none that a person reads.
 
+## K. Row 21, words after Sharon's walk (22 Dec)
+
+The words in row 21 were not true in one case: a learner who started while there **was** a closing date keeps that limit, whether the date is later moved earlier or later, a Pemetaan Awal too. These replace them. `jadwal.ok` keeps «Jadwal diubah.» in front.
+
+- ID: «Murid yang sudah mulai tetap memakai batas yang sudah ia punya; memajukan atau mengundur tanggal tutup tidak mengubahnya. Hanya murid yang mulai ketika belum ada batas sama sekali mengikuti tanggal tutup yang baru, dan saat itu jawabannya dinilai.»
+- EN: “Students who have already started keep the limit they already have; moving the closing date earlier or later does not change it. Only a student who started when there was no limit at all follows the new closing date, and their answers are scored then.”
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
