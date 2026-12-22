@@ -8,10 +8,6 @@
   "sync.offline": [
    "Tidak tersambung ke internet. Jawaban yang belum sampai ke PINTAR disimpan di perangkat ini. Biarkan halaman ini terbuka; jawaban itu dikirim saat tersambung lagi.",
    "You are offline. Answers that have not reached PINTAR yet are kept on this device. Keep this page open; they are sent once you are back on."
-  ],
-  "siklus.di.penguasaan_dikumpulkan_arti": [
-   "Hasilnya sedang disiapkan.",
-   "Its result is being prepared."
   ]
  }
 }
