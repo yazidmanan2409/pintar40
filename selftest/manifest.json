@@ -10197,7 +10197,7 @@
     {
       "id": "SESI-K04",
       "runner": "static",
-      "proves": "what is said once a sitting is over (spec \u00a75a, \u00a79) and where: nothing while it is open, \u00abcan no longer be sent\u00bb or \u00abnot known\u00bb by its state, only on the learner's own pages, each held question once, selftest/sesi-halaman.test.ts"
+      "proves": "executes src/lib/peti.ts: what is said once a sitting is over (spec \u00a75a, \u00a79) and where: nothing while it is open, \u00abcan no longer be sent\u00bb or \u00abnot known\u00bb by its state, only on the learner's own pages, each held question once, selftest/sesi-halaman.test.ts"
     },
     {
       "id": "SESI-K05",
@@ -10207,27 +10207,27 @@
     {
       "id": "SESI-C01",
       "runner": "static",
-      "proves": "which answer is final when two requests meet, on real connections, selftest/sesi-serentak.test.ts: the superseded session's send beside a takeover is refused and the takeover's answer is final; of two sends of one number the first stays and the second is PR001; not covered: a send delayed in transit across two changes of session"
+      "proves": "executes on a database: which answer is final when two requests meet, on real connections, selftest/sesi-serentak.test.ts: the superseded session's send beside a takeover is refused and the takeover's answer is final; of two sends of one number the first stays and the second is PR001; not covered: a send delayed in transit across two changes of session"
     },
     {
       "id": "SESI-D01",
       "runner": "static",
-      "proves": "another signed-in learner, and somebody signed out, are refused a sitting's paper, answers, sending, handing in and state, and nothing changes, selftest/sesi-serentak.test.ts"
+      "proves": "executes on a database: another signed-in learner, and somebody signed out, are refused a sitting's paper, answers, sending, handing in and state, and nothing changes, selftest/sesi-serentak.test.ts"
     },
     {
       "id": "SESI-K01",
       "runner": "static",
-      "proves": "only a 401 reads as an ended session (src/lib/sesi-berakhir.ts executed): 200, 204, 302, 403, 404, 423, 500, 503 and a thrown request do not"
+      "proves": "executes only a 401 reads as an ended session (src/lib/sesi-berakhir.ts executed): 200, 204, 302, 403, 404, 423, 500, 503 and a thrown request do not"
     },
     {
       "id": "SESI-K02",
       "runner": "static",
-      "proves": "a held answer is sent only while it is still the learner's latest (masihTerbaru in src/lib/kumpulkan.ts executed over each clause)"
+      "proves": "executes a held answer is sent only while it is still the learner's latest (masihTerbaru in src/lib/kumpulkan.ts executed over each clause)"
     },
     {
       "id": "SESI-K03",
       "runner": "static",
-      "proves": "only an answer that counts is read as saved (ringkasJawaban in src/lib/kumpulkan.ts executed): the newest counted row wins, an uncounted row is never accepted, and a failed read claims nothing"
+      "proves": "executes only an answer that counts is read as saved (ringkasJawaban in src/lib/kumpulkan.ts executed): the newest counted row wins, an uncounted row is never accepted, and a failed read claims nothing"
     },
     {
       "id": "MULAI-U07",

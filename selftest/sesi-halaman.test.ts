@@ -99,7 +99,7 @@ export const sesiHalamanTests: SelfTest[] = [
       const c = new Checks();
       const baca = (f: string) => readFileSync(join(repoRoot, f), "utf8");
       const BARU = ["src/lib/jawaban-server.ts", "src/lib/peti.ts", "src/lib/sesi-berakhir.ts", "src/components/sesi/SisaJawaban.tsx",
-        "src/components/sesi/PanelSesiBerakhir.tsx", "src/app/api/belajar/sesi/route.ts", "src/app/belajar/actions.ts",
+        "src/components/sesi/PanelSesiBerakhir.tsx", "src/app/api/sesi/keadaan/route.ts", "src/app/belajar/actions.ts",
         "src/app/belajar/_components/ItemPlayer.tsx", "src/app/belajar/_components/PermukaanAsesmen.tsx"];
       const layanan = /supabase\/service|supabaseService|service_role|SERVICE_ROLE/;
       for (const f of BARU) c.expect(!layanan.test(baca(f)), `${f} reaches for the service role`);

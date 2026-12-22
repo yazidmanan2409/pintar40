@@ -3,7 +3,7 @@
  * player failed. Only a 401 means ended: a request that did not arrive, or any other answer, does not, and the page
  * keeps behaving as it does offline or on a server fault.
  */
-export const ALAMAT_SESI = "/api/belajar/sesi";
+export const ALAMAT_SESI = "/api/sesi/keadaan";
 /** Where the ended panel leads: the sign-in page, with no way back to this page asked for (D-132(e)). */
 export const ALAMAT_MASUK_LAGI = "/masuk?sesi=berakhir";
 /** Sent by the heartbeat on a 401; a page that says the ending itself prevents the reload. */
