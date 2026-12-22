@@ -14,7 +14,7 @@ Approved 17 Dec in `alat/blok-harapan.json` (`lane-daisy`), for the leader's gri
 | `laporan.kisi.tanpa_target` | blok-harapan.json:72 | «Tanda — berarti belum dapat disimpulkan.» / "A — means not enough evidence to say yet." | «… berarti data belum cukup.» |
 | `laporan.kisi.kunci_sebagian` | blok-harapan.json:76 | the same ending | «… berarti data belum cukup.» |
 
-One approved retirement not carried out, for sorting: `mengajar.murid1.di_bawah_target` (retire: `ARC-KATA.md:242`, written about the one-student page, which no longer draws it) is still drawn as screen-reader text at `KisiTopik.tsx:87` and `KomposisiKelas.tsx:360` and `:432`.
+Corrected the same day: `mengajar.murid1.di_bawah_target` was listed here as a retirement not carried out, in error. `ARC-KATA.md:246-249` withdraws the retirement at `:242` for the two grids (`KisiTopik.tsx`, `KomposisiKelas.tsx`), where the words stay; only the reread list lost them, and it has. I read each other source named in this file to its end and found no later change to the lines listed.
 
 ## (c) Absent
 
