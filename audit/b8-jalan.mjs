@@ -1016,6 +1016,108 @@ await step("SESI-J7", "a reload between choosing and sending: the held choice an
   await d.context.close();
 });
 
+/** The reply to the next write of this page is lost on the way back: PINTAR has it, the page never hears. */
+async function balasanHilang(page) {
+  let satu = true;
+  await page.route("**/*", async (r) => {
+    // the page's own probe for the network never gets through, so its resend cannot run ahead of the read
+    if (r.request().method() === "HEAD") return r.abort("internetdisconnected");
+    if (!satu || r.request().method() !== "POST") return r.continue();
+    satu = false;
+    await r.fetch();
+    await r.abort("connectionreset");
+  });
+}
+/** The learner's own Pemetaan Awal of the learning-cycle school (a tap saves at once there; no «Simpan»). */
+const petaAwal = () => sql(`select aa.id from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id and d.mode = 'PRE_TEST'
+  join public.learning_assignments la on la.id = aa.learning_assignment_id and la.status = 'ACTIVE' join public.memberships m on m.node_id = la.node_id and m.valid_to is null
+  join public.enrollments e on e.id = m.enrollment_id join public.accounts a on a.person_id = e.person_id join auth.users u on u.id = a.auth_user_id
+  where u.email = ${lit(MURID.email)} and not d.is_ad_hoc order by aa.id limit 1`);
+/** every counted answer of the learner's sitting, as «position:option» */
+const terhitung = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || (fr.value->>'pilihan'), ' ' order by x.position), '') from public.assessment_sessions s
+  join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id, lateral public.session_final_responses(s.id) fr
+  join public.presented_items x on x.id = fr.presented_item_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)}`);
+const tunggu = async (fn) => { for (let k = 0; k < 40 && !fn(); k += 1) await new Promise((r) => setTimeout(r, 250)); return fn(); };
+
+for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
+  const pilihDanSimpan = async (page, i) => { if (ketuk) await opsi(page, i).click(); else await simpan(page, i); };
+  const buka = () => (ketuk ? petaAwal() : ujiCepatBaru());
+  const bukaHalaman = async (page, q) => {
+    if (!ketuk) return bukaPemain(page, q);
+    await page.goto(`${APP}/belajar/${sql(`select learning_assignment_id from public.assessment_assignments where id = ${lit(q)}`)}/pemetaan`, { waitUntil: "networkidle" });
+    const mulai = page.getByRole("button", { name: /^Mulai|^Lanjutkan/ });
+    if (await mulai.count() && !(await page.locator("h2.pin-stem").count())) await mulai.first().click();
+    await adaSoal(page);
+  };
+
+  await step(`SESI-J8-${jenis}`, "a choice whose reply is lost, then the tab looked at again: the page stands and shows it", async (rec) => {
+    const q = buka();
+    if (!harus(rec, q !== "", "a sitting is open to the learner")) return;
+    const d = await masuk(browser, MURID);
+    const galat = [];
+    d.page.on("pageerror", (e) => galat.push(e.message));
+    await bukaHalaman(d.page, q);
+    await balasanHilang(d.page);
+    await pilihDanSimpan(d.page, 0);
+    harus(rec, await tunggu(() => baris(q, MURID.email) !== ""), `PINTAR has the answer (${baris(q, MURID.email)})`);
+    await lihat(d.page);
+    await d.page.waitForTimeout(2500);
+    harus(rec, (await d.page.locator("h2.pin-stem").count()) === 1 && (await d.page.locator("ul.pin-opsi button.pin-op").count()) > 1, "the question and its options are still on the page");
+    harus(rec, (await terpilih(d.page)) === 0 && galat.length === 0, `the choice is shown, and the page threw nothing (${galat.join(" | ").slice(0, 160)})`);
+    await d.context.close();
+  });
+
+  await step(`SESI-J10-${jenis}`, "a choice turned away because a newer one is saved is never said to be late, now or after a reload", async (rec) => {
+    const q = buka();
+    if (!harus(rec, q !== "", "a sitting is open to the learner")) return;
+    const d = await masuk(browser, MURID);
+    await bukaHalaman(d.page, q);
+    const lain = await d.context.newPage();
+    await bukaHalaman(lain, q);
+    harus(rec, (await lain.locator("h2.pin-stem").first().innerText()) === (await d.page.locator("h2.pin-stem").first().innerText()), "both tabs show the same question");
+    const sebelum = terhitung(q, MURID.email);
+    await pilihDanSimpan(lain, 1);
+    harus(rec, await tunggu(() => terhitung(q, MURID.email) !== sebelum), "the second tab's answer is saved");
+    const benar = terhitung(q, MURID.email);
+    await pilihDanSimpan(d.page, 0);
+    await d.page.waitForTimeout(3000);
+    harus(rec, terhitung(q, MURID.email) === benar, `the newer answer stays counted (${baris(q, MURID.email)})`);
+    harus(rec, (await d.page.locator("[data-tidak-dinilai]").count()) === 0, "nothing says the answer was late");
+    await d.page.reload({ waitUntil: "networkidle" });
+    await d.page.waitForTimeout(1500);
+    harus(rec, (await d.page.locator("[data-tidak-dinilai]").count()) === 0, "after a reload nothing says an answer was late");
+    harus(rec, (await d.page.locator("[data-tidak-dipakai]").count()) === 1, "after a reload the page still says a choice was not counted because a newer one is saved");
+    await d.context.close();
+  });
+}
+
+await step("SESI-J9", "a choice made and not saved, then a newer one saved in another tab: the unsaved one gives way and «Kumpulkan» never counts it", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d = await masuk(browser, MURID);
+  await bukaPemain(d.page, q);
+  const lain = await d.context.newPage();
+  await bukaPemain(lain, q);
+  await opsi(d.page, 0).click();
+  await simpan(lain, 1);
+  harus(rec, await tersimpanTampil(lain), "the second tab saves another answer");
+  const benar = dihitung(q, MURID.email, 1);
+  await lihat(d.page);
+  await d.page.waitForTimeout(3000);
+  harus(rec, (await terpilih(d.page)) === 1, "looked at again, the first tab shows the saved answer");
+  harus(rec, (await d.page.locator("[data-diganti]").count()) === 1, "and says its earlier choice was not sent");
+  await pindah(d.page, "Berikutnya"); await pindah(d.page, "Berikutnya");
+  const kumpul = async () => {
+    await d.page.getByRole("button", { name: "Kumpulkan", exact: true }).click();
+    await d.page.getByRole("button", { name: "Kumpulkan", exact: true }).last().click();
+  };
+  await kumpul();
+  if (await d.page.getByRole("button", { name: "Mengerti", exact: true }).count()) { await d.page.getByRole("button", { name: "Mengerti", exact: true }).click(); await kumpul(); }
+  await d.page.waitForTimeout(3000);
+  harus(rec, dihitung(q, MURID.email, 1) === benar, `after the hand-in the newer answer is the one counted (${baris(q, MURID.email)})`);
+  await d.context.close();
+});
+
 await step("SESI-J3", "the session ended under the open page (class card): the page says so with the count, shows no question, and takes nothing", async (rec) => {
   const q = ujiCepatBaru();
   if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
