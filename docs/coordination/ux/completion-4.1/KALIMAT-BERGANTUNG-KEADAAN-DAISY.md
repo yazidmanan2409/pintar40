@@ -118,6 +118,23 @@ Followed and true by reading, among others: the figure per chapter counts each s
 
 **Stopped here. Not read against the code by anybody, as far as my record goes: 814 of the 1,123** state-claim sentences. Of the whole dictionary of 4,360 rows, 4,022 have not been followed into code, these 814 among them; most of the rest are rows the first search did not pick up as claiming a state. All of these are UNVERIFIED.
 
+## H. After Sharon's reading of rows 6, 11, 12 and 14 (22 Dec)
+
+These replace the wording given for the same rows above.
+
+**Row 6, TRUE; «guru» is wrong for a professional-learning participant.** Neither place knows who is reading, so neither names a person.
+- `siklus.bisa.jeda`: «Menyimpan jawaban dan melanjutkan nanti; di Uji Penguasaan, setelah masuk lagi atau berganti perangkat, perlu diizinkan dulu» / “Save your answers and carry on later; in the Mastery Check, after signing in again or changing device, it has to be allowed first”
+- `studio.definisi.petunjuk.jeda`: «Pada Uji Penguasaan, yang mengerjakan boleh menyimpan, berhenti, lalu melanjutkan nanti; setelah masuk lagi, perlu diizinkan dulu.» / “In a Mastery Check, whoever is taking it may save, stop and carry on later; after signing in again, it has to be allowed first.”
+
+**Rows 11 and 12, one code change.** Row 11 is true as advice, but its button stays, so after the closing date the learner presses and is refused. No new sentence is needed; three existing ones fit.
+- Test closed by its date: heading «Uji Penguasaan sudah berakhir» (`siklus.di.penguasaan_berakhir`), line «Tanyakan langkah berikutnya kepada guru Anda.» (`siklus.di.penguasaan_berakhir_arti`, SD «…gurumu.»). A participant needs a form with «fasilitator Anda» / “your facilitator”, which does not exist yet.
+- Test not yet open: «Asesmen ini tidak sedang dibuka.» (`mulai.tolak.jadwal`).
+- In both states: no button to the Uji Penguasaan, no `siklus.siap.saran`, and the chapter is not listed under «Siap untuk Uji Penguasaan» on Belajar (no block when none is left). The lessons stay readable.
+
+**Row 14, TRUE in all three places, not enough on the form that ends or withdraws an assignment.** Two strings.
+- The form that ends or withdraws keeps today's: «10 sampai 300 karakter. Tercatat di jejak audit sekolah dan terlihat oleh guru kelas ini.»
+- The sitting form and the schedule form: «10 sampai 300 karakter. Tercatat di jejak audit sekolah.» / “10 to 300 characters. Recorded in the school's audit trail.”
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
