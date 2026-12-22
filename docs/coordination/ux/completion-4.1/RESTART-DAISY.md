@@ -1,4 +1,20 @@
-# Restart note (Daisy), 16 Dec 2026, end of day
+# Restart note (Daisy), 22 Dec 2026, 22:35Z: paused on Bob's eco pace
+
+Paused. Bob writes next at 00:29Z. Nothing of mine is scheduled or running. `main` = `7ced3343c` at my last reading.
+
+**Done and pushed on `lane-daisy`:** `KALIMAT-BERGANTUNG-KEADAAN-DAISY.md` (rows 1 to 24); `alat/kalimat-814.md`; `alat/kalimat-1027.md` (second pass and short-row counts in its head; the other 1,884 short rows NOT CHECKED). The reading has ended.
+
+**Sent to Bob:** the one wording table for the owner's question 2. I do not hold the list of 19, so it has every proposed sentence still waiting. Restricted items exist only in messages.
+
+**Waiting:** row 23 words (after Sharon says what the two figures count); Bob's cut of the table; the ended-session unit's push (then compare its expected files with my held copies and say «equal» or the difference).
+
+**Held, not committed (scratch copy of `lane-daisy-k1-prep`):** three working files of the ended-session words, until that unit is published. Earlier versions are on the remote branch; if the scratch copy is lost, rebuild from those and the published unit.
+
+**Still mine at the end:** my verdict on the candidate, only on pages I opened myself (core journeys and every page S1 to S4 changed, at 390 and 1280, 320 where a sentence is long) and one keyboard pass over the pupil's assessment and the teacher's class page; name what I opened and what I did not.
+
+---
+
+# Earlier: restart note of 16 Dec 2026 (history; its open list is superseded)
 
 State after S1 closed. `main` = `1dbd41446` (S1 merged as PR #93, main CI 19/19). Branch `lane-daisy` holds this note. Everything else is docs only, on two branches, pushed:
 - `lane-daisy-k1-prep` (`49b4765db`), under `docs/coordination/ux/completion-4.1/`: `ARK1-KATA.md`, `KEPUTUSAN-KAMU-SD-TAMBAHAN.md`, `ARK1-DAMPAK.md`, `ARK1-BASELINE-5576e3e6.md`, `ARM1-KATA.md`, `ARM1-DAMPAK.md`, `ARS1-KATA.md`, `ARS2A-KATA.md`; `alat/`: `ark1-harapan.json`, `arh1-harapan.json`, `arm1-r1-harapan.json`, `ars1-harapan.json` (11 keys), `ars2a-harapan.json` (1 key), `periksa-kata-sd.py`.
