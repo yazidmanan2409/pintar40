@@ -1165,6 +1165,32 @@ await step("SESI-J12", "a choice not saved, a newer one saved elsewhere, and «K
   await d.context.close();
 });
 
+await step("SESI-J13", "the reply to a save is lost, a newer answer is saved elsewhere, and the held one gives way after a reload: said as not used, never as not sent", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d = await masuk(browser, MURID);
+  await bukaPemain(d.page, q);
+  await balasanHilang(d.page);
+  await simpan(d.page, 0);
+  harus(rec, await tunggu(() => dihitung(q, MURID.email, 1) !== "") && (await tertahan(d.page)) === 1, `PINTAR has the first choice and the page does not know (${baris(q, MURID.email)})`);
+  const pertama = dihitung(q, MURID.email, 1);
+  // another device: a tab of this one would share the held answer and send it itself
+  const d2 = await masuk(browser, MURID);
+  await bukaPemain(d2.page, q);
+  if (await d2.page.getByRole("button", { name: "Kembali", exact: true }).isEnabled().catch(() => false)) await pindah(d2.page, "Kembali");
+  await simpan(d2.page, 1);
+  harus(rec, await tunggu(() => dihitung(q, MURID.email, 1) !== pertama), `the other device's newer answer is counted (${baris(q, MURID.email)})`);
+  const benar = dihitung(q, MURID.email, 1);
+  await bukaPemain(d.page, q);   // taken back on the first device, a fresh load of the page
+  const kotak = d.page.locator("[data-diganti]");
+  harus(rec, await kotak.waitFor({ timeout: SLOW }).then(() => true, () => false), "after a reload the first device gives the held choice up with a notice");
+  const isiKotak = (await kotak.innerText().catch(() => "")).replace(/\s+/g, " ");
+  harus(rec, isiKotak.includes("tidak dipakai") && !isiKotak.includes("tidak dikirim"), `which says it was not used, not that it was not sent («${isiKotak}»)`);
+  harus(rec, (await tertahan(d.page)) === 0 && dihitung(q, MURID.email, 1) === benar, `and the newer answer stays counted (${baris(q, MURID.email)})`);
+  await d.context.close();
+  await d2.context.close();
+});
+
 await step("SESI-J3", "the session ended under the open page (class card): the page says so with the count, shows no question, and takes nothing", async (rec) => {
   const q = ujiCepatBaru();
   if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
