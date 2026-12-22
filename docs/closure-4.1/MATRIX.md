@@ -172,6 +172,36 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
 | C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | exception proposed |
 
+## Audit 79 findings with nothing showing they were closed
+
+28 findings had no test, walk record or pull-request text naming them. Each was checked against main `35fac7b16` **by a read-only helper**; «checked by me» marks the ones Pete re-read. All are code readings. The batch holding most of them (AR-E) is recorded as complete («17/17», 14 Dec) with 25 findings listed to it; the rows below were not closed by those units.
+
+| Id | Finding | What a person misses today | Checked by me | Note |
+|---|---|---|---|---|
+| C-23 | L-13 | A teacher is told a schedule cannot be changed, not why. |  |  |
+| C-24 | L-36, L-156 | The last platform administrator sees no «Lepaskan» and no reason why. | yes |  |
+| C-25 | L-60 | A teacher reading one learner’s record cannot ask for a retake there. |  |  |
+| C-26 | L-79 | A teacher is offered «Sediakan» for material with no pass mark and is refused on pressing it. | yes |  |
+| C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed |
+| C-28 | L-94 | The year-end promotion review does not mention an open transfer, and promoting strands it. |  |  |
+| C-29 | L-96 | «Waiting for the other party» does not name the school. |  |  |
+| C-30 | L-101 | «Mulai sekarang» starts maintenance early with no confirmation. | yes |  |
+| C-31 | L-102 | When the required-question condition cannot be read, the result page gives no decision and no reason. |  | partly fixed |
+| C-32 | L-122 | A result link with a part missing says permission is refused. |  |  |
+| C-33 | L-123 | During an emergency stop a teacher reads the learner’s instructions (near C-16). | yes |  |
+| C-34 | L-128 | Intake errors give row numbers that are off by one, no names, and no way to start again. |  |  |
+| C-35 | L-129 | A learner is offered a staff role, then told it is not your authority. |  |  |
+| C-36 | L-133 | The last administrator’s refusal begins «This request was not filed». |  |  |
+| C-37 | L-141 | «Minta membaca lagi» ticks every lesson in advance. | yes |  |
+| C-38 | L-143 | A draft nobody accepted can still be marked as checked; it is held only at submission. | yes | narrowed by the reviewer’s ruling of 9 Dec; no owner decision found |
+| C-39 | L-144 | A keyboard or screen-reader user cannot reach the held «Ajukan» button. | yes |  |
+| C-40 | L-145 | One English page says both «handed in» and «submitted». | yes | my ledger reconciliation had this as closed; it was wrong |
+| C-41 | L-148 | A staff unit is offered as a class place, then refused with the learner’s sentence. |  |  |
+| C-42 | L-157 | The button says «Lepaskan», the result says «Peran dicabut». | yes |  |
+| C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed |
+
+**Found closed by the reading:** L-75 (withdrawn, the neutral line), L-104, L-107, L-124 (test E2A). **Questions, not defects:** L-09, L-10 (an H1 build record not on main; the answer is not written out).
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), the owner rulings (A04), and the audit findings (A05).
