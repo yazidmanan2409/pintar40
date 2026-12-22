@@ -170,7 +170,35 @@ Ten keys Daisy could not trace, traced by what each is for. Code read, nothing w
 | W-07 | `studio.konten.kode.content_pending_draft` | the two validation marks refuse while an AI draft awaits a decision | not built: only «Ajukan» is held (the E2a test says so) | ~~EXCEPTION PROPOSED~~ UNVERIFIED (C-38, now approved to be built) | C-38 (L-143, one item) |
 | W-08 | `studio.paket.pindah.tujuan_tertutup` | a greyed move-target date says it is not available | suffix not built. On 8 Dec the state could not arise; a third code, `RELEASE_MOVE_TARGET_UNAVAILABLE`, now greys a date and has no cause line on either move screen. Whether a user can reach it is not walked | UNVERIFIED | C-54 |
 
-**The 74-page design check (22 Dec)** is judged finding by finding in [DESIGN-CHECK.md](DESIGN-CHECK.md): 18 breaches of Version 1, 3 already covered, 2 not breaches, 2 new for the owner. It changes no status here.
+**The design check (22 Dec)** is judged finding by finding in [DESIGN-CHECK.md](DESIGN-CHECK.md): 25 breaches of Version 1, 10 already covered, 6 not breaches, 2 new for the owner. Each breach is a correction to be seen on the final version:
+
+| Id | Breach of Version 1 (line · page) | Status |
+|---|---|---|
+| DC-04 | A1 · 34 (EN): The footer names «Lihat per soal»; the link reads «See question by question» | UNVERIFIED |
+| DC-05 | A3 · most pages: Footer links are 22 px high | UNVERIFIED |
+| DC-06 | A3 · 31, 32, 45: Names in tables and unit links are 21 px high | UNVERIFIED |
+| DC-07 | A3 · many pages: Small component controls: the back link (35 to 37 wide), the context chooser (36), Studio text links (24), the «Riwayat» disclosures (20 to 24), «Kirim ke Admin sekolah» (21), «Atur» (32 wide) | UNVERIFIED |
+| DC-08 | A3 · 26, 34, 42, 64: Text links on their own line are 18 to 24 px high («Hasil lengkap …», «Lihat nama murid», «Di PINTAR: … › «Lihat bukti» …», «Ringkasan sekolah · …», «Batal») | UNVERIFIED |
+| DC-09 | A5 · 7, 63 at 390: «Langsung ke isi» leaves the heading under the header | UNVERIFIED |
+| DC-10 | A6 · 7: The card on Akun saya has text of 6.9 to 11.9 px. It is **live text**, sized as a share of the card's width, not a picture | UNVERIFIED |
+| DC-11 | A6 · 43, 44: Lines of 11.2 px (the readiness lines; the grid's column notes) | UNVERIFIED |
+| DC-12 | A12 · 26, 54, 60 (EN): «1 chapters», «1 lessons», «1 minutes», «1 questions» | UNVERIFIED |
+| DC-13 | A8 forced colours · every page with ID/EN; 16, 17, 32, 39: The chosen language, tab, filter or duration cannot be told; finished steps look unfinished | UNVERIFIED |
+| DC-14 | A8 print · 34: Every bar disappears | UNVERIFIED |
+| DC-15 | A8 print · 43: The dots' track and band lines disappear | UNVERIFIED |
+| DC-16 | C2 · 43: The warm colour marks the «Perlu penguatan» band | UNVERIFIED |
+| DC-17 | C4 · 31: The class facts stand above the primary button and quiet links | UNVERIFIED |
+| DC-18 | C6 · 44 (and L-111's heading): Section C's letter is a filled square beside its heading; the others are a ring above | UNVERIFIED |
+| DC-19 | C7 · 52: Studio package rows lead somewhere and have no chevron | UNVERIFIED |
+| DC-28 | A4 · 45, 46: A row reached by keyboard shows only part of its ring; the list cuts the rest | UNVERIFIED |
+| DC-29 | A4 · 52, 53, 55, 57, 59 to 62 at 390: A Studio tab reached by keyboard stays partly outside the strip, cut and faded | UNVERIFIED |
+| DC-31 | A7 · 19: In the Pemetaan Awal, which question of how many is drawn by dots; the words are for a screen reader only | UNVERIFIED |
+| DC-32 | A11 · 31, 32, 52, 64, 74: The «✓» of a status mark is announced | UNVERIFIED |
+| DC-33 | A11 · back links on most pages; 23, 36: The arrows of «← …», «Buka →» and «Apa berikutnya →» are announced | UNVERIFIED |
+| DC-34 | C10 · 16, 17: A step not yet reached is a ring of about 1.6 : 1 on its card | UNVERIFIED |
+| DC-35 | B3 · 17: The card is called «Langkah Anda sekarang» | UNVERIFIED |
+| DC-37 | B9 · 42 as a head of department reads it: The class headcount stands: «5 murid di kelas ini · 5 sudah mengerjakan … · 0 belum mengerjakan» | UNVERIFIED |
+| DC-40 | B14 · 46: The leader’s list of learner names does not say «bukan peringkat» | UNVERIFIED |
 
 ## Professional learning: added rows
 
@@ -275,6 +303,8 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 | C-85 | could block someone | words, code | the browser bubble is gone; the full form and no link remain; helper | UNVERIFIED |
 | C-86 | could block someone | code | Siapkan already asks the database; the class page and waiting card do not ask the same | UNVERIFIED |
 | C-87 | looks wrong | code; words where a form has no line of its own (not checked form by form) | each action must refuse the value itself before the bubble is taken away | ~~EXCEPTION PROPOSED~~ UNVERIFIED |
+
+**C87-2 · keyboard walk, as found** (walk of `b6a7f2a90`, `borang/` on `claude/audit-79-world` at `ecf531826`; Chromium, keyboard only). Of the thirty: 23 bubble rows pass every part; 3 cannot be sent wrong (07, 08, 17); in 4 (03, 13, 27, 29) a text field left empty gets the focus, its label and the message, but is not marked invalid to assistive technology (the browser’s own behaviour). The message follows the browser’s language, not PINTAR’s. No screen reader was run. UNVERIFIED until it is seen on the final version and C87-1 is done.
 
 **C-87 · the forms** (second scan of `src` on main, each form without `noValidate` whose own fields the browser checks; 34 in all). Outside S4, 30:
 - `konfigurasi/page.tsx`:881 (a search box), 1153, 2052; `konfigurasi/sertifikat/page.tsx`:193; `konfigurasi/staf/page.tsx`:152, 216

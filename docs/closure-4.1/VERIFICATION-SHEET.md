@@ -151,7 +151,7 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | E09 | Reading and practice | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 | E10 | Formal assessment and results | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 | E11 | Extra attempt and recovery | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
-| E12 | Teacher reads learner and class evidence | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
+| E12 | Teacher reads learner and class evidence. **Named step:** the recurring-misunderstandings list, on a class whose data makes at least one row appear (no journey has walked its rows) | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 | E13 | Leader reads institutional evidence | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 | E14 | Certificate issue and outside verification | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
 | E15 | Certificate correction, revocation, reissue | walked from the true starting point; state, role, acts, expected, seen | R2 | E4, E5 | UNVERIFIED |
@@ -354,4 +354,4 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | Id | Item | Evidence needed | Run | Status |
 |---|---|---|---|---|
 | C87-1 | C-87, the thirty forms | each form’s action refuses a bad value by itself (Second Eye) | R1 | UNVERIFIED |
-| C87-2 | C-87, the thirty forms | the browser’s message is reachable by keyboard and read aloud (Z-UX) | R2 | UNVERIFIED |
+| C87-2 | C-87, the thirty forms | the browser’s message is reachable by keyboard and read aloud (Z-UX). As found on `b6a7f2a90` (MATRIX, «C87-2»): 23 pass, 3 cannot be sent wrong, 4 not marked invalid; no screen reader run | R2 | UNVERIFIED |
