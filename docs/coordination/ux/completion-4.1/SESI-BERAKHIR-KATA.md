@@ -1,6 +1,6 @@
 # Words: the sign-in is ended from outside during an assessment
 
-Daisy, 22 December 2026, on main `b6a7f2a90`, to `SESSION-ENDED-UNIT-SPEC.md` (Sharon, `4f9a8b5b9`). The owner's rule: «PINTAR must never imply that an answer has been saved when it has not.»
+Daisy, 22 December 2026, on main `b6a7f2a90`, to `SESSION-ENDED-UNIT-SPEC.md` (Sharon). **Words of record for the unit (spec §8, `4790336a0`).** The owner's rule: «PINTAR must never imply that an answer has been saved when it has not.»
 
 Expected words: `alat/sesi-harapan.json`, `alat/sesi-sd-harapan.json`. Key names are a proposal; the words are what is binding. **No «guru» and no «murid»** (participants read it too), no cause, no promise.
 
@@ -19,7 +19,7 @@ Expected words: `alat/sesi-harapan.json`, `alat/sesi-sd-harapan.json`. Key names
 - **Primary school:** only `.izin` needs its own row. The other lines address nobody, so the default is their «kamu» form too.
 - **The counts** are not drawn at 0. English puts the number last, so 1 needs no singular form.
 - **`masuk.sesi_berakhir` is not reused:** «Masuk lagi untuk melanjutkan» reads as a promise, which is not so for an Uji Penguasaan, and it says «komputer» to a learner who is often on a phone.
-- **`.izin`** is the Chief Architect's requirement (permission is needed to continue) worded without «guru». The spec's §2 does not list it: Sharon to place or strike it.
+- **`.izin`** says permission is needed to continue, without «guru». Placed by the spec: Uji Penguasaan only.
 
 ## 2. `sync.offline`, for a network that is really lost
 
@@ -41,10 +41,12 @@ This carries S4's plain words (L-65) early; S4's table now holds this same text 
 - No pronoun, so no primary-school row.
 - **The button that closes the line** (spec `ae39d048f`): «Mengerti» / «Got it», the existing `tur.tip.mengerti`; no new key, no primary-school row. It says the learner has seen the line and nothing about removing: «Tutup» or «Hapus» could be read as removing the answers.
 - **Not «not received» and not «not part of the result»:** an acknowledgement can be lost after the server has stored the answer, so either could be false.
-- **`.beri_tahu`** is the Chief Architect's «tell your teacher», without «guru». I recommend it: no teacher screen says anything was not received, so the learner is the only way it is heard.
+- **`.beri_tahu`** follows the line above (placed by the spec). No teacher screen says anything was not received, so the learner is the only way it is heard.
 - **The clause asked for the panel** (only answers taken with «Simpan jawaban ini» are kept): no separate sentence. It would be false after «Kumpulkan», which holds a choice that was never taken. The `.tak_disimpan` line now names the button and counts only what is not held.
 
-**The home line beside it.** «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.» (`siklus.di.penguasaan_dikumpulkan_arti`, with a «Kamu» row) does **not** read as one truth with the line above: one says nothing is needed, the other that something may be missing. Proposal, not applied: cut the key to «Hasilnya sedang disiapkan.» / «Its result is being prepared.» in both registers. It is true in every case and needs no code.
+## 2b. The home line beside it (agreed; build it)
+
+`siklus.di.penguasaan_dikumpulkan_arti`, default and primary-school rows: «Hasilnya sedang disiapkan.» / «Its result is being prepared.» The second sentence («… tidak perlu melakukan apa pun») goes: beside the line above it was not true that nothing was needed. One test holds the old text: `selftest/arc-c3.test.ts:203`.
 
 ## 3. Other lines of the player that are untrue (reported; nothing changed)
 

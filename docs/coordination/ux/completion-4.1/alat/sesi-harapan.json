@@ -36,6 +36,10 @@
   "pengerjaan.berakhir.beri_tahu": [
    "Beri tahu yang memberikan asesmen ini.",
    "Tell whoever gave you this assessment."
+  ],
+  "siklus.di.penguasaan_dikumpulkan_arti": [
+   "Hasilnya sedang disiapkan.",
+   "Its result is being prepared."
   ]
  }
 }
