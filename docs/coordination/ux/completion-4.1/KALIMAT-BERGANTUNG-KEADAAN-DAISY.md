@@ -28,12 +28,11 @@ Evidence: (1) `boleh_akhiri_penugasan` and `role_capabilities`: `CAN_ASSIGN_LEAR
 | «Keikutsertaan dalam asesmen ini sudah berakhir.» | `mulai.tolak.tidak_terdaftar` | no active enrolment, or no longer in that class |
 | «Asesmen ini sudah ditutup dan tidak dinilai. …» and «… tidak dinilai» in the ending form | `sync.diakhiri_sekolah`, `mengajar.akhiri.konfirmasi` | open sittings are ended unscored; those already past their time are scored as time-outs first |
 | «Sertifikat diterbitkan setelah Anda lulus Uji Penguasaan ini.» | `sertifikat.belum.arti` | a certifying result that is not a pass |
-| «Belum ada asesmen yang berjalan atau selesai di kelas ini, …» | `mengajar.bukti.kosong` | drawn only when the list has neither an open nor a closed assessment |
 | «Laporan dari staf semua sekolah, …» | `lapor.triase.arti_platform` | students are never given the form |
 
 ## C. Depend on a state, read but not settled (UNVERIFIED)
 
-`siklus.habis.isi` («Semua yang disediakan … sudah selesai» when an assessment closed without being taken); `pengerjaan.pulih.belum_tersimpan` (the reply-lost case, as in row 8); `pengerjaan.pulih.guru`; `sync.sesi_ditutup`; `sertifikat.disiapkan.arti` and `.tenang` (whether issuing can stay impossible); `laporan.cakupan.sekolah`; `mengajar.kelas.kepala.tanpa_penugasan`; `studio.kanonik.ditarik`; `lapor.privasi` (who else can read a report); `akun.tinggal.fakta.cadangan` («7 hari» is a setting of the hosting, not of the code).
+`siklus.habis.isi` («Semua yang disediakan … sudah selesai» when an assessment closed without being taken); `pengerjaan.pulih.belum_tersimpan` (the reply-lost case, as in row 8); `pengerjaan.pulih.guru`; `sync.sesi_ditutup`; `sertifikat.disiapkan.arti` and `.tenang` (whether issuing can stay impossible); `laporan.cakupan.sekolah`; `mengajar.kelas.kepala.tanpa_penugasan`; `mengajar.bukti.kosong` (whether its list keeps ended assignments); `studio.kanonik.ditarik`; `lapor.privasi` (who else can read a report); `akun.tinggal.fakta.cadangan` («7 hari» is a setting of the hosting, not of the code).
 
 ## Already recorded, not repeated here
 
