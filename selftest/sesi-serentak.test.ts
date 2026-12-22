@@ -9,8 +9,7 @@
  *   SESI-D01  another signed-in learner, and somebody signed out, are refused the sitting's paper and answers, sending,
  *             handing in and its state
  *
- * NOT COVERED: a send delayed in transit across two changes of session. Only the database could refuse it, and no change
- * to the database is part of this work (a stated limit).
+ * A send held over two changes of session is SESI-C02's and SESI-C03's, below.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -22,6 +21,12 @@ const ARG = ["-X", "-v", "ON_ERROR_STOP=1", "-qAt"];
 
 function sekarang(sql: string): { ok: boolean; out: string } {
   const r = spawnSync("psql", [...ARG, "-c", sql, db()], { encoding: "utf8" });
+  return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.status === 0 ? "" : (r.stderr ?? "")}`.trim() };
+}
+
+/** As «sekarang», errors with their SQLSTATE. */
+function dengan(sql: string): { ok: boolean; out: string } {
+  const r = spawnSync("psql", [...ARG, "-v", "VERBOSITY=verbose", "-c", sql, db()], { encoding: "utf8" });
   return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.status === 0 ? "" : (r.stderr ?? "")}`.trim() };
 }
 
@@ -111,6 +116,57 @@ function hapusSesi(c: Checks, s: string, u: string) {
 const masuk = (u: string, sesi: string) => `select set_config('request.jwt.claims', json_build_object('sub', '${u}', 'role', 'authenticated', 'session_id', '${sesi}')::text, true), `
   + `set_config('request.jwt.claim.sub', '${u}', true); set local role authenticated;`;
 
+/*
+ * What an answer was chosen over, and what the database counts when answers meet (migration 20270203100000).
+ *
+ *   SESI-C02  one sitting per case: a quick second choice arriving first; in order; a send held over two changes of
+ *             session, and its repeat; three tabs with a renumbering; a caller that states nothing; a stamp compared
+ *             exactly and an empty one never matching; a number at or below the counted one; what session_answers returns;
+ *             past the late window; the bound on the list of own stamps
+ *   SESI-C03  sends that meet at the same moment on real connections, and four changes of session in turn with a send
+ *             held at each
+ */
+
+/** Whether this database takes what an answer was chosen over. Without it the calls leave it out, so what is counted is still read. */
+const adaDasar = () => sekarang(`select count(*) from pg_proc where proname = 'record_answer' and 'p_dilihat' = any(proargnames)`).out !== "0";
+
+let urutStempel = 0;
+/** A stamp no other choice of this run has. */
+const stempel = () => `2026-01-01T00:00:00.${String(++urutStempel).padStart(6, "0")}Z`;
+
+type Dasar = { stempel: string; dilihat?: string | null; sendiri?: string[] };
+type Balasan = { ok: boolean; out: string; hasil: string; id: string };
+
+/** The one question every case uses, its sitting, and the calls a page makes about it. */
+function meja(s: string, u: string) {
+  const soal = `(select p.id from public.presented_items p join public.items i on i.id = p.item_id
+    where p.session_id = '${s}' and i.item_type = 'MCQ_SINGLE' order by p.position limit 1)`;
+  const punyaDasar = adaDasar();
+  // without `d` the caller states nothing, as a page loaded before the change does
+  const sql = (sesi: string, seq: number, posisi: number, d?: Dasar, tahan = false, tanda = "") => {
+    const lebih = d && punyaDasar
+      ? `, p_dilihat => ${d.dilihat ? `'${d.dilihat}'` : "null"}, p_sendiri => array[${(d.sendiri ?? []).map((x) => `'${x}'`).join(",")}]::timestamptz[]`
+      : "";
+    return `${tanda}begin; select set_config('t.soal', ${soal}::text, true); ${masuk(u, sesi)}
+      select outcome || ' ' || response_id from public.record_answer(current_setting('t.soal')::uuid, ${seq}, '{"posisi": ${posisi}}'::jsonb,
+        ${d ? `'${d.stempel}'` : "null"}${lebih});${tahan ? " select pg_sleep(2);" : ""} commit;`;
+  };
+  const baca = (r: { ok: boolean; out: string }): Balasan => {
+    const m = /(RECORDED|ACKNOWLEDGED)(\+[a-z_]+)? ([0-9a-f-]{36})/.exec(r.out);
+    return { ok: r.ok, out: r.out, hasil: m ? `${m[1]}${m[2] ?? ""}` : (/PR0\d\d/.exec(r.out)?.[0] ?? r.out.slice(0, 160)), id: m?.[3] ?? "" };
+  };
+  return {
+    sql,
+    baca,
+    kirim: (sesi: string, seq: number, posisi: number, d?: Dasar) => baca(dengan(sql(sesi, seq, posisi, d))),
+    /** The row that counts, as scoring chooses it. */
+    dihitung: () => sekarang(`select r.id from public.responses r where r.presented_item_id = ${soal} and r.is_final order by r.generasi desc, r.client_seq desc limit 1`).out,
+    baris: () => Number(sekarang(`select count(*) from public.responses r where r.presented_item_id = ${soal}`).out),
+    ambil: (sesi: string) => sekarang(`begin; ${masuk(u, sesi)} select public.lanjutkan_di_sini('${s}'); commit;`),
+    soal,
+  };
+}
+
 export const sesiSerentakTests: SelfTest[] = [
   {
     id: "SESI-C01",
@@ -144,7 +200,10 @@ export const sesiSerentakTests: SelfTest[] = [
         c.expect(satu.ok && /RECORDED/.test(satu.out), `the first session's first answer: ${satu.out}`);
 
         // (a) the takeover holds its transaction open with the second session's answer in it
-        const ambil = bersamaan(`/* sesi-c01-a */ begin; ${siapJawab(1, false)} ${masuk(u, sesiB)} select public.lanjutkan_di_sini('${s}'); ${catat(2)}
+        // the second device states the answer it had seen, as the page does: without it the database keeps the send uncounted
+        const terlihat = sekarang(`select r.id from public.responses r where r.presented_item_id = ${soal(1)} and r.is_final`).out;
+        const ambil = bersamaan(`/* sesi-c01-a */ begin; ${siapJawab(1, false)} ${masuk(u, sesiB)} select public.lanjutkan_di_sini('${s}');
+          select outcome from public.record_answer(current_setting('t.soal')::uuid, 2, current_setting('t.jawab')::jsonb, null, 'LIVE', '${terlihat}', array[]::timestamptz[]);
           select pg_sleep(2); commit;`);
         c.expect(await tidur("sesi-c01-a"), "(a) the takeover was never observed holding its transaction");
         const lama = await bersamaan(`begin; ${kirim(sesiA, 1, 3, true)} commit;`);
@@ -164,7 +223,7 @@ export const sesiSerentakTests: SelfTest[] = [
       } finally {
         hapusSesi(c, s, u);
       }
-      return c.verdict("executes on real connections: a takeover beside the superseded session's send (refused SITTING_NOT_CONTROLLER, the takeover's answer final), and two sends of one number (the first stays, the second PR001); not covered: a send delayed in transit across two changes of session");
+      return c.verdict("executes on real connections: a takeover beside the superseded session's send (refused SITTING_NOT_CONTROLLER, the takeover's answer final), and two sends of one number (the first stays, the second PR001)");
     },
   },
   {
@@ -208,6 +267,175 @@ export const sesiSerentakTests: SelfTest[] = [
         for (const p of [punyaA, punyaB]) if (p) hapusSesi(c, p.s, p.u);
       }
       return c.verdict("executes as another signed-in learner and as somebody signed out against a sitting: the paper, the answers and their rows, sending, handing in and how it stands are refused, and nothing changes");
+    },
+  },
+  {
+    id: "SESI-C02",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const dunia = siapkan(c, repoRoot);
+      if (!dunia) return c.verdict("");
+      const dibuat: { s: string; u: string }[] = [];
+      let n = 0;
+      /** A new learner's sitting for one case, on session A; B is the other device. */
+      const kasus = () => {
+        const A = randomUUID(), B = randomUUID();
+        const p = buatSesi(c, `${dunia}-c${++n}`, A);
+        if (!p) return null;
+        dibuat.push(p);
+        return { A, B, s: p.s, u: p.u, m: meja(p.s, p.u) };
+      };
+      try {
+        {   // a quick second choice arrives before the first
+          const k = kasus(); if (!k) return c.verdict("");
+          const t1 = stempel(), t2 = stempel();
+          const dua = k.m.kirim(k.A, 2, 2, { stempel: t2, sendiri: [t1] });
+          const satu = k.m.kirim(k.A, 1, 1, { stempel: t1 });
+          c.expect(dua.hasil === "RECORDED" && k.m.dihitung() === dua.id, `quick second choice first: ${dua.hasil}, counted ${k.m.dihitung()}`);
+          c.expect(satu.hasil === "RECORDED+superseded" && k.m.baris() === 2, `the earlier choice arriving after it is kept, not counted: ${satu.hasil}, ${k.m.baris()} row(s)`);
+        }
+        {   // in order: the second choice made while the first was still on its way
+          const k = kasus(); if (!k) return c.verdict("");
+          const t1 = stempel(), t2 = stempel();
+          const satu = k.m.kirim(k.A, 1, 1, { stempel: t1 });
+          const dua = k.m.kirim(k.A, 2, 2, { stempel: t2, sendiri: [t1] });
+          c.expect(satu.hasil === "RECORDED" && dua.hasil === "RECORDED" && k.m.dihitung() === dua.id, `in order: ${satu.hasil}, ${dua.hasil}, counted ${k.m.dihitung()}`);
+          const ulang = k.m.kirim(k.A, 1, 1, { stempel: t1 });
+          c.expect(ulang.hasil === "ACKNOWLEDGED+superseded" && ulang.id === satu.id && k.m.baris() === 2, `a repeat of the overtaken one is acknowledged once and says it does not count: ${ulang.hasil}`);
+          const lagi = k.m.kirim(k.A, 2, 2, { stempel: t2, sendiri: [t1] });
+          c.expect(lagi.hasil === "ACKNOWLEDGED" && lagi.id === dua.id && k.m.baris() === 2, `a lost acknowledgement: ${lagi.hasil}`);
+        }
+        {   // a send held over two changes of session
+          const k = kasus(); if (!k) return c.verdict("");
+          const t1 = stempel(), tahan = stempel(), tb = stempel();
+          const satu = k.m.kirim(k.A, 1, 1, { stempel: t1 });
+          c.expect(k.m.ambil(k.B).ok, "the second device could not take the sitting over");
+          const b = k.m.kirim(k.B, 2, 2, { stempel: tb, dilihat: satu.id });
+          c.expect(k.m.ambil(k.A).ok, "the first device could not take it back");
+          const lama = k.m.kirim(k.A, 3, 3, { stempel: tahan, dilihat: satu.id });
+          c.expect(b.hasil === "RECORDED" && lama.hasil === "RECORDED+superseded" && k.m.dihitung() === b.id, `the held send counts over the answer chosen since: ${b.hasil}, ${lama.hasil}, counted ${k.m.dihitung()} (expected ${b.id})`);
+          const ulang = k.m.kirim(k.A, 3, 3, { stempel: tahan, dilihat: satu.id });
+          c.expect(ulang.hasil === "ACKNOWLEDGED+superseded" && k.m.baris() === 3 && k.m.dihitung() === b.id, `its repeat: ${ulang.hasil}, ${k.m.baris()} row(s)`);
+        }
+        {   // three tabs of one session: two of them choose over what the third has since replaced
+          const k = kasus(); if (!k) return c.verdict("");
+          const t0 = stempel(), t1 = stempel(), t2 = stempel(), t3 = stempel(), t4 = stempel();
+          const nol = k.m.kirim(k.A, 1, 1, { stempel: t0 });
+          const dua = k.m.kirim(k.A, 2, 2, { stempel: t2, dilihat: nol.id });
+          const satu = k.m.kirim(k.A, 2, 3, { stempel: t1, dilihat: nol.id });
+          c.expect(satu.hasil === "PR001", `the number another tab used is not refused PR001: ${satu.hasil}`);
+          const satuLagi = k.m.kirim(k.A, 3, 3, { stempel: t1, dilihat: nol.id });   // renumbered, chosen over the same
+          const tiga = k.m.kirim(k.A, 4, 4, { stempel: t3, dilihat: nol.id });
+          c.expect(satuLagi.hasil === "RECORDED+superseded" && tiga.hasil === "RECORDED+superseded" && k.m.dihitung() === dua.id,
+            `two tabs that had not seen it: ${satuLagi.hasil}, ${tiga.hasil}, counted ${k.m.dihitung()} (expected ${dua.id})`);
+          const sesudah = k.m.kirim(k.A, 5, 4, { stempel: t4, dilihat: dua.id });
+          c.expect(sesudah.hasil === "RECORDED" && k.m.dihitung() === sesudah.id, `a choice made after reading it counts: ${sesudah.hasil}`);
+        }
+        {   // a caller that states nothing (a page loaded before the change)
+          const k = kasus(); if (!k) return c.verdict("");
+          const satu = k.m.kirim(k.A, 1, 1);
+          c.expect(satu.hasil === "RECORDED" && k.m.dihitung() === satu.id, `its first answer to a question nobody answered: ${satu.hasil}`);
+          const ulang = k.m.kirim(k.A, 1, 1);
+          c.expect(ulang.hasil === "ACKNOWLEDGED" && ulang.id === satu.id, `its own lost acknowledgement: ${ulang.hasil}`);
+          const ganti = k.m.kirim(k.A, 2, 2);
+          c.expect(ganti.hasil === "PR008" && k.m.baris() === 1 && k.m.dihitung() === satu.id, `it replaces no counted answer and nothing is written: ${ganti.hasil}, ${k.m.baris()} row(s)`);
+        }
+        {   // a stamp is compared exactly, and an empty one never matches
+          const k = kasus(); if (!k) return c.verdict("");
+          const nol = k.m.kirim(k.A, 1, 1);
+          const kosong = k.m.kirim(k.A, 2, 2, { stempel: stempel() });
+          c.expect(kosong.hasil === "RECORDED+superseded" && k.m.dihitung() === nol.id, `over an answer with no stamp, saying nothing was seen: ${kosong.hasil}`);
+          const t1 = stempel();
+          const lihat = k.m.kirim(k.A, 3, 3, { stempel: t1, dilihat: nol.id });
+          const hampir = k.m.kirim(k.A, 4, 4, { stempel: stempel(), sendiri: [t1.replace(/\d{6}Z$/, "999999Z")] });
+          c.expect(lihat.hasil === "RECORDED" && hampir.hasil === "RECORDED+superseded", `a stamp one step off: ${lihat.hasil}, ${hampir.hasil}`);
+        }
+        {   // a number at or below the counted answer's, from whatever change of session, is taken
+          const k = kasus(); if (!k) return c.verdict("");
+          const satu = k.m.kirim(k.A, 9, 1, { stempel: stempel() });
+          c.expect(k.m.ambil(k.B).ok, "the take-over failed");
+          const rendah = k.m.kirim(k.B, 2, 2, { stempel: stempel(), dilihat: satu.id });
+          c.expect(rendah.hasil === "PR001" && /9/.test(rendah.out), `a lower number than the counted one: ${rendah.hasil}`);
+          const naik = k.m.kirim(k.B, 10, 2, { stempel: stempel(), dilihat: satu.id });
+          c.expect(naik.hasil === "RECORDED" && k.m.dihitung() === naik.id, `renumbered above it: ${naik.hasil}`);
+          // what the page reads back: the one row that counts, with its id
+          const dibaca = sekarang(`begin; select set_config('t.soal', ${k.m.soal}::text, true); ${masuk(k.u, k.B)}
+            select string_agg(client_seq || ' ' || coalesce((to_jsonb(a) ->> 'response_id'), '-'), ';') from public.session_answers('${k.s}') a where a.presented_item_id = current_setting('t.soal')::uuid; rollback;`);
+          c.expect(dibaca.out.split("\n").pop() === `10 ${naik.id}`, `session_answers returns «${dibaca.out.split("\n").pop()}», expected the counted row alone «10 ${naik.id}»`);
+        }
+        {   // past the late window the words stay the late ones, whatever it was chosen over
+          const k = kasus(); if (!k) return c.verdict("");
+          const satu = k.m.kirim(k.A, 1, 1, { stempel: stempel() });
+          c.expect(sekarang(`begin; set local session_replication_role = replica;
+            update public.assessment_sessions set authoritative_deadline = now() - interval '2 days' where id = '${k.s}'; commit;`).ok, "the deadline could not be moved");
+          const telat = k.m.kirim(k.A, 2, 2, { stempel: stempel() });
+          c.expect(telat.hasil === "RECORDED+retained_unscored" && k.m.dihitung() === satu.id, `past the late window: ${telat.hasil}`);
+        }
+        {   // the list of own stamps is bounded
+          const k = kasus(); if (!k) return c.verdict("");
+          const banyak = k.m.kirim(k.A, 1, 1, { stempel: stempel(), sendiri: Array.from({ length: 51 }, stempel) });
+          c.expect(!banyak.ok && k.m.baris() === 0, `51 stamps are accepted: ${banyak.hasil}`);
+        }
+      } finally {
+        for (const p of dibuat) hapusSesi(c, p.s, p.u);
+      }
+      return c.verdict("executes on a database: an answer counts only over what its sender states it had seen or itself chose; an earlier or held choice is kept uncounted and its repeat acknowledged once; a caller that states nothing replaces no counted answer; a stamp is compared exactly and an empty one never matches; a number at or below the counted one is refused PR001; session_answers returns the counted row alone with its id; past the late window the late reply is kept; the own list is bounded");
+    },
+  },
+  {
+    id: "SESI-C03",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const dunia = siapkan(c, repoRoot);
+      if (!dunia) return c.verdict("");
+      const dibuat: { s: string; u: string }[] = [];
+      try {
+        const A = randomUUID(), B = randomUUID();
+        const p = buatSesi(c, `${dunia}-s1`, A);
+        if (!p) return c.verdict("");
+        dibuat.push(p);
+        const m = meja(p.s, p.u);
+        const nol = m.kirim(A, 1, 1, { stempel: stempel() });
+        // three sends over the same answer at the same moment: the first holds its transaction, the others arrive meanwhile
+        const satu = bersamaan(m.sql(A, 2, 2, { stempel: stempel(), dilihat: nol.id }, true, "/* sesi-c03 */ "));
+        c.expect(await tidur("sesi-c03"), "the first send was never observed holding its transaction");
+        const lain = await Promise.all([
+          bersamaan(m.sql(A, 3, 3, { stempel: stempel(), dilihat: nol.id })),
+          bersamaan(m.sql(A, 4, 4, { stempel: stempel(), dilihat: nol.id })),
+        ]);
+        const pertama = m.baca(await satu);
+        const kemudian = lain.map((r) => m.baca(r).hasil);
+        c.expect(pertama.hasil === "RECORDED" && kemudian.every((h) => h === "RECORDED+superseded") && m.dihitung() === pertama.id,
+          `three at once: ${pertama.hasil}, ${kemudian.join(", ")}, counted ${m.dihitung()} (expected ${pertama.id})`);
+
+        // four changes of session in turn; at each, the device that lost it has a send held, which arrives once it has it back
+        const q = buatSesi(c, `${dunia}-s2`, A);
+        if (!q) return c.verdict("");
+        dibuat.push(q);
+        const k = meja(q.s, q.u);
+        let dihitung = k.kirim(A, 1, 1, { stempel: stempel() });
+        let nomor = 1;
+        const tertahan: Partial<Record<string, { seq: number; d: Dasar }>> = {};
+        for (const [langkah, pindah] of [B, A, B, A, B].entries()) {
+          const dari = pindah === A ? B : A;
+          tertahan[dari] = { seq: (nomor += 2), d: { stempel: stempel(), dilihat: dihitung.id } };
+          c.expect(k.ambil(pindah).ok, `change ${langkah + 1} failed`);
+          const lama = tertahan[pindah];
+          if (lama) {
+            const tiba = k.kirim(pindah, lama.seq, 3, lama.d);
+            c.expect(tiba.hasil === "RECORDED+superseded" && k.dihitung() === dihitung.id, `change ${langkah + 1}: the held send: ${tiba.hasil}, counted ${k.dihitung()} (expected ${dihitung.id})`);
+          }
+          let baru = k.kirim(pindah, (nomor += 1), 1 + (langkah % 4), { stempel: stempel(), dilihat: dihitung.id });
+          if (baru.hasil === "PR001") baru = k.kirim(pindah, (nomor += 10), 1 + (langkah % 4), { stempel: stempel(), dilihat: dihitung.id });
+          c.expect(baru.hasil === "RECORDED" && k.dihitung() === baru.id, `change ${langkah + 1}: a choice made after reading does not count: ${baru.hasil}`);
+          dihitung = baru;
+        }
+      } finally {
+        for (const p of dibuat) hapusSesi(c, p.s, p.u);
+      }
+      return c.verdict("executes on real connections: of three sends over one answer at the same moment only the first counts; through five changes of session, each with a held send, the answer chosen last by a reader stays counted");
     },
   },
 ];

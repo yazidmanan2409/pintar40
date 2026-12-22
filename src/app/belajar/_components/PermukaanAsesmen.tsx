@@ -224,6 +224,7 @@ export default async function PermukaanAsesmen({
     seqs[row.presented_item_id] = Math.max(seqs[row.presented_item_id] ?? 0, row.client_seq);
   }
   const jawaban = await denganDihitung(await supabaseServer(), sesi, prior);
+  for (const [item, t] of Object.entries(jawaban.tertinggi)) seqs[item] = Math.max(seqs[item] ?? 0, t.seq);
   const accepted = jawaban.diterima;
 
   return (
@@ -237,6 +238,7 @@ export default async function PermukaanAsesmen({
           paper={paper}
           accepted={accepted}
           seqs={seqs}
+          dilihat={jawaban.id}
           tidakDihitung={jawaban.tidakDihitung}
           mode={mode}
           memintaSertifikat={session?.mode === "POST_TEST"}

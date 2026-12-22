@@ -10217,12 +10217,22 @@
     {
       "id": "SESI-C01",
       "runner": "static",
-      "proves": "executes on a database: which answer is final when two requests meet, on real connections, selftest/sesi-serentak.test.ts: the superseded session's send beside a takeover is refused and the takeover's answer is final; of two sends of one number the first stays and the second is PR001; not covered: a send delayed in transit across two changes of session"
+      "proves": "executes on a database: which answer is final when two requests meet, on real connections, selftest/sesi-serentak.test.ts: the superseded session's send beside a takeover is refused and the takeover's answer is final; of two sends of one number the first stays and the second is PR001"
     },
     {
       "id": "SESI-D01",
       "runner": "static",
       "proves": "executes on a database: another signed-in learner, and somebody signed out, are refused a sitting's paper, answers, sending, handing in and state, and nothing changes, selftest/sesi-serentak.test.ts"
+    },
+    {
+      "id": "SESI-C02",
+      "runner": "static",
+      "proves": "executes on a database, selftest/sesi-serentak.test.ts: an answer counts only over what its sender had seen or itself chose; a held or earlier choice is kept uncounted; a caller that states nothing replaces no counted answer; session_answers returns the counted row alone"
+    },
+    {
+      "id": "SESI-C03",
+      "runner": "static",
+      "proves": "executes on a database on real connections, selftest/sesi-serentak.test.ts: sends at the same moment over one answer, and five changes of session in turn with a held send at each, leave counted the answer chosen last by a reader"
     },
     {
       "id": "SESI-K01",

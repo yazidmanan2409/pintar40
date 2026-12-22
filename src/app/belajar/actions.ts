@@ -22,10 +22,13 @@ async function db() {
 export async function submitAnswer(
   presentedItemId: string, clientSeq: number, value: LearnerAnswer,
   receiptMode: "LIVE" | "REPLAYED" | "LATE_SYNC" = "LIVE", clientAssertedAt?: string,
+  dasar?: { dilihat: string | null; sendiri: string[] },
 ) {
   try {
-    const r = await engine.answer(await db(), presentedItemId, clientSeq, value, receiptMode, clientAssertedAt);
-    return { ok: true as const, outcome: r.outcome };
+    // this app always says what the choice was made over, «nothing» included
+    const r = await engine.answer(await db(), presentedItemId, clientSeq, value, receiptMode, clientAssertedAt,
+      { dilihat: dasar?.dilihat ?? null, sendiri: dasar?.sendiri ?? [] });
+    return { ok: true as const, outcome: r.outcome, id: r.response_id };
   } catch (e) {
     return { ok: false as const, ...refusal(e) };
   }

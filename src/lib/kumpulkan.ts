@@ -12,8 +12,14 @@
  */
 export type Answer = { posisi: number } | { posisi: number[] };
 
+/**
+ * What a choice was made over, fixed when it is made and carried unchanged through every retry and renumbering: its own
+ * stamp, the id of the counted answer the page showed, and the stamps of the earlier choices made for the question.
+ */
+export type Pilihan = { stempel?: string; dilihat?: string | null; sendiri?: string[] };
+
 /** One answer the learner took and the server has not yet acknowledged. `dasar`: the highest seq PINTAR held for its question when it was taken (absent: none). */
-export type Entry = { presentedItemId: string; clientSeq: number; value: Answer; dasar?: number };
+export type Entry = { presentedItemId: string; clientSeq: number; value: Answer; dasar?: number } & Pilihan;
 
 export function sameAnswer(a: Answer | undefined, b: Answer): boolean {
   if (!a) return false;
@@ -66,8 +72,8 @@ export function masihTerbaru(e: Entry, server: { seq: number; value?: Answer } |
   return tertinggi <= Math.max(e.dasar ?? 0, terkirim) && terkirim < e.clientSeq;
 }
 
-/** A row of `session_answers` (every answer of the sitting, its option as the learner saw it). */
-export type BarisJawaban = { presented_item_id: string; client_seq: number; posisi: unknown };
+/** A row of `session_answers`: the counted answer of a question, its option as the learner saw it, and its id. */
+export type BarisJawaban = { presented_item_id: string; client_seq: number; posisi: unknown; response_id?: string };
 /** The same answer as `responses` marks it, read by the learner themselves: which write it was and whether it is counted. */
 export type BarisDihitung = { presented_item_id: string; client_seq: number; generasi: number; is_final: boolean };
 export type RingkasanJawaban = {
@@ -75,6 +81,8 @@ export type RingkasanJawaban = {
   tertinggi: Record<string, { seq: number; value?: Answer }>;
   /** per question, the answer that is counted: the newest counted row (write, then seq). Only this is shown as saved. */
   diterima: Record<string, Answer>;
+  /** per question, the id of that counted answer: what the next choice is made over */
+  id?: Record<string, string>;
   /** questions with an answer PINTAR stored and does not count (it arrived after time was up) */
   tidakDihitung: string[];
 };
@@ -90,16 +98,21 @@ export function ringkasJawaban(jawaban: BarisJawaban[], dihitung: BarisDihitung[
   const menang: Record<string, BarisDihitung> = {};
   const tidak = new Set<string>();
   for (const b of dihitung ?? []) {
+    // numbering reads every row held, the uncounted included
+    const t = tertinggi[b.presented_item_id];
+    if (!t || b.client_seq > t.seq) tertinggi[b.presented_item_id] = { seq: b.client_seq };
     if (!b.is_final) { tidak.add(b.presented_item_id); continue; }
     const ada = menang[b.presented_item_id];
     if (!ada || b.generasi > ada.generasi || (b.generasi === ada.generasi && b.client_seq > ada.client_seq)) menang[b.presented_item_id] = b;
   }
   const diterima: Record<string, Answer> = {};
+  const id: Record<string, string> = {};
   for (const [item, b] of Object.entries(menang)) {
-    const v = nilai(jawaban.find((j) => j.presented_item_id === item && j.client_seq === b.client_seq)?.posisi);
-    if (v) diterima[item] = v;
+    const j = jawaban.find((x) => x.presented_item_id === item && x.client_seq === b.client_seq);
+    const v = nilai(j?.posisi);
+    if (v) { diterima[item] = v; if (j?.response_id) id[item] = j.response_id; }
   }
-  return { tertinggi, diterima, tidakDihitung: [...tidak] };
+  return { tertinggi, diterima, id, tidakDihitung: [...tidak] };
 }
 
 /**
@@ -109,13 +122,15 @@ export function ringkasJawaban(jawaban: BarisJawaban[], dihitung: BarisDihitung[
  */
 export function diterimaDariBacaan(
   r: RingkasanJawaban, seqHalaman: Record<string, number>, sejak: Record<string, number>, kini: Record<string, number>,
-): { diterima: Record<string, Answer>; seqs: Record<string, number> } {
+): { diterima: Record<string, Answer>; seqs: Record<string, number>; id: Record<string, string> } {
   const diterima: Record<string, Answer> = {};
   const seqs: Record<string, number> = {};
+  const id: Record<string, string> = {};
   for (const [item, t] of Object.entries(r.tertinggi)) {
     if ((kini[item] ?? 0) !== (sejak[item] ?? 0) || t.seq < (seqHalaman[item] ?? 0)) continue;
     seqs[item] = t.seq;
     if (r.diterima[item]) diterima[item] = r.diterima[item];
+    if (r.diterima[item] && r.id?.[item]) id[item] = r.id[item];
   }
-  return { diterima, seqs };
+  return { diterima, seqs, id };
 }

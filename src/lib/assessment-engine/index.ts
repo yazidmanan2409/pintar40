@@ -222,18 +222,21 @@ export async function paper(db: EngineClient, sessionId: string): Promise<PaperE
 }
 
 export async function answersSoFar(db: EngineClient, sessionId: string) {
-  return rows<{ presented_item_id: string; client_seq: number; posisi: unknown; received_at: string }>(
+  return rows<{ presented_item_id: string; client_seq: number; posisi: unknown; received_at: string; response_id: string }>(
     await call(db, "session_answers", { p_session: sessionId }));
 }
 
 export async function answer(
   db: EngineClient, presentedItemId: string, clientSeq: number, value: LearnerAnswer,
   receiptMode: "LIVE" | "REPLAYED" | "LATE_SYNC" = "LIVE", clientAssertedAt?: string,
+  /** what the choice was made over; absent, the database takes the caller to have seen nothing and to say nothing */
+  dasar?: { dilihat: string | null; sendiri: string[] },
 ): Promise<{ response_id: string; outcome: string }> {
   const r = rows<{ response_id: string; outcome: string }>(
     await call(db, "record_answer", {
       p_presented_item: presentedItemId, p_client_seq: clientSeq, p_jawaban: value,
       p_client_asserted_at: clientAssertedAt ?? null, p_receipt_mode: receiptMode,
+      p_dilihat: dasar?.dilihat ?? null, p_sendiri: dasar?.sendiri ?? null,
     }));
   return r[0];
 }

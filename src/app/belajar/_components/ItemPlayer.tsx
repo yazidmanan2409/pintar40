@@ -32,7 +32,7 @@ import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { PaperEntry, AssistanceState, AssistanceLevel } from "@/lib/assessment-engine";
 import { TeksBaris } from "@/components/teks/Teks";
-import { belumDisimpan, diterimaDariBacaan, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type RingkasanJawaban } from "@/lib/kumpulkan";
+import { belumDisimpan, diterimaDariBacaan, masihTerbaru, sameAnswer, soalAwal, type Answer, type Entry, type Pilihan, type RingkasanJawaban } from "@/lib/kumpulkan";
 import { PERISTIWA_BERAKHIR, sesiSudahBerakhir, statusSesi } from "@/lib/sesi-berakhir";
 import { bacaDaftar, bacaTerkirim, catatTerkirim, kunciDiganti, kunciDitolak, tambahDaftar, tulisNilai } from "@/lib/peti";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
@@ -48,6 +48,8 @@ export type ItemPlayerProps = {
   accepted: Record<string, Answer>;
   /** Highest client_seq the server has per presented item. */
   seqs: Record<string, number>;
+  /** per question, the id of the counted answer the page was read with */
+  dilihat?: Record<string, string>;
   /** Lines about this sitting above the player; they leave the screen with it. */
   children?: ReactNode;
   /** Questions with an answer PINTAR stored after time was up, and does not count. */
@@ -77,8 +79,9 @@ export type ItemPlayerProps = {
   tahapBelajar?: Stage;
   actions: {
     submitAnswer: (presentedItemId: string, clientSeq: number, value: Answer,
-                   receiptMode?: "LIVE" | "REPLAYED" | "LATE_SYNC") =>
-      Promise<{ ok: true; outcome: string } | { ok: false; code: string | null; detail: string | null }>;
+                   receiptMode?: "LIVE" | "REPLAYED" | "LATE_SYNC", clientAssertedAt?: string,
+                   dasar?: { dilihat: string | null; sendiri: string[] }) =>
+      Promise<{ ok: true; outcome: string; id?: string } | { ok: false; code: string | null; detail: string | null }>;
     noteView: (presentedItemId: string) => Promise<{ ok: true; dwellSeconds: number | null } | { ok: false }>;
     assistance: (presentedItemId: string) =>
       Promise<{ ok: true; state: AssistanceState } | { ok: false; code: string | null; detail: string | null }>;
@@ -155,6 +158,11 @@ function readEntries(sessionId: string): Entry[] {
   return [...found.values()].sort((a, b) =>
     a.presentedItemId === b.presentedItemId ? a.clientSeq - b.clientSeq
       : a.presentedItemId < b.presentedItemId ? -1 : 1);
+}
+
+/** A stamp for one choice: the time to the millisecond, then three random digits, so no other choice has it. */
+function stempelBaru(): string {
+  return `${new Date().toISOString().slice(0, -1)}${String(Math.floor(Math.random() * 1000)).padStart(3, "0")}Z`;
 }
 
 /** For each number this page issued, the highest seq PINTAR held for the question then (`Entry.dasar`). */
@@ -362,12 +370,26 @@ export default function ItemPlayer(props: ItemPlayerProps) {
 
   // WHAT PINTAR HOLDS NOW, taken onto the page: numbering, what is counted (the only thing shown as saved) and what was
   // stored too late. Only forward (`diterimaDariBacaan`), and a choice not yet saved is never touched
+  // WHAT A CHOICE IS MADE OVER: the counted answer the page shows, and this page's earlier choices for the question
+  // (those still held included). The database counts an answer only over what its sender had seen or chose
+  const idDihitung = useRef<Record<string, string>>({ ...props.dilihat });
+  const stempelSaya = useRef<Record<string, string[]>>({});
+  const pilihan = useCallback((item: string): Pilihan => {
+    const tertahan = readEntries(sessionId).filter((e) => e.presentedItemId === item);
+    const sendiri = [...new Set([...(stempelSaya.current[item] ?? []),
+      ...tertahan.flatMap((e) => [...(e.sendiri ?? []), ...(e.stempel ? [e.stempel] : [])])])].slice(-20);
+    const stempel = stempelBaru();
+    stempelSaya.current[item] = [...sendiri, stempel].slice(-20);
+    return { stempel, dilihat: idDihitung.current[item] ?? null, sendiri };
+  }, [sessionId]);
+
   const ackKe = useRef<Record<string, number>>({});
   const bacaKe = useRef(0);
   const bacaDipakai = useRef(0);
   const samakan = useCallback((r: RingkasanJawaban, sejak: Record<string, number>) => {
-    const { diterima: baru, seqs } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);
+    const { diterima: baru, seqs, id } = diterimaDariBacaan(r, serverSeqs.current, sejak, ackKe.current);
     Object.assign(serverSeqs.current, seqs);
+    Object.assign(idDihitung.current, id);
     const lama = diterima.current;
     setDraft((d) => {
       const sisa = { ...d };
@@ -485,7 +507,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       if (putusRef.current) return "putus";
       let r: Awaited<ReturnType<typeof actions.submitAnswer>>;
       try {
-        r = await actions.submitAnswer(cur.presentedItemId, cur.clientSeq, cur.value, mode);
+        r = await actions.submitAnswer(cur.presentedItemId, cur.clientSeq, cur.value, mode, cur.stempel,
+          { dilihat: cur.dilihat ?? null, sendiri: cur.sendiri ?? [] });
       } catch {
         return takSampai();
       }
@@ -495,6 +518,16 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         ackKe.current[item] = (ackKe.current[item] ?? 0) + 1;
         serverSeqs.current[item] = Math.max(serverSeqs.current[item] ?? 0, cur.clientSeq);
         if (r.outcome === "RECORDED+retained_unscored") { simpanTerlambat(item, cur.value); return "acked"; }
+        // a repeat of an answer stored too late says nothing more
+        if (r.outcome.endsWith("+retained_unscored")) return "acked";
+        // kept and not counted: never shown as saved. Silent where this page itself has chosen again since
+        if (r.outcome.endsWith("+superseded")) {
+          if (Math.max(issued.current[item] ?? 0, outboxMax(item)) > cur.clientSeq) return "acked";
+          gantikan(cur, serverSeqs.current[item]);
+          void selaraskan();
+          return "diganti";
+        }
+        if (r.id) idDihitung.current[item] = r.id;
         // shown as the learner's answer only if nothing newer was taken since
         if (cur.clientSeq >= Math.max(issued.current[item] ?? 0, outboxMax(item))) {
           const v = cur.value;
@@ -540,7 +573,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       return "pending";
     }
     return "pending";
-  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, sessionId, simpanTerlambat]);
+  }, [actions, akhiri, gantikan, milikSendiri, nextSeq, outboxMax, periksaBerakhir, putuskan, selaraskan, sessionId, simpanTerlambat]);
 
   /** Every entry still held, oldest first per item. Stops at the first lost request. */
   const flush = useCallback(async (): Promise<Delivery | "clear"> => {
@@ -589,7 +622,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     const item = entry.presentedItemId;
     const heldForItem = readEntries(sessionId).some((e) => e.presentedItemId === item);
     if (sameAnswer(accepted[item], value) && !heldForItem) return;
-    const e: Entry = { presentedItemId: item, clientSeq: nextSeq(item), value };
+    const e: Entry = { presentedItemId: item, clientSeq: nextSeq(item), value, ...pilihan(item) };
     putEntry(sessionId, e);
     setPending(readEntries(sessionId).length);
     const o = await deliver(e, "LIVE");
@@ -600,7 +633,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     if (o === "putus") return;
     // A1 (A1-R1): and on every send
     if (o !== "offline") void periksaKeadaan();
-  }, [accepted, deliver, nextSeq, periksaKeadaan, sessionId]);
+  }, [accepted, deliver, nextSeq, periksaKeadaan, pilihan, sessionId]);
 
   /*
    * FINISH NEVER OUTRUNS THE LEARNER'S WORK (R1, F-08). A choice still on the
@@ -620,7 +653,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       // asked before anything on screen is taken: nothing of this press is kept if the sitting is not the signed-in person's
       if ((await milikSendiri()) === false) { putuskan("bukan_milik"); return; }
       for (const u of belumDisimpan(paper.map((p) => p.presentedItemId), draft, accepted, readEntries(sessionId))) {
-        putEntry(sessionId, { presentedItemId: u.presentedItemId, clientSeq: nextSeq(u.presentedItemId), value: u.value });
+        putEntry(sessionId, { presentedItemId: u.presentedItemId, clientSeq: nextSeq(u.presentedItemId), value: u.value, ...pilihan(u.presentedItemId) });
       }
       const f = await flush();
       if (f === "putus") return;
@@ -670,7 +703,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     } finally {
       setFinishing(false);
     }
-  }, [accepted, actions, akhiri, draft, finishHref, finishing, flush, memintaSertifikat, milikSendiri, nextSeq, paper, periksaBerakhir, putuskan, router, sessionId]);
+  }, [accepted, actions, akhiri, draft, finishHref, finishing, flush, memintaSertifikat, milikSendiri, nextSeq, paper, periksaBerakhir, pilihan, putuskan, router, sessionId]);
 
   // ---------------------------------------- integrity observations (F-09)
   /*
