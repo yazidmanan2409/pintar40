@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | S3b CI red at d08ea53a2 | **BLOCKER**: a debug write to a machine's path left in S3B-U12 (my miss; my «no BLOCKER» withdrawn); A2B-SP2 500 unexplained, a test-only capture proposed | [S3B-CI-RED-d08ea53a.md](S3B-CI-RED-d08ea53a.md) |
 | 2026-12-21 | S3b delta read @ d08ea53a2 | **No BLOCKER** by reading; page same as f144415c5; condition 2 shown by the builder's press; FINAL needs CI and journeys on this sha | [S3B-DELTA-READ-d08ea53a.md](S3B-DELTA-READ-d08ea53a.md) |
 | 2026-12-21 | S3b delta read @ f144415c5 | Not a PASS or FINAL: key by result **accepted** on the builder's browser measurement (my fresh-key amendment withdrawn); one press owed (refused revoke shows the reason back), then CI and journeys | [S3B-DELTA-READ-f144415c.md](S3B-DELTA-READ-f144415c.md) |
 | 2026-12-21 | S3b delta read @ 007a835b3 | Not a PASS or FINAL: the blocker fix is not in yet; **my key ruling missed the repeated refusal** (amended); add a second-refusal restore check; red-first run still owed | [S3B-DELTA-READ-007a835b.md](S3B-DELTA-READ-007a835b.md) |
