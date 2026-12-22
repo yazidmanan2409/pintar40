@@ -308,13 +308,12 @@
   font-size: var(--type-meta); color: var(--ink-3);
 }
 .pin-row > .pin-pill { grid-column: 2; grid-row: 1 / span 3; }
-/* S3b, C-72: a row-link (BarisTautan) whose text has parts (eyebrow, title, source line, meta lines, status badge, a job's two lines) gives each
-   its own line, on every page: they are never run together, on screen or in the row's accessible name */
+/* S3b, C-72: a row-link (BarisTautan) whose text has parts (eyebrow, title, source line, meta lines, a job's two lines) gives each its own line,
+   and a status badge follows them on the next, on every page: they are never run together, on screen or in the row's accessible name */
 .pin-baris-tautan-isi { padding-block: var(--space-3); }
 .pin-baris-tautan-isi > .pin-eyebrow, .pin-baris-tautan-isi > .pin-title, .pin-baris-tautan-isi > .pin-asal, .pin-baris-tautan-isi > .pin-ml, .pin-baris-tautan-isi > .pin-mm { display: block; }
 .pin-baris-tautan-isi > .pin-title { font-size: var(--type-card); font-weight: var(--weight-strong); line-height: 1.3; }
 .pin-baris-tautan-isi > .pin-rowmeta { display: flex; flex-wrap: wrap; gap: 6px var(--space-3); align-items: center; margin-top: var(--space-1); color: var(--ink-3); }
-.pin-baris-tautan-isi > .pin-pill { display: flex; width: fit-content; margin-top: var(--space-1); }
 /* a row's badge is shown once: only its marked narrow copy (data-salinan-sempit) waits for a narrow screen; any other
    badge in a meta line is the row's only one and always shows (A5 C1, RV-20) */
 .pin-row .pin-rowmeta .pin-pill[data-salinan-sempit] { display: none; }

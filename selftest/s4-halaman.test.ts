@@ -21,13 +21,13 @@ function halaman(root: string, dir = "src"): string[] {
 }
 
 /** the parts a row-link's text is written in: the class of each element a page hands to <BarisTautan> (or to the `isi` it hands over) */
-export function bagianBaris(sumber: string): string[] {
+export function bagianBaris(sumber: string): string[][] {
   const isi = [
     ...[...sumber.matchAll(/<BarisTautan\b[^>]*>([\s\S]*?)<\/BarisTautan>/g)].map((m) => m[1]!),
     ...(/<BarisTautan\b[^>]*>\{isi\}<\/BarisTautan>/.test(sumber) ? [...sumber.matchAll(/const isi = \(\s*<>([\s\S]*?)<\/>\s*\);/g)].map((m) => m[1]!) : []),
   ];
   // the outer elements only: a part's own children (the facts of a meta line) belong to the part
-  return isi.flatMap((x) => {
+  return isi.map((x) => {
     const hasil: string[] = [];
     let dalam = 0;
     for (const m of x.matchAll(/<(\/?)(span|div|p)\b([^>]*?)(\/?)>/g)) {
@@ -52,11 +52,17 @@ export const s4HalamanTests: SelfTest[] = [
       const c = new Checks();
       const css = gaya(repoRoot);
       const bagian = new Map<string, string>();
-      for (const f of halaman(repoRoot)) for (const k of bagianBaris(tanpaKomentar(baca(repoRoot, f)))) if (!bagian.has(k)) bagian.set(k, f);
+      const baris: Array<[string, string[]]> = halaman(repoRoot).flatMap((f) => bagianBaris(tanpaKomentar(baca(repoRoot, f))).map((b): [string, string[]] => [f, b]));
+      for (const [f, b] of baris) for (const k of b) if (!bagian.has(k)) bagian.set(k, f);
       for (const perlu of ["pin-title", "pin-rowmeta", "pin-pill", "pin-asal", "pin-ml", "pin-mm", "pin-eyebrow"]) {
         c.expect(bagian.has(perlu), `the reading of the pages no longer finds the row part ${perlu}, so this test proves nothing about it`);
       }
-      for (const [k, f] of bagian) c.expect(barisSendiri(css, k), `a row part .${k} (${f}) has no line of its own in the shared row link: it runs into the part before it`);
+      // the status badge is the pill's own to draw: it takes its line because what it follows is a line of its own
+      for (const [k, f] of bagian) if (k !== "pin-pill") c.expect(barisSendiri(css, k), `a row part .${k} (${f}) has no line of its own in the shared row link: it runs into the part before it`);
+      for (const [f, b] of baris) {
+        // a row's two badges are the two branches of one choice, so the part before a badge is the last one that is not a badge
+        b.forEach((k, i) => { if (k === "pin-pill") c.expect(barisSendiri(css, b.slice(0, i).reverse().find((x) => x !== "pin-pill") ?? ""), `${f}: a row's status badge follows something that is not on its own line`); });
+      }
       c.expect(!/\[data-baris-susun\]/.test(css), "a row's stacking still waits for a page to ask for it");
       c.expect(!barisSendiri(css.replace(".pin-baris-tautan-isi > .pin-title", ".x > .pin-title"), "pin-title"), "plant not caught: the title's own line removed");
       c.expect(!barisSendiri("[data-x] .pin-baris-tautan-isi > .pin-title { display: block; }", "pin-title"), "plant not caught: stacking only where a page asks");
