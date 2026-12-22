@@ -118,3 +118,8 @@ test("a struck reader does not count", () => {
 test("a matrix with no table of sources", () => {
   assert.deepEqual(jenis(dunia((d) => { d.sumber = null; })), ["source-table"]);
 });
+test("a record listed as no requirement source needs no reader; any other wording is still open", () => {
+  assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["a note.md", "20", "«not a requirement source»", "—"]); })), []);
+  assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["another.md", "20", "~~«not a requirement source»~~ —", "—"]); })), ["source-open"]);
+  assert.deepEqual(jenis(dunia((d) => { d.sumber.push(["another.md", "20", "not read", "—"]); })), ["source-open"]);
+});

@@ -79,6 +79,8 @@ export function periksa({ sheet, record, matrix, sha, reuse }) {
   if (!sumber) tolak("source-table", "sources", "the matrix lists no approved sources");
   for (const r of sumber?.rows ?? []) {
     const k = (n) => r.sel[sumber.head.indexOf(n)];
+    // a record that states no requirement (the Chief Architect, 22 Dec) is listed, and need not be read
+    if (tanpaCoret(k("Read in full by") ?? "").trim() === "«not a requirement source»") continue;
     if (kosong(k("Read in full by")) || kosong(k("Date"))) tolak("source-open", r.sel[0], "not read in full by a named reader on a date");
   }
 

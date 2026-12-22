@@ -937,7 +937,35 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | `docs/completion-4.1/OWNER-RULINGS-4.1.md` | 315 | Pete | 22 Dec | 24 rows, RU-01 to RU-24 |
 | `docs/completion-4.1/ACTIVE-GOVERNANCE.md` | 327 | — | — | in part |
 | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | 181 | — | — | in part |
-| `docs/completion-4.1/batches/` (28 completion pages and notes) | 4021 | — | — | not opened for this matrix |
+| `docs/completion-4.1/batches/A1-COMPLETION.md` | 111 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/A2A-COMPLETION.md` | 239 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/A2B-COMPLETION.md` | 288 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/A3-COMPLETION.md` | 200 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/ANONYMISED-TERMINAL-COMPLETION.md` | 321 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-COMPLETION.md` | 220 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/B0-COMPLETION.md` | 61 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/B1-COMPLETION.md` | 228 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/B2-COMPLETION.md` | 404 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/C1W-COMPLETION.md` | 129 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/C1W-F1-COMPLETION.md` | 148 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/C2W-COMPLETION.md` | 167 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/F1R1B-COMPLETION.md` | 233 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/L1F2-COMPLETION.md` | 289 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/S1-PHONE-DRAWER-COMPLETION.md` | 60 | — | — | completion page; a definition of done |
+| `docs/completion-4.1/batches/A3-PEMULIHAN.md` | 140 | — | — | a design, not a completion page; whether it is read is open |
+| `docs/completion-4.1/batches/C3W-1-DESIGN.md` | 217 | — | — | a design, not a completion page; whether it is read is open |
+| `docs/completion-4.1/batches/A2B-MAINTENANCE-INVENTORY.md` | 53 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/A3-J16-ROOT-CAUSE.md` | 36 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/A3-LAYAR-CHANGE-NOTE.md` | 111 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/A3-S3-S7-S8-D9-NOTE.md` | 85 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/AUTH-SUSPENDED-SIGNIN-CREDENTIAL-PATHS.md` | 38 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/C2W-CANDIDATE-53a31d91.md` | 60 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/C2W-CANDIDATE-6b6f31c5.md` | 50 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/C2W-MERGE-HEAD.md` | 8 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/c3w-1-HANDOFF-2.md` | 50 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/c3w-1-HANDOFF.md` | 71 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/c3w-1-RESUME.md` | 4 | «not a requirement source» | — | a record |
+| `docs/completion-4.1/batches/c3w-1-layar/CATATAN.txt` | — | «not a requirement source» | — | a record |
 | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` | 5105 | — | — | in part; December decisions traced by a helper |
 | `docs/post-4.1/AUDIT-79-AR79-PLAN.md` | 355 | — | — | in part; criteria traced by a helper |
 | `docs/post-4.1/AUDIT-79-LEDGER.md` | 909 | — | — | in part; findings traced by helpers |
