@@ -211,11 +211,11 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-54 | A greyed date in a release move may give no reason. | W-08 | — | omitted, to confirm on screen |
 | C-55 | English says «Educators’» where the retired word was replaced by school or teacher. Two strings. | F15 (2); L-24, which the owner moved to S4 | — | omitted until S4 is seen |
 | C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». | F15 (3) | — | omitted |
-| C-57 | Held until the reviewer has read it (F18 row 1). | F18 | — | held |
-| C-58 | Held until the reviewer has read it (F18 row 2). | F18 | — | held |
-| C-59 | Held until the reviewer has read it (F18 row 3). | F18 | — | held |
+| C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding |
+| C-58 | ~~Held until the reviewer has read it.~~ The revocation confirmation says a new certificate can be issued; for that result it cannot. | F18 row 2 (reviewer’s words) | — | ~~held~~ wording finding |
+| C-59 | ~~Held until the reviewer has read it.~~ A Studio setting for working offline is saved and has no effect. (confirmed by reading) | F18 row 3 (reviewer’s words) | — | ~~held~~ wording finding |
 | C-60 | ~~Held until the reviewer has read it.~~ A line promises reopening with a PIN; not every account can. | F18 row 4 (reviewer’s words) | — | wording finding |
-| C-61 | ~~Held until the reviewer has read it.~~ A line says e-mails are sent; they are attempted after the reply, and an owner with no e-mail gets none. | F18 row 5 (reviewer’s words) | — | wording finding |
+| C-61 | ~~Held until the reviewer has read it.~~ A line says e-mails are sent; they are attempted after the reply, and an owner with no e-mail gets none. And: A line says two e-mails are sent; they are attempted after the reply. (orang.email.ok.aktif, read by the reviewer) | F18 row 5 (reviewer’s words) | — | wording finding |
 | C-62 | ~~Held until the reviewer has read it.~~ The reopening line offers more than the request queue accepts. | F18 row 7 (reviewer’s words) | — | wording finding |
 | C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen |
 | C-64 | No written rule says whether an assignment ended during a sitting uses up an attempt. | reviewer’s item | — | for the owner: no rule |
