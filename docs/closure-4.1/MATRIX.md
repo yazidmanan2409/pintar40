@@ -1135,6 +1135,12 @@ Entered: what a specification promises that no S2b, S3a, S3b, S4 or D2 row state
 | US-09 | No redirect carries text a person typed | `docs/post-4.1/s2a/S2A-STEP0-ANSWERS.md` (branch `ar79/s2a-records`), «Sharon’s rulings» (ii) | PRESENT for Konfigurasi as tests `S2A-K01`, `S2A-K02` (statement in `selftest/manifest.json`; body not read); other areas NOT ESTABLISHED | UNVERIFIED |
 | US-10 | A learner is addressed as a primary-school learner only when every safeguard holds; any doubt or failed read gives «Anda»; only the learner’s own words vary, never a public or official one | `docs/post-4.1/k1/K1-STEP0-MAP.md` §12, §13 (branch `ar79/k1-records`) | PRESENT as tests `K1-T01` to `K1-T03`, `K1-G01`, `K1-G02` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 
+### Decided after the ledger
+
+| Id | Requirement as approved | Source | What main shows | Status |
+|---|---|---|---|---|
+| TL-01 | A run in which no test passed is never green: it says «NOTHING RUN» and fails, targeted or whole, local or CI; a run with justified skips says how many were not run beside its result (T-LOCAL-ZERO) | the Chief Architect, 22 Dec; `docs/post-4.1/AUDIT-79-LEDGER.md:865-869` | Not built: by reading `selftest/run.ts:1838` still answers green with 0 passed and only justified skips. Second Eye builds, the reviewer reviews | FAIL |
+
 ### Two approved designs that were built from (A3 recovery, C3w-1 drafting)
 
 Rows for what they promise and no row above carried. AI drafting is not active (a local stub; every school reads «belum tersedia»): the CD rows bear on the step before any real provider.
