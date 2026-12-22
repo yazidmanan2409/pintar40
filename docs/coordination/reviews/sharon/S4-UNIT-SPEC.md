@@ -80,7 +80,20 @@ The two e-mail forms and the name forms rely on the browser's own bubble for an 
 
 **One open row found on the way (not in the five): L-88b**, the school code «A-1» on `/pendataan`, assigned to S2b (plan of record 14 Dec 19:02Z). The field still carries `pattern` and the form is browser-validated, so «A-1» gets the browser's bubble and never PINTAR's line. I passed S2b's build without seeing this. It breaks an approved row today: **in S4**. Change: that form stops relying on the browser's check and `pendataan.kode.bentuk_salah` is said by the field, value kept (the action already does both). Red: in a browser, send «A-1» from the drawn form; PINTAR's line is announced (old: no request leaves). The typed code travelling back in the address is the ruled «work kept» behaviour (C-1) and is not changed.
 
-**E checked (22 Dec, `audit/79/S4-PART-E-ROUTE-TABLE.md` @ `32c0844ed`): accepted, two walk items open before closure.** Every test id it names is in its file on main `49201880c`, and each walk file I opened exists and mentions its route (the `/aktifkan` walk is J10 L1, which waits for that address in `audit/perjalanan/j10.mjs`). Presence is checked, not a fresh run. Open: (1) the account card on the M1 activation wizard, which the plan of record names and nothing observes (a staff set-up walked to its card; J10's set-up is a learner's, who has no card); (2) the non-staff `/lapor` page seen on screen. The other «not verified» walk cells have a test and need nothing more. The journeys on the frozen head come with the freeze.
+**E checked (22 Dec, `audit/79/S4-PART-E-ROUTE-TABLE.md` @ `32c0844ed`): accepted, two walk items open before closure.** Every test id it names is in its file on main `49201880c`, and each walk file I opened exists and mentions its route (the `/aktifkan` walk is J10 L1, which waits for that address in `audit/perjalanan/j10.mjs`). Presence is checked, not a fresh run. Open: (1) the account card on the M1 activation wizard, which the plan of record names and nothing observes (a staff set-up walked to its card; J10's set-up is a learner's, who has no card); (2) the non-staff `/lapor` page seen on screen. ~~The other «not verified» walk cells have a test and need nothing more.~~ The journeys on the frozen head come with the freeze.
+
+**Acceptance line for E (the Chief Architect, 22 Dec 05:16Z): Z-UX walks these once, on the S4 candidate, before the freeze.** `/aktivasi/orang` is walked under E2.
+
+| Walk | What it must observe |
+|---|---|
+| `/auth/callback` | reached through the real e-mail link; lands signed in where expected; the same link used again gives PINTAR's page, not an error page |
+| `/keluar` | signed out by the control; then a signed-in page asks to sign in, the back button included |
+| `/id/[pintarId]` | a real ID and nobody's show the same page |
+| `/pengembangan/[simpul]` | facilitator, Kepala departemen and Dekan; for the two leaders, no figure or name they may not see |
+| `/lapor` as a learner | the tell-your-teacher line, no form |
+| the M1 wizard's account card | a staff set-up walked to its card (a learner has none) |
+
+None of these needs more than a walk: each route also has its test.
 
 **D, «kelas lain»: no change.** Z-UX walked it on `49201880c`, ID and EN: true for a teacher of two classes and for a teacher who is also Kepala departemen. In the second case `/pimpinan` is refused too and the sentence does not say so. It claims no complete list: a note, not a change.
 
