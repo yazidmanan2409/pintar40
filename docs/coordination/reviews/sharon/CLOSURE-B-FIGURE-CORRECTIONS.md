@@ -30,3 +30,23 @@ It is the latest **finished** sitting of a learner for a chapter assignment, wit
 
 ## Tell the owner before approving
 The school-wide figures read **all years**. Once a school has ever had two tests of one chapter, Kenaikan already stays blank for good, and D1 and D3 would too. That is the honest result of «withhold where comparability is not established». Showing one school year at a time would be a further change and is not proposed here.
+
+## Added after the Chief Architect's questions (same day; code reading)
+
+**One question for the owner:** keep only what is seen **after teaching** (Uji Penguasaan), with quick tests counted on neither side? Recommended: yes.
+
+**Stored figures.** A report is worked out each time it is opened, and a copy is saved then. Saved copies are never recalculated and no screen reads them back; printouts keep the old figures. So the same report opened again can show different numbers. When the meaning of a figure changed before, a **new catalogue version** was issued (MC-7, MC-8, MC-10): do the same for D1 to D3, so a saved copy says which rule made it. Question statistics are worked out when asked. The stored Question Health states are not recalculated by the change, and I found no screen or job that does it.
+
+**The small-group limit (5).** It is used twice, and both counts move with fewer counted answers.
+| Count | Today | After | What the reader sees if it falls under 5 |
+|---|---|---|---|
+| Whole figure (`class_learners`) | learners with at least one wrong answer that carries a code | learners with a finished, counted Mastery Check | the «not enough data» card |
+| Each pattern | learners with that wrong answer | the same, counted answers only | the pattern goes. A teacher reads how many patterns are held back; a leader reads no count |
+
+**Tests, red first.** Four learners hold the wrong choice in a counted result; a fifth holds it only through the case. Today the pattern shows; afterwards it must not. The same fifth answer must not count in the question statistics.
+| Case | The fifth learner |
+|---|---|
+| Changed choice | picks it, changes to the right one, finishes |
+| Late answer | picks it, arriving too late: kept, not counted |
+| Set aside | picks it in a sitting ended «Tidak dihitung» |
+| Before teaching | picks it in the mapping only |
