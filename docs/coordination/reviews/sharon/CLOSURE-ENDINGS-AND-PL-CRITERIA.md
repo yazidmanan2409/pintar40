@@ -33,7 +33,7 @@ So «follow the school rule» would give the unrestricted mechanism the owner ex
 1. The class's facilitator may permit an interrupted participant to continue as often as needed. Today only Admin platform can, so the approved change must give it to the facilitator.
 2. The facilitator may set «Tidak dihitung» **once** per participant per assessment (counted across versions and re-assignments, as attempts are), and never a second time.
 
-Nobody who can return to their sitting is left without a way on. One who cannot or will not finish the second stays «under way»: unscored, no attempt used, no new start. Accept that for 4.1 and say so.
+Nobody who can return to their sitting is left without a way on. ~~One who cannot or will not finish the second stays «under way»: unscored, no attempt used, no new start. Accept that for 4.1 and say so.~~ The owner did not accept this: see section 5.
 
 ## 3 · Figures that still put two test versions together
 | Figure | By reading |
@@ -52,3 +52,33 @@ Nobody who can return to their sitting is left without a way on. One who cannot 
 5. A sitting with no class, or a class with no facilitator, stays Admin platform only: say so.
 
 «Once» per academic period, as attempts are: accepted.
+
+## 5 · The resolution path once «Tidak dihitung» is used up
+The owner's condition: it must not leave an assessment unresolved for ever, with no abuse and no extra attempts.
+
+**The path: the next sitting has a closing date from the start.** When a participant has used the facilitator's «Tidak dihitung» for an assessment, any new sitting of it that would have had no time limit is given a closing date N days after it starts (the earlier of that and the assignment's own). It then ends as any timed sitting does.
+
+| | |
+|---|---|
+| Who may use it | nobody acts; the clock does. So no one gains a power over a colleague's record, and a class without a facilitator is covered |
+| Condition | the one «Tidak dihitung» for this assessment (test line, school, period) is used |
+| Attempt | used, as any ending by time |
+| Score | from the answers saved, as any ending by time |
+| Record | «Selesai» with its result; how it ended (closing date) is kept |
+| The participant reads | **before pressing «Mulai»**: this sitting closes on {date and time}; what is saved by then is scored |
+| Why no extra attempt | the sitting counts; having a closing date, it cannot be set aside; no request for another attempt exists here; only Admin platform can move a time limit, which adds no attempt |
+
+**Held sittings** (an emergency stop, a suspended account) keep their remaining time, as today, and end after release; departure ends them as today. Pausing does not stop the clock.
+
+**Not recommended: the facilitator or Admin platform closing it as finished.** It lets one person record a result on a colleague at a moment of their choosing, a participant with nothing answered gets a zero by someone's decision, it needs a waiting period anyway, and Admin platform has no screen for it.
+
+**Build conditions:** (a) if the participant already has another open sitting of the same assessment when it is set aside, that one gets the closing date too; (b) the closing date is shown before the start, not only after; (c) red first: second sitting ends by time and counts; setting it aside is refused; nothing answered; a later assignment in the same period; the next period starts clean.
+
+**A sitting whose class has no facilitator, before the allowance is used:** the school appoints one (an act that exists), and the same path follows. No second route.
+
+**Rules only the owner or Dr Gladys can give:**
+1. **N.** I propose 7 days. (The 14-day reassessment rule is post-4.1 and is a different thing.)
+2. **Nothing answered:** by default it ends as a time limit does today, a used attempt scored on nothing. Recording «not completed» with no score instead would be a new state.
+
+**Undo procedures, beyond the Chief Architect's line:** a recreated function opens to everyone by default, so each undo restores the grants and reads them back equal to before; the late-answer undo runs only under its release's own conditions (no assessment open, app and database together).
+
