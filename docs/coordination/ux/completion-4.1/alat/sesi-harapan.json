@@ -10,8 +10,8 @@
    "Answers that have not reached PINTAR yet: {n}."
   ],
   "pengerjaan.berakhir.tak_disimpan": [
-   "{m} pilihan jawaban belum disimpan dan tidak tercatat.",
-   "Choices made but not saved, and not recorded: {m}."
+   "{m} pilihan belum disimpan dengan «Simpan jawaban ini», jadi tidak tercatat.",
+   "Choices not saved with «Save this answer», so not recorded: {m}."
   ],
   "pengerjaan.berakhir.masuk": [
    "Masuk lagi di perangkat ini.",
@@ -28,6 +28,14 @@
   "sync.offline": [
    "Tidak tersambung ke internet. Jawaban yang belum sampai ke PINTAR disimpan di perangkat ini. Biarkan halaman ini terbuka; jawaban itu dikirim saat tersambung lagi.",
    "You are offline. Answers that have not reached PINTAR yet are kept on this device. Keep this page open; they are sent once you are back on."
+  ],
+  "pengerjaan.berakhir.belum_dipastikan": [
+   "PINTAR tidak pernah memastikan menerima {n} jawaban dari perangkat ini.",
+   "Answers from this device that PINTAR never confirmed receiving: {n}."
+  ],
+  "pengerjaan.berakhir.beri_tahu": [
+   "Beri tahu yang memberikan asesmen ini.",
+   "Tell whoever gave you this assessment."
   ]
  }
 }
