@@ -264,7 +264,7 @@
 | UX-38 | Tour is modal and blocks the landing | **OPEN** | OP-8 changed only the veil |
 | UX-39 | No success line after release steps | PARTIAL | Only «Terbitkan» has a done word |
 | UX-40 | New result never the next action | **OPEN** | — |
-| UX-41 | «Penguasaan per bagian» shows codes | PARTIAL | Rows labelled; heading unchanged |
+| UX-41 | «Penguasaan per bagian» shows codes | PARTIAL | Rows labelled; heading unchanged *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)* |
 | UX-42 | Ids and enums on screen | CLOSED | CR-85, L4-G01 |
 | UX-43 | «(D-008)» in workbook guidance | **OPEN** | `unggah-kontrak.ts:105` |
 | UX-44 | «Program» field shown | N/D | — |
