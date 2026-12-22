@@ -135,7 +135,7 @@ export default async function DaftarSertifikat() {
               );
               const ke = meta?.tugas ?? tugasDari.get(row.session_id);
               return ke ? (
-                <BarisTautan key={row.id} href={`/belajar/${encodeURIComponent(ke)}/sertifikat`} dataAttr={{ "data-baris-susun": "" }}>{isi}</BarisTautan>
+                <BarisTautan key={row.id} href={`/belajar/${encodeURIComponent(ke)}/sertifikat`}>{isi}</BarisTautan>
               ) : (
                 <div key={row.id} className="pin-row pin-row-diam">{isi}</div>
               );

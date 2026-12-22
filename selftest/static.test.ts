@@ -274,6 +274,7 @@ import { s3bHabisTests } from "./s3b-habis.test";
 import { s3aKepalaTests } from "./s3a-kepala.test";
 import { s3aBlokTests } from "./s3a-blok.test";
 import { s3aPdTests } from "./s3a-pd.test";
+import { s4HalamanTests } from "./s4-halaman.test";
 import { s1AksiTests } from "./s1-aksi.test";
 import { s1NologTests } from "./s1-nolog.test";
 import { l1LogTests } from "./l1-log.test";
@@ -2594,6 +2595,7 @@ export const staticTests: SelfTest[] = [
   // B1 · accountability events: the source, the helper, the database and the one installer
   ...b1Tests,
   ...b2Tests,
+  ...s4HalamanTests,
   ...l1f2BalapanTests,
   ...l1f4BalapanTests,
 ];

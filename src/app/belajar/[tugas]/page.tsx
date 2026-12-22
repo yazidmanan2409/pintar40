@@ -168,7 +168,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           <Bagian id="pin-pelajaran" tingkat={2} judul={s("lesson.title")}>
             <div className="pin-list">
               {lessons.map((l) => (
-                <BarisTautan key={l.lesson_id} href={`/belajar/${encodeURIComponent(tugas)}/pelajaran/${encodeURIComponent(l.lesson_id)}`} dataAttr={{ "data-baris-susun": "" }}>
+                <BarisTautan key={l.lesson_id} href={`/belajar/${encodeURIComponent(tugas)}/pelajaran/${encodeURIComponent(l.lesson_id)}`}>
                   <span className="pin-eyebrow">{l.modul}</span>
                   <span className="pin-title">{l.judul}</span>
                   <span className="pin-rowmeta">

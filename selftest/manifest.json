@@ -10368,6 +10368,11 @@
       "id": "S2B-U06",
       "runner": "static",
       "proves": "AR-79 S2b (spec docs/post-4.1/S2B-SPEC.md row 5 and U06), selftest/s2b-blok.test.ts reads the source of Pendataan, Pimpinan, its branch page, the school summary and the two readiness components: every section is drawn through D1's one section primitive (Bagian), none is a hand-built section with its own aria-labelledby and heading, and none is drawn by the old heading helper; plants: a hand-built section, a hand-built heading and a page with no primitive are each red."
+    },
+    {
+      "id": "S4H-A01",
+      "runner": "static",
+      "proves": "C-72: selftest/s4-halaman.test.ts reads every source page under src that hands parts to the row link (BarisTautan) and the source stylesheets: each part (title, eyebrow, meta line, source line, status badge, the job's two lines) has its own line by the shared rule, for every page, so a row's parts no longer run together on screen or in its accessible name; plants: the title's own line removed and stacking only where a page asks are each red."
     }
   ]
 }
