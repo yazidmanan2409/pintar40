@@ -6,7 +6,16 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 
 **Read: 1027 of 1027.** 781 TRUE, 191 NO CLAIM, 33 IMPRECISE, 14 NOT DRAWN, 3 MISLEADS, 4 BY MESSAGE, 1 RECORDED.
 
-**The other rows, fewer than five words (2,181): not checked.** They are mostly headings, buttons, field labels, names and units. 297 of them carry a status or negation word («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») and can still make a claim; none of the 297, nor of the rest, is to be called checked.
+**The other rows, fewer than five words (2,181).** 1,884 carry no status or negation word (headings, buttons, labels, names, units): **NOT CHECKED**, and nobody reads them for 4.1. The 297 that carry one («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») were then listed (Bob, 22 Dec 22:14Z):
+
+| Of the 297 | Rows |
+|---|---|
+| A person could act on the word: the line that draws it and the condition that chooses it were opened | 110 |
+| Of those: TRUE | 107 |
+| Of those: IMPRECISE | 3 |
+| Of those: MISLEADS | 0 |
+| A heading, column name, option, button or record of a past act: condition not opened, so not called checked | 180 |
+| Drawn nowhere found | 7 |
 
 ## Second pass: the rule opened
 
