@@ -2,7 +2,7 @@
 
 Daisy, 22 December 2026, on main `49201880c`. The owner approved the twelve ledger rows for S4 (22 December) with the rule: «Apply terminology according to the audience and institutional context, not through indiscriminate replacement.» This table is the text of record. It is decided key by key: **do not apply it by search and replace.**
 
-**92 keys and 2 primary-school rows; 1 keys are new (all L-98).**  Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
+**92 keys and 2 primary-school rows; 1 key is new (L-98).**  Expected words: `alat/args-harapan.json`, `alat/args-sd-harapan.json`.
 
 | L-17 | L-18 | L-19 | L-22 | L-24 | L-25 | L-34 | L-49 | L-65 | L-92 | L-93 | L-98 | L-100 | Error page |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
