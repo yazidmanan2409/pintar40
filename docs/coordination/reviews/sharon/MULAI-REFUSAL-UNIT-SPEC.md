@@ -148,3 +148,6 @@ Each case: draw the page, change the state, press the drawn form through the rea
 - Plants: remove the P0001 branch (presses red); ~~name PERSON_SUSPENDED (red): no permitted press reaches it; that it is off the list is checked in review~~ name PERSON_SUSPENDED (the last case turns red); redirect on every P0001 without asking `mayStart` (the content-fault case red).
 
 Manifest and floor updated. Full DB-up suite before freeze. Size S.
+
+## Note for the diff review (06:15Z, before the candidate; read on main `49201880c`)
+The Chief Architect asks whether moving `may_start_assessment` into `src/components/TolakMulai.tsx` weakens `UX1-S2-MELIHAT-01`. By reading main: the guard's «no second opinion» assertion scans one file, `PermukaanAsesmen.tsx`, and `may_start_assessment` is already asked outside it (`penguasaan/page.tsx`, `lib/pengerjaan.ts`), so its reach was always that file. To check on the candidate, with a plant: the component holds no `<form`, `<button` or `mulaiAsesmen`, and whether «Mulai» is drawn is decided by the orientation and the fixed flag only, never by a value from that file. If so, the guard should name the component and assert exactly that, so it cannot later grow a button unseen.
