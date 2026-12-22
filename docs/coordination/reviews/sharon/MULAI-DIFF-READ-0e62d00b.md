@@ -30,3 +30,20 @@ What the tests prove, said plainly: `MULAI-U06` presses without JavaScript and r
 A refusal page reloaded after the teacher reopens still says there is nothing to start: as specified (no «Mulai» after a refused press). LATER, S.
 
 **CI at 06:50Z:** 17 jobs `success`, 3 running (the selftest contract and both journeys).
+
+## FINAL, 22 December, 07:17Z: «Mulai» @ `0e62d00b8201e8056a60fd050f836879f3ac69d5`: PASS, no blocker
+
+Conclusions read from the API at 07:16Z.
+
+- CI run `50989115880`, attempt 1: `success`, 21 of 21 check-runs `success`, verdict at 07:15:20Z. The contract job's log: 1969 passed, 0 failed, 0 skipped; `MULAI-U01` to `U07` and `F01-R04` pass there.
+- Journeys run `50989352153`: `success`.
+- Builder's full local run as stated: 1968 passed, 0 failed, 1 skip that runs in CI only (`F01-R04`), mail variables set.
+- Head unmoved; 0 behind `main` (`49201880c`).
+- 15 files; nothing under `supabase/`, `.github`, `CLAUDE.md`, `.claude`, `.githooks` or `scripts/guard`.
+- Z-UX walk `ee710fc20`: PASS. The suspended person's error page is drawn on `main` too (`d09936533`, `audit/79/tangkapan/49201880/c4m-ditangguhkan/`): not a regression.
+
+Stated limits, LATER: a suspended person's press with JavaScript draws the error page, as on `main` (`MULAI-U06` presses without JavaScript); a refusal page reloaded after the teacher reopens still says there is nothing to start.
+
+NOTE: the PR body still says CI has not concluded and that `main` is being walked. Correct the body only; the head stays.
+
+This FINAL lapses if the head or the base moves.
