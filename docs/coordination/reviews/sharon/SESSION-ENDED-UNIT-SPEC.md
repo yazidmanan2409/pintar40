@@ -124,3 +124,8 @@ A sitting that is handed in or expired but not yet scored still takes a late ans
 
 - **Agreed:** the time-up line (one for online and offline: it says neither sent nor saved, so it is true in both, and while answers are in flight); `sync.offline`; `sync.pending`; the «belum pasti tersimpan» and «tidak bisa dikirim lagi» lines, the second drawn exactly for §9's «too late»; «Beri tahu …».
 - **One change:** `sync.belum_terkirim` must say that the hand-in is not confirmed. As drafted it speaks of answers on the device when there may be none, and not of the hand-in.
+
+## 11. Daisy `9b2a82c9c` and the card walk
+
+- Words of record are now `9b2a82c9c` (`alat/sesi-harapan.json`, `sesi-sd-harapan.json`): §10's change is in, «belum pasti tersimpan» replaces «belum sampai» throughout, and «too late» is `pengerjaan.berakhir.terlambat`, saying both things. Agreed.
+- Z-UX `f7f5f1e78` (class card and shared computer): the heartbeat reloads to sign-in and says nothing; the held answer stays and arrives after sign-in. §1's heartbeat line is now walked, not read.
