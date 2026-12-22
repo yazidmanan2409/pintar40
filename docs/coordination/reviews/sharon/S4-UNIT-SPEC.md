@@ -125,6 +125,13 @@ Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ 88 dif
 | L-92, L-93, L-100 | `/konfigurasi`, `/studio/definisi` | staff, admin | 1, 1, 1 | L-100 is the label only |
 | error page | every failed page | anyone | 1 (`galat.arti`) | — |
 
+**UX-41 answered (owner, 22 Dec, relayed by the Chief Architect 05:57Z), verbatim:** «Dr Gladys has approved the heading “Capaian Pembelajaran”, replacing “Penguasaan per bagian”. Preserve the distinction between Tujuan Pembelajaran in schools and Kompetensi/CPL in higher education. Do not change the underlying educational meaning or calculations. Incorporate the approved heading into S4 and update the relevant wording and journey assertions accordingly.» Governs where the text below differs:
+1. `mengajar.bukti.bagian` and `tindakan.lihat_topik` are **in**. They change with `audit/journey.mjs` 2444 and 2514, `audit/staging/golden-school-laporan.mjs` 359 to 364, and `B5C-BUKTI-K01`.
+2. `metrik.kompetensi.arti`, `laporan.sekolah.semua_cukup` and `…_sebagian` come **out** and stay as they are: PINTAR records no institution type, so no page can choose between the two terms.
+3. **Acceptance:** no calculation, metric id, threshold or query changes. Part G's diff touches words, L-34's line and tests only.
+4. `konfigurasi/page.tsx:1087` stays out, after 4.1.
+The words of record move to Daisy's revised table; its sha closes this part.
+
 **Two things that are not yet in S4, for the Chief Architect:**
 1. ~~**`mengajar.bukti.bagian` and `tindakan.lihat_topik`** change a frozen term (D-068, D-157(a); UX-41 recorded open) and `B5C-BUKTI-K01` asserts it. Built only once the owner confirms that the 22 Dec approval answers UX-41; otherwise both keys and that test stay.~~ **Ruled (the Chief Architect, 22 Dec 05:48Z):** both keys **wait** until the owner brings Dr Gladys's answer. With none by the freeze, they stay and the closure record lists them as open with Dr Gladys; S4 does not wait. `audit/journey.mjs:2444` and `B5C-BUKTI-K01` change only together with them.
 2. **`konfigurasi/page.tsx:1087`** also joins title and subject by hand (Daisy). The ledger row is the learner's page; the approved change is one line. Not in S4 without the owner.
