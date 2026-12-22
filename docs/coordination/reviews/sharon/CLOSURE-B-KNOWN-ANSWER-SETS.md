@@ -19,6 +19,7 @@ Reviewer: Sharon, 22 December 2026. **Design only: nothing here has been run, so
 | The latest completed result is the one in force; a passed learner cannot retake a certifying assessment voluntarily | ACTIVE-GOVERNANCE §5 (81, L-166) |
 | A corrected key writes a new linked result; the original stays; no certificate is valid unless the result in force passes | ADR-0007 §3; ACTIVE-GOVERNANCE §5 (96, 97, 78 K-05) |
 | A learner never sees key, per-question correctness or percentage of a certifying sitting | ACTIVE-GOVERNANCE §5 (74, 91) |
+| A certifying sitting offers no hint and no worked example; its result shows counts only | rulings 55 (D-2), 74, 74a; D2 specification R-h |
 
 **No rounding rule is written anywhere I found.** The sets compare the exact fraction with the mark (2 of 3 is below 67%). If the product rounds first, K02 shows it, and that goes to the owner.
 
@@ -52,9 +53,63 @@ S = single answer, M = multi answer. A question marked * is safety-critical.
 
 ## Checked on every set
 1. The stored result and its policy version.
-2. Learner, teacher, leader and administrator screens show the same outcome, ID and EN (B12); the learner sees no score or per-question result on a certifying set (B16).
+2. Learner, teacher, leader and administrator screens show the same outcome, ID and EN (B12); ~~the learner sees no score or per-question result on a certifying set (B16).~~ on a certifying set the learner sees counts of right and wrong only: no percentage, no per-question mark, no key, no explanation, and no help is offered during it (B16; rulings 74, 74a, 55; corrected 22 December).
 3. A certificate exists only where the outcome is passed and certifying (B04, B05).
 4. A missing or withheld figure is never zero and never a verdict (B13, B14).
 
-## Not yet covered
-Initial mapping and its reading recommendations (B06), authorised extra attempts after exhaustion (B09), professional-learning participants (B10), and response-evidence capture (B15) need their own sets; their rules are still to be gathered.
+## Added 22 December: the boundary, mapping, attempts, professional learning, recorded evidence
+
+The stored score keeps four decimals and is compared with ≥ (the Chief Architect's reading; no rounding up). With equal weights, four decimals cannot turn a failed paper into a passed one below 200 questions.
+
+### The boundary as printed
+| Set | Case | Expected |
+|---|---|---|
+| K23 | K02 (2 of 3, mark 67), on every screen that prints the score or the mark: learner (non-certifying), teacher, extra-attempt queue, leader, export and print | no figure reads equal to or above the mark beside a «not passed» or «not reached» word |
+
+**By code reading, not walked:** the shared percentage format rounds to a whole percent, so this case reads «67%» beside a 67% target on the non-certifying result page and in the extra-attempt queue. The class reports already have a format that shows a decimal near a line (`persenJujur`); it is the one to reuse.
+
+### Initial mapping (B06)
+| Set | Case | Expected |
+|---|---|---|
+| M01 | any Pemetaan Awal, all wrong included | no pass or fail, no safety lock-out, no explanation |
+| M02 | parts answered 0 of 2; 1 of 2; 3 of 4; 4 of 5 | read it first («wajib»); suggested; suggested; strong |
+| M03 | a safety question missed in a part otherwise right | that part comes first, as to be read |
+| M04 | Uji Penguasaan after mapping | no question, and no parallel form of one, that the mapping showed (INV-24) |
+| M05 | mapping and Uji both finished; only one finished | growth is the difference of the two, the learner's own only; with one, no growth is drawn |
+
+M01, M04, M05: `docs/rebuild/07`. M02 and M03: Dr Gladys's learning-cycle specification (under 50 read, under 80 suggested). Its code is historical: if the product uses other steps, that is a question for the owner, not yet a finding.
+
+### Attempts (B09)
+| Set | Case | Expected |
+|---|---|---|
+| A01 | limit 2, two failed | a third is refused |
+| A02 | one failed on version 1, one on version 2 | a third is refused (limits count across versions, ruling 46) |
+| A03 | one extra attempt asked and approved by the second approver | exactly one more; the asker cannot approve their own (O41-16) |
+| A04 | passed with an attempt left | no voluntary retake, at the database and on screen (L-166) |
+| A05 | teacher ends a sitting «Dinilai»; «Tidak dihitung» | the first uses an attempt, the second none (A1) |
+| A06 | the sitting recovered on another device | no attempt used, no time added |
+| A07 | time runs out | scored from what was answered; the attempt is used |
+| A08 | the assignment ended or withdrawn during a sitting | **no written rule found** on whether it uses an attempt: record what happens and ask |
+
+### Professional learning (B10)
+| Set | Case | Expected |
+|---|---|---|
+| P01 | K01, K02, K08 sat by a participant | the same scores and outcomes |
+| P02 | a passed certifying sitting | a valid certificate, counted in no school credential figure |
+| P03 | every school, class and leader figure, before and after | unchanged by the participant's sitting, result and certificate |
+| P04 | retake today | the same limit rules; no screen speaks of the 14-day interval, which is not built |
+| P05 | a sitting ended by time, never handed in | no screen or record says «handed in» |
+| P06 | who can end it or grant another attempt | only as the database allows (the platform); no school staff; any dead end is named |
+
+### Recorded evidence (B15, B11)
+| Set | Case | Expected |
+|---|---|---|
+| E01 | one answered sitting | each answer stored with person, school, sitting, question as shown, assessment version, release, engine and policy versions, channel, class, server time and how it was received (`docs/rebuild/06`) |
+| E02 | an answer changed | a new record; the earlier one unaltered |
+| E03 | K15 and K16 | the late answer is kept and marked as not counted |
+| E04 | hints and hesitation on a non-certifying sitting | recorded; the score equals the same answers unaided |
+| E05 | the learner moves class afterwards | the record keeps the class of the time |
+| E06 | a synthetic school | its evidence is marked synthetic and reaches no official figure |
+
+## ~~Not yet covered~~
+~~Initial mapping and its reading recommendations (B06), authorised extra attempts after exhaustion (B09), professional-learning participants (B10), and response-evidence capture (B15) need their own sets; their rules are still to be gathered.~~ Added above.
