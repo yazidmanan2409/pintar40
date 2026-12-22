@@ -22,3 +22,5 @@ Table @ `9f6805e3833cdaa46ba155c147f4da9fa86e3cea` (one file added) and the D1 r
 - The other rows are words.
 
 **Later heads (05:26Z): confidentiality PASS** on the table @ `d0d520e0c6d17105c534bd7196a5a5d6c4081208` (four rows and the count changed) and the D1 draft @ `3b87c3e4e5367a4d8461db8d5344d4046928ff7d` (one sentence added).
+
+**Table @ `c1baf8f0601253c169af4dc0691cfb06c63d0ebb` (05:32Z): confidentiality PASS.** Status labels only: 13 rows «S4», 5 «EXCEPTION», matching the ruling as relayed.
