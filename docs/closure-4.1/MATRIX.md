@@ -13,7 +13,7 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 
 | # | Requirement as approved | Authority | In spec | Built (code read) | Evidence | Status | Finding |
 |---|---|---|---|---|---|---|---|
-| S2b-01 | Empty sections on Pimpinan and the school summary shrink to the heading and one line; no figure, threshold or withheld reason moves (R-3) | AR-79 plan §0a R-3; PoR 9 Dec 22:20Z (S2b); 17 Dec 02:50Z «R-3 is in S2b» | No | Two readings, to be decided on Z-UX’s screens: not built (this record, code read); mostly met on `/pimpinan` (Sharon: the class section keeps its method line with no classes; school summary not checked) | the «figures do not move» comparison was planned for the S2b walk; no recorded result found; the build passed without it | UNVERIFIED | **omitted** (to confirm on screens); evidence missing for «figures do not move» |
+| S2b-01 | Empty sections on Pimpinan and the school summary shrink to the heading and one line; no figure, threshold or withheld reason moves (R-3) | AR-79 plan §0a R-3; PoR 9 Dec 22:20Z (S2b); 17 Dec 02:50Z «R-3 is in S2b» | No | ~~Two readings, to be decided on Z-UX’s screens: not built (this record, code read); mostly met on `/pimpinan` (Sharon: the class section keeps its method line with no classes; school summary not checked)~~ **Seen** (Z-UX): on the head of department’s Pimpinan page an empty section is its heading and one line, under the page’s opening paragraph; the withheld school summary shows the phrase without a reason in most sections | ~~the «figures do not move» comparison was planned for the S2b walk; no recorded result found; the build passed without it~~ the before-and-after comparison was NOT RUN and the S2b PASS did not include it (Z-UX): to be done on the final version against S2b’s base | UNVERIFIED | ~~**omitted** (to confirm on screens); evidence missing for «figures do not move»~~ R-3 seen built on Pimpinan; evidence missing for «figures do not move» |
 | S2b-02 | The method sentences move into a «Cara membaca» disclosure | Daisy’s design reflection R-3 | No | No | — | NOT APPLICABLE | superseded by later approved texts: AR-79 plan §2, AR-G («the non-empty ones keep their method text») and Design Rules v1, block 04 «Never» item 9 (only an empty section’s method text goes). Ruled by the Chief Architect, 22 Dec |
 | S2b-03 | A basis under each shown figure: instrument, how many, when counted | Design Rules v1 block 04 (owner, 17 Dec); FR §4.3 S2b (F5) | No | In part: source and count told on the figures, not when | design table T1 | UNVERIFIED | **omitted** |
 | S2b-04 | The phrase «Belum dapat disimpulkan.» for insufficient evidence on these pages | Owner 17 Dec 07:00Z, 07:06Z | Yes (rows 2, 3) | Yes for withheld rows and blocks | S2B-U02, U04 | UNVERIFIED | — |
@@ -26,7 +26,7 @@ Spec: `docs/post-4.1/S2B-SPEC.md` at `1cc37ec03` (branch `claude/s2b-spec`), wri
 | S2b-11 | «Kesiapan bukti» neutral, its note once | FR R6; PoR 17 Dec 07:09Z | Yes (7) | Yes | S2B-U07 | UNVERIFIED | — |
 | S2b-12 | A wrong class id gives one answer | Design Rules build note | Yes (9) | Yes | S2B-J01 | UNVERIFIED | — |
 | S2b-13 | The permission catalogue and the governing rules made consistent: a documented precedence rule, with tests | Owner 17 Dec 07:52Z; PoR 08:17Z | Behaviour only; reconciling the catalogue put after 4.1 | Behaviour yes | S2B-U05, U09; **no document stating the rule found** | UNVERIFIED | narrowed: the written rule |
-| S2b-14 | A refusal on the key report keeps what the person typed, said where the form is | AR-F authority; PoR 14 Dec 18:54Z (a page a later unit rewrites converts there) | No | No: the note is lost on a refusal (`laporan-kunci-aksi.ts`, both Pimpinan and Mengajar) | none; not in S4's list | UNVERIFIED | **omitted** |
+| S2b-14 | A refusal on the key report keeps what the person typed, said where the form is | AR-F authority; PoR 14 Dec 18:54Z (a page a later unit rewrites converts there) | No | No: the note is lost on a refusal (`laporan-kunci-aksi.ts`, both Pimpinan and Mengajar) | none; not in S4's list ; seen: `audit/79/tangkapan/b6a7f2a9/matriks/` (`claude/audit-79-world` at `9ca0b2821`) | ~~UNVERIFIED~~ FAIL (seen on main `b6a7f2a9`) | **omitted** |
 | S2b-15 | The same, for «Catat keputusan», the school code field and `/aktivasi/orang` | as S2b-14; L-88b | No | No | walked by Z-UX | UNVERIFIED | moved to S4 (Chief Architect 22 Dec 05:07Z; L-88b owner 22 Dec) |
 | S2b-16 | A refused same-name choice and «Nama ini benar» say so | as S2b-14 | No | No: the answer is not read; the code relies on the list showing what is true | none | UNVERIFIED | **narrowed**, no decision by the owner or coordinator found. Also a finding of Sharon’s review: one item, not two |
 | S2b-17 | A decision refusal says the same thing whatever the cause, held by a test, and walked for another school's decision | Sharon F3, binding (PoR 17 Dec 02:50Z, 04:25Z) | No | Yes by reading (`pimpinan/actions.ts`, one answer) | **the named test and walk not found** | UNVERIFIED | evidence missing |
@@ -65,8 +65,8 @@ Spec: `docs/post-4.1/S3A-SPEC.md` at `865b5eba3`, written by Pete. Tests: `selft
 | S3a-02 | One primary action and quiet links; «Langkah berikutnya» is not a button label | FR R1 | Yes (2) | Yes | S3A-U03, walk | UNVERIFIED | — |
 | S3a-03 | Participation drawn as block 02: one dot per learner, a bar above 12 on a phone | FR R1, §4.3 S3a (F7); block 02 | As «a sentence and at most one bar» | Sentence and one bar | S3A-U02 | ~~EXCEPTION PROPOSED (design table T2)~~ EXCEPTION ACCEPTED (owner, 22 Dec; C-09) | ~~**narrowed**, no owner decision found~~ narrowed; accepted by the owner, 22 Dec |
 | S3a-04 | A basis under each shown figure: instrument, how many, when counted | Block 04; FR §4.3 S3a (F5) | Block named as governing; no row | In part: not «when» | design table T1 | UNVERIFIED | **omitted** |
-| S3a-05 | «Belum dapat disimpulkan.» for insufficient evidence on every teacher surface, the class report included | Owner 17 Dec 07:06Z; PoR 07:09Z (report keys in D2, the intro and tour in S3a) | The intro and the tour only (7) | No: the withheld figure card and the held class report use older wording | Z-UX saw it on `/edukator/ringkasan` | UNVERIFIED | **omitted** (table T3) |
-| S3a-06 | A refusal on a teacher's form keeps what was typed, said where the form is | AR-F authority; PoR 14 Dec 18:54Z (a page a later unit rewrites converts there) | UbahJadwal only (L-120) | UbahJadwal only: its test is F1’s (`selftest/f1-bentuk.test.ts`). No: ending an assignment or a sitting, and the other roster acts with a typed reason, lose the reason on a refusal | none for those acts; not in S4’s list | UNVERIFIED | **omitted** |
+| S3a-05 | «Belum dapat disimpulkan.» for insufficient evidence on every teacher surface, the class report included | Owner 17 Dec 07:06Z; PoR 07:09Z (report keys in D2, the intro and tour in S3a) | The intro and the tour only (7) | No: the withheld figure card and the held class report use older wording | Z-UX saw it on `/edukator/ringkasan` ; seen: `audit/79/tangkapan/b6a7f2a9/matriks/` (`claude/audit-79-world` at `9ca0b2821`) | ~~UNVERIFIED~~ FAIL (seen on main `b6a7f2a9`) | **omitted** (table T3) |
+| S3a-06 | A refusal on a teacher's form keeps what was typed, said where the form is | AR-F authority; PoR 14 Dec 18:54Z (a page a later unit rewrites converts there) | UbahJadwal only (L-120) | UbahJadwal only: its test is F1’s (`selftest/f1-bentuk.test.ts`). No: ending an assignment or a sitting, and the other roster acts with a typed reason, lose the reason on a refusal | none for those acts; not in S4’s list ; seen: `audit/79/tangkapan/b6a7f2a9/matriks/` (`claude/audit-79-world` at `9ca0b2821`) | ~~UNVERIFIED~~ FAIL (seen on main `b6a7f2a9`) | **omitted** |
 | S3a-06b | L-120: «Ubah jadwal»’s required reason is answered by PINTAR’s own line; S3a closes it after rewriting the page, tied to a before-and-after case | PoR (S3a: L-120); ledger L-120 | — | The form was converted in F1 | `selftest/f1-bentuk.test.ts`; **S3a neither names nor closes it** | UNVERIFIED | to verify on the final version |
 | S3a-07 | The scheduling rules captured before the rewrite and unchanged after | PoR (S3a scheduling) | Yes (6) | Yes | S3A-U07, walk C6 | UNVERIFIED | — |
 | S3a-08 | The lowest band reads at 3 : 1 on every drawing | FR R9 | Yes (4) | Yes | S3A-U08 | UNVERIFIED | — |
@@ -83,13 +83,13 @@ Spec: `docs/post-4.1/S3B-SPEC.md` at `9c52a1840`, written by Pete. Tests: `selft
 
 | # | Requirement as approved | Authority | In spec | Built (code read) | Evidence | Status | Finding |
 |---|---|---|---|---|---|---|---|
-| S3b-01 | The «Belum lulus» result has no amber box | Owner 17 Dec 07:20Z («the amber box goes»); the live cases shown to the owner; the warm colour means only «di bawah target» | No | **No**: the box is still drawn in the warm colour (`HasilBersertifikasi.tsx` 78; `belajar/[tugas]/hasil/page.tsx` 266) | none | UNVERIFIED | **omitted** |
+| S3b-01 | The «Belum lulus» result has no amber box | Owner 17 Dec 07:20Z («the amber box goes»); the live cases shown to the owner; the warm colour means only «di bawah target» | No | **No**: the box is still drawn in the warm colour (`HasilBersertifikasi.tsx` 78; `belajar/[tugas]/hasil/page.tsx` 266) | none ; seen: `audit/79/tangkapan/b6a7f2a9/matriks/` (`claude/audit-79-world` at `9ca0b2821`) | ~~UNVERIFIED~~ FAIL (seen on main `b6a7f2a9`) | **omitted** |
 | S3b-02 | Each pass condition carries its state in words, never a tick or colour alone | Owner 17 Dec 07:20Z; block 05 | Yes (1) | Yes | S3B-U01, U03; walk `381459fb` | UNVERIFIED | — |
 | S3b-03 | The two conditions drawn the same way wherever a learner's result is explained | FR §4.3 S3b (F8); block 05 | Learner pages | Learner pages; teacher pages say it in words | S3B-U01 | UNVERIFIED | narrowed: teacher pages (design table: complies by words) |
 | S3b-04 | Order: result, how many unmet, conditions, count sentence, what to do | Block 05 (owner, 17 Dec) | Partly (1) | On a certifying result the counts follow what to read again (ruling 74b) | design table T6 | ~~EXCEPTION PROPOSED~~ UNVERIFIED | narrowed; not accepted by the owner, 22 Dec: correct in 4.1 (C-12) |
 | S3b-05 | The learner's result reads as one total: the sentence and at most one bar, no boxes | Owner 17 Dec 07:55Z (3) | Yes (2) | Yes | S3B-U04 | UNVERIFIED | — |
 | S3b-06 | Primary-school learners read «kamu»; «Anda» stays where ruled | K1 decision; FR R3 | Yes (3, 4) | Yes | S3B-U08, walk | UNVERIFIED | — |
-| S3b-07 | On the certificate page the confirmed line comes first, one fact per line (O-1) | AR-79 plan AR-G, carried from AR-A | Yes (8) | **No**: one fact per line, but «confirmed» is drawn after the two figures (`sertifikat/page.tsx` 253 to 305) | no test names O-1 | UNVERIFIED | **omitted** in the build |
+| S3b-07 | On the certificate page the confirmed line comes first, one fact per line (O-1) | AR-79 plan AR-G, carried from AR-A | Yes (8) | **No**: one fact per line, but «confirmed» is drawn after the two figures (`sertifikat/page.tsx` 253 to 305) | no test names O-1 ; seen: `audit/79/tangkapan/b6a7f2a9/matriks/` (`claude/audit-79-world` at `9ca0b2821`) | ~~UNVERIFIED~~ FAIL (seen on main `b6a7f2a9`) | **omitted** in the build |
 | S3b-08 | Each row of the learner's certificate list shows its number (O-2) | AR-79 plan AR-G | Put «LATER» by Sharon | No | — | ~~EXCEPTION PROPOSED~~ EXCEPTION ACCEPTED (owner, 22 Dec; C-11) | **deferred** on a reviewer's ruling, no owner decision found; the reviewer supports an exception (reported by the Chief Architect) |
 | S3b-09 | O-3, the unlabelled new number, left unless O-2 is taken | AR-79 plan | Yes (8) | Yes | — | NOT APPLICABLE | — |
 | S3b-10 | The two certificate forms on the shared form wrapper, a refusal keeping the typed reason | PoR (certificate forms moved to S3b); AR-F | Yes (9) | Yes | S3B-U07, re-walk `d08ea53a` | UNVERIFIED | — |
@@ -182,16 +182,16 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 
 | Id | What a person misses today | Rows | Design table | Kind | Owner, 22 Dec (as relayed) |
 |---|---|---|---|---|---|
-| C-01 | A learner who did not pass still sees the result in a warning-coloured box. | S3b-01 | T8 | omitted | correct in 4.1 |
-| C-02 | A head of department early in the year reads the method text of empty sections before reaching any fact. | S2b-01 | — | omitted | correct in 4.1 where the screen confirms it |
+| C-01 | A learner who did not pass still sees the result in a warning-coloured box. **Seen** (Z-UX): on /hasil in both languages and widths, and on /lanjut with no try left; none on /lanjut with a try left. | S3b-01 | T8 | omitted | correct in 4.1 |
+| C-02 | A head of department early in the year reads the method text of empty sections before reaching any fact. **The walk does not confirm it on Pimpinan** (heading and one line seen). | S2b-01 | — | omitted | correct in 4.1 where the screen confirms it |
 | C-03 | On most pages with figures, the reader cannot tell when a figure was counted. | S2b-03, S3a-04 | T1 | omitted | correct in 4.1 |
-| C-04 | A teacher reads two other sentences for «not enough evidence», not the approved one. | S3a-05, D2-04 | T3 | omitted | correct in 4.1 |
-| C-05 | When an action is refused, the person has to type the reason or note again. | S2b-14, S3a-06 | — | omitted | correct in 4.1 |
+| C-04 | A teacher reads two other sentences for «not enough evidence», not the approved one. **Seen** (Z-UX): the page explains one phrase and the teacher’s cards use others. | S3a-05, D2-04 | T3 | omitted | correct in 4.1 |
+| C-05 | When an action is refused, the person has to type the reason or note again. **Seen** (Z-UX): ending an assignment or a sitting says why and empties the reason box; a refused key report lands on the home page, the note is gone and nothing says it was not sent. | S2b-14, S3a-06 | — | omitted | correct in 4.1 |
 | C-06 | An administrator whose same-name choice or «Nama ini benar» is refused is told nothing. | S2b-16 | — | narrowed | correct in 4.1 |
 | C-07 | Nothing on screen: the rule that governs what a leader may see is not written down. Writing it closes this; no owner decision. | S2b-13 | — | document | not named in the answer |
 | C-08 | Nothing on screen: the test that should hold a refused decision to one wording was never built (the reviewer confirms). | S2b-17 | — | evidence missing | not named in the answer |
 | C-09 | A teacher sees one bar, not one dot per learner. | S3a-03 | T2 | exception proposed | exception accepted |
-| C-10 | On a recalculated certificate the learner reads two figures before being told it is still valid. | S3b-07 | — | omitted in the build | correct in 4.1 |
+| C-10 | On a recalculated certificate the learner reads two figures before being told it is still valid. **Seen** (Z-UX capture, read by Pete): two result figures come before «Sertifikat ini berlaku». | S3b-07 | — | omitted in the build | correct in 4.1 |
 | C-11 | Two certificates of one chapter differ only by their label in the learner's list. | S3b-08 | — | deferred, needs the owner | exception accepted |
 | C-12 | On a certificate test the score count comes after «what to read again». | S3b-04 | T6 | exception proposed | correct in 4.1 (the exception was not accepted) |
 | C-13 | A teacher reads the pass conditions in a sentence, not as the two rows. | S3b-03 | — | narrowed | correct in 4.1 |
@@ -199,7 +199,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-15 | Two Studio lists have no arrow showing a row can be opened. | S4-01 | T4 | omitted | correct in 4.1 |
 | C-16 | During an emergency stop, a person with no assessment under way reads lines about one. | S4-09 | — | exception proposed | correct in 4.1 (the exception was not accepted) |
 | C-17 | Nothing known: the professional-learning record was not checked for heads of department or Dekan. | S3a-11 | — | evidence missing | not named in the answer |
-| C-18 | A teacher can read «1 of 0 students have sat». Seen on `/edukator/ringkasan`, by the class’s own teacher, class 8R in the local synthetic world, Indonesian and English, main `b6a7f2a9`. | — (found on screen) | T7 | a fault | first establish whether the calculation is wrong, before correcting the presentation |
+| C-18 | A teacher can read «1 of 0 students have sat». Seen on `/edukator/ringkasan`, by the class’s own teacher, class 8R in the local synthetic world, Indonesian and English, main `b6a7f2a9`. Walk note: the one learner who sat in 8R is no longer a member of the class, so the two numbers count different populations (Z-UX, database read). | — (found on screen) | T7 | a fault | first establish whether the calculation is wrong, before correcting the presentation |
 | C-19 | Possibly a paragraph of explanation before the teacher's evidence (to judge on screen). | — | T5 | to judge | correct in 4.1 where the screen confirms it |
 | C-20 | A refused school-transfer request loses the typed reason. | S2a-01 | — | narrowed | correct in 4.1 |
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed | correct in 4.1 |
@@ -212,7 +212,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-55 | English says «Educators’» where the retired word was replaced by school or teacher. Two strings. | F15 (2); L-24, which the owner moved to S4 | — | omitted until S4 is seen | correct in 4.1 |
 | C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». | F15 (3) | — | omitted | correct in 4.1 |
 | C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding | own unit, approved (professional learning, with PL-01): «preserve historical evidence and existing assessment governance» |
-| C-58 | ~~Held until the reviewer has read it.~~ The revocation confirmation says a new certificate can be issued; for that result it cannot. | F18 row 2 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
+| C-58 | ~~Held until the reviewer has read it.~~ The revocation confirmation says a new certificate can be issued; for that result it cannot. **Seen** (Z-UX): the table’s confirmation says it; the review card’s does not (C-71). | F18 row 2 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
 | C-59 | ~~Held until the reviewer has read it.~~ A Studio setting for working offline is saved and has no effect. (confirmed by reading) | F18 row 3 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 |
 | C-60 | ~~Held until the reviewer has read it.~~ A line promises reopening with a PIN; not every account can. | F18 row 4 (reviewer’s words) | — | wording finding | correct in 4.1 |
 | C-61 | ~~Held until the reviewer has read it.~~ A line says e-mails are sent; they are attempted after the reply, and an owner with no e-mail gets none. And: A line says two e-mails are sent; they are attempted after the reply. (orang.email.ok.aktif, read by the reviewer) | F18 row 5 (reviewer’s words) | — | wording finding | correct in 4.1 |
@@ -220,9 +220,12 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen | first establish whether the calculation is wrong, before correcting the presentation |
 | C-64 | No written rule says whether an assignment ended during a sitting uses up an attempt. | reviewer’s item | — | for the owner: no rule | ruled: an authorised termination does not consume an attempt, unlike ordinary expiry and voluntary submission |
 | C-65 | In every class, a sitting that ran out of time is shown to the teacher as handed in («Sudah mengumpulkan», «Yang mengumpulkan: n dari m», the pupil page, the professional record). Words only. | reviewer’s item (known-answer sets P05, P07) | — | to confirm on screen | correct in 4.1 |
-| C-66 | A refused leader decision returns the submitted identifier in the address unchecked. Low. | S2b-21 | — | not built | not named in the answer |
-| C-67 | A refused school code comes back in the address as typed. Low. | S2b-22 | — | for a decision: the S4 specification keeps it | correct in 4.1 |
+| C-66 | A refused leader decision returns the submitted identifier in the address unchecked. Low. | S2b-21 | — | not built | ~~not named in the answer~~ correct in 4.1 (owner approved line 14, «two unchecked values in the page address») |
+| C-67 | A refused school code comes back in the address as typed. Low. | S2b-22 | — | for a decision: the S4 specification keeps it | ~~correct in 4.1~~ correct in 4.1 (owner approved line 14, «two unchecked values in the page address»); form with the reviewer: the «work kept» ruling must hold |
 | C-68 | A participant is told to ask a guru, who does not exist for them. | cycle.pemetaan.belum_ada_peserta, cycle.penguasaan.belum_ada_peserta, hasilbelajar.berikutnya_baca_lagi_peserta, hasilbelajar.berikutnya_ulang_peserta | — | owner, 22 Dec: correct in 4.1 | correct in 4.1 |
+| C-69 | The leader’s withheld class report and school summary open by saying the notes below explain the reasons one by one; most sections below give none. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | with the owner |
+| C-70 | The class report sends the Dekan to «Lihat bukti», which refuses the Dekan. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | with the owner |
+| C-71 | Revoking from the review card warns only that the certificate will be called revoked, not that it cannot be undone, as the table does. **Seen** (Z-UX). | walk of 22 Dec | — | a fault | with the owner |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
@@ -241,7 +244,7 @@ C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 
 | C-27 | L-81 | Uji Cepat from «Langkah» ends on an explanation with no link onward. |  | partly fixed | `AUDIT-79-TEMUAN-J5.md` line 32 | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE | correct in 4.1 |
 | C-28 | L-94 | ~~The year-end promotion review does not mention an open transfer, and promoting strands it. By the reviewer’s reading, moving a class up keeps the enrolment; a transfer fails only where the enrolment ends, and is then refused by name. The J9 walk record (line 15) says the request can never be carried out after the promotion: to be walked again.~~ The year-end promotion review does not name a learner with an open transfer, and promoting makes that request impossible to carry out. The row in the list carries the tag «sedang pindah» and the bulk action leaves such learners out (by code); the final review says nothing. Read at `35fac7b16` by the Chief Architect: a move up or a repeat ends the old enrolment, and a transfer whose source enrolment is closed is refused. |  | | `AUDIT-79-TEMUAN-J9.md` line 15 | nothing found | SHOULD | correct in 4.1: «ensure promotion cannot silently invalidate an outstanding school transfer.» |
 | C-29 | L-96 | «Waiting for the other party» does not name the school. |  | | `AUDIT-79-TEMUAN-J9.md` line 22 | nothing found | CONVENIENCE | correct in 4.1 |
-| C-30 | L-101 | «Mulai sekarang» starts maintenance early with no confirmation. | yes | | `AUDIT-79-TEMUAN-J12.md` line 31 | nothing found | MATERIAL | correct in 4.1 |
+| C-30 | L-101 | «Mulai sekarang» starts maintenance early with no confirmation. **SEEN, FAIL** (Z-UX, main `b6a7f2a9`): Enter in the reason field of the form opened by «Batalkan» starts maintenance at once, as school and platform admin, in both languages, for a school window and a platform-wide one; a learner sitting keeps answering and saving. Evidence: `claude/audit-79-world` at `a93a9b08c`, `audit/79/tangkapan/b6a7f2a9/c30-enter/`. | yes | | `AUDIT-79-TEMUAN-J12.md` line 31 | nothing found | MATERIAL | correct in 4.1 |
 | C-31 | L-102 | When the required-question condition cannot be read, the result page gives no decision and no reason. |  | partly fixed | `AUDIT-79-TEMUAN-J3.md` line 49 | nothing found | SHOULD | correct in 4.1 |
 | C-32 | L-122 | A result link with a part missing says permission is refused. |  | | `AUDIT-79-TEMUAN-J5.md` line 68 | nothing found | CONVENIENCE | correct in 4.1 |
 | C-33 | L-123 | During an emergency stop a teacher reads the learner’s instructions (near C-16). | yes | | `AUDIT-79-TEMUAN-J5.md` line 69 | nothing found | CONVENIENCE | correct in 4.1 |
@@ -284,7 +287,7 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 | D-01 | Silent loss of tests covered across all runners | Nothing on screen; two floors need a workflow change the owner has not made. | narrowed, open with the owner |
 | D-02 | Question counts exclude sittings still open | Nothing known; built, no test shows the exclusion. | evidence missing |
 | D-03 | Walk evidence gates (stale head, served commit, migrations) | Nothing on screen; built on the audit branch only, not on main. | evidence missing |
-| D-04 | One definition in two versions is still averaged (~~put to the owner 7 Dec~~ recorded on 7 Dec as an open question for the owner, `ARD3-SWEEP.md` line 40: «counting recorded versions, not only definition ids, as mixed (gap a).»; no record found that it was asked) | A class figure may pool two versions of one test. | ~~awaiting an owner decision; none found~~ with the owner — owner: «requires established comparability. Seek Dr Gladys’s educational guidance.» |
+| D-04 | One definition in two versions is still averaged (~~put to the owner 7 Dec~~ recorded on 7 Dec as an open question for the owner, `ARD3-SWEEP.md` line 40: «counting recorded versions, not only definition ids, as mixed (gap a).»; no record found that it was asked) | A class figure may pool two versions of one test. | ~~awaiting an owner decision; none found with the owner — owner: «requires established comparability. Seek Dr Gladys’s educational guidance.»~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
 | D-05 | The owner question recorded in the learner-answer review (P1) | Held by the reviewer (section D). | awaiting an owner decision |
 | D-06 | A finding accepted provisionally, to be reassessed at closure (E6, F-3) | — | due at closure |
 | D-07 | Operating policies and a safeguarding contact (16 Dec, 1 Dec) | Nothing before a real school; they bind at activation. | production prerequisite, not in the 4.1 build |
@@ -313,12 +316,12 @@ Traced by a read-only helper against main `35fac7b16`; code readings, no test ru
 
 | Id | What the figure does today (read, `ARD3-SWEEP.md`, closing list) | Status |
 |---|---|---|
-| D-11 | Misconceptions are counted across every mode and release, so a wrong answer given before teaching can count a learner as «recurring». | with the owner |
-| D-12 | Item correctness counts answers, not students, under a label that says share of students; a retake counts again. | with the owner |
-| D-13 | Position effect gives a range over every paper the item sat in, under a label that says one paper. | with the owner |
-| D-14 | Cohort comparison and «Pemahaman» weight a learner by their number of chapters. | with the owner |
-| D-15 | After a key correction the class report shows the old and new release as two rows with one title, and the cohort mean counts a learner who sat both twice. | with the owner |
-| D-16 | Calculators outside the two guarded batches do not exclude ad-hoc definitions; only the mode filter does. | with the owner |
+| D-11 | Misconceptions are counted across every mode and release, so a wrong answer given before teaching can count a learner as «recurring». | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
+| D-12 | Item correctness counts answers, not students, under a label that says share of students; a retake counts again. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
+| D-13 | Position effect gives a range over every paper the item sat in, under a label that says one paper. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
+| D-14 | Cohort comparison and «Pemahaman» weight a learner by their number of chapters. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
+| D-15 | After a key correction the class report shows the old and new release as two rows with one title, and the cohort mean counts a learner who sat both twice. | ~~with the owner~~ CORRECT IN 4.1 (owner, 22 Dec); form with the reviewer |
+| D-16 | Calculators outside the two guarded batches do not exclude ad-hoc definitions; only the mode filter does. | with the owner — not named by the three decisions or the scope line; asked |
 
 ## The owner’s decisions on the 33 lines (22 Dec, about 10:12Z, as relayed by the Chief Architect)
 
@@ -344,6 +347,24 @@ Entered by id in the corrections table above. **Approval to correct is not a pas
 | A refusal never clears what was typed | AR-79 plan AR-F | not checked here | not checked here |
 
 **Finding:** by reading, C-53 lacks the two agreed words of 7 Dec (`kemampuan.gagal`, `kemampuan.berubah`); no approved rule found requires them. The one gap against a rule is the failed read, where the button and the press can disagree. Checked on the move button only. Related: C-54, a greyed move target with no reason, would break the disabled-button rule if a user can reach it.
+
+## The owner’s three educational decisions (22 Dec 2026): the authority for D-04 and D-11 to D-15
+
+Decided by the owner on 22 December 2026, endorsed by Dr Gladys. The owner’s words on that: «Record all three educational decisions as endorsed by Dr Gladys.» and «Preserve their exact meaning in the knowledge base and future roadmap.»
+
+1. «Assessment versions may be combined only when their results are established as comparable, including recalculation against the same corrected answer key where applicable. Each learner contributes only the authoritative result permitted by the existing assessment rules. Preserve historical evidence. Where comparability cannot be established, display results separately or withhold the combined average.»
+2. «Misunderstandings identified before teaching and difficulties observed after teaching must remain distinguishable. Do not combine them into a single recurring-misunderstanding figure that obscures learning progress. Incorrect answers indicate possible misunderstandings, not automatic proof of them.»
+3. «For a learner-based class average, every learner carries equal weight. A completed-chapter-based average is a different metric and must be labelled accordingly. Neither may be represented as overall mastery without sufficient and comparable evidence.»
+
+The owner’s instruction on scope, recorded apart from the three: «Correct misleading metric definitions, duplicate learner counting and inaccurate labels within 4.1. Do not introduce the richer comparative analytics intended for 4.5. Sharon should establish the smallest sound corrections and escalate any required database changes before implementation.»
+
+## Acceptance rows owed on the final version
+
+| Ref | To be walked | Status |
+|---|---|---|
+| A-01 | C-30: handing in during a maintenance window | UNVERIFIED |
+| A-02 | C-30: a learner starting during a school window | UNVERIFIED |
+| A-03 | S2b-01: the before-and-after comparison, against S2b’s base | UNVERIFIED |
 
 ## Deferred AI capabilities (C-46 to C-48), one by one (owner, 22 Dec)
 
