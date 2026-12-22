@@ -6,6 +6,8 @@ Independence: I wrote this, so my later read of the build is not an independent 
 
 Code readings here are readings, not walks.
 
+**Accepted by the Chief Architect, 22 Dec 04:57Z, all three strikes included.** Added after: section E2.
+
 ## What I would strike
 
 | # | Item | Why | Instead |
@@ -57,6 +59,24 @@ Z-UX fills it from `S4-ROUTE-LIST-DRAFT.md`; I check it. One line per DECIDE rou
 - cross-unit journeys: both audit-journeys jobs on the frozen head, quoted from `conclusion`.
 
 No code, so no red-first test: its check is that each cited test or file exists at the sha given.
+
+### E2 · the «Tier C» forms (plan of record 14 Dec 23:55Z: S4 and S2b), each with a disposition
+
+Read on main `49201880c`, not walked. S2b changed none of these forms.
+
+| Form | Ruled then | Today | Disposition |
+|---|---|---|---|
+| `aktivasi/FormKoreksiEmail` | S2b step 0: answers in place; name and e-mail never stored | values stay in the page's memory through a refusal | **Left as it is**: meets the ruling |
+| `aktivasi/KartuJadiEmail` | same | same; cleared only on success | **Left as it is**: meets the ruling |
+| `keamanan/PemulihanPin` | S2a: no storage; typed values in the page's memory | as ruled | **Left as it is**: meets the ruling |
+| `pimpinan/KartuKeputusan` («Catat keputusan») | S2b step 0: convert; `hasil` may be restored, `catatan` never stored; one answer for every refusal. **Not converted** | a server form: by reading, a refusal clears the note and the outcome | **Walk first.** If confirmed it breaks AR-F («a refusal never clears what the person entered»): keep both in the page's memory, no storage, the one refusal answer unchanged |
+| `aktivasi/orang` (name, username) | **none**: my S2b step-0 table left these two server forms out | by reading, a refusal (a username already taken, a blank reason) clears the new value and the reason | **Walk first**, same test and same remedy. The code already travels alone in the address |
+
+Red for both walks: submit a refused value, the typed fields are still filled (expected old: empty).
+
+The two e-mail forms and the name forms rely on the browser's own bubble for an empty or malformed field, as many PINTAR forms do. AR-F was closed by named rows and none names them: **note only**.
+
+**One open row found on the way (not in the five): L-88b**, the school code «A-1» on `/pendataan`, assigned to S2b (plan of record 14 Dec 19:02Z). The field still carries `pattern` and the form is browser-validated, so «A-1» gets the browser's bubble and never PINTAR's line. I passed S2b's build without seeing this. It breaks an approved row today: **in S4**. Change: that form stops relying on the browser's check and `pendataan.kode.bentuk_salah` is said by the field, value kept (the action already does both). Red: in a browser, send «A-1» from the drawn form; PINTAR's line is announced (old: no request leaves). The typed code travelling back in the address is the ruled «work kept» behaviour (C-1) and is not changed.
 
 ### F · Siapkan overlap (only if style only)
 
