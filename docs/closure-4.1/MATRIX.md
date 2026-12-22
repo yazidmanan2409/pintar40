@@ -79,6 +79,25 @@ Spec: `docs/post-4.1/S3B-SPEC.md` at `9c52a1840`, written by Pete. Tests: `selft
 | S3b-14 | The same learner traced through home, test, results and certificate | PoR (S3b learner experience) | Partly | — | journeys and walk | UNVERIFIED | to be established on the candidate |
 | S3b-15 | L-34, L-49, L-65, L-146 on these pages | AR-79 plan AR-G | — | — | ledger reconciliation | UNVERIFIED (L-34, L-49, L-65); EXCEPTION ACCEPTED (L-146, owner 22 Dec) | moved to S4 (owner 22 Dec) |
 
-## S4
+## S4 · Everything left (not built)
 
-Next.
+Spec: `docs/coordination/reviews/sharon/S4-UNIT-SPEC.md` (branch `claude/gracious-lamport-0m1qjr`), written by Sharon; the list was closed by the owner on 22 Dec. Every row is UNVERIFIED until built.
+
+| # | Requirement as approved | Authority | In spec | Status | Finding |
+|---|---|---|---|---|---|
+| S4-01 | The shared section and row link on every page left (Konfigurasi, the Pendataan lists, error pages and the rest) | FR §4.3 S4 («the primitives on whatever remains», R4 and R5 sweeps); PoR 9 Dec («everything left») | `/akun` only (A1) and one style fix (L-153) | UNVERIFIED | **omitted**: aktivasi, konfigurasi sections, the intake job page, Pimpinan's sub-pages, the teacher's evidence, questions and re-read pages, two Studio lists |
+| S4-02 | L-31 and the report form keeping what was typed | PoR 9 Dec; AR-F | Yes (A2, A3, E) | UNVERIFIED | — |
+| S4-03 | The account page's six sections; the evaluator page in both languages; the held chapter page; the refusal sentence | Spec A1, A4, B, C | Yes | UNVERIFIED | — |
+| S4-04 | «Catat keputusan», `/aktivasi/orang` and the school code keep what was typed | AR-F; L-88b | Yes (E2) | UNVERIFIED | — |
+| S4-05 | The 13 approved ledger fixes and the error page sentence | Owner 22 Dec | Yes (G) | UNVERIFIED | — |
+| S4-06 | «Capaian Pembelajaran» / «Learning Outcomes», rows named as learning objectives | Owner and Dr Gladys, 22 Dec | Yes (G) | UNVERIFIED | — |
+| S4-07 | The noun under a management figure (L-98); no line under the competency list | Owner 22 Dec | Yes (I2) | UNVERIFIED | — |
+| S4-08 | The role card at all widths (L-153); the Siapkan overlap | Owner 22 Dec | Yes (I1, F) | UNVERIFIED | — |
+| S4-09 | The two maintenance lines for a person with no sitting under way | The S4 list as first proposed | Struck: needs a database change | EXCEPTION PROPOSED | struck by the reviewer and Chief Architect to «after 4.1»; no owner decision found |
+| S4-10 | L-15, L-32 (link), L-72, L-85, L-146; L-97, L-138, L-05, L-73, L-95, L-137, L-139 | Owner 22 Dec | — | EXCEPTION ACCEPTED | — |
+
+The list is closed: anything this matrix finds reaches S4 only through the owner.
+
+## Units not yet reconciled
+
+P1, W1, F1, H1, K1, M1, S1, CI-T3, L1, S2a, L2, the guard unit, D1, D2, unit 19, and the corrections added since.
