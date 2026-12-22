@@ -406,7 +406,8 @@ const json = (v: string | undefined): any => {
 // ------------------------------------------------------------------ RAND-POS
 const SESI = G("rs");
 const PROBE_POS = [langkah("pos", null, `select pg_temp.rand_pos(${SESI}, ${G("u_m1")})::text`)];
-const RECORD_ANSWER = "public.record_answer(uuid,integer,jsonb,timestamp with time zone,public.receipt_mode)";
+// RESTATED (the signature only). OLD: "public.record_answer(uuid,integer,jsonb,timestamp with time zone,public.receipt_mode)". WHY: the two arguments of 20270203100000
+const RECORD_ANSWER = "public.record_answer(uuid,integer,jsonb,timestamp with time zone,public.receipt_mode,uuid,timestamp with time zone[])";
 const SESSION_PAPER = "public.session_paper(uuid)";
 const LOOKUP_TUNGGAL = "select d.label into v_label from public.option_display_order(v_session, v_item) d";
 const LOOKUP_GANDA = "into v_labels\n      from public.option_display_order(v_session, v_item) d";

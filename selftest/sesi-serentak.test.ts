@@ -372,6 +372,38 @@ export const sesiSerentakTests: SelfTest[] = [
           const telat = k.m.kirim(k.A, 2, 2, { stempel: stempel() });
           c.expect(telat.hasil === "RECORDED+retained_unscored" && k.m.dihitung() === satu.id, `past the late window: ${telat.hasil}`);
         }
+        {   // «number taken» gives a new number, never a new basis: the renumbered send states what the choice was made over
+          const k = kasus(); if (!k) return c.verdict("");
+          const nol = k.m.kirim(k.A, 1, 1, { stempel: stempel() });
+          const tertahan: Dasar = { stempel: stempel(), dilihat: nol.id };
+          c.expect(k.m.ambil(k.B).ok, "the take-over failed");
+          const b = k.m.kirim(k.B, 2, 2, { stempel: stempel(), dilihat: nol.id });
+          c.expect(k.m.ambil(k.A).ok, "the take-back failed");
+          const ditolak = k.m.kirim(k.A, 2, 3, tertahan);
+          const lagi = k.m.kirim(k.A, 3, 3, tertahan);
+          c.expect(ditolak.hasil === "PR001" && lagi.hasil === "RECORDED+superseded" && k.m.dihitung() === b.id,
+            `an older choice renumbered above a newer one: ${ditolak.hasil}, ${lagi.hasil}, counted ${k.m.dihitung()} (expected ${b.id})`);
+          // and with nothing newer in between, the renumbered send counts
+          const d: Dasar = { stempel: stempel(), dilihat: b.id };
+          const rendah = k.m.kirim(k.A, 1, 4, d);
+          const naik = k.m.kirim(k.A, 4, 4, d);
+          c.expect(rendah.hasil === "PR001" && naik.hasil === "RECORDED" && k.m.dihitung() === naik.id, `nothing newer in between: ${rendah.hasil}, ${naik.hasil}, counted ${k.m.dihitung()}`);
+        }
+        {   // uncounted rows standing just above the counted one, which the page's read no longer shows
+          const k = kasus(); if (!k) return c.verdict("");
+          const nol = k.m.kirim(k.A, 1, 1, { stempel: stempel() });
+          const dua = k.m.kirim(k.A, 2, 2, { stempel: stempel() });
+          const tiga = k.m.kirim(k.A, 3, 3, { stempel: stempel() });
+          c.expect(dua.hasil === "RECORDED+superseded" && tiga.hasil === "RECORDED+superseded", `two uncounted rows: ${dua.hasil}, ${tiga.hasil}`);
+          // the same option as the first uncounted row, on its number: another choice, not its repeat
+          const d: Dasar = { stempel: stempel(), dilihat: nol.id };
+          const kena = k.m.kirim(k.A, 2, 2, d);
+          c.expect(kena.hasil === "PR001" && /\b3\b/.test(kena.out), `a new choice meeting an uncounted row with the same option: ${kena.hasil}`);
+          const tiba = k.m.kirim(k.A, 4, 2, d);
+          c.expect(tiba.hasil === "RECORDED" && k.m.dihitung() === tiba.id && k.m.baris() === 4, `renumbered, it arrives and counts: ${tiba.hasil}, ${k.m.baris()} row(s)`);
+          const ulang = k.m.kirim(k.A, 4, 2, d);
+          c.expect(ulang.hasil === "ACKNOWLEDGED" && ulang.id === tiba.id, `its own repeat is still acknowledged: ${ulang.hasil}`);
+        }
         {   // the list of own stamps is bounded
           const k = kasus(); if (!k) return c.verdict("");
           const banyak = k.m.kirim(k.A, 1, 1, { stempel: stempel(), sendiri: Array.from({ length: 51 }, stempel) });

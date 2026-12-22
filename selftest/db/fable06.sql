@@ -6493,8 +6493,9 @@ begin
       -- RESTATED FOR THE REPORTING QUALITY GATE (9 Nov): MC-9 is MC-8 copied forward (a Studio chapter's topic names)
       -- RESTATED FOR THE OWNER'S WITHDRAWN RULING (10 Nov): MC-10 is MC-9 copied forward (a withdrawn assignment's
       -- sittings not counted; learning_assignments added as a source)
-      if v_cat is distinct from 'MC-10' then
-        bad := bad || array[format('the live metric catalogue is %s, not MC-10', coalesce(v_cat, 'none'))];
+      -- RESTATED FOR MC-11 (20270203110000), the number only; OLD: 'MC-10'
+      if v_cat is distinct from 'MC-11' then
+        bad := bad || array[format('the live metric catalogue is %s, not MC-11', coalesce(v_cat, 'none'))];
       else
         if exists (select 1 from (select * from public.metric_definitions where catalogue_version = 'MC-4') d4
                     full join (select * from public.metric_definitions where catalogue_version = 'MC-3') d3

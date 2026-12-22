@@ -86,6 +86,11 @@ create or replace view public.service_cohort_misconceptions as
      LEFT JOIN class_total ct ON ct.institution_id = x.institution_id AND (NOT (ct.class_node_id IS DISTINCT FROM x.class_node_id))
   GROUP BY x.institution_id, x.cohort_node_id, x.class_node_id, x.misconception_code, x.label, x.remediation;
 
+create or replace view public.scoped_service_cohort_misconceptions as
+ SELECT m.institution_id, m.cohort_node_id, m.class_node_id, m.misconception_code, m.label, m.remediation, m.occurrences, m.learners, m.class_learners
+   FROM public.service_cohort_misconceptions m
+  WHERE public.row_in_metric_boundary(m.institution_id, COALESCE(m.class_node_id, m.cohort_node_id), NULL::uuid);
+
 create or replace function public.calc_class_misconceptions(p_node uuid, p_institution uuid, p_catalogue text)
 returns jsonb language sql stable set search_path = public, pg_temp
 begin atomic
@@ -111,7 +116,6 @@ begin atomic
                       having count(*) > 0), '{}'::jsonb);
 end;
 
-drop view public.scoped_service_results_in_force;
 drop view public.service_counted_answers;
 drop view public.service_results_in_force;
 drop function public.hanya_hasil_berlaku();

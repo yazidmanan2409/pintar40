@@ -1349,7 +1349,9 @@ a2aDaruratTests.push({
     c.expect(dalam.hasil.mode === "LIVE" && dalam.hasil.hasil === "RECORDED", `an answer inside the credited time: ${JSON.stringify(dalam.hasil)}, not LIVE and RECORDED`);
     c.expect(tenggang.hasil.mode === "LATE_SYNC" && tenggang.hasil.hasil === "RECORDED", `an answer inside the credited grace: ${JSON.stringify(tenggang.hasil)}, not LATE_SYNC and scored`);
     // the plant: record_answer without the helper (the credit then comes in the response's trigger, after the decision)
-    const balik = gantiFungsi("public.record_answer(uuid,integer,jsonb,timestamp with time zone,receipt_mode)", JAWAB_SENTUH, "");
+    // RESTATED (the signature only). OLD: "public.record_answer(uuid,integer,jsonb,timestamp with time zone,receipt_mode)". WHY: record_answer takes what
+    // the answer was chosen over (20270203100000) and the old form is dropped
+    const balik = gantiFungsi("public.record_answer(uuid,integer,jsonb,timestamp with time zone,receipt_mode,uuid,timestamp with time zone[])", JAWAB_SENTUH, "");
     let t1: ReturnType<typeof jawabSesudahAngkat>, t2: ReturnType<typeof jawabSesudahAngkat>;
     try { t1 = jawabSesudahAngkat(db, f, "DALAM"); t2 = jawabSesudahAngkat(db, f, "TENGGANG"); } finally { balik(); }
     c.expect(t1.hasil.mode !== "LIVE" && t2.hasil.hasil !== "RECORDED", `with the plant the answers were still judged on the credited deadline: ${JSON.stringify(t1.hasil)} ${JSON.stringify(t2.hasil)}`);

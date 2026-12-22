@@ -125,6 +125,18 @@ begin
               or coalesce(v_counted.client_asserted_at = any (p_sendiri), false)
               or coalesce(v_counted.client_asserted_at = p_client_asserted_at, false);
 
+  -- the same answer under the same number but another stamp is another choice, not a repeat of this request: «number
+  -- taken», so it is renumbered and judged, never acknowledged in place of a row it is not
+  if v_scorable and v_taken and p_sendiri is not null and exists (
+       select 1 from public.responses r
+        where r.presented_item_id = p_presented_item and r.client_seq = p_client_seq
+          and r.value_digest = public.content_digest(v_value::text) and r.client_asserted_at is distinct from p_client_asserted_at
+          and r.id is distinct from v_counted.id) then
+    raise exception 'client_seq % already holds another choice for this item', p_client_seq
+      using errcode = 'PR001',
+            detail = (select max(r.client_seq)::text from public.responses r where r.presented_item_id = p_presented_item);
+  end if;
+
   if v_scorable and not v_taken then
     if not v_counts and p_sendiri is null then
       raise exception 'a later answer of this question counts, and this request does not say it was seen'

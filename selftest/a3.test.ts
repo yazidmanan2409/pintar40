@@ -167,9 +167,11 @@ begin
     perform selftest.as_owner();
     execute 'update public.assessment_sessions set generasi = generasi + 1 where id = $1' using v_s;
     v := v || jsonb_build_object('gen2_jawab', pg_temp.a3('B', ${q(jawab(2, 2, true))}));
+    -- the number is taken: sent again above it, as the page renumbers
+    v := v || jsonb_build_object('gen2_ulang', pg_temp.a3('B', ${q(jawab(2, 6, true))}));
     perform selftest.as_owner();
     v := v || jsonb_build_object('gen_akhir', (select ${akhir(2)}),
-      'gen_akhir_harap', (select r.value::text from public.responses r where r.presented_item_id = ${soal(2)} and r.client_seq = 2 and r.is_final order by r.received_at desc limit 1));
+      'gen_akhir_harap', (select r.value::text from public.responses r where r.presented_item_id = ${soal(2)} and r.client_seq = 6 and r.is_final order by r.received_at desc limit 1));
     -- A3-V01 (Sharon V-1, 627d66d4): a HELD sitting. Before A3 the item view ran only the fence, and A1's hold refuses an
     -- answer, a hand-in and the learner's own pause or resume (20270114100000, its codes' table), never a view. Through the
     -- gate the view must still not be refused by the hold, directly or through assistance_state on an unviewed item; the
@@ -536,6 +538,7 @@ begin
   ${P("L01_pre_A", "M", "A", `select concat_ws(',', x ->> 'di_sesi_ini', x ->> 'perlu_izin', x ->> 'izin_dipakai') from public.pengerjaan_saya(current_setting('p.s')::uuid) x`)}
   ${P("L01_pre_B", "M", "B", `select concat_ws(',', x ->> 'di_sesi_ini', x ->> 'perlu_izin', x ->> 'izin_dipakai') from public.pengerjaan_saya(current_setting('p.s')::uuid) x`)}
   ${P("P14_jawab_B", "M", "B", `select x.outcome from public.record_answer(${S(1)}, 2, selftest.f09_answer(${S(1)}, false)) x`)}
+  ${P("P14_ulang_B", "M", "B", `select x.outcome from public.record_answer(${S(1)}, 6, selftest.f09_answer(${S(1)}, false)) x`)}
   -- A3-A01 (D9, Sharon's condition): what the player reads after the recovery, on session B: every receipt for question 1,
   -- whatever generation acknowledged it (A's seq 5, generation 1; B's seq 2, generation 2)
   ${P("A01_terima", "M", "B", `select string_agg(a.client_seq::text, ',' order by a.client_seq) from public.session_answers(current_setting('p.s')::uuid) a where a.presented_item_id = ${S(1)}`)}
@@ -1292,10 +1295,13 @@ begin perform 1 from public.institutions i where i.id = p for update; end $t$;`)
       const c = new Checks();
       const v = jalankan(c, ctx.repoRoot);
       if (!v) return c.verdict("");
-      c.expect(/^ok:/.test(v.gen1_jawab ?? "") && /^ok:/.test(v.gen2_jawab ?? ""), `the controller's two answers must be accepted: ${v.gen1_jawab} / ${v.gen2_jawab}`);
+      // RESTATED (Sharon's C5, 20270203100000). OLD: the newer generation's answer at client_seq 2 is accepted beside the older's at 5 and is final. NEW: a
+      // number below the counted one is «number taken»; sent again above it, it is final. WHY: every reader that orders by number alone then agrees with
+      // the scorer. The scoring rule (write, then number) is unchanged.
+      c.expect(/^ok:/.test(v.gen1_jawab ?? "") && v.gen2_jawab === "PR001:5" && /^ok:/.test(v.gen2_ulang ?? ""), `accepted, then «number taken» naming 5, then accepted renumbered: ${v.gen1_jawab} / ${v.gen2_jawab} / ${v.gen2_ulang}`);
       c.expect(!!v.gen_akhir && v.gen_akhir !== "no-column" && v.gen_akhir === v.gen_akhir_harap,
-        `after the generation bump, the newer generation's answer (client_seq 2) must be final over the older's (client_seq 5): ${v.gen_akhir}; expected ${v.gen_akhir_harap}`);
-      return c.verdict("executes record_answer and session_final_responses against the migrations, rolled back: an answer at client_seq 5 under generation 1, then, after the generation is raised, an answer at client_seq 2: the final answer is the newer generation's, though its sequence is lower");
+        `after the generation bump, the newer generation's answer (renumbered 6) must be final over the older's (client_seq 5): ${v.gen_akhir}; expected ${v.gen_akhir_harap}`);
+      return c.verdict("executes record_answer and session_final_responses against the migrations, rolled back: an answer at client_seq 5 under generation 1, then, after the generation is raised, an answer at client_seq 2 is refused PR001 naming 5 and, sent again at 6, is the final answer");
     },
   },
   {
@@ -1914,7 +1920,8 @@ rollback;`;
       const c = new Checks();
       const v = jalankanPulih(c, ctx.repoRoot);
       if (!v) return c.verdict("");
-      c.expect(/^ok:/.test(v.P14_jawab_B ?? "") && /^ok:/.test(v.pre_selesai ?? ""), `the recovered session's answer and the hand-in: ${v.P14_jawab_B} / ${v.pre_selesai}`);
+      // RESTATED (C5). OLD: session B's answer at client_seq 2 is accepted beside A's at 5. NEW: «number taken», then accepted at 6.
+      c.expect(v.P14_jawab_B === "PR001:5" && /^ok:/.test(v.P14_ulang_B ?? "") && /^ok:/.test(v.pre_selesai ?? ""), `the recovered session's answer (refused «number taken», then renumbered) and the hand-in: ${v.P14_jawab_B} / ${v.P14_ulang_B} / ${v.pre_selesai}`);
       c.expect(v.P14_soal1 === "true", `question 1's final answer must be the recovered session's (generation 2), not the earlier session's: ${v.P14_soal1}`);
       // question 1 alone was answered: rightly by session A (generation 1), then wrongly by B (generation 2) at a lower
       // client_seq (2 < 5); the hand-in writes a final row for every presented question, unanswered ones counting nothing
@@ -2070,8 +2077,9 @@ rollback;`;
       const c = new Checks();
       const v = jalankanPulih(c, ctx.repoRoot);
       if (!v) return c.verdict("");
-      // 1. the read: session_answers on the recovered session returns both generations' receipts
-      c.expect(v.A01_terima === "ok:2,5", `after the recovery, the player's read must hold question 1's receipts from both generations (A's 5, B's 2): ${v.A01_terima}`);
+      // 1. the read. RESTATED (Sharon's C6, 20270203100000). OLD: `v.A01_terima === "ok:2,5"`, both generations' receipts. NEW: the counted row alone (B's,
+      // renumbered 6). WHY: the read returns what counts; a lower number sent again is answered «number taken», so the numbers it does not show heal.
+      c.expect(v.A01_terima === "ok:6", `after the recovery, the player's read must hold question 1's counted answer alone (B's, number 6): ${v.A01_terima}`);
       const diterima = (v.A01_terima ?? "").replace(/^ok:/, "").split(",").filter(Boolean).map(Number);
       // 2. the wiring: the page folds every receipt into seqs (no generation filter); the player starts serverSeqs from it,
       //    and nextSeq is one above serverSeqs, what this page issued and the outbox
@@ -2087,8 +2095,8 @@ rollback;`;
       c.expect(aturan, "nextSeq is not one above the server's held seq, this page's issued seq and the outbox");
       // 3. the rule executed on what the read returned: the next seq is above every held seq, in every generation
       const lanjut = 1 + Math.max(0, ...diterima);
-      c.expect(diterima.length === 2 && diterima.every((q) => lanjut > q), `the next seq ${lanjut} is not above every held seq (${diterima.join(", ")})`);
-      return c.verdict("executes session_answers against the migrations, rolled back, and reads the player's wiring (D9; Sharon's ruling (a)): after a recovery the recovered session's read holds question 1's receipts from both generations (seq 5 and 2); the page folds every receipt into the player's seqs with no generation filter, the player starts serverSeqs from them, and nextSeq is one above the held seq, the issued seq and the outbox, so the next seq (6) is above every seq held for the sitting");
+      c.expect(diterima.length === 1 && diterima.every((q) => lanjut > q), `the next seq ${lanjut} is not above the counted seq (${diterima.join(", ")})`);   // OLD: diterima.length === 2
+      return c.verdict("executes session_answers against the migrations, rolled back, and reads the player's wiring (D9; Sharon's ruling (a)): after a recovery the recovered session's read holds question 1's counted answer (seq 6, renumbered above the earlier session's 5); the page folds every receipt into the player's seqs with no generation filter, the player starts serverSeqs from them, and nextSeq is one above the held seq, the issued seq and the outbox, so the next seq (7) is above the counted one");
     },
   },
   {
