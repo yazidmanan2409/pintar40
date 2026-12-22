@@ -39,4 +39,4 @@ The coordinator's question, after the builder found that some reasons would tell
 ## 6. Spec 07503f653, version 3 (22 Dec)
 - A reason is named only where the learner's own reads already show the assignment is theirs; every other refused press reads `mulai.tolak.lain`.
 - `PRE_TEST_NOT_FINALIZED` has no named line: no product route reaches it, so the reused key `cycle.locked_until_pretest` is not drawn by this unit.
-- Second line: none for anyone on the neutral answer; none for a participant on a named line; otherwise `tolak.arti` as today. `tolak.arti` has no primary-school row and this unit adds none (coordinator, 21 Dec 23:19Z); the spec's mention of one is raised with Sharon.
+- Second line: none for anyone on the neutral answer; none for a participant on a named line; otherwise `tolak.arti` as today. `tolak.arti` has no primary-school row and this unit adds none (coordinator, 21 Dec 23:19Z); Sharon corrected the spec at 150c665bd: named lines keep `tolak.arti` as today, no new row.
