@@ -45,9 +45,10 @@ No pronoun, so no primary-school row. `.beri_tahu` is kept everywhere: no sittin
 | Key | ID, now → new | EN, new |
 |---|---|---|
 | `siklus.di.penguasaan_dikumpulkan_arti` (both registers) | «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.» → «Hasilnya sedang disiapkan.» | Its result is being prepared. |
-| `pengerjaan.waktu_habis_kirim` (both registers) | «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» → «Waktu sudah habis. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Belum diketahui apakah masih bisa dikirim. Biarkan halaman ini terbuka.» | Time is up. Answers that may not be saved in PINTAR are still on this device. It is not known yet whether they can still be sent. Keep this page open. |
+| `pengerjaan.waktu_habis_kirim` | «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» → «Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka.» | Time is up. PINTAR has not confirmed receiving all your answers. Keep this page open. |
+| ↳ primary-school row | «… Jawabanmu sedang dikirim …» → «Waktu sudah habis. PINTAR belum memastikan menerima semua jawabanmu. Biarkan halaman ini terbuka.» | the same |
 
-The time-up line holds online and offline, and `sync.offline` is not drawn beside it (spec §9). It sits in the status bar and is four short sentences: walk it at 320 px.
+The time-up line is the owner's approved wording and the text of record (Chief Architect, 22 December 08:11Z). It holds online and offline and claims neither sent nor too late. It keeps «menerima», an exception to §0's one wording per state, because it is the approved sentence. `sync.offline` is not drawn beside it (spec §9). It sits in the status bar and is four short sentences: walk it at 320 px.
 
 ## 4. `sync.offline` (both registers)
 
