@@ -58,8 +58,9 @@ Where the panel cannot reach: the sitting expired while the learner was signed o
 - It looks for outbox keys. Only if there are any, it asks the existing `keadaanSesi` (`pengerjaan_saya`: the caller's own sitting only). Status `SUBMITTED`, `EXPIRED`, `FINALIZED` or `TERMINATED`: one line naming the number of questions. Still open, or not the caller's: nothing. No new read, no migration, no grant.
 - **Meaning of the line:** PINTAR never confirmed receiving {n} answers from this device. Not «not received»: an acknowledgement can be lost after the server has stored the answer.
 - The same line counts an entry the server refuses because the sitting is over (`PR002`, which today drops it). Such an entry is not removed unsaid.
-- The line stays while the entries do; no dismiss button in this unit.
-- Another person on the same browser sees nothing.
+- ~~The line stays while the entries do; no dismiss button in this unit.~~ **When it goes away:** when the learner presses «Mengerti» (the word is Daisy's). That hides the line for that sitting in that browser and **deletes no entry**. Until then it shows on every visit.
+- Another person on the same browser sees nothing: `pengerjaan_saya` refuses a sitting that is not the caller's, and only an accepted call draws the line. The entries already stay in the browser today; the unit adds no name to them.
+- **Where it stands:** every page under `/belajar` with no player: home, result, the assessment's start and nothing-to-continue screens.
 
 ## 6. Done when (red first)
 
