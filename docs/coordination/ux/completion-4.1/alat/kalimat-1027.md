@@ -4,7 +4,7 @@ Read on `origin/main` @ `7ced3343c`, by reading only; nothing run or rendered. T
 
 How far TRUE goes: a refusal or result sentence was judged from the line that draws it and the database code it is mapped from; the rule was opened only where the sentence could fail on it. It is a reading, not a proof.
 
-**Read: 1027 of 1027.** 785 TRUE, 191 NO CLAIM, 31 IMPRECISE, 14 NOT DRAWN, 3 MISLEADS, 2 BY MESSAGE, 1 RECORDED.
+**Read: 1027 of 1027.** 782 TRUE, 191 NO CLAIM, 32 IMPRECISE, 14 NOT DRAWN, 3 MISLEADS, 4 BY MESSAGE, 1 RECORDED.
 
 **The other rows, fewer than five words (2,181): not checked.** They are mostly headings, buttons, field labels, names and units. 297 of them carry a status or negation word («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») and can still make a claim; none of the 297, nor of the rest, is to be called checked.
 
@@ -15,6 +15,9 @@ Bob, 22 Dec 22:07Z: for what a learner, teacher or school administrator reads ab
 | Part | Rows | Rule opened | Line |
 |---|---|---|---|
 | 1. Refusal and result codes | 126 | 97 | 29 |
+| 2. Other rows, 1–93 by the file that draws them | 93 | 36 | 57 |
+| 3. Other rows, 94–186 by the file that draws them | 93 | 15 | 78 |
+| 4. Other rows, 187–279 by the file that draws them | 93 | 12 | 81 |
 
 Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `studio.kunci.tolak.ok`, `mengajar.cepat.tolak.konteks`, `studio.paket.masalah.workbook_course_rows_many`, `studio.paket.kode.package_failed`, `studio.terbitan.kode.release_failed`, `studio.konten.kode.content_review_not_allowed`, `studio.konten.kode.content_author_unknown`, `mengajar.sedia.kode.assign_failed`, `mengajar.cepat.tolak.menit`, `mengajar.cepat.tolak.izin`, `config.struktur.galat.tidak_berwenang`, `config.struktur.galat.simpul_tidak_sah`, `aktivasi.staf.gagal.DITOLAK`, `aktifkan.kode.PASSWORD_LEMAH.BOCOR`, `aktifkan.kode.PASSWORD_TERLALU_PANJANG`, `buka_kembali.galat.isian`, `buka_kembali.galat.isian_identitas`, `galat.maintenance_extended`, `galat.action_not_allowed`, `galat.definition_mix_total_baris`, `galat.check_run`, `galat.revision_created`, `galat.certificate_saved`, `emailuji.galat.ditolak`, `emailuji.galat.asal`, `email.kode.pratinjau`, `email.kode.isi`, `email.kode.ulang.isi`.
 
@@ -182,7 +185,7 @@ Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `stud
 
 ## (b) Teacher
 
-266 rows: 190 TRUE, 59 NO CLAIM, 8 NOT DRAWN, 7 IMPRECISE, 1 MISLEADS, 1 RECORDED.
+266 rows: 188 TRUE, 59 NO CLAIM, 8 NOT DRAWN, 8 IMPRECISE, 1 MISLEADS, 1 RECORDED, 1 BY MESSAGE.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -212,7 +215,7 @@ Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `stud
 | `mengajar.siap.langkah2` | `app/mengajar/[kelas]/siapkan/page.tsx:134` | NO CLAIM |
 | `mengajar.siap.pilih` | `app/mengajar/[kelas]/siapkan/page.tsx:153` | NO CLAIM |
 | `mengajar.siap.jendela.arti` | `app/mengajar/[kelas]/siapkan/page.tsx:273` | IMPRECISE: the material stays listed after the window closes, until the assignment ends |
-| `mengajar.siap.akibat.2` | `app/mengajar/[kelas]/siapkan/page.tsx:313` | TRUE |
+| `mengajar.siap.akibat.2` | `app/mengajar/[kelas]/siapkan/page.tsx:313` | IMPRECISE: the number counts every pupil in the class, also one with no card or account yet, who cannot see it |
 | `mengajar.soal.judul` | `app/mengajar/[kelas]/soal/page.tsx:110` | NO CLAIM |
 | `mengajar.kunci.lapor.terkirim` | `app/mengajar/[kelas]/soal/page.tsx:147` | TRUE |
 | `mengajar.kunci.lapor.arti` | `app/mengajar/[kelas]/soal/page.tsx:164` | TRUE |
@@ -279,7 +282,7 @@ Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `stud
 | `kesempatan.sendiri` | `components/kesempatan/DaftarAntrean.tsx:79` | TRUE |
 | `kesempatan.tolak.alasan.arti` | `components/kesempatan/DaftarAntrean.tsx:88` | TRUE |
 | `pengembangan.urutan_hasil` | `components/laporan/KomposisiPengembangan.tsx:63` | TRUE |
-| `pengembangan.arti_terbatas` | `components/laporan/KomposisiPengembangan.tsx:122` | TRUE |
+| `pengembangan.arti_terbatas` | `components/laporan/KomposisiPengembangan.tsx:122` | by message |
 | `pengembangan.tanpa_jawaban` | `components/laporan/KomposisiPengembangan.tsx:123` | TRUE |
 | `atur.akhiri.tanya_tidak` | `components/mengajar/AturPengerjaan.tsx:141` | NO CLAIM |
 | `atur.minta.sertifikat` | `components/mengajar/AturPengerjaan.tsx:177` | TRUE |
@@ -455,7 +458,7 @@ Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `stud
 
 ## (c) Administrator
 
-370 rows: 273 TRUE, 79 NO CLAIM, 14 IMPRECISE, 2 NOT DRAWN, 1 MISLEADS, 1 BY MESSAGE.
+370 rows: 272 TRUE, 79 NO CLAIM, 14 IMPRECISE, 2 NOT DRAWN, 1 MISLEADS, 2 BY MESSAGE.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -700,7 +703,7 @@ Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `stud
 | `akun.tinggal.galat.account_learner_via_school` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
 | `akun.tinggal.galat.account_request_open` | `components/akun/MeninggalkanPintar.tsx:35` (built name) | TRUE |
 | `akun.tinggal.konfirmasi.delete_personal_data` | `components/akun/MeninggalkanPintar.tsx:57` (built name) | NO CLAIM |
-| `akun.tinggal.lewat_sekolah` | `components/akun/MeninggalkanPintar.tsx:67` | TRUE |
+| `akun.tinggal.lewat_sekolah` | `components/akun/MeninggalkanPintar.tsx:67` | by message |
 | `akun.qr` | `components/kartu/KartuPintar.tsx:73` | NO CLAIM |
 | `akun.kartu.petunjuk` | `components/kartu/KartuPintar.tsx:78` | TRUE |
 | `akun.tinggal.galat.account_already_suspended` | `components/keamanan/AkunPlatform.tsx:35` | TRUE |
