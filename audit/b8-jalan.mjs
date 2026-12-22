@@ -1028,11 +1028,17 @@ async function balasanHilang(page) {
     await r.abort("connectionreset");
   });
 }
-/** The learner's own Pemetaan Awal of the learning-cycle school (a tap saves at once there; no «Simpan»). */
-const petaAwal = () => sql(`select aa.id from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id and d.mode = 'PRE_TEST'
+/** A Pemetaan Awal of the learning-cycle school that this learner can still answer (a tap saves at once there; no «Simpan»).
+ *  A finished one is refused here, out loud: its page draws no question, and a wait for one says nothing of the cause. */
+const petaAwal = (siapa) => {
+  const [id, keadaan] = sql(`select aa.id || ' ' || coalesce((select s.status::text from public.assessment_sessions s where s.assessment_assignment_id = aa.id and s.person_id = a.person_id order by s.created_at desc limit 1), '-')
+  from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id and d.mode = 'PRE_TEST'
   join public.learning_assignments la on la.id = aa.learning_assignment_id and la.status = 'ACTIVE' join public.memberships m on m.node_id = la.node_id and m.valid_to is null
   join public.enrollments e on e.id = m.enrollment_id join public.accounts a on a.person_id = e.person_id join auth.users u on u.id = a.auth_user_id
-  where u.email = ${lit(MURID.email)} and not d.is_ad_hoc order by aa.id limit 1`);
+  where u.email = ${lit(siapa.email)} and not d.is_ad_hoc order by aa.id limit 1`).split(" ");
+  if (!id || !["-", "CREATED", "IN_PROGRESS", "PAUSED"].includes(keadaan)) throw new Error(`no open Pemetaan Awal for this learner (${siapa.email}: ${id ? keadaan : "none given"})`);
+  return id;
+};
 /** every counted answer of the learner's sitting, as «position:option» */
 const terhitung = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || (fr.value->>'pilihan'), ' ' order by x.position), '') from public.assessment_sessions s
   join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id, lateral public.session_final_responses(s.id) fr
@@ -1040,8 +1046,11 @@ const terhitung = (q, email) => sql(`select coalesce(string_agg(x.position || ':
 const tunggu = async (fn) => { for (let k = 0; k < 40 && !fn(); k += 1) await new Promise((r) => setTimeout(r, 250)); return fn(); };
 
 for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
+  // Run as a whole, J6.4 above finishes MURID's Pemetaan Awal, and the seed holds one for that class: the mapping variants
+  // are sat by the class's teacher, who is enrolled in it too and whose own sitting no step before these takes
+  const siapa = ketuk ? GURU_SIKLUS : MURID;
   const pilihDanSimpan = async (page, i) => { if (ketuk) await opsi(page, i).click(); else await simpan(page, i); };
-  const buka = () => (ketuk ? petaAwal() : ujiCepatBaru());
+  const buka = () => (ketuk ? petaAwal(siapa) : ujiCepatBaru());
   const bukaHalaman = async (page, q) => {
     if (!ketuk) return bukaPemain(page, q);
     await page.goto(`${APP}/belajar/${sql(`select learning_assignment_id from public.assessment_assignments where id = ${lit(q)}`)}/pemetaan`, { waitUntil: "networkidle" });
@@ -1053,13 +1062,13 @@ for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
   await step(`SESI-J8-${jenis}`, "a choice whose reply is lost, then the tab looked at again: the page stands and shows it", async (rec) => {
     const q = buka();
     if (!harus(rec, q !== "", "a sitting is open to the learner")) return;
-    const d = await masuk(browser, MURID);
+    const d = await masuk(browser, siapa);
     const galat = [];
     d.page.on("pageerror", (e) => galat.push(e.message));
     await bukaHalaman(d.page, q);
     await balasanHilang(d.page);
     await pilihDanSimpan(d.page, 0);
-    harus(rec, await tunggu(() => baris(q, MURID.email) !== ""), `PINTAR has the answer (${baris(q, MURID.email)})`);
+    harus(rec, await tunggu(() => baris(q, siapa.email) !== ""), `PINTAR has the answer (${baris(q, siapa.email)})`);
     await lihat(d.page);
     await d.page.waitForTimeout(2500);
     harus(rec, (await d.page.locator("h2.pin-stem").count()) === 1 && (await d.page.locator("ul.pin-opsi button.pin-op").count()) > 1, "the question and its options are still on the page");
@@ -1070,18 +1079,18 @@ for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
   await step(`SESI-J10-${jenis}`, "a choice turned away because a newer one is saved is never said to be late, now or after a reload", async (rec) => {
     const q = buka();
     if (!harus(rec, q !== "", "a sitting is open to the learner")) return;
-    const d = await masuk(browser, MURID);
+    const d = await masuk(browser, siapa);
     await bukaHalaman(d.page, q);
     const lain = await d.context.newPage();
     await bukaHalaman(lain, q);
     harus(rec, (await lain.locator("h2.pin-stem").first().innerText()) === (await d.page.locator("h2.pin-stem").first().innerText()), "both tabs show the same question");
-    const sebelum = terhitung(q, MURID.email);
+    const sebelum = terhitung(q, siapa.email);
     await pilihDanSimpan(lain, 1);
-    harus(rec, await tunggu(() => terhitung(q, MURID.email) !== sebelum), "the second tab's answer is saved");
-    const benar = terhitung(q, MURID.email);
+    harus(rec, await tunggu(() => terhitung(q, siapa.email) !== sebelum), "the second tab's answer is saved");
+    const benar = terhitung(q, siapa.email);
     await pilihDanSimpan(d.page, 0);
     await d.page.waitForTimeout(3000);
-    harus(rec, terhitung(q, MURID.email) === benar, `the newer answer stays counted (${baris(q, MURID.email)})`);
+    harus(rec, terhitung(q, siapa.email) === benar, `the newer answer stays counted (${baris(q, siapa.email)})`);
     harus(rec, (await d.page.locator("[data-tidak-dinilai]").count()) === 0, "nothing says the answer was late");
     await d.page.reload({ waitUntil: "networkidle" });
     await d.page.waitForTimeout(1500);
