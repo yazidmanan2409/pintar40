@@ -10195,6 +10195,16 @@
       "proves": "after the only enrolment has ended or a suspension (selftest/mulai-tolak.test.ts): a press of the screen drawn before, through the running route, is never an error page, names no suspension and makes no sitting"
     },
     {
+      "id": "SESI-K01",
+      "runner": "static",
+      "proves": "only a 401 reads as an ended session (src/lib/sesi-berakhir.ts executed): 200, 204, 302, 403, 404, 423, 500, 503 and a thrown request do not"
+    },
+    {
+      "id": "SESI-K02",
+      "runner": "static",
+      "proves": "a held answer is sent only while it is still the learner's latest (masihTerbaru in src/lib/kumpulkan.ts executed over each clause)"
+    },
+    {
       "id": "MULAI-U07",
       "runner": "app",
       "proves": "the start's answer to a reason that does not exist yet, to a suspended person and to a fault (selftest/mulai-tolak.test.ts), through the running route and the rendered page, with may_start_assessment replaced, restored and read back"

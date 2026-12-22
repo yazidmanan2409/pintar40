@@ -300,6 +300,7 @@ import { b0LayarTests } from "./b0-layar.test";
 import { studio3bTests } from "./studio3b.test";
 import { penutupanTests } from "./penutupan.test";
 import { fable22Tests } from "./fable22.test";
+import { sesiHalamanTests } from "./sesi-halaman.test";
 
 const IGNORED_DIRS = new Set(["node_modules", ".next", ".git", "coverage", "out", "build", ".vercel"]);
 
@@ -2594,4 +2595,5 @@ export const staticTests: SelfTest[] = [
   ...b2Tests,
   ...l1f2BalapanTests,
   ...l1f4BalapanTests,
+  ...sesiHalamanTests,
 ];

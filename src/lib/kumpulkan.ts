@@ -12,8 +12,8 @@
  */
 export type Answer = { posisi: number } | { posisi: number[] };
 
-/** One answer the learner took and the server has not yet acknowledged. */
-export type Entry = { presentedItemId: string; clientSeq: number; value: Answer };
+/** One answer the learner took and the server has not yet acknowledged. `dasar`: the highest seq PINTAR held for its question when it was taken (absent: none). */
+export type Entry = { presentedItemId: string; clientSeq: number; value: Answer; dasar?: number };
 
 export function sameAnswer(a: Answer | undefined, b: Answer): boolean {
   if (!a) return false;
@@ -53,4 +53,15 @@ export function belumDisimpan(
 export function soalAwal(urutan: string[], diterima: Record<string, Answer>): number {
   const i = urutan.findIndex((id) => !diterima[id]);
   return i >= 0 ? i : Math.max(0, urutan.length - 1);
+}
+
+/**
+ * A HELD ANSWER IS SENT ONLY WHILE IT IS STILL THE LEARNER'S LATEST. `server` is what PINTAR holds for the question, read
+ * at the moment of sending (undefined: nothing); `terkirim` the highest seq this browser has had acknowledged for it.
+ * The one exception to the rule is an answer PINTAR already holds under its own seq: only its acknowledgement was lost.
+ */
+export function masihTerbaru(e: Entry, server: { seq: number; value?: Answer } | undefined, terkirim: number): boolean {
+  const tertinggi = server?.seq ?? 0;
+  if (tertinggi === e.clientSeq && server?.value && sameAnswer(server.value, e.value)) return true;
+  return tertinggi <= Math.max(e.dasar ?? 0, terkirim) && terkirim <= e.clientSeq;
 }
