@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | S3b delta read @ 89a42771f | **No BLOCKER**: one stale walk assertion restated, still exact; `src` identical; FINAL waits for CI and journeys | [S3B-DELTA-READ-89a42771.md](S3B-DELTA-READ-89a42771.md) |
 | 2026-12-22 | «Mulai» unit spec: final for building | Case C is in (closed list of refusals, no error page, no migration); the builder's eight points taken | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
 | 2026-12-22 | S3b @ 2ef249a7d | **NOT FINAL**: journeys red on one stale assertion (S21l); CI green on attempt 2; participant wording measured clean; test-only fix then CI and journeys again | [S3B-JOURNEYS-RED-2ef249a7.md](S3B-JOURNEYS-RED-2ef249a7.md) |
 | 2026-12-22 | «Mulai»: owner-accepted exception to the named refusal for 4.1 | Recorded in the unit spec with its exact cases; the three outside-check refusals are not covered by it | [MULAI-REFUSAL-UNIT-SPEC.md](MULAI-REFUSAL-UNIT-SPEC.md) |
