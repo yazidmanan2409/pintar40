@@ -411,6 +411,39 @@ The owner’s instruction on scope, recorded apart from the three: «Correct mis
 The AI draft button shows only where a provider option is marked qualified and the school is entitled; none is qualified. Not checked: the public website draft and handbook material outside main. `galat.ai_hak_berakhir` says the administrator can ask, which is true, and the button that leads there is hidden today: no change (Chief Architect). Whoever builds activation reads this line.
 
 
+## The acceptance criteria of the batches AR-A to AR-H, checked one by one (22 Dec)
+
+A read-only helper read every requirement and journey assertion of `AUDIT-79-AR79-PLAN.md` against main `35fac7b16` and its tests; Pete re-read the rows marked «re-read». Code readings; nothing run or walked. For some rows called tested the helper read a sample of the assertions, not all: those are not counted as held until sampled.
+
+**Not built as approved**
+
+| Ref | Batch | What a person meets | Where it already is |
+|---|---|---|---|
+| B-01 | AR-E, button 1 | «Sediakan» stays live with no pass mark and is refused on the press | C-26 |
+| B-02 | AR-E, button 9 | After a key correction the class page shows «Siap» (and the waiting card) for a release of a chapter the class already holds; Siapkan then refuses it | **new** (re-read: `menungguKelas` and the class page drop only the same release) |
+| B-03 | AR-E, B8 | A review mark goes through with an AI draft undecided | C-38 |
+| B-04 | AR-F | Several plain forms still use the browser’s bubble instead of PINTAR’s announced line (re-read: `konfigurasi/sertifikat`, `konfigurasi/staf`, `AkunPlatform`, `LangkahTerbit`; about twenty by a script scan) | **new**: noted by the reviewer as «note only» in the S4 specification; no owner decision found. Some of the forms are in S4 |
+| B-05 | AR-F | A refused «Laporkan masalah» loses what was typed | S4 row A2 (approved, not built) |
+| B-06 | AR-G, O-1 | The confirmed line is drawn last | C-10 |
+| B-07 | AR-G, O-2 | No certificate number on the list rows | C-11 (exception accepted) |
+
+**Approved, built or not, with no test that holds it (UNVERIFIED; the missing tests are verification work)**
+
+| Ref | Requirement |
+|---|---|
+| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) |
+| T-02 | A draft added after the mark makes it stale |
+| T-03 | The PIN is never in the address, history or storage, or sent twice (only a walk script, not in CI) |
+| T-04 | A lapsed role keeps e-mail sign-in |
+| T-05 | English «session» for a sitting is kept out (a reading check, not automated) |
+| T-06 | No hard-coded visible text |
+| T-07 | Empty sections shrink with no figure or reason moving (also A-03) |
+| T-08 | The three chrome fixes K-1, K-2 and K-4 (not reproduced, so no code and no guard) |
+| T-09 | The field’s error line survives a scroll |
+| T-10 | Every rule a screen enforces is also enforced by its database function (no sweep assertion) |
+
+**Cannot be told by reading:** pages reading a sitting’s outcome through one function; a true cause on every refusal, app-wide; «sesi» and «pengerjaan» both naming a sitting in Indonesian; the learner’s bar at 320 px; the screen-reader and three-width passes (walk records are off main).
+
 ## Still to reconcile
 
 The corrections added since (the «Mulai» unit, the pre-run check, the ended-session unit), and sittings without an end date (PL-01). Nothing here is observed on screen yet.
