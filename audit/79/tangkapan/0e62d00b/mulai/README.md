@@ -21,3 +21,11 @@ refusal page re-drawn in ID and EN at 1280, 390 and 320. Script: `audit/perjalan
 
 No new sitting in any refused case; no sideways scroll. A case that is missing from a run, or marked GAGAL-SKRIP in
 its record, failed on a mistake of the walk script and was walked again in a later run.
+
+## C4d, not part of «Mulai» (larian-5)
+
+A learner mid-sitting signs out every device from a second browser (the product's button on `/akun`), then presses
+«Simpan jawaban ini» in the first. The first says «Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung
+lagi.» although the network is fine; the answer is held in the browser (1 entry) and none reaches the database. A
+reload goes to sign-in. After signing in again, the Uji Penguasaan waits for the teacher's permission. Not walked:
+whether the held answer is sent once the teacher permits.

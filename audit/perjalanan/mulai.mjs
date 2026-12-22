@@ -128,8 +128,10 @@ await kasus("C4d-keluar-semua", async () => {
   const jawabanDb = () => psql(`select (select count(*) from public.academic_responses r where r.session_id in (s.id))::text || '/' || s.status::text from public.assessment_sessions s where s.person_id = '${orang("mulai.m2").person}' and s.status::text <> 'FINALIZED'`);
   const lain = await j.page.context().browser().newContext(); const p2 = await lain.newPage();
   await p2.goto(APP + "/masuk"); await p2.waitForLoadState("networkidle").catch(() => {}); await p2.locator("#identitas").fill(orang("mulai.m2").email); await p2.locator("#password").fill(orang("mulai.m2").password); await p2.keyboard.press("Enter"); await p2.waitForURL((u) => !u.pathname.startsWith("/masuk"), { timeout: 30000 }); await tenang(p2);
+  if (new URL(p2.url()).pathname === "/perangkat") { await p2.getByRole("radio", { name: /^Komputer pribadi saya/i }).check({ force: true }); await p2.getByRole("button", { name: /^Simpan pilihan/i }).first().click(); await p2.waitForURL((u) => u.pathname !== "/perangkat", { timeout: 30000 }); await tenang(p2); }
   await p2.goto(APP + "/akun"); await tenang(p2);
   await p2.getByRole("button", { name: /^Lewati tur$/ }).first().click({ timeout: 2000 }).catch(() => {});
+  await p2.screenshot({ path: join(j.out, "c4d-peramban-kedua.png"), fullPage: true }); console.log("peramban kedua:", new URL(p2.url()).pathname);
   await p2.getByRole("button", { name: /Keluar dari semua perangkat/ }).first().click(); await p2.getByRole("button", { name: /^Keluar dari semua$/ }).first().click(); await tenang(p2); await lain.close();
   const sebelum = jawabanDb();
   await page.locator("main").getByRole("button", { name: /^B/ }).first().click(); await page.waitForTimeout(400);
