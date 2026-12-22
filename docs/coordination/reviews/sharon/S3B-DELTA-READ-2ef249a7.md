@@ -9,6 +9,6 @@ Three test files; no source.
 - **The printed reason:** runs only on a failed expectation, as the learner, in a rolled-back transaction; code, message and detail from the local server over synthetic data, safe in a public log. It uses the test's own session id, so a sitting-controller refusal would read «no refusal».
 - **The S3b classes** are now «Kelas PD A1 S3b …», so `bersihkan()` removes them. This closes what I listed as optional.
 
-**A2B-SP2:** the mechanism is proven locally (the builder's runs: sorted last green, sorted first red with NO_ACTIVE_MEMBERSHIP, green with the fix on the same state). The two CI failures are consistent with it; their reason was never captured. The «Mulai» breach is unchanged and has its own unit.
+**A2B-SP2:** the mechanism is proven locally (the builder's runs: sorted last green, sorted first red with NO_ACTIVE_MEMBERSHIP, green with the fix on the same state). The two CI failures are consistent with it; their reason was never captured. The «Mulai» breach is unchanged and has its own unit. **Classified UNRESOLVED by the owner (22 Dec):** «Unless new evidence establishes its cause and demonstrates its resolution». The local reproduction and the fixture change are evidence, not closure: CI never recorded its own reason. If it fails again, the printed reason goes to the Chief Architect and the reviewer before any rerun.
 
 **For FINAL:** CI on 2ef249a7d concluded (run 50941585309, queued at 01:11Z) and journeys on this sha with B5-W1b passing.

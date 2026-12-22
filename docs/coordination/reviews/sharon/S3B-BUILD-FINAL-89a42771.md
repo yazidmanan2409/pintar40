@@ -11,7 +11,7 @@ The specification's conditions and the forms ruling: a native post for the repla
 
 ## Stated openly
 - **S3B-U12 is short of its spec row:** the committed test checks the words on three pages and has no plant for that check (my miss at pre-freeze). The product condition was **measured once, by the builder**, on 2ef249a7d (`src` identical to this head), uncommitted: 12 pages, ID and EN, no «murid», «siswa», «kamu», «student», «learner» or false class claim; a planted «murid» red. Not my run; an issued certificate was never drawn. The extended test lands with the pre-run check PR, before S4.
-- A2B-SP2: the mechanism was reproduced and the test fixed; the earlier CI failures are consistent with it, their reason never captured.
+- A2B-SP2: the mechanism was reproduced and ~~the test fixed~~ the fixture changed; the earlier CI failures are consistent with it, their reason never captured. **Classified UNRESOLVED by the owner (22 Dec):** «Unless new evidence establishes its cause and demonstrates its resolution». The local reproduction and the fixture change are evidence, not closure: CI never recorded its own reason. If it fails again, the printed reason goes to the Chief Architect and the reviewer before any rerun.
 - «Mulai» refusals are not in this unit (its own spec).
 
 ## LATER (none blocks)
