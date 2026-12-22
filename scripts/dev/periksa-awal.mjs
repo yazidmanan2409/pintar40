@@ -217,7 +217,8 @@ export function kalimatVoid(salah) {
   ];
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// no top-level await: selftest/run.ts loads this file as CommonJS, which cannot wait for a module that awaits
+async function perintah() {
   const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
   const { salah, catatan } = await periksaAwal({
     perlu: (arg("perlu") ?? "db").split(",").filter(Boolean),
@@ -231,3 +232,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   process.stdout.write("pre-run check: ok\n");
   process.exit(0);
 }
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) void perintah();
