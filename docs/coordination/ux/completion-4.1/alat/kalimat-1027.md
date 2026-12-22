@@ -4,13 +4,23 @@ Read on `origin/main` @ `7ced3343c`, by reading only; nothing run or rendered. T
 
 How far TRUE goes: a refusal or result sentence was judged from the line that draws it and the database code it is mapped from; the rule was opened only where the sentence could fail on it. It is a reading, not a proof.
 
-**Read: 1027 of 1027.** 789 TRUE, 191 NO CLAIM, 27 IMPRECISE, 14 NOT DRAWN, 3 MISLEADS, 2 BY MESSAGE, 1 RECORDED.
+**Read: 1027 of 1027.** 785 TRUE, 191 NO CLAIM, 31 IMPRECISE, 14 NOT DRAWN, 3 MISLEADS, 2 BY MESSAGE, 1 RECORDED.
 
 **The other rows, fewer than five words (2,181): not checked.** They are mostly headings, buttons, field labels, names and units. 297 of them carry a status or negation word («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») and can still make a claim; none of the 297, nor of the rest, is to be called checked.
 
+## Second pass: the rule opened
+
+Bob, 22 Dec 22:07Z: for what a learner, teacher or school administrator reads about an answer, a result, a certificate, an account, a date or a person's rights, open the rule itself. 405 rows fall there (126 refusal and result codes, 279 others). **Rule opened**: the database condition or the code that decides the sentence was read. **Line**: judged from the line that draws it (and the code it is mapped from), as in the first pass.
+
+| Part | Rows | Rule opened | Line |
+|---|---|---|---|
+| 1. Refusal and result codes | 126 | 97 | 29 |
+
+Judged from the line in part 1: `mengajar.ulang.tolak.review_not_allowed`, `studio.kunci.tolak.ok`, `mengajar.cepat.tolak.konteks`, `studio.paket.masalah.workbook_course_rows_many`, `studio.paket.kode.package_failed`, `studio.terbitan.kode.release_failed`, `studio.konten.kode.content_review_not_allowed`, `studio.konten.kode.content_author_unknown`, `mengajar.sedia.kode.assign_failed`, `mengajar.cepat.tolak.menit`, `mengajar.cepat.tolak.izin`, `config.struktur.galat.tidak_berwenang`, `config.struktur.galat.simpul_tidak_sah`, `aktivasi.staf.gagal.DITOLAK`, `aktifkan.kode.PASSWORD_LEMAH.BOCOR`, `aktifkan.kode.PASSWORD_TERLALU_PANJANG`, `buka_kembali.galat.isian`, `buka_kembali.galat.isian_identitas`, `galat.maintenance_extended`, `galat.action_not_allowed`, `galat.definition_mix_total_baris`, `galat.check_run`, `galat.revision_created`, `galat.certificate_saved`, `emailuji.galat.ditolak`, `emailuji.galat.asal`, `email.kode.pratinjau`, `email.kode.isi`, `email.kode.ulang.isi`.
+
 ## (a) Learner
 
-155 rows: 116 TRUE, 30 NO CLAIM, 6 IMPRECISE, 1 BY MESSAGE, 1 MISLEADS, 1 NOT DRAWN.
+155 rows: 115 TRUE, 30 NO CLAIM, 7 IMPRECISE, 1 BY MESSAGE, 1 MISLEADS, 1 NOT DRAWN.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -124,7 +134,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 | `pengerjaan.galat.attempt_own_request` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
 | `pengerjaan.galat.attempt_reason_required` | `lib/pengerjaan-kontrak.ts:47` (built name) | NO CLAIM |
 | `pengerjaan.galat.window_not_allowed` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
-| `pengerjaan.galat.window_not_changeable` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
+| `pengerjaan.galat.window_not_changeable` | `lib/pengerjaan-kontrak.ts:47` (built name) | IMPRECISE: the catch-all for any failure of the write, a passing one too; it reads as permanent |
 | `pengerjaan.galat.recovery_authorisation_expired` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
 | `pengerjaan.galat.recovery_authorisation_used` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
 | `pelajaran.posisi` | `lib/posisi-pelajaran.ts:15` | NO CLAIM |
@@ -172,7 +182,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 
 ## (b) Teacher
 
-266 rows: 191 TRUE, 59 NO CLAIM, 8 NOT DRAWN, 6 IMPRECISE, 1 MISLEADS, 1 RECORDED.
+266 rows: 190 TRUE, 59 NO CLAIM, 8 NOT DRAWN, 7 IMPRECISE, 1 MISLEADS, 1 RECORDED.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -341,7 +351,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 | `mengajar.kelas.kepala.lainnya` | `lib/kepala-kelas.ts:33` | NO CLAIM |
 | `mengajar.kunci.lapor.sebab.dua` | `lib/laporan-kunci-kontrak.ts:13` | NO CLAIM |
 | `mengajar.kunci.lapor.galat.tidak_berwenang` | `lib/laporan-kunci-kontrak.ts:34` | TRUE |
-| `mengajar.kunci.lapor.galat.batas_harian` | `lib/laporan-kunci-kontrak.ts:35` | TRUE |
+| `mengajar.kunci.lapor.galat.batas_harian` | `lib/laporan-kunci-kontrak.ts:35` | IMPRECISE: the limit is 20 in the last 24 hours, not a calendar day: «besok» can be too early |
 | `mengajar.kunci.lapor.hasil.lainnya` | `lib/laporan-kunci-kontrak.ts:59` | TRUE |
 | `kesempatan.menunggu` | `lib/menunggu.ts:44` | TRUE |
 | `kesempatan.baris.hasil` | `lib/pengerjaan-kontrak.ts:200` | TRUE |
@@ -445,7 +455,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 
 ## (c) Administrator
 
-370 rows: 274 TRUE, 79 NO CLAIM, 13 IMPRECISE, 2 NOT DRAWN, 1 MISLEADS, 1 BY MESSAGE.
+370 rows: 273 TRUE, 79 NO CLAIM, 14 IMPRECISE, 2 NOT DRAWN, 1 MISLEADS, 1 BY MESSAGE.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -502,7 +512,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 | `config.kembali.kelas_semula` | `app/konfigurasi/page.tsx:1276` | NO CLAIM |
 | `config.pemeliharaan.mulai` | `app/konfigurasi/page.tsx:1477` | NO CLAIM |
 | `config.pemeliharaan.tabrakan.jumlah` | `app/konfigurasi/page.tsx:1494` | TRUE |
-| `galat.maintenance_input_invalid` | `app/konfigurasi/page.tsx:1506` | TRUE |
+| `galat.maintenance_input_invalid` | `app/konfigurasi/page.tsx:1506` | IMPRECISE: also refused when a notice has no message, or a text is over its limit; the sentence names neither |
 | `config.pemeliharaan.alasan.petunjuk` | `app/konfigurasi/page.tsx:1520` | TRUE |
 | `config.pemeliharaan.darurat.akhiri_tanya` | `app/konfigurasi/page.tsx:1597` | TRUE |
 | `config.pemeliharaan.akhiri.tanya` | `app/konfigurasi/page.tsx:1603` | NO CLAIM |
@@ -822,7 +832,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 
 ## (d) The rest
 
-236 rows: 208 TRUE, 23 NO CLAIM, 3 NOT DRAWN, 2 IMPRECISE.
+236 rows: 207 TRUE, 23 NO CLAIM, 3 NOT DRAWN, 3 IMPRECISE.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -977,7 +987,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 | `galat.maintenance_extended` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `galat.maintenance_confirmation` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `galat.place_not_a_kelas` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
-| `galat.place_staff` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.place_staff` | `lib/galat-kontrak.ts:479` (built name) | IMPRECISE: says «memegang» (holds); the rule also refuses a person who once held a staff role or is recorded as staff, who has no role to be found |
 | `galat.place_already_placed` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `galat.place_elsewhere` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
 | `galat.promo_changed` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
