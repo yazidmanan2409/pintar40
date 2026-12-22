@@ -1,13 +1,13 @@
 {
- "sumber": "SESI-BERAKHIR-KATA.md (Daisy, 22 Dec 2026, to SESSION-ENDED-UNIT-SPEC 4f9a8b5b9).",
+ "sumber": "SESI-BERAKHIR-KATA.md (Daisy, 22 Dec 2026; owner-approved).",
  "kunci": {
   "pengerjaan.berakhir.judul": [
    "Sesi di perangkat ini sudah berakhir.",
    "Your session on this device has ended."
   ],
   "pengerjaan.berakhir.belum": [
-   "{n} jawaban belum sampai ke PINTAR.",
-   "Answers that have not reached PINTAR yet: {n}."
+   "{n} jawaban belum pasti tersimpan di PINTAR.",
+   "Answers that may not be saved in PINTAR: {n}."
   ],
   "pengerjaan.berakhir.tak_disimpan": [
    "{m} pilihan belum disimpan dengan «Simpan jawaban ini», jadi tidak tercatat.",
@@ -25,17 +25,29 @@
    "Masuk lagi",
    "Sign in again"
   ],
-  "sync.offline": [
-   "Tidak tersambung ke internet. Jawaban yang belum sampai ke PINTAR disimpan di perangkat ini. Biarkan halaman ini terbuka; jawaban itu dikirim saat tersambung lagi.",
-   "You are offline. Answers that have not reached PINTAR yet are kept on this device. Keep this page open; they are sent once you are back on."
-  ],
   "pengerjaan.berakhir.belum_dipastikan": [
-   "PINTAR tidak pernah memastikan menerima {n} jawaban dari perangkat ini.",
-   "Answers from this device that PINTAR never confirmed receiving: {n}."
+   "{n} jawaban di perangkat ini belum pasti tersimpan di PINTAR.",
+   "Answers on this device that may not be saved in PINTAR: {n}."
+  ],
+  "pengerjaan.berakhir.tak_bisa_dikirim": [
+   "Jawaban itu tidak bisa dikirim lagi.",
+   "They can no longer be sent."
   ],
   "pengerjaan.berakhir.beri_tahu": [
    "Beri tahu yang memberikan asesmen ini.",
    "Tell whoever gave you this assessment."
+  ],
+  "siklus.di.penguasaan_dikumpulkan_arti": [
+   "Hasilnya sedang disiapkan.",
+   "Its result is being prepared."
+  ],
+  "pengerjaan.waktu_habis_kirim": [
+   "Waktu sudah habis. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Belum diketahui apakah masih bisa tersimpan. Biarkan halaman ini terbuka.",
+   "Time is up. Answers that may not be saved in PINTAR are still on this device. It is not known yet whether they can still be saved. Keep this page open."
+  ],
+  "sync.offline": [
+   "Tidak tersambung ke internet. Jawaban yang belum pasti tersimpan di PINTAR masih di perangkat ini. Biarkan halaman ini terbuka; PINTAR mencoba mengirimnya saat tersambung lagi.",
+   "You are offline. Answers that may not be saved in PINTAR are still on this device. Keep this page open; PINTAR tries to send them once you are back on."
   ]
  }
 }
