@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Closure 4.1, A: S2b and S3a against the original approvals; grades for the AR-E rows (code readings) | VERDICT (reading) | [CLOSURE-A-S2B-S3A-AND-AR-E.md](CLOSURE-A-S2B-S3A-AND-AR-E.md) |
 | 2026-12-22 | Pre-run check PR #155 @ af4178a3: first read, three items to fix | NOT FINAL | [PRERUN-155-READ-af4178a3.md](PRERUN-155-READ-af4178a3.md) |
 | 2026-12-22 | Closure 4.1, G: the tests to be challenged, chosen from checks that once passed wrongly (selection only, not run) | SELECTION | [CLOSURE-G-CHALLENGE-LIST.md](CLOSURE-G-CHALLENGE-LIST.md) |
 | 2026-12-22 | Closure 4.1, B: known answer sets worked by hand from the approved rules (design only, not run) | DESIGN | [CLOSURE-B-KNOWN-ANSWER-SETS.md](CLOSURE-B-KNOWN-ANSWER-SETS.md) |
