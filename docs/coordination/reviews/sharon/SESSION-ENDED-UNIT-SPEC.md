@@ -112,11 +112,11 @@ Her words are the words of record for this unit.
 | **Cannot be known** | Time up with no network; or `SUBMITTED` or `EXPIRED`, not yet scored, with this session still the writer (the late window may be open, and the page is not told its length) | The words say it is not yet known, and claim neither. §5a shows only «never confirmed» |
 
 **Rulings on the other lines** (words only, both registers; Daisy):
-- `pengerjaan.waktu_habis_kirim`: **misstates** whenever nothing is in flight, online too (a refused send is not retried). One sentence for every case: time is up, some answers have not reached PINTAR, it is not yet known whether they can still be sent; keep the page open. `sync.offline` is **not drawn beside it** (it promises a send): one condition in the player.
+- `pengerjaan.waktu_habis_kirim`: **misstates** whenever nothing is in flight, online too (a refused send is not retried). One sentence for every case: time is up, some answers have not reached PINTAR, it is not yet known whether they can still be sent; keep the page open. ~~`sync.offline` is **not drawn beside it** (it promises a send): one condition in the player.~~ Withdrawn, §12.
 - `sync.belum_terkirim`: **misstates.** When the hand-in request itself fails, every answer has already been received and none is on the device, yet it says they are kept there. New meaning, true in every case: the hand-in is not confirmed; try again once connected. It claims nothing about where answers are.
 - `sync.pending` («Mengirim …»): **misstates** after a refused send, when nothing is retrying. New meaning: some answers have not reached PINTAR yet.
 
-**Tests added:** offline at time-up reads neither «sedang dikirim» nor «dikirim saat tersambung»; a hand-in whose request fails after every answer was received claims nothing about the device; a too-late line after a hand-in elsewhere says both things. Red on `main`. No scoring, time-limit or rule change.
+**Tests added:** offline at time-up reads ~~neither~~ no «sedang dikirim» ~~nor «dikirim saat tersambung»~~; a hand-in whose request fails after every answer was received claims nothing about the device; a too-late line after a hand-in elsewhere says both things. Red on `main`. No scoring, time-limit or rule change.
 
 ## 10. Daisy `e783ca074`, ruled
 
@@ -133,3 +133,5 @@ A sitting that is handed in or expired but not yet scored still takes a late ans
 ## 12. The time-up sentence of record
 
 The owner-approved sentence, as relayed by the Chief Architect: «Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka.» ~~The longer text in `9b2a82c9c`~~ was written afterwards and the owner has not seen it. It meets §9: it claims neither sent nor lost. The primary-school row takes «jawabanmu».
+
+**The offline note at time-up (Daisy's point, `40b13bd72`).** The approved sentence does not say the answers are on the device. The new `sync.offline` does, and says PINTAR *tries* to send them, so it promises nothing. **It stays drawn beside the time-up line** when there is no network: no condition to build. The withdrawal above is this.
