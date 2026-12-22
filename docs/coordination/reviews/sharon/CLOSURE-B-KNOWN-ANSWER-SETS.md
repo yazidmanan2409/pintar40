@@ -89,7 +89,7 @@ M01, M04, M05: `docs/rebuild/07`. M02 and M03: Dr Gladys's learning-cycle specif
 | A05 | teacher ends a sitting «Dinilai»; «Tidak dihitung» | the first uses an attempt, the second none (A1) |
 | A06 | the sitting recovered on another device | no attempt used, no time added |
 | A07 | time runs out | scored from what was answered; the attempt is used |
-| A08 | the assignment ended or withdrawn during a sitting | **no written rule found** on whether it uses an attempt: record what happens and ask |
+| A08 | the assignment ended or withdrawn during a sitting | ~~**no written rule found** on whether it uses an attempt: record what happens and ask~~ by code reading no attempt is used and nothing is scored (a sitting already past its deadline ends by time instead); no written rule found: confirm with the owner |
 
 ### Professional learning (B10)
 | Set | Case | Expected |

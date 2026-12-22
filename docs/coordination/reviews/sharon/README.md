@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | Closure 4.1: how every sitting ends; professional-learning acceptance criteria; figures mixing test versions (code reading) | READING | [CLOSURE-ENDINGS-AND-PL-CRITERIA.md](CLOSURE-ENDINGS-AND-PL-CRITERIA.md) |
 | 2026-12-22 | Closure 4.1, B12 to B14: how the report figures count, seven readings checked (code reading) | READING | [CLOSURE-B-FIGURES-READ.md](CLOSURE-B-FIGURES-READ.md) |
 | 2026-12-22 | Closure 4.1, A: S2b and S3a against the original approvals; grades for the AR-E rows (code readings) | VERDICT (reading) | [CLOSURE-A-S2B-S3A-AND-AR-E.md](CLOSURE-A-S2B-S3A-AND-AR-E.md) |
 | 2026-12-22 | Pre-run check PR #155 @ af4178a3: first read, three items to fix | NOT FINAL | [PRERUN-155-READ-af4178a3.md](PRERUN-155-READ-af4178a3.md) |
