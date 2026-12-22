@@ -212,9 +212,9 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-57 | Held until the reviewer has read it (F18 row 1). | F18 | — | held |
 | C-58 | Held until the reviewer has read it (F18 row 2). | F18 | — | held |
 | C-59 | Held until the reviewer has read it (F18 row 3). | F18 | — | held |
-| C-60 | Held until the reviewer has read it (F18 row 4). | F18 | — | held |
-| C-61 | Held until the reviewer has read it (F18 row 5). | F18 | — | held |
-| C-62 | Held until the reviewer has read it (F18 row 7). | F18 | — | held |
+| C-60 | ~~Held until the reviewer has read it.~~ A line promises reopening with a PIN; not every account can. | F18 row 4 (reviewer’s words) | — | wording finding |
+| C-61 | ~~Held until the reviewer has read it.~~ A line says e-mails are sent; they are attempted after the reply, and an owner with no e-mail gets none. | F18 row 5 (reviewer’s words) | — | wording finding |
+| C-62 | ~~Held until the reviewer has read it.~~ The reopening line offers more than the request queue accepts. | F18 row 7 (reviewer’s words) | — | wording finding |
 | C-63 | A result of 2 in 3 reads «67%» beside a 67% target marked not reached (non-certifying result page and the extra-attempt queue; rated Low by the reviewer). | reviewer’s item | — | to confirm on screen |
 | C-64 | No written rule says whether an assignment ended during a sitting uses up an attempt. | reviewer’s item | — | for the owner: no rule |
 | C-65 | In every class, a sitting that ran out of time is shown to the teacher as handed in («Sudah mengumpulkan», «Yang mengumpulkan: n dari m», the pupil page, the professional record). Words only. | reviewer’s item (known-answer sets P05, P07) | — | to confirm on screen |
