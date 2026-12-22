@@ -137,7 +137,7 @@ Studio is the least migrated surface and the one Dr Gladys hit.
 | W2.9 | **Platform admin lists paged** | CR-49, CAP-10 | PARTIAL | S |
 | W2.10 | **Names and reads at scale**: prove FD-4 at 10× staging's enrolments; roster reads by id list | FD-4 | PARTIAL | M |
 | W2.11 | Transfer between schools: the destination school by name **needs an authorization ruling** first (W7.3) | CR-41, OP-4, RV-18 | PARTIAL | M after Y |
-| W2.12 | UX items outside Studio: «nomor induk» read as NIS (UX-09); Konfigurasi waiting counts (UX-33); per-class flags on the teacher's home (UX-37); a new result as the next action (UX-40); the educator recovery line (UX-45); the certificate refusal label (UX-46); «Penguasaan per bagian» heading (UX-41); release verbs «Siapkan/Sediakan» (UX-19, Dr Gladys's word) | UX register | OPEN / PARTIAL | M total |
+| W2.12 | UX items outside Studio: «nomor induk» read as NIS (UX-09); Konfigurasi waiting counts (UX-33); per-class flags on the teacher's home (UX-37); a new result as the next action (UX-40); the educator recovery line (UX-45); the certificate refusal label (UX-46); «Penguasaan per bagian» heading (UX-41); release verbs «Siapkan/Sediakan» (UX-19, Dr Gladys's word) | UX register | OPEN / PARTIAL | M total *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)* |
 | W2.13 | Pemetaan Awal offered where none exists (RV-7) | RV-7 | OPEN | S |
 | W2.14 | Educator as learner: polish inside the learner screens | CR-57 | OPEN | S |
 

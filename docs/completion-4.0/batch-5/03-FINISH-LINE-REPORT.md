@@ -148,7 +148,7 @@ Staging was checked read-only on 3 Nov. Full table: `02` condition 5.
 | Staging backup verified (< 24 h, restorable) | Owner | **Open; blocks the merge** |
 | Promotion authorised | Owner | **Open; blocks the merge** |
 | RV-9 / W3.9: keep «Peserta» and «Kenaikan» at class and school level, or approve distinct labels | Dr Gladys | **Open**; the approved words are in place (`02` Q1) |
-| UX-41 heading: «Penguasaan per bagian» or «Penguasaan per tujuan pembelajaran» | Dr Gladys | **Open**; the approved words are in place (`02` Q2) |
+| UX-41 heading: «Penguasaan per bagian» or «Penguasaan per tujuan pembelajaran» | Dr Gladys | ~~**Open**; the approved words are in place (`02` Q2)~~ *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)* |
 | Engineering-written strings for review (`02` Q3) | Dr Gladys / Daisy | **Open** |
 | W3.8 report body and A4 print composition | Daisy | **Open**; registered, not invented |
 | PD Kelas «Lihat bukti» (W2.16 item 5) | Daisy | **Open** |

@@ -268,7 +268,7 @@
 - **Evidence:** **missing: no seeded PD class exists**, so no screenshot (03, «Missing evidence»). The ordinary class pages are in `batch-3/evidence/w65/` (e.g. `13-riwayat.png`), and the code is cited above. A PD class is reproduced on a disposable stack before the composition is accepted.
 - **Acceptance:** DAISY-35's own (BRD:260); UX1-AJAR-KATA-01 holds.
 
-### C3 · W3.9 / UX-41: the metric labels and the heading (dependency, not Daisy's)
+### C3 · W3.9 / UX-41: the metric labels and the heading (dependency, not Daisy's) *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)*
 - **Status:** Dr Gladys's words. The approved «Peserta», «Kenaikan» and «Penguasaan per bagian» are kept (D-157(a)); the questions are in `batch-5/02-PROMOTION-PRECONDITIONS.md`, condition 1.
 - **Daisy:** lays out C1 with the approved words and must not replace them. **They are not placeholders:** a labelled slot is used only for wording that is genuinely unresolved (for example, a report title on Dr Gladys's pending list, G6).
 
@@ -499,7 +499,7 @@ B3 and B4 stay separate: one has a written rule and the other has none.
 |---|---|
 | Owner | F-11 (the master, the physical proofs); the D-161 items still open (the application name in running text, the tab-icon colour and proxy paths); D-074(10) |
 | Engineering, approved in principle | the certificate's sage accent: D-162, migration 194, under the Batch 6 gate |
-| Dr Gladys | W3.9, UX-41; W4.2 (OP-6, OP-7, the L4 §4 list); `auth.link_sent`; the Batch 5–6 engineering strings; the universal-term proposal (`batch-0/08`) |
+| Dr Gladys | W3.9, UX-41; W4.2 (OP-6, OP-7, the L4 §4 list); `auth.link_sent`; the Batch 5–6 engineering strings; the universal-term proposal (`batch-0/08`) *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)* |
 | Engineering | every «E» row of the register, and print beyond Chromium |
 
 **Register gaps: UX-42, UX-44, UX-47.** They are «for the UI/UX POLISHED pass» with no owner, and absent from C. **Proposed owner and disposition, for the owner's approval (O10).** Approving them closes these known ownership gaps; it does not by itself prove the inventory exhaustive.
