@@ -22,8 +22,8 @@
 #   1. With a [db] step asked for: bersih.sh --hapus, then siap.sh. The [db] steps run only once siap prints READY. If it
 #      prints INFRA, there is no local stack: the other steps still run (as in ci, they need none), every [db] step is
 #      NOT RUN, and the run is VOID. With no [db] step asked for, the stack is not started at all.
-#   2. Each step in turn. The suite and the plants are each preceded by a FORCED `supabase db reset --local`, so a db
-#      suite never runs on a world another run has used (I-2). `--tanpa-reset` skips it, for replaying I-2 only: those
+#   2. Each step in turn. The suite, the plants and the red cases are each preceded by a FORCED `supabase db reset --local`,
+#      so none runs on a world another run has used (I-2). `--tanpa-reset` skips it, for replaying I-2 only: those
 #      steps carry an INFRA (world) row, and under S-1 such a run is never GREEN (RED if a row fails, else VOID), its FAIL rows not attributed to the code until a reset run reproduces them.
 #   3. While a step runs, a heartbeat every PREFLIGHT_DENYUT seconds (default 120): `siap.sh --denyut`, the runtime,
 #      the database and the disk. The FIRST lost heartbeat stops the step at once and the run is VOID (I-1). H-1: a
@@ -295,7 +295,7 @@ run_step() { # <name>
   local name="$1" cmd log="$OUT/$1.log" pid rc lost="" t0 next
   cmd="$(cmd_for "$name")" || { row "== $name: unknown step"; FAILED=1; return; }
   echo "== $name" >> "$SUM"
-  if [ "$RESET" = 1 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = migrations ]; }; then
+  if [ "$RESET" = 1 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = redcase ] || [ "$name" = migrations ]; }; then
     if ! timeout 900 npx --no-install supabase db reset --local > "$OUT/$name-reset.log" 2>&1; then
       local hb k sehat=1
       hb="$(heartbeat)" || sehat=0
@@ -343,7 +343,7 @@ run_step() { # <name>
   # the machine's health through the step: every beat READY (a lost one stopped it above) and READY at its end
   local hb sehat=1 k
   hb="$(heartbeat)" || sehat=0
-  if [ "$RESET" = 0 ] && { [ "$name" = suite ] || [ "$name" = plants ]; }; then
+  if [ "$RESET" = 0 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = redcase ]; }; then
     # I-2: a db step on a world that was not reset is not clean evidence; listed as INFRA, and its FAIL rows still count
     row "INFRA  $name  world: the database was not reset before this step (--tanpa-reset)"; VOID=1
   fi

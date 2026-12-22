@@ -83,6 +83,12 @@ const byId = new Map(manifest.tests.map((t) => [t.id, t]));
 const only = patterns.length
   ? manifest.tests.filter((t) => patterns.some((p) => matches(t.id, p))).map((t) => t.id)
   : undefined;
+/**
+ * The asked ids that are db tests. Only these pick a suite: a static or app id can share a suite's prefix (F03-S01), and
+ * a suite picked for it would ask for a database the selection does not read (AWAL-K01). A db id claimed by no suite
+ * would leave the pre-run check silent, so none may be (AWAL-K02).
+ */
+const dbDiminta = only?.filter((id) => byId.get(id)?.runner === "db");
 /** A pattern that names nothing is a typo, and a typo must not look like a green run. */
 const unmatchedPatterns = patterns.filter((p) => !manifest.tests.some((t) => matches(t.id, p)));
 
@@ -214,7 +220,8 @@ const DB_RUNNERS = [
  * silently skipped by every targeted run.
  */
 function pickedDbRunners(): typeof DB_RUNNERS[number][] {
-  // AR-C T-F22-K06: the suites that own the ids asked for, and the suites they need, in file order
+  // AR-C T-F22-K06: the suites that own the db ids asked for, and the suites they need, in file order
+  const only = dbDiminta;
   return pilihSuiteDb(DB_RUNNERS, only ?? null);
 }
 
@@ -1654,11 +1661,7 @@ async function main() {
     return;
   }
   // THE PRE-RUN CHECK (scripts/dev/periksa-awal.mjs): before the first row, for what the selected tests need
-  // The database is needed when a selected test is a db test (or requires it, below), and when suites will really
-  // execute: a targeted run picks suites by id prefix, so a static id can pick one, which needs none without a database
-  const mintaDb = manifest.tests.some((t) => t.runner === "db" && (!only || only.includes(t.id)));
-  const jalanSuite = pickedDbRunners().length > 0 && Boolean(process.env.SUPABASE_DB_URL) && hasPsql();
-  const perlu = new Set<string>(mintaDb || jalanSuite ? ["db"] : []);
+  const perlu = new Set<string>(pickedDbRunners().length ? ["db"] : []);
   for (const t of [...staticTests, ...appTests]) if (!only || only.includes(t.id)) for (const r of t.requires ?? []) perlu.add(r);
   const awal = await periksaAwal({ perlu: [...perlu], appPort: Number(process.env.SELFTEST_APP_PORT ?? 3999), sempit: Boolean(only) });
   for (const c of awal.catatan) log(`pre-run check: ${c}`);

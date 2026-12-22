@@ -8193,7 +8193,12 @@
     {
       "id": "AWAL-K01",
       "runner": "static",
-      "proves": "the pre-run check asks for a database exactly when one is read, red first, selftest/periksa-awal.test.ts executes selftest/run.ts as a child: a static id that picks a db suite by prefix runs with no database; a db id without one is refused VOID before the run header; the static id with a database that does not answer is refused, because the suite would execute"
+      "proves": "a targeted run asks for a database only for a db test, red first, selftest/periksa-awal.test.ts executes selftest/run.ts as a child with no database: a static id that shares a db suite's prefix runs and passes; a db id is refused VOID before the run header"
+    },
+    {
+      "id": "AWAL-K02",
+      "runner": "static",
+      "proves": "every db id of the manifest is claimed by a db suite's prefix in selftest/run.ts, so none can pick no suite and leave the pre-run check asking for no database, selftest/periksa-awal.test.ts"
     },
     {
       "id": "ARB-JAGA-01",
