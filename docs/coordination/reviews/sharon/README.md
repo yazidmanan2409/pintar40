@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-22 | KB PR #153 @ `645e11dd` | **Read**: one correction before merge (heading not yet built); not FINAL | [KB-153-READ-645e11dd.md](KB-153-READ-645e11dd.md) |
 | 2026-12-22 | «Mulai» @ `0e62d00b8` | **FINAL: PASS**, no blocker | [MULAI-DIFF-READ-0e62d00b.md](MULAI-DIFF-READ-0e62d00b.md) |
 | 2026-12-22 | Signed-out learner, held answers | **Criteria list** (existing only; no finding) | [SIGNED-OUT-ANSWERS-CRITERIA.md](SIGNED-OUT-ANSWERS-CRITERIA.md) |
 | 2026-12-22 | S4 spec, L-98 final | **SPEC final**: two keys, no line under the competency figure | [S4-UNIT-SPEC.md](S4-UNIT-SPEC.md) |
