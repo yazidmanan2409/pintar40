@@ -13462,6 +13462,8 @@ export const experienceTests: SelfTest[] = [
       c.expect(/\{s\("lapor\.halaman"\)\} \{kataHalaman\(halaman, locale\)\}/.test(lapor) && !/<span className="pin-num">\{halaman\}<\/span>/.test(lapor)
         && /<input type="hidden" name="dari" value=\{halaman\} \/>/.test(lapor), "«Laporkan masalah» shows the page's path, or no longer carries it for engineering");
       c.expect(/\{kataHalaman\(l\.halaman, locale\)\}/.test(baca("src", "app", "lapor", "saya", "page.tsx")), "«Laporan saya» shows a report's page as its path");
+      const triase = baca("src", "app", "konfigurasi", "page.tsx");
+      c.expect(/\{kataHalaman\(l\.halaman, locale\)\}/.test(triase) && !/>\{l\.halaman\}</.test(triase), "the reader of a problem report is shown its page as a path");
       // RV-2: a security event this page has no words for reads in the Jejak audit's words, never its code
       const catatan = baca("src", "components", "keamanan", "CatatanKeamanan.tsx");
       // RESTATED FOR W3.3 (Batch 2): the moment's year and time zone moved into the one date helper (src/lib/tanggal.ts);

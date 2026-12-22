@@ -287,7 +287,7 @@ export default async function Kelas({
                     <span className="pin-rowmeta">
                       {r.terbitPada ? (
                         <span>
-                          {s("mengajar.siap.diterbitkan")} {tanggal(r.terbitPada, "baca", locale, zona)}
+                          {s(r.asal === "PINTAR" ? "mengajar.siap.diterbitkan.pintar" : "mengajar.siap.diterbitkan")} {tanggal(r.terbitPada, "baca", locale, zona)}
                         </span>
                       ) : null}
                     </span>

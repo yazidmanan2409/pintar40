@@ -4,7 +4,7 @@ import type { JenisAnggota } from "@/lib/mengajar";
 import { kalimatJumlah, labelMetrik, PopulasiKelas, type Envelope } from "@/components/bukti";
 import { kunciMuncul } from "@/components/bukti/muncul";
 import NilaiLaporan from "@/components/bukti/NilaiLaporan";
-import { daftarKata, JudulBagian } from "@/components/laporan/tata";
+import { daftarKata, JudulBagian, tanpaTitik } from "@/components/laporan/tata";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 import { isi } from "@/lib/isi";
 import { pesertaKelas } from "@/lib/peserta-kelas";
@@ -212,7 +212,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
         kalimat = isi(s(`laporan.komposisi.topik_di_bawah_banyak${sebagian}`), {
           n: format.number(bawah.length, locale),
           m: format.number(berangka.length, locale),
-          nama: namaTopik(rendah),
+          nama: tanpaTitik(namaTopik(rendah)),
           p: persenJujur(Number(rendah.mean_score), locale, [target]),
         });
       }
@@ -220,7 +220,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
       kalimat = isi(s(`laporan.komposisi.topik_semua${sebagian}`), { target: persen(target), m: format.number(berangka.length, locale) });
     } else {
       const rendah = [...berangka].sort((a, b) => Number(a.mean_score) - Number(b.mean_score))[0];
-      if (rendah) kalimat = isi(s("laporan.komposisi.topik_terendah"), { nama: namaTopik(rendah) });
+      if (rendah) kalimat = isi(s("laporan.komposisi.topik_terendah"), { nama: tanpaTitik(namaTopik(rendah)) });
     }
     if (kalimat) kalimat += ekor;
   }

@@ -10418,6 +10418,26 @@
       "id": "S4H-B08",
       "runner": "static",
       "proves": "renders both heading parts and reads the source stylesheets' rules: a section's letter and a report's letter are one shared ring"
+    },
+    {
+      "id": "S4H-D01",
+      "runner": "static",
+      "proves": "reads the rendered html of the class report's headline: a statement's full stop does not survive inside another sentence"
+    },
+    {
+      "id": "S4H-D02",
+      "runner": "static",
+      "proves": "reads the source of the correction table and its stylesheet rule: a long address folds"
+    },
+    {
+      "id": "S4H-D03",
+      "runner": "static",
+      "proves": "reads the source of the admin's report view and the copy table: headings for the reader, the form's questions unchanged"
+    },
+    {
+      "id": "S4H-D04",
+      "runner": "static",
+      "proves": "reads the copy table and the source of the three places that say who published a chapter"
     }
   ]
 }

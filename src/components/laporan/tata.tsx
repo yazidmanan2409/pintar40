@@ -10,10 +10,13 @@ import { t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
  * JudulBagian (#4, #4b): every section's heading is the same — the letter and the title, outside any card, 22/28 600 —
  * and the letter is READ, not hidden: a screen reader hears «Bagian C, Kenaikan» (G-02).
  */
+/** A name that is itself a sentence (an objective's statement), set inside another sentence: without its closing mark. */
+export const tanpaTitik = (x: string) => x.trim().replace(/[.;:]+$/, "");
+
 export function daftarKata(xs: readonly string[], locale: Locale): string {
   // Reporting Quality Gate (9 Nov): a topic is named by its objective's statement, which is a sentence ending in a
   // full stop; inside a list it is a phrase (never «…barisannya., Kalian…» or «…barisannya. di bawah target»)
-  const isi = xs.map((x) => x.trim().replace(/[.;:]+$/, "")).filter((x) => x !== "");
+  const isi = xs.map(tanpaTitik).filter((x) => x !== "");
   if (isi.length <= 1) return isi.join("");
   const dan = locale === "en" ? "and" : "dan";
   const sambung = locale !== "en" && isi.some((x) => / dan /.test(x)) ? "serta" : dan;

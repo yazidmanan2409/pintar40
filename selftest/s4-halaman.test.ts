@@ -467,4 +467,62 @@ export const s4HalamanTests: SelfTest[] = [
       return c.verdict("the letter of a section heading and of a report heading are drawn by one shared rule and declare the same look");
     },
   },
+  {
+    id: "S4H-D01", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const ok = (metric_id: string, value: unknown) => ({ status: "ok", readiness: "SUFFICIENT_EVIDENCE", metric_id, label_key: "metrik.topik.label", meaning_key: "metrik.topik.arti", value, sample: 29 });
+      // an objective's statement is a sentence with its own full stop; the headline sets it inside another sentence
+      const topik = (v: number[]) => [ok("class.participants", 29), ok("class.topic_mastery", v.map((x, i) => ({ objective_id: String(i), competency: `Sistem pencernaan ${"ABC"[i]}.`, mean_score: x, learners: 29 })))];
+      const p = { locale: "id", persona: "educator", jenis: "LEARNER", namaKelas: "Kelas 7A", buktiHref: null };
+      const [rendah, banyak] = gambar(repoRoot, "src/components/laporan/KomposisiKelas.tsx", [{ ...p, entries: topik([0.6, 0.8]), target: null }, { ...p, entries: topik([0.3, 0.4, 0.5]), target: 0.75 }]);
+      const teks = (h: string | undefined) => (h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      c.expect(teks(rendah).includes("Penguasaan terendah ada pada Sistem pencernaan A.") && !teks(rendah).includes("A.."), `the headline reads «${teks(rendah).slice(0, 200)}»`);
+      c.expect(teks(banyak).includes("Yang paling rendah: Sistem pencernaan A (30%)."), `the headline reads «${teks(banyak).slice(0, 220)}»`);
+      return c.verdict("renders the class report: a topic named by its statement stands in the headline without the statement's own full stop");
+    },
+  },
+  {
+    id: "S4H-D02", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      c.expect(/<span key="e" className="pin-num pin-alamat">\{o\.email\}<\/span>/.test(baca(repoRoot, "src/app/aktivasi/orang/page.tsx")), "the address in «Koreksi data orang» cannot fold");
+      c.expect(ada(gaya(repoRoot), ".pin-alamat", /overflow-wrap:\s*anywhere/), "a long address still holds its column wide");
+      return c.verdict("the source of the correction table and the stylesheet: a long address folds, so the act after it stays inside the table");
+    },
+  },
+  {
+    id: "S4H-D03", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const triase = tanpaKomentar(baca(repoRoot, "src/app/konfigurasi/page.tsx"));
+      c.expect(/\{sl\("lapor\.baca\.lakukan"\)\}<\/dt><dd>\{l\.lakukan\}/.test(triase) && /\{sl\("lapor\.baca\.harapan"\)\}<\/dt><dd>\{l\.harapan\}/.test(triase),
+        "the reader of a problem report is still asked the reporter's questions");
+      for (const [k, id, en] of [["lapor.baca.lakukan", "Yang dilakukan pelapor", "What the reporter did"], ["lapor.baca.harapan", "Yang diharapkan pelapor", "What the reporter expected to happen"],
+        ["lapor.lakukan", "Apa yang Anda lakukan?", "What did you do?"]] as const) {
+        c.expect(t(k as HleEvent, "staff") === id && t(k as HleEvent, "staff", { locale: "en" }) === en, `${k} reads «${t(k as HleEvent, "staff")}»`);
+      }
+      return c.verdict("the source of the admin's view heads a report for its reader, in the copy table's words; the reporter's form keeps its questions");
+    },
+  },
+  {
+    id: "S4H-D04", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      for (const [k, id, en] of [["mengajar.siap.diterbitkan.pintar", "Diterbitkan PINTAR", "Published by PINTAR"],
+        ["mengajar.layak.kelas_baru", "Materi yang sudah terbit belum disediakan untuk", "Published material is not yet available to"],
+        ["mengajar.layak.terbit", "sudah terbit, tetapi belum disediakan untuk", "is published, but is not yet available to"],
+        ["mengajar.layak.sebab", "Sudah terbit dan bisa disediakan kapan pun Anda siap.", "Published, and can be made available whenever you are ready."],
+        ["mengajar.langkah.f4w", "Sudah terbit. Bisa disediakan sekarang; murid mulai sesuai jendela yang Anda pilih.", "Published. Can be made available now; students start according to the window you choose."],
+        ["mengajar.materi.sub", "Urutan mengikuti kurikulum sekolah. Menyediakan materi tidak sama dengan menerbitkannya.", "Order follows the school's curriculum. Making material available is not the same as publishing it."],
+        ["mengajar.cepat.bab.arti", "Soal diambil dari terbitan yang berlaku untuk bab ini.", "Items come from the current release for this chapter."]] as const) {
+        c.expect(t(k as HleEvent, "educator") === id && t(k as HleEvent, "educator", { locale: "en" }) === en, `${k} reads «${t(k as HleEvent, "educator")}»`);
+      }
+      const kelas = tanpaKomentar(baca(repoRoot, "src/app/mengajar/[kelas]/page.tsx")), siapkan = tanpaKomentar(baca(repoRoot, "src/app/mengajar/[kelas]/siapkan/page.tsx"));
+      const pilih = /s\((?:r|dipilih)\.asal === "PINTAR" \? "mengajar\.siap\.diterbitkan\.pintar" : "mengajar\.siap\.diterbitkan"\)/g;
+      c.expect((kelas.match(pilih) ?? []).length === 1 && (siapkan.match(pilih) ?? []).length === 2, "a chapter's «published by» does not follow who published it, in all three places");
+      c.expect(!/s\("mengajar\.siap\.diterbitkan"\)/.test(kelas + siapkan), "one place still says the school published every chapter");
+      return c.verdict("the copy table and the source of the class page and «Siapkan»: a chapter PINTAR published says so in all three places, and the neighbouring sentences hold for both");
+    },
+  },
 ];

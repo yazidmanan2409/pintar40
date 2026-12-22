@@ -3437,6 +3437,8 @@ select:not([multiple]):not([size]) {
 .pin-tabel tbody tr > * { height: var(--control-lg); }
 .pin-tabel .pin-angka { text-align: right; }
 .pin-tabel .pin-sempit { width: 0; white-space: nowrap; }
+/* DC-27: a long address folds, so the column after it, the page's one act, stays inside the table at 1280 */
+.pin-alamat { overflow-wrap: anywhere; }
 .pin-tabel-nama { font-weight: var(--weight-strong); color: var(--ink-1); min-width: 16ch; overflow-wrap: break-word; }
 /* the row's name is held still when the table scrolls sideways; it carries its row's ground with it */
 .pin-tabel thead th:first-child, .pin-tabel .pin-tabel-nama { position: sticky; left: 0; z-index: 1; }

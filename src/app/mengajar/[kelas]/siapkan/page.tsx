@@ -166,7 +166,7 @@ export default async function Siapkan({
                     {/* DAISY-26 (UX-20): the date says which release; its version number means nothing to a teacher */}
                     <span className="pin-rowmeta">
                       {r.terbitPada ? (
-                        <span>{s("mengajar.siap.diterbitkan")} {tanggal(r.terbitPada, "baca", locale, zona)}</span>
+                        <span>{s(r.asal === "PINTAR" ? "mengajar.siap.diterbitkan.pintar" : "mengajar.siap.diterbitkan")} {tanggal(r.terbitPada, "baca", locale, zona)}</span>
                       ) : null}
                     </span>
                     {tahan ? null : <span className="pin-pill pin-info">{s("mengajar.status.siap")}</span>}
@@ -226,7 +226,7 @@ export default async function Siapkan({
           </div>
           <p className="pin-meta">
             {/* DAISY-26 (UX-20): no version number; the date says which release */}
-            {dipilih.terbitPada ? `${s("mengajar.siap.diterbitkan")} ${tanggal(dipilih.terbitPada, "baca", locale, zona)} · ` : ""}
+            {dipilih.terbitPada ? `${s(dipilih.asal === "PINTAR" ? "mengajar.siap.diterbitkan.pintar" : "mengajar.siap.diterbitkan")} ${tanggal(dipilih.terbitPada, "baca", locale, zona)} · ` : ""}
             {`${format.number(isi.pelajaran, locale)} ${s("mengajar.siap.pelajaran")}`}
             {` · ${format.number(isi.soal, locale)} ${s("mengajar.siap.soal")}`}
           </p>

@@ -1,4 +1,5 @@
 import { jumlahKesempatanMenunggu } from "@/lib/pengerjaan";
+import { kataHalaman } from "@/lib/kata-halaman";
 import { Fragment } from "react";
 import Link from "next/link";
 import Kosong from "@/components/Kosong";
@@ -1386,11 +1387,11 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                         {l.hentikanKelas ? <span className="pin-pill pin-attention pin-pill-ikon"><Ikon nama="triangle-alert" />{sl("lapor.hentikan.singkat")}</span> : null}
                       </p>
                       <dl className="grid gap-1 text-ink-2">
-                        <div><dt className="text-ink-3">{sl("lapor.lakukan")}</dt><dd>{l.lakukan}</dd></div>
-                        <div><dt className="text-ink-3">{sl("lapor.harapan")}</dt><dd>{l.harapan}</dd></div>
+                        <div><dt className="text-ink-3">{sl("lapor.baca.lakukan")}</dt><dd>{l.lakukan}</dd></div>
+                        <div><dt className="text-ink-3">{sl("lapor.baca.harapan")}</dt><dd>{l.harapan}</dd></div>
                       </dl>
                       <p className="text-ink-3">
-                        <span className="pin-num">{l.halaman}</span>
+                        <span>{kataHalaman(l.halaman, locale)}</span>
                         {l.rujukan ? <> · {sl("lapor.rujukan")} <span className="pin-num">{l.rujukan}</span></> : null}
                         {/* L4 (CR-85): the build, the kept technical exception, in the platform operator's triage only (investigation §E item 22) */}
                         {platformIni && l.build ? <> · <span className="pin-num">{l.build.slice(0, 7)}</span></> : null}

@@ -115,7 +115,7 @@ export default async function KoreksiOrang({ searchParams }: { searchParams: Pro
             nama: o.display_name,
             sel: [
               <span key="i" className="pin-num">{o.pintar_id ? tampilPintarId(o.pintar_id) : "—"}</span>,
-              <span key="e" className="pin-num">{o.email}</span>,
+              <span key="e" className="pin-num pin-alamat">{o.email}</span>,
               <span key="u" className="pin-num">{o.username ?? "—"}</span>,
               <span key="k" className={o.activated ? "pin-pill pin-ok" : "pin-pill pin-neutral"}>{s(o.activated ? "orang.aktif" : "orang.belum_aktif")}</span>,
               (o.boleh_email || (o.boleh_identitas && platformIni))
