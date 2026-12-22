@@ -25,6 +25,8 @@ Sources: `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` §2 (the binding l
 | Cards | kartu kelas · **K**artu PINTAR · wali kelas | class card · PINTAR card · homeroom teacher | «classroom card», «kartu PINTAR», «class teacher» |
 | Email | email | email | «surel» |
 
+**Tujuan and Capaian** (owner, 22 Dec; UX-41). «Approved: “Learning Outcomes” is the appropriate English heading for “Capaian Pembelajaran”. The distinction remains: Learning Objectives — Tujuan Pembelajaran: what learners are expected to achieve. Learning Outcomes — Capaian Pembelajaran: what the learning evidence shows they have achieved.» Closed by the owner, 22 Dec: «Dr Gladys confirms that the heading remains “Capaian Pembelajaran”, with “Learning Outcomes” as its English equivalent. The underlying data continues to represent achievement against individual learning objectives. Do not imply formal phase-level CP attainment. This terminology decision is closed.» Why the care: in the national curriculum «Capaian Pembelajaran» also names the competence expected by the end of a phase; the question was asked with that meaning in view, and PINTAR's heading does not claim it. The handbook must keep the same care. The heading «Capaian Pembelajaran» / «Learning Outcomes» is approved, to be built in S4; it replaces «Penguasaan per bagian» / «Mastery by part».
+
 ## 2 · Verdicts: one word per verdict, on every surface (TINJAUAN §2)
 
 | The assessment | Verdict | ID | EN |

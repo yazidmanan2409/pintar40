@@ -147,7 +147,7 @@ Staging, read-only. The same query was run before the merge and after the last w
 
 | Item | State |
 |---|---|
-| Dr Gladys | **INCOMPLETE, awaiting her decision:** the «Peserta»/«Kenaikan» labels at class and school level (RV-9, W3.9); the UX-41 heading; the strings written by engineering. The approved words are in place. Questions: `02-PROMOTION-PRECONDITIONS.md`, condition 1. |
+| Dr Gladys | **INCOMPLETE, awaiting her decision:** the «Peserta»/«Kenaikan» labels at class and school level (RV-9, W3.9); ~~the UX-41 heading~~ *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)*; the strings written by engineering. The approved words are in place. Questions: `02-PROMOTION-PRECONDITIONS.md`, condition 1. |
 | Daisy | **INCOMPLETE, awaiting her design:** the W3.8 report body and A4 print composition; the PD Kelas «Lihat bukti» view; W3.12, W3.16, W3.6, UX-09 |
 | Owner (recorded) | A persona access token copied before leaving MODE PERAGAAN stays valid until it expires: the existing accepted design (`03-FINISH-LINE-REPORT.md` §6) |
 | W9.12 (Batch 9) | Recovery readiness after a logical restore. Storage objects are outside physical database backups. |
