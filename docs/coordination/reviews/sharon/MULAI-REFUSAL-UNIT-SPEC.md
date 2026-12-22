@@ -36,7 +36,8 @@ Option A: no migration; the reason is named only where it is safe to name it; ot
 - B. The assignment has been ended or taken from the learner, either route: the neutral line.
 - D. Pemetaan Awal or Uji Penguasaan, where the screen already sends the learner on before any line could be drawn (unfinished Pemetaan Awal, attempt already used): the product's own page, no refusal line.
 
-**Not covered by these words:** C, the three refusals `may_start_assessment` does not give. They keep the error page and remain the separate stated limit (LATER, post-4.1 list).
+~~**Not covered by these words:** C, the three refusals `may_start_assessment` does not give. They keep the error page and remain the separate stated limit (LATER, post-4.1 list).~~
+**C, added by the Chief Architect (22 Dec 02:39Z) as inside option A** («no error page for a refused start»): the neutral line, not named. See «C is in» below.
 **Carried forward:** naming the reason in A and B, for consideration during rationalisation. Nothing is added to this unit.
 
 ## Settled after the builder's second read (22 Dec). Governs with version 3.
@@ -48,6 +49,13 @@ Option A: no migration; the reason is named only where it is safe to name it; ot
 6. Pemetaan and Uji Penguasaan get the identical-answer case too (another's and an unknown id, with and without the flag).
 7. **«Own sitting», and the existing `sesi` read on the standalone screen, filter on the reader's own person** (`current_person_id()`), never on what row security returns.
 8. The builder checks whether a learner whose only enrolment has ended reaches the screen at all. If the layout sends them on first, case B has no line there: say so, for the Chief Architect.
+
+## C is in (the Chief Architect, 22 Dec 02:39Z). **Final for building.** Governs where the text above or below differs. Nothing further is added.
+1. **What counts as a refused start is one closed list.** In `pesanTertutup` (`src/lib/pemeliharaan-kontrak.ts`, the one place that reads the database's words) these sentence beginnings become one fixed token: «cannot start this assessment: », «this quick assessment is over material this school cannot use right now», «this assignment is over material that cannot begin a new attempt», «the learning assignment is », «this assessment assignment is CLOSED». `PASSED_IN_FORCE` keeps its own token, read first. Plus one code with its detail: PR050 / `ASSIGN_EXPOSED_CONTENT`.
+2. **`mulaiAsesmen`:** after the existing handling, the token or that code → `redirect(kembali + ?mulai=ditolak)`. **It no longer asks `mayStart`** (the screen does). Anything else still throws.
+3. **After a refused press no screen draws «Mulai».** With the flag: the named line where `may_start_assessment` gives a named reason and the assignment is the learner's own (version 3); otherwise the neutral line, also where `may_start` answers OK. This widens version 3's «read only where there is nothing else to show». A forged flag only shows the neutral line.
+4. **Not reached, listed, no fixture:** PR170 (a non-controlling session: no product route to it at a press).
+5. **Tests:** a real press per case a product route reaches (quick material withdrawn; quick material no longer usable; exposed content), else listed as not reached with why. **A real fault still reaches the error page:** in the last replaced-function case, `may_start_assessment` raises an unrelated error. Plants: drop the token branch (presses red); give every P0001 the token (the real-fault case red).
 
 21 Dec 2026 · for Second Eye (build) and Daisy (words) · asked for by the Chief Architect after `START-REFUSAL-500-VERDICT.md` · code read at main a10b84ae9, **not walked**
 Build after S3b merges, before closure. Second Eye challenges this before building: I wrote it, so my later review of it is not independent of it.
@@ -97,7 +105,7 @@ Some refusals are not `may_start_assessment`'s: a quick assessment whose materia
 **Placed by the Chief Architect (21 Dec 23:10Z): LATER, size S.** It stays part of the same criterion, so **the unit's PR and the closure record say plainly that the breach is closed for every reason `may_start_assessment` gives, and NOT for the three refusals it does not give** (withdrawn or unshared material in a quick assessment, exposed content, a non-controlling session). The intermittent A2B-SP2 failure is not explained or closed by this unit.
 
 ## Out
-No migration. No other button. No change to when «Mulai» is offered. No change to `pesanTertutup`.
+No migration. No other button. No change to when «Mulai» is offered. ~~No change to `pesanTertutup`.~~ (C is in: one token.)
 
 ## Tests, red first
 **Amended 22 Dec (builder's challenge):**
