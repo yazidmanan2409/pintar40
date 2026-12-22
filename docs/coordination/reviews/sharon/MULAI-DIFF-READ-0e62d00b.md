@@ -19,3 +19,14 @@
 
 ## Note for S4
 `MULAI-U01` and its neighbours assert the learner's second line «Jika ini keliru, tanyakan kepada guru Anda.». S4 row C1 changes that sentence, so S4 restates it in `selftest/mulai-tolak.test.ts`.
+
+## Ruling on Z-UX's walk (06:52Z; `claude/audit-79-world` ee710fc20, this head, with JavaScript)
+Every refusal the database gives is said as specified. One case draws the error page: **a suspended person's press**. The request never reaches the start: `src/proxy.ts`, unchanged by this unit, redirects an ended session to sign-in, and a server action cannot follow that.
+
+**I agree with the Chief Architect: not a blocker.** The specification counts as a refused start one closed list of the database's sentences (the «C is in» section); this is an ended session, not one of them. No sitting is made and nothing names the suspension. **It is a stated limit, LATER**, said in the PR, the knowledge base and the closure record, and the owner is told.
+
+What the tests prove, said plainly: `MULAI-U06` presses without JavaScript and reads the sign-in page. It does not prove the press with JavaScript, and I did not ask for that when I specified it.
+
+A refusal page reloaded after the teacher reopens still says there is nothing to start: as specified (no «Mulai» after a refused press). LATER, S.
+
+**CI at 06:50Z:** 17 jobs `success`, 3 running (the selftest contract and both journeys).
