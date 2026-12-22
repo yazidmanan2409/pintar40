@@ -56,13 +56,16 @@ export const sesiHalamanTests: SelfTest[] = [
       const j = (item: string, client_seq: number, posisi: number) => ({ presented_item_id: item, client_seq, posisi });
       const d = (item: string, client_seq: number, generasi: number, is_final: boolean) => ({ presented_item_id: item, client_seq, generasi, is_final });
       const jawaban = [j("a", 1, 2), j("a", 2, 3), j("b", 1, 4), j("c", 1, 1), j("c", 2, 2)];
-      const r = ringkasJawaban(jawaban, [d("a", 1, 2, true), d("a", 2, 1, true), d("b", 1, 1, false), d("c", 1, 1, true), d("c", 2, 1, false)]);
+      const r = ringkasJawaban(jawaban, [d("a", 1, 2, true), d("a", 2, 1, true), d("b", 1, 1, false), d("c", 1, 1, true), d("c", 2, 1, false)],
+        [{ presented_item_id: "b", sebab: "TERLAMBAT" }, { presented_item_id: "c", sebab: "DITOLAK" }]);
       c.expect(JSON.stringify(r.diterima) === JSON.stringify({ a: { posisi: 2 }, c: { posisi: 1 } }), `counted: ${JSON.stringify(r.diterima)} (the newer write of a, the counted row of c, nothing for b)`);
       c.expect(r.tertinggi.a.seq === 2 && r.tertinggi.c.seq === 2 && r.tertinggi.b.seq === 1, "the highest seq held is not read from every row");
-      c.expect([...r.tidakDihitung].sort().join() === "b,c", `not counted: ${r.tidakDihitung.join()}`);
+      // RESTATED: the database says why a row is not counted, and only one stored after time was up is late. OLD:
+      //   c.expect([...r.tidakDihitung].sort().join() === "b,c", `not counted: ${r.tidakDihitung.join()}`);
+      c.expect(r.tidakDihitung.join() === "b" && r.ditolak?.join() === "c", `late: ${r.tidakDihitung.join()}; turned away for a newer answer: ${r.ditolak?.join()}`);
       const tanpa = ringkasJawaban(jawaban, null);
       c.expect(Object.keys(tanpa.diterima).length === 0 && tanpa.tidakDihitung.length === 0 && tanpa.tertinggi.a.seq === 2, "a failed read of what is counted still claims something as saved");
-      return c.verdict("executes ringkasJawaban in src/lib/kumpulkan.ts: the counted answer is the newest counted row (write, then seq), an uncounted row is listed and never accepted, the highest seq comes from every row, and a failed read of the counted rows claims nothing");
+      return c.verdict("executes ringkasJawaban in src/lib/kumpulkan.ts: the counted answer is the newest counted row (write, then seq), an uncounted row is listed under the reason given (late, or turned away for a newer answer) and never accepted, the highest seq comes from every row, and a failed read of the counted rows claims nothing");
     },
   },
   {
