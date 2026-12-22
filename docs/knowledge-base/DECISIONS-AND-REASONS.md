@@ -93,3 +93,15 @@ Decided by the owner on 22 December 2026 and endorsed by Dr Gladys. Word for wor
 2. «Misunderstandings identified before teaching and difficulties observed after teaching must remain distinguishable. Do not combine them into a single recurring-misunderstanding figure that obscures learning progress. Incorrect answers indicate possible misunderstandings, not automatic proof of them.»
 
 3. «For a learner-based class average, every learner carries equal weight. A completed-chapter-based average is a different metric and must be labelled accordingly. Neither may be represented as overall mastery without sufficient and comparable evidence.»
+
+## The two professional-learning periods (owner, 22 Dec 2026)
+
+Word for word, as relayed by the Chief Architect:
+
+- «Approve seven days as the professional-learning assessment deadline for 4.1. After 4.1, both the completion deadline and reassessment waiting period should become configurable by authorised school administrators, with defaults of seven and fourteen days respectively. Record this in the roadmap. Do not expand the current implementation scope.»
+
+**What it settles for 4.1:** the deadline is seven days. In the unit for a participant shut out of an assessment: once the one «Tidak dihitung» is used, the next sitting closes seven days after its start, or on the assignment’s own date if that is earlier.
+
+**Reason:** none is recorded for the figure of seven days. The reason for the fourteen-day waiting period is in [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md) §6.
+
+**After 4.1, not built:** both periods configurable by authorised school administrators, with these defaults. Who counts as «authorised» and the limits of each range are not yet decided.
