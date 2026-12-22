@@ -309,6 +309,7 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | L10 | Branches, schedules, duties accounted | lists from I | R6 | — | UNVERIFIED |
 | L11 | Nothing unsaved or unreported | each member’s last report | R6 | — | UNVERIFIED |
 | L12 | Formal acceptance pending until granted | the owner’s word | R6 | — | UNVERIFIED |
+| L13 | Audit 79’s one consolidated closure report (ruling 99, seven sections; a page that points to the records and repeats no table). **Owner: the Chief Architect. Not done:** its last state can only be written on the final version | the page, read against ruling 99 | R6 | — | UNVERIFIED |
 
 ## Database changes (approved for building and testing only)
 
@@ -357,6 +358,17 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 | C87-2 | C-87, the thirty forms | the browser’s message is reachable by keyboard and read aloud (Z-UX). As found on `b6a7f2a90` (MATRIX, «C87-2»): 23 pass, 3 cannot be sent wrong, 4 not marked invalid; no screen reader run | R2 | UNVERIFIED |
 | DC10-1 | DC-10, the card’s letters | every fact on the ID card read in normal text beneath it, on a phone (Z-UX, final version) | R2 | UNVERIFIED |
 | DC33-1 | DC-33, typed arrows, 4.1 only | the links read, reached and used with the keyboard and by accessible name (Z-UX, final version) | R2 | UNVERIFIED |
+
+## Looks for the final captures (PoR-23)
+
+One look each by Z-UX on the final version; no work before (the Chief Architect, 22 Dec).
+
+| Id | Item | Evidence needed | Run | Status |
+|---|---|---|---|---|
+| ZL-1 | The learner’s bar takes three rows at 320 px (see also AR-04) | seen at 320 (Z-UX) | R2 | UNVERIFIED |
+| ZL-2 | The import preview’s «Peran» block | seen in the import preview (Z-UX) | R2 | UNVERIFIED |
+| ZL-3 | A doubled search line | seen on the search line (Z-UX) | R2 | UNVERIFIED |
+| ZL-4 | The readiness row’s «tempatkan di Pindah» shortens the section’s name | the words read on the row (Z-UX) | R2 | UNVERIFIED |
 
 ## Behaviour the reconciliation could not establish
 

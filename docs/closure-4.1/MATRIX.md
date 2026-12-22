@@ -1066,8 +1066,8 @@ Placed after 4.1 by these entries, so not rows: the wider design refinement and 
 | PoR-19 | The production release note tells the owner that approved packages have no content-check run (57 on staging), and that approving one again needs the author’s re-check or a send-back | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:2695` | ABSENT from `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` (no row found by searching its text; no other release note looked at) **Entered in the register as PR-29** on this branch (Chief Architect, 22 Dec); not on main until a docs pull request. | UNVERIFIED |
 | PoR-20 | Items carried to the owner’s list on 11 Dec are on the list of work after 4.1, or closed | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:3074`, `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:3124` | NOT ESTABLISHED | UNVERIFIED |
 | PoR-21 | The CI port fault CI-W54322 stays open until the diagnostic shows what holds the port and a correction is tied to it; later green runs do not close it | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:4668` | PRESENT as open in `docs/knowledge-base/F-dev-verification.md:83`; it is carried into the closure record | UNVERIFIED |
-| PoR-22 | Audit 79 ends with one consolidated closure report: findings and dispositions, causes and resolutions, CI-1 and CI-2, independent verification, what is outstanding, why earlier verification missed the significant findings, and lessons (ruling 99) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:270`; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:23` | ABSENT: no `docs/post-4.1/AUDIT-79-CLOSURE-REPORT.md` on main; it is due at closure | UNVERIFIED |
-| PoR-23 | Four reviewer’s notes placed into later units on 30 Nov: the readiness row’s «tempatkan di Pindah» shortens the section’s name; the learner’s bar takes three rows at 320; the import preview’s «Peran» block; a doubled search line | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:557`; `ARB-KATA.md:507` (branch `ux-1/daisy-experience`) | The words are unchanged `src/lib/hle.ts:5453`; the three layout notes NOT ESTABLISHED | UNVERIFIED |
+| PoR-22 | Audit 79 ends with one consolidated closure report: findings and dispositions, causes and resolutions, CI-1 and CI-2, independent verification, what is outstanding, why earlier verification missed the significant findings, and lessons (ruling 99) | `docs/completion-4.1/OWNER-RULINGS-4.1.md:270`; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:23` | ABSENT: no `docs/post-4.1/AUDIT-79-CLOSURE-REPORT.md` on main; it is due at closure **The Chief Architect’s to write** (22 Dec), from the records that exist; on the verification sheet as L13, not done. | UNVERIFIED |
+| PoR-23 | Four reviewer’s notes placed into later units on 30 Nov: the readiness row’s «tempatkan di Pindah» shortens the section’s name; the learner’s bar takes three rows at 320; the import preview’s «Peran» block; a doubled search line | `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:557`; `ARB-KATA.md:507` (branch `ux-1/daisy-experience`) | The words are unchanged `src/lib/hle.ts:5453`; the three layout notes NOT ESTABLISHED **On the verification sheet as ZL-1 to ZL-4**, one look each by Z-UX in the final captures (Chief Architect, 22 Dec). | UNVERIFIED |
 
 ### Active governance (all 327 lines)
 
@@ -1238,10 +1238,12 @@ Z-UX’s lines, entered word for word; «I» is Z-UX.
 
 ## For the after-4.1 list (given by the Chief Architect, 22 Dec)
 
-Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5098`). These two have none yet.
+Each item on that list carries a reason, a size and an owner (owner, 18 Dec; `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md:5098`). ~~These two have none yet.~~ The first two below have none yet.
 
 - A reset for PIN recovery asks no second question first.
 - A quality note already reviewed is raised again when the release is locked, and has to be reviewed a second time before publishing (Z-UX, `be317fb42` on `claude/audit-79-world`).
+- «Mulai pelajaran» is shown after stopping in the middle of a lesson. Reason: wording only, the lesson opens at the saved page. Size S. Owner: Second Eye; words Daisy (Chief Architect, 22 Dec).
+- The tour card on a small phone (L-159). Reason: the owner’s decision of 22 Dec. Size S. Owner: Second Eye; look Z-UX (Chief Architect, 22 Dec).
 - **Four approved keys that are not in the product, proposed for after 4.1 and with the owner** (Chief Architect, 22 Dec): `laporan.metrik.belum_ada_bukti.sekolah`, `ketiadaan.jumlah.murid.sekolah`, `tolak.arti_peserta`, `menunggu.admin.perpindahan`. Without the third, a participant gets no second line on a refused start (`docs/coordination/ux/completion-4.1/KATA-DI-PRODUK-DAISY.md` on `lane-daisy` at `282a1b236`, part (c)).
 
 ## Approved words against the product
