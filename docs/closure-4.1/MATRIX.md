@@ -172,6 +172,8 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-21 | An English screen-reader user hears the lesson's fraction drawing described in Indonesian. | W1-01 | — | narrowed |
 | C-22 | A person with two roles may see their role and school cut off in the switcher. | S3a-09 | — | exception proposed |
 
+C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
+
 ## Audit 79 findings with nothing showing they were closed
 
 28 findings had no test, walk record or pull-request text naming them. Each was checked against main `35fac7b16` **by a read-only helper**; «checked by me» marks the ones Pete re-read. All are code readings. The batch holding most of them (AR-E) is recorded as complete («17/17», 14 Dec) with 25 findings listed to it; the rows below were not closed by those units.
@@ -201,6 +203,21 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-43 | L-158 | A learner whose school level cannot be worked out gets the adult tour, and one primary-school line of the tour never shows. |  | partly fixed |
 
 **Found closed by the reading:** L-75 (withdrawn, the neutral line), L-104, L-107, L-124 (test E2A). **Questions, not defects:** L-09, L-10 (an H1 build record not on main; the answer is not written out).
+
+## Owner decisions from 1 December, outside the design and the four units
+
+Traced by a read-only helper against main `35fac7b16`; code readings, no test run. Decisions found built with a test are not repeated here. One further privacy item is held in the restricted record.
+
+| Id | Decision or item | What a person misses today | Class |
+|---|---|---|---|
+| C-44 | A failure message promises a reference code (carried item 19) | On the two question pages the message says to send the code below, and no code is shown. | narrowed, no owner decision found |
+| D-01 | Silent loss of tests covered across all runners | Nothing on screen; two floors need a workflow change the owner has not made. | narrowed, open with the owner |
+| D-02 | Question counts exclude sittings still open | Nothing known; built, no test shows the exclusion. | evidence missing |
+| D-03 | Walk evidence gates (stale head, served commit, migrations) | Nothing on screen; built on the audit branch only, not on main. | evidence missing |
+| D-04 | One definition in two versions is still averaged (put to the owner 7 Dec) | A class figure may pool two versions of one test. | awaiting an owner decision; none found |
+| D-05 | The owner question recorded in the learner-answer review (P1) | Held by the reviewer (section D). | awaiting an owner decision |
+| D-06 | A finding accepted provisionally, to be reassessed at closure (E6, F-3) | — | due at closure |
+| D-07 | Operating policies and a safeguarding contact (16 Dec, 1 Dec) | Nothing before a real school; they bind at activation. | production prerequisite, not in the 4.1 build |
 
 ## Still to reconcile
 
