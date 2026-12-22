@@ -100,8 +100,9 @@ M01, M04, M05: `docs/rebuild/07`. M02 and M03: Dr Gladys's learning-cycle specif
 | P04 | retake today | the same limit rules; no screen speaks of the 14-day interval, which is not built |
 | P05 | a sitting ended by time, never handed in | no screen or record says «handed in» |
 | P07 | the same for a school class: time runs out, nothing handed in, the sitting is then scored | the teacher's «who» page, class headline and pupil page, and every report: no «handed in» |
+| P08 | a sitting ended «not counted», then a new one started, then finished | the participant's record reads neither «under way» nor «not started» after the ending; «under way» once restarted; done once finished |
 
-**P05 and P07, by code reading (not walked):** the «who» page, the pupil page and the professional-learning record count a sitting as handed in once its status is submitted or finalized, and a sitting scored after its time ran out is finalized. So both would fail today.
+**P05 and P07, by code reading (not walked):** the «who» page, the pupil page and the professional-learning record count a sitting as handed in once its status is submitted or finalized, and a sitting scored after its time ran out is finalized. So both would fail today. P08 would fail too: the record counts any sitting that is not submitted or finalized, an ended one included, as under way.
 | P06 | who can end it or grant another attempt | only as the database allows (the platform); no school staff; any dead end is named |
 
 ### Recorded evidence (B15, B11)
