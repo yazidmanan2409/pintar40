@@ -77,8 +77,6 @@ const LEBAR = /(^|;)\s*min-width:\s*var\(--control-md\)/;
 export const HANGAT_GAYA: readonly string[] = [
   // below a target
   ".pin-lk", ".pin-lk-baris li[data-bawah] .pin-lk-isi", ".pin-lk-baris li[data-bawah] .pin-lk-nilai", ".pin-lk-sel[data-bawah] b", ".pin-lk-sel[data-bawah] .pin-lk-mini i",
-  // the school report's dot: held until its legend's assertion may be restated
-  ".pin-lk-baris li[data-bawah] .pin-lk-titik",
   // not a report's figure
   ".pin-pill.pin-attention", ".pin-banner.pin-attention > .pin-ikon", ".pin-banner.pin-attention", ".pin-perhatian", ".pin-num-btn.pin-flag", ".pin-luring",
   ".pin-disc-attention", ".pin-kp.pin-attention", ".pin-data-periksa", ".pin-ub-soal[aria-invalid=\"true\"]", ".pin-ub-pasti", ".pin-akt-periksa", ".pin-jaga",
@@ -86,10 +84,9 @@ export const HANGAT_GAYA: readonly string[] = [
 ];
 /** file → how often it may ask for the warm colour (a class or the «below» mark) */
 export const HANGAT_HALAMAN: Readonly<Record<string, number>> = {
-  // below a target (in KomposisiMurid the chapter row only where it has one; the part rows keep the mark for their words, their squares are neutral)
+  // below a target (in KomposisiMurid only the chapter row, and only where it has a target and is below it)
   "src/components/laporan/KomposisiMurid.tsx": 5,
   "src/components/laporan/KomposisiKelas.tsx": 3,
-  "src/components/laporan/KomposisiSekolah.tsx": 1,
   "src/components/laporan/KisiTopik.tsx": 1,
   // the result and next-step pages' own box (C-01)
   "src/app/belajar/[tugas]/hasil/page.tsx": 3,
@@ -114,6 +111,30 @@ export function hangatLebih(minta: ReadonlyMap<string, number>): string[] {
 }
 
 /** the parts a row-link's text is written in: the class of each element a page hands to <BarisTautan> (or to the `isi` it hands over) */
+/** a component's static markup for each set of props, drawn in a child process (JSX needs its own loader) */
+export function gambar(repoRoot: string, berkas: string, props: object[]): string[] {
+  const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+    "(async () => {" +
+    '  const { createElement: h } = await import("react");' +
+    '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+    '  const m = await import("file://" + process.cwd() + "/" + process.env.BERKAS);' +
+    "  const K = m.default?.default ?? m.default;" +
+    "  process.stdout.write(JSON.stringify(JSON.parse(process.env.PROPS).map((p) => renderToStaticMarkup(h(K, p)))));" +
+    "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"],
+  { cwd: repoRoot, encoding: "utf8", env: { ...process.env, BERKAS: berkas, PROPS: JSON.stringify(props) } });
+  return anak.status === 0 ? (JSON.parse(anak.stdout) as string[]) : [`could not be drawn: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`];
+}
+
+/** what the stylesheets declare for a class on its own, outside any @-rule, later rules winning */
+export function dinyatakan(css: string, kelas: string): Record<string, string> {
+  const hasil: Record<string, string> = {};
+  for (const a of aturan(css)) if (a.dalam === "" && a.pilih.includes(kelas)) for (const d of a.isi.split(";")) {
+    const [sifat, ...nilai] = d.split(":");
+    if (nilai.length) hasil[sifat!.trim()] = nilai.join(":").trim();
+  }
+  return hasil;
+}
+
 export function bagianBaris(sumber: string): string[][] {
   const isi = [
     ...[...sumber.matchAll(/<BarisTautan\b[^>]*>([\s\S]*?)<\/BarisTautan>/g)].map((m) => m[1]!),
@@ -258,8 +279,15 @@ export const s4HalamanTests: SelfTest[] = [
       c.expect(hangatLebih(minta).length === 0, `a page asks for the warm colour where it is not named: ${hangatLebih(minta).join(", ")}`);
       // the learner's report: «pelajari lagi», «baca lagi» and a certificate row's «Belum lulus» are not «below a target»
       c.expect(!ada(css, ".pin-lk-bawah", /status-attention|lk-bawah/) && !ada(css, ".pin-lk-daftar li[data-bawah] .pin-lk-kotak i[data-isi]", /lk-bawah/), "a note to read again is still warm");
-      c.expect(/const kurang = b\.tercapai === "BELUM";[\s\S]{0,200}?<li key=\{b\.tugas\} data-bawah=\{kurang && !b\.bersertifikasi \? "" : undefined\}>/.test(tanpaKomentar(baca(repoRoot, "src/components/laporan/KomposisiMurid.tsx"))),
-        "a certificate row's «Belum lulus» is still marked as below a target");
+      // drawn: only the chapter below its own target is marked; a certificate row's «Belum lulus», a missed must-be-right question and the part rows carry no mark
+      const bab = (tugas: string, lain: object) => ({ tugas, judul: tugas, keadaan: "SELESAI", awal: null, akhir: 0.65, ambang: 0.75, tercapai: "BELUM", benar: 13, total: 20, bagian: [], ulang: [], ...lain });
+      const [laporan] = gambar(repoRoot, "src/components/laporan/KomposisiMurid.tsx", [{ locale: "id", bab: [
+        bab("di-bawah", { bagian: [{ kode: "M", nama: "Massa jenis", benar: 1, total: 4, ulang: true }], ulang: ["Massa jenis"] }),
+        bab("soal-wajib", { akhir: 0.9, gerbang: true }),
+        bab("sertifikat", { bersertifikasi: true, ulang: ["Wujud zat"] }),
+      ] }]);
+      const ditandai = [...(laporan ?? "").matchAll(/<li data-bawah="">\s*<span class="pin-lk-nama">([^<]*)</g)].map((m) => m[1]);
+      c.expect((laporan ?? "").match(/data-bawah/g)?.length === 1 && ditandai[0] === "di-bawah", `the report marks as below a target: ${JSON.stringify(ditandai)}, ${(laporan ?? "").match(/data-bawah/g)?.length} marks`);
       c.expect(hangatGaya(css + "\n.pin-baru { color: var(--status-attention); }").includes(".pin-baru"), "plant not caught: a new warm rule");
       c.expect(hangatLebih(new Map([["src/components/laporan/KomposisiPengembangan.tsx", 1]])).length === 1 && hangatLebih(new Map([["src/components/laporan/KisiTopik.tsx", 2]])).length === 1,
         "plant not caught: a new warm use in a page");
@@ -291,6 +319,16 @@ export const s4HalamanTests: SelfTest[] = [
         c.expect(JSON.stringify(baris) === JSON.stringify(["Ratna Contoh", "A14C D7ST", s("role.SYSTEM_ADMIN"), `${s("role.EDUCATOR")} · SMP Contoh`, s("akun.kartu.petunjuk"), "pintarselalu.com"]),
           `(${locale}) the card's facts are not all there as ordinary text beneath it: ${JSON.stringify(baris)}`);
         c.expect(!/pin-kd/.test(fakta), `(${locale}) the text beneath borrows the card's small letters`);
+        // the two compared: every word the card draws (bar its wordmark) is in the text beneath, and the text beneath adds nothing the card does not say
+        const kartuSaja = (/<div aria-hidden="true">([\s\S]*?)<ul class="pin-idn-fakta/.exec(html)?.[1] ?? "")
+          .replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<span class="pin-merek">PINTAR<\/span>/g, "")
+          .replace(/<\/(p|li)>/g, "\n").replace(/<[^>]+>/g, "").split("\n").map((x) => x.trim()).filter(Boolean);
+        c.expect(kartuSaja.includes("Ratna Contoh") && kartuSaja.includes("A14C D7ST"), `(${locale}) the card no longer draws the name and number: ${JSON.stringify(kartuSaja)}`);
+        // the card is in Indonesian whatever the page's language (lang="id"): in Indonesian the two match word for word; in English the name, the number, the schools and the address do, line for line
+        const unik = [...new Set(kartuSaja)];
+        const tetap = (x: string) => ["Ratna Contoh", "A14C D7ST", "SMP Contoh", "pintarselalu.com"].filter((f) => x.includes(f));
+        c.expect(locale === "id" ? JSON.stringify([...unik].sort()) === JSON.stringify([...baris].sort()) : unik.length === baris.length && JSON.stringify(unik.flatMap(tetap).sort()) === JSON.stringify(baris.flatMap(tetap).sort()),
+          `(${locale}) the card says ${JSON.stringify(kartuSaja)}, the text beneath ${JSON.stringify(baris)}`);
       }
       return c.verdict("the ID card is drawn as before and hidden from assistive technology; its name, PINTAR ID, roles and schools, instruction and address are ordinary text beneath it, in the page's language");
     },
@@ -371,6 +409,62 @@ export const s4HalamanTests: SelfTest[] = [
       // unchanged where it was already right: a control at the top right keeps the card under it, right edges aligned
       c.expect(gayaTip[3]?.top === 60 && gayaTip[3]?.right === 30, `a pupil's tip moved: ${JSON.stringify(gayaTip[3])}`);
       return c.verdict("the tip after the tour lies wholly inside the window wherever «Bantuan» stands: left, right, top, near the foot, or in a closed menu; a pupil's and a phone's are as they were");
+    },
+  },
+  {
+    id: "S4H-B07", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const siklus = (await import("../src/lib/siklus")) as Record<string, unknown>;
+      const nada = siklus.nadaBelum as ((b: boolean, a: "GERBANG" | "DI_BAWAH" | null) => { nada: string; ikon: string }) | undefined;
+      c.expect(typeof nada === "function", "no one rule says whether a «belum» is warm or neutral");
+      // one rule, each reason: warm with its warning sign only below a target that is not a certificate's
+      for (const [bersertifikasi, alasan, mau] of [[false, "DI_BAWAH", "pin-attention triangle-alert"], [false, "GERBANG", "pin-neutral info"], [false, null, "pin-neutral info"],
+        [true, "DI_BAWAH", "pin-neutral info"], [true, "GERBANG", "pin-neutral info"], [true, null, "pin-neutral info"]] as const) {
+        const x = nada?.(bersertifikasi, alasan);
+        c.expect(`${x?.nada} ${x?.ikon}` === mau, `bersertifikasi ${bersertifikasi}, ${alasan}: ${x?.nada} ${x?.ikon}`);
+      }
+      // drawn: the certificate result's «Belum lulus», for both reasons
+      const hasil = (gerbang: boolean) => ({ bersertifikasi: true, lulus: false, diagnostik: false, penguasaan: gerbang ? 0.9 : 0.4, ambang: 0.75, gerbang_keselamatan: !gerbang,
+        per_item: [], per_domain: {}, percobaan_ke: 1 });
+      const kotak = gambar(repoRoot, "src/components/siklus/HasilBersertifikasi.tsx", [false, true].map((g) => ({
+        jenis: "LEARNER", outcome: hasil(g), peta: [], pelajaran: [], tugas: "t", locale: "id" })));
+      for (const html of kotak) {
+        const belum = /<div class="([^"]*)" role="status" data-keputusan="belum-lulus"[^>]*>([\s\S]*?)<\/p>/.exec(html);
+        c.expect(!!belum && /\bpin-neutral\b/.test(belum[1]!) && !/pin-attention/.test(belum[1]!), `the certificate result's «Belum lulus» box is drawn «${belum?.[1] ?? html.slice(0, 200)}»`);
+        c.expect(!!belum && !belum[2]!.includes("m21.73 18") && belum[2]!.includes("Belum lulus"), "its box still carries the warning sign, or lost its words");
+      }
+      // the three pages ask the rule, and no box of theirs is warm by hand
+      const hal = tanpaKomentar(baca(repoRoot, "src/app/belajar/[tugas]/hasil/page.tsx"));
+      const lanjut = tanpaKomentar(baca(repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx"));
+      c.expect(/nadaBelum\(false, alasan\)\.nada\} pin-target`\} role="status" data-target="belum"/.test(hal), "the result page's «Belum mencapai target» box does not take its colour from the reason");
+      c.expect(/nadaBelum\(outcome\.bersertifikasi, "GERBANG"\)\.nada\}`\} role="status">/.test(hal), "the missed safety question's box is still warm");
+      c.expect(/nadaBelum\(target === "BELUM", hasil\?\.alasan \?\? null\)\.nada\} pin-target`\} role="status" data-target="belum"/.test(lanjut), "the next-step page's box does not take its colour from the reason");
+      c.expect(!/pin-banner pin-attention pin-target/.test(hal + lanjut + tanpaKomentar(baca(repoRoot, "src/components/siklus/HasilBersertifikasi.tsx"))), "a verdict box is still warm by hand");
+      return c.verdict("one rule decides warm or neutral from the reason: warm only for a result without a certificate whose percentage is below the target; the certificate result's box is drawn neutral without a warning sign for both reasons");
+    },
+  },
+  {
+    id: "S4H-B08", requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const css = baca(repoRoot, "src/app/globals.css") + "\n" + gaya(repoRoot);
+      const [bagian] = gambar(repoRoot, "src/components/blok/Bagian.tsx", [{ id: "x", tingkat: 2, huruf: "C", judul: "Judul", kataHuruf: "Bagian" }]);
+      const tata = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/laporan/tata.tsx");' +
+        '  const K = m.JudulBagian ?? m.default.JudulBagian;' +
+        '  process.stdout.write(renderToStaticMarkup(h(K, { huruf: "C", judul: "Judul", locale: "id" })));' +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+      const satu = /class="(pin-bagian-huruf)"/.exec(bagian ?? "")?.[1], dua = /class="(pin-lk-huruf)"/.exec(tata.stdout ?? "")?.[1];
+      if (!c.expect(!!satu && !!dua, "one of the two heading parts draws no letter")) return c.verdict("");
+      // drawn: what each letter is declared to look like (its place in the row, flex, is its own)
+      const rupa = (kelas: string) => Object.entries(dinyatakan(css, `.${kelas}`)).filter(([k]) => k !== "flex").sort();
+      c.expect(JSON.stringify(rupa(satu!)) === JSON.stringify(rupa(dua!)) && rupa(satu!).length > 8, `the two letters differ: ${JSON.stringify(rupa(satu!))} against ${JSON.stringify(rupa(dua!))}`);
+      c.expect(aturan(css).some((a) => a.dalam === "" && a.pilih.includes(".pin-bagian-huruf") && a.pilih.includes(".pin-lk-huruf")), "the two rings are not one shared rule, so they can drift apart again");
+      return c.verdict("the letter of a section heading and of a report heading are drawn by one shared rule and declare the same look");
     },
   },
 ];

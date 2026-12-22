@@ -8,7 +8,7 @@ import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
 import type { JenisAnggota } from "@/lib/mengajar";
-import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kataHabis, kalimatKesempatan, teksKesempatan, type Kandidat } from "@/lib/siklus";
+import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kataHabis, kalimatKesempatan, teksKesempatan, alasanBelum, nadaBelum, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -57,10 +57,11 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
 
   // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met, in the
   // one verdict word its bersertifikasi takes (AR-C, ARC-KATA §1).
-  const [sertifikat, target] = await Promise.all([
+  const [sertifikat, hasil] = await Promise.all([
     engine.myCertificate(db, state.post_in_force),
-    engine.outcome(db, state.post_in_force).then(putusan).catch(() => null),
+    engine.outcome(db, state.post_in_force).then((o) => ({ target: putusan(o), alasan: alasanBelum(o) })).catch(() => null),
   ]);
+  const target = hasil?.target ?? null;
 
   // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
   const ulangBatas = !disetujui ? await ulangDalamBatas(state, { sekaliLagi: false, putusan: target }).catch(() => null) : null;
@@ -127,8 +128,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         {/* Daisy R3-B: while a retake is approved «sudah selesai» is false, so the verdict card stays on the result page only;
             Daisy 23:15Z F1: the same while a retake is on offer within the limit (ulangBatas), where the offer block says the rest */}
         {!disetujui && !ulangBatas && (target === "BELUM" || target === "BELUM_CAPAI") ? (
-          <div className="pin-banner pin-attention pin-target" role="status" data-target="belum">
-            <Ikon nama="triangle-alert" />
+          <div className={`pin-banner ${nadaBelum(target === "BELUM", hasil?.alasan ?? null).nada} pin-target`} role="status" data-target="belum">
+            <Ikon nama={nadaBelum(target === "BELUM", hasil?.alasan ?? null).ikon} />
             {/* Daisy (6109798e): the verdict word says which; the sentence after it is the same for both kinds */}
             <p><strong>{s(target === "BELUM" ? "hasil.belum_lulus" : "hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>
             <p><Link href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link></p>

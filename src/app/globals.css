@@ -451,7 +451,8 @@ a:hover { text-decoration: underline; }
    (scroll-margin) and its focus is drawn by the global focus ring; the eyebrow is --ink-3 (5.4 : 1 on the surface). */
 .pin-bagian { display: grid; gap: var(--space-2); }
 .pin-bagian-eyebrow { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-eyebrow); font-weight: 600; letter-spacing: var(--t-eyebrow-ls); line-height: var(--t-eyebrow-lh); text-transform: uppercase; color: var(--ink-3); }
-.pin-bagian-huruf { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-5); min-height: var(--space-5); padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); }
+/* the letter in its ring: one rule for a section heading's letter and a report heading's (DC-18), so the two cannot drift apart */
+.pin-bagian-huruf, .pin-lk-huruf { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-5); min-height: var(--space-5); padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); font-size: var(--type-eyebrow); line-height: var(--t-eyebrow-lh); font-weight: 600; letter-spacing: var(--t-eyebrow-ls); }
 .pin-bagian-judul { margin: 0; font-size: var(--type-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); scroll-margin-top: var(--space-9); }
 /* E-B1-4: a native date field's last Tab stop is the browser's calendar button, inside the field, which no selector
    reaches (Chromium styles neither ::-webkit-calendar-picker-indicator:focus nor :focus-visible) and which leaves the

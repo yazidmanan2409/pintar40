@@ -571,7 +571,9 @@ export const b5aTests: SelfTest[] = [
           `the lead is not counted from the learner's own chapters, or does not name what to study again: ${t1.slice(0, 250)}`);
         // RESTATED (AR-C row 2, Daisy's R2-C): the word first at the count's weight; below the target stays in words and
         // amber, the row's figure coloured by li[data-bawah] (~~a small «pin-lk-bawah» line under the count~~)
-        c.expect(t1.includes("18 dari 20 soal") && t1.includes("Mencapai target") && /<li data-bawah="">[\s\S]*?<span class="pin-lk-nilai">Belum mencapai target · /.test(isi) && (isi.match(/<li data-bawah="">/g) ?? []).length >= 2
+        c.expect(t1.includes("18 dari 20 soal") && t1.includes("Mencapai target") && /<li data-bawah="">[\s\S]*?<span class="pin-lk-nilai">Belum mencapai target · /.test(isi) && (isi.match(/<li data-bawah="">/g) ?? []).length === 1
+          // RESTATED (DC-16, the warm colour means «di bawah target» only): the chapter below its target is the one row marked; a part row «pelajari lagi» / «baca lagi» carries no mark
+          && !/<ul class="pin-lk-daftar">(?:(?!<\/ul>)[\s\S])*?<li data-bawah/.test(isi)
           && /\.pin-lk-baris li\[data-bawah\] \.pin-lk-nilai \{ color: var\(--status-attention\)/.test(readFileSync(join(ctx.repoRoot, "src", "app", "experience.css"), "utf8")),
           "a chapter's count, its verdict, or below-the-target in words and amber is missing (G-03)");
         c.expect(/data-awal="" style="left:45%"/.test(isi) && /class="pin-lk-target" style="left:75%"/.test(isi) && t1.includes("Pemetaan Awal: 45%.") && t1.includes("Uji Penguasaan: 90%."),
@@ -990,9 +992,10 @@ export const b5aTests: SelfTest[] = [
         c.expect(t1.includes("Batas pita: di bawah 60% «Perlu penguatan» · 60–79% «Berkembang» · 80% ke atas «Mantap».") && t1.includes("59,6%")
           && /Bilangan[\s\S]*Listrik dan magnet[\s\S]*Geometri dan pengukuran/.test(t1)
           // RESTATED FOR «explain once» (Readiness B6): the band's name is read under each amber dot (.pin-sr), said once below
-          && (isi.match(/<li data-bawah="">/g) ?? []).length === 2 && (isi.match(/class="pin-sr"> Perlu penguatan</g) ?? []).length === 2
+          && !isi.includes("data-bawah") && (isi.match(/class="pin-sr"> Perlu penguatan</g) ?? []).length === 2
           && !/class="pin-lk-bawah">Perlu penguatan</.test(isi)
-          && (isi.match(/data-lk-ket-bawah="">Titik berwarna jingga menunjukkan penguasaan pada pita Perlu penguatan\.</g) ?? []).length === 1
+          // RESTATED (DC-16, the warm colour means «di bawah target» only): a band is not a target, so the dots are not amber and the legend that named the colour is gone; each dot's band is still read
+          && !isi.includes("data-lk-ket-bawah") && !t1.includes("berwarna jingga")
           && (isi.match(/class="pin-lk-zona"/g) ?? []).length === 10, "the domain dot plot does not follow R4-01, R4-02 or G-03");
         // B: every headline figure with its base; R4-03: issued and not revoked out of all issued
         c.expect(t1.includes("408 dari 411 yang pernah terbit; 3 dicabut.") && t1.includes("Dari 836 murid yang mengerjakan Uji Penguasaan.") /* RESTATED (Sharon's finding 2, owner D6): the base is learners */

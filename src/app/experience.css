@@ -3839,7 +3839,7 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
   display: grid; gap: var(--space-8); }
 /* DC-18: the report heading is the one section heading, its letter in a ring above */
 .pin-lk-h { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0; font-size: var(--t-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); }
-.pin-lk-huruf { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-5); min-height: var(--space-5); padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); font-size: var(--type-eyebrow); line-height: var(--t-eyebrow-lh); font-weight: 600; }
+.pin-lk-huruf { flex: none; }
 .pin-lk-inti { display: grid; gap: var(--space-5); padding: var(--space-6); background: var(--surface-1); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-lg); }
 .pin-lk-kalimat { margin: 0; font-size: var(--t-section); line-height: var(--t-section-lh); font-weight: 600; color: var(--ink-1); text-wrap: balance; max-width: var(--lk-kalimat); }
 .pin-lk-kalimat-sub { margin: calc(var(--space-3) * -1) 0 0; color: var(--ink-2); font-size: var(--t-body); line-height: var(--t-body-lh); max-width: var(--lk-arti); }
@@ -3903,7 +3903,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-langkah { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-1); }
 /* 4-dekan: a dot on the 0–100 scale with PINTAR's band zones (60%, 80%), the zones named once above */
 .pin-lk-titik { position: absolute; top: calc((var(--lk-jalur) - var(--t-small)) / 2); width: var(--t-small); height: var(--t-small); margin-left: calc(var(--t-small) / -2); border-radius: var(--radius-pill); background: var(--ink-1); box-shadow: 0 0 0 var(--border-selected) var(--surface-1); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.pin-lk-baris li[data-bawah] .pin-lk-titik { background: var(--lk-bawah); }
 /* 1-murid: Pemetaan Awal a light ring on the Uji Penguasaan bar, each chapter's own target its line; parts on a light ground */
 .pin-lk-baris li .pin-lk-titik[data-awal] { background: var(--surface-1); box-shadow: inset 0 0 0 var(--border-selected) var(--ink-2); }
 .pin-lk-titik-ket { width: var(--lk-ket); height: var(--lk-ket); border-radius: var(--radius-pill); background: var(--lk-isi); }

@@ -6252,7 +6252,8 @@ export const experienceTests: SelfTest[] = [
         // whole job is to refuse it: "Ini urutan, bukan peringkat." Sweeping it
         // like the rest would delete the sentence that keeps a queue from
         // reading as a league table. Its denial is asserted positively below.
-        if (k === "pimpinan.urutan") continue;
+        // RESTATED (DC-40, Daisy's words): the learner list's line says it too, to refuse it: «Bukan peringkat.» Its denial is asserted below, as the order line's is.
+        if (k === "pimpinan.urutan" || k === "pimpinan.murid.sub") continue;
         for (const l of LOCALES) {
           const teks = t(k as HleEvent, "staff", { locale: l });
           const m = PERINGKAT.exec(teks);
@@ -6284,6 +6285,13 @@ export const experienceTests: SelfTest[] = [
         "the order line no longer says it is not a ranking");
       c.expect(/not a ranking/i.test(t("pimpinan.urutan", "staff", { locale: "en" })),
         "the English order line no longer says it is not a ranking");
+      const bukan = (teks: string, locale: "id" | "en") => (locale === "id" ? /Bukan peringkat\./ : /Not a ranking\./).test(teks);
+      for (const l of LOCALES) {
+        const daftar = t("pimpinan.murid.sub", "staff", { locale: l });
+        c.expect(bukan(daftar, l as "id" | "en"), `the learner list's line no longer says it is not a ranking (${l})`);
+        // plant: the same sentence without the denial is red
+        c.expect(!bukan(daftar.replace(/ (Bukan peringkat|Not a ranking)\./, ""), l as "id" | "en"), `plant not caught: the learner list's line without its denial (${l})`);
+      }
 
       // 5. NO INTERNAL WORD IN ANY MANAGEMENT TELLING. The copy is declared
       //    staff-only, which exempts it from the shared sweep by AUDIENCE -- so

@@ -4,7 +4,7 @@ import Ikon from "@/components/Ikon";
 import { TeksBaris } from "@/components/teks/Teks";
 import { t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
-import { alasanBelum, hitunganSegel, ketuntasan, syaratLulus } from "@/lib/siklus";
+import { alasanBelum, hitunganSegel, ketuntasan, nadaBelum, syaratLulus } from "@/lib/siklus";
 import { kataAnggota, type JenisAnggota } from "@/lib/mengajar";
 import SyaratLulus from "@/components/blok/SyaratLulus";
 import TallyTepat from "@/components/blok/TallyTepat";
@@ -75,8 +75,8 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
           <Link className="pin-noprint" href={`/belajar/${tugas}/sertifikat`}>{s("siklus.lihat_sertifikat")}</Link>
         </p>
       ) : keputusan === "BELUM" ? (
-        <div className="pin-banner pin-attention pin-target" role="status" data-keputusan="belum-lulus" id="ulang">
-          <Ikon nama="triangle-alert" />
+        <div className={`pin-banner ${nadaBelum(true, alasanBelum(outcome)).nada} pin-target`} role="status" data-keputusan="belum-lulus" id="ulang">
+          <Ikon nama={nadaBelum(true, alasanBelum(outcome)).ikon} />
           <p data-alasan={gerbang ? "gerbang" : "di-bawah"}><strong>{s("hasil.belum_lulus")}</strong> {s(gerbang ? kataAnggota("hasil.target.belum_gerbang", jenis) : "hasil.belum_lulus_arti")}</p>
         </div>
       ) : null}

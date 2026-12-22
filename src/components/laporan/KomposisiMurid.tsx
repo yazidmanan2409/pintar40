@@ -4,6 +4,7 @@ import type { BabHasil } from "@/lib/hasil-belajar";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import { isi } from "@/lib/isi";
+import { nadaBelum } from "@/lib/siklus";
 
 /**
  * CONTOH LAPORAN 1-murid (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov; owner D-195(1)): EVERY CHAPTER, ONE PAGE, THE
@@ -103,7 +104,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner", stage
             const v = angka ? b.akhir : null;
             const kurang = b.tercapai === "BELUM";
             return (
-              <li key={b.tugas} data-bawah={kurang && !b.bersertifikasi ? "" : undefined}>
+              <li key={b.tugas} data-bawah={kurang && nadaBelum(b.bersertifikasi, b.gerbang ? "GERBANG" : "DI_BAWAH").nada === "pin-attention" ? "" : undefined}>
                 <span className="pin-lk-nama">{b.judul}</span>
                 {/* Daisy (13fd3347): a certifying row draws no figure (H-1), so no track either; an empty one reads as zero */}
                 <span className="pin-lk-jalur" aria-hidden="true" data-tanpa-jalur={angka ? undefined : ""}>
@@ -158,7 +159,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner", stage
               <h3>{b.judul}</h3>
               <ul className="pin-lk-daftar">
                 {b.bagian.map((g) => (
-                  <li key={g.kode} data-bawah={g.ulang ? "" : undefined}>
+                  <li key={g.kode}>
                     <span>{g.nama}</span>
                     <span className="pin-lk-nilai">
                       <span className="pin-lk-kotak" aria-hidden="true">
@@ -178,7 +179,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner", stage
               <h3>{b.judul}</h3>
               <ul className="pin-lk-daftar">
                 {b.ulang.map((nama) => (
-                  <li key={nama} data-bawah="">
+                  <li key={nama}>
                     <span>{nama}</span>
                     <span className="pin-lk-nilai"><small className="pin-lk-bawah">{s("hasilbelajar.baca_lagi_tanda")}</small></span>
                   </li>

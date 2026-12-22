@@ -162,7 +162,7 @@ export type HleEvent =
   | "laporan.sekolah.mapel_cukup"
   | "aktivasi.kelas.banyak.tidak_termasuk" | "aktivasi.kelas.banyak.akun" | "aktivasi.kelas.banyak.staf" | "aktivasi.kelas.banyak.pendataan"
   | "laporan.sekolah.naik" | "laporan.sekolah.ranah_baik"
-  | "laporan.kisi.dasar" | "laporan.kisi.kunci" | "laporan.komposisi.bawah_ket" | "laporan.sekolah.bawah_ket"
+  | "laporan.kisi.dasar" | "laporan.kisi.kunci" | "laporan.komposisi.bawah_ket"
   | "laporan.komposisi.tertahan_judul" | "laporan.komposisi.tertahan" | "laporan.komposisi.tertahan_sub" | "laporan.komposisi.berikutnya_tertahan"
   | "laporan.komposisi.pita_ket" | "laporan.komposisi.saran" | "laporan.komposisi.penguatan_soal" | "laporan.komposisi.soal_wajib_belum"
   | "config.menunggu.alasan.kartu" | "config.menunggu.alasan.email" | "config.menunggu.alasan.pendataan"
@@ -3940,7 +3940,6 @@ const table: Table = {
   "laporan.kisi.dasar": { default: "{n} dari {m} murid", en: "{n} of {m} students" },
   "laporan.kisi.kunci": { default: "Garis tegak di setiap sel: target kelas itu. Angka berwarna jingga menunjukkan penguasaan di bawah target. Tanda — berarti data belum cukup.", en: "The upright line in each cell: that class's target. An amber figure shows mastery below target. A dash means there is not enough data yet." },
   "laporan.komposisi.bawah_ket": { default: "Angka berwarna jingga menunjukkan penguasaan di bawah target.", en: "An amber figure shows mastery below target." },
-  "laporan.sekolah.bawah_ket": { default: "Titik berwarna jingga menunjukkan penguasaan pada pita {pita}.", en: "An amber dot shows mastery in the {pita} band." },
   "laporan.sekolah.naik": { default: "Kenaikan penguasaan rata-rata sejak Pemetaan Awal: {nilai}.", en: "The average gain in mastery since the Initial Mapping: {nilai}." },
   // owner directive (9 Nov, Daisy's N3): each row of «Capaian kompetensi» is a LEARNING OBJECTIVE, so it is counted as one
   "laporan.sekolah.ranah_baik": { default: "{n} dari {m} tujuan pembelajaran berada di pita «{berkembang}» atau «{mantap}».", en: "{n} of {m} learning objectives are in the «{berkembang}» or «{mantap}» band." },
@@ -4137,7 +4136,7 @@ const table: Table = {
   // The deliberateness, said plainly. No dialog, no purpose code, no
   // justification field: the ruling says the opening needs none of those, and it
   // says the opening is recorded, so the page says that instead.
-  "pimpinan.murid.sub": { default: "Daftar nama menurut abjad. Membuka catatan satu murid adalah tindakan tersendiri, dan tercatat.", en: "Names in alphabetical order. Opening one student\u2019s record is a separate act, and it is recorded." },
+  "pimpinan.murid.sub": { default: "Daftar nama menurut abjad. Bukan peringkat. Membuka catatan satu murid adalah tindakan tersendiri, dan tercatat.", en: "Names in alphabetical order. Not a ranking. Opening one student\u2019s record is a separate act, and it is recorded." },
   "pimpinan.murid.kosong": { default: "Belum ada murid terdaftar dalam lingkup ini.", en: "No students are enrolled here yet." },
   "pimpinan.murid.buka": { default: "Buka catatan", en: "Open the record" },
 
@@ -5635,8 +5634,8 @@ const table: Table = {
   "hasilbelajar.belum_berlaku": { default: "Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.", en: "No chapter has a result in force yet. Each chapter's state is below." },
   // AR-C (ARC-KATA §2, L-14): «semua» only when every finished chapter has a verdict; the undecided are counted beside it
   "hasilbelajar.semua_capai": { default: "Semua bab yang selesai sudah lulus atau mencapai target.", en: "Every finished chapter has passed or reached its target." },
-  "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah lulus atau mencapai target.", en: "{n} of {m} finished chapters have passed or reached their target." },
-  "hasilbelajar.belum_ditentukan": { default: "{k} bab yang selesai belum dapat ditentukan.", en: "{k} finished chapters can't be decided yet." },
+  "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah lulus atau mencapai target.", en: "Finished chapters that have passed or reached their target: {n} of {m}." },
+  "hasilbelajar.belum_ditentukan": { default: "{k} bab yang selesai belum dapat ditentukan.", en: "Finished chapters that can’t be decided yet: {k}." },
   "hasilbelajar.selesai": { default: "{n} bab sudah selesai.", en: "Chapters finished: {n}." },
   "hasilbelajar.ulang": { default: "Pelajari lagi: {daftar}.", en: "Study again: {daftar}." },
   "hasilbelajar.ulang_banyak": { default: "Ada {n} bagian untuk dipelajari lagi; semuanya ditandai «pelajari lagi» di bagian B.", en: "There are {n} parts to study again; each is marked «study again» in section B." },

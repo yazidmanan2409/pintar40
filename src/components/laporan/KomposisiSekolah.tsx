@@ -105,7 +105,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
       {rows.map((r) => {
         const bawah = r.v < ZONA[0];
         return (
-          <li key={r.kunci} data-bawah={bawah ? "" : undefined}>
+          <li key={r.kunci}>
             <span className="pin-lk-nama">{r.nama}{r.sub ? <span className="pin-lk-pernyataan">{r.sub}</span> : null}</span>
             <span className="pin-lk-jalur" aria-hidden="true">
               {ZONA.map((z) => <span key={z} className="pin-lk-zona" style={{ left: `${z * 100}%` }} />)}
@@ -113,7 +113,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
             </span>
             <span className="pin-lk-nilai">
               {persenJujur(r.v, locale)}
-              {/* «explain once» (owner, 7 Nov): the band's name is read, not drawn under every amber dot */}
+              {/* the band's name under 60% is read, not drawn under every dot */}
               {bawah ? <span className="pin-sr">{` ${s(pitaDari(r.v))}`}</span> : null}
             </span>
           </li>
@@ -121,8 +121,6 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
       })}
     </ul>
   );
-  const titikKet = (rows: Array<{ v: number }>) => rows.some((r) => r.v < ZONA[0])
-    ? <p className="pin-lk-arti" data-lk-ket-bawah="">{isi(s("laporan.sekolah.bawah_ket"), { pita: s(pitaDari(0)) })}</p> : null;
 
   const domain: Domain[] = komp?.status === "ok" && Array.isArray(komp.value) ? (komp.value as Domain[]) : [];
   // A5 (owner, 9 Nov): each withheld objective is counted under the reason its own row gives
@@ -225,7 +223,6 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
                 {/* V2 (Daisy's N3): a short title keeps its objective's statement on its own line */}
                 {titik(urut.map((d, i) => ({ kunci: d.objective_id ?? d.code ?? String(i), nama: namaDomain(d), v: Number(d.mean_score),
                   sub: d.title && d.title.trim() !== "" && d.competency && d.competency.trim() !== d.title.trim() ? d.competency : undefined })))}
-                {titikKet(urut.map((d) => ({ v: Number(d.mean_score) })))}
                 {/* D6: a competency whose own learners are under the minimum shows no mean; how many are withheld is said */}
                 {/* D6, A5: how many are withheld is said, each with its own reason, never «this or that» */}
                 {alasanTertahan.map((a) => <p key={a} className="pin-lk-arti" data-lk-tertahan="">{a}</p>)}
@@ -273,7 +270,6 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
                 v: Number(r.mean_mastery),
                 sub: typeof r.learners === "number" ? `${format.number(r.learners, locale)} ${format.satuan(r.learners, s("mengajar.bukti.murid"), locale)}` : undefined,
               })))}
-              {titikKet((kohort.value as Angkatan[]).filter((r) => typeof r.mean_mastery === "number").map((r) => ({ v: Number(r.mean_mastery) })))}
               {/* D5, D6: a row under its minimum gives no mean and no count; sittings that recorded no Angkatan are said so */}
               {(kohort.value as Angkatan[]).some((r) => typeof r.mean_mastery !== "number") ? (
                 <p className="pin-lk-arti" data-lk-tertahan="" data-blok-kalimat="">{s("laporan.belum_dapat_disimpulkan.blok")}</p>

@@ -409,6 +409,14 @@ export function alasanBelum(o: Pick<Outcome, "lulus" | "diagnostik" | "gerbang_k
 }
 
 /**
+ * THE WARM COLOUR MEANS «DI BAWAH TARGET» ONLY (DC-16, C-01): how a «belum» is drawn, decided here from its reason, for every page that draws one. Warm with its warning sign only for a result that does not certify
+ * and whose percentage is below the target; a certifying «Belum lulus», and a missed must-be-right question (the percentage may well be reached), are said in words on a neutral ground.
+ */
+export function nadaBelum(bersertifikasi: boolean | null | undefined, alasan: "GERBANG" | "DI_BAWAH" | null): { nada: "pin-attention" | "pin-neutral"; ikon: "triangle-alert" | "info" } {
+  return bersertifikasi !== true && alasan === "DI_BAWAH" ? { nada: "pin-attention", ikon: "triangle-alert" } : { nada: "pin-neutral", ikon: "info" };
+}
+
+/**
  * S3b · BLOCK 05, THE TWO PASS CONDITIONS OF A CERTIFYING RESULT, READ FROM THE SEALED RESULT AND NOTHING ELSE (spec S3B-U01/U02; Sharon, ruling 74 / O-7).
  * `persen`: the mastery percentage meets the target; `gerbang`: every important (must-be-right) question was answered correctly. Each is yes, no, or null (not read: the component then draws
  * nothing for it and claims nothing). The gate is a BOOLEAN: how many important questions were missed, and which, are never read here. A pass is both met; a not-pass names its reason through

@@ -10408,6 +10408,16 @@
       "id": "S4H-C01",
       "runner": "static",
       "proves": "Source executed: the tip's own placing code, run against measured places of «Bantuan», keeps the card wholly inside the window and off the control, for a teacher at 1024 and 1280 among them; a pupil's and a phone's are unchanged (DC-44)"
+    },
+    {
+      "id": "S4H-B07",
+      "runner": "static",
+      "proves": "executes and renders: one rule in siklus.ts decides warm or neutral from the reason for every «belum» box; the certificate result's source is rendered for both reasons"
+    },
+    {
+      "id": "S4H-B08",
+      "runner": "static",
+      "proves": "renders both heading parts and reads the stylesheets' rules: a section's letter and a report's letter are one shared ring"
     }
   ]
 }

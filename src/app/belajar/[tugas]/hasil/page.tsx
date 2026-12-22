@@ -13,7 +13,7 @@ import KakiPintar from "@/components/KakiPintar";
 import Bagian from "@/components/blok/Bagian";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, syaratLulus, putusan, sesiTerbuka } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, syaratLulus, putusan, sesiTerbuka, nadaBelum } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
@@ -230,8 +230,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             <p><strong>{s("hasil.target.tercapai")}</strong> {s("hasil.target.tercapai_arti")}</p>
           </div>
         ) : target === "BELUM" ? (
-          <div className="pin-banner pin-attention pin-target" role="status" data-target="belum" id="ulang">
-            <Ikon nama="triangle-alert" />
+          <div className={`pin-banner ${nadaBelum(false, alasan).nada} pin-target`} role="status" data-target="belum" id="ulang">
+            <Ikon nama={nadaBelum(false, alasan).ikon} />
             <p data-alasan={alasan === "GERBANG" ? "gerbang" : "di-bawah"}><strong>{s("hasil.target.belum")}</strong> {s(kataAnggota(alasan === "GERBANG" ? "hasil.target.belum_gerbang" : "hasil.target.belum_arti", pengembangan === true ? "PARTICIPANT" : "LEARNER"))}</p>
             <SyaratLulus persen={syaratLulus(outcome).persen} gerbang={syaratLulus(outcome).gerbang} locale={locale} stage={stage} />
             {ulang.length > 0 ? (
@@ -263,8 +263,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
           </div>
         ) : null}
         {keadaanGerbang === "ok" || keadaanGerbang === "missed" ? (
-          <div className={`pin-banner ${keadaanGerbang === "ok" ? "pin-ok" : "pin-attention"}`} role="status">
-            <Ikon nama={keadaanGerbang === "ok" ? "circle-check" : "triangle-alert"} />
+          <div className={`pin-banner ${keadaanGerbang === "ok" ? "pin-ok" : nadaBelum(outcome.bersertifikasi, "GERBANG").nada}`} role="status">
+            <Ikon nama={keadaanGerbang === "ok" ? "circle-check" : nadaBelum(outcome.bersertifikasi, "GERBANG").ikon} />
             <p>{keadaanGerbang === "ok" ? s("hasil.safety.ok") : s("hasil.safety.missed")}</p>
           </div>
         ) : null}
