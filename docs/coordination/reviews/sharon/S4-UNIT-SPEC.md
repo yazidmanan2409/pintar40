@@ -127,7 +127,7 @@ Checked against main `49201880c` by script: all 90 keys exist, ~~all 90~~ 88 dif
 
 **UX-41 answered (owner, 22 Dec, relayed by the Chief Architect 05:57Z), verbatim:** «Dr Gladys has approved the heading “Capaian Pembelajaran”, replacing “Penguasaan per bagian”. Preserve the distinction between Tujuan Pembelajaran in schools and Kompetensi/CPL in higher education. Do not change the underlying educational meaning or calculations. Incorporate the approved heading into S4 and update the relevant wording and journey assertions accordingly.» Governs where the text below differs:
 1. `mengajar.bukti.bagian` and `tindakan.lihat_topik` are **in**. They change with `audit/journey.mjs` 2444 and 2514, `audit/staging/golden-school-laporan.mjs` 359 to 364, and `B5C-BUKTI-K01`.
-2. `metrik.kompetensi.arti`, `laporan.sekolah.semua_cukup` and `…_sebagian` come **out** and stay as they are: PINTAR records no institution type, so no page can choose between the two terms.
+2. ~~`metrik.kompetensi.arti`, `laporan.sekolah.semua_cukup` and `…_sebagian` come **out** and stay as they are: PINTAR records no institution type, so no page can choose between the two terms.~~ **Reversed (the Chief Architect, 22 Dec 06:03Z):** the three go back in, as Daisy first wrote them: every reader today is a school, and the ruling gives schools «tujuan pembelajaran». `metrik.kompetensi.label` «Capaian kompetensi» stays, so the measure keeps «Kompetensi». They were in the approved twelve, so nothing is added to S4.
 3. **Acceptance:** no calculation, metric id, threshold or query changes. Part G's diff touches words, L-34's line and tests only.
 4. `konfigurasi/page.tsx:1087` stays out, after 4.1.
 The words of record move to Daisy's revised table; its sha closes this part.
