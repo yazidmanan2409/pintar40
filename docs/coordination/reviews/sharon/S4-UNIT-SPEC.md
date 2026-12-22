@@ -1,0 +1,73 @@
+# S4 · unit specification (Sharon, 22 Dec)
+
+Asked by Bob 04:38Z. Code read on main `49201880c` (walk records on main `08f36e34`). **S4 is the last development unit; the list below is closed.** A thing found while building goes on the post-4.1 list (reason, size, owner) unless it breaks an owner rule.
+
+Independence: I wrote this, so my later read of the build is not an independent check of the design. Second Eye challenges it before building; Z-UX walks it.
+
+Code readings here are readings, not walks.
+
+## What I would strike
+
+| # | Item | Why | Instead |
+|---|---|---|---|
+| 1 | **D, the two sitter lines** (`pemeliharaan.darurat.aman` second sentence, `pemeliharaan.darurat.asesmen`) | Cannot be built as written. The only read that works during a stop is `pintar_status_saya`, which says nothing about the reader's sittings or role; other reads are refused (PT503). A migration would be needed. The lines are general statements about a sitting under way, not false for a reader who has none, and break no owner rule | Post-4.1. Reason: needs one more fact in the status read. Size: one function patch and its closing pass. Owner: Second Eye, words Daisy |
+| 2 | **D, `pemeliharaan.darurat.kelas_lain`** | A class stop reaches only people with a role or seat on that class's path, so «Anda ada di kelas ini» is true for everyone who sees it. A teacher of two classes is a real case and the line is right for it | No change. Z-UX walks that case and a teacher who also holds a second role; a wrong reading comes back to me and Daisy |
+| 3 | **F**, if the Siapkan fix needs markup or words | Your own condition | Post-4.1 |
+
+Everything else stays.
+
+## Rows
+
+Audiences: **L** school learner, primary (SD words) and secondary; **P** professional-learning participant (existing staff, learner persona); **S** staff; **E** evaluator outside production.
+
+### A · the five pages
+
+| Row | Page | Figure / key | State | Audience | Change | Red on the old code |
+|---|---|---|---|---|---|---|
+| A1 | `/akun` | the five sections and their headings: `akun.perangkat.judul`, `akun.kartu_judul`, `akun.foto.judul`, `akun.tinggal.judul`, `akun.semua.judul`. Card wait duration unchanged | staff page; learner page; computer SHARED, PERSONAL, unanswered | S; L; P | Each `pin-sec` section becomes `Bagian` (level 2). Same keys, same order, same conditions. `#foto` and `#meninggalkan` still land (on the heading, as `Bagian` does); the heading ids tests read (`pin-akun-perangkat`, `pin-akun-kartu`, `pin-akun-semua`) stay | Page test, staff and learner: no `pin-sec` on `/akun`, every section is `Bagian`, both anchors resolve to a heading |
+| A2 | `/lapor` | `lapor.lakukan`, `lapor.harapan`, `lapor.terjadi`, `lapor.hentikan`; refusals `lapor.kode.report_input_invalid`, `report_failed` | refused (blank field), failed (database), sent | S | The report form goes on `FormAksi` with `SimpanIsian`, as the S3b certificate forms did: a refusal keeps what was typed for one press; `REPORT_INPUT_INVALID` names the first blank field from a closed list; `REPORT_FAILED` stays one line with its reference. The four names join `PULIH`. **On success the kept entry is removed** (`/lapor/saya` mounts `SimpanIsian` for the form's id). Nothing typed is ever in an address. The screenshot is attached again after a refusal, as today | Browser-level: type three answers, make the send fail, the text is still there (old: empty). Then send well: the tab's storage holds no entry for the form. S2A-B01 stays green with the new names |
+| A3 | `/lapor/saya` | list, dates, `lapor.langkah.*` | empty, list, `?hasil=diterima` | S | Only the removal line from A2. Correct the comment that still states D-037's response times (ruling 90 withdrew the promise from the words). The list stays as it is | covered by A2 |
+| A4 | `/evaluasi` | `evaluasi.judul`, `.intro`, `.pilih`, `.mulai`, `.refused`, `.sebagai`, `.gagal`, `.keluar_selesai`, `galat.beranda` | refused, list, viewing as, failed, just left | E; any refused account | The keys exist in ID and EN; the page draws Indonesian only. Give `t` the reader's locale, put the page on the shared page classes, remove its `MASIH_ADA` entry. Persona labels and school names are database data and stay | EN reader on the refused page reads «The demonstration room is not available to this account.» (old: Indonesian). W1-L01 holds with the shorter list |
+
+No other form changes: leaving PINTAR, sign out everywhere, the maintenance sign-out and the persona buttons take no typed text, so they need no kept entry. Their second step and required box stay.
+
+Handlers (`/api/akun/foto`, `/api/akun/kartu`, `/api/assets/read-url`, `/api/assets/upload-url`, `/api/dev`, `/api/evaluation/assume`, `/api/sesi/keluar-semua`): **no change**; each gets its line in E.
+
+### B · a held sitting on the chapter page
+
+| Page | Key | State | Audience | Change | Red on the old code |
+|---|---|---|---|---|---|
+| `/belajar/[tugas]` | `siklus.kartu.ditahan` (SD form exists) | the latest Pemetaan Awal or Uji Penguasaan sitting is held | L; P | **One place:** `posisi()` takes the hold (from `catatanBab`'s `ditahan`, the home's source) and `tanpaMulai()` answers true for it at both steps; the chapter page asks `tanpaMulai` for Pemetaan Awal too, and its step line is the held line. Note the page draws that line only for Uji Penguasaan or with map cards today: a held Pemetaan Awal must draw it. The heading stays. The home card is already right | For each instrument, SD and non-SD: the held line is drawn and there is no link to `/pemetaan` or `/penguasaan`. Control: after the teacher resumes, «Lanjutkan» is back. Unit test on `tanpaMulai` |
+
+«Held» is the database's own answer (`pengerjaan_saya.ditahan`), so a lifted stop does not keep the button away. For a participant the line names «Guru Anda» although the platform admin decides; the home says so today. Post-4.1, Daisy.
+
+### C · words, no migration (Daisy, `3a23fbd78`)
+
+| Row | Page | Key | State | Audience | Change | Red on the old code |
+|---|---|---|---|---|---|---|
+| C1 | every page that draws the shared refusal with the learner voice | `tolak.arti`, learner text only | any refusal | L; P | «Jika ini keliru, tanyakan kepada guru.» EN, staff and educator forms unchanged. No SD row | SD learner's held page: the second line carries no «Anda». Update the tests that hold the old learner sentence, not the staff one |
+| C2 | `/studio/tinjau/kunci/[koreksi]`, `/studio/paket/[course]` (`DaftarDampak`) | `studio.kunci.dampak.kolom.target`, `.tercapai`, `.belum`, `.bila` (figure `{b}`) | correction preview; rows with and without a pass mark | S (question authors and reviewers) | Daisy's table word for word; rows with no pass mark keep «—» | `ars4-harapan.json`; `s1-kata` and `c1w-layar` hold the old sentence and change with it |
+
+### E · route table (reconcile, do not re-audit)
+
+Z-UX fills it from `S4-ROUTE-LIST-DRAFT.md`; I check it. One line per DECIDE route (`/terkunci`, `/aktifkan`, `/aktivasi`, `/aktivasi/orang`, `/auth/callback`, `/keluar`, `/verifikasi/[token]`, `/id/[pintarId]`, `/edukator/ringkasan`, `/pengembangan/[simpul]`, `/akun`): owning unit, the test id or walk file with its sha, exemption left. Anything with no such evidence is written «not verified», not filled from memory. Also:
+- the account-card handler named on **both** `/akun` and the M1 activation wizard;
+- exemptions left after S4: `components/pelajaran/Halaman.tsx` (1, the lesson page) stays and is said plainly;
+- L-31: the words promise no response time and `d2r`'s period guard holds it; a non-staff reader gets the tell-your-teacher page, never the form;
+- cross-unit journeys: both audit-journeys jobs on the frozen head, quoted from `conclusion`.
+
+No code, so no red-first test: its check is that each cited test or file exists at the sha given.
+
+### F · Siapkan overlap (only if style only)
+
+`/mengajar/[kelas]/siapkan`, teacher, a refused row at 1280: title, origin, date and reason overlap. In S4 only as a style rule on that row; red = Z-UX's overlap measurement on the old code.
+
+## Leader surface
+
+Clean, quoted from Z-UX (`c3599f3a8`, ID and EN, 1280, main `08f36e34`): «Result: nothing found that a leader may not see. No aggregate figure, no other person's name and nothing of the teacher's report on any of the five pages for any of the four.» Not walked: a class stop as a leader (by code, not reached). S4 adds no read and no figure.
+
+## Before the freeze
+
+- Case-insensitive search of unit tests and journey scripts for every changed word and class name (`pin-sec`, `pin-lapor`, the old sentences).
+- Full suite with the database up, floor updated, pre-freeze checkpoint with me, one freeze.
+- No `supabase/`, no `.github/`, no new dependency. If any row turns out to need one, stop and say so.
