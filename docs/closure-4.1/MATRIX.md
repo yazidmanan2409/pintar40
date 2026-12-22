@@ -1200,6 +1200,28 @@ Read by Pete line by line on 22 Dec. The plans gather THE PLAN, its addendum and
 | PZ-07 | Provider names appear in staff text only, never in learner text (ruling 40) | `docs/completion-4.1/PLAN-A3-C3W-Z.md:120` | Proof incomplete; under review | UNVERIFIED |
 | PZ-08 | Two requests at the edge of an allowance cannot both reach the provider, and one school never uses another’s allowance | `docs/completion-4.1/PLAN-A3-C3W-Z.md:154-155` | PRESENT as tests `C3W-C34`, `C3W-C35` (statement in `selftest/manifest.json`; body not read) | UNVERIFIED |
 
+### Design Rules Version 1: the shared guarantees, the register and the decision card (README, block pages 00 and 01)
+
+Read by Pete line by line on 22 Dec. The owner approved the five blocks, the vocabulary and the twelve shared guarantees on 17 Dec, applied within 4.1. The adoption plan of the same day places one test per guarantee per component after 4.1; the later decision is that Version 1 is built, verified and documented before 4.1 closes (PoR-17), so each guarantee is entered here. The final recommendations: R1, R2, R4 to R6, R9 and R11 are the S2b and S3a rows, R7 is D1-01, R8 is D2-01, R3 is a check of the learner’s voice (the K1 rows); R10 and R12 the document itself places later.
+
+| Id | Requirement | Source | What main shows | Status |
+|---|---|---|---|---|
+| DR-01 | Every block: words come from the copy table only | `docs/design/ux-elevate/blok/README.md:44` | In part: held for the row link, the section and the decision card (`D1-U01`, `D1-F3`, `D2-U03`) (statement in `selftest/manifest.json`; body not read); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-02 | Every block: wraps at 320 px with no sideways scroll | `docs/design/ux-elevate/blok/README.md:45` | In part: `D1-B01` (row link and section, `audit/blok.mjs`), `S3B-U03` (the pass conditions) (statement in `selftest/manifest.json`; body not read); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-03 | Every block: each interactive part is at least 44 by 44 px | `docs/design/ux-elevate/blok/README.md:46` | In part: `D1-B02` (`audit/blok.mjs`); see DC-05 to DC-08 | UNVERIFIED |
+| DR-04 | Every block: the focus ring is always whole | `docs/design/ux-elevate/blok/README.md:47` | In part: `D1-B03` (`audit/blok.mjs`); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-05 | Every block: an anchor lands below the sticky header and focus moves to the heading | `docs/design/ux-elevate/blok/README.md:48` | In part: `D1-B04` (the section, `audit/blok.mjs`); see DC-09 | UNVERIFIED |
+| DR-06 | Every block: text at least 12 px, contrast at least 4.5 to 1 | `docs/design/ux-elevate/blok/README.md:49` | In part: `D1-U02` (the row link) (statement in `selftest/manifest.json`; body not read); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-07 | Every block: meaning is never colour, shape or outline alone | `docs/design/ux-elevate/blok/README.md:50` | In part: `H1-PILL-TEKS` (pills) (statement in `selftest/manifest.json`; body not read); see DC-13 | UNVERIFIED |
+| DR-08 | Every block: visible in forced colours and in print | `docs/design/ux-elevate/blok/README.md:51` | In part: `D1-B05`, `D1-B08`, `S3B-U03`, `S3B-U04p` (statement in `selftest/manifest.json`; body not read); see DC-13 | UNVERIFIED |
+| DR-09 | Every block: no tracking or fetch of its own | `docs/design/ux-elevate/blok/README.md:52` | In part: `D1-U03` (the row link) (statement in `selftest/manifest.json`; body not read); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-10 | Every block: read aloud in the order a person reads it | `docs/design/ux-elevate/blok/README.md:53` | In part: `D1-U04`, `D2-U07` (statement in `selftest/manifest.json`; body not read); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-11 | Every block: decorative marks are hidden from assistive technology | `docs/design/ux-elevate/blok/README.md:54` | In part: `D1-U05`, `H1-L87` (statement in `selftest/manifest.json`; body not read); the other blocks NOT ESTABLISHED | UNVERIFIED |
+| DR-12 | Every block: counts read right at 0, 1 and many in English | `docs/design/ux-elevate/blok/README.md:56` | NOT ESTABLISHED: no test found that fills the count keys at 0, 1 and many | UNVERIFIED |
+| DR-13 | Every design unit removes unnecessary repetition | `docs/design/ux-elevate/blok/README.md:14` | NOT ESTABLISHED: a matter for the walk; see S2b-01 | UNVERIFIED |
+| DR-14 | The decision card: a waiting item before any suggestion, the empty line only after a successful read, a row with no page is plain text, no name, reason or id in a row or its address | `docs/design/ux-elevate/blok/01-kartu-keputusan.md:35-57` | PRESENT in part as tests `D2-U01` to `D2-U07` (statement in `selftest/manifest.json`; body not read); the three card names as one component is D2-02 | UNVERIFIED |
+| DR-15 | One word per meaning: the register’s eleven words, each with what it never means | `docs/design/ux-elevate/blok/00-kosakata.md:7-19` | NOT ESTABLISHED word by word: the words owner’s; see DC-16 and S2b-04 | UNVERIFIED |
+
 ### Batch completion pages (15 pages, 3,098 lines)
 
 Read by Pete line by line on 22 Dec. Entered: what a page promised or left open that no row above states. What the plan or a ruling already gave is referenced, not entered twice: B0 (EP-01, OD-25); B1’s events and reader (OD-14, SR-20, SR-22, TP-02, AD1-09); B2 (OD-26, SR-23, SR-24, TP-08); the phone drawer (D-08); C1w (OD-22, OD-23); its correction passes (AD1-07, RU-04); C2w (SR-15, AD1-13, AD1-21, TP-25 to TP-27); suspension and anonymisation (AD1-02, AD1-04, AD1-05, RU-02); maintenance (SR-25, SR-33, AD1-12, AD1-16 to AD1-19, TP-19); recovery (SR-08, SR-09, SR-11, OD-02, OD-03, RU-06, RU-08); who approves another attempt (OD-16). One residual on the chosen-option figure is placed with the 4.5 statistics work, so it is not a row.
@@ -1313,9 +1335,9 @@ A source without a reader and a date is not read, and the checker refuses a fina
 | S2a, H1, W1, K1: no specification found; step maps, decisions and build records on `ar79/s2a-records`, `ar79/h1-records`, `ar79/w1-records`, `ar79/k1-records`, `ar79/fgh-prep` | 1100 (about) | Pete | 22 Dec | the maps and records named read; US-08 to US-10. The rest restates ledger findings (`LEDGER-TABLE.md`); `W1-SITE-TABLE`, `W1-HUNKS` and the generated lists are working data, not opened |
 | Closure directive (`claude/quirky-meitner-a04smj` at `591bc3e6d`) | — | Pete | 22 Dec | its 183 items are the verification sheet |
 | Design Rules Version 1, README and block pages 02 to 05 | 288 | Pete | 22 Dec | on `claude/design-v1-status` |
-| Design Rules Version 1, block pages 00 and 01 | 84 | — | — | in part |
-| `docs/design/ux-elevate/04-FINAL-RECOMMENDATIONS.md` | 146 | — | — | in part |
-| `docs/design/ux-elevate/blok/ADOPTION-PLAN.md` | 57 | — | — | in part |
+| Design Rules Version 1, block pages 00 and 01 | 84 | Pete | 22 Dec | DR-14, DR-15; README’s guarantees DR-01 to DR-13 |
+| `docs/design/ux-elevate/04-FINAL-RECOMMENDATIONS.md` | 146 | Pete | 22 Dec | a proposal the owner approved through Version 1; each recommendation placed above |
+| `docs/design/ux-elevate/blok/ADOPTION-PLAN.md` | 57 | Pete | 22 Dec | superseded in timing by PoR-17; its five acceptance conditions are S2b-05 to S2b-07, S2b-20 and DR-13 |
 | `docs/completion-4.1/closure/Z-READINESS-CLOSURE-TABLE.md` | 84 | Pete | 22 Dec | ZO-01 to ZO-04; an audit of another source, not a source of new requirements |
 | `docs/completion-4.1/PLAN-A2B-C2W.md`, `PLAN-A3-C3W-Z.md` | 553 | Pete | 22 Dec | 14 rows added (PB-01 to PB-06, PZ-01 to PZ-08); the rest stated by earlier rows |
 | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md` | 374 | Pete | 22 Dec | CT-01 to CT-05 |
