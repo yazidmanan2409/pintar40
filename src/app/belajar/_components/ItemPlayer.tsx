@@ -263,8 +263,16 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   }, [actions, sessionId]);
   // held answers not sent because a later one is saved (kept over a reload until «Mengerti»), those refused because the
   // sitting is over, and those PINTAR stored too late to count
-  const [diganti, setDiganti] = useState<string[]>(() => bacaDaftar(kunciDiganti(sessionId)));
-  const [ditolak, setDitolak] = useState<string[]>(() => bacaDaftar(kunciDitolak(sessionId)));
+  const [diganti, setDiganti] = useState<string[]>([]);
+  const [ditolak, setDitolak] = useState<string[]>([]);
+  // read after the first paint: the server's own render has no device storage to read
+  useEffect(() => {
+    const awal = window.setTimeout(() => {
+      setDiganti(bacaDaftar(kunciDiganti(sessionId)));
+      setDitolak(bacaDaftar(kunciDitolak(sessionId)));
+    }, 0);
+    return () => window.clearTimeout(awal);
+  }, [sessionId]);
   const [terlambat, setTerlambat] = useState<string[]>(props.tidakDihitung ?? []);
   const pemberitahuanGanti = useRef<HTMLDivElement>(null);
   // A1 (Daisy, A1-B1): THREE ENDINGS, THREE NOTICES. A sitting the teacher handed in is scored; one ended as not counted

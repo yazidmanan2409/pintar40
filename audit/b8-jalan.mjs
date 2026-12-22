@@ -818,6 +818,260 @@ commit;`);
   await s.context.close();
 });
 
+// THE ASSESSMENT PAGE ACROSS DEVICES, TABS AND PEOPLE (assessment continuity; acceptance cases 1, 2, 9 to 11, 15). The
+// learning-cycle class's two learners: the email learner and the classroom card 7002. Each step opens its own Uji Cepat
+// through the product. Every step compares the screen with public.responses.
+const KARTU = { nomor: "7002", pin: "1357", email: "card-7002@cards.synthetic.pintar.test" };
+function ujiCepatBaru() {
+  const [kelas, modul] = sql(`select la.node_id || ',' || d.module_id from public.learning_assignments la
+    join public.assessment_assignments aa on aa.learning_assignment_id = la.id join public.assessment_definitions d on d.id = aa.assessment_definition_id
+    join public.institutions i on i.id = la.institution_id where i.slug like 'synth-siklus-%' and d.mode = 'PRE_TEST' and la.status = 'ACTIVE' order by la.id limit 1`).split(",");
+  const keluaran = sqlSkrip(`begin;
+select set_config('request.jwt.claims', json_build_object('sub', u.id, 'role', 'authenticated', 'session_id', md5('jalan-sesi:' || u.id::text)::uuid)::text, true) is not null from auth.users u where u.email = ${lit(GURU_SIKLUS.email)};
+set local role authenticated;
+select public.launch_quick_assessment(${lit(kelas)}::uuid, ${lit(modul)}::uuid, 3, 15)::text;
+commit;`).join(" ");
+  return /\([0-9a-f-]{36},([0-9a-f-]{36})\)/.exec(keluaran)?.[1] ?? "";
+}
+/** «question:number:position:final» of every answer row of this person's sitting of `q`, in the order written. */
+const baris = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || r.client_seq || ':' || (r.value->>'posisi') || ':' || case when r.is_final then 'f' else 'n' end, ' ' order by x.position, r.generasi, r.client_seq), '')
+  from public.responses r join public.presented_items x on x.id = r.presented_item_id join public.assessment_sessions s on s.id = x.session_id
+  join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)}`);
+/** The counted answer's position for question `n`, as scoring reads it. */
+const dihitung = (q, email, n) => sql(`select coalesce((select fr.value->>'posisi' from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id,
+  lateral public.session_final_responses(s.id) fr join public.presented_items x on x.id = fr.presented_item_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)} and x.position = ${n}), '')`);
+const tertahan = (page) => page.evaluate(() => Object.keys(window.localStorage).filter((k) => k.startsWith("pintar.outbox.")).length);
+const adaSoal = (page) => page.locator("h2.pin-stem").first().waitFor({ state: "visible", timeout: SLOW });
+const opsi = (page, i) => page.locator("ul.pin-opsi button.pin-op").nth(i);
+const terpilih = async (page) => {
+  const semua = await page.locator("ul.pin-opsi button.pin-op").evaluateAll((els) => els.map((e) => e.getAttribute("aria-pressed") === "true"));
+  return semua.indexOf(true);
+};
+async function simpan(page, i) {
+  await opsi(page, i).click();
+  await page.getByRole("button", { name: "Simpan jawaban ini", exact: true }).click();
+}
+const tersimpanTampil = (page) => page.getByRole("button", { name: "Tersimpan", exact: true }).waitFor({ state: "visible", timeout: SLOW }).then(() => true, () => false);
+async function pindah(page, tombol) {
+  const lama = await page.locator("h2.pin-stem").first().innerText();
+  await page.getByRole("button", { name: tombol, exact: true }).click();
+  await page.waitForFunction((p) => document.querySelector("h2.pin-stem")?.innerText !== p, lama, { timeout: SLOW });
+}
+const berikut = (page) => pindah(page, "Berikutnya");
+/** The player of `q`: started, or taken back on this session with «Lanjutkan di sini». */
+async function bukaPemain(page, q) {
+  await page.goto(`${APP}/belajar/asesmen/${q}`, { waitUntil: "networkidle" });
+  const mulai = page.getByRole("button", { name: /^Mulai / });
+  const lanjut = page.getByRole("button", { name: "Lanjutkan di sini", exact: true });
+  if (await mulai.count()) await mulai.first().click();
+  else if (await lanjut.count()) await lanjut.first().click();
+  await adaSoal(page);
+}
+/** Every request that writes fails as a lost network would, on this page alone. */
+const putus = (page) => page.route("**/*", (r) => (r.request().method() === "POST" ? r.abort("internetdisconnected") : r.continue()));
+async function sambung(page) {
+  await page.unroute("**/*");
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+}
+async function masukKartu(page) {
+  await page.goto(`${APP}/masuk`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Gunakan kartu kelas" }).click();
+  await page.locator("#kartu").fill(KARTU.nomor);
+  await page.locator("#pin").fill(KARTU.pin);
+  await page.getByRole("button", { name: "Masuk dengan kartu" }).click();
+  await page.waitForURL((u) => u.pathname !== "/masuk", { timeout: SLOW });
+  await page.waitForLoadState("networkidle");
+}
+async function masukEmail(page, p) {
+  await page.goto(`${APP}/masuk`, { waitUntil: "networkidle" });
+  await page.locator("#identitas").fill(p.email);
+  await page.locator("#password").fill(p.password);
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.waitForURL((u) => u.pathname !== "/masuk", { timeout: SLOW });
+  if (jalan(page) === "/perangkat") {
+    await page.locator('input[type="radio"][name="mode"][value="SHARED"]').check();
+    await page.getByRole("button", { name: "Simpan pilihan" }).click();
+    await page.waitForURL((u) => u.pathname !== "/perangkat", { timeout: SLOW });
+  }
+  await page.waitForLoadState("networkidle");
+}
+async function keluar(page) {
+  await page.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+  const lewati = page.getByRole("button", { name: /Lewati tur|Lewati|Tutup tur/ }).first();
+  if (await lewati.isVisible().catch(() => false)) await lewati.click().catch(() => {});
+  await page.getByRole("button", { name: "Keluar", exact: true }).first().click();
+  await page.waitForURL((u) => u.pathname === "/masuk", { timeout: SLOW });
+}
+const lihat = (page) => page.evaluate(() => { window.dispatchEvent(new Event("focus")); document.dispatchEvent(new Event("visibilitychange")); });
+const layar = async (page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
+
+await step("SESI-J1", "two devices: an answer held on the first is not sent over the newer one saved on the second, and the first says so", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d1 = await masuk(browser, MURID), d2 = await masuk(browser, MURID);
+  await bukaPemain(d1.page, q);
+  await simpan(d1.page, 0);
+  harus(rec, await tersimpanTampil(d1.page), "question 1 saved on the first device");
+  await berikut(d1.page);
+  await putus(d1.page);
+  await simpan(d1.page, 0);
+  await d1.page.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
+  harus(rec, (await tertahan(d1.page)) === 1 && !baris(q, MURID.email).includes(" 2:"), `question 2 held on the first device, no row (${baris(q, MURID.email)})`);
+  await bukaPemain(d2.page, q);   // opens at question 2, the first without a saved answer
+  await simpan(d2.page, 1);
+  harus(rec, await tersimpanTampil(d2.page), "question 2 saved on the second device, another answer");
+  const benar = dihitung(q, MURID.email, 2);
+  await sambung(d1.page);
+  const kabar = d1.page.locator("[data-diganti]");
+  harus(rec, await kabar.waitFor({ timeout: SLOW }).then(() => true, () => false), "the first device says a later answer is saved");
+  harus(rec, (await kabar.innerText().catch(() => "")).includes(": 2."), `and names question 2 («${(await kabar.innerText().catch(() => "")).slice(0, 160)}»)`);
+  harus(rec, (await tertahan(d1.page)) === 0 && dihitung(q, MURID.email, 2) === benar, `the newer answer is still the one counted (${baris(q, MURID.email)})`);
+  await shot(d1.page, rec, "jawaban-lebih-baru");
+  // taken back on the first device: the notice is still there, the server's answer is the one shown
+  await bukaPemain(d1.page, q);   // opens at question 3
+  await pindah(d1.page, "Kembali");
+  harus(rec, (await kabar.count()) === 1, "the notice is still there after the page is opened again");
+  harus(rec, (await terpilih(d1.page)) === 1 && (await tersimpanTampil(d1.page)), "question 2 shows the answer that is counted, as saved");
+  await berikut(d1.page);
+  await d1.page.getByRole("button", { name: "Kumpulkan", exact: true }).click();
+  harus(rec, await d1.page.evaluate(() => Boolean(document.activeElement?.hasAttribute("data-diganti"))), "the first «Kumpulkan» stops at the notice and moves focus to it");
+  await d1.page.getByRole("button", { name: "Mengerti", exact: true }).click();
+  await d1.page.getByRole("button", { name: "Kumpulkan", exact: true }).click();
+  await d1.page.getByRole("button", { name: "Kumpulkan", exact: true }).last().click();
+  harus(rec, await d1.page.waitForURL((u) => u.pathname !== `/belajar/asesmen/${q}` || u.search !== "", { timeout: 60000 }).then(() => true, () => false) || (await d1.page.locator("h2.pin-stem").count()) === 0, "after «Mengerti» the hand-in goes through");
+  harus(rec, dihitung(q, MURID.email, 2) === benar, `question 2 as counted after the hand-in (${baris(q, MURID.email)})`);
+  await d1.context.close(); await d2.context.close();
+});
+
+await step("SESI-J2", "two tabs: the newer answer stays, and the first tab never shows its own as saved", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d = await masuk(browser, MURID);
+  await bukaPemain(d.page, q);
+  const lain = await d.context.newPage();   // both open before anything is held: a page sends what is held when it opens
+  await bukaPemain(lain, q);
+  await putus(d.page);
+  await simpan(d.page, 0);
+  await d.page.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
+  harus(rec, (await tertahan(d.page)) === 1 && baris(q, MURID.email) === "", "the first tab holds its answer");
+  await simpan(lain, 1);
+  harus(rec, await tersimpanTampil(lain), "the second tab saves another answer");
+  const benar = dihitung(q, MURID.email, 1);
+  await sambung(d.page);
+  harus(rec, await d.page.locator("[data-diganti]").waitFor({ timeout: SLOW }).then(() => true, () => false), "the first tab says a later answer is saved");
+  await d.page.waitForTimeout(1500);
+  harus(rec, (await terpilih(d.page)) === 1, "the first tab shows the answer that is counted, not its own");
+  harus(rec, (await tertahan(d.page)) === 0 && dihitung(q, MURID.email, 1) === benar && !baris(q, MURID.email).startsWith("1:1:"), `the newer answer stays counted and the older is never written (${baris(q, MURID.email)})`);
+  await d.context.close();
+});
+
+await step("SESI-J3", "the session ended under the open page (class card): the page says so with the count, shows no question, and takes nothing", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+  const page = await context.newPage();
+  await masukKartu(page);
+  await bukaPemain(page, q);
+  await simpan(page, 0);
+  harus(rec, await tersimpanTampil(page), "question 1 saved");
+  await berikut(page);
+  const lain = await context.newPage();
+  await keluar(lain);
+  await simpan(page, 0);
+  const panel = page.locator('[data-sesi-berakhir="berakhir"]');
+  if (!harus(rec, await panel.waitFor({ timeout: SLOW }).then(() => true, () => false), "the page says the session on this device has ended")) { await context.close(); return; }
+  harus(rec, (await panel.locator("[data-belum-tersimpan]").getAttribute("data-belum-tersimpan").catch(() => "")) === "1", "it counts one answer not certainly saved");
+  harus(rec, (await page.locator("h2.pin-stem, ul.pin-opsi").count()) === 0, "no question stays on screen");
+  await page.keyboard.press("b");
+  await page.waitForTimeout(1500);
+  harus(rec, (await tertahan(page)) === 1 && !baris(q, KARTU.email).includes("2:"), `nothing is taken or sent; the held answer stays (${baris(q, KARTU.email)})`);
+  await shot(page, rec, "sesi-berakhir");
+  await masukKartu(lain);
+  await bukaPemain(lain, q);
+  await lain.waitForFunction(() => !Object.keys(window.localStorage).some((k) => k.startsWith("pintar.outbox.")), null, { timeout: SLOW }).catch(() => {});
+  harus(rec, baris(q, KARTU.email).includes("2:") && (await tertahan(lain)) === 0, `after signing in again on this device the held answer is written (${baris(q, KARTU.email)})`);
+  await context.close();
+});
+
+for (const [nama, sebagaiA, sebagaiB, emailA] of [
+  ["class card, then an email learner", masukKartu, (p) => masukEmail(p, MURID), KARTU.email],
+  ["shared computer, then a class card", (p) => masukEmail(p, MURID), masukKartu, MURID.email],
+]) {
+  await step(`SESI-J4-${emailA === KARTU.email ? "kartu" : "bersama"}`, `a second learner signs in on the same browser (${nama}): the first one's page shows nothing of theirs, and nothing is deleted`, async (rec) => {
+    const q = ujiCepatBaru();
+    if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+    const emailB = emailA === KARTU.email ? MURID.email : KARTU.email;
+    const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+    const a = await context.newPage();
+    await sebagaiA(a);
+    await bukaPemain(a, q);
+    await simpan(a, 0);
+    harus(rec, await tersimpanTampil(a), "the first learner saves question 1");
+    await berikut(a);
+    const soalA = (await a.locator("h2.pin-stem").first().innerText()).trim();
+    await putus(a);
+    await simpan(a, 0);
+    await a.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
+    harus(rec, (await tertahan(a)) === 1, "and holds an answer to question 2");
+    const b = await context.newPage();
+    await keluar(b);
+    await sebagaiB(b);
+    await a.unroute("**/*");
+    await lihat(a);
+    const panel = a.locator('[data-sesi-berakhir="bukan_milik"]');
+    harus(rec, await panel.waitFor({ timeout: SLOW }).then(() => true, () => false), "the first learner's page, looked at again, says the session ended");
+    const teks = await layar(a);
+    harus(rec, !teks.includes(soalA) && (await a.locator("h2.pin-stem, ul.pin-opsi, [data-belum-tersimpan], [data-perlu-izin]").count()) === 0, "with no question, count or permission line");
+    await a.evaluate(() => window.dispatchEvent(new Event("online")));
+    await a.waitForTimeout(1500);
+    harus(rec, baris(q, emailB) === "" && !baris(q, emailA).includes("2:") && (await tertahan(a)) === 1, `nothing is written for either of them, and the held answer stays (${baris(q, emailA)} | ${baris(q, emailB)})`);
+    await shot(a, rec, "bukan-milik");
+    await b.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+    await b.waitForTimeout(1500);
+    harus(rec, (await b.locator("[data-sisa-jawaban]").count()) === 0, "the second learner is shown nothing about it");
+    await keluar(b);
+    await sebagaiA(b);
+    await bukaPemain(b, q);
+    await b.waitForFunction(() => !Object.keys(window.localStorage).some((k) => k.startsWith("pintar.outbox.")), null, { timeout: SLOW }).catch(() => {});
+    harus(rec, baris(q, emailA).includes("2:") && baris(q, emailB) === "", `the first learner signs in again and the held answer is written (${baris(q, emailA)})`);
+    await context.close();
+  });
+}
+
+await step("SESI-J5", "handed in on another device: the first browser says once what may not be saved, and nobody else is told", async (rec) => {
+  const q = ujiCepatBaru();
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const d1 = await masuk(browser, MURID, { mode: "SHARED" }), d2 = await masuk(browser, MURID);
+  await bukaPemain(d1.page, q);
+  await putus(d1.page);
+  await simpan(d1.page, 0);
+  await d1.page.locator("[data-luring]").waitFor({ timeout: SLOW }).catch(() => {});
+  await d1.page.close();
+  await bukaPemain(d2.page, q);
+  await simpan(d2.page, 1);
+  harus(rec, await tersimpanTampil(d2.page), "the second device saves its answer");
+  await berikut(d2.page); await berikut(d2.page);
+  await d2.page.getByRole("button", { name: "Kumpulkan", exact: true }).click();
+  await d2.page.getByRole("button", { name: "Kumpulkan", exact: true }).last().click();
+  await d2.page.waitForLoadState("networkidle");
+  const sebelum = baris(q, MURID.email);
+  const lagi = await d1.context.newPage();
+  await lagi.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+  const garis = lagi.locator('[data-sisa="terlambat"]');
+  harus(rec, await garis.first().waitFor({ timeout: SLOW }).then(() => true, () => false), "the first browser says an answer can no longer be sent and may not be saved");
+  harus(rec, baris(q, MURID.email) === sebelum, `the rows are the second device's (${sebelum})`);
+  await shot(lagi, rec, "sisa-jawaban");
+  // another learner signs in on this browser in another tab; a navigation inside PINTAR, with no full load, carries nothing over
+  const b = await d1.context.newPage();
+  await keluar(b);
+  await masukKartu(b);
+  await lagi.locator('a[href="/belajar/hasil"], a[href="/belajar"]').first().click();
+  await lagi.waitForLoadState("networkidle");
+  await lagi.waitForTimeout(1500);
+  harus(rec, (await lagi.locator("[data-sisa-jawaban]").count()) === 0, "after another learner signs in, the line is gone and nothing is said");
+  await d1.context.close(); await d2.context.close();
+});
+
 await browser.close();
 writeFileSync(join(OUT, "b8-jalan.json"), JSON.stringify(langkah, null, 2));
 console.log(`\n${langkah.filter((l) => l.verdict === "PASS").length}/${langkah.length} PASS`);
