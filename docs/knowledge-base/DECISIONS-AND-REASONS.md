@@ -102,6 +102,8 @@ Word for word, as relayed by the Chief Architect:
 
 **What it settles for 4.1:** the deadline is seven days. In the unit for a participant shut out of an assessment: once the one «Tidak dihitung» is used, the next sitting closes seven days after its start, or on the assignment’s own date if that is earlier.
 
+**When nothing has been answered by the closing date** (owner, 22 Dec, word for word): «Agreed, score it as today when time runs out». The attempt is used and scored as any ending by time; there is no new state.
+
 **Reason:** none is recorded for the figure of seven days. The reason for the fourteen-day waiting period is in [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md) §6.
 
 **After 4.1, not built:** both periods configurable by authorised school administrators, with these defaults. Who counts as «authorised» and the limits of each range are not yet decided.
