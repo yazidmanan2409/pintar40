@@ -4,7 +4,7 @@
 
 **The measure** (the owner’s): only a genuine breach of Version 1 as approved is corrected in 4.1. No new rule, no preference of the judge, nothing of 4.5. **This table is final for the unit that corrects it.**
 
-**How sure:** the sightings are the walker's; I read the captures. Every «shared place» is a reading of the code, not yet tried. **Size:** S is one rule or one component and its callers looked at. Nothing here is VERIFIED PASS.
+**How sure:** the sightings are the walker’s; ~~I read the captures~~ I read most of the captures, not all (MATRIX PT-02 to PT-05). Every «shared place» is a reading of the code, not yet tried. **Size:** S is one rule or one component and its callers looked at. Nothing here is VERIFIED PASS.
 
 ## The table
 
@@ -75,7 +75,7 @@ Of the 25 breaches, 23 are S and 2 are larger (DC-08, DC-33). DC-33 is excepted 
 
 | Id | Question | Recommendation |
 |---|---|---|
-| DC-10 | The frozen card cannot reach 12 px on a phone. Accept the card’s own small letters as an exception? (The same facts are built as ordinary text beneath it now.) | Accept: it is a picture of the printed card |
+| DC-10 | The frozen card cannot reach 12 px on a phone. Accept the card’s own small letters as an exception? (The same facts are built as ordinary text beneath it now.) | Accept: ~~it is a picture of the printed card~~ it is live text drawn as the printed card (MATRIX PT-03) |
 | DC-33 | Arrows typed into about 44 files are read aloud. An exception for 4.1? | The coordinator brings it as a proposed exception; it stays an open breach until answered |
 | DC-25 | The doubled full stop, on a report a teacher prints | Correct in 4.1: one join, no design change |
 | DC-27 | «Koreksi» is off the edge of the table at 1280: outside Version 1, but it is the page’s one act | Correct in 4.1: let the address wrap so the column fits. Size S |

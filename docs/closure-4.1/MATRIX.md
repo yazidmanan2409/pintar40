@@ -330,7 +330,7 @@ In S4, 4: `pendataan/page.tsx`:130 (L-88b: the bubble goes); `lapor/page.tsx`:64
 
 ## The other 131 ledger findings, re-read (22 Dec)
 
-~~All 131 stand as UNVERIFIED; re-reading in progress.~~ Two read-only helpers read the code for every row, then named the test or capture that **holds** each fixed one; Pete read each cited test’s assertions (not every test in full) and overturned eight. **Nothing was run or walked, and no fix was undone to see its test fail: «held» is a reading.**
+~~All 131 stand as UNVERIFIED; re-reading in progress.~~ Two read-only helpers read the code for every row, then named the test or capture that **holds** each fixed one; ~~Pete read each cited test’s assertions (not every test in full)~~ Pete saw at most four assertion messages of each cited test, cut at 220 characters, and read a few tests further (PT-01); and overturned eight. **Nothing was run or walked, and no fix was undone to see its test fail: «held» is a reading.**
 
 | Outcome | Count |
 |---|---|
@@ -634,6 +634,22 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 | T-10 | Every rule a screen enforces is also enforced by its database function (no sweep assertion) | UNVERIFIED |
 
 **Cannot be told by reading:** pages reading a sitting’s outcome through one function; a true cause on every refusal, app-wide; «sesi» and «pengerjaan» both naming a sitting in Indonesian; the learner’s bar at 320 px; the screen-reader and three-width passes (walk records are off main).
+
+## The record keeper’s own claims that were wider than their evidence (22 Dec)
+
+Looked for in what was written and read; no new run.
+
+| Id | What was said | What the evidence shows | What is missing | Status |
+|---|---|---|---|---|
+| PT-01 | «Pete read each cited test’s assertions» (the 65 «held» findings) | a script printed at most four assertion messages per test, cut at 220 characters; 51 of the 56 tests it headed have more than four; a few were read further | the assertions themselves, test by test | UNVERIFIED |
+| PT-02 | Design check: «I read the captures» | most were read; card and link sizes come from measurement data; no capture was read for DC-27 or DC-44, nor the `celah-tip`, E04, E07 and E18 captures | those captures read | UNVERIFIED |
+| PT-03 | DC-10, to the owner: the card’s letters are «a picture of the printed card», and it «cannot reach 12 px» | the letters are live text (the row says so); «cannot reach» is inferred from scaling, not tried | a trial at phone width; the exception was given on this wording | UNVERIFIED |
+| PT-04 | DC-33: «about 44 files (57 lines)» | a pattern count; the lines were not read one by one | the lines read; the exception was given on this count | UNVERIFIED |
+| PT-05 | Design check: none of the links measured sits inside a paragraph | the code was read for some of the links | the rest read | UNVERIFIED |
+| PT-06 | C-92: D140-SAJI-01 reads the reporter’s pages, not the administrator’s | the manifest’s description of the test | the test body | UNVERIFIED |
+| PT-07 | Retrospective: the subjects of all 625 commits read | 24 of the lines were cut at 170 characters | those 24 subjects in full | UNVERIFIED |
+| PT-08 | Retrospective row 71: the runner watch red for use in 34 runs, for waste in 5 | 3 of the 39 logs read; the split is inferred from dates and the 2 Dec directive | the other 36 logs | UNVERIFIED |
+| PT-09 | Retrospective row 18: lesson VERIFIED | a planted fault is recorded for `S3B-U12`; no record found that `S3A-U13` was seen to fail | that record, or the lesson holds for `S3B-U12`’s page only | UNVERIFIED |
 
 ## Still to reconcile
 
