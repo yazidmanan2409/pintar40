@@ -55,7 +55,7 @@
 | DC-43 | A3 · 13, 40, 70 | The same small links (back link 21 px on 13; footer 22 px) | ALREADY COVERED: DC-05, DC-07 | the same two rules | — | — |
 | DC-44 | A2 · tip after the tour, 1024 to 1440 (staff) | The sentence saying where the tour went is mostly off the left edge | ALREADY COVERED: C-51 (L-110) | **A genuine breach**: A2 «overflows … sideways». C-51 is to be corrected in 4.1 where the screen confirms it, and this walk confirms it. §G-6a «anchored to the Bantuan control» is cited in the code; its own text is not in the repository, so no verdict on it | `TipSetelahTutup.tsx`: place the box from the side «Bantuan» is on | S |
 
-**Links inside running text (A3):** none of the links measured sits inside a paragraph. Each is on its own line, in its own cell or a control, so no inline exemption is relied on.
+**Links inside running text (A3):** ~~none of the links measured sits inside a paragraph~~ none of the links measured sits among the words of a sentence (some are in a paragraph element that holds only links; MATRIX PT-05). Each is on its own line, in its own cell or a control, so no inline exemption is relied on.
 
 ## Counts
 
