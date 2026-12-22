@@ -3933,7 +3933,9 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
     rec.shots.push(await shot(s, "ar7-hasil-berjalan"));
     notes.push(`learner: banner «${banner}», result «${ke}»`);
     const n = ar7.keBerlaku;   // the result in force is her n-th; the open one is the (n+1)-th
-    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}`) rec.verdict = "FAIL";
+    // S3b (block 02). Old: ke === `Kesempatan ke-${n}`. New: the whole approved primary-school sentence (hasil.tepat_dari.catatan),
+    // still exact. Why: the tally puts data-percobaan-ke on the line that carries both sentences; the attempt it names is unchanged.
+    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}. Ini jumlah semuanya, bukan hasil tiap soal.`) rec.verdict = "FAIL";
   } finally { await sc.close(); }
   const tc = await ctx(); const t = await tc.newPage();
   try {
