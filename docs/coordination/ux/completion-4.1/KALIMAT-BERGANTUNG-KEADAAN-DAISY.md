@@ -147,6 +147,10 @@ All 814 are read. What it found that misleads: three sentences by message, and r
 
 Evidence: (23) `calc_institution_verified_credentials` counts `revoked_at is null` over `scoped_certificates`; a replacement sets the old certificate to `SUPERSEDED` and leaves `revoked_at` empty, and a row starts as `ELIGIBLE`. It may be one of the figure corrections already recorded; I could not tell from what I hold.
 
+## J. Row 18 withdrawn (Sharon, 22 Dec)
+
+`kesehatan.catatan_paparan` is NOT DRAWN: no screen draws the key. The wording proposed in row 18 is withdrawn, and would not always be true: required questions are drawn first, but only as many as the rule asks. If a screen ever draws the key, it gets words then. Section E's count of one untrue sentence among the thirty followed is therefore none that a person reads.
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.

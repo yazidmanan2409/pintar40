@@ -41,7 +41,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 
 ## (b) What a teacher is told on a form or confirmation that changes something for learners
 
-289 of 289 read: 258 TRUE, 20 IMPRECISE, 8 NOT DRAWN, 3 RECORDED.
+289 of 289 read: 257 TRUE, 20 IMPRECISE, 9 NOT DRAWN, 3 RECORDED.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -237,7 +237,7 @@ How far TRUE goes: for a sentence about a rule, a figure or a refusal, the drawi
 | `studio.paket.masalah.media_not_uploaded` | `lib/unggah-kontrak.ts:217` (built name) | TRUE |
 | `mengajar.siapa.sedang` | `app/mengajar/[kelas]/murid/[orang]/page.tsx:24` | TRUE |
 | `galat.ai_belum_diterima_satu` | `components/studio/ai-kata.tsx:15` | TRUE |
-| `kesehatan.belum_dikalibrasi` | `supabase/migrations/20260918160000_question_health_trail.sql:59` | TRUE: a signal with no threshold is not flagged |
+| `kesehatan.belum_dikalibrasi` | `supabase/migrations/20260918160000_question_health_trail.sql:59` | NOT DRAWN: stored with the threshold, but no screen draws it |
 | `mengajar.murid1.dihitung_ulang_alasan` | `components/CatatanHitungUlang.tsx:37` | TRUE |
 | `studio.tinjau.laporan.kosong` | `app/studio/tinjau/page.tsx:117` | TRUE |
 | `pengerjaan.galat.sitting_fence_busy` | `lib/pengerjaan-kontrak.ts:47` (built name) | TRUE |
