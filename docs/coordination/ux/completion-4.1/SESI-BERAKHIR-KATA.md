@@ -54,6 +54,8 @@ The Chief Architect is asking the owner to let these two into the unit, words on
 | `pengerjaan.waktu_habis_kirim` | «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.» → «Waktu sudah habis. PINTAR belum memastikan menerima semua jawaban Anda. Biarkan halaman ini terbuka.» | Time is up. PINTAR has not confirmed receiving all your answers. Keep this page open. |
 | ↳ its primary-school row | «… Jawabanmu sedang dikirim …» → «Waktu sudah habis. PINTAR belum memastikan menerima semua jawabanmu. Biarkan halaman ini terbuka.» | the same |
 
+**Offline-only alternative** (asked by Sharon), if the online line keeps «sedang dikirim» and only the offline state changes. New key `pengerjaan.waktu_habis_luring`, default and primary-school rows alike: «Waktu sudah habis. Jawaban yang belum sampai ke PINTAR disimpan di perangkat ini. Biarkan halaman ini terbuka.» / «Time is up. Answers that have not reached PINTAR yet are kept on this device. Keep this page open.» It says nothing about whether they count. It shows beside `sync.offline`, which says much the same. The single line in the table above needs no new key and no branch, and also covers the online case where nothing is retrying.
+
 - The time-up line is true online and offline: it says what is not confirmed, not what is happening, and promises nothing about a late answer counting.
 - Tests holding the old texts: `selftest/arc-c3.test.ts` 203 (home line), 416 (time-up line; 418 reads the slot's markup, unchanged).
 
