@@ -31,7 +31,7 @@ A refusal page reloaded after the teacher reopens still says there is nothing to
 
 **CI at 06:50Z:** 17 jobs `success`, 3 running (the selftest contract and both journeys).
 
-## FINAL, 22 December, 07:17Z: «Mulai» @ `0e62d00b8201e8056a60fd050f836879f3ac69d5`: PASS, no blocker
+## FINAL, 22 December, ~~07:17Z~~ 07:16Z: «Mulai» @ `0e62d00b8201e8056a60fd050f836879f3ac69d5`: PASS, no blocker
 
 Conclusions read from the API at 07:16Z.
 
