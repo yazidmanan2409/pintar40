@@ -1871,8 +1871,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
           P.nyatakan("LED-JUDUL-" + siapa, "titles and breadcrumbs measured", true, { hal: h });
         });
       }
-      return;
-    }
+    } else {
     // ── 1280
     await keluar(j).catch(() => {}); await masuk(j, "w18.dekan", tunggu);
     await j.langkah("LED-DEKAN", "Kepala sekolah: /pimpinan, the school pages and the summary (L-97, L-98, L-138, L-139)", async ({ foto, data }) => {
@@ -1917,6 +1916,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       const r = await j.page.evaluate(() => { const teks = [...document.querySelectorAll("main p")].map((p) => ({ t: (p.textContent ?? "").replace(/\s+/g, " ").trim(), baris: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight || "20")) })).filter((x) => /Pilihan [A-D]|Option [A-D]|Choice [A-D]/.test(x.t)); return { baris_penjelasan: teks }; });
       data("hal", r); await foto("led-kunci"); P.nyatakan("LED-KUNCI", "explanation lines recorded", r.baris_penjelasan.length > 0, r);
     });
+    }
   }
   if (BAGIAN === "s3f") {
     // S3a targeted walk: the professional-learning class's bukti and langkah (the word «murid»), the school class's bukti and langkah, Siapkan's row-link and «Disediakan»
