@@ -8,6 +8,7 @@ import { mulaiAsesmen } from "../actions";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import TombolKirim from "@/components/TombolKirim";
+import TolakMulai from "@/components/TolakMulai";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import OrientasiAsesmen from "@/components/siklus/OrientasiAsesmen";
 import { kunciNamaAsesmen } from "@/components/siklus/aksi";
@@ -61,6 +62,8 @@ export default async function PermukaanAsesmen({
   selesaiHref,
   mode,
   bab,
+  ditolak = false,
+  milik = false,
 }: {
   /** The assessment assignment: what would be started. */
   penugasan: string;
@@ -80,6 +83,10 @@ export default async function PermukaanAsesmen({
   mode: "PEMETAAN" | "PENGUASAAN";
   /** A cycle's sitting: its kind and the chapter's own title (R-20 M2: the name the learner tells their teacher). */
   bab?: { jenis: "PRE_TEST" | "POST_TEST"; judul: string };
+  /** «Mulai» was just refused here: no screen of this assessment draws it again on this visit */
+  ditolak?: boolean;
+  /** the reader's own reads show the assignment is theirs, so a reason may be named */
+  milik?: boolean;
 }) {
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
   const s = (k: HleEvent) => t(k, "learner", { locale, stage });
@@ -140,6 +147,7 @@ export default async function PermukaanAsesmen({
       // AR-C row 4 (Sharon's Q2.1): the request's instant, for «still open» and the time left
       kiniPermintaan(),
     ]);
+    if (ditolak && !(tidakDihitung && !orientasi)) return <TolakMulai milik={milik ? penugasan : null} locale={locale} stage={stage} kembali={kembali} />;
     if (!orientasi) {
       return <HalamanPenolakan locale={locale} stage={stage} persona={persona} backHref={kembali.href} backKey={kembali.key}
         messageKey={tidakDihitung ? "siklus.kartu.tidak_dihitung" : undefined} />;

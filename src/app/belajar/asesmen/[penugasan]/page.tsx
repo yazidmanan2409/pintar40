@@ -4,6 +4,9 @@ import { currentLocale } from "@/lib/locale";
 import { tahapSaya } from "@/lib/tahap-saya";
 import * as engine from "@/lib/assessment-engine";
 import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
+import TolakMulai from "@/components/TolakMulai";
+import { currentViewer } from "@/lib/auth";
+import { BENDERA_TOLAK } from "@/lib/tolak-mulai";
 import { judulHalaman } from "@/lib/judul-halaman";
 
 export const generateMetadata = judulHalaman("/belajar/asesmen/[penugasan]");
@@ -26,8 +29,9 @@ export const dynamic = "force-dynamic";
  * on what a session is doing, and the surface only needs to know that one
  * exists to render the player instead of the orientation.
  */
-export default async function Asesmen({ params }: { params: Promise<{ penugasan: string }> }) {
+export default async function Asesmen({ params, searchParams }: { params: Promise<{ penugasan: string }>; searchParams: Promise<{ mulai?: string }> }) {
   const { penugasan } = await params;
+  const ditolak = (await searchParams).mulai === BENDERA_TOLAK;
   const locale = await currentLocale();
   const stage = await tahapSaya(); // K1: this learner's register (SD, or none), handed to the components that speak to them
   const supabase = await supabaseServer();
@@ -39,9 +43,12 @@ export default async function Asesmen({ params }: { params: Promise<{ penugasan:
   const terbuka = await engine.openAssessments(db);
   const ini = terbuka.find((a) => a.assessment_assignment_id === penugasan);
 
+  // the reader's OWN sittings only: row security also shows a staff reader other people's (current_person_id's row)
+  const aku = (await currentViewer())?.personId ?? "";
   const { data } = await supabase
     .from("assessment_sessions")
     .select("id, status")
+    .eq("person_id", aku)
     .eq("assessment_assignment_id", penugasan)
     .order("created_at", { ascending: false })
     .limit(1);
@@ -50,6 +57,9 @@ export default async function Asesmen({ params }: { params: Promise<{ penugasan:
   // and the player would be offering to answer questions already submitted.
   const sesi = baris && baris.status !== "FINALIZED" ? baris.id : null;
 
+  const milik = Boolean(ini || baris);
+  // after a refused «Mulai» the screen answers for itself; a direct visit is unchanged
+  if (!ini && !sesi && ditolak) return <TolakMulai milik={milik ? penugasan : null} locale={locale} stage={stage} kembali={{ href: "/belajar", key: "siklus.beranda" }} />;
   if (!ini && !sesi) notFound();
 
   return (
@@ -63,6 +73,8 @@ export default async function Asesmen({ params }: { params: Promise<{ penugasan:
       diriHref={`/belajar/asesmen/${penugasan}`}
       selesaiHref="/belajar"
       mode="PENGUASAAN"
+      ditolak={ditolak}
+      milik={milik}
     />
   );
 }

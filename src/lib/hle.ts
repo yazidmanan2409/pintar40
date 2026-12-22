@@ -1488,6 +1488,7 @@ export type HleEvent =
   | "cycle.open"
   | "cycle.continue"
   | "cycle.locked_until_pretest"
+  | "mulai.tolak.jadwal" | "mulai.tolak.tidak_terdaftar" | "mulai.tolak.materi_ditarik" | "mulai.tolak.kesempatan_habis" | "mulai.tolak.lain"
   | "pretest.title"
   | "pretest.intro"
   | "pretest.progress"
@@ -5202,6 +5203,12 @@ const table: Table = {
   "lingkup.kosong": { default: "Belum ada lingkup yang bisa dipilih.", en: "There is no scope to choose from yet." },
   // DAISY-17: a staff reader has no teacher to ask; they ask whoever looks after PINTAR at the school (as galat.action_failed does)
   // UX-45: nor has a Guru; every refusal a teacher meets ends with this line (HalamanPenolakan, the Uji Cepat refusal)
+  // A refused «Mulai» (Daisy, ARMULAI-KATA.md): the heading only; none addresses anybody, so no SD or participant row
+  "mulai.tolak.jadwal": { default: "Asesmen ini tidak sedang dibuka.", en: "This assessment is not open now." },
+  "mulai.tolak.tidak_terdaftar": { default: "Keikutsertaan dalam asesmen ini sudah berakhir.", en: "Participation in this assessment has ended." },
+  "mulai.tolak.materi_ditarik": { default: "Materi ini sudah ditarik, jadi asesmen ini tidak dapat dimulai.", en: "This material has been withdrawn, so this assessment can't be started." },
+  "mulai.tolak.kesempatan_habis": { default: "Kesempatan untuk asesmen ini sudah terpakai semua.", en: "All attempts for this assessment have been used." },
+  "mulai.tolak.lain": { default: "Tidak ada asesmen yang dapat dimulai di sini.", en: "There is no assessment to start here." },
   "tolak.arti": { default: "Jika ini keliru, tanyakan kepada guru Anda.", en: "If you think this is a mistake, ask your teacher.",
     staff: "Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda.", en_staff: "If you think this is a mistake, ask whoever looks after PINTAR at your school.",
     educator: "Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda.", en_educator: "If you think this is a mistake, ask whoever looks after PINTAR at your school." },

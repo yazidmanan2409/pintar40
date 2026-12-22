@@ -10165,6 +10165,41 @@
       "proves": "S3b · the professional-learning participant's assessment journey (selftest/s3b-peserta.test.ts), through the running app, the rendered page and the product's own functions: a Guru placed by enrol_for_professional_learning sits the Pemetaan Awal and the Uji Penguasaan and uses the one attempt, every way to an extra attempt is refused for the school's admin and for the facilitator, and the learner pages read in the participant's forms in ID and EN"
     },
     {
+      "id": "MULAI-U01",
+      "runner": "app",
+      "proves": "a refused «Mulai» on the cycle's two screens (selftest/mulai-tolak.test.ts), pressed as the drawn form through the running route and read as the learner's rendered page: not open is named, an attempt already used lands on the product's own page, an ended assignment reads the neutral line, never an error page and never a new sitting"
+    },
+    {
+      "id": "MULAI-U02",
+      "runner": "app",
+      "proves": "a refused «Mulai» on the standalone screen (selftest/mulai-tolak.test.ts), through the running route and the rendered page: named only where the learner holds a sitting of their own, otherwise the one neutral line; a direct visit unchanged"
+    },
+    {
+      "id": "MULAI-U03",
+      "runner": "app",
+      "proves": "a refused or forged «Mulai» address names nothing that is not the reader's (selftest/mulai-tolak.test.ts), through the running route and the rendered page: another school's, another class's and an unknown id answer identically with and without the flag, on the standalone and both cycle screens, a staff reader included"
+    },
+    {
+      "id": "MULAI-U04",
+      "runner": "app",
+      "proves": "a professional-learning participant who does not teach, through the running route and the rendered page (selftest/mulai-tolak.test.ts): a named reason with no second line, and the neutral line for an Uji Cepat over withdrawn material"
+    },
+    {
+      "id": "MULAI-U05",
+      "runner": "app",
+      "proves": "an Uji Cepat over material no longer shared with the school (selftest/mulai-tolak.test.ts): the drawn «Mulai» pressed through the running route reads the neutral line, never an error page"
+    },
+    {
+      "id": "MULAI-U06",
+      "runner": "app",
+      "proves": "after the only enrolment has ended or a suspension (selftest/mulai-tolak.test.ts): a press of the screen drawn before, through the running route, is never an error page, names no suspension and makes no sitting"
+    },
+    {
+      "id": "MULAI-U07",
+      "runner": "app",
+      "proves": "the start's answer to a reason that does not exist yet, to a suspended person and to a fault (selftest/mulai-tolak.test.ts), through the running route and the rendered page, with may_start_assessment replaced, restored and read back"
+    },
+    {
       "id": "S3B-U05",
       "runner": "app",
       "proves": "S3b · the readers on the thirteen learner pages (docs/post-4.1/S3B-SPEC.md S3B-U05 and 0a), selftest/s3b-rute.test.ts, through the running app, the rendered page in ID and EN with the streamed content resolved: the learner, a teacher with no enrolment (307 to the chooser, identical to a nonexistent id), a head of department (his own pages; the not-found answer of a nonexistent id), a Guru enrolled as a participant by the product function in both contexts, and another person's chapter"

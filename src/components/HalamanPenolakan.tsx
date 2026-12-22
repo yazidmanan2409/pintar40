@@ -30,6 +30,7 @@ export default function HalamanPenolakan({
   backKey,
   backLabel,
   dalamBingkai = false,
+  tanpaArti = false,
 }: {
   messageKey?: HleEvent;
   locale?: Locale;
@@ -43,6 +44,8 @@ export default function HalamanPenolakan({
   /** Z-2 (Daisy, X-1): drawn inside a layout that already provides <main id="isi"> (Studio's), so a <div>, never a
    *  second main landmark or skip-link target; MemuatHalaman's own dalamBingkai does the same for the loading shell */
   dalamBingkai?: boolean;
+  /** leaves out the shared second line (a refused «Mulai», where the line would not be true for this reader) */
+  tanpaArti?: boolean;
 }) {
   const s = (k: HleEvent) => t(k, persona, { locale, stage });
   const Bungkus = dalamBingkai ? "div" : "main";
@@ -51,7 +54,7 @@ export default function HalamanPenolakan({
       <section className="pin-refusal">
         <MerekPintar standalone />
         <h1>{s(messageKey)}</h1>
-        <p className="pin-intro">{s("tolak.arti")}</p>
+        {tanpaArti ? null : <p className="pin-intro">{s("tolak.arti")}</p>}
         <Link className="pin-btn" href={backHref}>{backLabel ?? s(backKey ?? (backHref === "/belajar" ? "tolak.kembali" : namaTempat(backHref) ?? "tolak.kembali"))}</Link>
         {/* DAISY-02. A refusal is often somebody signed in as the wrong
             account, so the way out is here too. Drawn only when signed in, and
