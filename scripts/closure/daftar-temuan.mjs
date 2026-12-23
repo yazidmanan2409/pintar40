@@ -7,7 +7,6 @@
  *
  *   node scripts/closure/daftar-temuan.mjs [--dir docs/closure-4.1] [--out <file>] [--private <file>]
  *   exit 0 written · 1 refused · 2 could not read
- *   --compare <file>: instead of writing, refuse a hand-written list or «N fail» that differs from the register
  *
  * It refuses when a row was not understood, when an id has two different statuses, when an id that the register's history
  * held is gone, and when the rows in the register are not the rows printed plus the rows left out by a named rule.
@@ -22,7 +21,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, daftarPerlu, hilang, kumpul, periksaAsal, riwayatId, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, daftarPerlu, dibawaOleh, gambar, hilang, idLedger, kumpul, periksaAsal, periksaDaftarId, periksaDasar, riwayatId, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
@@ -39,7 +38,7 @@ const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); 
 const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
   ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
 
-export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit }) {
+export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -55,8 +54,6 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     const sel = (n) => isi(r.sel[t.head.indexOf(n)]);
     for (const n of ["Status", "Disposition", "Owner, 22 Dec (as relayed)"]) if (t.head.includes(n)) statusDalam(r.sel[t.head.indexOf(n)] ?? "").forEach((s) => x.statuses.add(s));
     x.apa ||= KETERANGAN.map(sel).find(Boolean) ?? sel(t.head[1]);
-    const nilai = /\b(MATERIAL|SHOULD|CONVENIENCE)\b/.exec(sel("Reviewer’s grade (Sharon)"))?.[1];
-    if (nilai) x.berat = `${nilai} (audit table)`;
     x.bukti ||= sel("Evidence");
     x.pembaca ||= sel("Read by");
     for (const n of TEMUAN) if (t.head.includes(n))
@@ -80,6 +77,11 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   const bukuBesar = new Map(), tabelBuku = (ledger ?? "").split("\n").filter((l) => /^\| (L-\d+|P-API-\d+|P-\d+-\d+|T-[A-Z0-9-]+) \|/.test(l));
   for (const l of tabelBuku) { const c = l.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim()); bukuBesar.set(c[0], isi(c[1])); }
   const hanyaBuku = [...bukuBesar.keys()].filter((id) => !baris.has(id));
+  // the same two rules as the checker, from the same place: no id vanishes, no status closes a row without its basis
+  periksaDaftarId(daftarId, new Set([...baris.keys(), ...idLedger(ledger)]), tolak);
+  const rekaman = new Map(R.flatMap((t) => t.rows.map((r) => [r.sel[0], { teks: tanpaCoret(r.teks), pembangun: r.sel[t.head.indexOf("Built by")], pembaca: r.sel[t.head.indexOf("Independent reviewer")] }])));
+  periksaDasar([...baris.values()].map((x) => ({ id: x.id, statuses: x.statuses, teks: `${x.teks} ${rekaman.get(x.id)?.teks ?? ""}`, pembangun: rekaman.get(x.id)?.pembangun, pembaca: rekaman.get(x.id)?.pembaca })),
+    { dibawa: dibawaOleh(M), tes, adaBerkas, sha: "", tolak });
   for (const [id] of dispo) if (!baris.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the register");
   for (const t of R) for (const r of t.rows) if (!baris.has(r.sel[0])) tolak("record-unknown", r.sel[0], "a record line for no row in the register");
 
@@ -105,19 +107,18 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     x.belum = true; isu.add(x.id);
   }
 
-  const dicetak = [], ditinggal = new Map();
+  const dicetak = [], ditinggal = new Map(), daftarTinggal = [];
   for (const x of baris.values()) {
     x.status = URUT_STATUS.find((s) => x.statuses.has(s)) ?? "NO STATUS";
     if (!isu.has(x.id)) {
       const aturan = dibawa.has(x.id) ? "carried by another row" : x.id.startsWith("DB-") ? "database acceptance evidence row" : x.status === "NOT APPLICABLE" ? "not applicable"
         : x.status === "VERIFIED PASS" ? "verified pass, no fault recorded" : `no fault recorded (${x.status})`;
       ditinggal.set(aturan, (ditinggal.get(aturan) ?? 0) + 1);
+      daftarTinggal.push([x.id, x.status, aturan]);
       continue;
     }
-    const ditulis = /\b(MATERIAL|SHOULD|CONVENIENCE)\b/.exec(x.teks)?.[1];
-    x.berat ||= ditulis ? `${ditulis} (row text)` : TAK_ADA;
     const g = derajat.get(x.id);
-    if (g) x.berat = g === "held" ? "grade held" : g === "no grade" ? "no grade, no fault or finding" : `${g} (reviewer)`;
+    x.berat = !g ? TAK_ADA : g === "held" ? "grade held" : g === "no grade" ? "no grade, no fault or finding" : `${g} (reviewer)`;
     x.bukti = x.catatan || x.bukti || [...x.rujuk].join(", ");
     x.disposisi = dispo.get(x.id) ?? "";
     dicetak.push(x);
@@ -145,6 +146,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     const aturan = /^(Held by|Closed by reading|Withdrawn|No change|A question|Right by reading|Cannot be told)/.test(kata)
       ? `ledger, ${kata.replace(/ \(.*\)/, "").toLowerCase()}` : "ledger, carried by another row";
     ditinggal.set(aturan, (ditinggal.get(aturan) ?? 0) + 1);
+    daftarTinggal.push([id, kata, aturan]);
   }
 
   const total = baris.size + hanyaBuku.length, printed = dicetak.length, leftOut = [...ditinggal.values()].reduce((a, b) => a + b, 0);
@@ -172,6 +174,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
         ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${x.status} | ${sel(x.berat)} | ${sel(x.disposisi || "NONE")} | ${sel(x.bukti || "NONE")} |`)] : [];
     }),
     ...bagianBelum(dicetak.filter((x) => x.belum), sel),
+    ...(daftarTinggal.length ? ["", `## Left out (${daftarTinggal.length})`, "", "| Id | Status | Why it is left out |", "|---|---|---|", ...daftarTinggal.map(([id, st, why]) => `| ${id} | ${sel(st)} | ${why} |`)] : []),
     "",
   ].join("\n");
   return { refusals, teks, baris: dicetak, total, printed, leftOut, ungraded: dicetak.filter((x) => x.berat === TAK_ADA).map((x) => x.id), tanpaBukti: dicetak.filter((x) => !x.bukti).map((x) => x.id) };
@@ -180,17 +183,6 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
 function bagianBelum(xs, sel) {
   return xs.length ? ["", `## Approved requirements not yet proven (${xs.length})`, "", "| Id | What it is | Who proves it | Disposition | Severity | Note |", "|---|---|---|---|---|---|",
     ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${sel(x.oleh || "NOBODY")} | ${sel(x.disposisi || "NONE")} | ${sel(x.berat)} | ${/owed on the final version/i.test(x.teks) ? "owed on the final version" : "—"} |`)] : [];
-}
-
-/** a list or a count somebody wrote by hand, held against the one drawn from the register */
-export function banding(h, laporan) {
-  const tertulis = new Set(laporan.match(/(?<![A-Za-z0-9-])(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|P-(?:API|\d{1,3})-\d{1,3})(?![A-Za-z0-9-])/g) ?? []);
-  const isu = new Map(h.baris.map((x) => [x.id, x.status]));
-  const salah = [...isu.keys()].filter((id) => !tertulis.has(id)).map((id) => `left out: ${id}`);
-  salah.push(...[...tertulis].filter((id) => !isu.has(id)).map((id) => `not in the list: ${id}`));
-  const gagal = [...isu.values()].filter((s) => s === "FAIL").length;
-  for (const m of laporan.matchAll(/(\d+)\s*(?:rows?\s+)?fail(?:s|ing)?\b/gi)) if (Number(m[1]) !== gagal) salah.push(`count: the report says ${m[1]} fail, the register ${gagal}`);
-  return salah;
 }
 
 function utama(argv) {
@@ -206,7 +198,8 @@ function utama(argv) {
     const f = (n) => readFileSync(join(dir, n), "utf8");
     const dahulu = riwayatId(dir);
     if (!dahulu) throw new Error("the history of the register cannot be read");
-    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"), nilai: f("GRADES.md"),
+    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"), nilai: f("GRADES.md"), daftarId: f("IDS.txt"),
+      tes: undefined, adaBerkas: (p) => gambar(join(akar, p)),
       pribadi: rahasia ? readFileSync(rahasia, "utf8") : undefined, dahulu, commit: git("rev-parse", "HEAD").trim() };
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const h = susun(masuk);
@@ -214,12 +207,6 @@ function utama(argv) {
     console.error(`REFUSED: no list (${h.refusals.length} refusals)`);
     for (const r of h.refusals) console.error(`  ${r.kind}: ${r.id} · ${r.why}`);
     return 1;
-  }
-  const laporan = arg("--compare");
-  if (laporan) {
-    const salah = banding(h, readFileSync(laporan, "utf8"));
-    console.log(salah.length ? `REFUSED: the report differs from the register (${salah.length})\n  ${salah.join("\n  ")}` : "the report matches the register's ids and counts");
-    return salah.length ? 1 : 0;
   }
   if (keluar) writeFileSync(keluar, h.teks); else process.stdout.write(h.teks);
   if (argv.includes("--ids")) console.error(`UNGRADED ${h.ungraded.join(" ")}\nNO-EVIDENCE ${h.tanpaBukti.join(" ")}`);

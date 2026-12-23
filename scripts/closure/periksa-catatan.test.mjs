@@ -7,12 +7,13 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { periksa, BUTIR } from "./periksa-catatan.mjs";
+import { periksa, BUTIR, gambar } from "./periksa-catatan.mjs";
 
+const PNG = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by", "Not looked at"];
-const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/aaaaaaa/c01/record.md`" : "capture `audit/aaaaaaa/sheet/record.md`", SHA.slice(0, 9), "Sharon", "VERIFIED PASS", "Second Eye", "Firefox"];
+const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/aaaaaaa/c01/record.png`" : "capture `audit/aaaaaaa/sheet/record.png`", SHA.slice(0, 9), "Sharon (23 Dec)", "VERIFIED PASS", "Second Eye", "Firefox"];
 
 /** a complete world; `ubah` edits the plain row arrays before they are written out */
 function dunia(ubah = () => {}) {
@@ -25,16 +26,19 @@ function dunia(ubah = () => {}) {
     a04: [["1", "5", "rows C-01"], ["2", "6", "nothing of the product: how the work is run"], ["2a", "7", "after 4.1: later"]],
     a03: [["1 Dec", "100", "an approval", "C-01"], ["2 Dec", "200", "pace", "how the work is run"]],
     tes: ["X1-T01"],
-    berkas: ["audit/aaaaaaa/c01/record.md", "audit/aaaaaaa/sheet/record.md"],
+    berkas: ["audit/aaaaaaa/c01/record.png", "audit/aaaaaaa/sheet/record.png"],
     disposisi: [["C-01", "exception accepted (owner, 22 Dec) «accepted»"]],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
     garis: [["L-1", "Held by a test", "a test"], ["L-2", "Held by a test", "a test"], ["L-3", "Held by a test", "a test"], ["P-151-1", "Held by a test", "a test"]],
   };
   ubah(d);
+  // the list of every id the record has held: the world's own, unless a case says otherwise
+  const semua = d.ids === undefined ? [...d.sheet, ...d.matrix, ...(d.garis ?? [])].map((r) => r[0]).filter((x) => !x.startsWith("~~")) : d.ids;
   return {
+    daftarId: semua && semua.join("\n"),
     sheet: tabel(["Id", "Checked", "Method", "Run", "Reuse", "Status"], d.sheet),
     record: tabel(KEPALA, d.record),
-    matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : "")
+    matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.tambahan ?? "") + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : "")
       + (d.a04 ? "\n\n" + tabel(["Ruling", "Line", "Where it is held"], d.a04) : "") + (d.a03 ? "\n\n" + tabel(["Date", "Plan of record lines", "Approval, in short", "Held by"], d.a03) : ""),
     rulings: d.rulings.join("\n"),
     tes: new Set(d.tes),
@@ -68,7 +72,7 @@ test("a row with no record", () => {
   assert.ok(jenis(dunia((d) => { d.record = d.record.filter((r) => r[0] !== "C-01"); })).includes("no-record"));
 });
 test("a record with no reviewer", () => {
-  assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[8] = "—"; })), ["no-verdict"]);
+  assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[8] = "—"; })), ["met-no-reader", "no-verdict"]);
 });
 test("a record with no evidence", () => {
   assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[6] = ""; })), ["met-no-proof", "no-evidence"]);
@@ -102,16 +106,16 @@ test("an accepted exception is not held by some other quoted words", () => {
   assert.deepEqual(coba("(owner, 22 Dec, after 22:22Z, question 10: «accepted»)"), []);
 });
 test("evidence from another sha, with no reuse id", () => {
-  assert.deepEqual(jenis(dunia((d) => { baris(d.record, "E01")[7] = LAMA; })), ["stale-evidence"]);
+  assert.deepEqual(jenis(dunia((d) => { baris(d.record, "E01")[7] = LAMA; })), ["stale-met"]);
 });
 test("evidence from another sha is covered only while the reuse condition holds", () => {
-  const w = dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.md` (E4)"; });
+  const w = dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.png` (E4)"; });
   assert.deepEqual(jenis(w, (id) => id === "E4"), []);
-  assert.deepEqual(jenis(w, () => false), ["stale-evidence"]);
+  assert.deepEqual(jenis(w, () => false), ["stale-met"]);
 });
 test("an expectation list is not reusable evidence", () => {
-  const w = dunia((d) => { const r = baris(d.record, "B01"); r[7] = LAMA; r[6] = "values in `audit/aaaaaaa/sheet/record.md` (E1)"; });
-  assert.deepEqual(jenis(w, () => true), ["stale-evidence"]);
+  const w = dunia((d) => { const r = baris(d.record, "B01"); r[7] = LAMA; r[6] = "values in `audit/aaaaaaa/sheet/record.png` (E1)"; });
+  assert.deepEqual(jenis(w, () => true), ["stale-met"]);
 });
 test("the sheet and the record disagree", () => {
   assert.ok(jenis(dunia((d) => { baris(d.record, "A01")[9] = "NOT APPLICABLE"; })).includes("disagree"));
@@ -124,15 +128,15 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
-    for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), "seen"); }
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t", "--allow-empty"]]) execFileSync("git", ["-C", dir, ...x]);
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
   // the reuse condition is asked of git, and what git cannot answer (this sha does not exist) does not hold
-  assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.md` (E4)"; })), 1);
+  assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.png` (E4)"; })), 1);
   assert.equal(jalan(null), 2);
   assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "", rulings: "", tes: new Set() }), 2);
 });
@@ -207,11 +211,11 @@ test("a row that does not say met needs no proof yet", () => {
 
 // Sharon's four ways past the rule, 22 Dec, each planted before the correction
 test("planted: a met row whose only proof is struck through is refused", () => {
-  for (const [teks, bukti] of [["a correction, ~~test `X1-T01`~~", "—"], ["a correction", "~~capture `audit/aaaaaaa/c01/record.md`~~"]])
+  for (const [teks, bukti] of [["a correction, ~~test `X1-T01`~~", "—"], ["a correction", "~~capture `audit/aaaaaaa/c01/record.png`~~"]])
     assert.deepEqual(dari(dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.record, "C-01")[6] = bukti; }), "met-no-proof"), ["C-01"], teks + bukti);
 });
 test("planted: a capture path with no file behind it is no proof", () => {
-  assert.deepEqual(dari(dunia((d) => { d.berkas = ["audit/aaaaaaa/sheet/record.md"]; }), "met-no-proof"), ["C-01"]);
+  assert.deepEqual(dari(dunia((d) => { d.berkas = ["audit/aaaaaaa/sheet/record.png"]; }), "met-no-proof"), ["C-01"]);
 });
 test("planted: a second line for one ruling is refused, so it cannot hide a bad first one", () => {
   const w = dunia((d) => { d.a04[0][2] = "somewhere"; d.a04.push(["1", "9", "rows C-01"]); });
@@ -245,13 +249,13 @@ test("planted: a second record line for one id is refused, and does not hide the
   assert.deepEqual(dari(w, "record-twice"), ["C-01"]);
   assert.deepEqual(dari(w, "not-final"), ["C-01"]);
 });
-test("planted: a capture is a picture or a report under audit/, and nowhere else", () => {
-  for (const b of ["audit/../package.json", "audit/x/walk.mjs", "audit/x/data.json", "audit/x/../../src/page.md"]) {
-    const w = dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
+test("planted: a capture is an image under audit/, and nowhere else", () => {
+  for (const b of ["audit/../package.json", "audit/x/walk.mjs", "audit/x/data.json", "audit/x/../../src/page.md", "audit/aaaaaaa/record.md"]) {
+    const w = dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.png"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
     assert.deepEqual(dari(w, "met-no-proof"), ["C-01"], b);
   }
-  for (const b of ["audit/aaaaaaa/01.png", "audit/aaaaaaa/record.md"])
-    assert.deepEqual(kena((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
+  for (const b of ["audit/aaaaaaa/01.png", "audit/aaaaaaa/02.webp"])
+    assert.deepEqual(kena((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.png"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
 });
 test("planted: a row after a blank line is refused, in the matrix and in the record", () => {
   for (const kunci of ["matrix", "record", "sheet"])
@@ -436,5 +440,49 @@ test("planted: a row the register's history held and that is gone is refused", (
 });
 test("planted: a capture taken at another commit proves nothing", () => {
   for (const b of ["audit/79/tangkapan/bbbbbbb/x.png", "audit/x/01.png", "audit/aaaaaaaab/x.png"])
-    assert.deepEqual(dari(dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }), "met-no-proof"), ["C-01"], b);
+    assert.deepEqual(dari(dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.png"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }), "met-no-proof"), ["C-01"], b);
+});
+
+const semuaId = () => [...BUTIR, "C-01", "L-1", "L-2", "L-3", "P-151-1"];
+const apa = (ubah) => periksa({ ...dunia(ubah), sha: SHA, reuse: () => false }).refusals.map((r) => `${r.kind} ${r.id}`);
+const tambahBaris = (d, id, status) => { d.matrix.push([id, "x", status]); d.disposisi.push([id, "correct in 4.1 (Sharon, package 1)"]); };
+
+test("planted: no id may vanish, struck or deleted, with no history to lean on", () => {
+  const dua = (d) => { d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", "FAIL"); };
+  assert.ok(!apa(dua).some((x) => x.startsWith("vanished") || x.startsWith("unlisted")));
+  assert.ok(apa((d) => { dua(d); d.matrix.pop(); d.matrix.push(["~~C-71~~", "~~x~~", "~~FAIL~~"]); d.disposisi.pop(); }).includes("vanished C-71"), "every cell struck");
+  assert.ok(apa((d) => { dua(d); d.matrix.pop(); d.disposisi.pop(); }).includes("vanished C-71"), "row deleted");
+  assert.ok(apa((d) => { d.ids = semuaId(); tambahBaris(d, "C-72", "FAIL"); }).includes("unlisted C-72"), "a new id not added");
+  assert.ok(apa((d) => { d.ids = [...semuaId(), "C-01"]; }).includes("listed-twice C-01"));
+  assert.ok(apa((d) => { d.ids = null; }).some((x) => x.startsWith("id-list ")));
+});
+test("planted: a status that closes a row needs its basis", () => {
+  const na = (teks, ubah = () => {}) => apa((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.matrix, "C-01")[2] = "NOT APPLICABLE"; baris(d.record, "C-01")[9] = "NOT APPLICABLE"; baris(d.record, "C-01")[6] = "read"; ubah(d); });
+  assert.ok(na("superseded by a later text").includes("closed-no-basis C-01"));
+  assert.ok(!na("superseded (owner, 23 Nov: «not the acceptance point»)").includes("closed-no-basis C-01"));
+  assert.ok(!na("held by test `X1-T01`").includes("closed-no-basis C-01"));
+  assert.ok(!na("counted elsewhere", (d) => { d.matrix = d.matrix.filter((r) => r[0] !== "C-01"); d.matrix.push(["C-02", "a", "FAIL"]); d.tambahan = "\n\n" + tabel(["Id", "Finding", "Covered by", "Status"], [["C-01", "x", "C-02", "NOT APPLICABLE"]]); d.ids = [...semuaId(), "C-02"]; }).includes("closed-no-basis C-01"));
+  for (const r of ["Sharon", "Second Eye (23 Dec)", "—", "somebody (23 Dec)"])
+    assert.ok(apa((d) => { baris(d.record, "C-01")[8] = r; }).includes("met-no-reader C-01"), r);
+  assert.ok(apa((d) => { baris(d.record, "C-01")[10] = "—"; }).includes("met-no-reader C-01"), "nobody said to have built it");
+});
+test("planted: a capture that is empty, or not an image, or of another version, is refused", () => {
+  const dir = mkdtempSync(join(tmpdir(), "gambar-"));
+  const f = (n, isi) => { writeFileSync(join(dir, n), isi); return join(dir, n); };
+  assert.equal(gambar(f("a.png", PNG)), true);
+  assert.equal(gambar(f("kosong.png", "")), false);
+  assert.equal(gambar(f("teks.png", "seen")), false);
+  assert.equal(gambar(f("b.md", "seen")), false);
+  assert.equal(gambar(join(dir, "tak-ada.png")), false);
+  // a good test beside a bad capture does not carry the bad capture through
+  for (const jalur of ["audit/aaaaaaa/kosong.png", "audit/bbbbbbb/c01/record.png"])
+    assert.ok(apa((d) => { baris(d.record, "C-01")[6] = `test \`X1-T01\` and \`${jalur}\``; d.berkas.push("audit/bbbbbbb/c01/record.png"); }).includes("capture-refused C-01"), jalur);
+});
+test("«claims» keeps what is false or unsupported apart from what is still owed", () => {
+  const hutang = (ubah) => periksa({ ...dunia(ubah), sha: SHA, reuse: () => false }).refusals.filter((r) => !r.utang).map((r) => `${r.kind} ${r.id}`);
+  const belum = (d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; d.record = d.record.filter((r) => r[0] !== "C-01"); d.sumber = [["a source.md", "10", "—", "—"]]; d.disposisi = []; };
+  assert.deepEqual(hutang(belum), []);
+  assert.ok(periksa({ ...dunia(belum), sha: SHA, reuse: () => false }).refusals.length > 0);
+  assert.deepEqual(hutang((d) => { belum(d); baris(d.sheet, "B01")[5] = "NOT APPLICABLE"; baris(d.record, "B01")[9] = "NOT APPLICABLE"; baris(d.record, "B01")[6] = "read"; }), ["closed-no-basis B01"]);
+  assert.deepEqual(hutang((d) => { belum(d); baris(d.record, "E01")[7] = LAMA; }), ["stale-met E01"]);
 });

@@ -6,8 +6,16 @@
  * MATRIX.md also lists the approved sources; one not read in full by a named reader, with a date, refuses.
  * LEDGER-TABLE.md gives every finding of the audit ledger one line; a finding without one refuses.
  *
- *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--ledger <file>] [--all]
+ *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--claims | --closure] [--dir docs/closure-4.1] [--all]
  *   exit 0 complete · 1 refused · 2 could not read
+ * TWO MODES. «--claims» refuses only what the record claims falsely or without support, so it is clean on a true record
+ * and one new false claim is the only line. «--closure» (the default) refuses everything still owed as well.
+ * NO ID MAY VANISH: IDS.txt lists every id the record has held; one that is no longer a row refuses, struck or deleted,
+ * and so does a row the list does not name. A new id is added there; an id is never removed. This needs no git history.
+ * NO STATUS CLOSES A ROW WITHOUT ITS BASIS: VERIFIED PASS needs its proof and, in its record line, a reader and the
+ * date («Name (DD Mon)») who did not build it; EXCEPTION ACCEPTED the owner's words; NOT APPLICABLE a proof, the owner's
+ * words, or the rows that carry it. A capture is an image under audit/, not empty, of --sha; whether it shows the right
+ * screen stays a reader's work.
  * The history of the register (--history, default --dir) must be readable: an id it held and that is gone refuses.
  * A capture proves only when its path names the commit it was taken at, and that commit is --sha.
  *
@@ -42,7 +50,7 @@
  * decision says: «not accepted», or a proposal quoted beside a date, passes.
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { closeSync, openSync, readFileSync, readSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -253,8 +261,23 @@ function tanpaTuju(teks, M, S) {
 /** a test the manifest holds, or a capture under audit/ whose file is there; a word like «walked» is not a name, and
  *  struck text proves nothing (the caller takes it out) */
 const diCommit = (jalur, sha) => jalur.split("/").some((x) => /^[0-9a-f]{7,40}$/.test(x) && sha.startsWith(x));
-const adaBukti = (teks, tes, adaBerkas, sha) => [...teks.matchAll(/`(audit\/[^`]+?)(?::\d+(?:-\d+)?)?`/g)]
-  .some((m) => !m[1].includes("..") && /\.(png|jpe?g|webp|gif|pdf|md|txt)$/i.test(m[1]) && diCommit(m[1], sha) && adaBerkas?.(m[1]))
+/** every capture a text cites, and whether it stands: an image under audit/, there, not empty, of this version */
+const tangkapan = (teks, adaBerkas, sha) => [...teks.matchAll(/`(audit\/[^`]+?\.(?:png|jpe?g|webp|gif))(?::\d+(?:-\d+)?)?`/gi)]
+  .map((m) => ({ jalur: m[1], sah: !m[1].includes("..") && diCommit(m[1], sha) && Boolean(adaBerkas?.(m[1])) }));
+const TANDA = { png: ["89504e47"], jpg: ["ffd8ff"], jpeg: ["ffd8ff"], webp: ["52494646"], gif: ["47494638"] };
+/** a file that is the image its name says it is, by its first bytes */
+export function gambar(berkas) {
+  const tanda = TANDA[berkas.split(".").pop().toLowerCase()];
+  if (!tanda) return false;
+  try {
+    if (!statSync(berkas).isFile()) return false;
+    const f = openSync(berkas, "r"), awal = Buffer.alloc(8);
+    const n = readSync(f, awal, 0, 8, 0);
+    closeSync(f);
+    return tanda.some((t) => awal.subarray(0, n).toString("hex").startsWith(t));
+  } catch { return false; }
+}
+const adaBukti = (teks, tes, adaBerkas, sha) => tangkapan(teks, adaBerkas, sha).some((x) => x.sah)
   || [...teks.matchAll(/\btests? ((?:`[^`]+`(?:, | and )?)+)/g)]
     .some((m) => [...m[1].matchAll(/`([^`]+)`/g)].some((x) => !tes || tes.has(x[1])));
 
@@ -312,6 +335,45 @@ function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, sha, tolak }) {
   }
   return { ids: ids.length, taken: ids, belumDilihat, leftOut: [...luar] };
 }
+
+/** the ledger table's own ids: a finding with no row of its own is still an id of the register */
+export const idLedger = (tabelBuku) => (tabelBuku ?? "").split("\n").filter((l) => /^\| (L-\d+|P-API-\d+|P-\d+-\d+|T-[A-Z0-9-]+) \|/.test(l)).map((l) => l.split("|")[1].trim());
+
+/** no id may vanish: the committed list against the rows that are there now */
+export function periksaDaftarId(daftarId, ada, tolak) {
+  const tertulis = (daftarId ?? "").split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("#"));
+  if (!tertulis.length) return tolak("id-list", "IDS.txt", "the list of every id the record has held is missing");
+  const sekali = new Set();
+  for (const id of tertulis) {
+    if (sekali.has(id)) tolak("listed-twice", id, "an id listed twice");
+    sekali.add(id);
+    if (!ada.has(id)) tolak("vanished", id, "an id the record has held is no longer a row");
+  }
+  for (const id of ada) if (!sekali.has(id)) tolak("unlisted", id, "a row whose id is not in the list of ids; a new id is added there");
+}
+
+const TUTUP = ["VERIFIED PASS", "EXCEPTION ACCEPTED", "NOT APPLICABLE"];
+const BERTANGGAL = /\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/;
+/** rows another row carries: they are counted there */
+export const dibawaOleh = (matriks) => new Set(matriks.filter((t) => t.head?.includes("Covered by")).flatMap((t) => t.rows.filter((r) => !kosong(r.sel[t.head.indexOf("Covered by")])).map((r) => r.sel[0])));
+
+/** no status closes a row without its basis; `baris` is { id, statuses, teks (live), pembangun, pembaca } */
+export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak }) {
+  for (const { id, statuses, teks, pembangun, pembaca } of baris) {
+    if (!TUTUP.some((w) => statuses.has(w))) continue;
+    if (statuses.has("VERIFIED PASS")) {
+      const dibuat = namaDalam(pembangun), dibaca = namaDalam(pembaca);
+      if (!dibuat || !dibaca || !BERTANGGAL.test(tanpaCoret(pembaca ?? "")) || dibaca.some((n) => dibuat.includes(n)))
+        tolak("met-no-reader", id, "a row says met with no dated reader who did not build it");
+    }
+    if (statuses.has("EXCEPTION ACCEPTED") && !KUTIPAN.test(teks)) tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
+    if (statuses.has("NOT APPLICABLE") && !dibawa.has(id) && !KUTIPAN.test(teks) && !adaBukti(teks, tes, adaBerkas, sha))
+      tolak("closed-no-basis", id, "«not applicable» with no proof, no owner’s words and no row that carries it");
+  }
+}
+
+/** refusals that say something is still to be done; every other kind says something claimed is false or unsupported */
+const UTANG = new Set(["not-final", "no-verdict", "no-sha", "no-record", "no-evidence", "stale-evidence", "source-open", "disposition-none", "disposition-unread"]);
 
 /** what a ledger finding's standing asks of the register */
 const PERLU_BARIS = /^(Open|Approved, in S4|Decided .*not yet built|Half in S4|Held in part|Exception accepted|Placed)/;
@@ -389,9 +451,9 @@ export function hilang(dahulu, ada, teks) {
   return (dahulu ?? []).filter((id) => !ada.has(id) && !tercoret.has(id));
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId }) {
   const refusals = [];
-  const tolak = (kind, id, why) => refusals.push({ kind, id, why });
+  const tolak = (kind, id, why) => refusals.push({ kind, id, why, utang: UTANG.has(kind) });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
   const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
   const daftarDisposisi = baca("DISPOSITIONS.md", disposisi ?? "", tolak, lines);
@@ -472,9 +534,6 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
       const belum = [...x.statuses].filter((w) => BELUM_SELESAI.includes(w));
       if (belum.length) tolak("not-final", id, `${nama}: ${belum.join(", ")}`);
     }
-    const semua = (s?.teks ?? "") + (m?.teks ?? "") + (r?.teks ?? "");
-    if ([s, m, r].some((x) => x?.statuses.has("EXCEPTION ACCEPTED")) && !KUTIPAN.test(tanpaCoret(semua)))
-      tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
     if (!r) { tolak("no-record", id, "no record, so no verdict, evidence or sha"); continue; }
     if (kosong(r.reviewer)) tolak("no-verdict", id, "no reviewer");
     if (kosong(r.evidence)) tolak("no-evidence", id, "no evidence");
@@ -482,11 +541,21 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     if (kosong(tulis)) tolak("no-sha", id, "no candidate sha");
     else if (!(tulis.length >= 7 && sha.startsWith(tulis))) {
       const id2 = (r.evidence ?? "").match(/\bE\d\b/g) ?? [];
-      if (!id2.some((e) => PAKAI_ULANG.includes(e) && reuse(e))) tolak("stale-evidence", id, `evidence at ${tulis}, and no reuse id covers it`);
+      const lulus = [s, m, r].some((x) => x?.statuses.has("VERIFIED PASS"));
+      if (!id2.some((e) => PAKAI_ULANG.includes(e) && reuse(e))) tolak(lulus ? "stale-met" : "stale-evidence", id, `evidence at ${tulis}, and no reuse id covers it`);
     }
     const sama = (x) => [...x.statuses].sort().join() === [...r.statuses].sort().join();
     if ((s && !sama(s)) || (m && !sama(m))) tolak("disagree", id, "the sheet or the matrix and the record give different statuses");
   }
+
+  periksaDaftarId(daftarId, new Set([...S.keys(), ...M.keys(), ...idLedger(garis)]), tolak);
+  const tertutupBaris = [...new Set([...S.keys(), ...M.keys()])].map((id) => {
+    const x = [S.get(id), M.get(id), R.get(id)].filter(Boolean);
+    return { id, statuses: new Set(x.flatMap((y) => [...y.statuses])), teks: tanpaCoret(x.map((y) => y.teks).join(" ")), pembangun: R.get(id)?.builder, pembaca: R.get(id)?.reviewer };
+  });
+  periksaDasar(tertutupBaris, { dibawa: dibawaOleh(matriks), tes, adaBerkas, sha, tolak });
+  for (const x of tertutupBaris) if (x.statuses.has("VERIFIED PASS"))
+    for (const t of tangkapan(x.teks, adaBerkas, sha)) if (!t.sah) tolak("capture-refused", x.id, "a cited capture that is empty, not an image, not there, or of another version");
 
   const hitung = () => Object.fromEntries([...STATUS, "NO STATUS"].map((w) => [w, 0]));
   const terburuk = (x) => STATUS.find((w) => x.statuses.has(w)) ?? "NO STATUS";
@@ -532,12 +601,12 @@ function utama(argv) {
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
     const f = (n) => readFileSync(join(dir, n), "utf8");
-    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), desain: f("DESIGN-CHECK.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
+    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), desain: f("DESIGN-CHECK.md"), daftarId: f("IDS.txt"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
     tes = new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id));
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   baca.dahulu = riwayatId(arg("--history", dir));
   const akar = arg("--captures", ".");
-  const adaBerkas = (p) => { try { return statSync(join(akar, p)).isFile(); } catch { return false; } };
+  const adaBerkas = (p) => gambar(join(akar, p));
   const berkasUnit = arg("--unit", "");
   let daftar;
   if (argv.includes("--unit")) {
@@ -565,9 +634,11 @@ function utama(argv) {
   console.log(`\nTABLE LINES: ${garis.dilihat} seen ${garis.dilihat === garis.dibaca + garis.dikenali ? "=" : "≠"} ${garis.dibaca} rows read + ${garis.dikenali} lines recognised`);
   console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests; lines that say only «Status is held in the restricted repository»; what a quoted decision says (a refusal or a proposal quoted beside a date passes).");
   console.log(`  those lines: ${dibacaOrang.join("; ") || "none"}`);
-  if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
-  console.log(`\nREFUSED: the record is not complete (${refusals.length} refusals)`);
-  tampilkan(refusals, argv.includes("--all"));
+  console.log("A capture is checked for being an image of this version; whether it shows the right screen stays a reader’s work.");
+  const klaim = argv.includes("--claims"), kena = klaim ? refusals.filter((r) => !r.utang) : refusals;
+  if (!kena.length) { console.log(klaim ? "\nCLAIMS: nothing claimed falsely or without support. This says nothing about what is still owed." : "\nCOMPLETE: nothing refused."); return 0; }
+  console.log(klaim ? `\nREFUSED: claimed falsely or without support (${kena.length})` : `\nREFUSED: the record is not complete (${kena.length} refusals)`);
+  tampilkan(kena, klaim || argv.includes("--all"));
   return 1;
 }
 function tampilkan(refusals, semua) {
