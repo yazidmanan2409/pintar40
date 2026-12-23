@@ -660,7 +660,8 @@ test("planted: words given as the owner’s stand in the one file of them, with 
     assert.deepEqual(kena(t, ada), ["owner-words C-71"], t);
   assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", []), ["owner-words C-71"]);
   assert.deepEqual(kena("a; words held (owner, 22 Dec)", []), []);
-  assert.deepEqual(kena("shown to the owner; the word «tercapai» is retired", []), [], "not given as the owner’s");
+  assert.deepEqual(kena("shown on the screen; the word «tercapai» is retired", []), [], "not given as the owner’s");
+  assert.deepEqual(kena("in `OWNER-RULINGS.md:1`, «tercapai» stands", []), [], "a file’s name is not the owner");
   assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", null), ["owner-words C-71"]);
   // a line somebody has just added to the file is not yet the owner’s: only the agreed commit’s file counts
   assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", ada, (d) => { d.sepakat = { kata: KATA_([]) }; }), ["owner-words C-71"]);
@@ -715,4 +716,25 @@ test("planted: two rows with one id say the same thing, or are refused", () => {
   const kena = (b) => apa((d) => { d.matrix.push(["C-71", "one thing", "FAIL"], ["C-71", b, "FAIL"]); d.disposisi.push(["C-71", "correct in 4.1 (Sharon, x)"]); d.ids = [...semuaId(), "C-71"]; }).filter((x) => x === "two-rows C-71");
   assert.deepEqual(kena("one thing"), []);
   assert.deepEqual(kena("another thing"), ["two-rows C-71"]);
+});
+test("planted: a move from UNVERIFIED to «not applicable» or an exception is lighter and needs its line", () => {
+  const dulu = dunia((d) => { d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", "UNVERIFIED"); }).sepakat;
+  const kena = (s, ringan = []) => apa((d) => { d.sepakat = dulu; d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", s); d.ringan = ringan; }).filter((x) => x === "made-lighter C-71");
+  assert.deepEqual(kena("NOT APPLICABLE"), ["made-lighter C-71"]);
+  assert.deepEqual(kena("EXCEPTION PROPOSED"), ["made-lighter C-71"]);
+  assert.deepEqual(kena("EXCEPTION ACCEPTED"), ["made-lighter C-71"]);
+  assert.deepEqual(kena("NOT APPLICABLE", [["C-71", "UNVERIFIED", "NOT APPLICABLE", "Bob", "23 Dec", "read by two"]]), []);
+  assert.deepEqual(kena("FAIL"), []);
+});
+test("planted: a semicolon does not let a quotation escape, and the design check is read too", () => {
+  const kena = (teks) => apa((d) => { d.matrix.push(["C-71", teks, "FAIL"]); d.disposisi.push(["C-71", "correct in 4.1 (Sharon, x)"]); d.ids = [...semuaId(), "C-71"]; d.kata = []; }).filter((x) => x === "owner-words C-71");
+  assert.deepEqual(kena("the owner said; «accept it»"), ["owner-words C-71"]);
+  const w = dunia((d) => { d.kata = []; });
+  w.desain = `${w.desain ?? ""}\n\nthe owner said «accept it»\n`;
+  assert.ok(periksa({ ...w, sha: SHA, reuse: () => false }).refusals.some((r) => r.kind === "owner-words" && r.id.startsWith("DESIGN-CHECK.md")));
+});
+test("planted: two rows with one id agree in status", () => {
+  const kena = (s) => apa((d) => { d.matrix.push(["C-71", "one thing", "FAIL"], ["C-71", "one thing", s]); d.disposisi.push(["C-71", "correct in 4.1 (Sharon, x)"]); d.ids = [...semuaId(), "C-71"]; }).filter((x) => x === "two-rows C-71");
+  assert.deepEqual(kena("FAIL"), []);
+  assert.deepEqual(kena("UNVERIFIED"), ["two-rows C-71"]);
 });

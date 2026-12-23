@@ -218,6 +218,9 @@ export function kumpul(tables, tolak) {
   for (const t of tables) if (t.jenis === "baris") for (const r of t.rows) {
     const id = r.sel[0];
     const x = ids.get(id) ?? { statuses: new Set(), teks: "", sel: new Map() };
+    const keadaanBaris = t.head.flatMap((h, k) => (KOLOM_STATUS.includes(h) ? statusDalam(r.sel[k] ?? "") : [])).sort().join();
+    if (keadaanBaris && x.keadaan && x.keadaan !== keadaanBaris) tolak?.("two-rows", id, "two rows with one id have different statuses");
+    x.keadaan ||= keadaanBaris;
     t.head.forEach((h, k) => {
       if (k === 0 || KOLOM_STATUS.includes(h)) return;
       const isi = tanpaCoret(r.sel[k] ?? "").trim();
@@ -496,7 +499,7 @@ export function daftarPerlu(matriks, M, S = new Map()) {
 }
 
 /** a quotation given as the owner's; a semicolon between them ends the attribution */
-const UCAPAN = /\bowner\b([^«»;\n]{0,80}?)«([^»]+)»/gi;
+const UCAPAN = /(?<![-\w/])owner(?![-\w])([^«»|\n]{0,80}?)«([^»]+)»/gi;
 /** an approved document's words, named by file and line; the approval is the owner's, the words are not */
 const DOKUMEN = /approved document: `([^`]+?):(\d+)`, «([^»]+)»; approved by the owner on \d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g;
 /** the date and words of every line of the one file of the owner's words */
@@ -642,13 +645,20 @@ const langkah = (d) => (d.startsWith("correct in 4.1") ? "correct in 4.1" : DISP
 /** every row that is lighter than it was: it left FAIL, its grade went down, or its disposition moved down the ladder */
 export function diringankan(dulu, kini) {
   const a = keadaan(dulu), b = keadaan(kini), out = [];
-  for (const [id, s] of a.status) if (s === "FAIL" && b.status.has(id) && b.status.get(id) !== "FAIL") out.push({ id, from: "FAIL", to: b.status.get(id) });
+  // open to less open: anything out of FAIL, and UNVERIFIED into «not applicable» or an exception
+  const tutup = (x) => /^(NOT APPLICABLE|EXCEPTION)/.test(x ?? "");
+  for (const [id, s] of a.status) {
+    const k = b.status.get(id);
+    if (b.status.has(id) && k !== s && (s === "FAIL" || (s === "UNVERIFIED" && tutup(k)))) out.push({ id, from: s, to: k });
+  }
   for (const [id, x] of a.nilai) {
     const y = b.nilai.get(id);
     if ((BOBOT[x] ?? 0) > (BOBOT[y] ?? 0)) out.push({ id, from: x, to: y || "no grade" });
   }
   for (const [id, x] of a.disposisi) {
     const y = b.disposisi.get(id) ?? "", dari = langkah(x), ke = langkah(y);
+    // a row closed as met or not applicable is shown by its status, with that move’s own line
+    if (/^(VERIFIED PASS|NOT APPLICABLE)/.test(b.status.get(id) ?? "")) continue;
     if (dari && (TANGGA[ke] ?? 6) > TANGGA[dari]) out.push({ id, from: dari, to: ke ?? (kosong(y) ? "none" : y), tangga: true });
   }
   return out;
@@ -689,7 +699,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
   const daftarDisposisi = baca("DISPOSITIONS.md", disposisi ?? "", tolak, lines);
   const lebihRingan = periksaRingan(ringan, sepakat, { sheet, matrix, nilai, disposisi }, tolak, lines);
-  periksaKata([["VERIFICATION-SHEET.md", sheet], ["MATRIX.md", matrix], ["RECORD.md", record], ["DISPOSITIONS.md", disposisi]], sepakat?.kata, dokumen, tolak, lines);
+  periksaKata([["VERIFICATION-SHEET.md", sheet], ["MATRIX.md", matrix], ["RECORD.md", record], ["DISPOSITIONS.md", disposisi], ["DESIGN-CHECK.md", desain]], sepakat?.kata, dokumen, tolak, lines);
   periksaNilai(nilai, asli, tolak);
   if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
   const S = kumpul(lembar), M = kumpul(matriks);

@@ -362,15 +362,15 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SE-01 | statement corrected · who was told not yet found |
 | BB-07 | statement corrected · who was told not yet found |
 | OW-07 | owner’s decision awaited |
-| AC-09 | proof owed in 4.1 (Bob) |
+| AC-09 | ~~proof owed in 4.1 (Bob)~~ correct in 4.1 (Second Eye, the missing tests; proof by Sharon) |
 | C-125 | owner’s decision awaited |
 | C-126 | owner’s decision awaited |
 | C-127 | owner’s decision awaited |
 | C-128 | owner’s decision awaited |
 | C-129 | after 4.1 (owner, 22 Dec) «Continue as planned, keep S4 closed to non-material items» |
-| S2b-02 | proof owed in 4.1 (Bob) |
-| D2-02 | proof owed in 4.1 (Bob) |
-| OD-01 | proof owed in 4.1 (Bob) |
-| SR-01 | proof owed in 4.1 (Bob) |
-| SR-30 | proof owed in 4.1 (Bob) |
-| SR-37 | proof owed in 4.1 (Bob) |
+| S2b-02 | ~~proof owed in 4.1 (Bob)~~ — |
+| D2-02 | ~~proof owed in 4.1 (Bob)~~ — |
+| OD-01 | ~~proof owed in 4.1 (Bob)~~ — |
+| SR-01 | ~~proof owed in 4.1 (Bob)~~ — |
+| SR-30 | ~~proof owed in 4.1 (Bob)~~ — |
+| SR-37 | ~~proof owed in 4.1 (Bob)~~ — |
