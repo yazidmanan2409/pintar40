@@ -112,7 +112,7 @@ Spec: `docs/coordination/reviews/sharon/S4-UNIT-SPEC.md` (branch `claude/graciou
 | S4-05 | The 13 approved ledger fixes and the error page sentence. The owner’s condition: «Apply terminology according to the audience and institutional context, not through indiscriminate replacement.» (22 Dec) | Owner 22 Dec | Yes (G) | ~~UNVERIFIED~~ FAIL | — |
 | S4-06 | «Capaian Pembelajaran» / «Learning Outcomes», rows named as learning objectives | Owner and Dr Gladys, 22 Dec | Yes (G) | ~~UNVERIFIED~~ FAIL | — |
 | S4-07 | The noun under a management figure (L-98); no line under the competency list. The owner’s condition on L-98: «confirming the denominator and appropriate terminology» (22 Dec) | Owner 22 Dec | Yes (I2) | ~~UNVERIFIED~~ FAIL | — |
-| S4-08 | The role card at all widths (L-153); the Siapkan overlap | Owner 22 Dec | Yes (I1, F) | ~~UNVERIFIED~~ FAIL | — |
+| S4-08 | The role card at all widths (L-153); the Siapkan overlap. Seen: Z-UX’s E19 capture at 1280 (`dc37f3999`) | Owner 22 Dec | Yes (I1, F) | ~~UNVERIFIED~~ FAIL | — |
 | S4-09 | The two maintenance lines for a person with no sitting under way | The S4 list as first proposed | Struck: needs a database change | ~~EXCEPTION PROPOSED~~ ~~UNVERIFIED~~ FAIL | struck by the reviewer and Chief Architect to «after 4.1»; not accepted by the owner, 22 Dec: correct in 4.1 (C-16) |
 | S4-10 | L-15, L-32 (link), L-72, L-85, L-146; L-97, L-138, L-05, L-73, L-95, L-137, L-139 | Owner 22 Dec | — | EXCEPTION ACCEPTED · L-15, L-32 (link), L-72, L-85, L-146: owner, 22 Dec: «The five remaining items move to after 4.1 as accepted exceptions.» L-97, L-138, L-05, L-73, L-95, L-137, L-139: owner, 22 Dec: «Approve both additions to S4 and defer the other seven.» | — |
 
@@ -362,10 +362,10 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-118 | The activity record calls an upload of lesson material «Data pendataan diterapkan» (student intake). The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
 | C-119 | The activity record calls a prepared upload of lesson material «Data pendataan disiapkan» (student intake). The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
 | C-120 | The activity record reads «Kasus pimpinan diteruskan» also when a case is taken on or decided. The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
-| C-121 | The form that ends an assignment counts as «Sudah menyelesaikan» a pupil with only the Initial Mapping. The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
+| C-121 | the form that ends an assignment: one count, wording; under review | — | — | words | — | FAIL |
 | C-122 | After closing one’s own account the person lands on a blank page. Walk E19 (`claude/audit-79-world` `dc37f3999`). `selftest/b5.test.ts:319` demanded the faulty address, so an existing test is no evidence here | — | — | a fault | — | FAIL |
 | C-123 | the assessment page after a session is ended elsewhere: one line not met; under review | — | — | — | — | FAIL |
-| C-124 | Admin’s staff page, current-role card at 1280: two columns print over each other. It may be the fault of DC-01 (S4-08) | — | — | a fault | — | FAIL |
+| C-124 | Admin’s staff page, current-role card at 1280: two columns print over each other. It may be the fault of DC-01 (S4-08) **Evidence for S4-08, not a separate fault** (the Chief Architect, 23 Dec) | — | — | a fault | — | FAIL |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 

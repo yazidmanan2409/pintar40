@@ -1,6 +1,8 @@
 # PINTAR 4.1 · severity grades
 
-**Reviewer:** Sharon, 23 Dec (sent 02:22Z), relayed by the Chief Architect and copied here by script. ~~Grades of held rows read «held»: whether a grade may stand beside them in public is with the reviewer.~~ The reviewer, 23 Dec 02:44Z: the grade is printed for every held row. Grades for L-26 to L-30, L-35, P-142-2 and C-115 came the same day. Further grades from the reviewer’s list of 23 Dec 02:53Z; a row that says it is the same fault as another carries that row’s grade. C-122 is the Chief Architect’s grade until the reviewer gives one; C-124 takes the grade of the Siapkan row, as the Chief Architect directed. C-116: the reviewer, 23 Dec 02:28Z, relayed the same way. P-API-1: the reviewer, 23 Dec, relayed the same way.
+**Reviewer:** Sharon, 23 Dec (sent 02:22Z), relayed by the Chief Architect and copied here by script. ~~Grades of held rows read «held»: whether a grade may stand beside them in public is with the reviewer.~~ The reviewer, 23 Dec 02:44Z: the grade is printed for every held row. Grades for L-26 to L-30, L-35, P-142-2 and C-115 came the same day. Further grades from the reviewer’s list of 23 Dec 02:53Z; a row that says it is the same fault as another carries that row’s grade. ~~C-122 is the Chief Architect’s grade until the reviewer gives one;~~ C-122 MATERIAL is the reviewer’s own (23 Dec 03:35Z). C-118 to C-120 are graded from the row’s words, not checked against the code; C-124 takes the grade of the Siapkan row, as the Chief Architect directed. C-116: the reviewer, 23 Dec 02:28Z, relayed the same way. P-API-1: the reviewer, 23 Dec, relayed the same way.
+
+Reviewer’s own file: `6d26d0e5e630ff6423362b997996378ee6e246d2:docs/coordination/reviews/sharon/GRADES-SHARON.md` (on the reviewer’s branch; both programs compare every grade with it, both ways).
 
 **The rule, in the reviewer’s words:** MATERIAL = wrong result, figure about a learner, record or certificate; wrong person sees or does something; data loss; security, privacy or safety harm; blocked from a task with no way on; an untrue statement someone would act on to their loss, including a false «built / met / complete / proven» given about a unit. SHOULD = misleading or wrong cause but recoverable; lost typed input; dead end with a workaround; an approved item not built that affects understanding or access. CONVENIENCE = wording, layout, extra step, appearance. Severity is separate from disposition: accepted exceptions are graded too. Rows that check something are graded by what is at stake if the thing checked is false.
 
@@ -271,3 +273,28 @@
 | C-41 | CONVENIENCE |
 | C-42 | CONVENIENCE |
 | C-43 | CONVENIENCE |
+| AR-03 | CONVENIENCE |
+| AR-11 | SHOULD |
+| C-118 | SHOULD |
+| C-119 | SHOULD |
+| C-120 | SHOULD |
+| C-123 | MATERIAL |
+| CD-04 | SHOULD |
+| DR-03 | CONVENIENCE |
+| DR-05 | CONVENIENCE |
+| DR-06 | SHOULD |
+| DR-07 | SHOULD |
+| DR-08 | SHOULD |
+| DR-12 | CONVENIENCE |
+| S2a-01 | SHOULD |
+| S2b-09 | CONVENIENCE |
+| S2b-13 | SHOULD |
+| S2b-15 | SHOULD |
+| S2b-16 | SHOULD |
+| S2b-17 | SHOULD |
+| S2b-19 | SHOULD |
+| S2b-22 | SHOULD |
+| S3a-10 | CONVENIENCE |
+| S3a-12 | CONVENIENCE |
+| S4-09 | CONVENIENCE |
+| TP-55 | SHOULD |

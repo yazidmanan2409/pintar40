@@ -486,8 +486,7 @@ const DOKUMEN = /approved document: `([^`]+?):(\d+)`, «([^»]+)»; approved by 
 export const bacaKata = (teks, tolak = () => {}, garis = { dilihat: 0, dibaca: 0, dikenali: 0 }) =>
   baca("OWNER-WORDS.md", teks ?? "", tolak, garis).flatMap((t) => t.rows.map((r) => `${r.sel[0]}|${tanpaCoret(r.sel[1]).trim()}`));
 function periksaKata(berkas, kata, dokumen, tolak, garis) {
-  if (kata === undefined) return tolak("owner-words", "OWNER-WORDS.md", "the one file of the owner’s words is missing");
-  const ada = new Set(bacaKata(kata, tolak, garis));
+  const ada = new Set(bacaKata(kata, tolak, garis));  // as the agreed commit holds it, never as the working tree does
   for (const [nama, teks] of berkas) for (const [k, baris] of (teks ?? "").split("\n").entries()) {
     const hidup = tanpaCoret(baris), id = /^\| *([^|]+?) *\|/.exec(hidup)?.[1];
     const siapa = id && ID.test(id) ? id : `${nama}:${k + 1}`;
@@ -539,8 +538,8 @@ function periksaDampak(baris, derajat, { tes, adaBerkas, sha, tolak }) {
 }
 
 /** past statements that were untrue and are since corrected: who had made each, by its prefix */
-export const PERNYATAAN = ["BB-02", "BB-03", "BB-05", "BB-10", "SE-03", "SE-05", "SE-07", "PT-08"];
-const PEMBUAT = { BB: "Bob", SE: "Second Eye", PT: "Pete" };
+export const PERNYATAAN = ["BB-02", "BB-03", "BB-05", "BB-07", "BB-10", "DY-05", "SE-01", "SE-03", "SE-05", "SE-06", "SE-07", "PT-08"];
+const PEMBUAT = { BB: "Bob", DY: "Daisy", SE: "Second Eye", PT: "Pete" };
 const BENTUK_RALAT = /^statement corrected \((?<oleh>[^,]+), [^;]+; where: [^;]+; told: (?<kabar>[^;]+); read by: (?<baca>.+)\)$/;
 /** why such a row may not stand as closed, or "" when it may: the correction arrived, somebody else read it, and the
  *  row says what carries the thing itself */
@@ -595,6 +594,22 @@ export function riwayatId(dir) {
   } catch { return null; }
 }
 const BOBOT = { MATERIAL: 3, SHOULD: 2, CONVENIENCE: 1 };
+export const CABANG_PENELAAH = "refs/remotes/origin/claude/gracious-lamport-0m1qjr";
+/** the reviewer’s file at the commit GRADES.md names; null unless that commit is on the reviewer’s own branch */
+export function bacaNilaiAsli(dir, nilai) {
+  const [, sha, jalur] = /Reviewer’s own file: `([0-9a-f]{7,40}):([^`]+)`/.exec(nilai ?? "") ?? [];
+  if (!sha) return null;
+  const g = (...a) => execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  try { g("merge-base", "--is-ancestor", sha, CABANG_PENELAAH); return g("show", `${sha}:${jalur}`); } catch { return null; }
+}
+/** every grade is the reviewer’s: one the record lacks, one it has and their file lacks, or another word, refuses */
+function periksaNilai(nilai, asli, tolak) {
+  if (typeof asli !== "string") return tolak("grades-unconfirmed", "GRADES.md", "the reviewer’s own grade file cannot be read at a commit of their branch");
+  const peta = (teks) => new Map((teks ?? "").split("\n").map((l) => /^\| *([A-Za-z0-9-]+) *\|([^|]*)\|/.exec(l)).filter((m) => m && ID.test(m[1])).map((m) => [m[1], tanpaCoret(m[2]).trim()]));
+  const a = peta(nilai), b = peta(asli);
+  for (const id of new Set([...a.keys(), ...b.keys()])) if (a.get(id) !== b.get(id)) tolak("grades-differ", id, `the record says ${a.get(id) ?? "nothing"}, the reviewer’s file ${b.get(id) ?? "nothing"}`);
+}
+
 /** what a register says about each row: status, the reviewer's grade, and the disposition */
 function keadaan({ sheet, matrix, nilai, disposisi }) {
   const g = () => ({ dilihat: 0, dibaca: 0, dikenali: 0 }), diam = () => {};
@@ -604,7 +619,10 @@ function keadaan({ sheet, matrix, nilai, disposisi }) {
     nilai: sel2("GRADES.md", nilai), disposisi: sel2("DISPOSITIONS.md", disposisi),
   };
 }
-/** every row that is lighter than it was: it left FAIL, its grade went down, or it left «correct in 4.1» */
+/** how far a disposition puts a row from being corrected now; a row with none left is at the far end */
+const TANGGA = { "correct in 4.1": 0, "proof owed in 4.1": 1, "owner’s decision awaited": 2, "before the first real school": 3, "before AI is switched on": 3, "before sign-in links are switched on": 3, "after 4.1": 4, "no fault found": 5, "statement corrected": 5, "exception accepted": 5 };
+const langkah = (d) => (d.startsWith("correct in 4.1") ? "correct in 4.1" : DISPOSISI.find(([, re]) => re.test(d))?.[0] ?? Object.keys(TANGGA).find((k) => d.startsWith(k)));
+/** every row that is lighter than it was: it left FAIL, its grade went down, or its disposition moved down the ladder */
 export function diringankan(dulu, kini) {
   const a = keadaan(dulu), b = keadaan(kini), out = [];
   for (const [id, s] of a.status) if (s === "FAIL" && b.status.has(id) && b.status.get(id) !== "FAIL") out.push({ id, from: "FAIL", to: b.status.get(id) });
@@ -613,19 +631,21 @@ export function diringankan(dulu, kini) {
     if ((BOBOT[x] ?? 0) > (BOBOT[y] ?? 0)) out.push({ id, from: x, to: y || "no grade" });
   }
   for (const [id, x] of a.disposisi) {
-    const y = b.disposisi.get(id) ?? "";
-    if (x.startsWith("correct in 4.1") && !y.startsWith("correct in 4.1"))
-      out.push({ id, from: "correct in 4.1", to: DISPOSISI.find(([, re]) => re.test(y))?.[0] ?? (kosong(y) ? "none" : y) });
+    const y = b.disposisi.get(id) ?? "", dari = langkah(x), ke = langkah(y);
+    if (dari && (TANGGA[ke] ?? 6) > TANGGA[dari]) out.push({ id, from: dari, to: ke ?? (kosong(y) ? "none" : y), tangga: true });
   }
   return out;
 }
 /** each lightening needs its line: «id · from · to · who decided · date · why», so that the owner sees it */
 function periksaRingan(ringan, sepakat, kini, tolak, garis) {
+  const kata = new Set(bacaKata(sepakat?.kata));
   if (ringan === undefined || !sepakat) { tolak("agreed-unreadable", "LIGHTER.md", "the last agreed reading cannot be read, so a row made lighter would not be seen"); return []; }
   const ada = baca("LIGHTER.md", ringan, tolak, garis).flatMap((t) => t.rows.map((r) => r.sel.map((x) => tanpaCoret(x).trim())));
   return diringankan(sepakat, kini).flatMap((u) => {
     const r = ada.find(([id, from, to, oleh, tgl, sebab]) => id === u.id && from === u.from && to === u.to
-      && (oleh === "owner" || namaDalam(oleh)) && BERTANGGAL.test(tgl) && !kosong(sebab));
+      && (oleh === "owner" || namaDalam(oleh)) && BERTANGGAL.test(tgl) && !kosong(sebab)
+      // a disposition moves down only on the owner’s own ruling, quoted from the one file as agreed
+      && (!u.tangga || (oleh === "owner" && [...(sebab ?? "").matchAll(/«([^»]+)»/g)].some((q) => kata.has(`${/\d{1,2} [A-Z][a-z]{2}/.exec(tgl)?.[0]}|${q[1].trim()}`)))));
     if (r) return [{ ...u, oleh: r[3], tanggal: r[4], sebab: r[5] }];
     tolak("made-lighter", u.id, `${u.from} became ${u.to} with no line saying who decided, when and why`);
     return [];
@@ -645,16 +665,15 @@ export function hilang(dahulu, ada, teks) {
   return (dahulu ?? []).filter((id) => !ada.has(id) && !tercoret.has(id));
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal, ringan, sepakat, nilai, kata, dokumen }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal, ringan, sepakat, nilai, asli, dokumen }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why, utang: UTANG.has(kind) });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
   const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
   const daftarDisposisi = baca("DISPOSITIONS.md", disposisi ?? "", tolak, lines);
   const lebihRingan = periksaRingan(ringan, sepakat, { sheet, matrix, nilai, disposisi }, tolak, lines);
-  periksaKata([["VERIFICATION-SHEET.md", sheet], ["MATRIX.md", matrix], ["RECORD.md", record], ["DISPOSITIONS.md", disposisi]], kata, dokumen, tolak, lines);
-  const kataDulu = new Set(bacaKata(sepakat?.kata));
-  const kataBaru = bacaKata(kata).filter((x) => !kataDulu.has(x));
+  periksaKata([["VERIFICATION-SHEET.md", sheet], ["MATRIX.md", matrix], ["RECORD.md", record], ["DISPOSITIONS.md", disposisi]], sepakat?.kata, dokumen, tolak, lines);
+  periksaNilai(nilai, asli, tolak);
   if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
   const S = kumpul(lembar), M = kumpul(matriks);
   const R = new Map();
@@ -785,7 +804,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const hasil = periksaUnit(unit, { matriks, S, M, R, tes, adaBerkas, sha, tolak: (kind, id, why) => milik.push({ kind, id, why }) });
     laporan = { ...hasil, refusals: milik };
   }
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions, lebihRingan, kataBaru };
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions, lebihRingan };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -839,7 +858,7 @@ export function muat(argv, akarRekam = ".") {
     tes: new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id)),
     dahulu: riwayatId(arg("--history", dir)), pernahGagal: riwayatGagal(arg("--history", dir)),
     sha, adaBerkas: (p) => gambar(join(akar, p)), reuse: masihBerlaku(sha),
-    ringan, sepakat: bacaSepakat(dir, ringan), nilai: f("GRADES.md"), kata: ada("OWNER-WORDS.md"),
+    ringan, sepakat: bacaSepakat(dir, ringan), nilai: f("GRADES.md"), asli: bacaNilaiAsli(dir, f("GRADES.md")),
     dokumen: (p) => { try { return p.includes("..") ? null : readFileSync(join(akar, p), "utf8"); } catch { return null; } },
   };
 }

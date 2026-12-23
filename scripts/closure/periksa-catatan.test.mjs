@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { crc32, deflateSync } from "node:zlib";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { periksa, BUTIR, gambar, barisId } from "./periksa-catatan.mjs";
+import { bacaNilaiAsli, CABANG_PENELAAH, periksa, BUTIR, gambar, barisId } from "./periksa-catatan.mjs";
 
 /** a real picture: width by height grey, one pixel darker unless `satu` */
 function buatPng(lebar, tinggi, satu = false) {
@@ -63,8 +63,11 @@ function dunia(ubah = () => {}) {
   w.ringan = d.ringan === null ? undefined : tabel(["Id", "From", "To", "Who decided", "Date", "Why"], d.ringan ?? []);
   w.sepakat = d.sepakat === null ? null : { sheet: w.sheet, matrix: w.matrix, nilai: d.nilaiDulu ?? "", disposisi: w.disposisi, ...d.sepakat };
   w.nilai = d.nilai ?? "";
-  // the one file of the owner’s words: what the world itself quotes, unless a case says otherwise
+  // the reviewer’s own file says what the record says, unless a case says otherwise
+  w.asli = d.asli === undefined ? w.nilai : d.asli;
+  // the one file of the owner’s words, as agreed: what the world itself quotes, unless a case says otherwise
   w.kata = d.kata === null ? undefined : KATA_(d.kata ?? [...[w.matrix, w.sheet, w.disposisi, w.record].join("\n").matchAll(/\bowner\b[^«»;\n]{0,80}?(\d{1,2} [A-Z][a-z]{2})[^«»;\n]{0,80}?«([^»]+)»/gi)].map((m) => [m[1], m[2]]));
+  if (w.sepakat && d.sepakat?.kata === undefined) w.sepakat.kata = w.kata;
   return w;
 }
 const baris = (rows, id) => rows.find((r) => r[0] === id);
@@ -146,10 +149,10 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w, buang, lain = []) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "GRADES.md": w ? "none" : undefined, "OWNER-WORDS.md": w?.kata, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "R.md": w ? "none" : undefined, "OWNER-WORDS.md": w?.kata, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t", "--allow-empty"]]) execFileSync("git", ["-C", dir, ...x]);
-    if (w) { sepakati(dir, w); for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); }
+    if (w) { sepakati(dir, w); penelaah(dir); for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); }
     if (buang) rmSync(join(dir, buang));
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir, ...lain], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
@@ -527,18 +530,24 @@ test("planted: a status changed by hand is named at once, and leaving FAIL needs
   assert.deepEqual(periksa({ ...w, pernahGagal: new Set(["C-71"]), sha: SHA, reuse: () => false }).refusals.filter((r) => r.kind === "change-unread").map((r) => r.id), ["C-71"]);
   assert.ok(apa((d) => { d.ids = [...semuaId().filter((x) => x !== "L-1"), "L-1 · Open"]; }).includes("status-differs L-1"));
 });
+/** the reviewer’s branch at this commit, and a record that names their file there */
+function penelaah(dir) {
+  const sha = execFileSync("git", ["-C", dir, "rev-parse", "HEAD"]).toString().trim();
+  execFileSync("git", ["-C", dir, "update-ref", "refs/remotes/origin/claude/gracious-lamport-0m1qjr", sha]);
+  writeFileSync(join(dir, "GRADES.md"), `Reviewer’s own file: \`${sha}:R.md\`\n`);
+}
 const sepakati = (dir, w) => writeFileSync(join(dir, "LIGHTER.md"), `Last agreed commit: \`${execFileSync("git", ["-C", dir, "rev-parse", "HEAD"]).toString().trim()}\`\n\n${w.ringan}\n`);
 test("the list is not written while «claims» refuses", () => {
   const cli = fileURLToPath(new URL("./daftar-temuan.mjs", import.meta.url));
   const jalan = (w, reviewer = []) => {
     const dir = mkdtempSync(join(tmpdir(), "daftar-")), di = mkdtempSync(join(tmpdir(), "hasil-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w.sheet, "RECORD.md": w.record, "MATRIX.md": w.matrix, "LEDGER-TABLE.md": w.garis, "DESIGN-CHECK.md": "none", "GRADES.md": "none", "R.md": tabel(["Id", "Grade"], reviewer), "OWNER-WORDS.md": w.kata, "IDS.txt": w.daftarId, "ledger.md": w.ledger, "rulings.md": w.rulings, "DISPOSITIONS.md": w.disposisi, "manifest.json": JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w.sheet, "RECORD.md": w.record, "MATRIX.md": w.matrix, "LEDGER-TABLE.md": w.garis, "DESIGN-CHECK.md": "none", "R.md": tabel(["Id", "Grade"], reviewer), "OWNER-WORDS.md": w.kata, "IDS.txt": w.daftarId, "ledger.md": w.ledger, "rulings.md": w.rulings, "DISPOSITIONS.md": w.disposisi, "manifest.json": JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) writeFileSync(join(dir, k), v);
     for (const b of w.berkas) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     const simpan = () => { for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); };
     execFileSync("git", ["-C", dir, "init", "-q"]);
     simpan();
     sepakati(dir, w);
-    writeFileSync(join(dir, "GRADES.md"), `Reviewer’s own file: \`${execFileSync("git", ["-C", dir, "rev-parse", "HEAD"]).toString().trim()}:R.md\`\n`);
+    penelaah(dir);
     simpan();
     const keluar = join(di, "daftar.md");
     let kode = 0;
@@ -652,7 +661,9 @@ test("planted: words given as the owner’s stand in the one file of them, with 
   assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", []), ["owner-words C-71"]);
   assert.deepEqual(kena("a; words held (owner, 22 Dec)", []), []);
   assert.deepEqual(kena("shown to the owner; the word «tercapai» is retired", []), [], "not given as the owner’s");
-  assert.ok(apa((d) => { d.kata = null; }).includes("owner-words OWNER-WORDS.md"));
+  assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", null), ["owner-words C-71"]);
+  // a line somebody has just added to the file is not yet the owner’s: only the agreed commit’s file counts
+  assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", ada, (d) => { d.sepakat = { kata: KATA_([]) }; }), ["owner-words C-71"]);
 });
 test("planted: an approved document’s words are checked in the document, at its line", () => {
   const na = (teks) => periksa({ ...dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.matrix, "C-01")[2] = "NOT APPLICABLE"; baris(d.record, "C-01")[9] = "NOT APPLICABLE"; baris(d.record, "C-01")[6] = "read"; }), sha: SHA, reuse: () => false, dokumen: (f) => (f === "docs/x.md" ? "one\nthe card’s other kinds later\n" : null) })
@@ -660,4 +671,33 @@ test("planted: an approved document’s words are checked in the document, at it
   assert.deepEqual(na("approved document: `docs/x.md:2`, «other kinds later»; approved by the owner on 17 Dec"), []);
   for (const t of ["approved document: `docs/x.md:1`, «other kinds later»; approved by the owner on 17 Dec", "approved document: `docs/y.md:2`, «other kinds later»; approved by the owner on 17 Dec", "approved document: `docs/x.md:2`, «never written»; approved by the owner on 17 Dec"])
     assert.ok(na(t).includes("document-words"), t);
+});
+test("planted: every grade is the reviewer’s own, both ways, from a commit of their branch", () => {
+  const g = (rows, asli) => apa((d) => { d.nilai = nilaiT(rows); d.sepakat = { nilai: "" }; d.asli = asli === null ? null : nilaiT(asli); }).filter((x) => /^grades-/.test(x));
+  assert.deepEqual(g([["C-01", "SHOULD"]], [["C-01", "SHOULD"]]), []);
+  assert.deepEqual(g([["C-01", "~~MATERIAL~~ SHOULD"]], [["C-01", "SHOULD"]]), []);
+  assert.deepEqual(g([["C-01", "CONVENIENCE"]], [["C-01", "MATERIAL"]]), ["grades-differ C-01"], "a lower first grade");
+  assert.deepEqual(g([], [["C-01", "MATERIAL"]]), ["grades-differ C-01"]);
+  assert.deepEqual(g([["C-01", "SHOULD"]], []), ["grades-differ C-01"]);
+  assert.deepEqual(g([], null), ["grades-unconfirmed GRADES.md"]);
+  // a commit that is not on the reviewer’s branch is not the reviewer’s file
+  const dir = mkdtempSync(join(tmpdir(), "nilai-")), git = (...a) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@t", ...a]).toString().trim();
+  git("init", "-q"); writeFileSync(join(dir, "R.md"), "one\n"); git("add", "-A"); git("commit", "-qm", "t");
+  const sha = git("rev-parse", "HEAD");
+  assert.equal(bacaNilaiAsli(dir, `Reviewer’s own file: \`${sha}:R.md\``), null);
+  git("update-ref", CABANG_PENELAAH, sha);
+  assert.equal(bacaNilaiAsli(dir, `Reviewer’s own file: \`${sha}:R.md\``).trim(), "one");
+});
+test("planted: a disposition moved down the ladder needs the owner’s ruling, from the one file as agreed", () => {
+  const dulu = (d_) => dunia((d) => { d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", "FAIL"); d.disposisi[d.disposisi.length - 1] = ["C-71", d_]; }).sepakat;
+  const kena = (dari, ke, ringan, kata = [["23 Dec", "move it"]]) => apa((d) => { d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", "FAIL"); d.disposisi[d.disposisi.length - 1] = ["C-71", ke]; d.sepakat = { ...dulu(dari), kata: KATA_(kata) }; d.ringan = ringan; }).filter((x) => x === "made-lighter C-71");
+  const R = "before the first real school", A = "after 4.1 (owner, 23 Dec) «move it»";
+  const baris = (oleh, sebab) => [["C-71", "before the first real school", "after 4.1", oleh, "23 Dec", sebab]];
+  assert.deepEqual(kena(R, R, []), []);
+  assert.deepEqual(kena(R, "proof owed in 4.1 (Bob)", []), [], "upwards needs nothing");
+  assert.deepEqual(kena(R, A, []), ["made-lighter C-71"]);
+  assert.deepEqual(kena(R, A, baris("owner", "«move it»")), []);
+  for (const [oleh, sebab] of [["Bob", "«move it»"], ["owner", "agreed"], ["owner", "«leave it»"]]) assert.deepEqual(kena(R, A, baris(oleh, sebab)), ["made-lighter C-71"], `${oleh} ${sebab}`);
+  assert.deepEqual(kena(R, A, baris("owner", "«move it»"), []), ["made-lighter C-71"]);
+  assert.deepEqual(kena("after 4.1 (owner, 23 Dec) «move it»", "—", []), ["made-lighter C-71"], "a disposition that goes away is the furthest step");
 });

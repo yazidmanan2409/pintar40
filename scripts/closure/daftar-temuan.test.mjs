@@ -11,7 +11,7 @@ const dunia = (ubah = () => {}) => {
     matrix: [["C-01", "a button lies; seen, `audit/x/01.png`", "MATERIAL", "FAIL"], ["C-02", "a further correction, held", "", "FAIL"], ["C-03", "words", "SHOULD", "UNVERIFIED"]],
     lain: [["TP-01", "a requirement", "UNVERIFIED"]],
     sheet: [["A01", "a check", "UNVERIFIED"]],
-    disposisi: [["C-01", "correct in 4.1 (Second Eye, package 1)"], ["C-03", "—"]],
+    disposisi: [["C-01", "correct in 4.1 (Second Eye, package 1)"], ["C-02", "proof owed in 4.1 (Sharon)"], ["C-03", "owner’s decision awaited"]],
     dahulu: ["C-01", "C-02", "C-03", "TP-01", "A01"],
     pribadi: undefined, tambahan: "",
   };
@@ -33,10 +33,10 @@ test("control: the list adds up, FAIL and material first, and nothing is filled 
   assert.equal(h.total, h.printed + h.leftOut);
   assert.deepEqual([h.total, h.printed, h.leftOut], [5, 3, 2]);
   assert.match(h.teks, /made from `abc1234`/);
-  assert.match(h.teks, /NOT GRADED \| NONE \| NONE/);
+  assert.match(h.teks, /NOT GRADED \| proof owed in 4\.1 \(Sharon\) \| NONE/);
   assert.match(h.teks, /\| C-01 \|[^\n]*\| FAIL \| NOT GRADED \| correct in 4\.1 \(Second Eye, package 1\) \| `audit\/x\/01\.png` \|/);
   assert.ok(h.teks.indexOf("| C-02 |") < h.teks.indexOf("| C-03 |"));
-  assert.match(h.teks, /no severity: 3 · no evidence reference: 2 · no disposition: 2/);
+  assert.match(h.teks, /no severity: 3 · no evidence reference: 2 · no disposition: 0/);
   assert.match(h.teks, /held rows without a private entry: C-02/);
 });
 test("planted: a row removed from the register is refused", () => {
@@ -114,7 +114,7 @@ test("planted: no id may vanish, struck or deleted, with no history; every one i
   const h = dunia();
   for (const id of ["C-01", "C-02", "C-03", "TP-01", "A01"]) assert.ok(h.teks.includes(`| ${id} |`), id);
   assert.match(h.teks, /## Left out \(2\)[\s\S]*\| TP-01 \| UNVERIFIED \|/);
-  const tanpa = (d) => { d.ids = ["C-01", "C-02", "C-03", "TP-01", "A01"]; d.dahulu = []; d.matrix = d.matrix.filter((r) => r[0] !== "C-02"); };
+  const tanpa = (d) => { d.ids = ["C-01", "C-02", "C-03", "TP-01", "A01"]; d.dahulu = []; d.matrix = d.matrix.filter((r) => r[0] !== "C-02"); d.disposisi.splice(1, 1); };
   assert.deepEqual(salah(tanpa), ["vanished C-02"]);
   assert.deepEqual(salah((d) => { d.ids = ["C-01", "C-02", "C-03", "A01"]; }), ["unlisted TP-01"]);
 });
@@ -169,4 +169,10 @@ test("with --private, a held row said to be met needs its full private «Affecte
   }).refusals.filter((r) => r.kind === "private-affected").map((r) => r.id);
   assert.deepEqual(kena(penuh), []);
   for (const x of ["", "entry held", penuh.replace("roles: one found by: grep a", "roles: not looked at"), penuh.replace("Bob (23 Dec)", "Pete (23 Dec)")]) assert.deepEqual(kena(x), ["TP-09"], x);
+});
+test("no row is printed without a disposition; a requirement not yet proven is owed by its prover", () => {
+  const h = dunia((d) => { d.tambahan = `\n\n${tabel(["Id", "Requirement as approved", "What main shows", "Status", "Read by"], [["SC-01", "a fence", "NOT ESTABLISHED", "UNVERIFIED", "Sharon"]])}`; d.dahulu.push("SC-01"); });
+  assert.deepEqual(h.refusals, []);
+  assert.match(h.teks, /\| SC-01 \|[^\n]*\| proof owed in 4\.1 \(Sharon\) \|/);
+  assert.deepEqual(dunia((d) => { d.disposisi.pop(); }).refusals.map((r) => `${r.kind} ${r.id}`), ["disposition-none C-03"]);
 });
