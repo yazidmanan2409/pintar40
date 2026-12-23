@@ -248,3 +248,36 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SE-06 | — |
 | PoR-22 | proof owed in 4.1 (Bob, the closure report) |
 | F15 | correct in 4.1 (Second Eye, rows) |
+| S2b-09 | correct in 4.1 · with S4-01 · builder and package not yet named |
+| S3a-10 | correct in 4.1 · with S4-01 · builder and package not yet named |
+| S2b-13 | correct in 4.1 (with C-07, Pete, knowledge base) |
+| S2b-16 | — |
+| S2b-17 | — |
+| AR-11 | — |
+| TP-55 | — |
+| DR-06 | — |
+| S2a-01 | correct in 4.1 (with C-20, Second Eye, rows) |
+| S2b-22 | correct in 4.1 (with C-67, Second Eye, rows) |
+| AR-03 | correct in 4.1 · with S2b-01 · Builder Two · package not yet named |
+| DR-03 | correct in 4.1 · with DC-05, DC-06, DC-07, DC-08 · builder and package not yet named |
+| DR-05 | correct in 4.1 · with DC-09 · builder and package not yet named |
+| DR-07 | correct in 4.1 · with DC-13 · builder and package not yet named |
+| DR-08 | correct in 4.1 · with DC-13, DC-14, DC-15 · builder and package not yet named |
+| DR-12 | correct in 4.1 · with DC-12 · builder and package not yet named |
+| SR-31 | owner’s decision awaited |
+| SC-01 | proof owed in 4.1 (Sharon, a test) |
+| SC-02 | proof owed in 4.1 (Sharon, a test) |
+| SC-07 | proof owed in 4.1 (Sharon, a test) |
+| ZR-19 | proof owed in 4.1 (Sharon) |
+| KC-06 | proof owed in 4.1 (Sharon) |
+| GV-04 | proof owed in 4.1 (Sharon) |
+| SI-01 | proof owed in 4.1 (Pete) |
+| ZO-01 | proof owed in 4.1 (Sharon, triage) |
+| ZO-02 | proof owed in 4.1 (Sharon, triage) |
+| AC-12 | proof owed in 4.1 (Second Eye, a test) |
+| TP-62 | proof owed in 4.1 (Second Eye) |
+| TP-60 | proof owed in 4.1 (Bob) |
+| GV-06 | proof owed in 4.1 (Z-UX, a walk) |
+| GV-08 | proof owed in 4.1 (Z-UX, a walk) |
+| AQ-03 | proof owed in 4.1 (Z-UX, a walk) |
+| RG-01 | proof owed in 4.1 (Sharon, the refusal record) |

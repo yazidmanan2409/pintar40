@@ -356,10 +356,12 @@ function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   // a row said to be with another's fault closes no sooner than that one
   const tutup = (id) => ["VERIFIED PASS", "EXCEPTION ACCEPTED", "NOT APPLICABLE"].some((x) => (M.get(id) ?? S.get(id))?.statuses.has(x));
   for (const [id, rs] of baris) for (const r of rs) {
-    const kawan = /\(with ([A-Za-z0-9-]+), /.exec(tanpaCoret(r.sel[1] ?? ""))?.[1];
-    if (!kawan) continue;
-    if (!M.has(kawan) && !S.has(kawan)) tolak("with-unknown", id, "said to be with a row that is not in the register");
-    else if (tutup(id) && !tutup(kawan)) tolak("with-open", id, "closed before the row it is with");
+    const isi = tanpaCoret(r.sel[1] ?? "").trim();
+    if (!isi.startsWith("correct in 4.1")) continue;
+    for (const kawan of /\bwith ((?:[A-Z][A-Za-z0-9]*-[A-Za-z0-9-]+(?:, )?)+)/.exec(isi)?.[1].split(", ").filter(Boolean) ?? []) {
+      if (!M.has(kawan) && !S.has(kawan)) tolak("with-unknown", id, "said to be with a row that is not in the register");
+      else if (tutup(id) && !tutup(kawan)) tolak("with-open", id, "closed before the row it is with");
+    }
   }
   for (const id of perlu) {
     const isi = (baris.get(id) ?? []).map((r) => tanpaCoret(r.sel[1] ?? "").trim()).filter((x) => x && x !== "—");

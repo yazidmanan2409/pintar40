@@ -405,6 +405,8 @@ test("a row that repeats another's fault takes its form, and closes only when it
   assert.deepEqual(r(dengan), ["with-unknown C-01"]);
   assert.deepEqual(r(dengan, (d) => { d.matrix.push(["C-02", "the partner", "FAIL"]); }), ["with-open C-01"]);
   assert.deepEqual(r(dengan, (d) => { d.matrix.push(["C-02", "the partner", "VERIFIED PASS"]); }), []);
+  // several partners, and the unfinished form: every one of them holds the row open
+  assert.deepEqual(r("correct in 4.1 · with C-02, C-03 · builder not yet named", (d) => { d.matrix.push(["C-02", "a", "VERIFIED PASS"], ["C-03", "b", "FAIL"]); }), ["with-open C-01"]);
 });
 test("planted: an issue with no disposition, or with two", () => {
   assert.deepEqual(isu([]), ["disposition-none C-01"]);
