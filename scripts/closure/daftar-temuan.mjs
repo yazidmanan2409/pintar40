@@ -14,14 +14,14 @@
  * the two it was. The evidence reference is the record line's or the row's «Evidence» cell, or
  * else the paths and test ids the row quotes about what was found; the authority a requirement comes from is not one.
  *
- * HELD MATTERS: --private takes a table «| Id | What | Status | Severity | Disposition | Evidence |» kept outside the
+ * HELD MATTERS: --private takes a table «| Id | What | Status | Severity | Disposition | Evidence | Affected |» kept outside the
  * repository. It fills the rows of the same ids; it adds none, so both lists have the same total.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, DITAHAN, PERNYATAAN, bacaDampak, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, opsiAsing, OPSI_REKAM, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, DITAHAN, PERNYATAAN, bacaDampak, dampakSah, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, opsiAsing, OPSI_REKAM, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
@@ -37,7 +37,7 @@ const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); 
 const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
   ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
 
-export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas, lebihRingan = [], kataBaru = [] }) {
+export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas, sha, lebihRingan = [], kataBaru = [] }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -126,25 +126,29 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   }
 
   // the private file fills rows that are there; it cannot add one, or say another status
-  const diisi = [], luarTahan = [];
+  const diisi = [], luarTahan = [], dampakPribadi = new Map();
   if (pribadi !== undefined) {
     const t = pribadi.split("\n").filter((l) => l.startsWith("|")).map((l) => l.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim()));
     const isian = t.slice(2);
-    if (t[0]?.join("|") !== "Id|What|Status|Severity|Disposition|Evidence") tolak("private-table", "private", "the private file has not the six columns");
+    if (t[0]?.join("|") !== "Id|What|Status|Severity|Disposition|Evidence|Affected") tolak("private-table", "private", "the private file has not the seven columns");
     else if (!isian.length) tolak("private-empty", "private", "the private file holds headings and no entry");
-    else for (const [id, apa, status, berat, d, bukti] of isian.filter((c) => { if (c.length !== 6) tolak("private-row", c[0] ?? "private", "a private entry that has not six cells"); return c.length === 6; })) {
+    else for (const [id, apa, status, berat, d, bukti, dampak] of isian.filter((c) => { if (c.length !== 7) tolak("private-row", c[0] ?? "private", "a private entry that has not seven cells"); return c.length === 7; })) {
       const x = dicetak.find((y) => y.id === id);
       if (!ID.test(id ?? "") || !baris.has(id)) tolak("private-unknown", id, "a private entry whose id is not in the register");
       else if (!x) tolak("private-unknown", id, "a private entry for a row the list leaves out");
       else if (isi(status) && isi(status) !== x.status) tolak("private-status", id, "the private file gives another status than the register");
       else {
         x.apa = isi(apa) || x.apa; x.berat = isi(berat) || x.berat; x.disposisi = isi(d) || x.disposisi; x.bukti = isi(bukti) || x.bukti;
+        dampakPribadi.set(id, dampak);
         (x.ditahan ? diisi : luarTahan).push(id);
       }
     }
   }
 
   if (pribadi !== undefined) for (const x of dicetak) if (x.ditahan && !diisi.includes(x.id)) tolak("private-missing", x.id, "a held row with no private entry");
+  // a held row said to be met is read in full here, the one place its content is
+  if (pribadi !== undefined) for (const x of dicetak) if (x.ditahan && x.status === "VERIFIED PASS" && !dampakSah(dampakPribadi.get(x.id), rekaman.get(x.id)?.pembangun, { tes, adaBerkas, sha: sha ?? "" }))
+    tolak("private-affected", x.id, "a held row said to be met with no full «Affected» entry in the private file");
 
   for (const id of hanyaBuku) {
     const kata = bukuBesar.get(id);

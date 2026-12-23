@@ -581,7 +581,7 @@ test("a row the reviewer cleared without a name, and a condition that is not 4.1
 
 test("planted: a MATERIAL row is not met until what it affects is traced and searched again by somebody else", () => {
   const JUDUL = ["shared rules", "dependencies", "roles", "features", "database functions", "existing records", "verification safeguards", "repeated by", "downstream"];
-  const penuh = { "shared rules": "one helper", dependencies: "two pages", roles: "teacher", features: "report", "database functions": "none found", "existing records": "not looked at", "verification safeguards": "one plant", "repeated by": "Bob (23 Dec)", downstream: "test `X1-T01`" };
+  const penuh = { "shared rules": "one helper found by: grep helper src", dependencies: "two pages found by: grep import src", roles: "teacher found by: grep role src", features: "report found by: walk of the menu", "database functions": "not affected because nothing calls it found by: grep rpc supabase", "existing records": "none written found by: query of the table", "verification safeguards": "one plant found by: grep plant selftest", "repeated by": "Bob (23 Dec)", downstream: "test `X1-T01`" };
   const sel = (ubah = {}) => JUDUL.map((j) => `${j}: ${{ ...penuh, ...ubah }[j]}`).join("; ");
   const kena = (isi, lain = () => {}) => apa((d) => { d.nilai = nilaiT([["C-01", "MATERIAL"]]); d.sepakat = { nilai: d.nilai }; baris(d.record, "C-01")[12] = isi; lain(d); }).filter((x) => x.startsWith("affected-missing "));
   assert.deepEqual(kena(sel()), []);
@@ -590,8 +590,16 @@ test("planted: a MATERIAL row is not met until what it affects is traced and sea
   for (const x of ["Second Eye (23 Dec)", "Bob", "somebody (23 Dec)"]) assert.deepEqual(kena(sel({ "repeated by": x })), ["affected-missing C-01"], x);
   for (const x of ["walked", "test `X9-T99`", "`audit/bbbbbbb/c01/record.png`"]) assert.deepEqual(kena(sel({ downstream: x })), ["affected-missing C-01"], x);
   // a held row says only that its entry is held; no other row may say so
-  assert.deepEqual(kena("entry held", (d) => { baris(d.matrix, "C-01")[1] = "held item, x"; }), []);
-  assert.deepEqual(kena("entry held"), ["affected-missing C-01"]);
+  // weak words are not an answer: not looked at, a bare «none», «ok» or «not affected», or no way to repeat the search
+  for (const x of ["not looked at found by: grep a", "none found by: grep a", "ok found by: grep a", "not affected found by: grep a", "one helper", "one helper found by: —", "found by: grep a"])
+    assert.deepEqual(kena(sel({ roles: x })), ["affected-missing C-01"], x);
+  // a held row shows that two people who did not build it searched and saw, and nothing of what they found
+  const tertahan = (isi) => kena(isi, (d) => { baris(d.matrix, "C-01")[1] = "held item, x"; });
+  const held = "entry held; repeated by: Bob (23 Dec); downstream: seen by Z-UX (23 Dec)";
+  assert.deepEqual(tertahan(held), []);
+  for (const x of ["entry held", held.replace("Bob", "Second Eye"), held.replace("Z-UX", "Second Eye"), held.replace("Bob (23 Dec)", "Bob"), held.replace("seen by Z-UX (23 Dec)", "walked")])
+    assert.deepEqual(tertahan(x), ["affected-missing C-01"], x);
+  assert.deepEqual(kena(held), ["affected-missing C-01"], "only a held row may say so");
   // a row that is not MATERIAL, or not said to be met, needs none
   assert.deepEqual(apa((d) => { d.nilai = nilaiT([["C-01", "SHOULD"]]); d.sepakat = { nilai: d.nilai }; }).filter((x) => x.startsWith("affected")), []);
   assert.deepEqual(kena("—", (d) => { baris(d.matrix, "C-01")[2] = "FAIL"; baris(d.record, "C-01")[9] = "FAIL"; }), []);

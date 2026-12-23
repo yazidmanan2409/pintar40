@@ -510,14 +510,30 @@ export const bacaDampak = (sel) => {
   const x = POLA_DAMPAK.exec(tanpaCoret(sel ?? "").trim());
   return x && { judul: DAMPAK.map((j, i) => [j, x[i + 1].trim()]), diulang: x[DAMPAK.length + 1].trim(), hilir: x[DAMPAK.length + 2].trim() };
 };
+/** a heading says what was found and how another repeats the search; «not looked at», or a bare word, is no answer */
+function judulSah(isi) {
+  const [, temuan = "", cara = ""] = /^(.*?)\s*found by:(.*)$/.exec(isi) ?? [];
+  const t = temuan.trim().replace(/[.,;:]+$/, "").toLowerCase();
+  if (kosong(temuan) || kosong(cara) || /not looked at/i.test(isi) || ["none", "ok", "n/a", "yes", "done", "not affected"].includes(t)) return false;
+  return !t.startsWith("not affected") || /\bbecause\s+\S/.test(t);
+}
+const bukanPembangun = (sel, dibuat) => { const n = namaDalam(sel); return Boolean(n && dibuat && BERTANGGAL.test(sel) && !n.some((x) => dibuat.includes(x))); };
+/** whether a full «Affected» entry stands: seven headings, another person's repeat of the search, a downstream proof */
+export function dampakSah(sel, pembangun, { tes, adaBerkas, sha }) {
+  const x = bacaDampak(sel), dibuat = namaDalam(pembangun);
+  return Boolean(x && x.judul.every(([, isi]) => judulSah(isi)) && bukanPembangun(x.diulang, dibuat) && adaBukti(x.hilir, tes, adaBerkas, sha));
+}
+/** what a held row shows in public: who searched and who saw, neither its builder, and nothing of what was found */
+function tertahanSah(sel, pembangun) {
+  const [, ulang, lihat] = /^entry held; repeated by: (.+?); downstream: seen by (.+)$/.exec(tanpaCoret(sel ?? "").trim()) ?? [];
+  const dibuat = namaDalam(pembangun);
+  return Boolean(ulang && bukanPembangun(ulang, dibuat) && bukanPembangun(lihat, dibuat));
+}
 /** a MATERIAL row is met only when what it affects is traced, searched again by somebody else, and seen downstream */
 function periksaDampak(baris, derajat, { tes, adaBerkas, sha, tolak }) {
   for (const { id, statuses, teks, pembangun, dampak } of baris) {
     if (!statuses.has("VERIFIED PASS") || derajat.get(id) !== "MATERIAL") continue;
-    // the content of a held entry is kept off this record, and no program here reads it
-    if (tanpaCoret(dampak ?? "").trim() === "entry held" && DITAHAN.test(teks)) continue;
-    const x = bacaDampak(dampak), dibuat = namaDalam(pembangun), ulang = x && namaDalam(x.diulang);
-    if (!x || x.judul.some(([, isi]) => kosong(isi)) || !dibuat || !ulang || !BERTANGGAL.test(x.diulang) || ulang.some((n) => dibuat.includes(n)) || !adaBukti(x.hilir, tes, adaBerkas, sha))
+    if (!(DITAHAN.test(teks) ? tertahanSah(dampak, pembangun) : dampakSah(dampak, pembangun, { tes, adaBerkas, sha })))
       tolak("affected-missing", id, "a MATERIAL row said to be met with no full «Affected» entry searched again by another person");
   }
 }

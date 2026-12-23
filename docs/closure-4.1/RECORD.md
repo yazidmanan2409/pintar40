@@ -6,7 +6,7 @@
 
 **Built** (the Chief Architect, 23 Dec): a row whose only test reads the source says «source read only» in its evidence cell, so that the walk is not forgotten.
 
-**Affected** (the owner, 23 Dec, for every material correction): a row graded MATERIAL is not VERIFIED PASS until this cell reads «shared rules: …; dependencies: …; roles: …; features: …; database functions: …; existing records: …; verification safeguards: …; repeated by: Name (DD Mon), not its builder; downstream: a test or capture». «not looked at» may stand under a heading, and the list prints it. A held row reads «entry held»; its content is kept in the private file.
+**Affected** (the owner, 23 Dec, for every material correction): a row graded MATERIAL is not VERIFIED PASS until this cell reads «shared rules: …; dependencies: …; roles: …; features: …; database functions: …; existing records: …; verification safeguards: …; repeated by: Name (DD Mon), not its builder; downstream: a test or capture». Each heading says what was found and then `found by:` with a search another can repeat; `not affected` says `because`. A heading reading `not looked at` may stand, printed, only on a row not yet met. A held row reads `entry held; repeated by: Name (DD Mon); downstream: seen by Name (DD Mon)`, neither its builder; its full entry is in the private file.
 
 ## A. Requirements reconciliation (lead: Pete; independent review: Bob and Sharon)
 

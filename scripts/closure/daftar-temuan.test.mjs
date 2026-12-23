@@ -84,7 +84,7 @@ test("planted: a grade for no row, two grades for one, or a word that is not a g
   assert.deepEqual(salah((d) => { d.nilai = nilai([["C-01", "serious"]]); }), ["grade-unread C-01"]);
 });
 test("a private entry fills its held row in the same total, and one without a row is refused", () => {
-  const isi = (id) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], [[id, "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"]]);
+  const isi = (id) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence", "Affected"], [[id, "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately", "—"]]);
   const h = dunia((d) => { d.pribadi = isi("C-02"); });
   assert.deepEqual(h.refusals, []);
   assert.match(h.teks, /private words/);
@@ -125,13 +125,13 @@ test("severity comes from the grades file only, never from a word in a row", () 
 });
 
 test("with --private: a held row without its entry, a short row and a file of headings only are refused", () => {
-  const isi = (rows) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], rows);
-  const penuh = ["C-02", "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"];
+  const isi = (rows) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence", "Affected"], rows);
+  const penuh = ["C-02", "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately", "—"];
   const kena = (p) => salah((d) => { d.pribadi = p; });
   assert.deepEqual(kena(isi([penuh])), []);
   assert.ok(kena(isi([])).includes("private-empty private"));
-  assert.ok(kena(isi([["C-01", "x", "FAIL", "", "", ""]])).includes("private-missing C-02"));
-  assert.ok(kena(isi([penuh, penuh.slice(0, 5)])).includes("private-row C-02"));
+  assert.ok(kena(isi([["C-01", "x", "FAIL", "", "", "", ""]])).includes("private-missing C-02"));
+  assert.ok(kena(isi([penuh, penuh.slice(0, 6)])).includes("private-row C-02"));
   assert.deepEqual(salah(), []);
 });
 test("the list says at its top what was made lighter, by whom and why", () => {
@@ -159,4 +159,14 @@ test("«held» is one test for both programs: every wording, a database row too,
     const h = dunia((d) => { d.lain.push(["DB-1-B", k, "FAIL"]); d.dahulu.push("DB-1-B"); });
     assert.match(h.teks, /held rows without a private entry: [^\n]*DB-1-B/, k);
   }
+});
+test("with --private, a held row said to be met needs its full private «Affected»", () => {
+  const penuh = ["shared rules", "dependencies", "roles", "features", "database functions", "existing records", "verification safeguards"].map((j) => `${j}: one found by: grep a`).join("; ") + "; repeated by: Bob (23 Dec); downstream: test `X`";
+  const kena = (isi) => dunia((d) => {
+    d.lain.push(["TP-09", "held item, x", "VERIFIED PASS"]); d.dahulu.push("TP-09");
+    d.rekam = tabel(["Reference", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by"], [["TP-09", "test `X`", "abc1234", "Bob (23 Dec)", "VERIFIED PASS", "Pete"]]);
+    d.pribadi = tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence", "Affected"], [["C-02", "p", "FAIL", "", "", "", ""], ["TP-09", "p", "VERIFIED PASS", "", "", "", isi]]);
+  }).refusals.filter((r) => r.kind === "private-affected").map((r) => r.id);
+  assert.deepEqual(kena(penuh), []);
+  for (const x of ["", "entry held", penuh.replace("roles: one found by: grep a", "roles: not looked at"), penuh.replace("Bob (23 Dec)", "Pete (23 Dec)")]) assert.deepEqual(kena(x), ["TP-09"], x);
 });
