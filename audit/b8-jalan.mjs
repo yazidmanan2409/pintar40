@@ -843,6 +843,7 @@ const adaSoal2 = (t) => /(^| )2:/.test(t);
 const dihitung = (q, email, n) => sql(`select coalesce((select fr.value->>'pilihan' from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id,
   lateral public.session_final_responses(s.id) fr join public.presented_items x on x.id = fr.presented_item_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)} and x.position = ${n}), '')`);
 const tertahan = (page) => page.evaluate(() => Object.keys(window.localStorage).filter((k) => k.startsWith("pintar.outbox.")).length);
+const tunggu = async (fn) => { for (let k = 0; k < 40 && !(await fn()); k += 1) await new Promise((r) => setTimeout(r, 250)); return fn(); };
 const adaSoal = (page) => page.locator("h2.pin-stem").first().waitFor({ state: "visible", timeout: SLOW });
 const opsi = (page, i) => page.locator("ul.pin-opsi button.pin-op").nth(i);
 const terpilih = async (page) => {
@@ -1046,7 +1047,6 @@ const petaAwal = (siapa) => {
 const terhitung = (q, email) => sql(`select coalesce(string_agg(x.position || ':' || (fr.value->>'pilihan'), ' ' order by x.position), '') from public.assessment_sessions s
   join public.accounts a on a.person_id = s.person_id join auth.users u on u.id = a.auth_user_id, lateral public.session_final_responses(s.id) fr
   join public.presented_items x on x.id = fr.presented_item_id where s.assessment_assignment_id = ${lit(q)} and u.email = ${lit(email)}`);
-const tunggu = async (fn) => { for (let k = 0; k < 40 && !(await fn()); k += 1) await new Promise((r) => setTimeout(r, 250)); return fn(); };
 
 for (const [jenis, ketuk] of [["cepat", false], ["peta", true]]) {
   // Run as a whole, J6.4 above finishes MURID's Pemetaan Awal, and the seed holds one for that class: the mapping variants
