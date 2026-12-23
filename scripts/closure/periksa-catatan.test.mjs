@@ -26,6 +26,7 @@ function dunia(ubah = () => {}) {
     a03: [["1 Dec", "100", "an approval", "C-01"], ["2 Dec", "200", "pace", "how the work is run"]],
     tes: ["X1-T01"],
     berkas: ["audit/c01/record.md", "audit/sheet/record.md"],
+    disposisi: [["C-01", "exception accepted (owner, 22 Dec) «accepted»"]],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
     garis: [["L-1", "held", "a test"], ["L-2", "held", "a test"], ["L-3", "held", "a test"], ["P-151-1", "held", "a test"]],
   };
@@ -40,6 +41,7 @@ function dunia(ubah = () => {}) {
     berkas: d.berkas,
     adaBerkas: (p) => d.berkas.includes(p),
     ledger: d.temuan.join("\n"),
+    disposisi: d.disposisi ? tabel(["Id", "Disposition"], d.disposisi) : "",
     garis: d.garis ? tabel(["Finding", "Where it stands", "What holds it, or the decision"], d.garis) : "",
   };
 }
@@ -122,7 +124,7 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger, "rulings.md": w?.rulings, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), "seen"); }
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
@@ -347,4 +349,31 @@ test("planted: a row marked for correction and left off a list that claims every
   const w = dunia();
   const m = `${w.matrix}\n\n| Id | What a person misses today | Status |\n|---|---|---|\n| C-03 | a fault with no mark in its words | FAIL |`;
   assert.deepEqual(periksa({ ...w, matrix: m, unit: "every-marked-row\nC-01\n", sha: SHA, reuse: () => false }).unit.refusals.map((r) => `${r.kind} ${r.id}`), ["unit-missing C-03"]);
+});
+
+// every identified issue has one disposition, and «after 4.1» or an exception only with the owner's words
+const isu = (sel, status = "FAIL") => periksa({ ...dunia((d) => { baris(d.matrix, "C-01")[2] = status; d.disposisi = sel.map((x) => ["C-01", x]); }), sha: SHA, reuse: () => false })
+  .refusals.filter((r) => r.kind.startsWith("disposition")).map((r) => `${r.kind} ${r.id}`);
+test("control: each of the eight dispositions is accepted", () => {
+  for (const x of ["correct in 4.1 (Second Eye, package 2)", "proof owed in 4.1 (Z-UX)", "owner’s decision awaited", "before the first real school", "before AI is switched on",
+    "after 4.1 (owner, 22 Dec) «defer it»", "exception accepted (owner, 22 Dec) «accepted»", "no fault found (Z-UX, walk of 22 Dec)", "~~owner’s decision awaited~~ proof owed in 4.1 (Sharon)"])
+    assert.deepEqual(isu([x]), [], x);
+});
+test("planted: an issue with no disposition, or with two", () => {
+  assert.deepEqual(isu([]), ["disposition-none C-01"]);
+  assert.deepEqual(isu(["—"]), ["disposition-none C-01"]);
+  assert.deepEqual(isu(["before the first real school", "before AI is switched on"]), ["disposition-two C-01"]);
+  for (const x of ["before the first real school · before AI is switched on", "correct in 4.1", "correct in 4.1 (someone, package 1)", "later"])
+    assert.deepEqual(isu([x]), ["disposition-unread C-01"], x);
+});
+test("planted: «after 4.1» or an exception without the owner’s words", () => {
+  for (const x of ["after 4.1", "after 4.1 (owner, 22 Dec)", "after 4.1 (Bob, 22 Dec) «later»", "exception accepted (owner) «yes»", "exception accepted (owner, 22 Dec) ~~«yes»~~"])
+    assert.deepEqual(isu([x]), ["disposition-no-owner C-01"], x);
+});
+test("planted: the rows that need one: every row of a corrections table, design findings, faults and exceptions", () => {
+  const w = dunia();
+  const m = `${w.matrix}\n\n| Id | What a person misses today | Status |\n|---|---|---|\n| C-03 | x | UNVERIFIED |\n\n| Id | Breach | Status |\n|---|---|---|\n| DC-04 | y | UNVERIFIED |\n| TP-01 | z | FAIL |\n| TP-02 | a requirement | UNVERIFIED |`;
+  const r = periksa({ ...w, matrix: m, sha: SHA, reuse: () => false }).refusals.filter((x) => x.kind.startsWith("disposition")).map((x) => x.id);
+  assert.deepEqual(r, ["C-03", "DC-04", "TP-01"]);
+  assert.ok(periksa({ ...w, disposisi: "", sha: SHA, reuse: () => false }).refusals.some((x) => x.kind === "disposition-table"), "no table at all");
 });

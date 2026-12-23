@@ -9,6 +9,10 @@
  *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--ledger <file>] [--all]
  *   exit 0 complete · 1 refused · 2 could not read
  *
+ * DISPOSITIONS.md gives every identified issue (every row under «What a person misses today», every DC row, every row
+ * that says FAIL or EXCEPTION ACCEPTED) exactly one of eight dispositions; «after 4.1» and an exception carry the owner's
+ * words. The run prints how many stand under each, so the owner's list is drawn from the record.
+ *
  * ONE UNIT IS REPORTED ONLY THROUGH ITS OWN RUN:  ... --unit <list> [--manifest <candidate's>] [--captures <candidate>]
  * The list has one id on a line («#» starts a comment). The run refuses a listed id whose record line has no named proof,
  * no «Independent reviewer» the record knows who is not among its «Built by», or nothing under «Not looked at», and it
@@ -114,6 +118,7 @@ function tabel(teks) {
 /** what kind of table a heading opens in this file, or null when the checker does not know it */
 function jenisTabel(berkas, head) {
   const ada = (...n) => n.every((x) => head.includes(x));
+  if (berkas === "DISPOSITIONS.md") return head.join(" | ") === "Id | Disposition" ? "disposisi" : null;
   if (berkas === "RECORD.md") return head[0] === "Reference" && ada("Evidence", "Candidate SHA", "Independent reviewer", "Disposition") ? "rekam" : null;
   if (berkas === "MATRIX.md") {
     if (head[0] === "Source" && ada("Read in full by", "Date")) return "sumber";
@@ -131,7 +136,7 @@ function sebabBaris(jenis, head, c, baris) {
   if (c.every((x) => /^:?-+:?$/.test(x))) return "a second separator";
   const id = c[0];
   if (jenis === "penjelas") return ID.test(id) ? "a row with an id in an explanation table" : "";
-  if (jenis === "rekam") return ID.test(id) ? "" : "an id it cannot read";
+  if (jenis === "rekam" || jenis === "disposisi") return ID.test(id) ? "" : "an id it cannot read";
   if (jenis === "putusan") return /^\**\d+[a-z]?\**$/.test(id) ? "" : "a ruling number it cannot read";
   if (jenis !== "baris") return kosong(id) ? "its first cell is empty" : "";
   const status = head.map((h, k) => (KOLOM_STATUS.includes(h) ? c[k] : null)).filter((x) => x !== null);
@@ -290,11 +295,45 @@ function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, tolak }) {
   return { ids: new Set(ids).size, belumDilihat };
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit }) {
+const WHO = `(?:${NAMA.join("|")})`, OWNER_WORDS = "\\(owner, \\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\) «[^»]+»";
+/** the eight dispositions; a cell is exactly one of them */
+const DISPOSISI = [
+  ["correct in 4.1", new RegExp(`^correct in 4\\.1 \\(${WHO}, [^()]+\\)$`)],
+  ["proof owed in 4.1", new RegExp(`^proof owed in 4\\.1 \\(${WHO}(?:, [^()]+)?\\)$`)],
+  ["owner’s decision awaited", /^owner[’']s decision awaited$/],
+  ["before the first real school", /^before the first real school$/],
+  ["before AI is switched on", /^before AI is switched on$/],
+  ["after 4.1", new RegExp(`^after 4\\.1 ${OWNER_WORDS}$`)],
+  ["exception accepted", new RegExp(`^exception accepted ${OWNER_WORDS}$`)],
+  ["no fault found", new RegExp(`^no fault found \\(${WHO}, [^()]+\\)$`)],
+];
+
+function periksaDisposisi(tables, { matriks, M, tolak }) {
+  const baris = Map.groupBy(tables.filter((t) => t.jenis === "disposisi").flatMap((t) => t.rows), (r) => r.sel[0]);
+  if (!tables.some((t) => t.jenis === "disposisi")) tolak("disposition-table", "dispositions", "the table of dispositions is missing");
+  const perlu = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((r) => r.sel[0])));
+  for (const [id, m] of M) if (id.startsWith("DC-") || m.statuses.has("FAIL") || m.statuses.has("EXCEPTION ACCEPTED")) perlu.add(id);
+  for (const id of baris.keys()) if (!M.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the matrix");
+  const jumlah = Object.fromEntries([...DISPOSISI.map(([n]) => n), "none that can be read"].map((n) => [n, 0]));
+  for (const id of perlu) {
+    const isi = (baris.get(id) ?? []).map((r) => tanpaCoret(r.sel[1] ?? "").trim()).filter((x) => x && x !== "—");
+    const jenis = isi.length === 1 ? DISPOSISI.find(([, re]) => re.test(isi[0]))?.[0] : undefined;
+    jumlah[jenis ?? "none that can be read"]++;
+    if (jenis) continue;
+    if (!isi.length) tolak("disposition-none", id, "an identified issue has no disposition");
+    else if (isi.length > 1) tolak("disposition-two", id, "an identified issue has two dispositions");
+    else if (/^(after 4\.1|exception accepted)\b/.test(isi[0])) tolak("disposition-no-owner", id, "«after 4.1» or an exception without the owner’s dated words");
+    else tolak("disposition-unread", id, "a disposition that is not one of the eight, or lacks who or what it needs");
+  }
+  return { issues: perlu.size, jumlah };
+}
+
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
   const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
+  const daftarDisposisi = baca("DISPOSITIONS.md", disposisi ?? "", tolak, lines);
   if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
   const S = kumpul(lembar), M = kumpul(matriks);
   const R = new Map();
@@ -397,6 +436,8 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   // such a line leads nowhere the checker can follow, so each is named for a person to read
   const tertutup = (r) => tanpaCoret(r.sel.at(-1) ?? "").trim().startsWith(TERTUTUP);
   const dibacaOrang = [...(t4?.rows ?? []).filter(tertutup).map((r) => `ruling ${r.sel[0].replace(/\*/g, "")}`), ...(t3?.rows ?? []).filter(tertutup).map((r) => `approval ${r.sel[0]}, ${r.sel[1]}`)];
+  const dispositions = periksaDisposisi(daftarDisposisi, { matriks, M, tolak });
+
   // the unit's own report: its rows, and only those faults of reading that would let a row go unread
   let laporan = null;
   if (unit !== undefined) {
@@ -404,7 +445,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const hasil = periksaUnit(unit, { matriks, S, M, R, tes, adaBerkas, tolak: (kind, id, why) => milik.push({ kind, id, why }) });
     laporan = { ...hasil, refusals: milik };
   }
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan };
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -427,7 +468,7 @@ function utama(argv) {
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
     const f = (n) => readFileSync(join(dir, n), "utf8");
-    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
+    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
     tes = new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id));
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const akar = arg("--captures", ".");
@@ -437,7 +478,7 @@ function utama(argv) {
   if (argv.includes("--unit")) {
     try { daftar = readFileSync(berkasUnit, "utf8"); } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   }
-  const { refusals, counts, ukuran, garis, dibacaOrang, unit } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha), unit: daftar });
+  const { refusals, counts, ukuran, garis, dibacaOrang, unit, dispositions } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha), unit: daftar });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   if (unit) {
@@ -454,6 +495,7 @@ function utama(argv) {
   const nama = { A: "Requirements reconciliation", B: "Educational correctness", C: "Assessment continuity", D: "Security and privacy", E: "Human journeys", F: "Design Grammar", G: "Test integrity", H: "Engineering infrastructure", I: "Environment and release state", J: "Knowledge base", K: "Retrospective", L: "Acceptance and handover", matrix: "Matrix requirement rows" };
   for (const [p, c] of Object.entries(counts)) console.log(`| ${nama[p]} | ${kolom.map((k) => c[k]).join(" | ")} |`);
 
+  console.log(`\nIDENTIFIED ISSUES: ${dispositions.issues} · ${Object.entries(dispositions.jumlah).map(([n, x]) => `${n} ${x}`).join(" · ")}`);
   console.log(`\nTABLE LINES: ${garis.dilihat} seen ${garis.dilihat === garis.dibaca + garis.dikenali ? "=" : "≠"} ${garis.dibaca} rows read + ${garis.dikenali} lines recognised`);
   console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests; lines that say only «Status is held in the restricted repository»; what a quoted decision says (a refusal or a proposal quoted beside a date passes).");
   console.log(`  those lines: ${dibacaOrang.join("; ") || "none"}`);
