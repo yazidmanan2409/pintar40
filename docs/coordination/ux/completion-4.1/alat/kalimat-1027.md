@@ -61,8 +61,8 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `pengerjaan.pilih_dulu_banyak` | `app/belajar/_components/ItemPlayer.tsx:850` | NO CLAIM |
 | `sync.waktu_ditambah` | `app/belajar/_components/ItemPlayer.tsx:892` | READS RIGHT, RULE NOT OPENED |
 | `pengerjaan.galat.recovery_not_authorised` | `app/belajar/_components/LanjutkanDiSini.tsx:110` | IMPRECISE: «guru» for a professional-learning participant too (row 6 family) |
-| `auth.card_putus` | `app/belajar/_components/LanjutkanDiSini.tsx:114` | READS RIGHT, RULE NOT OPENED |
-| `lesson.media.tidak_ada` | `app/belajar/_components/LessonPlayer.tsx:215` | READS RIGHT, RULE NOT OPENED |
+| `auth.card_putus` | `app/belajar/_components/LanjutkanDiSini.tsx:114` | TRUE (rule opened 23 Dec, 05Z) |
+| `lesson.media.tidak_ada` | `app/belajar/_components/LessonPlayer.tsx:215` | TRUE (rule opened 23 Dec, 05Z) |
 | `pengerjaan.dilepas_henti` | `app/belajar/_components/PermukaanAsesmen.tsx:237` | TRUE |
 | `pengerjaan.dilepas_henti_tanpa` | `app/belajar/_components/PermukaanAsesmen.tsx:238` | READS RIGHT, RULE NOT OPENED |
 | `pembelajaran.milik` | `app/belajar/page.tsx:335` | READS RIGHT, RULE NOT OPENED |
@@ -966,9 +966,9 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `koleksi.menampilkan` | `components/koleksi/Koleksi.tsx:101` | READS RIGHT, RULE NOT OPENED |
 | `koleksi.cari.cocok` | `components/koleksi/Koleksi.tsx:198` | READS RIGHT, RULE NOT OPENED |
 | `kisi.tes.label` | `components/laporan/KisiTopik.tsx:77` | NO CLAIM |
-| `kisi.topik.belum_ditentukan_dasar` | `components/laporan/KisiTopik.tsx:95` | READS RIGHT, RULE NOT OPENED |
-| `laporan.kisi.pola` | `components/laporan/KisiTopik.tsx:125` | READS RIGHT, RULE NOT OPENED |
-| `laporan.komposisi.topik_terendah` | `components/laporan/KomposisiKelas.tsx:223` | READS RIGHT, RULE NOT OPENED |
+| `kisi.topik.belum_ditentukan_dasar` | `components/laporan/KisiTopik.tsx:95` | TRUE (rule opened 23 Dec, 05Z) |
+| `laporan.kisi.pola` | `components/laporan/KisiTopik.tsx:125` | TRUE (rule opened 23 Dec, 05Z) |
+| `laporan.komposisi.topik_terendah` | `components/laporan/KomposisiKelas.tsx:223` | IMPRECISE: «lowest» is taken over the shown topics only, when others are withheld |
 | `laporan.komposisi.pita_ringkas` | `components/laporan/KomposisiKelas.tsx:229` | READS RIGHT, RULE NOT OPENED |
 | `laporan.komposisi.tertahan_sub` | `components/laporan/KomposisiKelas.tsx:283` | HELD: register C-18 |
 | `laporan.bab.beberapa_tes` | `components/laporan/KomposisiKelas.tsx:323` | READS RIGHT, RULE NOT OPENED |
@@ -1090,3 +1090,6 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `tindakan.ulangi` | drawn nowhere found | NOT DRAWN |
 | `tindakan.fokus` | drawn nowhere found | NOT DRAWN |
 | `tindakan.fokus_pita` | drawn nowhere found | NOT DRAWN |
+
+
+**23 Dec 05Z, rules opened in the drawing component** (main 7ced3343c, reading only): TRUE 4, IMPRECISE 1, moved out of READS RIGHT. Where an earlier total above differs, this line corrects it.

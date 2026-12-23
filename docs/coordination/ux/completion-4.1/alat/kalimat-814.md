@@ -25,7 +25,7 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | Key | Drawn at | Verdict |
 |---|---|---|
 | `map.kosong` | `app/belajar/[tugas]/peta/page.tsx:82` | TRUE: the page needs the assignment to be listed, and every lesson of a listed assignment can be opened (`learner_lessons`) |
-| `lesson.example.done` | `app/belajar/_components/LessonPlayer.tsx:168` | READS RIGHT, RULE NOT OPENED |
+| `lesson.example.done` | `app/belajar/_components/LessonPlayer.tsx:168` | TRUE (rule opened 23 Dec, 05Z) |
 | `umpanbalik.kirim.bukan_milik` | `app/belajar/umpan-balik/[siklus]/page.tsx:62` | READS RIGHT, RULE NOT OPENED |
 | `lesson.saved` | `app/belajar/[tugas]/pelajaran/[pelajaran]/page.tsx:104` | READS RIGHT, RULE NOT OPENED: drawn only while the server holds the page on screen |
 | `pembelajaran.kosong` | `app/belajar/page.tsx:422` | READS RIGHT, RULE NOT OPENED |
@@ -747,11 +747,11 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | `pimpinan.kelas.arti` | `app/pimpinan/page.tsx:273` | READS RIGHT, RULE NOT OPENED |
 | `metrik.kenaikan_institusi.arti` | `components/pimpinan/AngkaTerkelola.tsx:52 (meaning_key)` | READS RIGHT, RULE NOT OPENED |
 | `galat.promo_undecided` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
-| `kisi.tes.banyak_alasan` | `components/laporan/KisiTopik.tsx:243` | READS RIGHT, RULE NOT OPENED |
+| `kisi.tes.banyak_alasan` | `components/laporan/KisiTopik.tsx:243` | TRUE (rule opened 23 Dec, 05Z) |
 | `email.aman.terkunci.bukan_anda` | `components/email/keamanan.ts:23` (built name) | READS RIGHT, RULE NOT OPENED |
 | `galat.enrol_date_invalid` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `laporan.kosong` | `app/dekan/ringkasan/page.tsx:120` | READS RIGHT, RULE NOT OPENED |
-| `laporan.kisi.arti` | `components/laporan/KisiTopik.tsx:104` | READS RIGHT, RULE NOT OPENED |
+| `laporan.kisi.arti` | `components/laporan/KisiTopik.tsx:104` | TRUE (rule opened 23 Dec, 05Z) |
 | `galat.transfer_period_missing` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `laporan.muncul.awal_akhir` | `components/bukti/muncul.ts:58` (built name) | READS RIGHT, RULE NOT OPENED |
 | `laporan.metrik.belum_ada_bukti` | `app/konfigurasi/page.tsx:181` (built name) | READS RIGHT, RULE NOT OPENED |
@@ -768,7 +768,7 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | `entry.kosong` | `app/page.tsx:134` | READS RIGHT, RULE NOT OPENED |
 | `lapor.kode.report_input_invalid` | `lib/lapor-masalah-kontrak.ts:36` (built name) | READS RIGHT, RULE NOT OPENED |
 | `galat.role_scope_required` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
-| `kisi.tes.banyak_sr` | `components/laporan/KisiTopik.tsx:72` | READS RIGHT, RULE NOT OPENED |
+| `kisi.tes.banyak_sr` | `components/laporan/KisiTopik.tsx:72` | TRUE (rule opened 23 Dec, 05Z) |
 | `tanggal.belum` | `components/bentuk/TanggalDenganGema.tsx:90` | READS RIGHT, RULE NOT OPENED |
 | `email.aman.terkunci.isi_admin` | `components/email/keamanan.ts:23` (built name) | READS RIGHT, RULE NOT OPENED |
 | `laporan.komposisi.awal_akhir_tidak` | `components/laporan/KomposisiKelas.tsx:464` | READS RIGHT, RULE NOT OPENED |
@@ -794,10 +794,10 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | `menunggu.kosong` | `components/menunggu/MenungguAnda.tsx:44` | READS RIGHT, RULE NOT OPENED |
 | `laporan.tak_ada_angka` | `app/dekan/ringkasan/page.tsx:128` | READS RIGHT, RULE NOT OPENED |
 | `koleksi.kosong.judul` | `app/studio/bank/page.tsx:178` | READS RIGHT, RULE NOT OPENED |
-| `laporan.kisi.tanpa_pola` | `components/laporan/KisiTopik.tsx:125` | READS RIGHT, RULE NOT OPENED |
+| `laporan.kisi.tanpa_pola` | `components/laporan/KisiTopik.tsx:125` | IMPRECISE: a topic measured in only one class is left out of the count, so it can be below that class's target while this says none |
 | `laporan.metrik.tidak_berlaku` | `app/konfigurasi/page.tsx:181` (built name) | READS RIGHT, RULE NOT OPENED |
-| `laporan.kisi.arti_tanpa_target` | `components/laporan/KisiTopik.tsx:104` | READS RIGHT, RULE NOT OPENED |
-| `laporan.kisi.arti_sebagian` | `components/laporan/KisiTopik.tsx:104` | READS RIGHT, RULE NOT OPENED |
+| `laporan.kisi.arti_tanpa_target` | `components/laporan/KisiTopik.tsx:104` | TRUE (rule opened 23 Dec, 05Z) |
+| `laporan.kisi.arti_sebagian` | `components/laporan/KisiTopik.tsx:104` | TRUE (rule opened 23 Dec, 05Z) |
 | `galat.findings_acknowledged` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `umpanbalik.tutup.tertutup` | `lib/umpanbalik-kontrak.ts:386` | READS RIGHT, RULE NOT OPENED |
 | `laporan.komposisi.keliru_tertahan` | `app/mengajar/[kelas]/bukti/page.tsx:106` | HELD: register C-73, D-11 |
@@ -805,9 +805,9 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | `laporan.komposisi.titik_arti` | `components/laporan/KomposisiKelas.tsx:405` | READS RIGHT, RULE NOT OPENED |
 | `pimpinan.kelas.kosong` | `app/pimpinan/page.tsx:275` | READS RIGHT, RULE NOT OPENED |
 | `tur.pg.1.isi` | `lib/tur.ts:128` | READS RIGHT, RULE NOT OPENED |
-| `laporan.komposisi.topik_tertahan_semua` | `components/laporan/KomposisiKelas.tsx:201` | READS RIGHT, RULE NOT OPENED |
+| `laporan.komposisi.topik_tertahan_semua` | `components/laporan/KomposisiKelas.tsx:201` | TRUE (rule opened 23 Dec, 05Z) |
 | `laporan.komposisi.penguatan_nihil` | `components/laporan/KomposisiKelas.tsx:530` | READS RIGHT, RULE NOT OPENED |
-| `laporan.kisi.pola_banyak` | `components/laporan/KisiTopik.tsx:124` | READS RIGHT, RULE NOT OPENED |
+| `laporan.kisi.pola_banyak` | `components/laporan/KisiTopik.tsx:124` | TRUE (rule opened 23 Dec, 05Z) |
 | `galat.transfer_not_open` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `email.aman.ditangguhkan.bukan_anda` | `components/email/keamanan.ts:23` (built name) | READS RIGHT, RULE NOT OPENED |
 | `galat.place_no_year` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
@@ -847,7 +847,7 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | `sesi.menu.semua` | `components/sesi/MenuAkun.tsx:84` | READS RIGHT, RULE NOT OPENED |
 | `galat.maintenance_active` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `lapor.saya.kosong` | `app/lapor/saya/page.tsx:47` | READS RIGHT, RULE NOT OPENED |
-| `kisi.topik.belum_ditentukan` | `components/laporan/KisiTopik.tsx:95` | READS RIGHT, RULE NOT OPENED |
+| `kisi.topik.belum_ditentukan` | `components/laporan/KisiTopik.tsx:95` | TRUE (rule opened 23 Dec, 05Z) |
 | `galat.action_unchanged` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `pimpinan.batas` | `app/pimpinan/page.tsx:149` | READS RIGHT, RULE NOT OPENED |
 | `laporan.murid_seluruh_sekolah` | `app/konfigurasi/page.tsx:181` (built name) | NOT DRAWN: no code forms this name |
@@ -859,3 +859,6 @@ No row is marked unsettled. The weak spot is the second kind: the line builds th
 | `pimpinan.rincian.alasan.ENROLLMENT_ENDED` | `app/pimpinan/[simpul]/murid/[orang]/page.tsx:139` (built name) | READS RIGHT, RULE NOT OPENED |
 | `email.aman.ditangguhkan.isi` | `components/email/keamanan.ts:23` (built name) | READS RIGHT, RULE NOT OPENED |
 | `laporan.komposisi.topik_di_bawah_banyak` | `app/konfigurasi/page.tsx:181` (built name) | READS RIGHT, RULE NOT OPENED |
+
+
+**23 Dec 05Z, rules opened in the drawing component** (main 7ced3343c, reading only): TRUE 9, IMPRECISE 1, moved out of READS RIGHT. Where an earlier total above differs, this line corrects it.
