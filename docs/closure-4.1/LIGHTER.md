@@ -8,3 +8,6 @@ The Chief Architect agreed rows and statuses at `50cf0e344`; nothing had been ma
 
 | Id | From | To | Who decided | Date | Why |
 |---|---|---|---|---|---|
+| TP-41 | proof owed in 4.1 | before AI is switched on | owner | 22 Dec | the Chief Architect’s question 11 (the list it names), answered by approval: «Approve all 14 recommendations subject to the following conditions.» |
+| TP-42 | proof owed in 4.1 | before AI is switched on | owner | 22 Dec | the Chief Architect’s question 11 (the list it names), answered by approval: «Approve all 14 recommendations subject to the following conditions.» |
+| D-05 | owner’s decision awaited | before the first real school | owner | 22 Dec | the Chief Architect’s question 12 (the list it names), answered by approval: «Approve all 14 recommendations subject to the following conditions.» |

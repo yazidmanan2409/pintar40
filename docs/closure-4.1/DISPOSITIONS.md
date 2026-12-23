@@ -1,6 +1,6 @@
 # PINTAR 4.1 · one disposition for every identified issue
 
-Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof owed in 4.1 (who) · owner’s decision awaited · before the first real school · before AI is switched on · after 4.1 (owner, date) «words» · exception accepted (owner, date) «words» · no fault found (who, how). A dash means not yet named: the checker refuses it.
+Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof owed in 4.1 (who) · owner’s decision awaited · before the first real school · before AI is switched on · after 4.1 (owner, date) and the words · exception accepted (owner, date) and the words · no fault found (who, how). A dash means not yet named: the checker refuses it.
 
 | Id | Disposition |
 |---|---|
@@ -367,4 +367,10 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-126 | owner’s decision awaited |
 | C-127 | owner’s decision awaited |
 | C-128 | owner’s decision awaited |
-| C-129 | after 4.1 (owner, 22 Dec) «keep S4 closed to non-material items» |
+| C-129 | after 4.1 (owner, 22 Dec) «Continue as planned, keep S4 closed to non-material items» |
+| S2b-02 | proof owed in 4.1 (Bob) |
+| D2-02 | proof owed in 4.1 (Bob) |
+| OD-01 | proof owed in 4.1 (Bob) |
+| SR-01 | proof owed in 4.1 (Bob) |
+| SR-30 | proof owed in 4.1 (Bob) |
+| SR-37 | proof owed in 4.1 (Bob) |
