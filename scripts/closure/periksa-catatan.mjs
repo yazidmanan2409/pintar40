@@ -213,11 +213,17 @@ export function baca(berkas, teks, tolak, garis) {
 const KUTIPAN = /\bowner\b[^«»]{0,60}\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b[^«»]{0,80}«[^»]+»/i;
 
 /** id → { statuses, text } over every row table that carries that id */
-export function kumpul(tables) {
+export function kumpul(tables, tolak) {
   const ids = new Map();
   for (const t of tables) if (t.jenis === "baris") for (const r of t.rows) {
     const id = r.sel[0];
-    const x = ids.get(id) ?? { statuses: new Set(), teks: "" };
+    const x = ids.get(id) ?? { statuses: new Set(), teks: "", sel: new Map() };
+    t.head.forEach((h, k) => {
+      if (k === 0 || KOLOM_STATUS.includes(h)) return;
+      const isi = tanpaCoret(r.sel[k] ?? "").trim();
+      if (x.sel.has(h) && x.sel.get(h) !== isi) tolak?.("two-rows", id, `two rows with one id say different things under «${h}»`);
+      x.sel.set(h, isi);
+    });
     t.head.forEach((h, k) => { if (KOLOM_STATUS.includes(h)) statusDalam(r.sel[k] ?? "").forEach((s) => x.statuses.add(s)); });
     x.teks += r.teks;
     ids.set(id, x);
@@ -430,7 +436,17 @@ const TUTUP = ["VERIFIED PASS", "EXCEPTION ACCEPTED", "NOT APPLICABLE"];
 export const dibawaOleh = (matriks) => new Set(matriks.filter((t) => t.head?.includes("Covered by")).flatMap((t) => t.rows.filter((r) => !kosong(r.sel[t.head.indexOf("Covered by")])).map((r) => r.sel[0])));
 
 /** no status closes a row without its basis; `baris` is { id, statuses, teks (live), pembangun, pembaca } */
-export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak, ralat = () => false }) {
+/** «not a breach» of a rule’s meaning, closed by two readers: the rule quoted at its line, two names with their reasons */
+const BUKAN_LANGGAR = new RegExp(["not a breach \\(rule\\): «([^»]+)» `([^`]+?):(\\d+)`", "read: ([^();]+) \\(\\d{1,2} [A-Z][a-z]{2}\\), because ([^;|]+)", "second: ([^();]+) \\(\\d{1,2} [A-Z][a-z]{2}\\), because ([^;|]+)", "not looked at: ([^;|]+)"].join("; "));
+function duaPembaca(teks, { pembangun, berat, dokumen }) {
+  const [, ucapan, berkas, n, satu, sebab1, dua, sebab2, belum] = BUKAN_LANGGAR.exec(tanpaCoret(teks)) ?? [];
+  if (!ucapan || !dokumen?.(berkas)?.split("\n")[Number(n) - 1]?.includes(ucapan)) return false;
+  const a = namaDalam(satu), b = namaDalam(dua), dibuat = namaDalam(pembangun);
+  if (!a || !b || !dibuat || a.some((x) => b.includes(x)) || [...a, ...b].some((x) => dibuat.includes(x))) return false;
+  if (berat === "MATERIAL" && !b.includes("Sharon")) return false;
+  return [sebab1, sebab2, belum].every((x) => !kosong(x)) && !/^\s*(agreed|agrees|same)\b/i.test(sebab2);
+}
+export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak, ralat = () => false, dokumen, derajat = new Map() }) {
   for (const { id, statuses, teks, pembangun, pembaca } of baris) {
     if (!TUTUP.some((w) => statuses.has(w))) continue;
     if (statuses.has("VERIFIED PASS")) {
@@ -439,7 +455,8 @@ export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak, ralat 
         tolak("met-no-reader", id, "a row says met with no dated reader who did not build it");
     }
     if (statuses.has("EXCEPTION ACCEPTED") && !KUTIPAN.test(teks) && !new RegExp(DOKUMEN.source).test(teks)) tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
-    if (statuses.has("NOT APPLICABLE") && !ralat(id) && !dibawa.has(id) && !KUTIPAN.test(teks) && !new RegExp(DOKUMEN.source).test(teks) && !adaBukti(teks, tes, adaBerkas, sha))
+    if (statuses.has("NOT APPLICABLE") && !ralat(id) && !dibawa.has(id) && !KUTIPAN.test(teks) && !new RegExp(DOKUMEN.source).test(teks) && !adaBukti(teks, tes, adaBerkas, sha)
+      && !duaPembaca(teks, { pembangun, berat: derajat.get(id), dokumen }))
       tolak("closed-no-basis", id, "«not applicable» with no proof, no owner’s words and no row that carries it");
   }
 }
@@ -676,6 +693,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   periksaNilai(nilai, asli, tolak);
   if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
   const S = kumpul(lembar), M = kumpul(matriks);
+  kumpul([...lembar, ...matriks], tolak);
   const R = new Map();
   for (const t of rekaman) {
     const k = (n) => t.head.indexOf(n);
@@ -739,7 +757,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   for (const id of new Set([...S.keys(), ...M.keys()])) {
     const teks = [S.get(id), M.get(id), R.get(id)].map((x) => tanpaCoret(x?.teks ?? "")).join(" ");
     if ([S.get(id), M.get(id)].some((x) => x?.statuses.has("VERIFIED PASS")) && !adaBukti(teks, tes, adaBerkas, sha))
-      tolak("met-no-proof", id, "a row says met and names no test or capture");
+      tolak("met-no-proof", id, "a row says met and names no test or capture (a capture is a PNG; JPG is not accepted as proof)");
   }
 
   const perlu = new Set([...S.keys(), ...M.keys(), ...BUTIR]);
@@ -777,8 +795,8 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const sebab = x.statuses.has("NOT APPLICABLE") && x.statuses.size === 1 ? ralatSah(x.id, disposisiRalat.get(x.id), x.teks, (n) => S.has(n) || M.has(n)) : "a corrected statement is never «met» nor an exception";
     if (sebab) tolak("statement-unread", x.id, sebab);
   }
-  periksaDasar(tertutupBaris, { dibawa: dibawaOleh(matriks), tes, adaBerkas, sha, tolak, ralat });
   const derajat = new Map(baca("GRADES.md", nilai ?? "", () => {}, { dilihat: 0, dibaca: 0, dikenali: 0 }).flatMap((t) => t.rows.map((r) => [r.sel[0], tanpaCoret(r.sel[1] ?? "").trim()])));
+  periksaDasar(tertutupBaris, { dibawa: dibawaOleh(matriks), tes, adaBerkas, sha, tolak, ralat, dokumen, derajat });
   periksaDampak(tertutupBaris, derajat, { tes, adaBerkas, sha, tolak });
   for (const x of tertutupBaris) if (x.statuses.has("VERIFIED PASS"))
     for (const t of tangkapan(x.teks, adaBerkas, sha)) if (!t.sah) tolak("capture-refused", x.id, "a cited capture that is empty, not an image, not there, or of another version");

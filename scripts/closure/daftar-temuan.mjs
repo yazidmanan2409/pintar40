@@ -37,7 +37,7 @@ const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); 
 const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
   ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
 
-export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas, sha, lebihRingan = [] }) {
+export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas, sha, lebihRingan = [], dokumen }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -80,7 +80,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   periksaDaftarId(daftarId, statusId(kumpul(S), kumpul(M), ledger), tolak);
   const rekaman = new Map(R.flatMap((t) => t.rows.map((r) => [r.sel[0], { teks: tanpaCoret(r.teks), pembangun: r.sel[t.head.indexOf("Built by")], pembaca: r.sel[t.head.indexOf("Independent reviewer")] }])));
   periksaDasar([...baris.values()].map((x) => ({ id: x.id, statuses: x.statuses, teks: `${x.teks} ${rekaman.get(x.id)?.teks ?? ""}`, pembangun: rekaman.get(x.id)?.pembangun, pembaca: rekaman.get(x.id)?.pembaca })),
-    { dibawa: dibawaOleh(M), tes, adaBerkas, sha: "", tolak, ralat: (id) => PERNYATAAN.includes(id) || dispo.get(id)?.startsWith("statement corrected") });
+    { dibawa: dibawaOleh(M), tes, adaBerkas, sha: "", tolak, dokumen, derajat: new Map(G.flatMap((t) => t.rows.map((r) => [r.sel[0], isi(r.sel[1])]))), ralat: (id) => PERNYATAAN.includes(id) || dispo.get(id)?.startsWith("statement corrected") });
   for (const [id] of dispo) if (!baris.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the register");
   for (const t of R) for (const r of t.rows) if (!baris.has(r.sel[0])) tolak("record-unknown", r.sel[0], "a record line for no row in the register");
 

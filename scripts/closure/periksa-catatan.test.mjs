@@ -701,3 +701,18 @@ test("planted: a disposition moved down the ladder needs the owner’s ruling, f
   assert.deepEqual(kena(R, A, baris("owner", "«move it»"), []), ["made-lighter C-71"]);
   assert.deepEqual(kena("after 4.1 (owner, 23 Dec) «move it»", "—", []), ["made-lighter C-71"], "a disposition that goes away is the furthest step");
 });
+test("planted: «not a breach» closes on two readers, the rule quoted at its line, and never as met", () => {
+  const sah = "not a breach (rule): «the card’s other kinds later» `docs/x.md:2`; read: Daisy (23 Dec), because the rule speaks of cards only; second: Sharon (23 Dec), because no role gains a thing by it; not looked at: the screen";
+  const kena = (teks, berat = "MATERIAL") => periksa({ ...dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.matrix, "C-01")[2] = "NOT APPLICABLE"; baris(d.record, "C-01")[9] = "NOT APPLICABLE"; baris(d.record, "C-01")[6] = "read"; d.nilai = nilaiT([["C-01", berat]]); d.sepakat = { nilai: "" }; }), sha: SHA, reuse: () => false, dokumen: (f) => (f === "docs/x.md" ? "one\nthe card’s other kinds later\n" : null) })
+    .refusals.filter((r) => r.id === "C-01" && r.kind === "closed-no-basis").length;
+  assert.equal(kena(sah), 0);
+  assert.equal(kena(sah.replace("second: Sharon", "second: Bob"), "SHOULD"), 0);
+  assert.equal(kena(sah.replace("second: Sharon", "second: Bob")), 1, "a MATERIAL row needs Sharon second");
+  for (const x of [sah.replace("second: Sharon", "second: Daisy"), sah.replace("docs/x.md:2", "docs/x.md:1"), sah.replace("because no role gains a thing by it", "because agreed"), sah.replace("; not looked at: the screen", "")])
+    assert.equal(kena(x), 1, x);
+});
+test("planted: two rows with one id say the same thing, or are refused", () => {
+  const kena = (b) => apa((d) => { d.matrix.push(["C-71", "one thing", "FAIL"], ["C-71", b, "FAIL"]); d.disposisi.push(["C-71", "correct in 4.1 (Sharon, x)"]); d.ids = [...semuaId(), "C-71"]; }).filter((x) => x === "two-rows C-71");
+  assert.deepEqual(kena("one thing"), []);
+  assert.deepEqual(kena("another thing"), ["two-rows C-71"]);
+});
