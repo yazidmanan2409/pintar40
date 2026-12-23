@@ -21,10 +21,10 @@ import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DISPOSISI, ID, baca, daftarPerlu, kumpul, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
 
-const KETERANGAN = ["What a person misses today", "Finding", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked"];
+const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
 /** a row that records a held matter in neutral words */
-const DITAHAN = /held item|correction, held|held with the reviewer|proof incomplete; under review|held in the restricted repository|details with the reviewer/i;
+const DITAHAN = /held item|correction, held|held,? with the reviewer|proof incomplete; under review|held in the restricted repository|details with the reviewer/i;
 const KELOMPOK = ["NONE", "correct in 4.1 · INCOMPLETE", "correct in 4.1", "proof owed in 4.1", "owner’s decision awaited", "before the first real school", "before AI is switched on",
   "after 4.1", "after 4.1 · INCOMPLETE", "exception accepted", "exception accepted · INCOMPLETE", "no fault found", "OTHER WORDS"];
 const URUT_STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS", "NO STATUS"];
