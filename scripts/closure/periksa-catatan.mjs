@@ -320,7 +320,8 @@ export function periksaAsal({ matriks, M, S, desain, ledgerTabel, tolak }) {
   for (const id of dc) if (!M.has(id)) tolak("design-missing", id, "a design-check finding has no row in the register");
   for (const t of matriks) if (t.head.includes("Covered by")) for (const r of t.rows) {
     const nama = tanpaCoret(r.sel[t.head.indexOf("Covered by")] ?? "").split(/[,;]/).map((x) => x.trim()).filter((x) => x && x !== "—");
-    if (nama.some((n) => !isu.has(n))) tolak("carried-nowhere", r.sel[0], "covered by a row that is not an identified issue of the register");
+    const ada = (n) => isu.has(n) || ["NOT APPLICABLE", "VERIFIED PASS"].some((w) => M.get(n)?.statuses.has(w));
+    if (nama.some((n) => !ada(n))) tolak("carried-nowhere", r.sel[0], "covered by a row that is neither printed as an issue nor closed");
   }
   for (const r of tabel(tampak(ledgerTabel ?? "")).find((t) => t.head[0] === "Finding")?.rows ?? []) {
     const [id, di, oleh = ""] = r.sel, kata = tanpaCoret(di ?? "").trim();

@@ -19,7 +19,7 @@ const dunia = (ubah = () => {}) => {
     matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
     sheet: tabel(["Id", "Checked", "Status"], d.sheet),
     disposisi: tabel(["Id", "Disposition"], d.disposisi),
-    record: "", desain: d.desain, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
+    record: "", desain: d.desain, ledger: d.ledger, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
   });
 };
 const salah = (ubah) => dunia(ubah).refusals.map((r) => `${r.kind} ${r.id}`);
@@ -31,7 +31,7 @@ test("control: the list adds up, FAIL and material first, and nothing is filled 
   assert.deepEqual([h.total, h.printed, h.leftOut], [5, 3, 2]);
   assert.match(h.teks, /made from `abc1234`/);
   assert.match(h.teks, /NOT GRADED \| NONE \| NONE/);
-  assert.match(h.teks, /\| C-01 \|[^\n]*\| FAIL \| MATERIAL \| correct in 4\.1 \(Second Eye, package 1\) \| `audit\/x\/01\.png` \|/);
+  assert.match(h.teks, /\| C-01 \|[^\n]*\| FAIL \| MATERIAL \(audit table\) \| correct in 4\.1 \(Second Eye, package 1\) \| `audit\/x\/01\.png` \|/);
   assert.ok(h.teks.indexOf("| C-02 |") < h.teks.indexOf("| C-03 |"));
   assert.match(h.teks, /no severity: 1 · no evidence reference: 2 · no disposition: 2/);
   assert.match(h.teks, /held rows without a private entry: C-02/);
@@ -52,6 +52,24 @@ test("planted: a row covered by a row that is not there, and a design finding wi
   assert.deepEqual(h.refusals, []);
   assert.match(h.teks, /left out, carried by another row: 1/);
   assert.deepEqual(salah((d) => { d.desain = "| Id | Finding |\n|---|---|\n| DC-02 | y |"; }), ["design-missing DC-02"]);
+});
+const buku = (rows) => tabel(["Finding", "Where it stands", "What holds it, or the decision"], rows);
+test("every id of the ledger is a row of the register, counted, and left out only by a named rule", () => {
+  const h = dunia((d) => { d.ledger = buku([["L-1", "Held by a test", "`x`"], ["L-2", "Withdrawn", "—"], ["L-3", "Open: not built", "C-01"]]); });
+  assert.deepEqual(h.refusals, []);
+  assert.deepEqual([h.total, h.printed, h.leftOut], [8, 3, 5]);
+  for (const k of ["ledger, held by a test", "ledger, withdrawn", "ledger, carried by another row"]) assert.match(h.teks, new RegExp(`left out, ${k}: 1`), k);
+  assert.deepEqual(salah((d) => { d.ledger = buku([["L-3", "Open: not built", "nothing"]]); }), ["ledger-uncarried L-3"]);
+});
+test("a row may be covered by one that is closed, and a disposition for no row is refused", () => {
+  const h = dunia((d) => { d.lain.push(["TP-09", "done", "NOT APPLICABLE"]); d.tambahan = "\n\n| Id | Finding | Covered by | Status |\n|---|---|---|---|\n| DC-01 | x | TP-09 | NOT APPLICABLE |"; });
+  assert.deepEqual(h.refusals, []);
+  assert.deepEqual(salah((d) => { d.disposisi.push(["C-88", "—"]); }), ["disposition-unknown C-88"]);
+});
+test("a severity written in the row is taken with its source", () => {
+  const h = dunia((d) => { d.matrix[1][1] = "a further correction, held; MATERIAL"; });
+  assert.match(h.teks, /\| C-02 \|[^\n]*\| MATERIAL \(row text\) \|/);
+  assert.match(h.teks, /\| C-01 \|[^\n]*\| MATERIAL \(audit table\) \|/);
 });
 test("a private entry fills its held row in the same total, and one without a row is refused", () => {
   const isi = (id) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], [[id, "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"]]);

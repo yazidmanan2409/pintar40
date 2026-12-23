@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * The consolidated issue list, drawn from the closure register (MATRIX.md and VERIFICATION-SHEET.md, with
+ * The consolidated issue list, drawn from the closure register: every file that holds ids of its own (MATRIX.md,
+ * VERIFICATION-SHEET.md, DESIGN-CHECK.md and LEDGER-TABLE.md), with
  * DISPOSITIONS.md and RECORD.md) through the closure checker's own reader. No sentence in the list is written by hand,
  * and nothing is filled in by guessing: a missing severity reads NOT GRADED, a missing reference or disposition NONE.
  *
@@ -9,7 +10,8 @@
  *
  * It refuses when a row was not understood, when an id has two different statuses, when an id that the register's history
  * held is gone, and when the rows in the register are not the rows printed plus the rows left out by a named rule.
- * Severity is the reviewer's grade only. The evidence reference is the record line's or the row's «Evidence» cell, or
+ * Severity is the word MATERIAL, SHOULD or CONVENIENCE as the audit table or the row itself carries it, with which of
+ * the two it was. The evidence reference is the record line's or the row's «Evidence» cell, or
  * else the paths and test ids the row quotes about what was found; the authority a requirement comes from is not one.
  *
  * HELD MATTERS: --private takes a table «| Id | What | Status | Severity | Disposition | Evidence |» kept outside the
@@ -51,7 +53,8 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
     const sel = (n) => isi(r.sel[t.head.indexOf(n)]);
     for (const n of ["Status", "Disposition", "Owner, 22 Dec (as relayed)"]) if (t.head.includes(n)) statusDalam(r.sel[t.head.indexOf(n)] ?? "").forEach((s) => x.statuses.add(s));
     x.apa ||= KETERANGAN.map(sel).find(Boolean) ?? sel(t.head[1]);
-    x.berat ||= sel("Reviewer’s grade (Sharon)");
+    const nilai = /\b(MATERIAL|SHOULD|CONVENIENCE)\b/.exec(sel("Reviewer’s grade (Sharon)"))?.[1];
+    if (nilai) x.berat = `${nilai} (audit table)`;
     x.bukti ||= sel("Evidence");
     for (const n of TEMUAN) if (t.head.includes(n))
       for (const m of sel(n).matchAll(/`([^`]+)`/g)) if (/\/|\.(ts|tsx|mjs|md|sql|png|css|txt|json)\b|^[A-Z][A-Z0-9]*-[A-Z]?\d+[a-z]?$/.test(m[1])) x.rujuk.add(`\`${m[1]}\``);
@@ -71,6 +74,13 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
   // nothing stays outside the register, and a row carried by another says which
   periksaAsal({ matriks: M, M: kumpul(M), S: kumpul(S), desain, ledgerTabel: ledger, tolak });
   const dibawa = new Set(M.filter((t) => t.head?.includes("Covered by")).flatMap((t) => t.rows.filter((r) => isi(r.sel[t.head.indexOf("Covered by")])).map((r) => r.sel[0])));
+  // the ledger's findings are ids of the register too: one with no row of its own is left out by the rule its standing names
+  const bukuBesar = new Map(), tabelBuku = (ledger ?? "").split("\n").filter((l) => /^\| (L-\d+|P-API-\d+|P-\d+-\d+|T-[A-Z0-9-]+) \|/.test(l));
+  for (const l of tabelBuku) { const c = l.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim()); bukuBesar.set(c[0], isi(c[1])); }
+  const hanyaBuku = [...bukuBesar.keys()].filter((id) => !baris.has(id));
+  for (const [id] of dispo) if (!baris.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the register");
+  for (const t of R) for (const r of t.rows) if (!baris.has(r.sel[0])) tolak("record-unknown", r.sel[0], "a record line for no row in the register");
+
   const isu = daftarPerlu(M, kumpul(M), kumpul(S));
   // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
   for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
@@ -85,7 +95,8 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
       ditinggal.set(aturan, (ditinggal.get(aturan) ?? 0) + 1);
       continue;
     }
-    x.berat ||= TAK_ADA;
+    const ditulis = /\b(MATERIAL|SHOULD|CONVENIENCE)\b/.exec(x.teks)?.[1];
+    x.berat ||= ditulis ? `${ditulis} (row text)` : TAK_ADA;
     x.bukti = x.catatan || x.bukti || [...x.rujuk].join(", ");
     x.disposisi = dispo.get(x.id) ?? "";
     dicetak.push(x);
@@ -108,10 +119,17 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
     }
   }
 
-  const total = baris.size, printed = dicetak.length, leftOut = [...ditinggal.values()].reduce((a, b) => a + b, 0);
+  for (const id of hanyaBuku) {
+    const kata = bukuBesar.get(id);
+    const aturan = /^(Held by|Closed by reading|Withdrawn|No change|A question|Right by reading|Cannot be told)/.test(kata)
+      ? `ledger, ${kata.replace(/ \(.*\)/, "").toLowerCase()}` : "ledger, carried by another row";
+    ditinggal.set(aturan, (ditinggal.get(aturan) ?? 0) + 1);
+  }
+
+  const total = baris.size + hanyaBuku.length, printed = dicetak.length, leftOut = [...ditinggal.values()].reduce((a, b) => a + b, 0);
   if (total !== printed + leftOut) tolak("count", "rows", "the rows in the register are not the rows printed plus the rows left out");
   for (const x of dicetak) x.kelompok = kelompok(x.disposisi);
-  dicetak.sort((a, b) => URUT_STATUS.indexOf(a.status) - URUT_STATUS.indexOf(b.status) || URUT_BERAT.indexOf(a.berat) - URUT_BERAT.indexOf(b.berat));
+  dicetak.sort((a, b) => URUT_STATUS.indexOf(a.status) - URUT_STATUS.indexOf(b.status) || URUT_BERAT.indexOf(a.berat.replace(/ \(.*\)$/, "")) - URUT_BERAT.indexOf(b.berat.replace(/ \(.*\)$/, "")));
   const sel = (s) => s.replace(/(?<!\\)\|/g, "\\|");
   const tanpaEntri = dicetak.filter((x) => x.ditahan && !diisi.includes(x.id)).map((x) => x.id);
   const teks = [

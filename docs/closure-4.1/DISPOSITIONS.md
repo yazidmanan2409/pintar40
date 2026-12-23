@@ -231,3 +231,18 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | P-API-1 | — |
 | T-01 | correct in 4.1 (Second Eye, unit B) |
 | PL-01 | correct in 4.1 (Second Eye, unit B) |
+| C-115 | correct in 4.1 (Second Eye, unit A) |
+| D2-04 | correct in 4.1 (Builder Two, package 3) |
+| S2b-03 | correct in 4.1 (Second Eye, rows) |
+| S2b-21 | correct in 4.1 (Second Eye, rows) |
+| S3a-04 | correct in 4.1 (Second Eye, rows) |
+| SR-05 | correct in 4.1 (builder and work package not in the record) |
+| AC-07 | correct in 4.1 (Builder Two, package 2) |
+| W-05 | proof owed in 4.1 (Daisy, cards, e-mail correction and intake) |
+| W-06 | correct in 4.1 · Builder Two · package not yet named |
+| W-07 | correct in 4.1 (Second Eye, unit B) |
+| W-08 | correct in 4.1 (Builder Two, package 3) |
+| W-03 | — |
+| DY-05 | — |
+| SE-06 | — |
+| PoR-22 | proof owed in 4.1 (Bob, the closure report) |
