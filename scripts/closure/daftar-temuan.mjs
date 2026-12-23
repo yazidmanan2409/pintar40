@@ -109,8 +109,22 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   }
 
   const dicetak = [], ditinggal = new Map(), daftarTinggal = [];
+  // one fault, one place: a row that says it is the same as another is listed under the row that carries it
+  const serupa = new Map();
+  for (const x of baris.values()) {
+    const ke = /the same as [A-Za-z0-9-]+, carried by ([A-Z][A-Za-z0-9]*-[A-Za-z0-9-]+)/i.exec(x.teks)?.[1];
+    if (!ke) continue;
+    const induk = baris.get(ke), buka = (y) => ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED"].some((s) => y.statuses.has(s));
+    if (!induk || induk === x || !isu.has(ke) || (buka(x) && !buka(induk)) || (x.statuses.has("FAIL") && !induk.statuses.has("FAIL"))) tolak("same-open", x.id, "said to be carried by a row that is not listed, or that is closed or lighter than it");
+    else serupa.set(x.id, induk);
+  }
   for (const x of baris.values()) {
     x.status = URUT_STATUS.find((s) => x.statuses.has(s)) ?? "NO STATUS";
+    if (serupa.has(x.id)) {
+      ditinggal.set("the same fault as another row, listed under it", (ditinggal.get("the same fault as another row, listed under it") ?? 0) + 1);
+      daftarTinggal.push([x.id, x.status, `the same fault, listed under ${serupa.get(x.id).id}`]);
+      continue;
+    }
     if (!isu.has(x.id)) {
       const aturan = dibawa.has(x.id) ? "carried by another row" : x.id.startsWith("DB-") ? "database acceptance evidence row" : x.status === "NOT APPLICABLE" ? "not applicable"
         : x.status === "VERIFIED PASS" ? "verified pass, no fault recorded" : `no fault recorded (${x.status})`;
@@ -163,6 +177,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
 
   const total = baris.size + hanyaBuku.length, printed = dicetak.length, leftOut = [...ditinggal.values()].reduce((a, b) => a + b, 0);
   if (total !== printed + leftOut) tolak("count", "rows", "the rows in the register are not the rows printed plus the rows left out");
+  for (const [id, induk] of serupa) induk.apa += ` (also ${id})`;
   for (const x of dicetak) x.kelompok = kelompok(x.disposisi);
   dicetak.sort((a, b) => URUT_STATUS.indexOf(a.status) - URUT_STATUS.indexOf(b.status) || URUT_BERAT.indexOf(a.berat.replace(/ \(.*\)$/, "")) - URUT_BERAT.indexOf(b.berat.replace(/ \(.*\)$/, "")));
   const sel = (s) => s.replace(/(?<!\\)\|/g, "\\|");

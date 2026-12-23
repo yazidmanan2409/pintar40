@@ -176,3 +176,12 @@ test("no row is printed without a disposition; a requirement not yet proven is o
   assert.match(h.teks, /\| SC-01 \|[^\n]*\| proof owed in 4\.1 \(Sharon\) \|/);
   assert.deepEqual(dunia((d) => { d.disposisi.pop(); }).refusals.map((r) => `${r.kind} ${r.id}`), ["disposition-none C-03"]);
 });
+test("a row that is the same fault as another is listed once, under the row that carries it, and counted", () => {
+  const sama = (ke) => dunia((d) => { d.matrix[2][1] = `the same as A01, carried by ${ke}`; });
+  const h = sama("C-01");
+  assert.deepEqual(h.refusals, []);
+  assert.match(h.teks, /left out, the same fault as another row, listed under it: 1/);
+  assert.match(h.teks, /\(also C-03\)/);
+  assert.equal(h.total, h.printed + h.leftOut);
+  assert.deepEqual(sama("C-77").refusals.map((r) => `${r.kind} ${r.id}`), ["same-open C-03"]);
+});

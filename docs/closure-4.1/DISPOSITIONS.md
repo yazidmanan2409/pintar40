@@ -117,7 +117,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | D-02 | proof owed in 4.1 (Second Eye, a test) |
 | D-03 | proof owed in 4.1 (Pete) |
 | D-04 | ~~correct in 4.1 (Second Eye, unit B)~~ correct in 4.1 (Second Eye, database changes) |
-| D-05 | owner’s decision awaited |
+| D-05 | ~~owner’s decision awaited~~ before the first real school |
 | D-06 | proof owed in 4.1 (Sharon, reassess at closure) |
 | D-07 | before the first real school |
 | C-45 | proof owed in 4.1 (Z-UX, walked whole) |
@@ -140,7 +140,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | S3b-07 | ~~correct in 4.1 · Builder Two · package not yet named~~ ~~correct in 4.1 · with C-10 · Builder Two · package not yet named~~ correct in 4.1 (with C-10, Builder Two, package 5) |
 | S3b-08 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
 | S3b-15 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · Builder Two · package not yet named~~ ~~correct in 4.1 · Second Eye, for L-34, L-49, L-65 · package not yet named~~ correct in 4.1 (Second Eye, for L-34, L-49, L-65, package: to be named by Second Eye) |
-| S4-01 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 (Builder Two, package 6)~~ correct in 4.1 · holder not yet named |
+| S4-01 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 (Builder Two, package 6)~~ ~~correct in 4.1 · holder not yet named~~ correct in 4.1 (Builder Two, only the pages that break a rule on screen) |
 | S4-02 | correct in 4.1 (Second Eye, S4 pages) |
 | S4-03 | correct in 4.1 (Second Eye, S4 pages) |
 | S4-04 | correct in 4.1 (Second Eye, S4 pages) |
@@ -239,7 +239,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-120 | owner’s decision awaited |
 | C-121 | owner’s decision awaited |
 | C-122 | correct in 4.1 · Builder Two · package not yet named |
-| C-123 | correct in 4.1 |
+| C-123 | ~~correct in 4.1~~ correct in 4.1 (Second Eye, unit A) |
 | C-124 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with S4-08, Builder Two, package 9) |
 | D2-04 | correct in 4.1 (Builder Two, package 3) |
 | S2b-03 | ~~correct in 4.1 (Second Eye, rows)~~ ~~correct in 4.1 · with C-03 · Builder Two · package not yet named~~ correct in 4.1 (with C-03, Builder Two, package 6) |
@@ -333,16 +333,16 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | GV-09 | proof owed in 4.1 (Z-UX) |
 | AR-04 | proof owed in 4.1 (Z-UX) |
 | RQ-07 | proof owed in 4.1 (Z-UX) |
-| CP-08 | proof owed in 4.1 (Z-UX, after the staging approval) |
-| AD1-23 | proof owed in 4.1 (Sharon, the reviewer’s own word) |
-| AD1-25 | proof owed in 4.1 (Sharon, the reviewer’s own word) |
+| CP-08 | ~~proof owed in 4.1 (Z-UX, after the staging approval)~~ proof owed in 4.1 (Z-UX, only after the owner has approved staging) |
+| AD1-23 | ~~proof owed in 4.1 (Sharon, the reviewer’s own word)~~ correct in 4.1 (with AD1-26, Builder Two, package 9) |
+| AD1-25 | ~~proof owed in 4.1 (Sharon, the reviewer’s own word)~~ before AI is switched on |
 | PT-11 | proof owed in 4.1 (Sharon, second reader) |
 | OD-29 | proof owed in 4.1 (Bob) |
 | OD-30 | proof owed in 4.1 (Bob) |
 | OD-31 | proof owed in 4.1 (Bob) |
 | RQ-12 | proof owed in 4.1 (Bob) |
 | DR-15 | proof owed in 4.1 (Daisy) |
-| AQ-04 | proof owed in 4.1 (Pete) |
+| AQ-04 | ~~proof owed in 4.1 (Pete)~~ proof owed in 4.1 (Pete, from S3B-U10 in the runs of S3b and S4) |
 | BB-02 | statement corrected (Bob, 22 Dec; where: MATRIX.md; told: the owner, 22 Dec 20:53Z; read by: —) |
 | BB-03 | statement corrected (Bob, 22 Dec; where: MATRIX.md; told: the owner, 22 Dec 19:46Z; read by: —) |
 | PT-08 | statement corrected (Pete, 22 Dec; where: RETROSPECTIVE.md row 71; told: the owner, 22 Dec 21:03Z; read by: —) |
@@ -362,3 +362,9 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SE-01 | statement corrected · who was told not yet found |
 | BB-07 | statement corrected · who was told not yet found |
 | OW-07 | owner’s decision awaited |
+| AC-09 | proof owed in 4.1 (Bob) |
+| C-125 | owner’s decision awaited |
+| C-126 | owner’s decision awaited |
+| C-127 | owner’s decision awaited |
+| C-128 | owner’s decision awaited |
+| C-129 | after 4.1 (owner, 22 Dec) «keep S4 closed to non-material items» |
