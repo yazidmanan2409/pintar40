@@ -1672,7 +1672,7 @@ Eleven lines from the builder’s own report. SE-01 to SE-03 were entered first 
 |---|---|---|---|---|
 | SE-01 | A unit under review was called proven on its head | its tests had not reached every state | Proof incomplete; under review | UNVERIFIED |
 | SE-02 | «S2b, S3a, D2, S3b built and green» | this record has S2b-14, S3a-05, S3a-06, S3b-01 and S3b-07 as FAIL (seen on main `b6a7f2a9`) and D2-04 as omitted: the tests followed each unit’s specification, not the rulings behind it | tests held against the rulings as well as the specification | FAIL |
-| SE-03 | The workflow floors were DONE | no single full green run on that head (1275 passed, 5 failed: 2 fixed and re-run alone, 3 need the database suites) | one full green run on the head, and a run on a real runner | UNVERIFIED |
+| SE-03 | The workflow floors were DONE | no single full green run on that head (1275 passed, 5 failed: 2 fixed and re-run alone, 3 need the database suites) | one full green run on the head, and a run on a real runner · carried by: D-01 (the floors, still open: PR #159 is red) | UNVERIFIED |
 | SE-04 | W1 (14 Dec): «41 files» and «275 sites» | wrong: 70 files, 274 sites | the counts taken from the tree | UNVERIFIED |
 | SE-05 | H1 (15 Dec): the head reported ready for the next stage | on targeted tests; the full static gate, not then run, failed 5 | the full gate before «ready» | UNVERIFIED |
 | SE-06 | S1 (16 Dec): the pull request claimed a check with its planted fault; also «seven date calls without a locale» (a statement that was untrue) | the builder’s own merge had dropped the check from the manifest, so it had not run; the date calls were not a fault | the check listed and run on that head | ~~UNVERIFIED~~ FAIL |

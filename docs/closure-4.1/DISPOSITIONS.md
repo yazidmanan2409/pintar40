@@ -343,3 +343,10 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | RQ-12 | proof owed in 4.1 (Bob) |
 | DR-15 | proof owed in 4.1 (Daisy) |
 | AQ-04 | proof owed in 4.1 (Pete) |
+| BB-02 | statement corrected (Bob, 22 Dec; where: MATRIX.md; told: the owner, 22 Dec 20:53Z; read by: —) |
+| BB-03 | statement corrected (Bob, 22 Dec; where: MATRIX.md; told: the owner, 22 Dec 19:46Z; read by: —) |
+| PT-08 | statement corrected (Pete, 22 Dec; where: RETROSPECTIVE.md row 71; told: the owner, 22 Dec 21:03Z; read by: —) |
+| BB-05 | statement corrected · who was told not yet found |
+| SE-03 | statement corrected · who was told not yet found |
+| SE-05 | statement corrected · who was told not yet found |
+| SE-07 | statement corrected · told: the owner, 17 Dec 10:16Z · who corrected not yet named |

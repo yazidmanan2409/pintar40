@@ -21,13 +21,13 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, DITAHAN, bacaDampak, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, DITAHAN, PERNYATAAN, bacaDampak, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
 /** a row that records a held matter in neutral words */
 const KELOMPOK = ["NONE", "correct in 4.1 · INCOMPLETE", "correct in 4.1", "proof owed in 4.1", "owner’s decision awaited", "before the first real school", "before AI is switched on", "before sign-in links are switched on",
-  "after 4.1", "after 4.1 · INCOMPLETE", "exception accepted", "exception accepted · INCOMPLETE", "no fault found", "OTHER WORDS"];
+  "after 4.1", "after 4.1 · INCOMPLETE", "exception accepted", "exception accepted · INCOMPLETE", "no fault found", "statement corrected", "OTHER WORDS"];
 const URUT_STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS", "NO STATUS"];
 /** material first; a row nobody has graded may be material, so it stands before the lesser grades */
 const URUT_BERAT = ["MATERIAL", "NOT GRADED", "SHOULD", "CONVENIENCE"];
@@ -80,7 +80,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   periksaDaftarId(daftarId, statusId(kumpul(S), kumpul(M), ledger), tolak);
   const rekaman = new Map(R.flatMap((t) => t.rows.map((r) => [r.sel[0], { teks: tanpaCoret(r.teks), pembangun: r.sel[t.head.indexOf("Built by")], pembaca: r.sel[t.head.indexOf("Independent reviewer")] }])));
   periksaDasar([...baris.values()].map((x) => ({ id: x.id, statuses: x.statuses, teks: `${x.teks} ${rekaman.get(x.id)?.teks ?? ""}`, pembangun: rekaman.get(x.id)?.pembangun, pembaca: rekaman.get(x.id)?.pembaca })),
-    { dibawa: dibawaOleh(M), tes, adaBerkas, sha: "", tolak });
+    { dibawa: dibawaOleh(M), tes, adaBerkas, sha: "", tolak, ralat: (id) => PERNYATAAN.includes(id) || dispo.get(id)?.startsWith("statement corrected") });
   for (const [id] of dispo) if (!baris.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the register");
   for (const t of R) for (const r of t.rows) if (!baris.has(r.sel[0])) tolak("record-unknown", r.sel[0], "a record line for no row in the register");
 
@@ -98,6 +98,8 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
   for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
   for (const x of baris.values()) if (!x.id.startsWith("DB-") && DITAHAN.test(x.teks)) { isu.add(x.id); x.ditahan = true; }
+  // an untrue statement since corrected stays printed, whatever its status becomes
+  for (const x of baris.values()) if (PERNYATAAN.includes(x.id) || dispo.get(x.id)?.startsWith("statement corrected")) { x.ralat = true; isu.add(x.id); }
   // an approved requirement the register has not established is not «no fault»: it is printed, with who is to prove it
   for (const x of baris.values()) if (x.statuses.has("UNVERIFIED") && x.statuses.size === 1 && x.teks.includes("NOT ESTABLISHED")) {
     const d = dispo.get(x.id) ?? "";
@@ -176,11 +178,12 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     `- held rows without a private entry: ${tanpaEntri.join(", ") || "none"}`,
     ...(luarTahan.length ? [`- private entries for rows not marked held: ${luarTahan.join(", ")}`] : []),
     ...KELOMPOK.flatMap((k) => {
-      const xs = dicetak.filter((x) => x.kelompok === k && !x.belum);
+      const xs = dicetak.filter((x) => x.kelompok === k && !x.belum && !x.ralat);
       return xs.length ? ["", `## ${k} (${xs.length})`, "", "| Id | What it is | Status | Severity | Disposition | Evidence |", "|---|---|---|---|---|---|",
         ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${x.status} | ${sel(x.berat)} | ${sel(x.disposisi || "NONE")} | ${sel(x.bukti || "NONE")} |`)] : [];
     }),
-    ...bagianBelum(dicetak.filter((x) => x.belum), sel),
+    ...bagianBelum(dicetak.filter((x) => x.belum && !x.ralat), sel),
+    ...bagianRalat(dicetak.filter((x) => x.ralat), sel),
     ...bagianDampak(R),
     ...(daftarTinggal.length ? ["", `## Left out (${daftarTinggal.length})`, "", "| Id | Status | Why it is left out |", "|---|---|---|", ...daftarTinggal.map(([id, st, why]) => `| ${id} | ${sel(st)} | ${why} |`)] : []),
     "",
@@ -192,6 +195,11 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
 function bagianDampak(R) {
   const xs = R.flatMap((t) => t.rows.map((r) => [r.sel[0], bacaDampak(r.sel[t.head.indexOf("Affected")])?.judul.filter(([, x]) => /not looked at/i.test(x)).map(([j]) => j) ?? []])).filter(([, j]) => j.length);
   return xs.length ? ["", "## Affected, not looked at", "", "| Id | Headings |", "|---|---|", ...xs.map(([id, j]) => `| ${id} | ${j.join(", ")} |`)] : [];
+}
+
+function bagianRalat(xs, sel) {
+  return xs.length ? ["", `## Past statements corrected (${xs.length})`, "", "| Id | What was said | Status | Severity | Disposition |", "|---|---|---|---|---|",
+    ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${x.status} | ${sel(x.berat)} | ${sel(x.disposisi || "NONE")} |`)] : [];
 }
 
 function bagianBelum(xs, sel) {

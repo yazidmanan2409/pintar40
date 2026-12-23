@@ -580,3 +580,17 @@ test("planted: a MATERIAL row is not met until what it affects is traced and sea
   assert.deepEqual(apa((d) => { d.nilai = nilaiT([["C-01", "SHOULD"]]); d.sepakat = { nilai: d.nilai }; }).filter((x) => x.startsWith("affected")), []);
   assert.deepEqual(kena("—", (d) => { baris(d.matrix, "C-01")[2] = "FAIL"; baris(d.record, "C-01")[9] = "FAIL"; }), []);
 });
+
+test("planted: a past statement that was untrue closes only when its correction arrived and somebody else read it", () => {
+  const bentuk = (ubah = {}) => { const x = { oleh: "Sharon", di: "MATRIX.md", kabar: "the owner, 22 Dec 20:53", baca: "Second Eye", ...ubah }; return `statement corrected (${x.oleh}, 22 Dec; where: ${x.di}; told: ${x.kabar}; read by: ${x.baca})`; };
+  assert.deepEqual(isu([bentuk()]), []);
+  assert.deepEqual(isu([bentuk({ baca: "—" })]), []);
+  const dengan = (status, disposisi, teks = "a claim; nothing left to do") => apa((d) => { d.ids = [...semuaId(), "BB-02"]; d.matrix.push(["BB-02", teks, status]); d.disposisi.push(["BB-02", disposisi]); })
+    .filter((x) => /^(statement-unread|closed-no-basis) /.test(x));
+  assert.deepEqual(dengan("UNVERIFIED", bentuk({ baca: "—" })), []);
+  assert.deepEqual(dengan("NOT APPLICABLE", bentuk()), []);
+  assert.deepEqual(dengan("NOT APPLICABLE", bentuk(), "a claim; carried by: C-01"), []);
+  for (const [x, teks] of [[bentuk({ baca: "—" })], [bentuk({ baca: "Sharon" })], [bentuk({ baca: "Bob" })], [bentuk({ baca: "somebody" })], [bentuk({ kabar: "—" })], ["correct in 4.1 (Sharon, x)"], [bentuk(), "a claim"], [bentuk(), "carried by: C-99"]])
+    assert.deepEqual(dengan("NOT APPLICABLE", x, teks), ["statement-unread BB-02"], `${x} ${teks}`);
+  assert.deepEqual(dengan("VERIFIED PASS", bentuk()).filter((x) => x.startsWith("statement")), ["statement-unread BB-02"], "never met");
+});

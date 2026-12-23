@@ -145,3 +145,10 @@ test("what a fix did not look at is printed", () => {
   assert.match(h.teks, /## Affected, not looked at\n[\s\S]*\| C-01 \| dependencies, database functions \|/);
   assert.doesNotMatch(dunia().teks, /## Affected, not looked at/);
 });
+test("untrue statements since corrected stay printed, under their own heading, with their grade and count", () => {
+  const h = dunia((d) => { d.lain.push(["BB-02", "a claim; nothing left to do", "NOT APPLICABLE"]); d.dahulu.push("BB-02"); d.nilai = nilai([["BB-02", "MATERIAL"]]);
+    d.disposisi.push(["BB-02", "statement corrected (Sharon, 22 Dec; where: MATRIX.md; told: the owner, 22 Dec; read by: Second Eye)"]); });
+  const bagian = h.teks.slice(h.teks.indexOf("## Past statements corrected (1)"), h.teks.indexOf("## Left out"));
+  assert.match(bagian, /\| BB-02 \|[^\n]*\| NOT APPLICABLE \| MATERIAL \(reviewer\) \|/);
+  assert.equal(h.teks.split("| BB-02 |").length, 2);
+});

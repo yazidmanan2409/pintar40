@@ -304,6 +304,7 @@ export const DISPOSISI = [
   ["after 4.1", new RegExp(`^after 4\\.1 ${OWNER_WORDS}$`)],
   ["exception accepted", new RegExp(`^exception accepted ${OWNER_WORDS}$`)],
   ["no fault found", new RegExp(`^no fault found \\(${WHO}, [^()]+\\)$`)],
+  ["statement corrected", new RegExp(`^statement corrected \\(${WHO}, \\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec); where: [^;]+; told: [^;]+; read by: (?:—|${WHO}(?: \\([^()]*\\))?)\\)$`)],
 ];
 
 /** why a marked row may be left out of a unit's run; any other reason refuses */
@@ -395,7 +396,7 @@ const TUTUP = ["VERIFIED PASS", "EXCEPTION ACCEPTED", "NOT APPLICABLE"];
 export const dibawaOleh = (matriks) => new Set(matriks.filter((t) => t.head?.includes("Covered by")).flatMap((t) => t.rows.filter((r) => !kosong(r.sel[t.head.indexOf("Covered by")])).map((r) => r.sel[0])));
 
 /** no status closes a row without its basis; `baris` is { id, statuses, teks (live), pembangun, pembaca } */
-export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak }) {
+export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak, ralat = () => false }) {
   for (const { id, statuses, teks, pembangun, pembaca } of baris) {
     if (!TUTUP.some((w) => statuses.has(w))) continue;
     if (statuses.has("VERIFIED PASS")) {
@@ -404,7 +405,7 @@ export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak }) {
         tolak("met-no-reader", id, "a row says met with no dated reader who did not build it");
     }
     if (statuses.has("EXCEPTION ACCEPTED") && !KUTIPAN.test(teks)) tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
-    if (statuses.has("NOT APPLICABLE") && !dibawa.has(id) && !KUTIPAN.test(teks) && !adaBukti(teks, tes, adaBerkas, sha))
+    if (statuses.has("NOT APPLICABLE") && !ralat(id) && !dibawa.has(id) && !KUTIPAN.test(teks) && !adaBukti(teks, tes, adaBerkas, sha))
       tolak("closed-no-basis", id, "«not applicable» with no proof, no owner’s words and no row that carries it");
   }
 }
@@ -463,6 +464,23 @@ function periksaDampak(baris, derajat, { tes, adaBerkas, sha, tolak }) {
     if (!x || x.judul.some(([, isi]) => kosong(isi)) || !dibuat || !ulang || !BERTANGGAL.test(x.diulang) || ulang.some((n) => dibuat.includes(n)) || !adaBukti(x.hilir, tes, adaBerkas, sha))
       tolak("affected-missing", id, "a MATERIAL row said to be met with no full «Affected» entry searched again by another person");
   }
+}
+
+/** past statements that were untrue and are since corrected: who had made each, by its prefix */
+export const PERNYATAAN = ["BB-02", "BB-03", "BB-05", "SE-03", "SE-05", "SE-07", "PT-08"];
+const PEMBUAT = { BB: "Bob", SE: "Second Eye", PT: "Pete" };
+const BENTUK_RALAT = /^statement corrected \((?<oleh>[^,]+), [^;]+; where: [^;]+; told: (?<kabar>[^;]+); read by: (?<baca>.+)\)$/;
+/** why such a row may not stand as closed, or "" when it may: the correction arrived, somebody else read it, and the
+ *  row says what carries the thing itself */
+export function ralatSah(id, disposisi, teks, ada) {
+  const x = BENTUK_RALAT.exec(tanpaCoret(disposisi ?? "").trim())?.groups;
+  if (!x) return "no «statement corrected» disposition";
+  const pembaca = namaDalam(x.baca);
+  if (kosong(x.kabar)) return "nobody is said to have been told";
+  if (!pembaca || pembaca.some((n) => n === x.oleh || n === PEMBUAT[id.split("-")[0]])) return "no reader who neither made nor corrected the statement";
+  const dibawa = /carried by: ((?:[A-Z][A-Za-z0-9]*-\d+[a-z]?(?:, )?)+)/.exec(teks)?.[1].split(", ").filter(Boolean);
+  if (!/nothing left to do/i.test(teks) && !(dibawa?.length && dibawa.every(ada))) return "it names no row that carries the thing, and does not say nothing is left";
+  return "";
 }
 
 /** rows whose public cell carries no builder, as the reviewer cleared it; the builder is kept off this record */
@@ -658,7 +676,14 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const x = [S.get(id), M.get(id), R.get(id)].filter(Boolean);
     return { id, statuses: new Set(x.flatMap((y) => [...y.statuses])), teks: tanpaCoret(x.map((y) => y.teks).join(" ")), pembangun: R.get(id)?.builder, pembaca: R.get(id)?.reviewer, dampak: R.get(id)?.affected };
   });
-  periksaDasar(tertutupBaris, { dibawa: dibawaOleh(matriks), tes, adaBerkas, sha, tolak });
+  // a corrected statement closes on its reading alone, and on nothing else
+  const disposisiRalat = new Map(daftarDisposisi.flatMap((t) => t.rows.map((r) => [r.sel[0], tanpaCoret(r.sel[1] ?? "").trim()])));
+  const ralat = (id) => PERNYATAAN.includes(id) || disposisiRalat.get(id)?.startsWith("statement corrected");
+  for (const x of tertutupBaris) if (ralat(x.id) && TUTUP.some((w) => x.statuses.has(w))) {
+    const sebab = x.statuses.has("NOT APPLICABLE") && x.statuses.size === 1 ? ralatSah(x.id, disposisiRalat.get(x.id), x.teks, (n) => S.has(n) || M.has(n)) : "a corrected statement is never «met» nor an exception";
+    if (sebab) tolak("statement-unread", x.id, sebab);
+  }
+  periksaDasar(tertutupBaris, { dibawa: dibawaOleh(matriks), tes, adaBerkas, sha, tolak, ralat });
   const derajat = new Map(baca("GRADES.md", nilai ?? "", () => {}, { dilihat: 0, dibaca: 0, dikenali: 0 }).flatMap((t) => t.rows.map((r) => [r.sel[0], tanpaCoret(r.sel[1] ?? "").trim()])));
   periksaDampak(tertutupBaris, derajat, { tes, adaBerkas, sha, tolak });
   for (const x of tertutupBaris) if (x.statuses.has("VERIFIED PASS"))
