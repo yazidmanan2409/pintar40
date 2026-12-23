@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { susun } from "./daftar-temuan.mjs";
-import { barisId } from "./periksa-catatan.mjs";
+import { barisId, DITAHAN } from "./periksa-catatan.mjs";
 
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Id", "What a person misses today", "Reviewer’s grade (Sharon)", "Status"];
@@ -151,4 +151,12 @@ test("untrue statements since corrected stay printed, under their own heading, w
   const bagian = h.teks.slice(h.teks.indexOf("## Past statements corrected (1)"), h.teks.indexOf("## Left out"));
   assert.match(bagian, /\| BB-02 \|[^\n]*\| NOT APPLICABLE \| MATERIAL \(reviewer\) \|/);
   assert.equal(h.teks.split("| BB-02 |").length, 2);
+});
+test("«held» is one test for both programs: every wording, a database row too, asks for its private entry", () => {
+  const kata = ["held item", "a further correction, held", "held with the reviewer", "held, with the reviewer", "proof incomplete; under review", "held in the restricted repository", "details with the reviewer"];
+  for (const k of kata) {
+    assert.ok(DITAHAN.test(k), k);
+    const h = dunia((d) => { d.lain.push(["DB-1-B", k, "FAIL"]); d.dahulu.push("DB-1-B"); });
+    assert.match(h.teks, /held rows without a private entry: [^\n]*DB-1-B/, k);
+  }
 });

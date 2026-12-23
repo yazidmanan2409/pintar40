@@ -97,7 +97,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   const isu = daftarPerlu(M, kumpul(M), kumpul(S));
   // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
   for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
-  for (const x of baris.values()) if (!x.id.startsWith("DB-") && DITAHAN.test(x.teks)) { isu.add(x.id); x.ditahan = true; }
+  for (const x of baris.values()) if (DITAHAN.test(x.teks)) { isu.add(x.id); x.ditahan = true; }
   // an untrue statement since corrected stays printed, whatever its status becomes
   for (const x of baris.values()) if (PERNYATAAN.includes(x.id) || dispo.get(x.id)?.startsWith("statement corrected")) { x.ralat = true; isu.add(x.id); }
   // an approved requirement the register has not established is not «no fault»: it is printed, with who is to prove it
