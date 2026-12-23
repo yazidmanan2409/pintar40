@@ -6,7 +6,7 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 
 **Read: 1027 of 1027.** 781 TRUE, 191 NO CLAIM, 33 IMPRECISE, 14 NOT DRAWN, 3 MISLEADS, 4 BY MESSAGE, 1 RECORDED.
 
-**The other rows, fewer than five words (2,181).** 1,884 carry no status or negation word (headings, buttons, labels, names, units): **NOT CHECKED**, and nobody reads them for 4.1. The 297 that carry one («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») were then listed (Bob, 22 Dec 22:14Z):
+**The other rows, fewer than five words (2,181).** 1,884 carry no status or negation word (headings, buttons, labels, names, units): left unchecked at the time; read on 23 Dec, see `kalimat-pendek-1884.md`. The 297 that carry one («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») were then listed (Bob, 22 Dec 22:14Z):
 
 | Of the 297 | Rows |
 |---|---|
