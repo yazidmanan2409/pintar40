@@ -1,7 +1,7 @@
 /**
  * WAIT-01 -- NO NEW FIXED WAIT WITHOUT A REASON (rule and list: selftest/fixed-wait.ts).
  *
- * Seen: a waitForTimeout, a pg_sleep, a setTimeout promise (also written over two or more lines), and the calls of a
+ * Seen: a waitForTimeout, a pg_sleep, a setTimeout promise, arrow or function (also over two or more lines), and the calls of a
  * one-statement helper over any of these, in its own file or imported by name.
  *
  * NOT seen, so a reviewer still has to look:
@@ -23,7 +23,7 @@ export const fixedWaitTests: SelfTest[] = [
     run: async (ctx) => {
       const c = new Checks();
       const found = waitProblems(ctx.repoRoot);
-      c.expect(found.length === 0, `a new fixed wait carries no reason: ${found.join("; ")}`);
+      c.expect(found.length === 0, `the fixed waits and their list differ: ${found.join("; ")}`);
 
       const plant = mkdtempSync(join(tmpdir(), "fixed-wait-"));
       const put = (f: string, t: string) => writeFileSync(join(plant, f), t);
@@ -52,10 +52,25 @@ export const fixedWaitTests: SelfTest[] = [
         put("audit/one.mjs", "await page.waitForTimeout(1);\nawait page.waitForTimeout(2);\n");
         c.expect(hit("audit/one.mjs"), "a second wait in a listed file passes");
         c.expect(writeList(plant).length === 1 && hit("audit/one.mjs"), "the writer raised a count");
+
+        // a removed wait leaves no room for a new one: a list that allows more than a file holds fails too
+        put("audit/one.mjs", "");
+        c.expect(hit("audit/one.mjs"), "a list with room to spare passes");
+        rmSync(join(plant, "audit/one.mjs"));
+        c.expect(hit("audit/one.mjs"), "a listed file that is gone passes");
+        c.expect(writeList(plant).length === 0 && waitProblems(plant).length === 0, "the writer does not lower a count");
+
+        // a comment before the wait on its line does not hide it; the function form of a promise is a wait
+        put("audit/after-comment.mjs", "/* step */ await page.waitForTimeout(500);\n");
+        put("audit/after-block.mjs", "/*\n * step */ await page.waitForTimeout(500);\n");
+        put("audit/function.mjs", "await new Promise(function (r) { setTimeout(r, 500); });\n");
+        for (const f of ["audit/after-comment.mjs", "audit/after-block.mjs", "audit/function.mjs"]) c.expect(hit(f), `the plant was not caught: ${f}`);
+        put("audit/after-comment.mjs", "/* page.waitForTimeout(1) */\n// await page.waitForTimeout(1)\n /* a */ // waitForTimeout(\n");
+        c.expect(!hit("audit/after-comment.mjs"), "a wait only named in a comment is counted");
       } finally {
         rmSync(plant, { recursive: true, force: true });
       }
-      return c.verdict("no file under audit/ or selftest/ holds more fixed waits without a reason than selftest/fixed-wait.json lists");
+      return c.verdict("every file under audit/ and selftest/ holds exactly as many fixed waits without a reason as selftest/fixed-wait.json lists");
     },
   },
 ];

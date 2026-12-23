@@ -6,7 +6,9 @@
  * A reason is a comment on one of the wait's own lines:  // wait: <why time itself is needed>   (SQL: -- wait: ...)
  *
  * The list is written by this file, never by hand:  npx tsx selftest/fixed-wait.ts --write
- * It refuses to raise a count. After two branches are joined, explain the new waits, then run it again.
+ * It refuses to raise a count. A file that holds fewer than the list allows fails too, so a removed wait leaves no room
+ * for a new one: run the writer after removing one. After two branches are joined, explain the new waits, then run it
+ * again. Any rise in the list is refused by the reviewer.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,6 +24,7 @@ const WAITS = [
   /\bwaitForTimeout\s*\(/g,
   /\bpg_sleep(_for|_until)?\s*\(/g,
   /new Promise(<[^>\n]*>)?\s*\([^;{}]{0,60}=>\s*\{?\s*setTimeout\s*\(/g,
+  /new Promise(<[^>\n]*>)?\s*\(\s*(async\s+)?function\b[^;{}]{0,60}\{\s*setTimeout\s*\(/g,
 ];
 /** `const NAME = (…) => <a one-statement wait>`: every call of NAME is a wait too. */
 const HELPER = /\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?(?:\([^)\n]*\)|[\w$]+)(?:\s*:[^=\n]+)?\s*=>\s*(?!\{)([^\n]*)/g;
@@ -38,6 +41,15 @@ function helpers(text: string): string[] {
     .filter((m) => /\bwaitForTimeout\s*\(|^new Promise\b.*\bsetTimeout\s*\(/.test(m[2])).map((m) => m[1]);
 }
 
+/** whether the text before a match on its own line leaves the match inside a comment */
+function inComment(file: string, before: string): boolean {
+  let p = before.replace(/\/\*.*?\*\//g, " ").trim();
+  if (p.includes("*/")) p = p.slice(p.lastIndexOf("*/") + 2).trim(); // a block comment from an earlier line ends here
+  if (file.endsWith(".sh")) return p.startsWith("#");
+  if (file.endsWith(".sql") && p.startsWith("--")) return true;
+  return /^(\/\/|\/\*|\*(\s|$))/.test(p);
+}
+
 /** file → the lines (1-based) of its fixed waits that carry no reason */
 export function unexplained(root: string): Map<string, number[]> {
   const texts = ROOTS.flatMap((d) => files(root, d)).sort().map((f) => [f, readFileSync(join(root, f), "utf8")] as const);
@@ -52,7 +64,8 @@ export function unexplained(root: string): Map<string, number[]> {
     for (const re of [...WAITS, ...calls]) for (const m of text.matchAll(re)) {
       const first = text.slice(0, m.index).split("\n").length;
       const last = first + m[0].split("\n").length - 1;
-      if (/^\s*(\/\/|\*|\/\*|--|#)/.test(lines[first - 1])) continue; // a comment that names a wait is not one
+      const column = m.index - (text.lastIndexOf("\n", m.index - 1) + 1);
+      if (inComment(f, lines[first - 1].slice(0, column))) continue; // a comment that names a wait is not one
       if (lines.slice(first - 1, last).some((l) => REASON.test(l))) continue;
       found.push(first);
     }
@@ -65,16 +78,25 @@ export function listed(root: string): Record<string, number> {
   return existsSync(join(root, LIST)) ? JSON.parse(readFileSync(join(root, LIST), "utf8")) : {};
 }
 
-/** Every file that holds more unexplained fixed waits than the list allows. */
+type Count = { file: string; holds: number; allows: number; at: number[] };
+
+/** Every file whose unexplained fixed waits are not the number the list allows. */
+function differences(root: string): Count[] {
+  const allowed = listed(root), found = unexplained(root);
+  return [...new Set([...Object.keys(allowed), ...found.keys()])].sort()
+    .map((file) => ({ file, holds: found.get(file)?.length ?? 0, allows: allowed[file] ?? 0, at: found.get(file) ?? [] }))
+    .filter((c) => c.holds !== c.allows);
+}
+const rise = (c: Count) => `${c.file}: ${c.holds} fixed waits without «wait: <reason>», the list allows ${c.allows} (lines ${c.at.join(", ")})`;
+
 export function waitProblems(root: string): string[] {
-  const allowed = listed(root);
-  return [...unexplained(root)].filter(([f, at]) => at.length > (allowed[f] ?? 0)).map(([f, at]) =>
-    `${f}: ${at.length} fixed waits without «wait: <reason>», the list allows ${allowed[f] ?? 0} (lines ${at.join(", ")})`);
+  return differences(root).map((c) => c.holds > c.allows ? rise(c)
+    : `${c.file}: the list allows ${c.allows} and the file holds ${c.holds}; write the list again: npx tsx selftest/fixed-wait.ts --write`);
 }
 
 /** Writes the list. With a list already there, a count may only fall: rises are returned and nothing is written. */
 export function writeList(root: string): string[] {
-  const rises = existsSync(join(root, LIST)) ? waitProblems(root) : [];
+  const rises = existsSync(join(root, LIST)) ? differences(root).filter((c) => c.holds > c.allows).map(rise) : [];
   if (rises.length === 0) {
     const counts = Object.fromEntries([...unexplained(root)].map(([f, at]) => [f, at.length]));
     writeFileSync(join(root, LIST), `${JSON.stringify(counts, null, 2)}\n`);
