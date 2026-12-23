@@ -12,7 +12,7 @@ import { periksa, BUTIR } from "./periksa-catatan.mjs";
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition"];
-const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/c01/record.md`" : "capture 1", SHA.slice(0, 9), "a reviewer", "VERIFIED PASS"];
+const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/c01/record.md`" : "capture `audit/sheet/record.md`", SHA.slice(0, 9), "a reviewer", "VERIFIED PASS"];
 
 /** a complete world; `ubah` edits the plain row arrays before they are written out */
 function dunia(ubah = () => {}) {
@@ -21,11 +21,11 @@ function dunia(ubah = () => {}) {
     record: [...BUTIR, "C-01"].map(catat),
     matrix: [["C-01", "a correction", "VERIFIED PASS"]],
     sumber: [["a source.md", "10", "a reader", "22 Dec"]],
-    rulings: ["| 1 | 1 Nov | one |", "| 2 | 2 Nov | two |", "| 2a | 2 Nov | two, part a |"],
+    rulings: ["| # | Date | Ruling |", "|---|---|---|", "| 1 | 1 Nov | one |", "| 2 | 2 Nov | two |", "| 2a | 2 Nov | two, part a |"],
     a04: [["1", "5", "rows C-01"], ["2", "6", "nothing of the product: how the work is run"], ["2a", "7", "after 4.1: later"]],
     a03: [["1 Dec", "100", "an approval", "C-01"], ["2 Dec", "200", "pace", "how the work is run"]],
     tes: ["X1-T01"],
-    berkas: ["audit/c01/record.md"],
+    berkas: ["audit/c01/record.md", "audit/sheet/record.md"],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
     garis: [["L-1", "held", "a test"], ["L-2", "held", "a test"], ["L-3", "held", "a test"], ["P-151-1", "held", "a test"]],
   };
@@ -69,7 +69,7 @@ test("a record with no reviewer", () => {
   assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[8] = "—"; })), ["no-verdict"]);
 });
 test("a record with no evidence", () => {
-  assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[6] = ""; })), ["no-evidence"]);
+  assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[6] = ""; })), ["met-no-proof", "no-evidence"]);
 });
 test("a record with no sha", () => {
   assert.deepEqual(jenis(dunia((d) => { baris(d.record, "B03")[7] = "—"; })), ["no-sha"]);
@@ -102,12 +102,12 @@ test("evidence from another sha, with no reuse id", () => {
   assert.deepEqual(jenis(dunia((d) => { baris(d.record, "E01")[7] = LAMA; })), ["stale-evidence"]);
 });
 test("evidence from another sha is covered only while the reuse condition holds", () => {
-  const w = dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture 1 (E4)"; });
+  const w = dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/sheet/record.md` (E4)"; });
   assert.deepEqual(jenis(w, (id) => id === "E4"), []);
   assert.deepEqual(jenis(w, () => false), ["stale-evidence"]);
 });
 test("an expectation list is not reusable evidence", () => {
-  const w = dunia((d) => { const r = baris(d.record, "B01"); r[7] = LAMA; r[6] = "values (E1)"; });
+  const w = dunia((d) => { const r = baris(d.record, "B01"); r[7] = LAMA; r[6] = "values in `audit/sheet/record.md` (E1)"; });
   assert.deepEqual(jenis(w, () => true), ["stale-evidence"]);
 });
 test("the sheet and the record disagree", () => {
@@ -128,7 +128,7 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
   // the reuse condition is asked of git, and what git cannot answer (this sha does not exist) does not hold
-  assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture 1 (E4)"; })), 1);
+  assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/sheet/record.md` (E4)"; })), 1);
   assert.equal(jalan(null), 2);
   assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "", rulings: "", tes: new Set() }), 2);
 });
@@ -207,7 +207,7 @@ test("planted: a met row whose only proof is struck through is refused", () => {
     assert.deepEqual(dari(dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.record, "C-01")[6] = bukti; }), "met-no-proof"), ["C-01"], teks + bukti);
 });
 test("planted: a capture path with no file behind it is no proof", () => {
-  assert.deepEqual(dari(dunia((d) => { d.berkas = []; }), "met-no-proof"), ["C-01"]);
+  assert.deepEqual(dari(dunia((d) => { d.berkas = ["audit/sheet/record.md"]; }), "met-no-proof"), ["C-01"]);
 });
 test("planted: a second line for one ruling is refused, so it cannot hide a bad first one", () => {
   const w = dunia((d) => { d.a04[0][2] = "somewhere"; d.a04.push(["1", "9", "rows C-01"]); });
@@ -243,11 +243,11 @@ test("planted: a second record line for one id is refused, and does not hide the
 });
 test("planted: a capture is a picture or a report under audit/, and nowhere else", () => {
   for (const b of ["audit/../package.json", "audit/x/walk.mjs", "audit/x/data.json", "audit/x/../../src/page.md"]) {
-    const w = dunia((d) => { d.berkas = [b]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
+    const w = dunia((d) => { d.berkas = [b, "audit/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
     assert.deepEqual(dari(w, "met-no-proof"), ["C-01"], b);
   }
   for (const b of ["audit/x/01.png", "audit/x/record.md"])
-    assert.deepEqual(kena((d) => { d.berkas = [b]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
+    assert.deepEqual(kena((d) => { d.berkas = [b, "audit/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
 });
 test("planted: a row after a blank line is refused, in the matrix and in the record", () => {
   for (const kunci of ["matrix", "record", "sheet"])
@@ -285,4 +285,30 @@ test("every table line is counted: seen equals read plus recognised, or it is re
   const w = teks(dunia(), "matrix", (t) => `${t}\n\n| C-09 | lost | FAIL |`);
   assert.equal(n(w).dilihat, n(w).dibaca + n(w).dikenali + 1);
   assert.deepEqual(dari(w, "lines-differ"), ["lines"]);
+});
+
+// the reviewer's third round (23 Dec): four ways the record passed without being read
+test("planted: a directive item that says met, with no test and no capture, is refused", () => {
+  assert.deepEqual(dari(dunia((d) => { baris(d.record, "A01")[6] = "walked"; }), "met-no-proof"), ["A01"]);
+});
+test("planted: table lines inside a comment, or a ~~~ block, are not read", () => {
+  const ada = (matrix) => jenis({ ...dunia(), matrix });
+  const m = dunia().matrix, tambah = "\n\n| Id | What | Status |\n|---|---|---|\n| C-02 | x | VERIFIED PASS |\n";
+  for (const [a, b] of [["<!--", "-->"], ["~~~", "~~~"], ["````\n```", "```\n````"]])
+    assert.ok(ada(`${m}\n\n${a}${tambah}\n${b}`).includes("line"), a);
+  assert.ok(ada(`${m}\n\n<!-- never closed`).includes("line"));
+  assert.ok(ada(m.replace("a correction", "a correction <!-- hidden -->")).includes("line"), "a comment in a row");
+  assert.deepEqual(ada(`${m}\n\n<!-- a note -->\nwritten as \`<!--\` in code`), []);
+  const w = dunia(), g = w.garis.split("\n");
+  g.splice(2, 0, "<!--"); g.splice(4, 0, "-->");
+  assert.ok(jenis({ ...w, garis: g.join("\n") }).includes("ledger-missing"), "a ledger line inside a comment");
+});
+test("a line that only says its status is held elsewhere is given to a person to read", () => {
+  const w = dunia((d) => { d.a04[0][2] = "Status is held in the restricted repository"; d.a03[1][3] = "Status is held in the restricted repository"; });
+  assert.deepEqual(periksa({ ...w, sha: SHA, reuse: () => false }).dibacaOrang, ["ruling 1", "approval 2 Dec, 200"]);
+});
+test("planted: a ruling line that cannot be read is refused", () => {
+  for (const x of ["| 999 (new) | 3 Nov | x |", "| 999. | 3 Nov | x |", "| R999 | 3 Nov | x |", "  | 999 | 3 Nov | x |", "> | 999 | 3 Nov | x |",
+    "\n| 999 (new) | 3 Nov | x |", "999 | 3 Nov | x", "\n| Ref | Ruling |\n|---|---|\n| 999 | x |"])
+    assert.ok(jenis(dunia((d) => { d.rulings.push(x); })).includes("ruling-line"), x);
 });

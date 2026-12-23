@@ -23,7 +23,7 @@
  * line's disposition is right, whether an approval is missing from the list, or whether a named proof proves the row.
  * A person reads for these at each run point: a ruling led to an unrelated row; «after 4.1, but …» or «replaced by
  * nothing …», because only the opening words of a line are read; a row whose text says no test covers it but names
- * other tests.
+ * other tests; a line that says only that its status is held in the restricted repository (the checker names them).
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
@@ -62,6 +62,35 @@ const tanpaCoret = (s) => s.replace(/~~[\s\S]*?~~/g, " ");
 const statusDalam = (s) => STATUS.filter((w) => new RegExp(`(?<![A-Za-z])${w}(?![A-Za-z])`).test(tanpaCoret(s)));
 const sel = (baris) => baris.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim());
 const kosong = (s) => !tanpaCoret(s ?? "").replace(/[—\-\s]/g, "");
+
+/** a text without what a reader of the page does not see as text: comments and fenced blocks */
+const tampak = (teks) => teks.replace(/<!--[\s\S]*?(-->|$)/g, "").replace(/^\s*(`{3,}|~{3,})[\s\S]*?(^\s*\1[`~]*\s*$|(?![\s\S]))/gm, "");
+
+/** the tables of the rulings file that hold no ruling, each by its whole heading */
+const BUKAN_PUTUSAN = new Set(["Item | What is needed"]);
+
+/** a line that begins like a row must be a ruling's row with a readable number, or belong to a known other table.
+ *  A ruling's words may run over several lines and end with a pipe; those lines are left alone. */
+function bacaPutusan(teks, tolak) {
+  const l = teks.split("\n");
+  const tolakGaris = (i, why) => tolak("ruling-line", `rulings:${i + 1} ${why}`, "a line of the rulings file that cannot be read");
+  for (let i = 0; i < l.length; i++) {
+    if (!/^[\s>]*\|/.test(l[i])) {
+      // a row written without its first pipe
+      if (/^[\s>]*[*R]*\d+[a-z]?[.)*]*(\s*\([^)]*\))?\s*\|/.test(l[i])) tolakGaris(i, "a row without its first pipe");
+      continue;
+    }
+    if (/^\|[-| :]+\|\s*$/.test(l[i])) continue;
+    if (/^\|[-| :]+\|\s*$/.test(l[i + 1] ?? "")) {
+      const head = sel(l[i]);
+      if (head[0] === "#" && head.includes("Ruling")) continue;
+      if (!BUKAN_PUTUSAN.has(head.join(" | "))) tolakGaris(i, "a table it does not know");
+      while (i + 1 < l.length && l[i + 1].startsWith("|")) i++;
+      continue;
+    }
+    if (!/^\|[ *]*\d+[a-z]?[ *]*\|/.test(l[i])) tolakGaris(i, "a ruling number it cannot read");
+  }
+}
 
 /** every markdown table as { head, rows } */
 function tabel(teks) {
@@ -109,12 +138,23 @@ function sebabBaris(jenis, head, c, baris) {
 function baca(berkas, teks, tolak, garis) {
   const l = teks.split("\n"), tables = [], pernah = new Set();
   const tolakGaris = (i, why) => tolak("line", `${berkas}:${i + 1} ${why}`, "a line the checker has not understood");
-  let dalamKode = false;
+  let pagar = "", komentar = false;
+  /** follows the comment marks of one line, code spans aside; says whether the line is in, or holds, a comment */
+  const kenaKomentar = (baris) => {
+    const tanda = [...baris.replace(/`[^`]*`/g, "").matchAll(/<!--|-->/g)].map((m) => m[0]);
+    const kena = komentar || tanda.length > 0;
+    for (const t of tanda) komentar = t === "<!--";
+    return kena;
+  };
   for (let i = 0; i < l.length; i++) {
-    if (/^\s*```/.test(l[i])) { dalamKode = !dalamKode; continue; }
+    const f = komentar ? null : /^\s*(`{3,}|~{3,})(.*)$/.exec(l[i]);
+    if (f && !pagar) { pagar = f[1]; continue; }
+    if (f && f[1][0] === pagar[0] && f[1].length >= pagar.length && !f[2].trim()) { pagar = ""; continue; }
     const awalPipa = /^[\s>]*\|/.test(l[i]);
-    if (dalamKode) { if (awalPipa) { garis.dilihat++; tolakGaris(i, "inside a code block"); } continue; }
+    if (pagar) { if (awalPipa) { garis.dilihat++; tolakGaris(i, "inside a code block"); } continue; }
+    const dalamKomentar = kenaKomentar(l[i]);
     if (!awalPipa && !l[i].replace(/`[^`]*`|\\\|/g, "").includes("|")) continue;
+    if (dalamKomentar) { garis.dilihat++; tolakGaris(i, "in or holding a comment"); continue; }
     if (!(l[i].startsWith("|") && /^\|[-| :]+\|\s*$/.test(l[i + 1] ?? ""))) { garis.dilihat++; tolakGaris(i, "outside a table"); continue; }
     const head = sel(l[i]);
     let jenis = jenisTabel(berkas, head), sebab = jenis ? "" : "a table it does not know";
@@ -126,7 +166,7 @@ function baca(berkas, teks, tolak, garis) {
     const t = { jenis, head, rows: [] };
     garis.dikenali += 2;
     for (let k = i + 2; k < j; k++) {
-      const c = sel(l[k]), why = sebabBaris(jenis, head, c, l[k]);
+      const c = sel(l[k]), why = kenaKomentar(l[k]) ? "in or holding a comment" : sebabBaris(jenis, head, c, l[k]);
       if (why) tolakGaris(k, why);
       else if (jenis === "penjelas" || (jenis === "baris" && c[0].startsWith("~~"))) garis.dikenali++;
       else { garis.dibaca++; t.rows.push({ sel: c, teks: l[k] }); }
@@ -134,7 +174,8 @@ function baca(berkas, teks, tolak, garis) {
     tables.push(t);
     i = j - 1;
   }
-  if (dalamKode) tolak("line", `${berkas}:${l.length} a code block is not closed`, "a line the checker has not understood");
+  if (pagar) tolak("line", `${berkas}:${l.length} a code block is not closed`, "a line the checker has not understood");
+  if (komentar) tolak("line", `${berkas}:${l.length} a comment is not closed`, "a line the checker has not understood");
   return tables;
 }
 
@@ -162,7 +203,8 @@ const TEMUAN = /(?:\| |^### (?:~~)?)(L-\d+|P-\d+-\d+|P-API-\d+|T-[A-Z0-9]+(?:-[A
 export const temuanLedger = (teks) => [...new Set([...teks.matchAll(TEMUAN)].map((m) => m[1]))];
 
 /** what a ruling's or an approval's line may say instead of naming rows */
-const TANPA_BARIS = ["nothing of the product", "after 4.1", "how the work is run", "replaced ", "Status is held in the restricted repository"];
+const TERTUTUP = "Status is held in the restricted repository";
+const TANPA_BARIS = ["nothing of the product", "after 4.1", "how the work is run", "replaced ", TERTUTUP];
 
 /** why the line's last cell does not lead to a requirement, or "" when it does; what it cannot read, it refuses */
 function tanpaTuju(teks, M, S) {
@@ -231,7 +273,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
 
   // every finding of the audit ledger has one line saying where it stands and what holds it, or what took it out
   const temuan = temuanLedger(ledger ?? "");
-  const daftar = tabel(garis ?? "").find((t) => t.head[0] === "Finding");
+  const daftar = tabel(tampak(garis ?? "")).find((t) => t.head[0] === "Finding");
   for (const [id, xs] of Map.groupBy(daftar?.rows ?? [], (r) => r.sel[0])) if (xs.length > 1) tolak("ledger-twice", id, "a second line for one finding");
   if (!temuan.length || !daftar) tolak("ledger-table", "ledger", "the ledger or the table of its findings is missing");
   else {
@@ -245,6 +287,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
 
   // every ruling and every listed approval leads to a requirement row, or says why it has none
   const nomor = [...(rulings ?? "").matchAll(/^\|[ *]*(\d+[a-z]?)[ *]*\|/gm)].map((m) => m[1]);
+  bacaPutusan(rulings ?? "", tolak);
   const t4 = matriks.find((t) => t.jenis === "putusan"), t3 = matriks.find((t) => t.jenis === "persetujuan");
   if (!nomor.length || !t4) tolak("ruling-table", "rulings", "the rulings or the matrix's table of them is missing");
   if (!t3) tolak("ruling-table", "approvals", "the matrix's table of approvals is missing");
@@ -262,8 +305,9 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const sebab = tanpaTuju(r.sel.at(-1), M, S);
     if (sebab) tolak("approval-no-row", `approval ${r.sel[0]}, ${r.sel[1]}`, `an approval leads to no requirement row (${sebab})`);
   }
-  for (const [id, m] of M) {
-    if (m.statuses.has("VERIFIED PASS") && !adaBukti(`${tanpaCoret(m.teks)} ${tanpaCoret(R.get(id)?.teks ?? "")}`, tes, adaBerkas))
+  for (const id of new Set([...S.keys(), ...M.keys()])) {
+    const teks = [S.get(id), M.get(id), R.get(id)].map((x) => tanpaCoret(x?.teks ?? "")).join(" ");
+    if ([S.get(id), M.get(id)].some((x) => x?.statuses.has("VERIFIED PASS")) && !adaBukti(teks, tes, adaBerkas))
       tolak("met-no-proof", id, "a row says met and names no test or capture");
   }
 
@@ -298,7 +342,10 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   for (const id of BUTIR) if (S.has(id)) counts[id[0]][terburuk(S.get(id))]++;
   counts.matrix = hitung();
   for (const x of M.values()) counts.matrix[terburuk(x)]++;
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines };
+  // such a line leads nowhere the checker can follow, so each is named for a person to read
+  const tertutup = (r) => tanpaCoret(r.sel.at(-1) ?? "").trim().startsWith(TERTUTUP);
+  const dibacaOrang = [...(t4?.rows ?? []).filter(tertutup).map((r) => `ruling ${r.sel[0].replace(/\*/g, "")}`), ...(t3?.rows ?? []).filter(tertutup).map((r) => `approval ${r.sel[0]}, ${r.sel[1]}`)];
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -326,7 +373,7 @@ function utama(argv) {
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const akar = arg("--captures", ".");
   const adaBerkas = (p) => { try { return statSync(join(akar, p)).isFile(); } catch { return false; } };
-  const { refusals, counts, ukuran, garis } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha) });
+  const { refusals, counts, ukuran, garis, dibacaOrang } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha) });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   const kolom = ["VERIFIED PASS", "FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "NO STATUS"];
@@ -335,7 +382,8 @@ function utama(argv) {
   for (const [p, c] of Object.entries(counts)) console.log(`| ${nama[p]} | ${kolom.map((k) => c[k]).join(" | ")} |`);
 
   console.log(`\nTABLE LINES: ${garis.dilihat} seen ${garis.dilihat === garis.dibaca + garis.dikenali ? "=" : "≠"} ${garis.dibaca} rows read + ${garis.dikenali} lines recognised`);
-  console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests.");
+  console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests; lines that say only «Status is held in the restricted repository».");
+  console.log(`  those lines: ${dibacaOrang.join("; ") || "none"}`);
   if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
   const per = Map.groupBy(refusals, (r) => r.kind);
   console.log(`\nREFUSED: the record is not complete (${refusals.length} refusals)`);
