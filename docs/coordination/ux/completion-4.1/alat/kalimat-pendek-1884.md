@@ -27,16 +27,18 @@
 
 ## Recount of all 2,181 short rows, 23 Dec (Bob: the honest way round)
 
+The 630 column was updated after their rules were opened: see `kalimat-630.md`.
+
 This replaces the «TRUE» and «MISLEADS none» readings of the 297 given earlier. TRUE only where the rule that makes the text true was opened.
 
 | Verdict | 297 with a status or negation word | 630 state-bearing | 1,254 plain | All 2,181 |
 |---|---|---|---|---|
-| TRUE | 1 | 1 | 0 | 2 |
-| READS RIGHT, RULE NOT OPENED | 277 | 606 | 0 | 883 |
-| HELD BY THE REGISTER | 9 | 4 | 5 | 18 |
-| NO CLAIM | 0 | 0 | 1,192 | 1,192 |
-| IMPRECISE | 2 | 2 | 1 | 5 |
-| MISLEADS | 1 | 1 | 0 | 2 |
+| TRUE | 1 | 304 | 0 | 305 |
+| READS RIGHT, RULE NOT OPENED | 277 | 103 | 0 | 380 |
+| HELD BY THE REGISTER | 9 | 6 | 5 | 20 |
+| NO CLAIM | 0 | 187 | 1,192 | 1,379 |
+| IMPRECISE | 2 | 10 | 1 | 13 |
+| MISLEADS | 1 | 4 | 0 | 5 |
 | NOT DRAWN | 7 | 16 | 56 | 79 |
 
 - Three rows of the first 110 were counted IMPRECISE and their ids were not written down. They sit inside READS RIGHT and are not identified.

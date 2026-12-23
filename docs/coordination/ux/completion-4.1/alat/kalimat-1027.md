@@ -4,7 +4,7 @@ Read on `origin/main` @ `7ced3343c`, by reading only; nothing run or rendered. T
 
 **Recounted 23 Dec.** TRUE only where the rule that makes the sentence true was opened and noted (the database condition, how a figure is counted, or the code that decides it). READS RIGHT, RULE NOT OPENED: compared with the line that draws it only; it is not a verdict that the sentence holds. HELD BY THE REGISTER: the register (claude/closure-4.1-record, MATRIX.md) holds the thing it describes as wrong; matched by me, sentence by sentence, from the row descriptions, not by the row owners.
 
-**Read: 1027 of 1027.** 163 TRUE, 606 READS RIGHT, RULE NOT OPENED, 16 HELD BY THE REGISTER, 187 NO CLAIM, 33 IMPRECISE, 1 MISLEADS, 14 NOT DRAWN, 6 by message, 1 RECORDED.
+**Read: 1027 of 1027.** 163 TRUE, 605 READS RIGHT, RULE NOT OPENED, 16 HELD BY THE REGISTER, 187 NO CLAIM, 34 IMPRECISE, 1 MISLEADS, 14 NOT DRAWN, 6 by message, 1 RECORDED.
 
 **The other rows, fewer than five words (2,181).** 1,884 carry no status or negation word (headings, buttons, labels, names, units): left unchecked at the time; read on 23 Dec, see `kalimat-pendek-1884.md`. The 297 that carry one («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») were then listed (Bob, 22 Dec 22:14Z):
 
@@ -471,7 +471,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 
 ## (c) Administrator
 
-370 rows: 91 TRUE, 180 READS RIGHT, RULE NOT OPENED, 1 HELD BY THE REGISTER, 79 NO CLAIM, 14 IMPRECISE, 2 NOT DRAWN, 3 by message.
+370 rows: 91 TRUE, 179 READS RIGHT, RULE NOT OPENED, 1 HELD BY THE REGISTER, 79 NO CLAIM, 15 IMPRECISE, 2 NOT DRAWN, 3 by message.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -735,7 +735,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `kenaikan.opsi.pindah_grup` | `components/kenaikan/KenaikanKelas.tsx:325` | NO CLAIM |
 | `kenaikan.opsi.pindah` | `components/kenaikan/KenaikanKelas.tsx:325` | NO CLAIM |
 | `kenaikan.semua.tidak` | `components/kenaikan/KenaikanKelas.tsx:339` | NO CLAIM |
-| `kenaikan.semua.diterapkan` | `components/kenaikan/KenaikanKelas.tsx:349` | READS RIGHT, RULE NOT OPENED |
+| `kenaikan.semua.diterapkan` | `components/kenaikan/KenaikanKelas.tsx:349` | IMPRECISE: «Diterapkan» reads as saved; it only fills the form, before confirmation |
 | `kenaikan.hasil.pindah` | `components/kenaikan/KenaikanKelas.tsx:377` | READS RIGHT, RULE NOT OPENED |
 | `kenaikan.berakhir.transfer_external` | `components/kenaikan/KenaikanKelas.tsx:398` (built name) | NO CLAIM |
 | `config.kesehatan.bukan_admin` | `components/konfigurasi/KartuKesehatan.tsx:41` | READS RIGHT, RULE NOT OPENED |
