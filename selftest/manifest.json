@@ -10443,6 +10443,11 @@
       "id": "S4H-E01",
       "runner": "static",
       "proves": "reads the copy table and the rendered html of the grid's key: a dash says there is not enough evidence yet"
+    },
+    {
+      "id": "S4H-C02",
+      "runner": "static",
+      "proves": "executes the Help panel's own source placing code against measured rects of the control and reads the stylesheet's scroll rule"
     }
   ]
 }

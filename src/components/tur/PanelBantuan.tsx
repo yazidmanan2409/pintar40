@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { t, type Locale, type Persona } from "@/lib/hle";
 import type { Tur } from "@/lib/tur";
+import { letakSamping } from "./letak";
 
 /**
  * BANTUAN — the panel behind the header control (§F).
@@ -46,7 +47,7 @@ export default function PanelBantuan({
 }) {
   const s = (k: Parameters<typeof t>[0]) => t(k, persona, { locale });
   const judulRef = useRef<HTMLHeadingElement>(null);
-  const [kotak, setKotak] = useState<{ top: number; right: number } | null>(null);
+  const [kotak, setKotak] = useState<CSSProperties | null>(null);
 
   useEffect(() => {
     function ukur() {
@@ -61,8 +62,9 @@ export default function PanelBantuan({
         setKotak(null);
         return;
       }
-      const r = el.getBoundingClientRect();
-      setKotak({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+      // the same rule as the tip's; the panel is tall, so it is also given the room on that side and scrolls inside it
+      const letak = letakSamping(el.getBoundingClientRect(), window.innerWidth, window.innerHeight);
+      setKotak(letak.ruang === null ? letak.kotak : { ...letak.kotak, maxHeight: letak.ruang });
     }
     ukur();
     window.addEventListener("resize", ukur);
@@ -111,10 +113,8 @@ export default function PanelBantuan({
     };
   }, [onTutup]);
 
-  const posisi = kotak ? { top: kotak.top, right: kotak.right } : undefined;
-
   return (
-    <div className="pin-bantuan" role="group" aria-labelledby="pin-bantuan-judul" style={posisi}>
+    <div className="pin-bantuan" role="group" aria-labelledby="pin-bantuan-judul" style={kotak ?? undefined}>
       <div className="pin-bantuan-atas">
         <h2 id="pin-bantuan-judul" className="pin-bantuan-judul" tabIndex={-1} ref={judulRef}>
           {s("tur.bantuan.judul")}
