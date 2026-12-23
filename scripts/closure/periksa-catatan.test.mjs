@@ -28,7 +28,7 @@ function dunia(ubah = () => {}) {
     berkas: ["audit/c01/record.md", "audit/sheet/record.md"],
     disposisi: [["C-01", "exception accepted (owner, 22 Dec) «accepted»"]],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
-    garis: [["L-1", "held", "a test"], ["L-2", "held", "a test"], ["L-3", "held", "a test"], ["P-151-1", "held", "a test"]],
+    garis: [["L-1", "Held by a test", "a test"], ["L-2", "Held by a test", "a test"], ["L-3", "Held by a test", "a test"], ["P-151-1", "Held by a test", "a test"]],
   };
   ubah(d);
   return {
@@ -124,7 +124,7 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), "seen"); }
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
@@ -316,39 +316,63 @@ test("planted: a ruling line that cannot be read is refused", () => {
     assert.ok(jenis(dunia((d) => { d.rulings.push(x); })).includes("ruling-line"), x);
 });
 
-// a unit is reported only with its list read: a named proof, a named reader who did not build it, what was not looked at
-const unit = (teks, ubah = () => {}) => periksa({ ...dunia(ubah), unit: teks, sha: SHA, reuse: () => false }).unit;
+// a unit is reported only through its run: it takes every marked row itself; the file holds only what is left out
+const unit = (teks, ubah = () => {}) => periksa({ ...dunia((d) => { d.matrix[0][1] = "approved for correction in S4"; ubah(d); }), unit: teks, sha: SHA, reuse: () => false }).unit;
 const salah = (teks, ubah) => unit(teks, ubah).refusals.map((r) => `${r.kind} ${r.id}`);
-test("unit control: a list whose rows have all three is not refused, and says what was not looked at", () => {
-  const u = unit("# a unit\nC-01\nA01\n");
+test("unit control: every marked row is taken, and what was not looked at is said", () => {
+  const u = unit("# nothing is left out\n");
   assert.deepEqual(u.refusals, []);
-  assert.deepEqual(u.belumDilihat, ["C-01: Firefox", "A01: Firefox"]);
+  assert.deepEqual([u.ids, u.belumDilihat], [1, ["C-01: Firefox"]]);
 });
 test("planted: a unit row with no named proof", () => {
-  assert.deepEqual(salah("C-01\n", (d) => { baris(d.record, "C-01")[6] = "walked"; }), ["unit-no-proof C-01"]);
+  assert.deepEqual(salah("", (d) => { baris(d.record, "C-01")[6] = "walked"; }), ["unit-no-proof C-01"]);
 });
 test("planted: a unit row whose reader is its builder, or is nobody the record knows", () => {
   for (const [dibuat, dibaca] of [["Sharon", "Sharon"], ["Second Eye and Sharon", "Sharon (walk)"], ["—", "Sharon"], ["Second Eye", "a reviewer"], ["Second Eye", "—"]])
-    assert.deepEqual(salah("C-01\n", (d) => { const r = baris(d.record, "C-01"); r[10] = dibuat; r[8] = dibaca; }), ["unit-reader C-01"], `${dibuat} / ${dibaca}`);
+    assert.deepEqual(salah("", (d) => { const r = baris(d.record, "C-01"); r[10] = dibuat; r[8] = dibaca; }), ["unit-reader C-01"], `${dibuat} / ${dibaca}`);
 });
 test("planted: a unit row with no «not looked at» entry", () => {
-  for (const x of ["", "—", "~~Firefox~~"]) assert.deepEqual(salah("C-01\n", (d) => { baris(d.record, "C-01")[11] = x; }), ["unit-not-looked C-01"], x);
+  for (const x of ["", "—", "~~Firefox~~"]) assert.deepEqual(salah("", (d) => { baris(d.record, "C-01")[11] = x; }), ["unit-not-looked C-01"], x);
 });
-test("planted: a unit list that is empty, repeats, names no row, or holds a line it cannot read", () => {
-  assert.deepEqual(salah("# nothing\n"), ["unit-empty list"]);
-  assert.deepEqual(salah("C-01\nC-01\n"), ["unit-twice C-01"]);
-  assert.ok(salah("C-77\n").includes("unit-no-row C-77"));
-  assert.deepEqual(salah("C-01\nand the rest\n"), ["unit-line line 2"]);
-});
-test("planted: a row marked for correction and left off a list that claims every one is refused", () => {
-  const tanda = (d) => { d.matrix.push(["C-02", "approved for correction in S4", "UNVERIFIED"]); };
-  assert.deepEqual(salah("every-marked-row\nC-01\n", tanda), ["unit-missing C-02"]);
-  assert.deepEqual(salah("every-marked-row\nC-01\nnot-here C-02 another unit\n", tanda), []);
-  assert.deepEqual(salah("every-marked-row\nC-01\nnot-here C-02\n", tanda), ["unit-line line 3", "unit-missing C-02"]);
-  // a row of the corrections table counts whatever its words are
+test("planted: a row of the corrections table is taken with no list to name it", () => {
   const w = dunia();
-  const m = `${w.matrix}\n\n| Id | What a person misses today | Status |\n|---|---|---|\n| C-03 | a fault with no mark in its words | FAIL |`;
-  assert.deepEqual(periksa({ ...w, matrix: m, unit: "every-marked-row\nC-01\n", sha: SHA, reuse: () => false }).unit.refusals.map((r) => `${r.kind} ${r.id}`), ["unit-missing C-03"]);
+  const m = `${w.matrix}\n\n| Id | What a person misses today | Status |\n|---|---|---|\n| C-03 | x | UNVERIFIED |`;
+  const r = periksa({ ...w, matrix: m, unit: "", sha: SHA, reuse: () => false }).unit;
+  assert.ok(r.refusals.some((x) => `${x.kind} ${x.id}` === "unit-no-proof C-03"));
+});
+test("a row is left out only by name, with a known reason and whose decision it is", () => {
+  const tanda = (d) => { d.matrix.push(["C-02", "correct in 4.1", "FAIL"]); };
+  assert.deepEqual(salah("not-here C-02 · another unit · Chief Architect\n", tanda), []);
+  for (const x of ["not-here C-02 · not now · Chief Architect", "not-here C-02 · another unit", "not-here C-02 another unit", "C-02"])
+    assert.ok(salah(`${x}\n`, tanda).includes("unit-line line 1"), x);
+  assert.deepEqual(salah("not-here C-77 · another unit · Chief Architect\n"), ["unit-no-row C-77"]);
+});
+
+// no finding stays outside the register: the design check's rows and the ledger's open and deferred findings
+const asal = (ubah, desain) => periksa({ ...dunia(ubah), desain, sha: SHA, reuse: () => false }).refusals
+  .filter((r) => /^(design|carried|ledger-un)/.test(r.kind)).map((r) => `${r.kind} ${r.id}`);
+const rancang = "| Id | Line · page | Finding | Class |\n|---|---|---|---|\n| DC-01 | A2 | x | NOT A BREACH |";
+test("an id the ledger writes with two numbers is read as a row", () => {
+  assert.ok(!jenis(dunia((d) => { d.matrix.push(["P-142-2", "a finding", "FAIL"], ["P-API-1", "another", "FAIL"]); })).includes("line"));
+});
+test("planted: a design-check row with no register row", () => {
+  assert.deepEqual(asal(() => {}, rancang), ["design-missing DC-01"]);
+});
+test("planted: a row carried by a row that is not there", () => {
+  const w = dunia();
+  const tambah = (c) => ({ ...w, matrix: `${w.matrix}\n\n| Id | Finding | Covered by | Status |\n|---|---|---|---|\n| DC-01 | x | ${c} | NOT APPLICABLE |` });
+  const r = (c) => periksa({ ...tambah(c), sha: SHA, reuse: () => false }).refusals.filter((x) => x.kind === "carried-nowhere").map((x) => x.id);
+  assert.deepEqual(r("C-99"), ["DC-01"]);
+  assert.deepEqual(r("—"), []);
+});
+test("planted: an open or deferred ledger finding that no register row carries, or a standing nobody knows", () => {
+  const baris1 = (d, x) => { d.garis[0] = ["L-1", x, "nothing names a row"]; };
+  for (const x of ["Open: nothing showed it closed", "Placed in 4.5", "Exception accepted: after 4.1", "Decided 22 Dec: not yet built"])
+    assert.deepEqual(asal((d) => baris1(d, x)), ["ledger-uncarried L-1"], x);
+  assert.deepEqual(asal((d) => baris1(d, "Parked")), ["ledger-unknown L-1"]);
+  for (const x of ["Closed by reading", "Withdrawn", "Right by reading, nothing holds it"]) assert.deepEqual(asal((d) => baris1(d, x)), [], x);
+  assert.deepEqual(asal((d) => { d.garis[0] = ["L-1", "Open: x", "C-01"]; d.matrix[0][2] = "FAIL"; }), []);
+  assert.deepEqual(asal((d) => { baris1(d, "Open: x"); d.matrix[0][1] = "covers L-1"; d.matrix[0][2] = "FAIL"; }), []);
 });
 
 // every identified issue has one disposition, and «after 4.1» or an exception only with the owner's words

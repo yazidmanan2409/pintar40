@@ -235,11 +235,33 @@ Ten keys Daisy could not trace, traced by what each is for. Code read, nothing w
 | DC10-1 | Condition of the DC-10 exception: every fact on the ID card can be read in normal text beneath it, on a phone. Shown by the walker on the final version | UNVERIFIED |
 | DC33-1 | Condition of the DC-33 exception (4.1 only): the links with typed arrows can be read, reached and used, with the keyboard and by their accessible name. Shown by the walker on the final version | UNVERIFIED |
 
+### The design check’s other rows: carried by another row, or judged not a breach (`DESIGN-CHECK.md`)
+
+| Id | Finding | Covered by | Status |
+|---|---|---|---|
+| DC-01 | The role card's text lies over itself at 1280 and 768 | S4-08 | NOT APPLICABLE |
+| DC-02 | The held «Pengukuran» row's text lies over itself | S4-08 | NOT APPLICABLE |
+| DC-03 | Row parts run together, on screen and ~~read aloud~~ in the accessibility tree (ZU-05) | C-72 | NOT APPLICABLE |
+| DC-20 | A bar, not one dot per learner, at 1280 | C-09 | NOT APPLICABLE |
+| DC-21 | Five step dots with no names (judged not a breach of Version 1) | — | NOT APPLICABLE |
+| DC-22 | The class grid is cut at the right at 1280 (judged not a breach of Version 1) | — | NOT APPLICABLE |
+| DC-23 | Section C's heading sits flush against the box above; the footer was said to be out of line | DC-18 | NOT APPLICABLE |
+| DC-24 | Leave for after 4.1 | L-159 | NOT APPLICABLE |
+| DC-26 | «Akun saya» and «Laporan saya» say «Anda» to a primary-school pupil (judged not a breach of Version 1) | — | NOT APPLICABLE |
+| DC-30 | Which steps are done is told by the dots alone (judged not a breach of Version 1) | — | NOT APPLICABLE |
+| DC-36 | The «Pemahaman» and «Kenaikan» cards give the reason without «Belum dapat disimpulkan.» | C-04 | NOT APPLICABLE |
+| DC-38 | «Belum dapat disimpulkan.» is repeated under heading after heading (judged not a breach of Version 1) | — | NOT APPLICABLE |
+| DC-39 | Figures carry no date or time of counting | C-03 | NOT APPLICABLE |
+| DC-41 | The count sentence comes after the reading suggestion and the retake line | C-12 | NOT APPLICABLE |
+| DC-42 | The column «Target» reads «tercapai», «tercapai → belum tercapai» | C-56 | NOT APPLICABLE |
+| DC-43 | The same small links (back link 21 px on 13; footer 22 px) | DC-05, DC-07 | NOT APPLICABLE |
+| DC-44 | The sentence saying where the tour went is mostly off the left edge | C-51 | NOT APPLICABLE |
+
 ## Professional learning: added rows
 
 | # | Requirement | Status | Finding |
 |---|---|---|---|
-| PL-01 | Sittings without an end date | UNVERIFIED | the facts are with Sharon and not yet entered; one numbering with C-57. The seven-day deadline is decided (owner, 22 Dec; under C-57): «Apply the narrow seven-day deadline for 4.1.» Only the attempt after the one «Tidak dihitung» |
+| PL-01 | Sittings without an end date; in S4, unit B (Chief Architect, 23 Dec) | UNVERIFIED | the facts are with Sharon and not yet entered; one numbering with C-57. The seven-day deadline is decided (owner, 22 Dec; under C-57): «Apply the narrow seven-day deadline for 4.1.» Only the attempt after the one «Tidak dihitung» |
 
 ## Corrections: one id each, and what a person misses today
 
@@ -276,7 +298,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-54 | A greyed date in a release move may give no reason. | W-08 | — | omitted, to confirm on screen | correct in 4.1 where the screen confirms it | UNVERIFIED |
 | C-55 | English says «Educators’» where the retired word was replaced by school or teacher. Two strings. | F15 (2); L-24, which the owner moved to S4 | — | omitted until S4 is seen | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-56 | A participant’s result reads «Tercapai», a retired word. The Uji Penguasaan certifies (read from the mode policy), so the words are «Lulus» / «Belum lulus». The same retired word is also in the Studio’s correction preview (L-74). | F15 (3) | — | omitted | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
-| C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. **In the reviewer’s words** (22 Dec; code reading, nothing tested): «In professional learning, a participant who is shut out mid-assessment can’t get back in. With a time limit or closing date they are scored on what was saved and use an attempt; without one it stays open and unscored. Where only one attempt is allowed they get no second try, and no extra attempt can be requested in professional learning.» | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding | own unit, approved (professional learning, with PL-01): «preserve historical evidence and existing assessment governance». **Deadline** (owner, 22 Dec, about 13:20Z, word for word): «Approve seven days as the professional-learning assessment deadline for 4.1. After 4.1, both the completion deadline and reassessment waiting period should become configurable by authorised school administrators, with defaults of seven and fourteen days respectively. Record this in the roadmap. Do not expand the current implementation scope.» What it settles for this unit: once the one «Tidak dihitung» is used, the next sitting closes seven days after its start, or on the assignment’s own date if that is earlier. **How far the seven days reach** (owner, 22 Dec): «Apply the narrow seven-day deadline for 4.1.» Only the attempt after the one «Tidak dihitung». **Nothing answered by the closing date** (owner, 22 Dec, word for word): «Agreed, score it as today when time runs out»: the attempt is used and scored as any ending by time, with no new state. Not built or observed | ~~UNVERIFIED~~ FAIL |
+| C-57 | ~~Held until the reviewer has read it.~~ A professional-learning participant who loses the session during a Mastery Check cannot be permitted to continue through the product. **In the reviewer’s words** (22 Dec; code reading, nothing tested): «In professional learning, a participant who is shut out mid-assessment can’t get back in. With a time limit or closing date they are scored on what was saved and use an attempt; without one it stays open and unscored. Where only one attempt is allowed they get no second try, and no extra attempt can be requested in professional learning.» | F18 row 1 (reviewer’s words) | — | ~~held~~ wording finding | ~~own unit,~~ approved; in S4, unit B (Chief Architect, 23 Dec) (professional learning, with PL-01): «preserve historical evidence and existing assessment governance». **Deadline** (owner, 22 Dec, about 13:20Z, word for word): «Approve seven days as the professional-learning assessment deadline for 4.1. After 4.1, both the completion deadline and reassessment waiting period should become configurable by authorised school administrators, with defaults of seven and fourteen days respectively. Record this in the roadmap. Do not expand the current implementation scope.» What it settles for this unit: once the one «Tidak dihitung» is used, the next sitting closes seven days after its start, or on the assignment’s own date if that is earlier. **How far the seven days reach** (owner, 22 Dec): «Apply the narrow seven-day deadline for 4.1.» Only the attempt after the one «Tidak dihitung». **Nothing answered by the closing date** (owner, 22 Dec, word for word): «Agreed, score it as today when time runs out»: the attempt is used and scored as any ending by time, with no new state. Not built or observed | ~~UNVERIFIED~~ FAIL |
 | C-58 | ~~Held until the reviewer has read it.~~ The revocation confirmation says a new certificate can be issued; for that result it cannot. **Seen** (Z-UX): the table’s confirmation says it; the review card’s does not (C-71). | F18 row 2 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-59 | ~~Held until the reviewer has read it.~~ A Studio setting for working offline is saved and has no effect. (confirmed by reading) | F18 row 3 (reviewer’s words) | — | ~~held~~ wording finding | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-60 | ~~Held until the reviewer has read it.~~ A line promises reopening with a PIN; not every account can. | F18 row 4 (reviewer’s words) | — | wording finding | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
@@ -298,10 +320,10 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-76 | One school year reads «2026/27» in one place and «2026/2027» in another. (re-read) | L-89 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
 | C-77 | On their own staff page (reached by its address) the last administrator is offered «Lepaskan» and told another administrator does it. (helper’s reading) | L-152 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
 | C-78 | A refused upload can be announced twice to a screen reader. (helper’s reading) | L-06 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
-| C-79 | ~~«Every finished chapter» can be said while a finished chapter is uncounted or has no official result (the row 5b choice of AR-C may mean this). (re-read)~~ Ruled: a chapter the record does not count is shown with its own word and is left out of the summary sentence’s counts (below). | L-14 | — | ~~omitted, listed as closed~~ built as ruled | ~~new: for the list~~ **not an omission: allowed by ruling; not for the list** | UNVERIFIED |
+| C-79 | ~~«Every finished chapter» can be said while a finished chapter is uncounted or has no official result (the row 5b choice of AR-C may mean this). (re-read)~~ Ruled: a chapter the record does not count is shown with its own word and is left out of the summary sentence’s counts (below).; in S4: proof owed on the final version (Chief Architect, 23 Dec) | L-14 | — | ~~omitted, listed as closed~~ built as ruled | ~~new: for the list~~ **not an omission: allowed by ruling; not for the list** | UNVERIFIED |
 | C-80 | The English activity log says «Section», «Grade», «Class created». (re-read) | L-20 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
 | C-81 | The teacher’s list numbers only open attempts; a handed-in or ended retake says «extra attempt» with no number. (re-read) | L-43 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
-| C-82 | ~~A «not yet» result that does not certify still shows «Sudah kuat» cards beside it. (re-read)~~ Ruled: «Sudah kuat» is dropped only beside a result that certifies (below). | L-59 | — | ~~omitted, listed as closed~~ built as ruled | ~~new: for the list~~ **not an omission: allowed by ruling; not for the list** | UNVERIFIED |
+| C-82 | ~~A «not yet» result that does not certify still shows «Sudah kuat» cards beside it. (re-read)~~ Ruled: «Sudah kuat» is dropped only beside a result that certifies (below).; in S4: proof owed on the final version (Chief Architect, 23 Dec) | L-59 | — | ~~omitted, listed as closed~~ built as ruled | ~~new: for the list~~ **not an omission: allowed by ruling; not for the list** | UNVERIFIED |
 | C-83 | The locked-screen and device pages still have no side panel like the other sign-in pages. (helper’s reading) | L-115 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
 | C-84 | The integrity list shows a quick test’s stored title and time beside the school’s time. (helper’s reading) | L-121 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
 | C-85 | Assessment rules show the full form at a school with no package, with no link to make one. (helper’s reading) | L-132 | — | omitted, listed as closed | ~~new: for the list~~ correct in 4.1 (approved finding, recorded closed and not built; Chief Architect, 22 Dec) | ~~UNVERIFIED~~ FAIL |
@@ -447,7 +469,7 @@ One further thing seen on the way, not checked: the learner home’s «ready for
 | C-35 | L-129 | A learner is offered a staff role, then told it is not your authority. |  | | `AUDIT-79-TEMUAN-J8.md` line 68 | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-36 | L-133 | The last administrator’s refusal begins «This request was not filed». |  | | `AUDIT-79-TEMUAN-J8.md` line 72 | nothing found | CONVENIENCE | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-37 | L-141 | «Minta membaca lagi» ticks every lesson in advance. | yes | | `AUDIT-79-TEMUAN-J5.md` line 106 | nothing found | SHOULD | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
-| C-38 | L-143 | A draft nobody accepted can still be marked as checked; it is held only at submission. | yes | ~~narrowed by the reviewer’s ruling of 9 Dec; no owner decision found~~ ~~EXCEPTION PROPOSED: the reviewer narrowed an approved binding and did not take it to the owner, and says so; the owner’s to decide~~ approved to be built (own unit) | `AUDIT-79-TEMUAN-J6.md` line 94 | nothing found | SHOULD | own unit, approved | ~~UNVERIFIED~~ FAIL |
+| C-38 | L-143 | A draft nobody accepted can still be marked as checked; it is held only at submission. | yes | ~~narrowed by the reviewer’s ruling of 9 Dec; no owner decision found~~ ~~EXCEPTION PROPOSED: the reviewer narrowed an approved binding and did not take it to the owner, and says so; the owner’s to decide~~ approved to be built (own unit) | `AUDIT-79-TEMUAN-J6.md` line 94 | nothing found | SHOULD | ~~own unit,~~ approved; in S4, unit B (Chief Architect, 23 Dec) | ~~UNVERIFIED~~ FAIL |
 | C-39 | L-144 | A keyboard or screen-reader user cannot reach the held «Ajukan» button. | yes | | `AUDIT-79-TEMUAN-J6.md` line 123 | nothing found | SHOULD | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-40 | L-145 | One English page says both «handed in» and «submitted». | yes | my ledger reconciliation had this as closed; it was wrong | `AUDIT-79-TEMUAN-J5.md` line 131 | nothing found | CONVENIENCE | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
 | C-41 | L-148 | A staff unit is offered as a class place, then refused with the learner’s sentence. |  | | `AUDIT-79-TEMUAN-J8.md` line 127 (local reproduction) | ~~nothing found~~ owner, 22 Dec: correct in 4.1 | CONVENIENCE | correct in 4.1 | ~~UNVERIFIED~~ FAIL |
@@ -540,10 +562,10 @@ Entered by id in the corrections table above. **Approval to correct is not a pas
 | OW-01 | Pass marks are never rounded up; the approved rule applies to the actual score, shown precisely enough to explain the verdict | the owner’s decisions on the 33 lines, 22 Dec | NOT ESTABLISHED until built: approved, to be built in S4; the item is C-63 | ~~UNVERIFIED~~ FAIL | — |
 | OW-02 | After a revocation there is no new attempt for now, pending educational policy; revoking a certificate is not invalidating the achievement | the owner’s decisions on the 33 lines, 22 Dec | PRESENT by reading: `lulus_berlaku` (`supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql:39-51`) looks at the result in force, not at the certificate, so withdrawing a certificate leaves the pass standing and opens no attempt. Whether withdrawing can also set the result aside was not traced by the Chief Architect; by my reading `revoke_certificate` (`20261111100000_an_operational_change_says_what_it_was.sql:354`) writes the certificate’s status and an audit row and nothing on the result. The corrections that also withdraw a certificate: not traced. No test names this case | UNVERIFIED | Bob |
 | OW-03 | «One known limit is not accepted and is to be corrected before closure» | the owner, 22 Dec | proof incomplete; under review | ~~UNVERIFIED~~ FAIL | Sharon |
-| OW-04 | Ruling 46 stays for a corrected chapter version; the page must say so | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed | NOT ESTABLISHED: the page’s line was not read for this row; the counting across versions is RU-08 | UNVERIFIED | — |
-| OW-05 | An extended closing date does not reach a learner already inside a Pemetaan Awal that had one; the form must say so; the behaviour is after 4.1 | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed | proof incomplete; under review | UNVERIFIED | — |
-| OW-06 | «preserve the approved thresholds and maintenance rules»: 50% and 80%, safety first; a school administrator may start planned maintenance at once | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed | NOT ESTABLISHED: the thresholds were not read for this row; the start at once is SR-31 | UNVERIFIED | — |
-| OW-07 | New requirement: «For a previously passing learner whose result becomes failing after recalculation, establish an authorised resolution path under the existing additional-attempt policy. Do not introduce unrestricted retakes.» | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed | proof incomplete; under review | UNVERIFIED | Sharon is establishing it |
+| OW-04 | Ruling 46 stays for a corrected chapter version; the page must say so | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed; in S4 | NOT ESTABLISHED: the page’s line was not read for this row; the counting across versions is RU-08 | UNVERIFIED | — |
+| OW-05 | An extended closing date does not reach a learner already inside a Pemetaan Awal that had one; the form must say so; the behaviour is after 4.1 | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed; in S4 | proof incomplete; under review | UNVERIFIED | — |
+| OW-06 | «preserve the approved thresholds and maintenance rules»: 50% and 80%, safety first; a school administrator may start planned maintenance at once | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed; in S4 | NOT ESTABLISHED: the thresholds were not read for this row; the start at once is SR-31 | UNVERIFIED | — |
+| OW-07 | New requirement: «For a previously passing learner whose result becomes failing after recalculation, establish an authorised resolution path under the existing additional-attempt policy. Do not introduce unrestricted retakes.» | owner, 22 Dec, ~~22:20Z, after 22:22Z~~ 22:23Z, as relayed; in S4 | proof incomplete; under review | UNVERIFIED | Sharon is establishing it |
 
 ## C-53 against the existing refusal rules (owner’s line 24; code read, nothing walked)
 
@@ -701,7 +723,7 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 
 | Ref | Requirement | Status |
 |---|---|---|
-| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) (database item 9) | UNVERIFIED |
+| T-01 | Publishing re-runs the content check and refuses an open error: the approved high test covers approval and sealing only (re-read) (database item 9); in S4, unit B (Chief Architect, 23 Dec) | UNVERIFIED |
 | T-02 | A draft added after the mark makes it stale | UNVERIFIED |
 | T-03 | The PIN is never in the address, history or storage, or sent twice (only a walk script, not in CI) | UNVERIFIED |
 | T-04 | A lapsed role keeps e-mail sign-in | UNVERIFIED |
@@ -1232,7 +1254,7 @@ The plan is the owner’s own document and is not in the repository. These are t
 
 | Id | Requirement as approved | Source | What main shows | Status |
 |---|---|---|---|---|
-| TL-01 | A run in which no test passed is never green: it says «NOTHING RUN» and fails, targeted or whole, local or CI; a run with justified skips says how many were not run beside its result (T-LOCAL-ZERO) | the Chief Architect, 22 Dec; `docs/post-4.1/AUDIT-79-LEDGER.md:865-869` | Not built: by reading `selftest/run.ts:1838` still answers green with 0 passed and only justified skips. Second Eye builds, the reviewer reviews | FAIL |
+| TL-01 | A run in which no test passed is never green: it says «NOTHING RUN» and fails, targeted or whole, local or CI; a run with justified skips says how many were not run beside its result (T-LOCAL-ZERO); in S4, unit B (Chief Architect, 23 Dec) | the Chief Architect, 22 Dec; `docs/post-4.1/AUDIT-79-LEDGER.md:865-869` | Not built: by reading `selftest/run.ts:1838` still answers green with 0 passed and only justified skips. Second Eye builds, the reviewer reviews | FAIL |
 
 ### The certificate conditions specification, and what the Z closure audit left open
 
@@ -1540,6 +1562,19 @@ Z-UX’s lines, entered word for word; «I» is Z-UX.
 | ZU-11 | E07 way out «the page offers no download» | I listed its buttons and some links | not every link | UNVERIFIED |
 | ZU-12 | E03 record: screen lock «walked in j10 and ar-e3b» | j10 reached it on `73ead4a3`, an older build; ar-e3b did not walk it at all | the lock on the current build. Struck through in the record, `76e828fac` | UNVERIFIED |
 | ENV-01 | General, for every row and capture in this record | everything seen so far was seen in Chromium only | no Safari and no screen reader was ever run | UNVERIFIED |
+
+## Ledger findings placed later, which no row carried until 23 Dec
+
+| Id | What a person misses today | Status |
+|---|---|---|
+| L-26 | The maintenance collision advice is computed from the assignment’s closing time, not from running sittings, so it can advise the wrong start | FAIL |
+| L-27 | A «Lainnya» maintenance row reads «Alasan (dicatat): …» instead of a named reason | FAIL |
+| L-28 | The row’s remaining minutes on an A3 screen come from the assignment’s closing time, not the sitting’s own time | FAIL |
+| L-29 | Schools affected by a key correction hear of it in the app only; the e-mail was not built | FAIL |
+| L-30 | The 4.0 «broader audit presentation», how the audit trail reads to an admin, was not built | FAIL |
+| L-35 | After a rollover an old transfer request is still accepted and is refused only at the last step, leaving a dangling row | FAIL |
+| P-142-2 | A lesson page makes a signed address only to check whether a file is there | FAIL |
+| P-API-1 | The reviewer’s item; detail held in a restricted location | FAIL |
 
 ## For the after-4.1 list (given by the Chief Architect, 22 Dec)
 

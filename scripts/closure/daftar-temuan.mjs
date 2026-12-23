@@ -19,7 +19,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, daftarPerlu, kumpul, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, daftarPerlu, kumpul, periksaAsal, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
@@ -36,7 +36,7 @@ const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); 
 const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
   ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
 
-export function susun({ matrix, sheet, disposisi, record, pribadi, dahulu, commit }) {
+export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribadi, dahulu, commit }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -68,6 +68,9 @@ export function susun({ matrix, sheet, disposisi, record, pribadi, dahulu, commi
   const dispo = new Map();
   for (const t of D) for (const r of t.rows) dispo.set(r.sel[0], [dispo.get(r.sel[0]), isi(r.sel[1])].filter(Boolean).join(" · "));
 
+  // nothing stays outside the register, and a row carried by another says which
+  periksaAsal({ matriks: M, M: kumpul(M), S: kumpul(S), desain, ledgerTabel: ledger, tolak });
+  const dibawa = new Set(M.filter((t) => t.head?.includes("Covered by")).flatMap((t) => t.rows.filter((r) => isi(r.sel[t.head.indexOf("Covered by")])).map((r) => r.sel[0])));
   const isu = daftarPerlu(M, kumpul(M), kumpul(S));
   // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
   for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
@@ -77,7 +80,7 @@ export function susun({ matrix, sheet, disposisi, record, pribadi, dahulu, commi
   for (const x of baris.values()) {
     x.status = URUT_STATUS.find((s) => x.statuses.has(s)) ?? "NO STATUS";
     if (!isu.has(x.id)) {
-      const aturan = x.id.startsWith("DB-") ? "database acceptance evidence row" : x.status === "NOT APPLICABLE" ? "not applicable"
+      const aturan = dibawa.has(x.id) ? "carried by another row" : x.id.startsWith("DB-") ? "database acceptance evidence row" : x.status === "NOT APPLICABLE" ? "not applicable"
         : x.status === "VERIFIED PASS" ? "verified pass, no fault recorded" : `no fault recorded (${x.status})`;
       ditinggal.set(aturan, (ditinggal.get(aturan) ?? 0) + 1);
       continue;
@@ -146,7 +149,7 @@ function utama(argv) {
     const f = (n) => readFileSync(join(dir, n), "utf8");
     const dahulu = [...git("log", "-p", "--no-color", "--format=", "--", "MATRIX.md", "VERIFICATION-SHEET.md").matchAll(/^\+\| *(?:~~)?([^~|\n]+?)(?:~~)? *\|/gm)]
       .map((m) => m[1]).filter((id) => ID.test(id));
-    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"),
+    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"),
       pribadi: rahasia ? readFileSync(rahasia, "utf8") : undefined, dahulu, commit: git("rev-parse", "HEAD").trim() };
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const h = susun(masuk);

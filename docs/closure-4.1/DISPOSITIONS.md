@@ -33,7 +33,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-54 | correct in 4.1 (builder and work package not in the record) |
 | C-55 | correct in 4.1 (builder and work package not in the record) |
 | C-56 | correct in 4.1 (builder and work package not in the record) |
-| C-57 | — |
+| C-57 | correct in 4.1 (Second Eye, unit B) |
 | C-58 | correct in 4.1 (builder and work package not in the record) |
 | C-59 | correct in 4.1 (builder and work package not in the record) |
 | C-60 | correct in 4.1 (builder and work package not in the record) |
@@ -106,7 +106,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-35 | correct in 4.1 (builder and work package not in the record) |
 | C-36 | correct in 4.1 (builder and work package not in the record) |
 | C-37 | correct in 4.1 (builder and work package not in the record) |
-| C-38 | — |
+| C-38 | correct in 4.1 (Second Eye, unit B) |
 | C-39 | correct in 4.1 (builder and work package not in the record) |
 | C-40 | correct in 4.1 (builder and work package not in the record) |
 | C-41 | correct in 4.1 (builder and work package not in the record) |
@@ -208,7 +208,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | TP-38 | — |
 | PoR-19 | — |
 | US-04 | — |
-| TL-01 | — |
+| TL-01 | correct in 4.1 (Second Eye, unit B) |
 | ZO-04 | — |
 | CD-03 | — |
 | CD-05 | — |
@@ -221,3 +221,11 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SE-02 | — |
 | BB-01 | — |
 | RQ-09 | correct in 4.1 (Builder Two, package 5) |
+| L-26 | — |
+| L-27 | — |
+| L-28 | — |
+| L-29 | — |
+| L-30 | — |
+| L-35 | — |
+| P-142-2 | — |
+| P-API-1 | — |

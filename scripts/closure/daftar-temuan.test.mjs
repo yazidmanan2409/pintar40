@@ -19,7 +19,7 @@ const dunia = (ubah = () => {}) => {
     matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
     sheet: tabel(["Id", "Checked", "Status"], d.sheet),
     disposisi: tabel(["Id", "Disposition"], d.disposisi),
-    record: "", pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
+    record: "", desain: d.desain, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
   });
 };
 const salah = (ubah) => dunia(ubah).refusals.map((r) => `${r.kind} ${r.id}`);
@@ -44,6 +44,14 @@ test("planted: a row under a heading the reader does not know is refused", () =>
 });
 test("planted: one id with two different statuses is refused", () => {
   assert.deepEqual(salah((d) => { d.lain.push(["C-01", "again", "UNVERIFIED"]); }), ["two-statuses C-01"]);
+});
+test("planted: a row covered by a row that is not there, and a design finding with no row", () => {
+  const dc = (c) => (d) => { d.tambahan = `\n\n| Id | Finding | Covered by | Status |\n|---|---|---|---|\n| DC-01 | x | ${c} | NOT APPLICABLE |`; };
+  assert.deepEqual(salah(dc("C-99")), ["carried-nowhere DC-01"]);
+  const h = dunia(dc("C-01"));
+  assert.deepEqual(h.refusals, []);
+  assert.match(h.teks, /left out, carried by another row: 1/);
+  assert.deepEqual(salah((d) => { d.desain = "| Id | Finding |\n|---|---|\n| DC-02 | y |"; }), ["design-missing DC-02"]);
 });
 test("a private entry fills its held row in the same total, and one without a row is refused", () => {
   const isi = (id) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], [[id, "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"]]);

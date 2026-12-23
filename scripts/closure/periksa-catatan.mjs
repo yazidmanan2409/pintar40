@@ -13,12 +13,15 @@
  * that says FAIL or EXCEPTION ACCEPTED) exactly one of eight dispositions; «after 4.1» and an exception carry the owner's
  * words. The run prints how many stand under each, so the owner's list is drawn from the record.
  *
- * ONE UNIT IS REPORTED ONLY THROUGH ITS OWN RUN:  ... --unit <list> [--manifest <candidate's>] [--captures <candidate>]
- * The list has one id on a line («#» starts a comment). The run refuses a listed id whose record line has no named proof,
- * no «Independent reviewer» the record knows who is not among its «Built by», or nothing under «Not looked at», and it
- * prints what was not looked at. With the line «every-marked-row», a matrix row marked for correction (every row under
- * «What a person misses today», every S4 and database row among them) must be listed, or left out by name and reason: «not-here <id> <reason>».
+ * ONE UNIT IS REPORTED ONLY THROUGH ITS OWN RUN:  ... --unit <file> [--manifest <candidate's>] [--captures <candidate>]
+ * The run takes every marked row itself (under «What a person misses today», every S4 and database row, every row that
+ * says FAIL or whose words mark it for correction; accepted exceptions and «not applicable» aside). The file holds only
+ * what is left out, one line each: «not-here <id> · <reason> · <whose decision>»; a reason it does not know refuses.
+ * The run refuses a taken row whose record line has no named proof, no «Independent reviewer» the record knows who is
+ * not among its «Built by», or nothing under «Not looked at», and it prints what was not looked at.
  *
+ * NOTHING STAYS OUTSIDE THE REGISTER: every id of DESIGN-CHECK.md is a row; a row «Covered by» another names rows that
+ * are identified issues; every open or deferred finding of the ledger table is carried by such a row. *
  * Every owner ruling has one line in the matrix's ruling table, and every listed approval one line in its table; a line
  * names rows that are there, or says one of the known other dispositions; a ruling has one line only. A requirement row
  * that says VERIFIED PASS names, in text that is not struck through, a test that selftest/manifest.json holds, or a
@@ -49,7 +52,7 @@ export const BUTIR = Object.entries(PER_BAGIAN).flatMap(([p, n]) => Array.from({
 const STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS"];
 const BELUM_SELESAI = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED"];
 const KOLOM_STATUS = ["Status", "Disposition", "Owner, 22 Dec (as relayed)"];
-export const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|[A-L]\d\d)$/;
+export const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|P-(?:API|\d{1,3})-\d{1,3}|[A-L]\d\d)$/;
 
 /** the tables that explain and hold no row, each by its whole heading */
 const PENJELAS = new Set([
@@ -261,40 +264,6 @@ function namaDalam(sel) {
 /** a matrix row the record marks for correction, and not already closed as an exception or as not applicable */
 const DITANDAI = /correct in 4\.1|approved for correction|correction in S4|in S4\b|built in S4|to be corrected|approved: correct/i;
 
-function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, tolak }) {
-  const ids = [], bukanDiSini = new Set(), belumDilihat = [];
-  let semuaYangDitandai = false;
-  daftar.split("\n").forEach((baris, i) => {
-    const t = baris.replace(/#.*$/, "").trim();
-    if (!t) return;
-    const lain = /^not-here (\S+) \S.*$/.exec(t);
-    if (t === "every-marked-row") semuaYangDitandai = true;
-    else if (lain && ID.test(lain[1])) bukanDiSini.add(lain[1]);
-    else if (ID.test(t)) ids.push(t);
-    else tolak("unit-line", `line ${i + 1}`, "a line of the unit list that cannot be read");
-  });
-  if (!ids.length) tolak("unit-empty", "list", "the unit list names no row");
-  for (const [id, xs] of Map.groupBy(ids, (x) => x)) if (xs.length > 1) tolak("unit-twice", id, "listed twice");
-  for (const id of new Set(ids)) {
-    if (!S.has(id) && !M.has(id)) tolak("unit-no-row", id, "no row in the sheet or the matrix");
-    const r = R.get(id);
-    if (!adaBukti(tanpaCoret(r?.evidence ?? ""), tes, adaBerkas)) tolak("unit-no-proof", id, "its record line names no test or capture");
-    const dibuat = namaDalam(r?.builder), dibaca = namaDalam(r?.reviewer);
-    if (!dibuat || !dibaca || dibaca.some((n) => dibuat.includes(n))) tolak("unit-reader", id, "no named reader who is not its builder");
-    if (kosong(r?.notLooked)) tolak("unit-not-looked", id, "no «not looked at» entry");
-    else belumDilihat.push(`${id}: ${tanpaCoret(r.notLooked).trim()}`);
-  }
-  if (semuaYangDitandai) {
-    // by the table a row stands in, not only by its words: the corrections table and the S4 table are all marked
-    const wajib = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((x) => x.sel[0])));
-    for (const [id, m] of M) {
-      if (ids.includes(id) || bukanDiSini.has(id) || m.statuses.has("EXCEPTION ACCEPTED") || m.statuses.has("NOT APPLICABLE")) continue;
-      if (wajib.has(id) || /^(S4|DB)-/.test(id) || DITANDAI.test(tanpaCoret(m.teks))) tolak("unit-missing", id, "marked for correction and not on the list");
-    }
-  }
-  return { ids: new Set(ids).size, belumDilihat };
-}
-
 const WHO = `(?:${NAMA.join("|")})`, OWNER_WORDS = "\\(owner, \\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\) «[^»]+»";
 /** the eight dispositions; a cell is exactly one of them */
 export const DISPOSISI = [
@@ -308,10 +277,65 @@ export const DISPOSISI = [
   ["no fault found", new RegExp(`^no fault found \\(${WHO}, [^()]+\\)$`)],
 ];
 
+/** why a marked row may be left out of a unit's run; any other reason refuses */
+const ALASAN = ["another unit", "deferred by the owner", "placed in 4.5"];
+
+function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, tolak }) {
+  const luar = new Map(), belumDilihat = [];
+  daftar.split("\n").forEach((baris, i) => {
+    const t = baris.replace(/#.*$/, "").trim();
+    if (!t) return;
+    const [, id, alasan, siapa] = /^not-here (\S+) · ([^·]+) · (\S[^·]*)$/.exec(t) ?? [];
+    if (id && ID.test(id) && ALASAN.includes(alasan.trim()) && siapa) luar.set(id, `${alasan.trim()} (${siapa.trim()})`);
+    else tolak("unit-line", `line ${i + 1}`, "a line of the unit file that cannot be read, or a reason it does not know");
+  });
+  for (const id of luar.keys()) if (!M.has(id) && !S.has(id)) tolak("unit-no-row", id, "left out, and no row in the sheet or the matrix");
+
+  const wajib = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((x) => x.sel[0])));
+  const ids = [...new Set([...M.keys(), ...S.keys()])].filter((id) => {
+    const baris = [M.get(id), S.get(id)].filter(Boolean);
+    if (luar.has(id) || baris.some((x) => x.statuses.has("EXCEPTION ACCEPTED") || x.statuses.has("NOT APPLICABLE"))) return false;
+    return wajib.has(id) || /^(S4|DB)-/.test(id) || baris.some((x) => x.statuses.has("FAIL") || DITANDAI.test(tanpaCoret(x.teks)));
+  });
+  if (!ids.length) tolak("unit-empty", "list", "the run takes no row");
+  for (const id of ids) {
+    const r = R.get(id);
+    if (!adaBukti(tanpaCoret(r?.evidence ?? ""), tes, adaBerkas)) tolak("unit-no-proof", id, "its record line names no test or capture");
+    const dibuat = namaDalam(r?.builder), dibaca = namaDalam(r?.reviewer);
+    if (!dibuat || !dibaca || dibaca.some((n) => dibuat.includes(n))) tolak("unit-reader", id, "no named reader who is not its builder");
+    if (kosong(r?.notLooked)) tolak("unit-not-looked", id, "no «not looked at» entry");
+    else belumDilihat.push(`${id}: ${tanpaCoret(r.notLooked).trim()}`);
+  }
+  return { ids: ids.length, taken: ids, belumDilihat, leftOut: [...luar] };
+}
+
+/** what a ledger finding's standing asks of the register */
+const PERLU_BARIS = /^(Open|Approved, in S4|Decided .*not yet built|Half in S4|Held in part|Exception accepted|Placed)/;
+const TAK_PERLU = /^(Closed by reading|Withdrawn|No change|A question|Held by|Right by reading|Cannot be told)/;
+
+/** no finding stays outside the register: design-check ids, rows carried by rows, open and deferred ledger findings */
+export function periksaAsal({ matriks, M, S, desain, ledgerTabel, tolak }) {
+  const isu = daftarPerlu(matriks, M, S);
+  const dc = tabel(tampak(desain ?? "")).flatMap((t) => t.rows.map((r) => r.sel[0])).filter((id) => /^DC-\d+$/.test(id));
+  for (const id of dc) if (!M.has(id)) tolak("design-missing", id, "a design-check finding has no row in the register");
+  for (const t of matriks) if (t.head.includes("Covered by")) for (const r of t.rows) {
+    const nama = tanpaCoret(r.sel[t.head.indexOf("Covered by")] ?? "").split(/[,;]/).map((x) => x.trim()).filter((x) => x && x !== "—");
+    if (nama.some((n) => !isu.has(n))) tolak("carried-nowhere", r.sel[0], "covered by a row that is not an identified issue of the register");
+  }
+  for (const r of tabel(tampak(ledgerTabel ?? "")).find((t) => t.head[0] === "Finding")?.rows ?? []) {
+    const [id, di, oleh = ""] = r.sel, kata = tanpaCoret(di ?? "").trim();
+    if (kosong(di)) continue; // refused already as a line that says nothing
+    if (!PERLU_BARIS.test(kata)) { if (!TAK_PERLU.test(kata)) tolak("ledger-unknown", id, "a standing the reader does not know"); continue; }
+    const sebut = new RegExp(`(?<![A-Za-z0-9-])${id}(?![0-9])`);
+    const pembawa = [id, ...(tanpaCoret(oleh).match(/[A-Za-z0-9]+-[A-Za-z0-9]+/g) ?? []), ...[...M].filter(([, x]) => sebut.test(tanpaCoret(x.teks))).map(([k]) => k)];
+    if (!pembawa.some((n) => isu.has(n))) tolak("ledger-uncarried", id, "an open or deferred ledger finding that no register row carries");
+  }
+}
+
 /** the identified issues: every row under «What a person misses today», every DC row, every row that says FAIL or accepted */
 export function daftarPerlu(matriks, M, S = new Map()) {
   const perlu = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((r) => r.sel[0])));
-  for (const m of [M, S]) for (const [id, x] of m) if (id.startsWith("DC-") || x.statuses.has("FAIL") || x.statuses.has("EXCEPTION ACCEPTED")) perlu.add(id);
+  for (const m of [M, S]) for (const [id, x] of m) if ((id.startsWith("DC-") && !x.statuses.has("NOT APPLICABLE")) || x.statuses.has("FAIL") || x.statuses.has("EXCEPTION ACCEPTED")) perlu.add(id);
   return perlu;
 }
 
@@ -334,7 +358,7 @@ function periksaDisposisi(tables, { matriks, M, tolak }) {
   return { issues: perlu.size, jumlah };
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -442,6 +466,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   // such a line leads nowhere the checker can follow, so each is named for a person to read
   const tertutup = (r) => tanpaCoret(r.sel.at(-1) ?? "").trim().startsWith(TERTUTUP);
   const dibacaOrang = [...(t4?.rows ?? []).filter(tertutup).map((r) => `ruling ${r.sel[0].replace(/\*/g, "")}`), ...(t3?.rows ?? []).filter(tertutup).map((r) => `approval ${r.sel[0]}, ${r.sel[1]}`)];
+  periksaAsal({ matriks, M, S, desain, ledgerTabel: garis, tolak });
   const dispositions = periksaDisposisi(daftarDisposisi, { matriks, M, tolak });
 
   // the unit's own report: its rows, and only those faults of reading that would let a row go unread
@@ -474,7 +499,7 @@ function utama(argv) {
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
     const f = (n) => readFileSync(join(dir, n), "utf8");
-    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
+    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), desain: f("DESIGN-CHECK.md"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
     tes = new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id));
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const akar = arg("--captures", ".");
@@ -488,7 +513,8 @@ function utama(argv) {
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   if (unit) {
-    console.log(`UNIT ${berkasUnit} at ${sha}: ${unit.ids} rows`);
+    console.log(`UNIT ${berkasUnit} at ${sha}: ${unit.ids} rows taken, ${unit.leftOut.length} left out by name`);
+    for (const [id, why] of unit.leftOut) console.log(`  left out: ${id} · ${why}`);
     tampilkan(unit.refusals, argv.includes("--all"));
     console.log(`NOT LOOKED AT (${unit.belumDilihat.length} of ${unit.ids} rows say)`);
     for (const x of unit.belumDilihat) console.log(`  ${x}`);
