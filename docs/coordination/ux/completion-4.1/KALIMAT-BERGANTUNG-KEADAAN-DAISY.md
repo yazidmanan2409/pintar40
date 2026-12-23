@@ -166,6 +166,16 @@ The 1,123 came from a word search. The other rows of five words or more (1,027 o
 |---|---|---|---|---|---|
 | 24 | «Beberapa soal, satu jendela pendek. Hasilnya menjadi bukti pembelajaran seperti asesmen lain.» `mengajar.langkah.f5w` | always: the class mastery and gain figures take the Pemetaan Awal and the Uji Penguasaan only, never a Uji Cepat | a teacher expects the class figures to move after a Uji Cepat; ordinary | «Beberapa soal, satu jendela pendek. Hasilnya tercatat, tetapi tidak masuk angka penguasaan kelas.» / “A few questions, one short window. The results are recorded, but they do not go into the class mastery figures.” | MISLEADS |
 
+## M. Row 23, the certificate count: the words (23 Dec)
+Sharon agrees with row 23. Valid means issued and not under review; «ever issued» means issued, revoked and replaced, never one only prepared. The owner has not decided yet. It needs code: today the revoked figure is the difference between the two numbers, which would call replaced and under-review certificates revoked.
+| Key | ID | EN |
+|---|---|---|
+| `laporan.sekolah.dasar_sertifikat` | «{v} berlaku dari {n} yang pernah terbit», then each only when not zero «; {d} dicabut», «; {g} digantikan», «; {t} sedang ditinjau», then «.» | “{v} valid of {n} ever issued” + “; {d} revoked” + “; {g} replaced” + “; {t} under review” + “.” |
+| the same, all three zero | «{v} berlaku dari {n} yang pernah terbit.» | “{v} valid of {n} ever issued.” |
+| the same, none ever issued | «Belum ada sertifikat yang terbit.» | “No certificate has been issued yet.” |
+| `metrik.kredensial.label` | «Sertifikat berlaku» | “Valid certificates” |
+| `metrik.kredensial.arti` | «Banyaknya sertifikat yang berlaku sekarang. Yang dicabut, digantikan, atau sedang ditinjau tidak dihitung.» | “How many certificates are valid now. Revoked, replaced and under-review ones are not counted.” |
+
 ## Already recorded, not repeated here
 
 The retake and extra-attempt promises, the revocation sentence, «Boleh dikerjakan luring», the security email claims, `masuk.f6`, the «diterbitkan sekolah» lines for a PINTAR chapter, the empty hand-in, the figure sentences under Sharon's four database corrections, and one unit not yet on main.
