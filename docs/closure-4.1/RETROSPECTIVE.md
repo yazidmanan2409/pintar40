@@ -245,7 +245,7 @@ A batch was reported complete on the reviewer’s pass of the code, while its ow
 
 A second cause, found by the sentence reading (22 Dec): a figure’s own sentence was never compared with what its query counts (MATRIX C-104). **What now prevents it: OUTSTANDING.**
 
-A third, from the walks and tests (23 Dec): a step that waits for a fixed time, and not for the event that shows it has happened, passes when the machine is quick enough and fails, or proves nothing, when it is not. Wait for the event; where time itself is what is under test, say so on the line. One such wait cost a full run; a second was caught in review before it was pushed. **What now prevents it: OUTSTANDING.** A check is proposed and not yet decided.
+A third, from the walks and tests (23 Dec): a step that waits for a fixed time, and not for the event that shows it has happened, passes when the machine is quick enough and fails, or proves nothing, when it is not. Wait for the event; where time itself is what is under test, say so on the line. One such wait cost a full run; a second was caught in review before it was pushed. **What now prevents it: OUTSTANDING.** ~~A check is proposed and not yet decided.~~ A check is built on a branch (`claude/fixed-wait-check`), not yet read by the reviewer, not on `main` and not seen to refuse there.
 
 ## 9 · The builder’s own claims, by cause
 
