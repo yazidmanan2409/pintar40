@@ -31,3 +31,13 @@
 - Any screen: nothing was rendered, so fit, placement, contrast and reading order are not covered.
 - The pupil and participant forms of these rows.
 - The 180 status labels of the 297 whose choosing condition was not opened (see `kalimat-1027.md`).
+
+## Drawing condition read for the state-bearing short texts (main 7ced3343c, 23 Dec)
+
+529 of the 630 state-bearing short texts: the first drawing place of each and the lines just above it. Followed into code or database only where the words looked doubtful.
+
+**MISLEADS 1: `mengajar.akhiri.selesai_n` «Sudah menyelesaikan» / “Finished”** (the form that ends or withdraws an assignment). The number counts every student with any submitted sitting of the material, the Initial Mapping included (`akhiri_penugasan_pratinjau`, no mode filter). Checked on the local database in a rolled-back transaction: a student with only the Initial Mapping submitted and no Mastery Check sitting is counted as finished, with «Belum memulai» 0 and nobody still answering. A teacher can read this as «everyone is done» and end the assignment, after which the Mastery Check can no longer be started from it.
+
+Recommended: count Mastery Check sittings only and label it «Sudah menyelesaikan Uji Penguasaan» / “Finished the Mastery Check” (a change to the preview function and the label). Words only, if the count stays: «Sudah mengumpulkan sedikitnya satu asesmen» / “Submitted at least one assessment”.
+
+**NOT LOOKED AT:** the other drawing places of each text; who may open each page; the 85 audit action labels and 16 texts with no drawing line found, in this round; the 1,254 plain texts; no screen opened; no professional-learning walk of this form.
