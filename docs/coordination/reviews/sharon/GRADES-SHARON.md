@@ -294,3 +294,4 @@ My own record: id, grade, and the date and time (UTC) the grade was first sent o
 | W-08 | CONVENIENCE | 2026-12-23 02:53Z |
 | XA-01 | CONVENIENCE | 2026-12-23 02:22Z |
 | ZO-04 | SHOULD | 2026-12-23 02:22Z |
+| AD1-23 | SHOULD | 2026-12-23 04:10Z |
