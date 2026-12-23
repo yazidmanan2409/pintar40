@@ -33,13 +33,13 @@ This replaces the «TRUE» and «MISLEADS none» readings of the 297 given earli
 
 | Verdict | 297 with a status or negation word | 630 state-bearing | 1,254 plain | All 2,181 |
 |---|---|---|---|---|
-| TRUE | 1 | 395 | 0 | 396 |
+| TRUE | 1 | 393 | 0 | 394 |
 | READS RIGHT, RULE NOT OPENED | 277 | 0 | 0 | 277 |
 | HELD BY THE REGISTER | 9 | 7 | 5 | 21 |
 | NO CLAIM | 0 | 184 | 1,192 | 1,376 |
-| IMPRECISE | 2 | 11 | 1 | 14 |
+| IMPRECISE | 2 | 12 | 1 | 15 |
 | MISLEADS | 1 | 4 | 0 | 5 |
-| NOT DRAWN | 7 | 29 | 56 | 92 |
+| NOT DRAWN | 7 | 30 | 56 | 93 |
 
 - Three rows of the first 110 were counted IMPRECISE and their ids were not written down. They sit inside READS RIGHT and are not identified.
 - `mengajar.akhiri.selesai_n` was among the 297 I had reported with no MISLEADS: the page's condition had been opened, the database count had not.

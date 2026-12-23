@@ -2,9 +2,11 @@
 
 Read on `origin/main` @ `7ced3343c`, by reading only; nothing run or rendered. These are the rows of five words or more that were neither among the 1,123 nor followed earlier. Each was read for meaning; those claiming a state, a consequence, a deadline, who may see or do something, or what happens next were followed. **NO CLAIM**: a heading, label, question or instruction. **MISLEADS**: a person would act wrongly, or believe something is safe, saved, counted or finished when it is not. **by message**: the finding is not described here.
 
+**23 Dec, second pass over the refusal codes (Bob):** every refusal code marked TRUE was re-judged against every database function that returns it (the live local database at main `7ced3343c`) and the acts that show it. Eight moved to IMPRECISE; one that no function returns moved to NOT DRAWN.
+
 **Recounted 23 Dec.** TRUE only where the rule that makes the sentence true was opened and noted (the database condition, how a figure is counted, or the code that decides it). READS RIGHT, RULE NOT OPENED: compared with the line that draws it only; it is not a verdict that the sentence holds. HELD BY THE REGISTER: the register (claude/closure-4.1-record, MATRIX.md) holds the thing it describes as wrong; matched by me, sentence by sentence, from the row descriptions, not by the row owners.
 
-**Read: 1027 of 1027.** 163 TRUE, 605 READS RIGHT, RULE NOT OPENED, 16 HELD BY THE REGISTER, 187 NO CLAIM, 34 IMPRECISE, 1 MISLEADS, 14 NOT DRAWN, 6 by message, 1 RECORDED.
+**Read: 1027 of 1027.** 156 TRUE, 605 READS RIGHT, RULE NOT OPENED, 16 HELD BY THE REGISTER, 187 NO CLAIM, 41 IMPRECISE, 1 MISLEADS, 14 NOT DRAWN, 6 by message, 1 RECORDED.
 
 **The other rows, fewer than five words (2,181).** 1,884 carry no status or negation word (headings, buttons, labels, names, units): left unchecked at the time; read on 23 Dec, see `kalimat-pendek-1884.md`. The 297 that carry one («Berlaku», «Selesai», «Tersimpan», «Berhasil», «Tidak sah», «belum») were then listed (Bob, 22 Dec 22:14Z):
 
@@ -198,7 +200,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 
 ## (b) Teacher
 
-266 rows: 29 TRUE, 155 READS RIGHT, RULE NOT OPENED, 6 HELD BY THE REGISTER, 57 NO CLAIM, 8 IMPRECISE, 1 MISLEADS, 8 NOT DRAWN, 1 by message, 1 RECORDED.
+266 rows: 24 TRUE, 155 READS RIGHT, RULE NOT OPENED, 6 HELD BY THE REGISTER, 57 NO CLAIM, 13 IMPRECISE, 1 MISLEADS, 8 NOT DRAWN, 1 by message, 1 RECORDED.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -374,19 +376,19 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `atur.meta.diminta` | `lib/pengerjaan-tampil.ts:83` | READS RIGHT, RULE NOT OPENED |
 | `mengajar.siapa.minta_lanjut` | `lib/pengerjaan-tampil.ts:93` | READS RIGHT, RULE NOT OPENED |
 | `mengajar.sedia.kode.assign_context_mismatch` | `lib/penugasan-kontrak.ts:93` (built name) | TRUE |
-| `mengajar.sedia.kode.assign_not_allowed` | `lib/penugasan-kontrak.ts:93` (built name) | TRUE |
+| `mengajar.sedia.kode.assign_not_allowed` | `lib/penugasan-kontrak.ts:93` (built name) | IMPRECISE: the same code is returned when a teacher ends or withdraws an assignment; «menyediakan» names the wrong act. Say «Anda tidak berwenang mengatur materi di kelas ini.» |
 | `mengajar.sedia.kode.assign_exists` | `lib/penugasan-kontrak.ts:93` (built name) | READS RIGHT, RULE NOT OPENED |
 | `mengajar.sedia.kode.assign_pre_test_too_short` | `lib/penugasan-kontrak.ts:93` (built name) | READS RIGHT, RULE NOT OPENED |
 | `mengajar.sedia.kode.assign_post_test_too_short` | `lib/penugasan-kontrak.ts:93` (built name) | READS RIGHT, RULE NOT OPENED |
 | `mengajar.sedia.kode.assign_input_invalid` | `lib/penugasan-kontrak.ts:93` (built name) | READS RIGHT, RULE NOT OPENED |
 | `mengajar.sedia.kode.assign_failed` | `lib/penugasan-kontrak.ts:93` (built name) | IMPRECISE: also the fallback for a lost reply |
 | `mengajar.sedia.kode.assign_reason_required` | `lib/penugasan-kontrak.ts:93` (built name) | READS RIGHT, RULE NOT OPENED |
-| `studio.soal.galat.draft_not_allowed` | `lib/soal-kontrak.ts:29` (built name) | TRUE |
+| `studio.soal.galat.draft_not_allowed` | `lib/soal-kontrak.ts:29` (built name) | IMPRECISE: also returned when the whole draft is discarded. Say «Anda tidak dapat mengubah draf ini.» |
 | `studio.soal.galat.draft_unknown` | `lib/soal-kontrak.ts:29` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.soal.galat.draft_submitted` | `lib/soal-kontrak.ts:29` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.soal.galat.draft_in_use` | `lib/soal-kontrak.ts:29` (built name) | TRUE |
 | `studio.soal.galat.draft_last_test_question` | `lib/soal-kontrak.ts:29` (built name) | READS RIGHT, RULE NOT OPENED |
-| `studio.soal.galat.draft_shape_invalid` | `lib/soal-kontrak.ts:29` (built name) | TRUE |
+| `studio.soal.galat.draft_shape_invalid` | `lib/soal-kontrak.ts:29` (built name) | IMPRECISE: the database says this only when what was sent is not a question at all, never for an incomplete one. Say «PINTAR tidak dapat membaca soal ini. Muat ulang halaman, lalu isi lagi.» |
 | `studio.soal.galat.draft_note_too_long` | `lib/soal-kontrak.ts:29` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.soal.galat.revision_not_head` | `lib/soal-kontrak.ts:29` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.soal.galat.revision_open_exists` | `lib/soal-kontrak.ts:29` (built name) | TRUE |
@@ -446,12 +448,12 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `studio.paket.masalah.option_label_invalid` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.paket.masalah.option_label_repeated` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.paket.masalah.option_correct_invalid` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
-| `studio.paket.masalah.misconception_code_invalid` | `lib/unggah-kontrak.ts:217` (built name) | TRUE |
+| `studio.paket.masalah.misconception_code_invalid` | `lib/unggah-kontrak.ts:217` (built name) | IMPRECISE: a hyphen at the start or end, or two together, is refused too. Add «Tanda hubung hanya di antara huruf atau angka.» |
 | `studio.paket.masalah.misconception_text_missing` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.paket.masalah.misconception_repeated` | `lib/unggah-kontrak.ts:217` (built name) | TRUE |
 | `studio.paket.masalah.misconception_definition_differs` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.paket.masalah.text_too_long` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
-| `studio.paket.masalah.revision_not_released` | `lib/unggah-kontrak.ts:217` (built name) | TRUE |
+| `studio.paket.masalah.revision_not_released` | `lib/unggah-kontrak.ts:217` (built name) | IMPRECISE: a package the reviewer returned can be corrected this way too. Say «Cara ini hanya untuk paket yang sudah dikunci atau dikembalikan peninjau.» |
 | `studio.paket.masalah.revision_not_latest` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.paket.masalah.revision_one_course` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
 | `studio.paket.masalah.revision_summary_missing` | `lib/unggah-kontrak.ts:217` (built name) | READS RIGHT, RULE NOT OPENED |
@@ -471,7 +473,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 
 ## (c) Administrator
 
-370 rows: 91 TRUE, 179 READS RIGHT, RULE NOT OPENED, 1 HELD BY THE REGISTER, 79 NO CLAIM, 15 IMPRECISE, 2 NOT DRAWN, 3 by message.
+370 rows: 90 TRUE, 179 READS RIGHT, RULE NOT OPENED, 1 HELD BY THE REGISTER, 79 NO CLAIM, 16 IMPRECISE, 2 NOT DRAWN, 3 by message.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -561,7 +563,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `sertifikat.ganti.gagal.cert_not_allowed` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | TRUE |
 | `sertifikat.ganti.gagal.cert_reason_required` | `app/konfigurasi/sertifikat/page.tsx:145` (built name) | READS RIGHT, RULE NOT OPENED |
 | `sertifikat.kelola.cari` | `app/konfigurasi/sertifikat/page.tsx:281` | NO CLAIM |
-| `staf.galat.staff_not_allowed` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
+| `staf.galat.staff_not_allowed` | `app/konfigurasi/staf/page.tsx:104` (built name) | IMPRECISE: also returned when a person’s work at the school is ended and when their roles are opened. Say «Anda tidak dapat mengelola staf di sekolah ini.» |
 | `staf.galat.staff_reason_required` | `app/konfigurasi/staf/page.tsx:104` (built name) | READS RIGHT, RULE NOT OPENED |
 | `staf.galat.staff_date_invalid` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
 | `staf.galat.role_stale` | `app/konfigurasi/staf/page.tsx:104` (built name) | TRUE |
@@ -848,7 +850,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 
 ## (d) The rest
 
-236 rows: 23 TRUE, 177 READS RIGHT, RULE NOT OPENED, 7 HELD BY THE REGISTER, 23 NO CLAIM, 3 IMPRECISE, 3 NOT DRAWN.
+236 rows: 22 TRUE, 177 READS RIGHT, RULE NOT OPENED, 7 HELD BY THE REGISTER, 23 NO CLAIM, 4 IMPRECISE, 3 NOT DRAWN.
 
 | Key | Drawn at | Verdict |
 |---|---|---|
@@ -1051,7 +1053,7 @@ The «Rule opened» column above counts 206. The rows added to it as a family (e
 | `galat.sendback_reviewer_is_author` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `galat.sendback_reason_missing` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `galat.ai_hak_berakhir` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
-| `galat.ai_data_pribadi` | `lib/galat-kontrak.ts:479` (built name) | TRUE |
+| `galat.ai_data_pribadi` | `lib/galat-kontrak.ts:479` (built name) | IMPRECISE: returned because personal data was found, which the sentence does not say; trying again is refused again. If leaving it unsaid is deliberate, it stays |
 | `galat.ai_tujuan_lain` | `lib/galat-kontrak.ts:479` (built name) | READS RIGHT, RULE NOT OPENED |
 | `laporan.cetak.kaki.resmi` | `lib/kaki-cetak.ts:15` | READS RIGHT, RULE NOT OPENED |
 | `laporan.cetak.ditolak` | `lib/kaki-cetak.ts:16` | READS RIGHT, RULE NOT OPENED |
