@@ -466,7 +466,7 @@ function periksaDampak(baris, derajat, { tes, adaBerkas, sha, tolak }) {
 }
 
 /** rows whose public cell carries no builder, as the reviewer cleared it; the builder is kept off this record */
-const TANPA_NAMA = new Set(["C-103", "C-117"]);
+const TANPA_NAMA = new Set(["C-103", "C-117", "C-123"]);
 
 function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   const baris = Map.groupBy(tables.filter((t) => t.jenis === "disposisi").flatMap((t) => t.rows), (r) => r.sel[0]);
@@ -727,7 +727,7 @@ export function muat(argv, akarRekam = ".") {
     tes: new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id)),
     dahulu: riwayatId(arg("--history", dir)), pernahGagal: riwayatGagal(arg("--history", dir)),
     sha, adaBerkas: (p) => gambar(join(akar, p)), reuse: masihBerlaku(sha),
-    ringan, sepakat: bacaSepakat(dir, ringan), nilai: ada("GRADES.md"),
+    ringan, sepakat: bacaSepakat(dir, ringan), nilai: f("GRADES.md"),
   };
 }
 

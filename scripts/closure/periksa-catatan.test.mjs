@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -132,13 +132,14 @@ test("the dashboard counts per area", () => {
 });
 test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
-  const jalan = (w) => {
+  const jalan = (w, buang, lain = []) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "GRADES.md": w ? "none" : undefined, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t", "--allow-empty"]]) execFileSync("git", ["-C", dir, ...x]);
     if (w) { sepakati(dir, w); for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); }
-    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
+    if (buang) rmSync(join(dir, buang));
+    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir, ...lain], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
@@ -146,6 +147,10 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.png` (E4)"; })), 1);
   assert.equal(jalan(null), 2);
   assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "", rulings: "", tes: new Set() }), 2);
+  // a data file that is not there is never a clean run, in either mode
+  for (const n of ["GRADES.md", "IDS.txt", "DISPOSITIONS.md", "MATRIX.md", "RECORD.md", "LEDGER-TABLE.md", "DESIGN-CHECK.md", "VERIFICATION-SHEET.md"])
+    assert.equal(jalan(dunia(), n, ["--claims"]), 2, n);
+  assert.equal(jalan(dunia(), "LIGHTER.md", ["--claims"]), 1, "LIGHTER.md");
 });
 test("a database change numbered ten or above is read", () => {
   assert.ok(jenis(dunia((d) => { d.matrix.push(["DB-10-B", "a tenth change", "UNVERIFIED"]); })).includes("not-final"));

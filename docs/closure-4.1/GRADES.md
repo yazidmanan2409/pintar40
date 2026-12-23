@@ -1,6 +1,6 @@
 # PINTAR 4.1 · severity grades
 
-**Reviewer:** Sharon, 23 Dec (sent 02:22Z), relayed by the Chief Architect and copied here by script. ~~Grades of held rows read «held»: whether a grade may stand beside them in public is with the reviewer.~~ The reviewer, 23 Dec 02:44Z: the grade is printed for every held row. Grades for L-26 to L-30, L-35, P-142-2 and C-115 came the same day. Further grades from the reviewer’s list of 23 Dec 02:53Z; a row that says it is the same fault as another carries that row’s grade. C-116: the reviewer, 23 Dec 02:28Z, relayed the same way. P-API-1: the reviewer, 23 Dec, relayed the same way.
+**Reviewer:** Sharon, 23 Dec (sent 02:22Z), relayed by the Chief Architect and copied here by script. ~~Grades of held rows read «held»: whether a grade may stand beside them in public is with the reviewer.~~ The reviewer, 23 Dec 02:44Z: the grade is printed for every held row. Grades for L-26 to L-30, L-35, P-142-2 and C-115 came the same day. Further grades from the reviewer’s list of 23 Dec 02:53Z; a row that says it is the same fault as another carries that row’s grade. C-122 is the Chief Architect’s grade until the reviewer gives one; C-124 takes the grade of the Siapkan row, as the Chief Architect directed. C-116: the reviewer, 23 Dec 02:28Z, relayed the same way. P-API-1: the reviewer, 23 Dec, relayed the same way.
 
 **The rule, in the reviewer’s words:** MATERIAL = wrong result, figure about a learner, record or certificate; wrong person sees or does something; data loss; security, privacy or safety harm; blocked from a task with no way on; an untrue statement someone would act on to their loss, including a false «built / met / complete / proven» given about a unit. SHOULD = misleading or wrong cause but recoverable; lost typed input; dead end with a workaround; an approved item not built that affects understanding or access. CONVENIENCE = wording, layout, extra step, appearance. Severity is separate from disposition: accepted exceptions are graded too. Rows that check something are graded by what is at stake if the thing checked is false.
 
@@ -47,6 +47,8 @@
 | C-116 | SHOULD |
 | C-117 | SHOULD |
 | C-121 | MATERIAL |
+| C-122 | MATERIAL |
+| C-124 | CONVENIENCE |
 | C-12 | CONVENIENCE |
 | C-13 | CONVENIENCE |
 | C-14 | CONVENIENCE |

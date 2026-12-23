@@ -363,6 +363,9 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-119 | The activity record calls a prepared upload of lesson material «Data pendataan disiapkan» (student intake). The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
 | C-120 | The activity record reads «Kasus pimpinan diteruskan» also when a case is taken on or decided. The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
 | C-121 | The form that ends an assignment counts as «Sudah menyelesaikan» a pupil with only the Initial Mapping. The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
+| C-122 | After closing one’s own account the person lands on a blank page. Walk E19 (`claude/audit-79-world` `dc37f3999`). `selftest/b5.test.ts:319` demanded the faulty address, so an existing test is no evidence here | — | — | a fault | — | FAIL |
+| C-123 | the assessment page after a session is ended elsewhere: one line not met; under review | — | — | — | — | FAIL |
+| C-124 | Admin’s staff page, current-role card at 1280: two columns print over each other. It may be the fault of DC-01 (S4-08) | — | — | a fault | — | FAIL |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 

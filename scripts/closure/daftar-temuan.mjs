@@ -211,7 +211,6 @@ function utama(argv) {
     if (git("status", "--porcelain", "--", ".").trim()) throw new Error("the register has changes that are not committed, so the list could not name its commit");
     masuk = muat(argv, akar);
     if (!masuk.dahulu) throw new Error("the history of the register cannot be read");
-    if (masuk.nilai === undefined) throw new Error("GRADES.md cannot be read");
     masuk.pribadi = rahasia ? readFileSync(rahasia, "utf8") : undefined;
     masuk.commit = git("rev-parse", "HEAD").trim();
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
