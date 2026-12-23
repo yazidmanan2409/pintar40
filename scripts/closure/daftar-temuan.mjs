@@ -11,7 +11,7 @@
  *
  * It refuses when a row was not understood, when an id has two different statuses, when an id that the register's history
  * held is gone, and when the rows in the register are not the rows printed plus the rows left out by a named rule.
- * Severity is the word MATERIAL, SHOULD or CONVENIENCE as the audit table or the row itself carries it, with which of
+ * The reviewer's grade (GRADES.md) comes first; a held grade prints «grade held». Else severity is the word MATERIAL, SHOULD or CONVENIENCE as the audit table or the row itself carries it, with which of
  * the two it was. The evidence reference is the record line's or the row's «Evidence» cell, or
  * else the paths and test ids the row quotes about what was found; the authority a requirement comes from is not one.
  *
@@ -39,11 +39,12 @@ const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); 
 const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
   ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
 
-export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribadi, dahulu, commit }) {
+export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
   const M = baca("MATRIX.md", matrix, tolak, garis), S = baca("VERIFICATION-SHEET.md", sheet, tolak, garis);
+  const G = baca("GRADES.md", nilai ?? "", tolak, garis);
   const D = baca("DISPOSITIONS.md", disposisi ?? "", tolak, garis), R = baca("RECORD.md", record ?? "", tolak, garis);
   if (garis.dilihat !== garis.dibaca + garis.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
 
@@ -81,6 +82,16 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
   for (const [id] of dispo) if (!baris.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the register");
   for (const t of R) for (const r of t.rows) if (!baris.has(r.sel[0])) tolak("record-unknown", r.sel[0], "a record line for no row in the register");
 
+  // the reviewer's grades: one for a row at most, each a word of the rule, «held», or «no grade»
+  const derajat = new Map();
+  for (const t of G) for (const r of t.rows) {
+    const [id, g] = [r.sel[0], isi(r.sel[1])];
+    if (derajat.has(id)) tolak("grade-twice", id, "a second grade for one row");
+    if (!baris.has(id)) tolak("grade-unknown", id, "a grade for no row in the register");
+    if (!["MATERIAL", "SHOULD", "CONVENIENCE", "held", "no grade"].includes(g)) tolak("grade-unread", id, "a grade that is not a word of the rule");
+    derajat.set(id, g);
+  }
+
   const isu = daftarPerlu(M, kumpul(M), kumpul(S));
   // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
   for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
@@ -97,6 +108,8 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
     }
     const ditulis = /\b(MATERIAL|SHOULD|CONVENIENCE)\b/.exec(x.teks)?.[1];
     x.berat ||= ditulis ? `${ditulis} (row text)` : TAK_ADA;
+    const g = derajat.get(x.id);
+    if (g) x.berat = g === "held" ? "grade held" : g === "no grade" ? "no grade, no fault or finding" : `${g} (reviewer)`;
     x.bukti = x.catatan || x.bukti || [...x.rujuk].join(", ");
     x.disposisi = dispo.get(x.id) ?? "";
     dicetak.push(x);
@@ -141,6 +154,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
     ...[...ditinggal].map(([k, n]) => `  - left out, ${k}: ${n}`),
     `- by status, printed: ${URUT_STATUS.map((s) => [s, dicetak.filter((x) => x.status === s).length]).filter(([, n]) => n).map(([s, n]) => `${s} ${n}`).join(" · ")}`,
     `- no severity: ${dicetak.filter((x) => x.berat === TAK_ADA).length} · no evidence reference: ${dicetak.filter((x) => !x.bukti).length} · no disposition: ${dicetak.filter((x) => x.kelompok === "NONE").length}`,
+    `- grade held: ${dicetak.filter((x) => x.berat === "grade held").length}`,
     `- held rows filled from the private file: ${diisi.length}`,
     `- held rows without a private entry: ${tanpaEntri.join(", ") || "none"}`,
     ...(luarTahan.length ? [`- private entries for rows not marked held: ${luarTahan.join(", ")}`] : []),
@@ -178,7 +192,7 @@ function utama(argv) {
     const f = (n) => readFileSync(join(dir, n), "utf8");
     const dahulu = riwayatId(dir);
     if (!dahulu) throw new Error("the history of the register cannot be read");
-    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"),
+    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"), nilai: f("GRADES.md"),
       pribadi: rahasia ? readFileSync(rahasia, "utf8") : undefined, dahulu, commit: git("rev-parse", "HEAD").trim() };
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const h = susun(masuk);

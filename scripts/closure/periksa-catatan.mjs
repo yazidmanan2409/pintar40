@@ -123,6 +123,7 @@ function tabel(teks) {
 /** what kind of table a heading opens in this file, or null when the checker does not know it */
 function jenisTabel(berkas, head) {
   const ada = (...n) => n.every((x) => head.includes(x));
+  if (berkas === "GRADES.md") return head.join(" | ") === "Id | Grade" ? "nilai" : null;
   if (berkas === "DISPOSITIONS.md") return head.join(" | ") === "Id | Disposition" ? "disposisi" : null;
   if (berkas === "RECORD.md") return head[0] === "Reference" && ada("Evidence", "Candidate SHA", "Independent reviewer", "Disposition") ? "rekam" : null;
   if (berkas === "MATRIX.md") {
@@ -141,7 +142,7 @@ function sebabBaris(jenis, head, c, baris) {
   if (c.every((x) => /^:?-+:?$/.test(x))) return "a second separator";
   const id = c[0];
   if (jenis === "penjelas") return ID.test(id) ? "a row with an id in an explanation table" : "";
-  if (jenis === "rekam" || jenis === "disposisi") return ID.test(id) ? "" : "an id it cannot read";
+  if (jenis === "rekam" || jenis === "disposisi" || jenis === "nilai") return ID.test(id) ? "" : "an id it cannot read";
   if (jenis === "putusan") return /^\**\d+[a-z]?\**$/.test(id) ? "" : "a ruling number it cannot read";
   if (jenis !== "baris") return kosong(id) ? "its first cell is empty" : "";
   const status = head.map((h, k) => (KOLOM_STATUS.includes(h) ? c[k] : null)).filter((x) => x !== null);

@@ -19,7 +19,7 @@ const dunia = (ubah = () => {}) => {
     matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
     sheet: tabel(["Id", "Checked", "Status"], d.sheet),
     disposisi: tabel(["Id", "Disposition"], d.disposisi),
-    record: "", desain: d.desain, ledger: d.ledger, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
+    record: "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
   });
 };
 const salah = (ubah) => dunia(ubah).refusals.map((r) => `${r.kind} ${r.id}`);
@@ -70,6 +70,20 @@ test("a severity written in the row is taken with its source", () => {
   const h = dunia((d) => { d.matrix[1][1] = "a further correction, held; MATERIAL"; });
   assert.match(h.teks, /\| C-02 \|[^\n]*\| MATERIAL \(row text\) \|/);
   assert.match(h.teks, /\| C-01 \|[^\n]*\| MATERIAL \(audit table\) \|/);
+});
+const nilai = (rows) => `The rule, above the grades.\n\n${tabel(["Id", "Grade"], rows)}`;
+test("the reviewer's grade comes first; a held grade prints as held whatever the row says", () => {
+  const h = dunia((d) => { d.matrix[1][1] = "a further correction, held; MATERIAL"; d.nilai = nilai([["C-01", "SHOULD"], ["C-02", "held"], ["C-03", "no grade"]]); });
+  assert.deepEqual(h.refusals, []);
+  assert.match(h.teks, /\| C-01 \|[^\n]*\| SHOULD \(reviewer\) \|/);
+  assert.match(h.teks, /\| C-02 \|[^\n]*\| grade held \|/);
+  assert.match(h.teks, /grade held: 1/);
+  assert.match(h.teks, /\| C-03 \|[^\n]*\| no grade, no fault or finding \|/);
+});
+test("planted: a grade for no row, two grades for one, or a word that is not a grade", () => {
+  assert.deepEqual(salah((d) => { d.nilai = nilai([["C-77", "SHOULD"]]); }), ["grade-unknown C-77"]);
+  assert.deepEqual(salah((d) => { d.nilai = nilai([["C-01", "SHOULD"], ["C-01", "MATERIAL"]]); }), ["grade-twice C-01"]);
+  assert.deepEqual(salah((d) => { d.nilai = nilai([["C-01", "serious"]]); }), ["grade-unread C-01"]);
 });
 test("a private entry fills its held row in the same total, and one without a row is refused", () => {
   const isi = (id) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], [[id, "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"]]);
