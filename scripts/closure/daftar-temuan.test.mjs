@@ -1,7 +1,7 @@
 // Planted faults for daftar-temuan.mjs, the consolidated issue list. Run: node --test scripts/closure/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { susun } from "./daftar-temuan.mjs";
+import { banding, susun } from "./daftar-temuan.mjs";
 
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Id", "What a person misses today", "Reviewer’s grade (Sharon)", "Status"];
@@ -82,4 +82,12 @@ test("a private entry fills its held row in the same total, and one without a ro
   assert.deepEqual(salah((d) => { d.pribadi = isi("C-77"); }), ["private-unknown C-77"]);
   assert.match(dunia((d) => { d.pribadi = isi("C-01"); }).teks, /private entries for rows not marked held: C-01/);
   assert.deepEqual(salah((d) => { d.pribadi = isi("C-02").replace("| FAIL |", "| UNVERIFIED |"); }), ["private-status C-02"]);
+});
+
+test("planted: a hand-written list that leaves rows out, or a count that differs, is refused", () => {
+  const h = dunia();
+  assert.deepEqual(banding(h, "C-01, C-02 and C-03. 2 FAIL."), []);
+  assert.deepEqual(banding(h, "C-01 and C-03. 2 rows fail."), ["left out: C-02"]);
+  assert.deepEqual(banding(h, "C-01, C-02, C-03; 22 fail"), ["count: the report says 22 fail, the register 2"]);
+  assert.deepEqual(banding(h, "C-01, C-02, C-03, C-99"), ["not in the list: C-99"]);
 });

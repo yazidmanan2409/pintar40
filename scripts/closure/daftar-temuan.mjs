@@ -7,6 +7,7 @@
  *
  *   node scripts/closure/daftar-temuan.mjs [--dir docs/closure-4.1] [--out <file>] [--private <file>]
  *   exit 0 written · 1 refused · 2 could not read
+ *   --compare <file>: instead of writing, refuse a hand-written list or «N fail» that differs from the register
  *
  * It refuses when a row was not understood, when an id has two different statuses, when an id that the register's history
  * held is gone, and when the rows in the register are not the rows printed plus the rows left out by a named rule.
@@ -21,7 +22,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, daftarPerlu, kumpul, periksaAsal, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, daftarPerlu, hilang, kumpul, periksaAsal, riwayatId, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
@@ -65,8 +66,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
   for (const x of baris.values()) if (x.statuses.size > 1) tolak("two-statuses", x.id, `this id has two different statuses: ${[...x.statuses].join(", ")}`);
 
   // nothing leaves the register: an id its history held must still be there, live or struck
-  const tercoret = [...`${matrix}\n${sheet}`.matchAll(/^\| *~~([^~|]+)~~ *\|/gm)].map((m) => m[1].trim());
-  for (const id of new Set(dahulu ?? [])) if (!baris.has(id) && !tercoret.includes(id)) tolak("removed", id, "a row the register held is gone");
+  for (const id of hilang(dahulu, baris, `${matrix}\n${sheet}`)) tolak("removed", id, "a row the register held is gone");
 
   const dispo = new Map();
   for (const t of D) for (const r of t.rows) dispo.set(r.sel[0], [dispo.get(r.sel[0]), isi(r.sel[1])].filter(Boolean).join(" · "));
@@ -151,7 +151,18 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, pribad
     }),
     "",
   ].join("\n");
-  return { refusals, teks, total, printed, leftOut, ungraded: dicetak.filter((x) => x.berat === TAK_ADA).map((x) => x.id), tanpaBukti: dicetak.filter((x) => !x.bukti).map((x) => x.id) };
+  return { refusals, teks, baris: dicetak, total, printed, leftOut, ungraded: dicetak.filter((x) => x.berat === TAK_ADA).map((x) => x.id), tanpaBukti: dicetak.filter((x) => !x.bukti).map((x) => x.id) };
+}
+
+/** a list or a count somebody wrote by hand, held against the one drawn from the register */
+export function banding(h, laporan) {
+  const tertulis = new Set(laporan.match(/(?<![A-Za-z0-9-])(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|P-(?:API|\d{1,3})-\d{1,3})(?![A-Za-z0-9-])/g) ?? []);
+  const isu = new Map(h.baris.map((x) => [x.id, x.status]));
+  const salah = [...isu.keys()].filter((id) => !tertulis.has(id)).map((id) => `left out: ${id}`);
+  salah.push(...[...tertulis].filter((id) => !isu.has(id)).map((id) => `not in the list: ${id}`));
+  const gagal = [...isu.values()].filter((s) => s === "FAIL").length;
+  for (const m of laporan.matchAll(/(\d+)\s*(?:rows?\s+)?fail(?:s|ing)?\b/gi)) if (Number(m[1]) !== gagal) salah.push(`count: the report says ${m[1]} fail, the register ${gagal}`);
+  return salah;
 }
 
 function utama(argv) {
@@ -165,8 +176,8 @@ function utama(argv) {
     if (rahasia && (diDalam(rahasia) || (keluar && diDalam(keluar)))) throw new Error("the private file and a list made with it stay outside the repository");
     if (git("status", "--porcelain", "--", ".").trim()) throw new Error("the register has changes that are not committed, so the list could not name its commit");
     const f = (n) => readFileSync(join(dir, n), "utf8");
-    const dahulu = [...git("log", "-p", "--no-color", "--format=", "--", "MATRIX.md", "VERIFICATION-SHEET.md").matchAll(/^\+\| *(?:~~)?([^~|\n]+?)(?:~~)? *\|/gm)]
-      .map((m) => m[1]).filter((id) => ID.test(id));
+    const dahulu = riwayatId(dir);
+    if (!dahulu) throw new Error("the history of the register cannot be read");
     masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"),
       pribadi: rahasia ? readFileSync(rahasia, "utf8") : undefined, dahulu, commit: git("rev-parse", "HEAD").trim() };
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
@@ -175,6 +186,12 @@ function utama(argv) {
     console.error(`REFUSED: no list (${h.refusals.length} refusals)`);
     for (const r of h.refusals) console.error(`  ${r.kind}: ${r.id} · ${r.why}`);
     return 1;
+  }
+  const laporan = arg("--compare");
+  if (laporan) {
+    const salah = banding(h, readFileSync(laporan, "utf8"));
+    console.log(salah.length ? `REFUSED: the report differs from the register (${salah.length})\n  ${salah.join("\n  ")}` : "the report matches the register's ids and counts");
+    return salah.length ? 1 : 0;
   }
   if (keluar) writeFileSync(keluar, h.teks); else process.stdout.write(h.teks);
   if (argv.includes("--ids")) console.error(`UNGRADED ${h.ungraded.join(" ")}\nNO-EVIDENCE ${h.tanpaBukti.join(" ")}`);

@@ -12,7 +12,7 @@ import { periksa, BUTIR } from "./periksa-catatan.mjs";
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by", "Not looked at"];
-const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/c01/record.md`" : "capture `audit/sheet/record.md`", SHA.slice(0, 9), "Sharon", "VERIFIED PASS", "Second Eye", "Firefox"];
+const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/aaaaaaa/c01/record.md`" : "capture `audit/aaaaaaa/sheet/record.md`", SHA.slice(0, 9), "Sharon", "VERIFIED PASS", "Second Eye", "Firefox"];
 
 /** a complete world; `ubah` edits the plain row arrays before they are written out */
 function dunia(ubah = () => {}) {
@@ -25,7 +25,7 @@ function dunia(ubah = () => {}) {
     a04: [["1", "5", "rows C-01"], ["2", "6", "nothing of the product: how the work is run"], ["2a", "7", "after 4.1: later"]],
     a03: [["1 Dec", "100", "an approval", "C-01"], ["2 Dec", "200", "pace", "how the work is run"]],
     tes: ["X1-T01"],
-    berkas: ["audit/c01/record.md", "audit/sheet/record.md"],
+    berkas: ["audit/aaaaaaa/c01/record.md", "audit/aaaaaaa/sheet/record.md"],
     disposisi: [["C-01", "exception accepted (owner, 22 Dec) «accepted»"]],
     temuan: ["| L-1 | a finding |", "| L-2 (J1-1) | another |", "### L-3 · a third, written as a heading", "| P-151-1 (a reviewer) | a fourth |"],
     garis: [["L-1", "Held by a test", "a test"], ["L-2", "Held by a test", "a test"], ["L-3", "Held by a test", "a test"], ["P-151-1", "Held by a test", "a test"]],
@@ -105,12 +105,12 @@ test("evidence from another sha, with no reuse id", () => {
   assert.deepEqual(jenis(dunia((d) => { baris(d.record, "E01")[7] = LAMA; })), ["stale-evidence"]);
 });
 test("evidence from another sha is covered only while the reuse condition holds", () => {
-  const w = dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/sheet/record.md` (E4)"; });
+  const w = dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.md` (E4)"; });
   assert.deepEqual(jenis(w, (id) => id === "E4"), []);
   assert.deepEqual(jenis(w, () => false), ["stale-evidence"]);
 });
 test("an expectation list is not reusable evidence", () => {
-  const w = dunia((d) => { const r = baris(d.record, "B01"); r[7] = LAMA; r[6] = "values in `audit/sheet/record.md` (E1)"; });
+  const w = dunia((d) => { const r = baris(d.record, "B01"); r[7] = LAMA; r[6] = "values in `audit/aaaaaaa/sheet/record.md` (E1)"; });
   assert.deepEqual(jenis(w, () => true), ["stale-evidence"]);
 });
 test("the sheet and the record disagree", () => {
@@ -126,12 +126,13 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
     for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), "seen"); }
+    for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t", "--allow-empty"]]) execFileSync("git", ["-C", dir, ...x]);
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
   assert.equal(jalan(dunia((d) => { baris(d.matrix, "C-01")[2] = "UNVERIFIED"; })), 1);
   // the reuse condition is asked of git, and what git cannot answer (this sha does not exist) does not hold
-  assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/sheet/record.md` (E4)"; })), 1);
+  assert.equal(jalan(dunia((d) => { const r = baris(d.record, "E01"); r[7] = LAMA; r[6] = "capture `audit/aaaaaaa/sheet/record.md` (E4)"; })), 1);
   assert.equal(jalan(null), 2);
   assert.equal(jalan({ sheet: "no table here", record: "", matrix: "", garis: "", ledger: "", rulings: "", tes: new Set() }), 2);
 });
@@ -206,11 +207,11 @@ test("a row that does not say met needs no proof yet", () => {
 
 // Sharon's four ways past the rule, 22 Dec, each planted before the correction
 test("planted: a met row whose only proof is struck through is refused", () => {
-  for (const [teks, bukti] of [["a correction, ~~test `X1-T01`~~", "—"], ["a correction", "~~capture `audit/c01/record.md`~~"]])
+  for (const [teks, bukti] of [["a correction, ~~test `X1-T01`~~", "—"], ["a correction", "~~capture `audit/aaaaaaa/c01/record.md`~~"]])
     assert.deepEqual(dari(dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.record, "C-01")[6] = bukti; }), "met-no-proof"), ["C-01"], teks + bukti);
 });
 test("planted: a capture path with no file behind it is no proof", () => {
-  assert.deepEqual(dari(dunia((d) => { d.berkas = ["audit/sheet/record.md"]; }), "met-no-proof"), ["C-01"]);
+  assert.deepEqual(dari(dunia((d) => { d.berkas = ["audit/aaaaaaa/sheet/record.md"]; }), "met-no-proof"), ["C-01"]);
 });
 test("planted: a second line for one ruling is refused, so it cannot hide a bad first one", () => {
   const w = dunia((d) => { d.a04[0][2] = "somewhere"; d.a04.push(["1", "9", "rows C-01"]); });
@@ -246,11 +247,11 @@ test("planted: a second record line for one id is refused, and does not hide the
 });
 test("planted: a capture is a picture or a report under audit/, and nowhere else", () => {
   for (const b of ["audit/../package.json", "audit/x/walk.mjs", "audit/x/data.json", "audit/x/../../src/page.md"]) {
-    const w = dunia((d) => { d.berkas = [b, "audit/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
+    const w = dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
     assert.deepEqual(dari(w, "met-no-proof"), ["C-01"], b);
   }
-  for (const b of ["audit/x/01.png", "audit/x/record.md"])
-    assert.deepEqual(kena((d) => { d.berkas = [b, "audit/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
+  for (const b of ["audit/aaaaaaa/01.png", "audit/aaaaaaa/record.md"])
+    assert.deepEqual(kena((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
 });
 test("planted: a row after a blank line is refused, in the matrix and in the record", () => {
   for (const kunci of ["matrix", "record", "sheet"])
@@ -400,4 +401,16 @@ test("planted: the rows that need one: every row of a corrections table, design 
   const r = periksa({ ...w, matrix: m, sha: SHA, reuse: () => false }).refusals.filter((x) => x.kind.startsWith("disposition")).map((x) => x.id);
   assert.deepEqual(r, ["C-03", "DC-04", "TP-01"]);
   assert.ok(periksa({ ...w, disposisi: "", sha: SHA, reuse: () => false }).refusals.some((x) => x.kind === "disposition-table"), "no table at all");
+});
+
+// the reviewer's demonstration, 23 Dec: a deleted row and an older build's capture passed
+test("planted: a row the register's history held and that is gone is refused", () => {
+  const w = dunia();
+  const r = (dahulu) => periksa({ ...w, dahulu, sha: SHA, reuse: () => false }).refusals.filter((x) => x.kind === "removed").map((x) => x.id);
+  assert.deepEqual(r(["C-01", "A01", "S2b-03"]), ["S2b-03"]);
+  assert.deepEqual(periksa({ ...dunia((d) => { d.matrix.push(["~~S2b-03~~", "moved", "—"]); }), dahulu: ["S2b-03"], sha: SHA, reuse: () => false }).refusals.filter((x) => x.kind === "removed"), []);
+});
+test("planted: a capture taken at another commit proves nothing", () => {
+  for (const b of ["audit/79/tangkapan/bbbbbbb/x.png", "audit/x/01.png", "audit/aaaaaaaab/x.png"])
+    assert.deepEqual(dari(dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.md"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }), "met-no-proof"), ["C-01"], b);
 });
