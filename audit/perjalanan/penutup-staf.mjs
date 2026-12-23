@@ -1,0 +1,15 @@
+import { APP, browser, masuk, orang, tenang } from "./bantu.mjs";
+import { siap, isi } from "./pendataan.mjs";
+const OUT = process.env.AUDIT_OUT;
+const bersih = async (p) => (await isi(p)).replace(/Dr\. dr\.[\s\S]*$/, "").replace(/\s+/g, " ");
+const ke = async (p, path) => { await p.goto(APP + path, { waitUntil: "domcontentloaded" }).catch(() => {}); await siap(p).catch(() => {}); await tenang(p); };
+const a = await masuk(orang("smp.admin"), 1280); await siap(a).catch(() => {});
+await ke(a, "/konfigurasi/staf?orang=1e6632df-155b-49b9-a5de-99e3e4285c37");
+console.log("== staf", (await bersih(a)).slice(0, 1100)); await a.screenshot({ path: `${OUT}/a-staf-guru.png`, fullPage: true });
+await ke(a, "/konfigurasi/struktur");
+const tombol = a.locator("main button", { hasText: "Nonaktifkan" }); await tombol.nth(5).click(); await a.waitForTimeout(1500);
+const ya2 = a.getByRole("button", { name: /^Ya, nonaktifkan/ }).first(); console.log("== judul", await ya2.evaluate((b) => { let e = b.parentElement; while (e && !/Nonaktifkan .*\\?/.test(e.innerText)) e = e.parentElement; return e?.innerText.split("\n")[0]; })); const kotak = a.locator("main input[name=alasan]:visible").first();
+await kotak.fill("Sintetis: kelas tahun lalu diarsipkan"); await a.screenshot({ path: `${OUT}/a-arsip-8M-konfirmasi.png`, fullPage: true }); await ya2.click(); await a.waitForTimeout(3500); await tenang(a); await siap(a).catch(() => {});
+console.log("== arsip pesan", (await a.locator("[role=status], [role=alert]").allInnerTexts()).join(" | ").replace(/\s+/g, " ").slice(0, 500));
+const u = await bersih(a); const k = u.indexOf("8C"); console.log("== arsip sesudah", u.slice(k - 50, k + 350)); await a.screenshot({ path: `${OUT}/a-arsip-8M.png`, fullPage: true });
+await browser.close();

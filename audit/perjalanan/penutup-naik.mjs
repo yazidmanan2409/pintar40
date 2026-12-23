@@ -1,0 +1,24 @@
+// Bob, 23 Dec (question 8): «Kenaikan kelas» for 8M after its year ended: one up, one repeating, one graduated.
+import { APP, browser, masuk, orang, tenang } from "./bantu.mjs";
+import { siap, isi } from "./pendataan.mjs";
+const OUT = process.env.AUDIT_OUT;
+const a = await masuk(orang("smp.admin"), 1280); await siap(a);
+await a.goto(`${APP}/konfigurasi/rollover`); await siap(a);
+await a.getByRole("combobox", { name: /^Kelas$/ }).first().selectOption({ label: "8M" }).catch(async () => { const s = a.getByRole("combobox", { name: /^Kelas/ }).first(); const v = await s.locator("option").evaluateAll((os) => os.find((o) => o.textContent.includes("8M"))?.value); await s.selectOption(v); });
+await a.getByRole("button", { name: /^(Lanjut)$/ }).first().click(); await tenang(a); await siap(a);
+const semua = a.getByRole("combobox", { name: /Naikkan semua ke/ }).first(); await semua.waitFor();
+console.log("SEMUA", JSON.stringify(await semua.locator("option").allInnerTexts()));
+await semua.selectOption({ label: (await semua.locator("option").allInnerTexts()).find((t) => t.includes("9M")) });
+await a.getByRole("button", { name: /^(Terapkan)$/ }).first().click(); await a.waitForTimeout(1000);
+const pilih = async (nama, cocok) => { const s = a.getByRole("combobox", { name: new RegExp(nama) }).first(); const o = await s.locator("option").allInnerTexts(); const t = o.find((x) => cocok.test(x)); console.log("PILIHAN", nama, JSON.stringify(o), "->", t); if (t) await s.selectOption({ label: t }); };
+await pilih("Eka Putri", /^Tinggal kelas di 8N/);
+await pilih("Bagas Nugroho", /^Lulus/);
+await a.screenshot({ path: `${OUT}/naik-1.png`, fullPage: true });
+await a.getByRole("button", { name: /^Tinjau hasil/ }).first().click(); await tenang(a); await siap(a);
+await a.screenshot({ path: `${OUT}/naik-2-tinjau.png`, fullPage: true });
+console.log("TINJAU", (await isi(a)).slice(0, 1500));
+const c = a.getByRole("checkbox"); for (let i = 0; i < await c.count(); i++) await c.nth(i).check();
+await a.getByRole("button", { name: /Konfirmasi kenaikan kelas/ }).first().click(); await a.waitForTimeout(3000); await tenang(a); await siap(a);
+await a.screenshot({ path: `${OUT}/naik-3-hasil.png`, fullPage: true });
+console.log("HASIL", (await isi(a)).slice(0, 900));
+await browser.close();

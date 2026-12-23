@@ -1,0 +1,21 @@
+import { APP, browser, masuk, orang, tenang } from "./bantu.mjs";
+import { siap, isi } from "./pendataan.mjs";
+const OUT = process.env.AUDIT_OUT;
+const bersih = async (p) => (await isi(p)).replace(/Dr\. dr\.[\s\S]*$/, "").replace(/\s+/g, " ");
+const ke = async (p, path) => { await p.goto(APP + path, { waitUntil: "domcontentloaded" }).catch(() => {}); await siap(p).catch(() => {}); await tenang(p); };
+const m = await masuk(orang("mulai.m1"), 1280); await siap(m).catch(() => {}); await ke(m, "/belajar/hasil"); console.log("== m-lulus /belajar/hasil", (await bersih(m)).slice(0, 700)); await m.screenshot({ path: `${OUT}/m-lulus-hasilbelajar.png`, fullPage: true });
+console.log("== m-lulus top links", JSON.stringify(await m.locator("header a, nav a").allInnerTexts()).slice(0, 200)); await m.context().close();
+const a = await masuk(orang("smp.admin"), 1280); await siap(a).catch(() => {});
+await ke(a, "/konfigurasi/pemeliharaan");
+const waktu = a.locator("main input[type=datetime-local]"); console.log("== datetime inputs", await waktu.count());
+if (await waktu.count() > 1) await waktu.nth(1).fill("2026-12-24T12:00");
+await a.getByRole("button", { name: /^Periksa waktu ini/ }).first().click(); await a.waitForTimeout(2500); await tenang(a); await siap(a).catch(() => {});
+const t = await bersih(a); const i = t.search(/Periksa waktu ini/); console.log("== pemeliharaan sesudah periksa", t.slice(Math.max(0, i - 200), i + 900)); await a.screenshot({ path: `${OUT}/a-pemeliharaan-diperiksa.png`, fullPage: true });
+await ke(a, "/konfigurasi/struktur");
+const tombol = a.locator("button", { hasText: "Nonaktifkan" });
+const n = await tombol.count(); let k = -1;
+for (let x = 0; x < n; x++) { const teks = await tombol.nth(x).evaluate((b) => { let e = b.parentElement; for (let d = 0; d < 6 && e; d++, e = e.parentElement) { if (/KELAS\s*8M|Kelas\s*8M/i.test(e.textContent) && !/8A|8B|8C/.test(e.textContent)) return e.textContent; } return ""; }); if (teks) { k = x; break; } }
+if (k >= 0) { await tombol.nth(k).click(); await a.waitForTimeout(800);
+  const alasan = a.locator("main textarea:visible, main input[type=text]:visible").last(); await alasan.fill("Sintetis: kelas tahun lalu diarsipkan"); await a.getByRole("button", { name: /^Ya, nonaktifkan/ }).first().click(); await a.waitForTimeout(3000); await tenang(a); await siap(a).catch(() => {});
+  console.log("== arsip pesan", (await a.locator("[role=status], [role=alert]").allInnerTexts()).join(" | ").replace(/\s+/g, " ").slice(0, 500)); const s = await bersih(a); const j = s.search(/8M/); console.log("== arsip sesudah", s.slice(Math.max(0, j - 100), j + 250)); await a.screenshot({ path: `${OUT}/a-arsip-8M.png`, fullPage: true }); } else console.log("== no 8M archive button found");
+await browser.close();
