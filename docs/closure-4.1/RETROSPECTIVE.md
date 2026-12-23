@@ -243,6 +243,8 @@ A batch was reported complete on the reviewer’s pass of the code, while its ow
 
 **What now prevents it: OUTSTANDING.** For the closure of 4.1 only, the requirements record enters each ruling with its source line, and no row passes until someone other than the builder has seen it on the final version. That does not make the next unit’s tests follow the rulings; none of the enforced checks named in `CLAUDE.md` compares tests with rulings; and nothing has been seen to fail when this is broken. A partial step since: §9, third cause.
 
+A second cause, found by the sentence reading (22 Dec): a figure’s own sentence was never compared with what its query counts (MATRIX C-104). **What now prevents it: OUTSTANDING.**
+
 ## 9 · The builder’s own claims, by cause
 
 The builder reported eleven claims of their own that said more than their evidence (MATRIX SE-01 to SE-11). Reporting them is what lets a safeguard be put where it is needed.
