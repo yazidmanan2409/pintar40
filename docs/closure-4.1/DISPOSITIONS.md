@@ -350,3 +350,4 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SE-03 | statement corrected · who was told not yet found |
 | SE-05 | statement corrected · who was told not yet found |
 | SE-07 | statement corrected · told: the owner, 17 Dec 10:16Z · who corrected not yet named |
+| BB-09 | statement corrected (Bob, 23 Dec; where: MATRIX.md; told: the owner, 23 Dec 03:20Z; read by: —) |
