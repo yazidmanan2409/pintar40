@@ -313,3 +313,26 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | DC-26 | proof owed in 4.1 (Daisy) |
 | DC-38 | proof owed in 4.1 (Daisy) |
 | W-04 | proof owed in 4.1 (Daisy) |
+| OW-04 | proof owed in 4.1 (Second Eye) |
+| OW-06 | proof owed in 4.1 (Second Eye) |
+| OD-05 | proof owed in 4.1 (Second Eye) |
+| OD-11 | proof owed in 4.1 (Second Eye) |
+| OD-13 | proof owed in 4.1 (Second Eye) |
+| OD-23 | proof owed in 4.1 (Second Eye) |
+| OD-18 | proof owed in 4.1 (Z-UX) |
+| OD-20 | proof owed in 4.1 (Z-UX) |
+| OD-26 | proof owed in 4.1 (Z-UX) |
+| PoR-23 | proof owed in 4.1 (Z-UX) |
+| GV-09 | proof owed in 4.1 (Z-UX) |
+| AR-04 | proof owed in 4.1 (Z-UX) |
+| RQ-07 | proof owed in 4.1 (Z-UX) |
+| CP-08 | proof owed in 4.1 (Z-UX, after the staging approval) |
+| AD1-23 | proof owed in 4.1 (Sharon, the reviewer’s own word) |
+| AD1-25 | proof owed in 4.1 (Sharon, the reviewer’s own word) |
+| PT-11 | proof owed in 4.1 (Sharon, second reader) |
+| OD-29 | proof owed in 4.1 (Bob) |
+| OD-30 | proof owed in 4.1 (Bob) |
+| OD-31 | proof owed in 4.1 (Bob) |
+| RQ-12 | proof owed in 4.1 (Bob) |
+| DR-15 | proof owed in 4.1 (Daisy) |
+| AQ-04 | proof owed in 4.1 (Pete) |
