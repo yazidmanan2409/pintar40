@@ -10,12 +10,12 @@ How far TRUE goes: a refusal or result sentence was judged from the line that dr
 
 | Of the 297 | Rows |
 |---|---|
-| A person could act on the word: the line that draws it and the condition that chooses it were opened | 110 |
-| Of those: TRUE | 107 |
-| Of those: IMPRECISE | 3 |
-| Of those: MISLEADS | 0 |
-| A heading, column name, option, button or record of a past act: condition not opened, so not called checked | 180 |
-| Drawn nowhere found | 7 |
+| The line that draws it and the condition that chooses it were opened (110 on 22 Dec, 180 on 23 Dec) | 290 |
+| MISLEADS | 0 |
+| IMPRECISE | 3 of the first 110; 5 of the 180 |
+| Drawn nowhere found, words only | 7 |
+
+The 180 of 23 Dec add: `mengajar.fakta.materi.kosong` («Belum ada» also when all material has ended), `galat.maintenance_ended` («diakhiri» also after a scheduled one is cancelled), `audit.aksi.role.revoked` («Peran dicabut» is also written for the old row at a renewal), `studio.kunci.dampak.belum` (a retired word), `metrik.kredensial.label` (already in the certificate words). The ids are in `kalimat-pendek-ids.md`.
 
 ## Second pass: the rule opened
 
