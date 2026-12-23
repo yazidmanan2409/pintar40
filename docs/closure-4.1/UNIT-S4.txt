@@ -1,6 +1,6 @@
 # S4: what is LEFT OUT of its run, each with a reason and whose decision it is. The run takes every other marked row.
 # node scripts/closure/periksa-catatan.mjs --sha <candidate> --unit docs/closure-4.1/UNIT-S4.txt --manifest <candidate>/selftest/manifest.json --captures <candidate>
-# Format: not-here <id> · <reason> · <whose decision>. Reasons known: another unit · deferred by the owner · placed in 4.5
+# Format: not-here <id> · <reason> · <whose decision>. Reasons known: another unit · deferred by the owner · before the first real school
 not-here DB-1-B · another unit · Chief Architect, 23 Dec
 not-here DB-1-M · another unit · Chief Architect, 23 Dec
 not-here DB-1-U · another unit · Chief Architect, 23 Dec
@@ -12,9 +12,5 @@ not-here D-12 · another unit · Chief Architect, 23 Dec
 not-here C-46 · deferred by the owner · owner, 22 Dec
 not-here C-47 · deferred by the owner · owner, 22 Dec
 not-here C-48 · deferred by the owner · owner, 22 Dec
-not-here L-26 · placed in 4.5 · the ledger, under owner ruling 72
-not-here L-27 · placed in 4.5 · the ledger, under owner ruling 72
-not-here L-28 · placed in 4.5 · the ledger, under owner ruling 72
-not-here L-29 · placed in 4.5 · the ledger, under owner ruling 72
-not-here L-30 · placed in 4.5 · the ledger, under owner ruling 72
-not-here L-35 · placed in 4.5 · the reviewer, 24 Nov
+not-here D-07 · before the first real school · Chief Architect, 23 Dec
+not-here P-142-2 · deferred by the owner · owner, 22 Dec (non-material)

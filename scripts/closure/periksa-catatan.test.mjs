@@ -347,6 +347,9 @@ test("a row is left out only by name, with a known reason and whose decision it 
   for (const x of ["not-here C-02 · not now · Chief Architect", "not-here C-02 · another unit", "not-here C-02 another unit", "C-02"])
     assert.ok(salah(`${x}\n`, tanda).includes("unit-line line 1"), x);
   assert.deepEqual(salah("not-here C-77 · another unit · Chief Architect\n"), ["unit-no-row C-77"]);
+  // only reasons somebody with the right to decide can give: a plan's placement is not one of them
+  assert.deepEqual(salah("not-here C-02 · before the first real school · Chief Architect\n", tanda), []);
+  assert.ok(salah("not-here C-02 · placed in 4.5 · the ledger\n", tanda).includes("unit-line line 1"));
 });
 
 // no finding stays outside the register: the design check's rows and the ledger's open and deferred findings

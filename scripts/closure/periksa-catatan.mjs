@@ -281,7 +281,7 @@ export const DISPOSISI = [
 ];
 
 /** why a marked row may be left out of a unit's run; any other reason refuses */
-const ALASAN = ["another unit", "deferred by the owner", "placed in 4.5"];
+const ALASAN = ["another unit", "deferred by the owner", "before the first real school"];
 
 function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, sha, tolak }) {
   const luar = new Map(), belumDilihat = [];

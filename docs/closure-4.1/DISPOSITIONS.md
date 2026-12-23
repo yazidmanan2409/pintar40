@@ -227,7 +227,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | L-29 | — |
 | L-30 | — |
 | L-35 | — |
-| P-142-2 | — |
+| P-142-2 | after 4.1 (owner, 22 Dec) «keep S4 closed to non-material items» |
 | P-API-1 | — |
 | T-01 | correct in 4.1 (Second Eye, unit B) |
 | PL-01 | correct in 4.1 (Second Eye, unit B) |
