@@ -4,6 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { OUT, BAHASA, PERAMBAN } from "./bantu.mjs";
+import { ukur } from "./ukur.mjs";
 
 export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
   const dir = join(OUT, id, `${BAHASA}-${lebar}`);
@@ -18,6 +19,8 @@ export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
     }
     const halaman = p ? new URL(p.url()).pathname.replace(/[0-9a-f-]{36}/g, "<id>") : "";
     const b = { oleh, aksi, harap, teramati: String(teramati), cocok, tangkapan, halaman };
+    // AUDIT_UKUR=1 (E20): every captured screen is also measured; a finding is printed and kept with the step
+    if (p && process.env.AUDIT_UKUR) { const u = await ukur(p).catch(() => null); if (u && (u.lebih > 1 || u.jumlah || u.terpotong.length)) { b.ukur = `sideways ${u.lebih}px; text over text ${u.jumlah}: ${u.tumpuk.join(" / ")}; cut: ${u.terpotong.join(" / ")}`; b.teramati = `[LAYOUT ${b.ukur}] ${b.teramati}`; console.log(`LAYOUT ${lebar} [${halaman}] step ${n}: ${b.ukur}`); } }
     langkah.push(b);
     console.log(`${cocok === false ? "DIFFERS" : cocok === true ? "matches" : "NOT JUDGED"} [${oleh}] ${aksi} :: ${b.teramati.slice(0, 500)}`);
     tulis();
