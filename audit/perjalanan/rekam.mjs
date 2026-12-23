@@ -20,7 +20,7 @@ export function rekam(id, { judul, mulai, peran, akhir, skrip }, lebar) {
     const halaman = p ? new URL(p.url()).pathname.replace(/[0-9a-f-]{36}/g, "<id>") : "";
     const b = { oleh, aksi, harap, teramati: String(teramati), cocok, tangkapan, halaman };
     // AUDIT_UKUR=1 (E20): every captured screen is also measured; a finding is printed and kept with the step
-    if (p && process.env.AUDIT_UKUR) { const u = await ukur(p).catch(() => null); if (u && (u.lebih > 1 || u.jumlah || u.terpotong.length)) { b.ukur = `sideways ${u.lebih}px; text over text ${u.jumlah}: ${u.tumpuk.join(" / ")}; cut: ${u.terpotong.join(" / ")}`; b.teramati = `[LAYOUT ${b.ukur}] ${b.teramati}`; console.log(`LAYOUT ${lebar} [${halaman}] step ${n}: ${b.ukur}`); } }
+    if (p && process.env.AUDIT_UKUR) { const u = await ukur(p).catch((e) => ({ gagal: String(e.message).slice(0, 120) })); console.log(u.gagal ? `NOT MEASURED ${lebar} [${halaman}] step ${n}: ${u.gagal}` : `MEASURED ${lebar} [${halaman}] step ${n}`); if (u.gagal) { b.teramati = `[NOT MEASURED: ${u.gagal}] ${b.teramati}`; } else if ((u.lebih > 1 || u.jumlah || u.terpotong.length)) { b.ukur = `sideways ${u.lebih}px; text over text ${u.jumlah}: ${u.tumpuk.join(" / ")}; cut: ${u.terpotong.join(" / ")}`; b.teramati = `[LAYOUT ${b.ukur}] ${b.teramati}`; console.log(`LAYOUT ${lebar} [${halaman}] step ${n}: ${b.ukur}`); } }
     langkah.push(b);
     console.log(`${cocok === false ? "DIFFERS" : cocok === true ? "matches" : "NOT JUDGED"} [${oleh}] ${aksi} :: ${b.teramati.slice(0, 500)}`);
     tulis();
