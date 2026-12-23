@@ -105,3 +105,17 @@ test("planted: a hand-written list that leaves rows out, or a count that differs
   assert.deepEqual(banding(h, "C-01, C-02, C-03; 22 fail"), ["count: the report says 22 fail, the register 2"]);
   assert.deepEqual(banding(h, "C-01, C-02, C-03, C-99"), ["not in the list: C-99"]);
 });
+
+test("an approved requirement not yet established is printed in its own part, and needs somebody to prove it", () => {
+  const H = ["Id", "Requirement as approved", "What main shows", "Status", "Read by"];
+  const buat = (baris, dispo = []) => dunia((d) => { d.tambahan = `\n\n${tabel(H, baris)}`; d.disposisi.push(...dispo); d.dahulu.push(...baris.map((r) => r[0])); });
+  const h = buat([["SC-01", "a fence", "NOT ESTABLISHED: no test", "UNVERIFIED", "Sharon"], ["SC-02", "owed on the final version", "NOT ESTABLISHED", "UNVERIFIED", "—"],
+    ["SC-03", "read since", "~~NOT ESTABLISHED~~ present", "UNVERIFIED", "—"]], [["SC-02", "proof owed in 4.1 (Z-UX, a walk)"]]);
+  assert.deepEqual(h.refusals, []);
+  const bagian = h.teks.slice(h.teks.indexOf("## Approved requirements not yet proven (2)"));
+  assert.match(bagian, /\| SC-01 \|[^\n]*\| Sharon \|/);
+  assert.match(bagian, /\| SC-02 \|[^\n]*\| Z-UX \|[^\n]*owed on the final version \|/);
+  assert.doesNotMatch(h.teks, /\| SC-03 \|/);
+  assert.equal(h.teks.split("| SC-01 |").length, 2);
+  for (const nama of ["—", ""]) assert.deepEqual(buat([["SC-01", "a fence", "NOT ESTABLISHED", "UNVERIFIED", nama]]).refusals.map((r) => `${r.kind} ${r.id}`), ["unproven-nobody SC-01"]);
+});

@@ -58,6 +58,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     const nilai = /\b(MATERIAL|SHOULD|CONVENIENCE)\b/.exec(sel("Reviewer’s grade (Sharon)"))?.[1];
     if (nilai) x.berat = `${nilai} (audit table)`;
     x.bukti ||= sel("Evidence");
+    x.pembaca ||= sel("Read by");
     for (const n of TEMUAN) if (t.head.includes(n))
       for (const m of sel(n).matchAll(/`([^`]+)`/g)) if (/\/|\.(ts|tsx|mjs|md|sql|png|css|txt|json)\b|^[A-Z][A-Z0-9]*-[A-Z]?\d+[a-z]?$/.test(m[1])) x.rujuk.add(`\`${m[1]}\``);
     x.teks += tanpaCoret(r.teks);
@@ -96,6 +97,13 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
   for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
   for (const x of baris.values()) if (!x.id.startsWith("DB-") && DITAHAN.test(x.teks)) { isu.add(x.id); x.ditahan = true; }
+  // an approved requirement the register has not established is not «no fault»: it is printed, with who is to prove it
+  for (const x of baris.values()) if (x.statuses.has("UNVERIFIED") && x.statuses.size === 1 && x.teks.includes("NOT ESTABLISHED")) {
+    const d = dispo.get(x.id) ?? "";
+    x.oleh = /^proof owed in 4\.1 \(([^,)]+)/.exec(d)?.[1] ?? (d || x.pembaca || "");
+    if (!x.oleh) tolak("unproven-nobody", x.id, "a requirement not yet proven, with nobody named to prove it");
+    x.belum = true; isu.add(x.id);
+  }
 
   const dicetak = [], ditinggal = new Map();
   for (const x of baris.values()) {
@@ -159,13 +167,19 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     `- held rows without a private entry: ${tanpaEntri.join(", ") || "none"}`,
     ...(luarTahan.length ? [`- private entries for rows not marked held: ${luarTahan.join(", ")}`] : []),
     ...KELOMPOK.flatMap((k) => {
-      const xs = dicetak.filter((x) => x.kelompok === k);
+      const xs = dicetak.filter((x) => x.kelompok === k && !x.belum);
       return xs.length ? ["", `## ${k} (${xs.length})`, "", "| Id | What it is | Status | Severity | Disposition | Evidence |", "|---|---|---|---|---|---|",
         ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${x.status} | ${sel(x.berat)} | ${sel(x.disposisi || "NONE")} | ${sel(x.bukti || "NONE")} |`)] : [];
     }),
+    ...bagianBelum(dicetak.filter((x) => x.belum), sel),
     "",
   ].join("\n");
   return { refusals, teks, baris: dicetak, total, printed, leftOut, ungraded: dicetak.filter((x) => x.berat === TAK_ADA).map((x) => x.id), tanpaBukti: dicetak.filter((x) => !x.bukti).map((x) => x.id) };
+}
+
+function bagianBelum(xs, sel) {
+  return xs.length ? ["", `## Approved requirements not yet proven (${xs.length})`, "", "| Id | What it is | Who proves it | Disposition | Severity | Note |", "|---|---|---|---|---|---|",
+    ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${sel(x.oleh || "NOBODY")} | ${sel(x.disposisi || "NONE")} | ${sel(x.berat)} | ${/owed on the final version/i.test(x.teks) ? "owed on the final version" : "—"} |`)] : [];
 }
 
 /** a list or a count somebody wrote by hand, held against the one drawn from the register */

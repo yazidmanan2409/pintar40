@@ -271,7 +271,7 @@ const DITANDAI = /correct in 4\.1|approved for correction|correction in S4|in S4
 const WHO = `(?:${NAMA.join("|")})`, OWNER_WORDS = "\\(owner, \\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\) «[^»]+»";
 /** the eight dispositions; a cell is exactly one of them */
 export const DISPOSISI = [
-  ["correct in 4.1", new RegExp(`^correct in 4\\.1 \\((?:with [A-Za-z0-9-]+, )?(?:${WHO}, |Chief Architect: )[^()]+\\)$`)],
+  ["correct in 4.1", new RegExp(`^correct in 4\\.1 \\((?:with [A-Za-z0-9-]+, (?:[A-Z][A-Za-z0-9]*-[A-Za-z0-9-]+, )*)?(?:${WHO}, |Chief Architect: )[^()]+\\)$`)],
   ["proof owed in 4.1", new RegExp(`^proof owed in 4\\.1 \\(${WHO}(?:, [^()]+)?\\)$`)],
   ["owner’s decision awaited", /^owner[’']s decision awaited$/],
   ["before the first real school", /^before the first real school$/],

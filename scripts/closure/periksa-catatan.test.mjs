@@ -398,7 +398,7 @@ test("a bare «correct in 4.1» is read only for a row the reviewer cleared with
   assert.equal(r("C-02"), 1);
 });
 test("a row that repeats another's fault takes its form, and closes only when it does", () => {
-  for (const x of ["correct in 4.1 (with A01, Builder Two, package 2)", "correct in 4.1 (Chief Architect: each unit read by a non-builder)"]) assert.deepEqual(isu([x]), [], x);
+  for (const x of ["correct in 4.1 (with S4-04, S4-05, Second Eye, S4 pages)", "correct in 4.1 (with A01, Builder Two, package 2)", "correct in 4.1 (Chief Architect: each unit read by a non-builder)"]) assert.deepEqual(isu([x]), [], x);
   assert.deepEqual(isu(["correct in 4.1 · with A01"]), ["disposition-unread C-01"]);
   const r = (x, ubah = () => {}) => periksa({ ...dunia((d) => { d.disposisi = [["C-01", x]]; ubah(d); }), sha: SHA, reuse: () => false }).refusals.filter((y) => y.kind.startsWith("with-")).map((y) => `${y.kind} ${y.id}`);
   const dengan = "correct in 4.1 (with C-02, Sharon, package 1)";
