@@ -6,7 +6,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 |---|---|
 | C-01 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Builder Two, package 1) |
 | C-02 | correct in 4.1 (Builder Two, package 3) |
-| C-03 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 · Builder Two · package not yet named |
+| C-03 | ~~correct in 4.1 (Second Eye, rows)~~ ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (Builder Two, package 6) |
 | C-04 | correct in 4.1 (Builder Two, package 3) |
 | C-05 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 (Second Eye, unit B) |
 | C-06 | correct in 4.1 (Second Eye, rows) |
@@ -63,7 +63,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-84 | correct in 4.1 (Builder Two, package 2) |
 | C-85 | correct in 4.1 (Builder Two, package 2) |
 | C-86 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (Builder Two, package 6) |
-| C-87 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 · Builder Two · package not yet named |
+| C-87 | ~~correct in 4.1 (Second Eye, rows)~~ ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (Builder Two, package 6) |
 | C-88 | correct in 4.1 (Second Eye, rows) |
 | C-89 | correct in 4.1 (Second Eye, rows) |
 | C-90 | correct in 4.1 (Second Eye, rows) |
@@ -147,7 +147,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | S4-05 | correct in 4.1 (Second Eye, S4 pages) |
 | S4-06 | ~~correct in 4.1 (Second Eye, S4 pages)~~ correct in 4.1 (Second Eye, unit B) |
 | S4-07 | ~~correct in 4.1 (Second Eye, S4 pages)~~ correct in 4.1 (Second Eye, unit B) |
-| S4-08 | correct in 4.1 (Second Eye, S4 pages) |
+| S4-08 | ~~correct in 4.1 (Second Eye, S4 pages)~~ correct in 4.1 (Second Eye, S4 pages; the Siapkan overlap of section F with Builder Two, package 9) |
 | S4-10 | after 4.1 (owner, 22 Dec) «The five remaining items move to after 4.1 as accepted exceptions.» |
 | D2-03 | exception accepted (owner, 22 Dec) «Approve both additions to S4 and defer the other seven.» |
 | H1-03 | ~~correct in 4.1 · Builder Two · package not yet named~~ ~~correct in 4.1 · with C-51 · Builder Two · package not yet named~~ correct in 4.1 (with C-51, Builder Two, package 1) |
@@ -191,7 +191,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | B-01 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with C-26, Builder Two, database changes) |
 | B-02 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with C-86, Builder Two, package 6) |
 | B-03 | ~~correct in 4.1 (Second Eye, unit B)~~ correct in 4.1 (Second Eye, pages and words) |
-| B-04 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 · with C-87 · Builder Two · package not yet named |
+| B-04 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · with C-87 · Builder Two · package not yet named~~ correct in 4.1 (with C-87, Builder Two, package 6) |
 | B-05 | correct in 4.1 · Builder Two · package not yet named |
 | B-06 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with C-10, Builder Two, package 5) |
 | B-07 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
@@ -235,9 +235,9 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-116 | owner’s decision awaited |
 | C-117 | correct in 4.1 |
 | D2-04 | correct in 4.1 (Builder Two, package 3) |
-| S2b-03 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 · with C-03 · Builder Two · package not yet named |
+| S2b-03 | ~~correct in 4.1 (Second Eye, rows)~~ ~~correct in 4.1 · with C-03 · Builder Two · package not yet named~~ correct in 4.1 (with C-03, Builder Two, package 6) |
 | S2b-21 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 (Second Eye, unit B) |
-| S3a-04 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 · with C-03 · Builder Two · package not yet named |
+| S3a-04 | ~~correct in 4.1 (Second Eye, rows)~~ ~~correct in 4.1 · with C-03 · Builder Two · package not yet named~~ correct in 4.1 (with C-03, Builder Two, package 6) |
 | SR-05 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (with C-99, Builder Two, package 9) |
 | AC-07 | correct in 4.1 (Builder Two, package 2) |
 | W-05 | proof owed in 4.1 (Daisy, cards, e-mail correction and intake) |
