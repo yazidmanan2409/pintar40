@@ -86,6 +86,18 @@ test("an accepted exception that quotes no owner decision", () => {
   });
   assert.deepEqual(jenis(q), []);
 });
+test("an accepted exception is not held by some other quoted words", () => {
+  const coba = (teks) => jenis(dunia((d) => {
+    baris(d.matrix, "C-01")[2] = `EXCEPTION ACCEPTED ${teks}`;
+    baris(d.record, "C-01")[9] = "EXCEPTION ACCEPTED";
+  }));
+  // C-95 and AD1-14 as they stood on 22 Dec: an owner is named and something is quoted, but not the decision
+  assert.deepEqual(coba("The plan gives the words: «Dilanjutkan di perangkat lain» (`THE-PLAN.md:1381`); after 4.1 (owner, 22 Dec 22:20Z, as relayed)"), ["exception-no-owner"]);
+  assert.deepEqual(coba("the line was put «for review on A3’s page»; after 4.1 (owner, 22 Dec 22:20Z, as relayed)"), ["exception-no-owner"]);
+  assert.deepEqual(coba("(owner: «accepted», no date)"), ["exception-no-owner"]);
+  assert.deepEqual(coba("(owner, 22 Dec: ~~«accepted»~~)"), ["exception-no-owner"]);
+  assert.deepEqual(coba("(owner, 22 Dec, after 22:22Z, question 10: «accepted»)"), []);
+});
 test("evidence from another sha, with no reuse id", () => {
   assert.deepEqual(jenis(dunia((d) => { baris(d.record, "E01")[7] = LAMA; })), ["stale-evidence"]);
 });

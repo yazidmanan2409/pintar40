@@ -138,6 +138,9 @@ function baca(berkas, teks, tolak, garis) {
   return tables;
 }
 
+/** the owner, then the date of the decision, then its words, with no other quotation between */
+const KUTIPAN = /\bowner\b[^«»]{0,60}\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b[^«»]{0,80}«[^»]+»/i;
+
 /** id → { statuses, text } over every row table that carries that id */
 function kumpul(tables) {
   const ids = new Map();
@@ -274,8 +277,8 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
       if (belum.length) tolak("not-final", id, `${nama}: ${belum.join(", ")}`);
     }
     const semua = (s?.teks ?? "") + (m?.teks ?? "") + (r?.teks ?? "");
-    if ([s, m, r].some((x) => x?.statuses.has("EXCEPTION ACCEPTED")) && !(/owner/i.test(semua) && /«[^»]+»/.test(semua)))
-      tolak("exception-no-owner", id, "an accepted exception quotes no owner decision");
+    if ([s, m, r].some((x) => x?.statuses.has("EXCEPTION ACCEPTED")) && !KUTIPAN.test(semua.replace(/~~[^~]*~~/g, "")))
+      tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
     if (!r) { tolak("no-record", id, "no record, so no verdict, evidence or sha"); continue; }
     if (kosong(r.reviewer)) tolak("no-verdict", id, "no reviewer");
     if (kosong(r.evidence)) tolak("no-evidence", id, "no evidence");
