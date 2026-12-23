@@ -344,11 +344,11 @@ export function daftarPerlu(matriks, M, S = new Map()) {
   return perlu;
 }
 
-function periksaDisposisi(tables, { matriks, M, tolak }) {
+function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   const baris = Map.groupBy(tables.filter((t) => t.jenis === "disposisi").flatMap((t) => t.rows), (r) => r.sel[0]);
   if (!tables.some((t) => t.jenis === "disposisi")) tolak("disposition-table", "dispositions", "the table of dispositions is missing");
   const perlu = daftarPerlu(matriks, M);
-  for (const id of baris.keys()) if (!M.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the matrix");
+  for (const id of baris.keys()) if (!M.has(id) && !S.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the matrix or the sheet");
   const jumlah = Object.fromEntries([...DISPOSISI.map(([n]) => n), "none that can be read"].map((n) => [n, 0]));
   for (const id of perlu) {
     const isi = (baris.get(id) ?? []).map((r) => tanpaCoret(r.sel[1] ?? "").trim()).filter((x) => x && x !== "—");
@@ -487,7 +487,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   periksaAsal({ matriks, M, S, desain, ledgerTabel: garis, tolak });
   if (dahulu === null) tolak("history", "register", "the history of the register cannot be read, so a removed row would not be seen");
   for (const id of hilang(dahulu, new Set([...M.keys(), ...S.keys()]), `${matrix}\n${sheet}`)) tolak("removed", id, "a row the register held is gone");
-  const dispositions = periksaDisposisi(daftarDisposisi, { matriks, M, tolak });
+  const dispositions = periksaDisposisi(daftarDisposisi, { matriks, M, S, tolak });
 
   // the unit's own report: its rows, and only those faults of reading that would let a row go unread
   let laporan = null;

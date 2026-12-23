@@ -356,6 +356,10 @@ test("a row is left out only by name, with a known reason and whose decision it 
 const asal = (ubah, desain) => periksa({ ...dunia(ubah), desain, sha: SHA, reuse: () => false }).refusals
   .filter((r) => /^(design|carried|ledger-un)/.test(r.kind)).map((r) => `${r.kind} ${r.id}`);
 const rancang = "| Id | Line · page | Finding | Class |\n|---|---|---|---|\n| DC-01 | A2 | x | NOT A BREACH |";
+test("a disposition for a verification-sheet row is not for no row", () => {
+  const r = periksa({ ...dunia((d) => { d.disposisi.push(["A01", "owner’s decision awaited"]); }), sha: SHA, reuse: () => false }).refusals.filter((x) => x.kind === "disposition-unknown");
+  assert.deepEqual(r, []);
+});
 test("an id the ledger writes with two numbers is read as a row", () => {
   assert.ok(!jenis(dunia((d) => { d.matrix.push(["P-142-2", "a finding", "FAIL"], ["P-API-1", "another", "FAIL"]); })).includes("line"));
 });

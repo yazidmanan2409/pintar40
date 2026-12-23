@@ -246,3 +246,4 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | DY-05 | — |
 | SE-06 | — |
 | PoR-22 | proof owed in 4.1 (Bob, the closure report) |
+| F15 | correct in 4.1 (Second Eye, rows) |
