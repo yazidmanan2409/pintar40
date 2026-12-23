@@ -340,3 +340,7 @@ My own record: id, grade, and the date and time (UTC) the grade was first sent o
 | C-154 | SHOULD | 2026-12-23 06:36Z |
 | C-155 | CONVENIENCE | 2026-12-23 06:36Z |
 | C-162 | SHOULD | 2026-12-23 06:36Z |
+| C-171 | MATERIAL | 2026-12-23 07:47Z |
+| C-172 | SHOULD | 2026-12-23 07:47Z |
+| HM-22 | SHOULD | 2026-12-23 07:47Z |
+| HM-23 | SHOULD | 2026-12-23 07:47Z |
