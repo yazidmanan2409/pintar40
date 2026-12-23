@@ -9,6 +9,7 @@
  *   node scripts/closure/periksa-sha.mjs --sha <40 characters> [--repo owner/name]
  *   exit 0 evidence complete · 1 something is missing, named · 2 could not read
  */
+import { opsiAsing } from "./periksa-catatan.mjs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
@@ -95,6 +96,8 @@ function alurKerja(repo, c) {
 function utama(argv) {
   const arg = (n) => { const i = argv.indexOf(n); return i < 0 ? undefined : argv[i + 1]; };
   const sha = arg("--sha") ?? "";
+  const asing = opsiAsing(argv, ["--sha", "--repo"]);
+  if (asing !== undefined) { console.error(`COULD NOT READ: an option it does not know, or without its value: ${asing}`); return 2; }
   let salah;
   const catatan = [];
   try {

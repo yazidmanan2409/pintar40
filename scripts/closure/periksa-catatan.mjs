@@ -50,9 +50,10 @@
  * decision says: «not accepted», or a proposal quoted beside a date, passes.
  */
 import { execFileSync } from "node:child_process";
-import { closeSync, openSync, readFileSync, readSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { crc32, inflateSync } from "node:zlib";
 
 /** the directive's items, as approved (its commit 591bc3e6d) */
 const PER_BAGIAN = { A: 11, B: 16, C: 20, D: 16, E: 20, F: 20, G: 16, H: 14, I: 11, J: 14, K: 13, L: 12 };
@@ -132,6 +133,7 @@ function tabel(teks) {
 function jenisTabel(berkas, head) {
   const ada = (...n) => n.every((x) => head.includes(x));
   if (berkas === "LIGHTER.md") return head.join(" | ") === "Id | From | To | Who decided | Date | Why" ? "ringan" : null;
+  if (berkas === "OWNER-WORDS.md") return head.join(" | ") === "Date | Words" ? "kata" : null;
   if (berkas === "GRADES.md") return head.join(" | ") === "Id | Grade" ? "nilai" : null;
   if (berkas === "DISPOSITIONS.md") return head.join(" | ") === "Id | Disposition" ? "disposisi" : null;
   if (berkas === "RECORD.md") return head[0] === "Reference" && ada("Evidence", "Candidate SHA", "Independent reviewer", "Disposition") ? "rekam" : null;
@@ -152,6 +154,7 @@ function sebabBaris(jenis, head, c, baris) {
   const id = c[0];
   if (jenis === "penjelas") return ID.test(id) ? "a row with an id in an explanation table" : "";
   if (jenis === "rekam" || jenis === "disposisi" || jenis === "nilai" || jenis === "ringan") return ID.test(id) ? "" : "an id it cannot read";
+  if (jenis === "kata") return /^\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/.test(id) ? "" : "a date it cannot read";
   if (jenis === "putusan") return /^\**\d+[a-z]?\**$/.test(id) ? "" : "a ruling number it cannot read";
   if (jenis !== "baris") return kosong(id) ? "its first cell is empty" : "";
   const status = head.map((h, k) => (KOLOM_STATUS.includes(h) ? c[k] : null)).filter((x) => x !== null);
@@ -265,17 +268,48 @@ const diCommit = (jalur, sha) => jalur.split("/").some((x) => /^[0-9a-f]{7,40}$/
 /** every capture a text cites, and whether it stands: an image under audit/, there, not empty, of this version */
 const tangkapan = (teks, adaBerkas, sha) => [...teks.matchAll(/`(audit\/[^`]+?\.(?:png|jpe?g|webp|gif))(?::\d+(?:-\d+)?)?`/gi)]
   .map((m) => ({ jalur: m[1], sah: !m[1].includes("..") && diCommit(m[1], sha) && Boolean(adaBerkas?.(m[1])) }));
-const TANDA = { png: ["89504e47"], jpg: ["ffd8ff"], jpeg: ["ffd8ff"], webp: ["52494646"], gif: ["47494638"] };
-/** a file that is the image its name says it is, by its first bytes */
+/** a PNG that decodes whole, at least 300 by 200, and not one single colour. No other kind of picture can be decoded
+ *  here, so none proves. That a named reader opened it, and that it shows the right screen, no program can judge. */
 export function gambar(berkas) {
-  const tanda = TANDA[berkas.split(".").pop().toLowerCase()];
-  if (!tanda) return false;
   try {
-    if (!statSync(berkas).isFile()) return false;
-    const f = openSync(berkas, "r"), awal = Buffer.alloc(8);
-    const n = readSync(f, awal, 0, 8, 0);
-    closeSync(f);
-    return tanda.some((t) => awal.subarray(0, n).toString("hex").startsWith(t));
+    if (!/\.png$/i.test(berkas) || !statSync(berkas).isFile()) return false;
+    const b = readFileSync(berkas);
+    if (b.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") return false;
+    let i = 8, kepala, palet, selesai = false;
+    const isi = [];
+    while (i + 12 <= b.length && !selesai) {
+      const n = b.readUInt32BE(i), jenis = b.toString("latin1", i + 4, i + 8);
+      if (i + 12 + n > b.length || crc32(b.subarray(i + 4, i + 8 + n)) !== b.readUInt32BE(i + 8 + n)) return false;
+      const data = b.subarray(i + 8, i + 8 + n);
+      if (jenis === "IHDR") kepala = data;
+      else if (jenis === "PLTE") palet = data;
+      else if (jenis === "IDAT") isi.push(data);
+      else if (jenis === "IEND") selesai = true;
+      i += 12 + n;
+    }
+    if (!selesai || !kepala || !isi.length) return false;
+    const lebar = kepala.readUInt32BE(0), tinggi = kepala.readUInt32BE(4), [dalam, warna, , , selang] = kepala.subarray(8);
+    const saluran = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[warna];
+    if (lebar < 300 || tinggi < 200 || lebar * tinggi > 1e8 || dalam !== 8 || !saluran || selang !== 0) return false;
+    const mentah = inflateSync(Buffer.concat(isi)), lajur = lebar * saluran;
+    if (mentah.length !== (lajur + 1) * tinggi) return false;
+    let atas = Buffer.alloc(lajur), pertama, beda = false;
+    for (let y = 0; y < tinggi; y++) {
+      const saring = mentah[y * (lajur + 1)], baris = Buffer.from(mentah.subarray(y * (lajur + 1) + 1, (y + 1) * (lajur + 1)));
+      if (saring > 4) return false;
+      for (let x = 0; x < lajur; x++) {
+        const kiri = x >= saluran ? baris[x - saluran] : 0, naik = atas[x], sudut = x >= saluran ? atas[x - saluran] : 0;
+        const p = kiri + naik - sudut, pa = Math.abs(p - kiri), pb = Math.abs(p - naik), pc = Math.abs(p - sudut);
+        baris[x] += [0, kiri, naik, (kiri + naik) >> 1, pa <= pb && pa <= pc ? kiri : pb <= pc ? naik : sudut][saring];
+      }
+      for (let x = 0; x < lajur && !beda; x += saluran) {
+        const titik = warna === 3 ? palet?.toString("hex", baris[x] * 3, baris[x] * 3 + 3) : baris.toString("hex", x, x + saluran);
+        pertama ??= titik;
+        beda = titik !== pertama;
+      }
+      atas = baris;
+    }
+    return beda;
   } catch { return false; }
 }
 const adaBukti = (teks, tes, adaBerkas, sha) => tangkapan(teks, adaBerkas, sha).some((x) => x.sah)
@@ -404,8 +438,8 @@ export function periksaDasar(baris, { dibawa, tes, adaBerkas, sha, tolak, ralat 
       if (!dibuat || !dibaca || !BERTANGGAL.test(tanpaCoret(pembaca ?? "")) || dibaca.some((n) => dibuat.includes(n)))
         tolak("met-no-reader", id, "a row says met with no dated reader who did not build it");
     }
-    if (statuses.has("EXCEPTION ACCEPTED") && !KUTIPAN.test(teks)) tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
-    if (statuses.has("NOT APPLICABLE") && !ralat(id) && !dibawa.has(id) && !KUTIPAN.test(teks) && !adaBukti(teks, tes, adaBerkas, sha))
+    if (statuses.has("EXCEPTION ACCEPTED") && !KUTIPAN.test(teks) && !new RegExp(DOKUMEN.source).test(teks)) tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
+    if (statuses.has("NOT APPLICABLE") && !ralat(id) && !dibawa.has(id) && !KUTIPAN.test(teks) && !new RegExp(DOKUMEN.source).test(teks) && !adaBukti(teks, tes, adaBerkas, sha))
       tolak("closed-no-basis", id, "«not applicable» with no proof, no owner’s words and no row that carries it");
   }
 }
@@ -442,6 +476,28 @@ export function daftarPerlu(matriks, M, S = new Map()) {
   const perlu = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((r) => r.sel[0])));
   for (const m of [M, S]) for (const [id, x] of m) if ((id.startsWith("DC-") && !x.statuses.has("NOT APPLICABLE")) || x.statuses.has("FAIL") || x.statuses.has("EXCEPTION ACCEPTED")) perlu.add(id);
   return perlu;
+}
+
+/** a quotation given as the owner's; a semicolon between them ends the attribution */
+const UCAPAN = /\bowner\b([^«»;\n]{0,80}?)«([^»]+)»/gi;
+/** an approved document's words, named by file and line; the approval is the owner's, the words are not */
+const DOKUMEN = /approved document: `([^`]+?):(\d+)`, «([^»]+)»; approved by the owner on \d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g;
+/** the date and words of every line of the one file of the owner's words */
+export const bacaKata = (teks, tolak = () => {}, garis = { dilihat: 0, dibaca: 0, dikenali: 0 }) =>
+  baca("OWNER-WORDS.md", teks ?? "", tolak, garis).flatMap((t) => t.rows.map((r) => `${r.sel[0]}|${tanpaCoret(r.sel[1]).trim()}`));
+function periksaKata(berkas, kata, dokumen, tolak, garis) {
+  if (kata === undefined) return tolak("owner-words", "OWNER-WORDS.md", "the one file of the owner’s words is missing");
+  const ada = new Set(bacaKata(kata, tolak, garis));
+  for (const [nama, teks] of berkas) for (const [k, baris] of (teks ?? "").split("\n").entries()) {
+    const hidup = tanpaCoret(baris), id = /^\| *([^|]+?) *\|/.exec(hidup)?.[1];
+    const siapa = id && ID.test(id) ? id : `${nama}:${k + 1}`;
+    for (const [, antara, ucapan] of hidup.matchAll(UCAPAN)) {
+      const tgl = /\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))\b/.exec(antara)?.[1];
+      if (!ada.has(`${tgl}|${ucapan.trim()}`)) tolak("owner-words", siapa, "a quotation given as the owner’s that is not, with its date, in the one file of the owner’s words");
+    }
+    for (const [, berkasDok, n, ucapan] of hidup.matchAll(DOKUMEN))
+      if (!dokumen?.(berkasDok)?.split("\n")[Number(n) - 1]?.includes(ucapan)) tolak("document-words", siapa, "words given as an approved document’s that are not on that line of it");
+  }
 }
 
 /** how a row says that its matter is held off the public record */
@@ -573,13 +629,16 @@ export function hilang(dahulu, ada, teks) {
   return (dahulu ?? []).filter((id) => !ada.has(id) && !tercoret.has(id));
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal, ringan, sepakat, nilai }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal, ringan, sepakat, nilai, kata, dokumen }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why, utang: UTANG.has(kind) });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
   const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
   const daftarDisposisi = baca("DISPOSITIONS.md", disposisi ?? "", tolak, lines);
   const lebihRingan = periksaRingan(ringan, sepakat, { sheet, matrix, nilai, disposisi }, tolak, lines);
+  periksaKata([["VERIFICATION-SHEET.md", sheet], ["MATRIX.md", matrix], ["RECORD.md", record], ["DISPOSITIONS.md", disposisi]], kata, dokumen, tolak, lines);
+  const kataDulu = new Set(bacaKata(sepakat?.kata));
+  const kataBaru = bacaKata(kata).filter((x) => !kataDulu.has(x));
   if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
   const S = kumpul(lembar), M = kumpul(matriks);
   const R = new Map();
@@ -710,7 +769,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const hasil = periksaUnit(unit, { matriks, S, M, R, tes, adaBerkas, sha, tolak: (kind, id, why) => milik.push({ kind, id, why }) });
     laporan = { ...hasil, refusals: milik };
   }
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions, lebihRingan };
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions, lebihRingan, kataBaru };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -734,9 +793,21 @@ function bacaSepakat(dir, ringan) {
   try {
     let nilai = "";
     try { nilai = f("GRADES.md"); } catch { /* an agreed reading from before there were grades */ }
-    return { sheet: f("VERIFICATION-SHEET.md"), matrix: f("MATRIX.md"), disposisi: f("DISPOSITIONS.md"), nilai };
+    let kata = "";
+    try { kata = f("OWNER-WORDS.md"); } catch { /* an agreed reading from before the file of the owner's words */ }
+    return { sheet: f("VERIFICATION-SHEET.md"), matrix: f("MATRIX.md"), disposisi: f("DISPOSITIONS.md"), nilai, kata };
   } catch { return null; }
 }
+
+/** the first argument a program does not know, or a value that is missing; an option is never ignored */
+export function opsiAsing(argv, bernilai, bendera = []) {
+  for (let i = 0; i < argv.length; i++) {
+    if (bendera.includes(argv[i])) continue;
+    if (bernilai.includes(argv[i]) && i + 1 < argv.length && !argv[i + 1].startsWith("--")) { i++; continue; }
+    return argv[i];
+  }
+}
+export const OPSI_REKAM = ["--sha", "--dir", "--captures", "--ledger", "--rulings", "--manifest", "--history"];
 
 /** the register and what it is held against, as both programs read it */
 export function muat(argv, akarRekam = ".") {
@@ -752,13 +823,16 @@ export function muat(argv, akarRekam = ".") {
     tes: new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id)),
     dahulu: riwayatId(arg("--history", dir)), pernahGagal: riwayatGagal(arg("--history", dir)),
     sha, adaBerkas: (p) => gambar(join(akar, p)), reuse: masihBerlaku(sha),
-    ringan, sepakat: bacaSepakat(dir, ringan), nilai: f("GRADES.md"),
+    ringan, sepakat: bacaSepakat(dir, ringan), nilai: f("GRADES.md"), kata: ada("OWNER-WORDS.md"),
+    dokumen: (p) => { try { return p.includes("..") ? null : readFileSync(join(akar, p), "utf8"); } catch { return null; } },
   };
 }
 
 function utama(argv) {
   const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
   const sha = arg("--sha", "");
+  const asing = opsiAsing(argv, [...OPSI_REKAM, "--unit"], ["--all", "--claims", "--closure"]);
+  if (asing !== undefined) { console.error(`COULD NOT READ: an option it does not know, or without its value: ${asing}`); return 2; }
   let masuk;
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");

@@ -21,7 +21,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, DITAHAN, PERNYATAAN, bacaDampak, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, DITAHAN, PERNYATAAN, bacaDampak, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, opsiAsing, OPSI_REKAM, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
@@ -37,7 +37,7 @@ const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); 
 const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
   ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
 
-export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas, lebihRingan = [] }) {
+export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai, pribadi, dahulu, commit, daftarId, tes, adaBerkas, lebihRingan = [], kataBaru = [] }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -169,6 +169,12 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
     "",
     ...(lebihRingan.length ? ["| Id | From | To | Who decided | Date | Why |", "|---|---|---|---|---|---|", ...lebihRingan.map((u) => `| ${[u.id, u.from, u.to, u.oleh, u.tanggal, u.sebab].map(sel).join(" | ")} |`)] : ["Nothing since the last agreed reading."]),
     "",
+    "## New owner words used",
+    "",
+    ...(kataBaru.length ? ["| Date | Words |", "|---|---|", ...kataBaru.map((x) => { const i = x.indexOf("|"); return `| ${x.slice(0, i)} | ${sel(x.slice(i + 1))} |`; })] : ["None since the last agreed reading."]),
+    "",
+    "A capture is counted as a picture of this version; that its named reader opened it, and what it shows, this list does not claim.",
+    "",
     `- rows in the register: ${total} = printed ${printed} + left out ${leftOut}`,
     ...[...ditinggal].map(([k, n]) => `  - left out, ${k}: ${n}`),
     `- by status, printed: ${URUT_STATUS.map((s) => [s, dicetak.filter((x) => x.status === s).length]).filter(([, n]) => n).map(([s, n]) => `${s} ${n}`).join(" · ")}`,
@@ -207,9 +213,22 @@ function bagianBelum(xs, sel) {
     ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${sel(x.oleh || "NOBODY")} | ${sel(x.disposisi || "NONE")} | ${sel(x.berat)} | ${/owed on the final version/i.test(x.teks) ? "owed on the final version" : "—"} |`)] : [];
 }
 
+/** the grades against the file the reviewer keeps on their own branch, at the commit GRADES.md names */
+function bandingDerajat(nilai, dir) {
+  const [, sha, jalur] = /Reviewer’s own file: `([0-9a-f]{7,40}):([^`]+)`/.exec(nilai) ?? [];
+  if (!sha) return ["GRADES.md names no commit and path of the reviewer’s own file"];
+  let asli;
+  try { asli = execFileSync("git", ["-C", dir, "show", `${sha}:${jalur}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { return [`the reviewer’s file cannot be read at ${sha}`]; }
+  const peta = (teks) => new Map(teks.split("\n").map((l) => /^\| *([A-Za-z0-9-]+) *\|([^|]*)\|/.exec(l)).filter((m) => m && ID.test(m[1])).map((m) => [m[1], tanpaCoret(m[2]).trim()]));
+  const a = peta(nilai), b = peta(asli);
+  return [...new Set([...a.keys(), ...b.keys()])].filter((id) => a.get(id) !== b.get(id)).map((id) => `${id}: the record says ${a.get(id) ?? "nothing"}, the reviewer’s file ${b.get(id) ?? "nothing"}`);
+}
+
 function utama(argv) {
   const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
   const dir = arg("--dir", "docs/closure-4.1"), keluar = arg("--out"), rahasia = arg("--private");
+  const asing = opsiAsing(argv, [...OPSI_REKAM, "--out", "--private"], ["--ids"]);
+  if (asing !== undefined) { console.error(`COULD NOT READ: an option it does not know, or without its value: ${asing}`); return 2; }
   let masuk;
   try {
     const git = (...a) => execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", maxBuffer: 1 << 28 });
@@ -223,7 +242,7 @@ function utama(argv) {
     masuk.commit = git("rev-parse", "HEAD").trim();
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   // no list while the record claims something false: whoever makes the list need not know there is a second program
-  const { refusals: semua, lebihRingan } = periksa(masuk);
+  const { refusals: semua, lebihRingan, kataBaru } = periksa(masuk);
   const klaim = semua.filter((r) => !r.utang);
   if (klaim.length) {
     console.error(`REFUSED: no list, the record claims something false or without support (${klaim.length})`);
@@ -231,7 +250,13 @@ function utama(argv) {
     return 1;
   }
   // the list is drawn with the ledger table, as the checker names it «garis»
-  const h = susun({ ...masuk, ledger: masuk.garis, lebihRingan });
+  const beda = bandingDerajat(masuk.nilai, dir);
+  if (beda.length) {
+    console.error(`REFUSED: no list, the grades are not the reviewer’s own (${beda.length})`);
+    for (const x of beda) console.error(`  ${x}`);
+    return 1;
+  }
+  const h = susun({ ...masuk, ledger: masuk.garis, lebihRingan, kataBaru });
   if (h.refusals.length) {
     console.error(`REFUSED: no list (${h.refusals.length} refusals)`);
     for (const r of h.refusals) console.error(`  ${r.kind}: ${r.id} · ${r.why}`);

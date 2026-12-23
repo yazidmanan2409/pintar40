@@ -5,11 +5,21 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { crc32, deflateSync } from "node:zlib";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { periksa, BUTIR, gambar, barisId } from "./periksa-catatan.mjs";
 
-const PNG = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
+/** a real picture: width by height grey, one pixel darker unless `satu` */
+function buatPng(lebar, tinggi, satu = false) {
+  const potong = (jenis, isi) => { const b = Buffer.concat([Buffer.from(jenis), isi]), k = Buffer.alloc(4), c = Buffer.alloc(4); k.writeUInt32BE(isi.length); c.writeUInt32BE(crc32(b)); return Buffer.concat([k, b, c]); };
+  const kepala = Buffer.alloc(13); kepala.writeUInt32BE(lebar, 0); kepala.writeUInt32BE(tinggi, 4); kepala[8] = 8;
+  const baris = Buffer.alloc((lebar + 1) * tinggi, 200);
+  for (let y = 0; y < tinggi; y++) baris[y * (lebar + 1)] = 0;
+  if (!satu) baris[1] = 10;
+  return Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), potong("IHDR", kepala), potong("IDAT", deflateSync(baris)), potong("IEND", Buffer.alloc(0))]);
+}
+const PNG = buatPng(300, 200);
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by", "Not looked at", "Affected"];
@@ -53,6 +63,8 @@ function dunia(ubah = () => {}) {
   w.ringan = d.ringan === null ? undefined : tabel(["Id", "From", "To", "Who decided", "Date", "Why"], d.ringan ?? []);
   w.sepakat = d.sepakat === null ? null : { sheet: w.sheet, matrix: w.matrix, nilai: d.nilaiDulu ?? "", disposisi: w.disposisi, ...d.sepakat };
   w.nilai = d.nilai ?? "";
+  // the one file of the owner’s words: what the world itself quotes, unless a case says otherwise
+  w.kata = d.kata === null ? undefined : KATA_(d.kata ?? [...[w.matrix, w.sheet, w.disposisi, w.record].join("\n").matchAll(/\bowner\b[^«»;\n]{0,80}?(\d{1,2} [A-Z][a-z]{2})[^«»;\n]{0,80}?«([^»]+)»/gi)].map((m) => [m[1], m[2]]));
   return w;
 }
 const baris = (rows, id) => rows.find((r) => r[0] === id);
@@ -106,7 +118,7 @@ test("an accepted exception is not held by some other quoted words", () => {
   // C-95 and AD1-14 as they stood on 22 Dec: an owner is named and something is quoted, but not the decision
   assert.deepEqual(coba("The plan gives the words: «Dilanjutkan di perangkat lain» (`THE-PLAN.md:1381`); after 4.1 (owner, 22 Dec 22:20Z, as relayed)"), ["exception-no-owner"]);
   assert.deepEqual(coba("the line was put «for review on A3’s page»; after 4.1 (owner, 22 Dec 22:20Z, as relayed)"), ["exception-no-owner"]);
-  assert.deepEqual(coba("(owner: «accepted», no date)"), ["exception-no-owner"]);
+  assert.deepEqual(coba("(owner: «accepted», no date)"), ["exception-no-owner", "owner-words"]);
   assert.deepEqual(coba("(owner, 22 Dec: ~~«accepted»~~)"), ["exception-no-owner"]);
   assert.deepEqual(coba("(owner, 22 Dec: ~~«accepted for ~5 schools»~~)"), ["exception-no-owner"], "a struck decision that holds a ~");
   assert.deepEqual(coba("(owner, 22 Dec, after 22:22Z, question 10: «accepted»)"), []);
@@ -134,7 +146,7 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
   const cli = fileURLToPath(new URL("./periksa-catatan.mjs", import.meta.url));
   const jalan = (w, buang, lain = []) => {
     const dir = mkdtempSync(join(tmpdir(), "catat-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "GRADES.md": w ? "none" : undefined, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "GRADES.md": w ? "none" : undefined, "OWNER-WORDS.md": w?.kata, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t", "--allow-empty"]]) execFileSync("git", ["-C", dir, ...x]);
     if (w) { sepakati(dir, w); for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); }
@@ -266,7 +278,7 @@ test("planted: a capture is an image under audit/, and nowhere else", () => {
     const w = dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.png"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; });
     assert.deepEqual(dari(w, "met-no-proof"), ["C-01"], b);
   }
-  for (const b of ["audit/aaaaaaa/01.png", "audit/aaaaaaa/02.webp"])
+  for (const b of ["audit/aaaaaaa/01.png", "audit/aaaaaaa/02.PNG"])
     assert.deepEqual(kena((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.png"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }, "met-no-proof"), [], b);
 });
 test("planted: a row after a blank line is refused, in the matrix and in the record", () => {
@@ -455,6 +467,7 @@ test("planted: a capture taken at another commit proves nothing", () => {
     assert.deepEqual(dari(dunia((d) => { d.berkas = [b, "audit/aaaaaaa/sheet/record.png"]; baris(d.record, "C-01")[6] = `capture \`${b}\``; }), "met-no-proof"), ["C-01"], b);
 });
 
+const KATA_ = (rows) => tabel(["Date", "Words"], rows);
 const semuaId = () => [...BUTIR, "C-01", "L-1", "L-2", "L-3", "P-151-1"];
 const apa = (ubah) => periksa({ ...dunia(ubah), sha: SHA, reuse: () => false }).refusals.map((r) => `${r.kind} ${r.id}`);
 const tambahBaris = (d, id, status) => { d.matrix.push([id, "x", status]); d.disposisi.push([id, "correct in 4.1 (Sharon, package 1)"]); };
@@ -517,14 +530,15 @@ test("planted: a status changed by hand is named at once, and leaving FAIL needs
 const sepakati = (dir, w) => writeFileSync(join(dir, "LIGHTER.md"), `Last agreed commit: \`${execFileSync("git", ["-C", dir, "rev-parse", "HEAD"]).toString().trim()}\`\n\n${w.ringan}\n`);
 test("the list is not written while «claims» refuses", () => {
   const cli = fileURLToPath(new URL("./daftar-temuan.mjs", import.meta.url));
-  const jalan = (w) => {
+  const jalan = (w, reviewer = []) => {
     const dir = mkdtempSync(join(tmpdir(), "daftar-")), di = mkdtempSync(join(tmpdir(), "hasil-"));
-    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w.sheet, "RECORD.md": w.record, "MATRIX.md": w.matrix, "LEDGER-TABLE.md": w.garis, "DESIGN-CHECK.md": "none", "GRADES.md": "none", "IDS.txt": w.daftarId, "ledger.md": w.ledger, "rulings.md": w.rulings, "DISPOSITIONS.md": w.disposisi, "manifest.json": JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) writeFileSync(join(dir, k), v);
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w.sheet, "RECORD.md": w.record, "MATRIX.md": w.matrix, "LEDGER-TABLE.md": w.garis, "DESIGN-CHECK.md": "none", "GRADES.md": "none", "R.md": tabel(["Id", "Grade"], reviewer), "OWNER-WORDS.md": w.kata, "IDS.txt": w.daftarId, "ledger.md": w.ledger, "rulings.md": w.rulings, "DISPOSITIONS.md": w.disposisi, "manifest.json": JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) writeFileSync(join(dir, k), v);
     for (const b of w.berkas) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     const simpan = () => { for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); };
     execFileSync("git", ["-C", dir, "init", "-q"]);
     simpan();
     sepakati(dir, w);
+    writeFileSync(join(dir, "GRADES.md"), `Reviewer’s own file: \`${execFileSync("git", ["-C", dir, "rev-parse", "HEAD"]).toString().trim()}:R.md\`\n`);
     simpan();
     const keluar = join(di, "daftar.md");
     let kode = 0;
@@ -532,6 +546,8 @@ test("the list is not written while «claims» refuses", () => {
     return [kode, existsSync(keluar)];
   };
   assert.deepEqual(jalan(dunia()), [0, true]);
+  // the reviewer's own file says otherwise than the record: either way, no list
+  assert.deepEqual(jalan(dunia(), [["C-01", "MATERIAL"]]), [1, false]);
   // a claim only the checker's own rules see: «met» with no proof
   assert.deepEqual(jalan(dunia((d) => { baris(d.record, "B03")[6] = "seen"; })), [1, false]);
 });
@@ -593,4 +609,47 @@ test("planted: a past statement that was untrue closes only when its correction 
   for (const [x, teks] of [[bentuk({ baca: "—" })], [bentuk({ baca: "Sharon" })], [bentuk({ baca: "Bob" })], [bentuk({ baca: "somebody" })], [bentuk({ kabar: "—" })], ["correct in 4.1 (Sharon, x)"], [bentuk(), "a claim"], [bentuk(), "carried by: C-99"]])
     assert.deepEqual(dengan("NOT APPLICABLE", x, teks), ["statement-unread BB-02"], `${x} ${teks}`);
   assert.deepEqual(dengan("VERIFIED PASS", bentuk()).filter((x) => x.startsWith("statement")), ["statement-unread BB-02"], "never met");
+});
+
+test("planted: a picture is decoded whole, is big enough, and is not one colour", () => {
+  const dir = mkdtempSync(join(tmpdir(), "rupa-"));
+  const coba = (n, isi) => { writeFileSync(join(dir, n), isi); return gambar(join(dir, n)); };
+  assert.equal(coba("a.png", PNG), true);
+  assert.equal(coba("b.png", Buffer.from("89504e47", "hex")), false, "four bytes that begin like a picture");
+  assert.equal(coba("c.png", PNG.subarray(0, PNG.length - 20)), false, "cut short");
+  const rusak = Buffer.from(PNG); rusak[rusak.length - 20] ^= 1;
+  assert.equal(coba("d.png", rusak), false, "a chunk that does not add up");
+  assert.equal(coba("e.png", buatPng(299, 200)), false, "narrow");
+  assert.equal(coba("f.png", buatPng(300, 199)), false, "low");
+  assert.equal(coba("g.png", buatPng(300, 200, true)), false, "one colour");
+  assert.equal(coba("h.jpg", Buffer.from("ffd8ffe000104a464946", "hex")), false, "not a picture this program can decode");
+});
+test("an option a program does not know is refused, not ignored", () => {
+  for (const p of ["periksa-catatan.mjs", "daftar-temuan.mjs", "periksa-sha.mjs"]) {
+    const cli = fileURLToPath(new URL(`./${p}`, import.meta.url));
+    for (const x of [["--compare", "x.md"], ["--claim"], ["extra"]]) {
+      let hasil = { status: 0, stderr: "" };
+      try { execFileSync("node", [cli, "--sha", SHA, ...x], { stdio: "pipe" }); } catch (e) { hasil = e; }
+      assert.equal(hasil.status, 2, `${p} ${x}`);
+      assert.match(String(hasil.stderr), /option it does not know/, `${p} ${x}`);
+    }
+  }
+});
+test("planted: words given as the owner’s stand in the one file of them, with their date, or are refused", () => {
+  const kena = (teks, kata, lain = () => {}) => apa((d) => { d.matrix.push(["C-71", teks, "FAIL"]); d.disposisi.push(["C-71", "correct in 4.1 (Sharon, x)"]); d.ids = [...semuaId(), "C-71"]; d.kata = kata; lain(d); }).filter((x) => x === "owner-words C-71");
+  const ada = [["22 Dec", "accept it"]];
+  assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", ada), []);
+  for (const t of ["a (owner, 22 Dec: «accept it all»)", "a (owner, 21 Dec: «accept it»)", "the owner said «accept it»"])
+    assert.deepEqual(kena(t, ada), ["owner-words C-71"], t);
+  assert.deepEqual(kena("a (owner, 22 Dec: «accept it»)", []), ["owner-words C-71"]);
+  assert.deepEqual(kena("a; words held (owner, 22 Dec)", []), []);
+  assert.deepEqual(kena("shown to the owner; the word «tercapai» is retired", []), [], "not given as the owner’s");
+  assert.ok(apa((d) => { d.kata = null; }).includes("owner-words OWNER-WORDS.md"));
+});
+test("planted: an approved document’s words are checked in the document, at its line", () => {
+  const na = (teks) => periksa({ ...dunia((d) => { baris(d.matrix, "C-01")[1] = teks; baris(d.matrix, "C-01")[2] = "NOT APPLICABLE"; baris(d.record, "C-01")[9] = "NOT APPLICABLE"; baris(d.record, "C-01")[6] = "read"; }), sha: SHA, reuse: () => false, dokumen: (f) => (f === "docs/x.md" ? "one\nthe card’s other kinds later\n" : null) })
+    .refusals.filter((r) => r.id === "C-01" && ["closed-no-basis", "document-words"].includes(r.kind)).map((r) => r.kind);
+  assert.deepEqual(na("approved document: `docs/x.md:2`, «other kinds later»; approved by the owner on 17 Dec"), []);
+  for (const t of ["approved document: `docs/x.md:1`, «other kinds later»; approved by the owner on 17 Dec", "approved document: `docs/y.md:2`, «other kinds later»; approved by the owner on 17 Dec", "approved document: `docs/x.md:2`, «never written»; approved by the owner on 17 Dec"])
+    assert.ok(na(t).includes("document-words"), t);
 });
