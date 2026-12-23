@@ -523,7 +523,7 @@ function periksaDampak(baris, derajat, { tes, adaBerkas, sha, tolak }) {
 }
 
 /** past statements that were untrue and are since corrected: who had made each, by its prefix */
-export const PERNYATAAN = ["BB-02", "BB-03", "BB-05", "SE-03", "SE-05", "SE-07", "PT-08"];
+export const PERNYATAAN = ["BB-02", "BB-03", "BB-05", "BB-10", "SE-03", "SE-05", "SE-07", "PT-08"];
 const PEMBUAT = { BB: "Bob", SE: "Second Eye", PT: "Pete" };
 const BENTUK_RALAT = /^statement corrected \((?<oleh>[^,]+), [^;]+; where: [^;]+; told: (?<kabar>[^;]+); read by: (?<baca>.+)\)$/;
 /** why such a row may not stand as closed, or "" when it may: the correction arrived, somebody else read it, and the

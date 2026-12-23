@@ -1696,7 +1696,7 @@ In the Chief Architect’s words; «I» is the Chief Architect.
 | BB-06 | continuing after an interruption described as one step | it is two | the walked journey | UNVERIFIED (corrected) |
 | BB-07 | a sentence to the owner about the handling of answers | proof incomplete; under review | under review | UNVERIFIED |
 | BB-08 | four approved or owed items had no place on any list of mine: O-322-1, the Audit 79 closure report, the production release note, T-LOCAL-ZERO | found while reading on 22 Dec | one list with ids | UNVERIFIED (entered now; none done) |
-| BB-09 | S4 pages: a full test run was reported to the owner (23 Dec 00:34Z: 1,839 passed, one failed) while 94 tests had not run | the tests that need the built app were counted as skipped, with no reason given (Builder Two) | every row whose only test is among the 94 is not tested until a run has carried it; those rows are not yet named | UNVERIFIED (corrected) |
+| BB-10 | S4 pages: a full test run was reported to the owner (23 Dec 00:34Z: 1,839 passed, one failed) while 94 tests had not run | the tests that need the built app were counted as skipped, with no reason given (Builder Two) | every row whose only test is among the 94 is not tested until a run has carried it; those rows are not yet named | UNVERIFIED (corrected) |
 | BB-09 | SC-05: the overlapping-stops case has no test | `A2A-C711` credits two overlapping stops as their union | the test file searched | UNVERIFIED (corrected 22 Dec) |
 
 ## A04: each owner ruling and where it is held (22 Dec)
