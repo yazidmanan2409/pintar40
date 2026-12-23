@@ -374,3 +374,6 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SR-01 | ~~proof owed in 4.1 (Bob)~~ — |
 | SR-30 | ~~proof owed in 4.1 (Bob)~~ — |
 | SR-37 | ~~proof owed in 4.1 (Bob)~~ — |
+| DB-1-M | proof owed in 4.1 (Sharon) |
+| DB-1-U | proof owed in 4.1 (Sharon) |
+| DB-9-B | proof owed in 4.1 (Sharon) |
