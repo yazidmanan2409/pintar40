@@ -174,7 +174,7 @@ Sharon agrees with row 23. Valid means issued and not under review; «ever issue
 | the same, all three zero | «{v} berlaku dari {n} yang pernah terbit.» | “{v} valid of {n} ever issued.” |
 | the same, none ever issued | «Belum ada sertifikat yang terbit.» | “No certificate has been issued yet.” |
 | `metrik.kredensial.label` | «Sertifikat berlaku» | “Valid certificates” |
-| `metrik.kredensial.arti` | «Banyaknya sertifikat yang berlaku sekarang. Yang dicabut, digantikan, atau sedang ditinjau tidak dihitung.» | “How many certificates are valid now. Revoked, replaced and under-review ones are not counted.” |
+| `metrik.kredensial.arti` | unchanged: today's line fits a figure of valid certificates | unchanged |
 
 ## Already recorded, not repeated here
 
