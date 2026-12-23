@@ -359,6 +359,10 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-115 | held item, assessment continuity | DB-1-B, DB-1-M, DB-1-U, DB-1-C | — | a fault | — | FAIL |
 | C-116 | one status label on the account security page, wording | — | — | — | — | FAIL |
 | C-117 | the assessment page during a stop: one approved line not met; under review | — | — | — | — | FAIL |
+| C-118 | The activity record calls an upload of lesson material «Data pendataan diterapkan» (student intake). The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
+| C-119 | The activity record calls a prepared upload of lesson material «Data pendataan disiapkan» (student intake). The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
+| C-120 | The activity record reads «Kasus pimpinan diteruskan» also when a case is taken on or decided. The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
+| C-121 | The form that ends an assignment counts as «Sudah menyelesaikan» a pupil with only the Initial Mapping. The words owner’s reading of `main` `7ced3343c`; the replacement words are not approved | — | — | words | — | FAIL |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
