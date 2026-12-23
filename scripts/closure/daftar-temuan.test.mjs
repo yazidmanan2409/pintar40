@@ -21,7 +21,7 @@ const dunia = (ubah = () => {}) => {
     matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
     sheet: tabel(["Id", "Checked", "Status"], d.sheet),
     disposisi: tabel(["Id", "Disposition"], d.disposisi),
-    record: "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234", };
+    record: "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234", lebihRingan: d.lebihRingan, };
   w.daftarId = [...new Set(ids)].map((x) => (x.includes(" · ") ? x : barisId(x, { sheet: w.sheet, matrix: w.matrix, garis: w.ledger }))).join("\n");
   return susun(w);
 };
@@ -133,4 +133,10 @@ test("with --private: a held row without its entry, a short row and a file of he
   assert.ok(kena(isi([["C-01", "x", "FAIL", "", "", ""]])).includes("private-missing C-02"));
   assert.ok(kena(isi([penuh, penuh.slice(0, 5)])).includes("private-row C-02"));
   assert.deepEqual(salah(), []);
+});
+test("the list says at its top what was made lighter, by whom and why", () => {
+  assert.match(dunia().teks, /## Made lighter since the last list\n\nNothing since the last agreed reading\./);
+  const h = dunia((d) => { d.lebihRingan = [{ id: "C-02", from: "FAIL", to: "UNVERIFIED", oleh: "owner", tanggal: "23 Dec", sebab: "seen" }]; });
+  assert.match(h.teks, /\| C-02 \| FAIL \| UNVERIFIED \| owner \| 23 Dec \| seen \|/);
+  assert.ok(h.teks.indexOf("## Made lighter") < h.teks.indexOf("rows in the register"));
 });

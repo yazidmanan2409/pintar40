@@ -73,7 +73,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-94 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Second Eye, database changes) |
 | C-95 | after 4.1 (owner, 22 Dec) «Approve all 14 recommendations subject to the following conditions.» |
 | C-96 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Builder Two, package 1) |
-| C-97 | no fault found (Bob, not a finding: the retirement was withdrawn) |
+| C-97 | ~~no fault found (Bob, not a finding: the retirement was withdrawn)~~ proof owed in 4.1 (Daisy) |
 | C-98 | correct in 4.1 (Builder Two, package 2) |
 | C-99 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Builder Two, package 9) |
 | C-100 | ~~after 4.1~~ after 4.1 (owner, 22 Dec) «Continue as planned, keep S4 closed to non-material items» |
@@ -233,6 +233,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | PL-01 | ~~correct in 4.1 (Second Eye, unit B)~~ correct in 4.1 (Second Eye, database changes) |
 | C-115 | correct in 4.1 (Second Eye, unit A) |
 | C-116 | owner’s decision awaited |
+| C-117 | correct in 4.1 |
 | D2-04 | correct in 4.1 (Builder Two, package 3) |
 | S2b-03 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 · with C-03 · Builder Two · package not yet named |
 | S2b-21 | ~~correct in 4.1 (Second Eye, rows)~~ correct in 4.1 (Second Eye, unit B) |
@@ -305,3 +306,10 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | GV-11 | proof owed in 4.1 (Bob) |
 | TI-02 | proof owed in 4.1 (Bob) |
 | TI-03 | proof owed in 4.1 (Bob) |
+| CP-07 | before sign-in links are switched on |
+| DC-21 | proof owed in 4.1 (Z-UX, the sweep) |
+| DC-22 | proof owed in 4.1 (Z-UX, the sweep) |
+| DC-30 | proof owed in 4.1 (Z-UX, the sweep) |
+| DC-26 | proof owed in 4.1 (Daisy) |
+| DC-38 | proof owed in 4.1 (Daisy) |
+| W-04 | proof owed in 4.1 (Daisy) |

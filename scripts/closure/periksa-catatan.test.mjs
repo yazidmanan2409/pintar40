@@ -49,6 +49,10 @@ function dunia(ubah = () => {}) {
   };
   // each id with its status as the world says it, unless a case writes a line of its own
   w.daftarId = semua && semua.map((x) => (x.includes(" · ") ? x : barisId(x, w))).join("\n");
+  // nothing lighter than the last agreed reading, unless a case says what that reading held
+  w.ringan = d.ringan === null ? undefined : tabel(["Id", "From", "To", "Who decided", "Date", "Why"], d.ringan ?? []);
+  w.sepakat = d.sepakat === null ? null : { sheet: w.sheet, matrix: w.matrix, nilai: d.nilaiDulu ?? "", disposisi: w.disposisi, ...d.sepakat };
+  w.nilai = d.nilai ?? "";
   return w;
 }
 const baris = (rows, id) => rows.find((r) => r[0] === id);
@@ -133,6 +137,7 @@ test("the command: 0 complete, 1 refused, 2 cannot read", () => {
     for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w?.sheet, "RECORD.md": w?.record, "MATRIX.md": w?.matrix, "LEDGER-TABLE.md": w?.garis, "DESIGN-CHECK.md": w?.desain ?? (w ? "none" : undefined), "ledger.md": w?.ledger, "rulings.md": w?.rulings, "DISPOSITIONS.md": w?.disposisi, "IDS.txt": w?.daftarId, "manifest.json": w?.tes && JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) if (v !== undefined) writeFileSync(join(dir, k), v);
     for (const b of w?.berkas ?? []) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
     for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t", "--allow-empty"]]) execFileSync("git", ["-C", dir, ...x]);
+    if (w) { sepakati(dir, w); for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); }
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir], { stdio: "pipe" }); return 0; } catch (e) { return e.status; }
   };
   assert.equal(jalan(dunia()), 0);
@@ -504,13 +509,18 @@ test("planted: a status changed by hand is named at once, and leaving FAIL needs
   assert.deepEqual(periksa({ ...w, pernahGagal: new Set(["C-71"]), sha: SHA, reuse: () => false }).refusals.filter((r) => r.kind === "change-unread").map((r) => r.id), ["C-71"]);
   assert.ok(apa((d) => { d.ids = [...semuaId().filter((x) => x !== "L-1"), "L-1 · Open"]; }).includes("status-differs L-1"));
 });
+const sepakati = (dir, w) => writeFileSync(join(dir, "LIGHTER.md"), `Last agreed commit: \`${execFileSync("git", ["-C", dir, "rev-parse", "HEAD"]).toString().trim()}\`\n\n${w.ringan}\n`);
 test("the list is not written while «claims» refuses", () => {
   const cli = fileURLToPath(new URL("./daftar-temuan.mjs", import.meta.url));
   const jalan = (w) => {
     const dir = mkdtempSync(join(tmpdir(), "daftar-")), di = mkdtempSync(join(tmpdir(), "hasil-"));
     for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w.sheet, "RECORD.md": w.record, "MATRIX.md": w.matrix, "LEDGER-TABLE.md": w.garis, "DESIGN-CHECK.md": "none", "GRADES.md": "none", "IDS.txt": w.daftarId, "ledger.md": w.ledger, "rulings.md": w.rulings, "DISPOSITIONS.md": w.disposisi, "manifest.json": JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) writeFileSync(join(dir, k), v);
     for (const b of w.berkas) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
-    for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]);
+    const simpan = () => { for (const x of [["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]); };
+    execFileSync("git", ["-C", dir, "init", "-q"]);
+    simpan();
+    sepakati(dir, w);
+    simpan();
     const keluar = join(di, "daftar.md");
     let kode = 0;
     try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir, "--out", keluar], { stdio: "pipe" }); } catch (e) { kode = e.status; }
@@ -519,4 +529,31 @@ test("the list is not written while «claims» refuses", () => {
   assert.deepEqual(jalan(dunia()), [0, true]);
   // a claim only the checker's own rules see: «met» with no proof
   assert.deepEqual(jalan(dunia((d) => { baris(d.record, "B03")[6] = "seen"; })), [1, false]);
+});
+
+const nilaiT = (g) => tabel(["Id", "Grade"], g);
+test("planted: a row made lighter than the last agreed reading needs a line saying who decided, or it is refused", () => {
+  const kena = (u) => apa(u).filter((x) => /^(made-lighter|agreed-unreadable) /.test(x));
+  const dulu = dunia((d) => { d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", "FAIL"); }).sepakat;
+  const kini = (status, ubah = () => {}) => (d) => { d.sepakat = dulu; d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", status); ubah(d); };
+  assert.deepEqual(kena(kini("FAIL")), []);
+  for (const s of ["UNVERIFIED", "NOT APPLICABLE (owner, 22 Dec: «Proceed as planned.»)"]) assert.deepEqual(kena(kini(s)), ["made-lighter C-71"], s);
+  const baris = (from, to) => ["C-71", from, to, "owner", "23 Dec", "seen on the screen"];
+  assert.deepEqual(kena(kini("UNVERIFIED", (d) => { d.ringan = [baris("FAIL", "UNVERIFIED")]; })), []);
+  for (const salahBaris of [baris("FAIL", "NOT APPLICABLE"), ["C-71", "FAIL", "UNVERIFIED", "somebody", "23 Dec", "x"], ["C-71", "FAIL", "UNVERIFIED", "owner", "—", "x"], ["C-71", "FAIL", "UNVERIFIED", "owner", "23 Dec", "—"]])
+    assert.deepEqual(kena(kini("UNVERIFIED", (d) => { d.ringan = [salahBaris]; })), ["made-lighter C-71"], salahBaris.join(" "));
+  // a grade that went down, or went away
+  const derajat = (dulu_, sekarang) => (d) => { d.sepakat = { ...dulu, nilai: nilaiT([["C-71", dulu_]]) }; d.ids = [...semuaId(), "C-71"]; tambahBaris(d, "C-71", "FAIL"); d.nilai = sekarang ? nilaiT([["C-71", sekarang]]) : ""; };
+  for (const g of ["CONVENIENCE", "held", null]) assert.deepEqual(kena(derajat("MATERIAL", g)), ["made-lighter C-71"], String(g));
+  assert.deepEqual(kena(derajat("SHOULD", "MATERIAL")), []);
+  // a disposition that leaves «correct in 4.1»
+  assert.deepEqual(kena(kini("FAIL", (d) => { d.disposisi[d.disposisi.length - 1] = ["C-71", "before AI is switched on"]; })), ["made-lighter C-71"]);
+  assert.deepEqual(kena(kini("FAIL", (d) => { d.disposisi[d.disposisi.length - 1] = ["C-71", "correct in 4.1 (Sharon, package 9)"]; })), []);
+  assert.deepEqual(kena((d) => { d.sepakat = null; }), ["agreed-unreadable LIGHTER.md"]);
+  assert.deepEqual(kena((d) => { d.ringan = null; }), ["agreed-unreadable LIGHTER.md"]);
+});
+test("a row the reviewer cleared without a name, and a condition that is not 4.1's, are dispositions", () => {
+  assert.deepEqual(isu(["before sign-in links are switched on"]), []);
+  const r = (id) => periksa({ ...dunia((d) => { d.matrix.push([id, "held", "FAIL"]); d.disposisi = [[id, "correct in 4.1"]]; }), sha: SHA, reuse: () => false }).refusals.filter((y) => y.kind === "disposition-unread").length;
+  assert.equal(r("C-117"), 0);
 });

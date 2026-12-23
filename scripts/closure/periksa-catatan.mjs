@@ -131,6 +131,7 @@ function tabel(teks) {
 /** what kind of table a heading opens in this file, or null when the checker does not know it */
 function jenisTabel(berkas, head) {
   const ada = (...n) => n.every((x) => head.includes(x));
+  if (berkas === "LIGHTER.md") return head.join(" | ") === "Id | From | To | Who decided | Date | Why" ? "ringan" : null;
   if (berkas === "GRADES.md") return head.join(" | ") === "Id | Grade" ? "nilai" : null;
   if (berkas === "DISPOSITIONS.md") return head.join(" | ") === "Id | Disposition" ? "disposisi" : null;
   if (berkas === "RECORD.md") return head[0] === "Reference" && ada("Evidence", "Candidate SHA", "Independent reviewer", "Disposition") ? "rekam" : null;
@@ -150,7 +151,7 @@ function sebabBaris(jenis, head, c, baris) {
   if (c.every((x) => /^:?-+:?$/.test(x))) return "a second separator";
   const id = c[0];
   if (jenis === "penjelas") return ID.test(id) ? "a row with an id in an explanation table" : "";
-  if (jenis === "rekam" || jenis === "disposisi" || jenis === "nilai") return ID.test(id) ? "" : "an id it cannot read";
+  if (jenis === "rekam" || jenis === "disposisi" || jenis === "nilai" || jenis === "ringan") return ID.test(id) ? "" : "an id it cannot read";
   if (jenis === "putusan") return /^\**\d+[a-z]?\**$/.test(id) ? "" : "a ruling number it cannot read";
   if (jenis !== "baris") return kosong(id) ? "its first cell is empty" : "";
   const status = head.map((h, k) => (KOLOM_STATUS.includes(h) ? c[k] : null)).filter((x) => x !== null);
@@ -299,6 +300,7 @@ export const DISPOSISI = [
   ["owner’s decision awaited", /^owner[’']s decision awaited$/],
   ["before the first real school", /^before the first real school$/],
   ["before AI is switched on", /^before AI is switched on$/],
+  ["before sign-in links are switched on", /^before sign-in links are switched on$/],
   ["after 4.1", new RegExp(`^after 4\\.1 ${OWNER_WORDS}$`)],
   ["exception accepted", new RegExp(`^exception accepted ${OWNER_WORDS}$`)],
   ["no fault found", new RegExp(`^no fault found \\(${WHO}, [^()]+\\)$`)],
@@ -442,7 +444,7 @@ export function daftarPerlu(matriks, M, S = new Map()) {
 }
 
 /** rows whose public cell carries no builder, as the reviewer cleared it; the builder is kept off this record */
-const TANPA_NAMA = new Set(["C-103"]);
+const TANPA_NAMA = new Set(["C-103", "C-117"]);
 
 function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   const baris = Map.groupBy(tables.filter((t) => t.jenis === "disposisi").flatMap((t) => t.rows), (r) => r.sel[0]);
@@ -480,6 +482,44 @@ export function riwayatId(dir) {
     return [...new Set([...teks.matchAll(/^\+\| *(?:~~)?([^~|\n]+?)(?:~~)? *\|/gm)].map((m) => m[1]).filter((id) => ID.test(id)))];
   } catch { return null; }
 }
+const BOBOT = { MATERIAL: 3, SHOULD: 2, CONVENIENCE: 1 };
+/** what a register says about each row: status, the reviewer's grade, and the disposition */
+function keadaan({ sheet, matrix, nilai, disposisi }) {
+  const g = () => ({ dilihat: 0, dibaca: 0, dikenali: 0 }), diam = () => {};
+  const sel2 = (berkas, teks) => new Map(baca(berkas, teks ?? "", diam, g()).flatMap((t) => t.rows.map((r) => [r.sel[0], tanpaCoret(r.sel[1] ?? "").trim()])));
+  return {
+    status: statusId(kumpul(baca("VERIFICATION-SHEET.md", sheet ?? "", diam, g())), kumpul(baca("MATRIX.md", matrix ?? "", diam, g())), ""),
+    nilai: sel2("GRADES.md", nilai), disposisi: sel2("DISPOSITIONS.md", disposisi),
+  };
+}
+/** every row that is lighter than it was: it left FAIL, its grade went down, or it left «correct in 4.1» */
+export function diringankan(dulu, kini) {
+  const a = keadaan(dulu), b = keadaan(kini), out = [];
+  for (const [id, s] of a.status) if (s === "FAIL" && b.status.has(id) && b.status.get(id) !== "FAIL") out.push({ id, from: "FAIL", to: b.status.get(id) });
+  for (const [id, x] of a.nilai) {
+    const y = b.nilai.get(id);
+    if ((BOBOT[x] ?? 0) > (BOBOT[y] ?? 0)) out.push({ id, from: x, to: y || "no grade" });
+  }
+  for (const [id, x] of a.disposisi) {
+    const y = b.disposisi.get(id) ?? "";
+    if (x.startsWith("correct in 4.1") && !y.startsWith("correct in 4.1"))
+      out.push({ id, from: "correct in 4.1", to: DISPOSISI.find(([, re]) => re.test(y))?.[0] ?? (kosong(y) ? "none" : y) });
+  }
+  return out;
+}
+/** each lightening needs its line: «id · from · to · who decided · date · why», so that the owner sees it */
+function periksaRingan(ringan, sepakat, kini, tolak, garis) {
+  if (ringan === undefined || !sepakat) { tolak("agreed-unreadable", "LIGHTER.md", "the last agreed reading cannot be read, so a row made lighter would not be seen"); return []; }
+  const ada = baca("LIGHTER.md", ringan, tolak, garis).flatMap((t) => t.rows.map((r) => r.sel.map((x) => tanpaCoret(x).trim())));
+  return diringankan(sepakat, kini).flatMap((u) => {
+    const r = ada.find(([id, from, to, oleh, tgl, sebab]) => id === u.id && from === u.from && to === u.to
+      && (oleh === "owner" || namaDalam(oleh)) && BERTANGGAL.test(tgl) && !kosong(sebab));
+    if (r) return [{ ...u, oleh: r[3], tanggal: r[4], sebab: r[5] }];
+    tolak("made-lighter", u.id, `${u.from} became ${u.to} with no line saying who decided, when and why`);
+    return [];
+  });
+}
+
 /** ids the list of ids has ever held as FAIL, where its history is there; a second guard beside the list's own trail */
 export function riwayatGagal(dir) {
   try {
@@ -493,12 +533,13 @@ export function hilang(dahulu, ada, teks) {
   return (dahulu ?? []).filter((id) => !ada.has(id) && !tercoret.has(id));
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal, ringan, sepakat, nilai }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why, utang: UTANG.has(kind) });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
   const lembar = baca("VERIFICATION-SHEET.md", sheet, tolak, lines), matriks = baca("MATRIX.md", matrix, tolak, lines), rekaman = baca("RECORD.md", record, tolak, lines);
   const daftarDisposisi = baca("DISPOSITIONS.md", disposisi ?? "", tolak, lines);
+  const lebihRingan = periksaRingan(ringan, sepakat, { sheet, matrix, nilai, disposisi }, tolak, lines);
   if (lines.dilihat !== lines.dibaca + lines.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
   const S = kumpul(lembar), M = kumpul(matriks);
   const R = new Map();
@@ -620,7 +661,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     const hasil = periksaUnit(unit, { matriks, S, M, R, tes, adaBerkas, sha, tolak: (kind, id, why) => milik.push({ kind, id, why }) });
     laporan = { ...hasil, refusals: milik };
   }
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions };
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan, dispositions, lebihRingan };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -636,18 +677,33 @@ function masihBerlaku(sha) {
   return (e) => { try { return (ingat[e] ??= uji[e]()); } catch { return false; } };
 }
 
+/** the files of the commit LIGHTER.md names as last agreed; null when that reading cannot be had */
+function bacaSepakat(dir, ringan) {
+  const sha = /Last agreed commit: `([0-9a-f]{7,40})`/.exec(ringan ?? "")?.[1];
+  if (!sha) return null;
+  const f = (n) => execFileSync("git", ["-C", dir, "show", `${sha}:./${n}`], { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
+  try {
+    let nilai = "";
+    try { nilai = f("GRADES.md"); } catch { /* an agreed reading from before there were grades */ }
+    return { sheet: f("VERIFICATION-SHEET.md"), matrix: f("MATRIX.md"), disposisi: f("DISPOSITIONS.md"), nilai };
+  } catch { return null; }
+}
+
 /** the register and what it is held against, as both programs read it */
 export function muat(argv, akarRekam = ".") {
   const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
   const sha = arg("--sha", ""), dir = arg("--dir", "docs/closure-4.1");
   const f = (n) => readFileSync(join(dir, n), "utf8");
   const akar = arg("--captures", akarRekam);
+  const ada = (n) => { try { return f(n); } catch { return undefined; } };
+  const ringan = ada("LIGHTER.md");
   return {
     sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), desain: f("DESIGN-CHECK.md"), daftarId: f("IDS.txt"),
     ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8"),
     tes: new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id)),
     dahulu: riwayatId(arg("--history", dir)), pernahGagal: riwayatGagal(arg("--history", dir)),
     sha, adaBerkas: (p) => gambar(join(akar, p)), reuse: masihBerlaku(sha),
+    ringan, sepakat: bacaSepakat(dir, ringan), nilai: ada("GRADES.md"),
   };
 }
 
