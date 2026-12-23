@@ -1,0 +1,59 @@
+// Planted faults for daftar-temuan.mjs, the consolidated issue list. Run: node --test scripts/closure/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { susun } from "./daftar-temuan.mjs";
+
+const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
+const KEPALA = ["Id", "What a person misses today", "Reviewer’s grade (Sharon)", "Status"];
+const dunia = (ubah = () => {}) => {
+  const d = {
+    matrix: [["C-01", "a button lies; seen, `audit/x/01.png`", "MATERIAL", "FAIL"], ["C-02", "a further correction, held", "", "FAIL"], ["C-03", "words", "SHOULD", "UNVERIFIED"]],
+    lain: [["TP-01", "a requirement", "UNVERIFIED"]],
+    sheet: [["A01", "a check", "UNVERIFIED"]],
+    disposisi: [["C-01", "correct in 4.1 (Second Eye, package 1)"], ["C-03", "—"]],
+    dahulu: ["C-01", "C-02", "C-03", "TP-01", "A01"],
+    pribadi: undefined, tambahan: "",
+  };
+  ubah(d);
+  return susun({
+    matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
+    sheet: tabel(["Id", "Checked", "Status"], d.sheet),
+    disposisi: tabel(["Id", "Disposition"], d.disposisi),
+    record: "", pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234",
+  });
+};
+const salah = (ubah) => dunia(ubah).refusals.map((r) => `${r.kind} ${r.id}`);
+
+test("control: the list adds up, FAIL and material first, and nothing is filled in by guessing", () => {
+  const h = dunia();
+  assert.deepEqual(h.refusals, []);
+  assert.equal(h.total, h.printed + h.leftOut);
+  assert.deepEqual([h.total, h.printed, h.leftOut], [5, 3, 2]);
+  assert.match(h.teks, /made from `abc1234`/);
+  assert.match(h.teks, /NOT GRADED \| NONE \| NONE/);
+  assert.match(h.teks, /\| C-01 \|[^\n]*\| FAIL \| MATERIAL \| correct in 4\.1 \(Second Eye, package 1\) \| `audit\/x\/01\.png` \|/);
+  assert.ok(h.teks.indexOf("| C-02 |") < h.teks.indexOf("| C-03 |"));
+  assert.match(h.teks, /no severity: 1 · no evidence reference: 2 · no disposition: 2/);
+  assert.match(h.teks, /held rows without a private entry: C-02/);
+});
+test("planted: a row removed from the register is refused", () => {
+  assert.deepEqual(salah((d) => { d.matrix = d.matrix.filter((r) => r[0] !== "C-03"); d.disposisi.pop(); }), ["removed C-03"]);
+});
+test("planted: a row under a heading the reader does not know is refused", () => {
+  assert.ok(salah((d) => { d.tambahan = "\n\n| Ref | Something new |\n|---|---|\n| C-09 | x |"; }).some((x) => x.startsWith("line ")));
+});
+test("planted: one id with two different statuses is refused", () => {
+  assert.deepEqual(salah((d) => { d.lain.push(["C-01", "again", "UNVERIFIED"]); }), ["two-statuses C-01"]);
+});
+test("a private entry fills its held row in the same total, and one without a row is refused", () => {
+  const isi = (id) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], [[id, "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"]]);
+  const h = dunia((d) => { d.pribadi = isi("C-02"); });
+  assert.deepEqual(h.refusals, []);
+  assert.match(h.teks, /private words/);
+  assert.match(h.teks, /held rows filled from the private file: 1/);
+  assert.equal(h.printed, 3);
+  assert.doesNotMatch(dunia().teks, /private words/);
+  assert.deepEqual(salah((d) => { d.pribadi = isi("C-77"); }), ["private-unknown C-77"]);
+  assert.match(dunia((d) => { d.pribadi = isi("C-01"); }).teks, /private entries for rows not marked held: C-01/);
+  assert.deepEqual(salah((d) => { d.pribadi = isi("C-02").replace("| FAIL |", "| UNVERIFIED |"); }), ["private-status C-02"]);
+});

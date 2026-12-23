@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+/**
+ * The consolidated issue list, drawn from the closure register (MATRIX.md and VERIFICATION-SHEET.md, with
+ * DISPOSITIONS.md and RECORD.md) through the closure checker's own reader. No sentence in the list is written by hand,
+ * and nothing is filled in by guessing: a missing severity reads NOT GRADED, a missing reference or disposition NONE.
+ *
+ *   node scripts/closure/daftar-temuan.mjs [--dir docs/closure-4.1] [--out <file>] [--private <file>]
+ *   exit 0 written · 1 refused · 2 could not read
+ *
+ * It refuses when a row was not understood, when an id has two different statuses, when an id that the register's history
+ * held is gone, and when the rows in the register are not the rows printed plus the rows left out by a named rule.
+ * Severity is the reviewer's grade only. The evidence reference is the record line's or the row's «Evidence» cell, or
+ * else the paths and test ids the row quotes about what was found; the authority a requirement comes from is not one.
+ *
+ * HELD MATTERS: --private takes a table «| Id | What | Status | Severity | Disposition | Evidence |» kept outside the
+ * repository. It fills the rows of the same ids; it adds none, so both lists have the same total.
+ */
+import { execFileSync } from "node:child_process";
+import { readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve, sep } from "node:path";
+import { pathToFileURL } from "node:url";
+import { DISPOSISI, ID, baca, daftarPerlu, kumpul, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
+
+const KETERANGAN = ["What a person misses today", "Finding", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked"];
+const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
+/** a row that records a held matter in neutral words */
+const DITAHAN = /held item|correction, held|held with the reviewer|proof incomplete; under review|held in the restricted repository|details with the reviewer/i;
+const KELOMPOK = ["NONE", "correct in 4.1 · INCOMPLETE", "correct in 4.1", "proof owed in 4.1", "owner’s decision awaited", "before the first real school", "before AI is switched on",
+  "after 4.1", "after 4.1 · INCOMPLETE", "exception accepted", "exception accepted · INCOMPLETE", "no fault found", "OTHER WORDS"];
+const URUT_STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS", "NO STATUS"];
+/** material first; a row nobody has graded may be material, so it stands before the lesser grades */
+const URUT_BERAT = ["MATERIAL", "NOT GRADED", "SHOULD", "CONVENIENCE"];
+const TAK_ADA = "NOT GRADED";
+
+const isi = (x) => { const t = tanpaCoret(x ?? "").replace(/\s+/g, " ").trim(); return t === "—" ? "" : t; };
+const kelompok = (d) => !d ? "NONE" : DISPOSISI.find(([, re]) => re.test(d))?.[0]
+  ?? (KELOMPOK.find((k) => k.endsWith("· INCOMPLETE") && d.startsWith(k.split(" · ")[0])) ?? "OTHER WORDS");
+
+export function susun({ matrix, sheet, disposisi, record, pribadi, dahulu, commit }) {
+  const refusals = [];
+  const tolak = (kind, id, why) => refusals.push({ kind, id, why });
+  const garis = { dilihat: 0, dibaca: 0, dikenali: 0 };
+  const M = baca("MATRIX.md", matrix, tolak, garis), S = baca("VERIFICATION-SHEET.md", sheet, tolak, garis);
+  const D = baca("DISPOSITIONS.md", disposisi ?? "", tolak, garis), R = baca("RECORD.md", record ?? "", tolak, garis);
+  if (garis.dilihat !== garis.dibaca + garis.dikenali) tolak("lines-differ", "lines", "lines seen are not the rows read plus the lines recognised");
+
+  // one entry per id of the register, from every row that carries it
+  const baris = new Map();
+  for (const t of [...M, ...S]) if (t.jenis === "baris") for (const r of t.rows) {
+    const id = r.sel[0], x = baris.get(id) ?? { id, statuses: new Set(), apa: "", berat: "", bukti: "", rujuk: new Set(), teks: "" };
+    const sel = (n) => isi(r.sel[t.head.indexOf(n)]);
+    for (const n of ["Status", "Disposition", "Owner, 22 Dec (as relayed)"]) if (t.head.includes(n)) statusDalam(r.sel[t.head.indexOf(n)] ?? "").forEach((s) => x.statuses.add(s));
+    x.apa ||= KETERANGAN.map(sel).find(Boolean) ?? sel(t.head[1]);
+    x.berat ||= sel("Reviewer’s grade (Sharon)");
+    x.bukti ||= sel("Evidence");
+    for (const n of TEMUAN) if (t.head.includes(n))
+      for (const m of sel(n).matchAll(/`([^`]+)`/g)) if (/\/|\.(ts|tsx|mjs|md|sql|png|css|txt|json)\b|^[A-Z][A-Z0-9]*-[A-Z]?\d+[a-z]?$/.test(m[1])) x.rujuk.add(`\`${m[1]}\``);
+    x.teks += tanpaCoret(r.teks);
+    baris.set(id, x);
+  }
+  for (const t of R) for (const r of t.rows) { const x = baris.get(r.sel[0]); if (x) x.catatan ||= isi(r.sel[t.head.indexOf("Evidence")]); }
+  for (const x of baris.values()) if (x.statuses.size > 1) tolak("two-statuses", x.id, `this id has two different statuses: ${[...x.statuses].join(", ")}`);
+
+  // nothing leaves the register: an id its history held must still be there, live or struck
+  const tercoret = [...`${matrix}\n${sheet}`.matchAll(/^\| *~~([^~|]+)~~ *\|/gm)].map((m) => m[1].trim());
+  for (const id of new Set(dahulu ?? [])) if (!baris.has(id) && !tercoret.includes(id)) tolak("removed", id, "a row the register held is gone");
+
+  const dispo = new Map();
+  for (const t of D) for (const r of t.rows) dispo.set(r.sel[0], [dispo.get(r.sel[0]), isi(r.sel[1])].filter(Boolean).join(" · "));
+
+  const isu = daftarPerlu(M, kumpul(M), kumpul(S));
+  // a row somebody gave a disposition is an issue too: a part of it accepted must not drop out of the list
+  for (const [id, d] of dispo) if (d && baris.has(id)) isu.add(id);
+  for (const x of baris.values()) if (!x.id.startsWith("DB-") && DITAHAN.test(x.teks)) { isu.add(x.id); x.ditahan = true; }
+
+  const dicetak = [], ditinggal = new Map();
+  for (const x of baris.values()) {
+    x.status = URUT_STATUS.find((s) => x.statuses.has(s)) ?? "NO STATUS";
+    if (!isu.has(x.id)) {
+      const aturan = x.id.startsWith("DB-") ? "database acceptance evidence row" : x.status === "NOT APPLICABLE" ? "not applicable"
+        : x.status === "VERIFIED PASS" ? "verified pass, no fault recorded" : `no fault recorded (${x.status})`;
+      ditinggal.set(aturan, (ditinggal.get(aturan) ?? 0) + 1);
+      continue;
+    }
+    x.berat ||= TAK_ADA;
+    x.bukti = x.catatan || x.bukti || [...x.rujuk].join(", ");
+    x.disposisi = dispo.get(x.id) ?? "";
+    dicetak.push(x);
+  }
+
+  // the private file fills rows that are there; it cannot add one, or say another status
+  const diisi = [], luarTahan = [];
+  if (pribadi !== undefined) {
+    const t = pribadi.split("\n").filter((l) => l.startsWith("|")).map((l) => l.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim()));
+    if (t[0]?.join("|") !== "Id|What|Status|Severity|Disposition|Evidence") tolak("private-table", "private", "the private file has not the six columns");
+    else for (const [id, apa, status, berat, d, bukti] of t.slice(2)) {
+      const x = dicetak.find((y) => y.id === id);
+      if (!ID.test(id ?? "") || !baris.has(id)) tolak("private-unknown", id, "a private entry whose id is not in the register");
+      else if (!x) tolak("private-unknown", id, "a private entry for a row the list leaves out");
+      else if (isi(status) && isi(status) !== x.status) tolak("private-status", id, "the private file gives another status than the register");
+      else {
+        x.apa = isi(apa) || x.apa; x.berat = isi(berat) || x.berat; x.disposisi = isi(d) || x.disposisi; x.bukti = isi(bukti) || x.bukti;
+        (x.ditahan ? diisi : luarTahan).push(id);
+      }
+    }
+  }
+
+  const total = baris.size, printed = dicetak.length, leftOut = [...ditinggal.values()].reduce((a, b) => a + b, 0);
+  if (total !== printed + leftOut) tolak("count", "rows", "the rows in the register are not the rows printed plus the rows left out");
+  for (const x of dicetak) x.kelompok = kelompok(x.disposisi);
+  dicetak.sort((a, b) => URUT_STATUS.indexOf(a.status) - URUT_STATUS.indexOf(b.status) || URUT_BERAT.indexOf(a.berat) - URUT_BERAT.indexOf(b.berat));
+  const sel = (s) => s.replace(/(?<!\\)\|/g, "\\|");
+  const tanpaEntri = dicetak.filter((x) => x.ditahan && !diisi.includes(x.id)).map((x) => x.id);
+  const teks = [
+    "# PINTAR 4.1 · issue list, generated from the closure register",
+    "",
+    `Record keeper’s count, not checked. Generated by \`scripts/closure/daftar-temuan.mjs\`, made from \`${commit}\`.${pribadi === undefined ? "" : " CONTAINS PRIVATE ENTRIES: not for the repository."}`,
+    "",
+    `- rows in the register: ${total} = printed ${printed} + left out ${leftOut}`,
+    ...[...ditinggal].map(([k, n]) => `  - left out, ${k}: ${n}`),
+    `- by status, printed: ${URUT_STATUS.map((s) => [s, dicetak.filter((x) => x.status === s).length]).filter(([, n]) => n).map(([s, n]) => `${s} ${n}`).join(" · ")}`,
+    `- no severity: ${dicetak.filter((x) => x.berat === TAK_ADA).length} · no evidence reference: ${dicetak.filter((x) => !x.bukti).length} · no disposition: ${dicetak.filter((x) => x.kelompok === "NONE").length}`,
+    `- held rows filled from the private file: ${diisi.length}`,
+    `- held rows without a private entry: ${tanpaEntri.join(", ") || "none"}`,
+    ...(luarTahan.length ? [`- private entries for rows not marked held: ${luarTahan.join(", ")}`] : []),
+    ...KELOMPOK.flatMap((k) => {
+      const xs = dicetak.filter((x) => x.kelompok === k);
+      return xs.length ? ["", `## ${k} (${xs.length})`, "", "| Id | What it is | Status | Severity | Disposition | Evidence |", "|---|---|---|---|---|---|",
+        ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${x.status} | ${sel(x.berat)} | ${sel(x.disposisi || "NONE")} | ${sel(x.bukti || "NONE")} |`)] : [];
+    }),
+    "",
+  ].join("\n");
+  return { refusals, teks, total, printed, leftOut, ungraded: dicetak.filter((x) => x.berat === TAK_ADA).map((x) => x.id), tanpaBukti: dicetak.filter((x) => !x.bukti).map((x) => x.id) };
+}
+
+function utama(argv) {
+  const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
+  const dir = arg("--dir", "docs/closure-4.1"), keluar = arg("--out"), rahasia = arg("--private");
+  let masuk;
+  try {
+    const git = (...a) => execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", maxBuffer: 1 << 28 });
+    const akar = realpathSync(git("rev-parse", "--show-toplevel").trim());
+    const diDalam = (p) => { const d = join(realpathSync(dirname(resolve(p))), "x"); return d.startsWith(akar + sep); };
+    if (rahasia && (diDalam(rahasia) || (keluar && diDalam(keluar)))) throw new Error("the private file and a list made with it stay outside the repository");
+    if (git("status", "--porcelain", "--", ".").trim()) throw new Error("the register has changes that are not committed, so the list could not name its commit");
+    const f = (n) => readFileSync(join(dir, n), "utf8");
+    const dahulu = [...git("log", "-p", "--no-color", "--format=", "--", "MATRIX.md", "VERIFICATION-SHEET.md").matchAll(/^\+\| *(?:~~)?([^~|\n]+?)(?:~~)? *\|/gm)]
+      .map((m) => m[1]).filter((id) => ID.test(id));
+    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"),
+      pribadi: rahasia ? readFileSync(rahasia, "utf8") : undefined, dahulu, commit: git("rev-parse", "HEAD").trim() };
+  } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
+  const h = susun(masuk);
+  if (h.refusals.length) {
+    console.error(`REFUSED: no list (${h.refusals.length} refusals)`);
+    for (const r of h.refusals) console.error(`  ${r.kind}: ${r.id} · ${r.why}`);
+    return 1;
+  }
+  if (keluar) writeFileSync(keluar, h.teks); else process.stdout.write(h.teks);
+  if (argv.includes("--ids")) console.error(`UNGRADED ${h.ungraded.join(" ")}\nNO-EVIDENCE ${h.tanpaBukti.join(" ")}`);
+  return 0;
+}
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) process.exitCode = utama(process.argv.slice(2));

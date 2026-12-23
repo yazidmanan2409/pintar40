@@ -130,7 +130,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | D-10 | — |
 | S2b-01 | — |
 | S2b-14 | correct in 4.1 (builder and work package not in the record) |
-| S2b-18 | exception accepted (owner, 22 Dec) «Approve both additions to S4 and defer the other seven.» |
+| S2b-18 | correct in 4.1 (builder and work package not in the record) |
 | S3a-03 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
 | S3a-05 | — |
 | S3a-06 | correct in 4.1 (builder and work package not in the record) |
@@ -139,7 +139,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | S3b-04 | correct in 4.1 (builder and work package not in the record) |
 | S3b-07 | — |
 | S3b-08 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
-| S3b-15 | after 4.1 (owner, 22 Dec) «The five remaining items move to after 4.1 as accepted exceptions.» |
+| S3b-15 | correct in 4.1 (builder and work package not in the record) |
 | S4-01 | correct in 4.1 (builder and work package not in the record) |
 | S4-02 | correct in 4.1 (builder and work package not in the record) |
 | S4-03 | correct in 4.1 (builder and work package not in the record) |

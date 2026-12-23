@@ -49,7 +49,7 @@ export const BUTIR = Object.entries(PER_BAGIAN).flatMap(([p, n]) => Array.from({
 const STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS"];
 const BELUM_SELESAI = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED"];
 const KOLOM_STATUS = ["Status", "Disposition", "Owner, 22 Dec (as relayed)"];
-const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|[A-L]\d\d)$/;
+export const ID = /^(?:[A-Z][A-Za-z0-9]{0,3}-\d{1,3}[a-z]?|DB-\d{1,2}-[BMUC]|[A-L]\d\d)$/;
 
 /** the tables that explain and hold no row, each by its whole heading */
 const PENJELAS = new Set([
@@ -69,8 +69,8 @@ const PENJELAS = new Set([
   "Act | What the screen asks | The database’s refusal | Test",
 ]);
 
-const tanpaCoret = (s) => s.replace(/~~[\s\S]*?~~/g, " ");
-const statusDalam = (s) => STATUS.filter((w) => new RegExp(`(?<![A-Za-z])${w}(?![A-Za-z])`).test(tanpaCoret(s)));
+export const tanpaCoret = (s) => s.replace(/~~[\s\S]*?~~/g, " ");
+export const statusDalam = (s) => STATUS.filter((w) => new RegExp(`(?<![A-Za-z])${w}(?![A-Za-z])`).test(tanpaCoret(s)));
 const sel = (baris) => baris.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim());
 const kosong = (s) => !tanpaCoret(s ?? "").replace(/[—\-\s]/g, "");
 
@@ -147,7 +147,7 @@ function sebabBaris(jenis, head, c, baris) {
 }
 
 /** every table line of one file: read as a row, recognised, or refused with its line number */
-function baca(berkas, teks, tolak, garis) {
+export function baca(berkas, teks, tolak, garis) {
   const l = teks.split("\n"), tables = [], pernah = new Set();
   const tolakGaris = (i, why) => tolak("line", `${berkas}:${i + 1} ${why}`, "a line the checker has not understood");
   let pagar = "", komentar = false;
@@ -195,7 +195,7 @@ function baca(berkas, teks, tolak, garis) {
 const KUTIPAN = /\bowner\b[^«»]{0,60}\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b[^«»]{0,80}«[^»]+»/i;
 
 /** id → { statuses, text } over every row table that carries that id */
-function kumpul(tables) {
+export function kumpul(tables) {
   const ids = new Map();
   for (const t of tables) if (t.jenis === "baris") for (const r of t.rows) {
     const id = r.sel[0];
@@ -297,7 +297,7 @@ function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, tolak }) {
 
 const WHO = `(?:${NAMA.join("|")})`, OWNER_WORDS = "\\(owner, \\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\) «[^»]+»";
 /** the eight dispositions; a cell is exactly one of them */
-const DISPOSISI = [
+export const DISPOSISI = [
   ["correct in 4.1", new RegExp(`^correct in 4\\.1 \\(${WHO}, [^()]+\\)$`)],
   ["proof owed in 4.1", new RegExp(`^proof owed in 4\\.1 \\(${WHO}(?:, [^()]+)?\\)$`)],
   ["owner’s decision awaited", /^owner[’']s decision awaited$/],
@@ -308,11 +308,17 @@ const DISPOSISI = [
   ["no fault found", new RegExp(`^no fault found \\(${WHO}, [^()]+\\)$`)],
 ];
 
+/** the identified issues: every row under «What a person misses today», every DC row, every row that says FAIL or accepted */
+export function daftarPerlu(matriks, M, S = new Map()) {
+  const perlu = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((r) => r.sel[0])));
+  for (const m of [M, S]) for (const [id, x] of m) if (id.startsWith("DC-") || x.statuses.has("FAIL") || x.statuses.has("EXCEPTION ACCEPTED")) perlu.add(id);
+  return perlu;
+}
+
 function periksaDisposisi(tables, { matriks, M, tolak }) {
   const baris = Map.groupBy(tables.filter((t) => t.jenis === "disposisi").flatMap((t) => t.rows), (r) => r.sel[0]);
   if (!tables.some((t) => t.jenis === "disposisi")) tolak("disposition-table", "dispositions", "the table of dispositions is missing");
-  const perlu = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((r) => r.sel[0])));
-  for (const [id, m] of M) if (id.startsWith("DC-") || m.statuses.has("FAIL") || m.statuses.has("EXCEPTION ACCEPTED")) perlu.add(id);
+  const perlu = daftarPerlu(matriks, M);
   for (const id of baris.keys()) if (!M.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the matrix");
   const jumlah = Object.fromEntries([...DISPOSISI.map(([n]) => n), "none that can be read"].map((n) => [n, 0]));
   for (const id of perlu) {
