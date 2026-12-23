@@ -23,7 +23,8 @@
  * line's disposition is right, whether an approval is missing from the list, or whether a named proof proves the row.
  * A person reads for these at each run point: a ruling led to an unrelated row; «after 4.1, but …» or «replaced by
  * nothing …», because only the opening words of a line are read; a row whose text says no test covers it but names
- * other tests; a line that says only that its status is held in the restricted repository (the checker names them).
+ * other tests; a line that says only that its status is held in the restricted repository (the checker names them); what a quoted
+ * decision says: «not accepted», or a proposal quoted beside a date, passes.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
@@ -321,7 +322,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
       if (belum.length) tolak("not-final", id, `${nama}: ${belum.join(", ")}`);
     }
     const semua = (s?.teks ?? "") + (m?.teks ?? "") + (r?.teks ?? "");
-    if ([s, m, r].some((x) => x?.statuses.has("EXCEPTION ACCEPTED")) && !KUTIPAN.test(semua.replace(/~~[^~]*~~/g, "")))
+    if ([s, m, r].some((x) => x?.statuses.has("EXCEPTION ACCEPTED")) && !KUTIPAN.test(tanpaCoret(semua)))
       tolak("exception-no-owner", id, "an accepted exception quotes no dated owner decision");
     if (!r) { tolak("no-record", id, "no record, so no verdict, evidence or sha"); continue; }
     if (kosong(r.reviewer)) tolak("no-verdict", id, "no reviewer");
@@ -382,7 +383,7 @@ function utama(argv) {
   for (const [p, c] of Object.entries(counts)) console.log(`| ${nama[p]} | ${kolom.map((k) => c[k]).join(" | ")} |`);
 
   console.log(`\nTABLE LINES: ${garis.dilihat} seen ${garis.dilihat === garis.dibaca + garis.dikenali ? "=" : "≠"} ${garis.dibaca} rows read + ${garis.dikenali} lines recognised`);
-  console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests; lines that say only «Status is held in the restricted repository».");
+  console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests; lines that say only «Status is held in the restricted repository»; what a quoted decision says (a refusal or a proposal quoted beside a date passes).");
   console.log(`  those lines: ${dibacaOrang.join("; ") || "none"}`);
   if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
   const per = Map.groupBy(refusals, (r) => r.kind);

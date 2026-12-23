@@ -96,6 +96,7 @@ test("an accepted exception is not held by some other quoted words", () => {
   assert.deepEqual(coba("the line was put «for review on A3’s page»; after 4.1 (owner, 22 Dec 22:20Z, as relayed)"), ["exception-no-owner"]);
   assert.deepEqual(coba("(owner: «accepted», no date)"), ["exception-no-owner"]);
   assert.deepEqual(coba("(owner, 22 Dec: ~~«accepted»~~)"), ["exception-no-owner"]);
+  assert.deepEqual(coba("(owner, 22 Dec: ~~«accepted for ~5 schools»~~)"), ["exception-no-owner"], "a struck decision that holds a ~");
   assert.deepEqual(coba("(owner, 22 Dec, after 22:22Z, question 10: «accepted»)"), []);
 });
 test("evidence from another sha, with no reuse id", () => {
