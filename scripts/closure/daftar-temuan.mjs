@@ -21,7 +21,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, daftarPerlu, dibawaOleh, gambar, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, riwayatId, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
