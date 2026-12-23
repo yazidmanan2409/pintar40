@@ -196,7 +196,7 @@ For the closure record (`MATRIX.md`). Source: `docs/post-4.1/AUDIT-79-LEDGER.md`
 | P-142-1 | Held by a test or capture (a reading) | P142-S01, P142-A01 | 855 |
 | P-142-2 | Placed after 4.1 | Low; the ledger’s placement, 30 Nov (no owner decision quoted) | 857 |
 | P-151-1 | Held by a test or capture (a reading) | W1-R01 | 854 |
-| P-API-1 | Placed after 4.1 | the reviewer’s item; detail held in a restricted location | 862 |
+| P-API-1 | ~~Placed after 4.1~~ Placed before the first real school (owner, 23 Dec) | the reviewer’s item; detail held in a restricted location | 862 |
 | T-F22-K06 | Held by a test or capture (a reading) | ARC-T01 | 871 |
 | T-LOCAL-ZERO | Decided 22 Dec: not yet built | ~~Open: never decided. «To decide (Bob, after AR-C)»: no decision found. By reading, a local run with 0 passed and only justified skips still ends GREEN (`selftest/run.ts:1838`; on a whole run `selftest/floor.ts:28` passes a runner whose tests were all skipped)~~ **Decided (the Chief Architect, 22 Dec, late; theirs since AR-C):** a run in which no test passed is never green: it says «NOTHING RUN» and ends as a failure, targeted or whole, local or CI; a run with justified skips says how many were not run beside its result. Before 4.1 closes, its own small commit with the workflow floors (Second Eye builds, the reviewer reviews), red first with the ledger’s case. Row TL-01 | 865 |
 

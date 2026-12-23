@@ -1576,7 +1576,7 @@ Z-UX’s lines, entered word for word; «I» is Z-UX.
 | L-30 | The 4.0 «broader audit presentation», how the audit trail reads to an admin, was not built | FAIL |
 | L-35 | After a rollover an old transfer request is still accepted and is refused only at the last step, leaving a dangling row | FAIL |
 | P-142-2 | A lesson page makes a signed address only to check whether a file is there | FAIL |
-| P-API-1 | The reviewer’s item; detail held in a restricted location | FAIL |
+| P-API-1 | The reviewer’s item; detail held in a restricted location | FAIL · before the first real school (owner, 23 Dec) |
 
 ## For the after-4.1 list (given by the Chief Architect, 22 Dec)
 

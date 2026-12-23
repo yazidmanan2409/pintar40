@@ -1,6 +1,6 @@
 # PINTAR 4.1 · severity grades
 
-**Reviewer:** Sharon, 23 Dec (sent 02:22Z), relayed by the Chief Architect and copied here by script. Grades of held rows read «held»: whether a grade may stand beside them in public is with the reviewer. C-116: the reviewer, 23 Dec 02:28Z, relayed the same way. P-API-1: the reviewer, 23 Dec, relayed the same way.
+**Reviewer:** Sharon, 23 Dec (sent 02:22Z), relayed by the Chief Architect and copied here by script. ~~Grades of held rows read «held»: whether a grade may stand beside them in public is with the reviewer.~~ The reviewer, 23 Dec 02:44Z: the grade is printed for every held row. Grades for L-26 to L-30, L-35, P-142-2 and C-115 came the same day. C-116: the reviewer, 23 Dec 02:28Z, relayed the same way. P-API-1: the reviewer, 23 Dec, relayed the same way.
 
 **The rule, in the reviewer’s words:** MATERIAL = wrong result, figure about a learner, record or certificate; wrong person sees or does something; data loss; security, privacy or safety harm; blocked from a task with no way on; an untrue statement someone would act on to their loss, including a false «built / met / complete / proven» given about a unit. SHOULD = misleading or wrong cause but recoverable; lost typed input; dead end with a workaround; an approved item not built that affects understanding or access. CONVENIENCE = wording, layout, extra step, appearance. Severity is separate from disposition: accepted exceptions are graded too. Rows that check something are graded by what is at stake if the thing checked is false.
 
@@ -8,7 +8,7 @@
 |---|---|
 | AD1-14 | SHOULD |
 | AD1-26 | SHOULD |
-| AS-01 | held |
+| AS-01 | ~~held~~ MATERIAL |
 | B-01 | CONVENIENCE |
 | B-02 | SHOULD |
 | B-03 | SHOULD |
@@ -17,7 +17,7 @@
 | B-06 | CONVENIENCE |
 | B-07 | CONVENIENCE |
 | BB-01 | MATERIAL |
-| BB-07 | held |
+| BB-07 | ~~held~~ MATERIAL |
 | C-01 | CONVENIENCE |
 | C-02 | CONVENIENCE |
 | C-03 | SHOULD |
@@ -31,10 +31,10 @@
 | C-100 | SHOULD |
 | C-101 | SHOULD |
 | C-102 | SHOULD |
-| C-103 | held |
+| C-103 | ~~held~~ MATERIAL |
 | C-104 | MATERIAL |
-| C-105 | held |
-| C-106 | held |
+| C-105 | ~~held~~ MATERIAL |
+| C-106 | ~~held~~ MATERIAL |
 | C-107 | SHOULD |
 | C-108 | SHOULD |
 | C-109 | SHOULD |
@@ -42,7 +42,7 @@
 | C-110 | CONVENIENCE |
 | C-111 | SHOULD |
 | C-112 | MATERIAL |
-| C-113 | held |
+| C-113 | ~~held~~ MATERIAL |
 | C-114 | MATERIAL |
 | C-116 | SHOULD |
 | C-12 | CONVENIENCE |
@@ -100,8 +100,8 @@
 | C-85 | SHOULD |
 | C-86 | SHOULD |
 | C-87 | CONVENIENCE |
-| C-88 | held |
-| C-89 | held |
+| C-88 | ~~held~~ SHOULD |
+| C-89 | ~~held~~ MATERIAL |
 | C-90 | SHOULD |
 | C-91 | CONVENIENCE |
 | C-92 | CONVENIENCE |
@@ -165,11 +165,11 @@
 | L-159 | CONVENIENCE |
 | OD-21 | MATERIAL |
 | OW-01 | SHOULD |
-| OW-03 | held |
-| OW-05 | held |
-| OW-07 | held |
-| PZ-05 | held |
-| PZ-07 | held |
+| OW-03 | ~~held~~ MATERIAL |
+| OW-05 | ~~held~~ SHOULD |
+| OW-07 | ~~held~~ MATERIAL |
+| PZ-05 | ~~held~~ SHOULD |
+| PZ-07 | ~~held~~ SHOULD |
 | PoR-19 | SHOULD |
 | RQ-09 | SHOULD |
 | S2b-01 | CONVENIENCE |
@@ -193,14 +193,14 @@
 | S4-07 | SHOULD |
 | S4-08 | CONVENIENCE |
 | S4-10 | SHOULD |
-| SE-01 | held |
+| SE-01 | ~~held~~ MATERIAL |
 | SE-02 | MATERIAL |
 | SH-01 | MATERIAL |
 | SH-11 | MATERIAL |
 | SH-12 | MATERIAL |
 | SR-11 | SHOULD |
 | SR-19 | MATERIAL |
-| TI-01 | held |
+| TI-01 | ~~held~~ MATERIAL |
 | TL-01 | MATERIAL |
 | TP-24 | CONVENIENCE |
 | TP-31 | SHOULD |
@@ -214,3 +214,11 @@
 | XA-01 | CONVENIENCE |
 | ZO-04 | SHOULD |
 | P-API-1 | MATERIAL |
+| L-26 | SHOULD |
+| L-27 | CONVENIENCE |
+| L-28 | MATERIAL |
+| L-29 | SHOULD |
+| L-30 | CONVENIENCE |
+| L-35 | SHOULD |
+| P-142-2 | SHOULD |
+| C-115 | MATERIAL |
