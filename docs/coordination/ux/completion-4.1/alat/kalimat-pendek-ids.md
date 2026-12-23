@@ -2,6 +2,8 @@
 
 On `origin/main` @ `7ced3343c`. Read, not verified. Nothing run or rendered.
 
+«Condition opened» means: the lines that draw the text and, where a value or a code chooses it, that mapping with the database rule, audit write or action behind it. For titles, headings and buttons it is the drawing lines only; the page's own access guard was not opened for each.
+
 | Group | Condition opened | Words only | Not read |
 |---|---|---|---|
 | 297 with a status or negation word | 290 | 7 (drawn nowhere found) | 0 |
