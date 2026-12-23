@@ -321,10 +321,10 @@ diff <(git ls-tree -r --name-only 9f9431310 src/app | grep 'page\.tsx$') <(git l
 
 | Id | Item | Evidence needed | Run | Status |
 |---|---|---|---|---|
-| DB-1-B | held item, assessment continuity | behaviour | R2, R3 | UNVERIFIED |
+| DB-1-B | held item, assessment continuity | behaviour | R2, R3 | ~~UNVERIFIED~~ FAIL |
 | DB-1-M | held item, assessment continuity | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
 | DB-1-U | held item, assessment continuity | the undo with records made after the migration present | end of R3 | UNVERIFIED |
-| DB-1-C | held item, assessment continuity | both held conditions demonstrated | R3 | UNVERIFIED |
+| DB-1-C | held item, assessment continuity | both held conditions demonstrated | R3 | ~~UNVERIFIED~~ FAIL |
 | DB-2-B | C-57 with PL-01 | behaviour | R2, R3 | UNVERIFIED |
 | DB-2-M | C-57 with PL-01 | the migration on existing records | R1 upgrade path, R3 | UNVERIFIED |
 | DB-2-U | C-57 with PL-01 | the undo with records made after the migration present | end of R3 | UNVERIFIED |

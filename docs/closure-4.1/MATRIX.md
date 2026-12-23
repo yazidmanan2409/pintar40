@@ -620,10 +620,10 @@ Where each answer is held:
 
 | Id | Item | Evidence needed | Verdict | Status |
 |---|---|---|---|---|
-| DB-1-B | held item, assessment continuity | behaviour | Sharon | UNVERIFIED |
+| DB-1-B | held item, assessment continuity | behaviour | Sharon | ~~UNVERIFIED~~ FAIL |
 | DB-1-M | held item, assessment continuity | the migration on existing records | Sharon | UNVERIFIED |
 | DB-1-U | held item, assessment continuity | the undo with records made after the migration present | Sharon | UNVERIFIED |
-| DB-1-C | held item, assessment continuity | both held conditions demonstrated | Sharon | UNVERIFIED |
+| DB-1-C | held item, assessment continuity | both held conditions demonstrated | Sharon | ~~UNVERIFIED~~ FAIL |
 | DB-2-B | C-57 with PL-01 | behaviour | Sharon | UNVERIFIED |
 | DB-2-M | C-57 with PL-01 | the migration on existing records | Sharon | UNVERIFIED |
 | DB-2-U | C-57 with PL-01 | the undo with records made after the migration present | Sharon | UNVERIFIED |
@@ -717,7 +717,7 @@ A read-only helper read every requirement and journey assertion of `AUDIT-79-AR7
 | B-04 | AR-F | Several plain forms still use the browser’s bubble instead of PINTAR’s announced line (re-read: `konfigurasi/sertifikat`, `konfigurasi/staf`, `AkunPlatform`, `LangkahTerbit`; ~~about twenty by a script scan~~ 34 by a second scan, listed under C-87 above) | **new**: noted by the reviewer as «note only» in the S4 specification; no owner decision found. Some of the forms are in S4 | ~~UNVERIFIED~~ FAIL |
 | B-05 | AR-F | A refused «Laporkan masalah» loses what was typed | S4 row A2 (approved, not built) | ~~UNVERIFIED~~ FAIL |
 | B-06 | AR-G, O-1 | The confirmed line is drawn last | C-10 | ~~UNVERIFIED~~ FAIL |
-| B-07 | AR-G, O-2 | No certificate number on the list rows | C-11 (exception accepted) | ~~UNVERIFIED~~ FAIL |
+| B-07 | AR-G, O-2 | No certificate number on the list rows | C-11 (exception accepted) (exception accepted: owner, 22 Dec: «Accept the remaining recommendations as stated.», C-11’s words) | ~~UNVERIFIED~~ ~~FAIL~~ EXCEPTION ACCEPTED |
 
 **Approved, built or not, with no test that holds it (UNVERIFIED; the missing tests are verification work)**
 
