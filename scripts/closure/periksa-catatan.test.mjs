@@ -391,6 +391,15 @@ test("control: each of the eight dispositions is accepted", () => {
     "after 4.1 (owner, 22 Dec) «defer it»", "exception accepted (owner, 22 Dec) «accepted»", "no fault found (Z-UX, walk of 22 Dec)", "~~owner’s decision awaited~~ proof owed in 4.1 (Sharon)"])
     assert.deepEqual(isu([x]), [], x);
 });
+test("a row that repeats another's fault takes its form, and closes only when it does", () => {
+  for (const x of ["correct in 4.1 (with A01, Builder Two, package 2)", "correct in 4.1 (Chief Architect: each unit read by a non-builder)"]) assert.deepEqual(isu([x]), [], x);
+  assert.deepEqual(isu(["correct in 4.1 · with A01"]), ["disposition-unread C-01"]);
+  const r = (x, ubah = () => {}) => periksa({ ...dunia((d) => { d.disposisi = [["C-01", x]]; ubah(d); }), sha: SHA, reuse: () => false }).refusals.filter((y) => y.kind.startsWith("with-")).map((y) => `${y.kind} ${y.id}`);
+  const dengan = "correct in 4.1 (with C-02, Sharon, package 1)";
+  assert.deepEqual(r(dengan), ["with-unknown C-01"]);
+  assert.deepEqual(r(dengan, (d) => { d.matrix.push(["C-02", "the partner", "FAIL"]); }), ["with-open C-01"]);
+  assert.deepEqual(r(dengan, (d) => { d.matrix.push(["C-02", "the partner", "VERIFIED PASS"]); }), []);
+});
 test("planted: an issue with no disposition, or with two", () => {
   assert.deepEqual(isu([]), ["disposition-none C-01"]);
   assert.deepEqual(isu(["—"]), ["disposition-none C-01"]);

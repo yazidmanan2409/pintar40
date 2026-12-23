@@ -13,4 +13,6 @@ not-here C-46 · deferred by the owner · owner, 22 Dec
 not-here C-47 · deferred by the owner · owner, 22 Dec
 not-here C-48 · deferred by the owner · owner, 22 Dec
 not-here D-07 · before the first real school · Chief Architect, 23 Dec
-not-here P-142-2 · deferred by the owner · owner, 22 Dec (non-material)
+# ~~not-here P-142-2 · deferred by the owner · owner, 22 Dec (non-material)~~ taken back 23 Dec: left out only once the reviewer has graded it non-material
+not-here C-100 · deferred by the owner · owner, 22 Dec (non-material)
+not-here C-101 · deferred by the owner · owner, 22 Dec (non-material)

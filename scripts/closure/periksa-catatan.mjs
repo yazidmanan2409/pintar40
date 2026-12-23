@@ -271,7 +271,7 @@ const DITANDAI = /correct in 4\.1|approved for correction|correction in S4|in S4
 const WHO = `(?:${NAMA.join("|")})`, OWNER_WORDS = "\\(owner, \\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\) «[^»]+»";
 /** the eight dispositions; a cell is exactly one of them */
 export const DISPOSISI = [
-  ["correct in 4.1", new RegExp(`^correct in 4\\.1 \\(${WHO}, [^()]+\\)$`)],
+  ["correct in 4.1", new RegExp(`^correct in 4\\.1 \\((?:with [A-Za-z0-9-]+, )?(?:${WHO}, |Chief Architect: )[^()]+\\)$`)],
   ["proof owed in 4.1", new RegExp(`^proof owed in 4\\.1 \\(${WHO}(?:, [^()]+)?\\)$`)],
   ["owner’s decision awaited", /^owner[’']s decision awaited$/],
   ["before the first real school", /^before the first real school$/],
@@ -350,6 +350,14 @@ function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   const perlu = daftarPerlu(matriks, M);
   for (const id of baris.keys()) if (!M.has(id) && !S.has(id)) tolak("disposition-unknown", id, "a disposition for no row in the matrix or the sheet");
   const jumlah = Object.fromEntries([...DISPOSISI.map(([n]) => n), "none that can be read"].map((n) => [n, 0]));
+  // a row said to be with another's fault closes no sooner than that one
+  const tutup = (id) => ["VERIFIED PASS", "EXCEPTION ACCEPTED", "NOT APPLICABLE"].some((x) => (M.get(id) ?? S.get(id))?.statuses.has(x));
+  for (const [id, rs] of baris) for (const r of rs) {
+    const kawan = /\(with ([A-Za-z0-9-]+), /.exec(tanpaCoret(r.sel[1] ?? ""))?.[1];
+    if (!kawan) continue;
+    if (!M.has(kawan) && !S.has(kawan)) tolak("with-unknown", id, "said to be with a row that is not in the register");
+    else if (tutup(id) && !tutup(kawan)) tolak("with-open", id, "closed before the row it is with");
+  }
   for (const id of perlu) {
     const isi = (baris.get(id) ?? []).map((r) => tanpaCoret(r.sel[1] ?? "").trim()).filter((x) => x && x !== "—");
     const jenis = isi.length === 1 ? DISPOSISI.find(([, re]) => re.test(isi[0]))?.[0] : undefined;
