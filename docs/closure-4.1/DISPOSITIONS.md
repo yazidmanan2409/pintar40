@@ -130,7 +130,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | D-10 | proof owed in 4.1 (Pete, the audit ledger) |
 | S2b-01 | correct in 4.1 · Builder Two · package not yet named |
 | S2b-14 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 (with C-05, Second Eye, rows)~~ correct in 4.1 (with C-05, Second Eye, unit B) |
-| S2b-18 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 · Builder Two, for L-98 only · package not yet named |
+| S2b-18 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · Builder Two, for L-98 only · package not yet named~~ correct in 4.1 · Second Eye, for L-98 · package not yet named |
 | S3a-03 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
 | S3a-05 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with C-04, Builder Two, package 3) |
 | S3a-06 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 · Builder Two · package not yet named |
@@ -139,7 +139,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | S3b-04 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (with C-12, Builder Two, package 3) |
 | S3b-07 | ~~correct in 4.1 · Builder Two · package not yet named~~ ~~correct in 4.1 · with C-10 · Builder Two · package not yet named~~ correct in 4.1 (with C-10, Builder Two, package 5) |
 | S3b-08 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
-| S3b-15 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 · Builder Two · package not yet named |
+| S3b-15 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 · Second Eye, for L-34, L-49, L-65 · package not yet named |
 | S4-01 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Builder Two, package 6) |
 | S4-02 | correct in 4.1 (Second Eye, S4 pages) |
 | S4-03 | correct in 4.1 (Second Eye, S4 pages) |
@@ -192,7 +192,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | B-02 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with C-86, Builder Two, package 6) |
 | B-03 | ~~correct in 4.1 (Second Eye, unit B)~~ correct in 4.1 (Second Eye, pages and words) |
 | B-04 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · with C-87 · Builder Two · package not yet named~~ correct in 4.1 (with C-87, Builder Two, package 6) |
-| B-05 | correct in 4.1 · Builder Two · package not yet named |
+| B-05 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 · Second Eye · package not yet named |
 | B-06 | ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 (with C-10, Builder Two, package 5) |
 | B-07 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
 | OD-21 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · with C-65 · builder and package not yet named~~ correct in 4.1 (with C-65, Builder Two, package 5) |

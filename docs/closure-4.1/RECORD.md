@@ -4,6 +4,8 @@
 
 **Status words:** VERIFIED PASS · FAIL · UNVERIFIED · EXCEPTION PROPOSED · EXCEPTION ACCEPTED · NOT APPLICABLE. Every row starts UNVERIFIED. A row passes only after someone other than the builder has seen it on the final version. No candidate version is fixed yet.
 
+**Built** (the Chief Architect, 23 Dec): a row whose only test reads the source says «source read only» in its evidence cell, so that the walk is not forgotten.
+
 **Affected** (the owner, 23 Dec, for every material correction): a row graded MATERIAL is not VERIFIED PASS until this cell reads «shared rules: …; dependencies: …; roles: …; features: …; database functions: …; existing records: …; verification safeguards: …; repeated by: Name (DD Mon), not its builder; downstream: a test or capture». «not looked at» may stand under a heading, and the list prints it. A held row reads «entry held»; its content is kept in the private file.
 
 ## A. Requirements reconciliation (lead: Pete; independent review: Bob and Sharon)
