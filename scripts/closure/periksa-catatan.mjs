@@ -9,6 +9,12 @@
  *   node scripts/closure/periksa-catatan.mjs --sha <40-character candidate> [--dir docs/closure-4.1] [--ledger <file>] [--all]
  *   exit 0 complete · 1 refused · 2 could not read
  *
+ * ONE UNIT IS REPORTED ONLY THROUGH ITS OWN RUN:  ... --unit <list> [--manifest <candidate's>] [--captures <candidate>]
+ * The list has one id on a line («#» starts a comment). The run refuses a listed id whose record line has no named proof,
+ * no «Independent reviewer» the record knows who is not among its «Built by», or nothing under «Not looked at», and it
+ * prints what was not looked at. With the line «every-marked-row», a matrix row marked for correction (every row under
+ * «What a person misses today», every S4 and database row among them) must be listed, or left out by name and reason: «not-here <id> <reason>».
+ *
  * Every owner ruling has one line in the matrix's ruling table, and every listed approval one line in its table; a line
  * names rows that are there, or says one of the known other dispositions; a ruling has one line only. A requirement row
  * that says VERIFIED PASS names, in text that is not struck through, a test that selftest/manifest.json holds, or a
@@ -240,7 +246,51 @@ const adaBukti = (teks, tes, adaBerkas) => [...teks.matchAll(/`(audit\/[^`]+?)(?
   || [...teks.matchAll(/\btests? ((?:`[^`]+`(?:, | and )?)+)/g)]
     .some((m) => [...m[1].matchAll(/`([^`]+)`/g)].some((x) => !tes || tes.has(x[1])));
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas }) {
+/** who may be named as a builder or a reader */
+const NAMA = ["Bob", "Sharon", "Second Eye", "Builder Two", "Z-UX", "Daisy", "Pete"];
+/** the names in a cell, brackets aside, or null when the cell holds anything else */
+function namaDalam(sel) {
+  const x = tanpaCoret(sel ?? "").replace(/\([^)]*\)/g, " ").split(/,| and |\//).map((n) => n.trim()).filter(Boolean);
+  return x.length && x.every((n) => NAMA.includes(n)) ? x : null;
+}
+/** a matrix row the record marks for correction, and not already closed as an exception or as not applicable */
+const DITANDAI = /correct in 4\.1|approved for correction|correction in S4|in S4\b|built in S4|to be corrected|approved: correct/i;
+
+function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, tolak }) {
+  const ids = [], bukanDiSini = new Set(), belumDilihat = [];
+  let semuaYangDitandai = false;
+  daftar.split("\n").forEach((baris, i) => {
+    const t = baris.replace(/#.*$/, "").trim();
+    if (!t) return;
+    const lain = /^not-here (\S+) \S.*$/.exec(t);
+    if (t === "every-marked-row") semuaYangDitandai = true;
+    else if (lain && ID.test(lain[1])) bukanDiSini.add(lain[1]);
+    else if (ID.test(t)) ids.push(t);
+    else tolak("unit-line", `line ${i + 1}`, "a line of the unit list that cannot be read");
+  });
+  if (!ids.length) tolak("unit-empty", "list", "the unit list names no row");
+  for (const [id, xs] of Map.groupBy(ids, (x) => x)) if (xs.length > 1) tolak("unit-twice", id, "listed twice");
+  for (const id of new Set(ids)) {
+    if (!S.has(id) && !M.has(id)) tolak("unit-no-row", id, "no row in the sheet or the matrix");
+    const r = R.get(id);
+    if (!adaBukti(tanpaCoret(r?.evidence ?? ""), tes, adaBerkas)) tolak("unit-no-proof", id, "its record line names no test or capture");
+    const dibuat = namaDalam(r?.builder), dibaca = namaDalam(r?.reviewer);
+    if (!dibuat || !dibaca || dibaca.some((n) => dibuat.includes(n))) tolak("unit-reader", id, "no named reader who is not its builder");
+    if (kosong(r?.notLooked)) tolak("unit-not-looked", id, "no «not looked at» entry");
+    else belumDilihat.push(`${id}: ${tanpaCoret(r.notLooked).trim()}`);
+  }
+  if (semuaYangDitandai) {
+    // by the table a row stands in, not only by its words: the corrections table and the S4 table are all marked
+    const wajib = new Set(matriks.filter((t) => t.head.includes("What a person misses today")).flatMap((t) => t.rows.map((x) => x.sel[0])));
+    for (const [id, m] of M) {
+      if (ids.includes(id) || bukanDiSini.has(id) || m.statuses.has("EXCEPTION ACCEPTED") || m.statuses.has("NOT APPLICABLE")) continue;
+      if (wajib.has(id) || /^(S4|DB)-/.test(id) || DITANDAI.test(tanpaCoret(m.teks))) tolak("unit-missing", id, "marked for correction and not on the list");
+    }
+  }
+  return { ids: new Set(ids).size, belumDilihat };
+}
+
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -257,6 +307,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
       R.set(id, {
         evidence: r.sel[k("Evidence")], sha: r.sel[k("Candidate SHA")], reviewer: r.sel[k("Independent reviewer")],
         statuses: new Set([...(lama?.statuses ?? []), ...statusDalam(r.sel[k("Disposition")] ?? "")]), teks: `${lama?.teks ?? ""}${r.teks}`,
+        builder: r.sel[k("Built by")], notLooked: r.sel[k("Not looked at")],
       });
     }
   }
@@ -346,7 +397,14 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   // such a line leads nowhere the checker can follow, so each is named for a person to read
   const tertutup = (r) => tanpaCoret(r.sel.at(-1) ?? "").trim().startsWith(TERTUTUP);
   const dibacaOrang = [...(t4?.rows ?? []).filter(tertutup).map((r) => `ruling ${r.sel[0].replace(/\*/g, "")}`), ...(t3?.rows ?? []).filter(tertutup).map((r) => `approval ${r.sel[0]}, ${r.sel[1]}`)];
-  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang };
+  // the unit's own report: its rows, and only those faults of reading that would let a row go unread
+  let laporan = null;
+  if (unit !== undefined) {
+    const milik = refusals.filter((r) => ["line", "lines-differ", "record-twice"].includes(r.kind));
+    const hasil = periksaUnit(unit, { matriks, S, M, R, tes, adaBerkas, tolak: (kind, id, why) => milik.push({ kind, id, why }) });
+    laporan = { ...hasil, refusals: milik };
+  }
+  return { refusals, counts, ukuran: { sheet: S.size, matrix: M.size, record: R.size }, garis: lines, dibacaOrang, unit: laporan };
 }
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -374,8 +432,22 @@ function utama(argv) {
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   const akar = arg("--captures", ".");
   const adaBerkas = (p) => { try { return statSync(join(akar, p)).isFile(); } catch { return false; } };
-  const { refusals, counts, ukuran, garis, dibacaOrang } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha) });
+  const berkasUnit = arg("--unit", "");
+  let daftar;
+  if (argv.includes("--unit")) {
+    try { daftar = readFileSync(berkasUnit, "utf8"); } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
+  }
+  const { refusals, counts, ukuran, garis, dibacaOrang, unit } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha), unit: daftar });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
+
+  if (unit) {
+    console.log(`UNIT ${berkasUnit} at ${sha}: ${unit.ids} rows`);
+    tampilkan(unit.refusals, argv.includes("--all"));
+    console.log(`NOT LOOKED AT (${unit.belumDilihat.length} of ${unit.ids} rows say)`);
+    for (const x of unit.belumDilihat) console.log(`  ${x}`);
+    console.log(unit.refusals.length ? `\nREFUSED: this unit is not to be reported as read (${unit.refusals.length} refusals)` : "\nEVERY ROW HAS its proof, its reader and its «not looked at». Whether they are true a person judges.");
+    return unit.refusals.length ? 1 : 0;
+  }
 
   const kolom = ["VERIFIED PASS", "FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "NO STATUS"];
   console.log(`DASHBOARD for ${sha}\n| Area | ${kolom.join(" | ")} |\n|---|${kolom.map(() => "---").join("|")}|`);
@@ -386,12 +458,14 @@ function utama(argv) {
   console.log("\nSTILL TO BE READ BY A PERSON: rulings led to an unrelated row; «after 4.1, but …» and «replaced by nothing …»; rows that say no test covers them but name other tests; lines that say only «Status is held in the restricted repository»; what a quoted decision says (a refusal or a proposal quoted beside a date passes).");
   console.log(`  those lines: ${dibacaOrang.join("; ") || "none"}`);
   if (!refusals.length) { console.log("\nCOMPLETE: nothing refused."); return 0; }
-  const per = Map.groupBy(refusals, (r) => r.kind);
   console.log(`\nREFUSED: the record is not complete (${refusals.length} refusals)`);
-  for (const [kind, xs] of per) {
-    console.log(`  ${kind}: ${xs.length} · ${xs[0].why}`);
-    console.log(`    ${(argv.includes("--all") ? xs : xs.slice(0, 12)).map((x) => x.id).join(", ")}${!argv.includes("--all") && xs.length > 12 ? ", …" : ""}`);
-  }
+  tampilkan(refusals, argv.includes("--all"));
   return 1;
+}
+function tampilkan(refusals, semua) {
+  for (const [kind, xs] of Map.groupBy(refusals, (r) => r.kind)) {
+    console.log(`  ${kind}: ${xs.length} · ${xs[0].why}`);
+    console.log(`    ${(semua ? xs : xs.slice(0, 12)).map((x) => x.id).join(", ")}${!semua && xs.length > 12 ? ", …" : ""}`);
+  }
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) process.exitCode = utama(process.argv.slice(2));

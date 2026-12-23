@@ -11,8 +11,8 @@ import { periksa, BUTIR } from "./periksa-catatan.mjs";
 
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
-const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition"];
-const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/c01/record.md`" : "capture `audit/sheet/record.md`", SHA.slice(0, 9), "a reviewer", "VERIFIED PASS"];
+const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by", "Not looked at"];
+const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/c01/record.md`" : "capture `audit/sheet/record.md`", SHA.slice(0, 9), "Sharon", "VERIFIED PASS", "Second Eye", "Firefox"];
 
 /** a complete world; `ubah` edits the plain row arrays before they are written out */
 function dunia(ubah = () => {}) {
@@ -238,7 +238,7 @@ test("planted: an id it cannot read, in a table with a status column, is refused
     assert.deepEqual(garis(dunia((d) => { d.matrix.push([id, "x", "UNVERIFIED"]); })), ["an id it cannot read"], id);
 });
 test("planted: a second record line for one id is refused, and does not hide the first", () => {
-  const w = dunia((d) => { d.record.splice(d.record.findIndex((r) => r[0] === "C-01"), 0, [...catat("C-01").slice(0, 9), "FAIL"]); });
+  const w = dunia((d) => { d.record.splice(d.record.findIndex((r) => r[0] === "C-01"), 0, [...catat("C-01").slice(0, 9), "FAIL", ...catat("C-01").slice(10)]); });
   assert.deepEqual(dari(w, "record-twice"), ["C-01"]);
   assert.deepEqual(dari(w, "not-final"), ["C-01"]);
 });
@@ -312,4 +312,39 @@ test("planted: a ruling line that cannot be read is refused", () => {
   for (const x of ["| 999 (new) | 3 Nov | x |", "| 999. | 3 Nov | x |", "| R999 | 3 Nov | x |", "  | 999 | 3 Nov | x |", "> | 999 | 3 Nov | x |",
     "\n| 999 (new) | 3 Nov | x |", "999 | 3 Nov | x", "\n| Ref | Ruling |\n|---|---|\n| 999 | x |"])
     assert.ok(jenis(dunia((d) => { d.rulings.push(x); })).includes("ruling-line"), x);
+});
+
+// a unit is reported only with its list read: a named proof, a named reader who did not build it, what was not looked at
+const unit = (teks, ubah = () => {}) => periksa({ ...dunia(ubah), unit: teks, sha: SHA, reuse: () => false }).unit;
+const salah = (teks, ubah) => unit(teks, ubah).refusals.map((r) => `${r.kind} ${r.id}`);
+test("unit control: a list whose rows have all three is not refused, and says what was not looked at", () => {
+  const u = unit("# a unit\nC-01\nA01\n");
+  assert.deepEqual(u.refusals, []);
+  assert.deepEqual(u.belumDilihat, ["C-01: Firefox", "A01: Firefox"]);
+});
+test("planted: a unit row with no named proof", () => {
+  assert.deepEqual(salah("C-01\n", (d) => { baris(d.record, "C-01")[6] = "walked"; }), ["unit-no-proof C-01"]);
+});
+test("planted: a unit row whose reader is its builder, or is nobody the record knows", () => {
+  for (const [dibuat, dibaca] of [["Sharon", "Sharon"], ["Second Eye and Sharon", "Sharon (walk)"], ["—", "Sharon"], ["Second Eye", "a reviewer"], ["Second Eye", "—"]])
+    assert.deepEqual(salah("C-01\n", (d) => { const r = baris(d.record, "C-01"); r[10] = dibuat; r[8] = dibaca; }), ["unit-reader C-01"], `${dibuat} / ${dibaca}`);
+});
+test("planted: a unit row with no «not looked at» entry", () => {
+  for (const x of ["", "—", "~~Firefox~~"]) assert.deepEqual(salah("C-01\n", (d) => { baris(d.record, "C-01")[11] = x; }), ["unit-not-looked C-01"], x);
+});
+test("planted: a unit list that is empty, repeats, names no row, or holds a line it cannot read", () => {
+  assert.deepEqual(salah("# nothing\n"), ["unit-empty list"]);
+  assert.deepEqual(salah("C-01\nC-01\n"), ["unit-twice C-01"]);
+  assert.ok(salah("C-77\n").includes("unit-no-row C-77"));
+  assert.deepEqual(salah("C-01\nand the rest\n"), ["unit-line line 2"]);
+});
+test("planted: a row marked for correction and left off a list that claims every one is refused", () => {
+  const tanda = (d) => { d.matrix.push(["C-02", "approved for correction in S4", "UNVERIFIED"]); };
+  assert.deepEqual(salah("every-marked-row\nC-01\n", tanda), ["unit-missing C-02"]);
+  assert.deepEqual(salah("every-marked-row\nC-01\nnot-here C-02 another unit\n", tanda), []);
+  assert.deepEqual(salah("every-marked-row\nC-01\nnot-here C-02\n", tanda), ["unit-line line 3", "unit-missing C-02"]);
+  // a row of the corrections table counts whatever its words are
+  const w = dunia();
+  const m = `${w.matrix}\n\n| Id | What a person misses today | Status |\n|---|---|---|\n| C-03 | a fault with no mark in its words | FAIL |`;
+  assert.deepEqual(periksa({ ...w, matrix: m, unit: "every-marked-row\nC-01\n", sha: SHA, reuse: () => false }).unit.refusals.map((r) => `${r.kind} ${r.id}`), ["unit-missing C-03"]);
 });
