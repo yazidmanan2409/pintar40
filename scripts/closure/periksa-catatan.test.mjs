@@ -12,8 +12,8 @@ import { periksa, BUTIR, gambar, barisId } from "./periksa-catatan.mjs";
 const PNG = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
-const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by", "Not looked at"];
-const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/aaaaaaa/c01/record.png`" : "capture `audit/aaaaaaa/sheet/record.png`", SHA.slice(0, 9), "Sharon (23 Dec)", "VERIFIED PASS", "Second Eye", "Firefox"];
+const KEPALA = ["Reference", "Authority", "Expected behaviour", "Implementation", "Verification method", "Observed result", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Built by", "Not looked at", "Affected"];
+const catat = (id) => [id, "owner", "x", "file", "walk", "seen", id === "C-01" ? "capture `audit/aaaaaaa/c01/record.png`" : "capture `audit/aaaaaaa/sheet/record.png`", SHA.slice(0, 9), "Sharon (23 Dec)", "VERIFIED PASS", "Second Eye", "Firefox", "—"];
 
 /** a complete world; `ubah` edits the plain row arrays before they are written out */
 function dunia(ubah = () => {}) {
@@ -556,4 +556,22 @@ test("a row the reviewer cleared without a name, and a condition that is not 4.1
   assert.deepEqual(isu(["before sign-in links are switched on"]), []);
   const r = (id) => periksa({ ...dunia((d) => { d.matrix.push([id, "held", "FAIL"]); d.disposisi = [[id, "correct in 4.1"]]; }), sha: SHA, reuse: () => false }).refusals.filter((y) => y.kind === "disposition-unread").length;
   assert.equal(r("C-117"), 0);
+});
+
+test("planted: a MATERIAL row is not met until what it affects is traced and searched again by somebody else", () => {
+  const JUDUL = ["shared rules", "dependencies", "roles", "features", "database functions", "existing records", "verification safeguards", "repeated by", "downstream"];
+  const penuh = { "shared rules": "one helper", dependencies: "two pages", roles: "teacher", features: "report", "database functions": "none found", "existing records": "not looked at", "verification safeguards": "one plant", "repeated by": "Bob (23 Dec)", downstream: "test `X1-T01`" };
+  const sel = (ubah = {}) => JUDUL.map((j) => `${j}: ${{ ...penuh, ...ubah }[j]}`).join("; ");
+  const kena = (isi, lain = () => {}) => apa((d) => { d.nilai = nilaiT([["C-01", "MATERIAL"]]); d.sepakat = { nilai: d.nilai }; baris(d.record, "C-01")[12] = isi; lain(d); }).filter((x) => x.startsWith("affected-missing "));
+  assert.deepEqual(kena(sel()), []);
+  for (const isi of ["—", "", "looked at everything"]) assert.deepEqual(kena(isi), ["affected-missing C-01"], isi);
+  for (const j of JUDUL) assert.deepEqual(kena(sel({ [j]: "—" })), ["affected-missing C-01"], j);
+  for (const x of ["Second Eye (23 Dec)", "Bob", "somebody (23 Dec)"]) assert.deepEqual(kena(sel({ "repeated by": x })), ["affected-missing C-01"], x);
+  for (const x of ["walked", "test `X9-T99`", "`audit/bbbbbbb/c01/record.png`"]) assert.deepEqual(kena(sel({ downstream: x })), ["affected-missing C-01"], x);
+  // a held row says only that its entry is held; no other row may say so
+  assert.deepEqual(kena("entry held", (d) => { baris(d.matrix, "C-01")[1] = "held item, x"; }), []);
+  assert.deepEqual(kena("entry held"), ["affected-missing C-01"]);
+  // a row that is not MATERIAL, or not said to be met, needs none
+  assert.deepEqual(apa((d) => { d.nilai = nilaiT([["C-01", "SHOULD"]]); d.sepakat = { nilai: d.nilai }; }).filter((x) => x.startsWith("affected")), []);
+  assert.deepEqual(kena("—", (d) => { baris(d.matrix, "C-01")[2] = "FAIL"; baris(d.record, "C-01")[9] = "FAIL"; }), []);
 });

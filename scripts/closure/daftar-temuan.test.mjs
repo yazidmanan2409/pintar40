@@ -21,7 +21,7 @@ const dunia = (ubah = () => {}) => {
     matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
     sheet: tabel(["Id", "Checked", "Status"], d.sheet),
     disposisi: tabel(["Id", "Disposition"], d.disposisi),
-    record: "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234", lebihRingan: d.lebihRingan, };
+    record: d.rekam ?? "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234", lebihRingan: d.lebihRingan, };
   w.daftarId = [...new Set(ids)].map((x) => (x.includes(" · ") ? x : barisId(x, { sheet: w.sheet, matrix: w.matrix, garis: w.ledger }))).join("\n");
   return susun(w);
 };
@@ -139,4 +139,9 @@ test("the list says at its top what was made lighter, by whom and why", () => {
   const h = dunia((d) => { d.lebihRingan = [{ id: "C-02", from: "FAIL", to: "UNVERIFIED", oleh: "owner", tanggal: "23 Dec", sebab: "seen" }]; });
   assert.match(h.teks, /\| C-02 \| FAIL \| UNVERIFIED \| owner \| 23 Dec \| seen \|/);
   assert.ok(h.teks.indexOf("## Made lighter") < h.teks.indexOf("rows in the register"));
+});
+test("what a fix did not look at is printed", () => {
+  const h = dunia((d) => { d.rekam = tabel(["Reference", "Evidence", "Candidate SHA", "Independent reviewer", "Disposition", "Affected"], [["C-01", "seen", "abc1234", "Bob", "FAIL", "shared rules: a; dependencies: not looked at; roles: b; features: c; database functions: not looked at; existing records: d; verification safeguards: e; repeated by: Bob (23 Dec); downstream: test `X`"]]); });
+  assert.match(h.teks, /## Affected, not looked at\n[\s\S]*\| C-01 \| dependencies, database functions \|/);
+  assert.doesNotMatch(dunia().teks, /## Affected, not looked at/);
 });

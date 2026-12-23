@@ -21,12 +21,11 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, DITAHAN, bacaDampak, daftarPerlu, dibawaOleh, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
 /** a row that records a held matter in neutral words */
-const DITAHAN = /held item|correction, held|held,? with the reviewer|proof incomplete; under review|held in the restricted repository|details with the reviewer/i;
 const KELOMPOK = ["NONE", "correct in 4.1 · INCOMPLETE", "correct in 4.1", "proof owed in 4.1", "owner’s decision awaited", "before the first real school", "before AI is switched on", "before sign-in links are switched on",
   "after 4.1", "after 4.1 · INCOMPLETE", "exception accepted", "exception accepted · INCOMPLETE", "no fault found", "OTHER WORDS"];
 const URUT_STATUS = ["FAIL", "UNVERIFIED", "EXCEPTION PROPOSED", "EXCEPTION ACCEPTED", "NOT APPLICABLE", "VERIFIED PASS", "NO STATUS"];
@@ -182,10 +181,17 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
         ...xs.map((x) => `| ${x.id} | ${sel(x.apa)} | ${x.status} | ${sel(x.berat)} | ${sel(x.disposisi || "NONE")} | ${sel(x.bukti || "NONE")} |`)] : [];
     }),
     ...bagianBelum(dicetak.filter((x) => x.belum), sel),
+    ...bagianDampak(R),
     ...(daftarTinggal.length ? ["", `## Left out (${daftarTinggal.length})`, "", "| Id | Status | Why it is left out |", "|---|---|---|", ...daftarTinggal.map(([id, st, why]) => `| ${id} | ${sel(st)} | ${why} |`)] : []),
     "",
   ].join("\n");
   return { refusals, teks, baris: dicetak, total, printed, leftOut, ungraded: dicetak.filter((x) => x.berat === TAK_ADA).map((x) => x.id), tanpaBukti: dicetak.filter((x) => !x.bukti).map((x) => x.id) };
+}
+
+/** «not looked at» may stand in a record line's «Affected», and is printed */
+function bagianDampak(R) {
+  const xs = R.flatMap((t) => t.rows.map((r) => [r.sel[0], bacaDampak(r.sel[t.head.indexOf("Affected")])?.judul.filter(([, x]) => /not looked at/i.test(x)).map(([j]) => j) ?? []])).filter(([, j]) => j.length);
+  return xs.length ? ["", "## Affected, not looked at", "", "| Id | Headings |", "|---|---|", ...xs.map(([id, j]) => `| ${id} | ${j.join(", ")} |`)] : [];
 }
 
 function bagianBelum(xs, sel) {

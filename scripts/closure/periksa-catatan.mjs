@@ -443,6 +443,28 @@ export function daftarPerlu(matriks, M, S = new Map()) {
   return perlu;
 }
 
+/** how a row says that its matter is held off the public record */
+export const DITAHAN = /held item|correction, held|held,? with the reviewer|proof incomplete; under review|held in the restricted repository|details with the reviewer/i;
+/** what a fix touches, by the owner's seven headings, then who searched again and what was seen downstream */
+export const DAMPAK = ["shared rules", "dependencies", "roles", "features", "database functions", "existing records", "verification safeguards"];
+const POLA_DAMPAK = new RegExp(`^${[...DAMPAK, "repeated by", "downstream"].map((j) => `${j}:(.*?)`).join(";\\s*")}$`);
+/** the headings of an «Affected» cell, or null when it is not in that form */
+export const bacaDampak = (sel) => {
+  const x = POLA_DAMPAK.exec(tanpaCoret(sel ?? "").trim());
+  return x && { judul: DAMPAK.map((j, i) => [j, x[i + 1].trim()]), diulang: x[DAMPAK.length + 1].trim(), hilir: x[DAMPAK.length + 2].trim() };
+};
+/** a MATERIAL row is met only when what it affects is traced, searched again by somebody else, and seen downstream */
+function periksaDampak(baris, derajat, { tes, adaBerkas, sha, tolak }) {
+  for (const { id, statuses, teks, pembangun, dampak } of baris) {
+    if (!statuses.has("VERIFIED PASS") || derajat.get(id) !== "MATERIAL") continue;
+    // the content of a held entry is kept off this record, and no program here reads it
+    if (tanpaCoret(dampak ?? "").trim() === "entry held" && DITAHAN.test(teks)) continue;
+    const x = bacaDampak(dampak), dibuat = namaDalam(pembangun), ulang = x && namaDalam(x.diulang);
+    if (!x || x.judul.some(([, isi]) => kosong(isi)) || !dibuat || !ulang || !BERTANGGAL.test(x.diulang) || ulang.some((n) => dibuat.includes(n)) || !adaBukti(x.hilir, tes, adaBerkas, sha))
+      tolak("affected-missing", id, "a MATERIAL row said to be met with no full «Affected» entry searched again by another person");
+  }
+}
+
 /** rows whose public cell carries no builder, as the reviewer cleared it; the builder is kept off this record */
 const TANPA_NAMA = new Set(["C-103", "C-117"]);
 
@@ -552,7 +574,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
       R.set(id, {
         evidence: r.sel[k("Evidence")], sha: r.sel[k("Candidate SHA")], reviewer: r.sel[k("Independent reviewer")],
         statuses: new Set([...(lama?.statuses ?? []), ...statusDalam(r.sel[k("Disposition")] ?? "")]), teks: `${lama?.teks ?? ""}${r.teks}`,
-        builder: r.sel[k("Built by")], notLooked: r.sel[k("Not looked at")],
+        builder: r.sel[k("Built by")], notLooked: r.sel[k("Not looked at")], affected: r.sel[k("Affected")],
       });
     }
   }
@@ -634,9 +656,11 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
   periksaDaftarId(daftarId, statusId(S, M, garis), tolak, pernahGagal);
   const tertutupBaris = [...new Set([...S.keys(), ...M.keys()])].map((id) => {
     const x = [S.get(id), M.get(id), R.get(id)].filter(Boolean);
-    return { id, statuses: new Set(x.flatMap((y) => [...y.statuses])), teks: tanpaCoret(x.map((y) => y.teks).join(" ")), pembangun: R.get(id)?.builder, pembaca: R.get(id)?.reviewer };
+    return { id, statuses: new Set(x.flatMap((y) => [...y.statuses])), teks: tanpaCoret(x.map((y) => y.teks).join(" ")), pembangun: R.get(id)?.builder, pembaca: R.get(id)?.reviewer, dampak: R.get(id)?.affected };
   });
   periksaDasar(tertutupBaris, { dibawa: dibawaOleh(matriks), tes, adaBerkas, sha, tolak });
+  const derajat = new Map(baca("GRADES.md", nilai ?? "", () => {}, { dilihat: 0, dibaca: 0, dikenali: 0 }).flatMap((t) => t.rows.map((r) => [r.sel[0], tanpaCoret(r.sel[1] ?? "").trim()])));
+  periksaDampak(tertutupBaris, derajat, { tes, adaBerkas, sha, tolak });
   for (const x of tertutupBaris) if (x.statuses.has("VERIFIED PASS"))
     for (const t of tangkapan(x.teks, adaBerkas, sha)) if (!t.sah) tolak("capture-refused", x.id, "a cited capture that is empty, not an image, not there, or of another version");
 
