@@ -232,6 +232,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | T-01 | correct in 4.1 (Second Eye, unit B) |
 | PL-01 | correct in 4.1 (Second Eye, unit B) |
 | C-115 | correct in 4.1 (Second Eye, unit A) |
+| C-116 | owner’s decision awaited |
 | D2-04 | correct in 4.1 (Builder Two, package 3) |
 | S2b-03 | correct in 4.1 (Second Eye, rows) |
 | S2b-21 | correct in 4.1 (Second Eye, rows) |

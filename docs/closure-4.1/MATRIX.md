@@ -357,6 +357,7 @@ The same ids are used in the design table (`docs/post-4.1/DESIGN-V1-TABLE-DRAFT.
 | C-113 | a further correction, held; approved 23 Dec | — | — | a fault | — | ~~UNVERIFIED~~ FAIL |
 | C-114 | A chapter ended and given again in the same school year asks for a Pemetaan Awal already done. Seen on `main` on the reviewer’s walk | — | — | a fault | **Approved for correction** (owner, 23 Dec 00:57Z, for development and testing only): «Sharon must confirm the precise educational rule before implementation. Reuse the completed Pemetaan Awal where the previous result remains applicable, without bypassing a legitimately required new assessment.» | FAIL |
 | C-115 | held item, assessment continuity | DB-1-B, DB-1-M, DB-1-U, DB-1-C | — | a fault | — | FAIL |
+| C-116 | one status label on the account security page, wording | — | — | — | — | FAIL |
 
 C-23 to C-43 are in «Audit 79 findings» below; C-44 in «Owner decisions from 1 December».
 
