@@ -140,7 +140,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | S3b-07 | ~~correct in 4.1 · Builder Two · package not yet named~~ ~~correct in 4.1 · with C-10 · Builder Two · package not yet named~~ correct in 4.1 (with C-10, Builder Two, package 5) |
 | S3b-08 | exception accepted (owner, 22 Dec) «Accept the remaining recommendations as stated.» |
 | S3b-15 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 · Builder Two · package not yet named~~ correct in 4.1 · Second Eye, for L-34, L-49, L-65 · package not yet named |
-| S4-01 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Builder Two, package 6) |
+| S4-01 | ~~correct in 4.1 (builder and work package not in the record)~~ ~~correct in 4.1 (Builder Two, package 6)~~ correct in 4.1 · holder not yet named |
 | S4-02 | correct in 4.1 (Second Eye, S4 pages) |
 | S4-03 | correct in 4.1 (Second Eye, S4 pages) |
 | S4-04 | correct in 4.1 (Second Eye, S4 pages) |
@@ -256,14 +256,14 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | SE-06 | — |
 | PoR-22 | proof owed in 4.1 (Bob, the closure report) |
 | F15 | correct in 4.1 (Second Eye, rows) |
-| S2b-09 | ~~correct in 4.1 · with S4-01 · builder and package not yet named~~ correct in 4.1 (with S4-01, Builder Two, package 6) |
-| S3a-10 | ~~correct in 4.1 · with S4-01 · builder and package not yet named~~ correct in 4.1 (with S4-01, Builder Two, package 6) |
+| S2b-09 | ~~correct in 4.1 · with S4-01 · builder and package not yet named~~ ~~correct in 4.1 (with S4-01, Builder Two, package 6)~~ correct in 4.1 · with S4-01 · builder and package not yet named |
+| S3a-10 | ~~correct in 4.1 · with S4-01 · builder and package not yet named~~ ~~correct in 4.1 (with S4-01, Builder Two, package 6)~~ correct in 4.1 · with S4-01 · builder and package not yet named |
 | S2b-13 | correct in 4.1 (with C-07, Pete, knowledge base) |
-| S2b-16 | — |
+| S2b-16 | correct in 4.1 (with S2b-14, Second Eye, unit B) |
 | S2b-17 | — |
 | AR-11 | — |
 | TP-55 | — |
-| DR-06 | — |
+| DR-06 | proof owed in 4.1 (Z-UX, one measured sweep) |
 | S2a-01 | correct in 4.1 (with C-20, Second Eye, rows) |
 | S2b-22 | correct in 4.1 (with C-67, Second Eye, rows) |
 | AR-03 | correct in 4.1 · with S2b-01 · Builder Two · package not yet named |
@@ -279,7 +279,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | ZR-19 | proof owed in 4.1 (Sharon) |
 | KC-06 | proof owed in 4.1 (Sharon) |
 | GV-04 | proof owed in 4.1 (Sharon) |
-| SI-01 | proof owed in 4.1 (Pete) |
+| SI-01 | ~~proof owed in 4.1 (Pete)~~ correct in 4.1 (Pete, the missing inventories and the runs they call for) |
 | ZO-01 | proof owed in 4.1 (Sharon, triage) |
 | ZO-02 | proof owed in 4.1 (Sharon, triage) |
 | AC-12 | proof owed in 4.1 (Second Eye, a test) |
