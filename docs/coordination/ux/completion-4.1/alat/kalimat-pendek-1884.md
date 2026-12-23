@@ -25,6 +25,26 @@
 
 `auth.signed_out`, `config.action.rollover`, `config.action.save`, `config.koreksi_kunci.audit`, `config.koreksi_kunci.buka`, `config.label.period_from`, `config.label.period_to`, `config.label.status`, `config.section.intelligence`, `config.struktur.nama`, `cycle.continue`, `hasil.certificate`, `hasil.dijawab_tepat`, `hasil.review.open`, `jenis.bank.EXAM`, `jenis.bank.PRACTICE`, `jenis.bank.TEST`, `jenis.integritas.NAVIGATION`, `jenis.integritas.RAPID_OPTION_CHANGE`, `jenis.integritas.RECONNECT`, `jenis.integritas.VISIBILITY_CHANGE`, `keamanan.kolom.id`, `keamanan.kolom.peristiwa`, `keamanan.kolom.waktu`, `kenaikan.selesai.judul`, `kenaikan.tinjau.judul`, `kesehatan.diamati`, `kesehatan.ditandai`, `kesehatan.judul`, `kunci.kosong.kartu`, `kunci.pin_label.kartu`, `mengajar.cepat.hidup.menit`, `mengajar.cepat.jumlah`, `mengajar.cepat.ubah`, `mengajar.judul`, `mengajar.murid1.target`, `nav.akun`, `pendataan.daftar.buka`, `pengembangan.buka`, `pengembangan.daftar.ACTIVE`, `pimpinan.murid.buka`, `pimpinan.rincian.status`, `pretest.progress`, `sertifikat.cetak.eyebrow`, `sertifikat.cetak.judul`, `sertifikat.predikat`, `sertifikat.unduh`, `staf.buka`, `studio.definisi.f.tenggang`, `studio.kuis.bab`, `studio.kuis.jumlah`, `studio.kuis.kelas`, `studio.kuis.luncurkan`, `studio.kuis.menit`, `studio.kuis.sumber_sekolah`, `studio.nav.sertifikat`, `studio.paket.buat_terbitan`, `studio.paket.kunci`, `studio.paket.setujui`, `studio.paket.terbitkan`, `studio.sertifikat.judul`, `studio.sertifikat.simpan`, `studio.sertifikat.tata_letak`, `studio.tinjau.penulis`, `sync.mulai_lagi`, `umpanbalik.guru.buka`, `umpanbalik.pilihan.jarang`, `umpanbalik.pilihan.kadang`, `umpanbalik.pilihan.selalu`, `umpanbalik.pilihan.sering`, `umpanbalik.tentang.kelas`, `verifikasi.predikat`
 
+## Recount of all 2,181 short rows, 23 Dec (Bob: the honest way round)
+
+This replaces the «TRUE» and «MISLEADS none» readings of the 297 given earlier. TRUE only where the rule that makes the text true was opened.
+
+| Verdict | 297 with a status or negation word | 630 state-bearing | 1,254 plain | All 2,181 |
+|---|---|---|---|---|
+| TRUE | 1 | 1 | 0 | 2 |
+| READS RIGHT, RULE NOT OPENED | 277 | 606 | 0 | 883 |
+| HELD BY THE REGISTER | 9 | 4 | 5 | 18 |
+| NO CLAIM | 0 | 0 | 1,192 | 1,192 |
+| IMPRECISE | 2 | 2 | 1 | 5 |
+| MISLEADS | 1 | 1 | 0 | 2 |
+| NOT DRAWN | 7 | 16 | 56 | 79 |
+
+- Three rows of the first 110 were counted IMPRECISE and their ids were not written down. They sit inside READS RIGHT and are not identified.
+- `mengajar.akhiri.selesai_n` was among the 297 I had reported with no MISLEADS: the page's condition had been opened, the database count had not.
+- For the 277, the line in the page and the mapping that chooses the text were opened; the rule in the database was not.
+
+Held by the register (matched by me from the row descriptions): C-104: `metrik.kredensial.label`; C-112: `mengajar.soal.dari`, `mengajar.soal.tepat`; C-42: `audit.aksi.role.revoked`, `galat.role_revoked`; C-56: `pengembangan.belum_tercapai`, `pengembangan.tercapai`, `studio.kunci.dampak.belum`, `studio.kunci.dampak.tercapai`; C-59: `studio.definisi.f.luring`; C-65: `mengajar.bukti.kumpul`, `mengajar.cepat.hidup.kumpul`, `mengajar.siapa.sudah`; C-81: `atur.meta.tambahan`; C-86: `mengajar.status.siap`; C-91: `lapor.lakukan`; C-93: `mengajar.siap.diterbitkan`; DC-12: `hasilbelajar.nilai`.
+
 ## NOT LOOKED AT
 
 - The code or database condition that chooses each text: opened only where a text looked able to be wrong.
