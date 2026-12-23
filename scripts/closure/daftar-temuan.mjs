@@ -21,7 +21,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DISPOSISI, ID, baca, daftarPerlu, dibawaOleh, gambar, hilang, idLedger, kumpul, periksaAsal, periksaDaftarId, periksaDasar, riwayatId, statusDalam, tanpaCoret } from "./periksa-catatan.mjs";
+import { DISPOSISI, ID, baca, daftarPerlu, dibawaOleh, gambar, hilang, kumpul, muat, periksa, periksaAsal, periksaDaftarId, periksaDasar, riwayatId, statusDalam, statusId, tanpaCoret } from "./periksa-catatan.mjs";
 
 const KETERANGAN = ["What a person misses today", "Breach of Version 1 (line · page)", "Requirement as approved", "Requirement (as approved)", "Requirement", "Item", "Ruling, as relayed", "Said", "What was said", "Checked", "Finding"];
 const TEMUAN = ["What main shows", "Evidence shows", "What the evidence shows", "Checked by me", "First seen (journey record, branch `lane-daisy-fgh-prep`)", "Finding", "What a person misses today", "Note"];
@@ -78,7 +78,7 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   for (const l of tabelBuku) { const c = l.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim()); bukuBesar.set(c[0], isi(c[1])); }
   const hanyaBuku = [...bukuBesar.keys()].filter((id) => !baris.has(id));
   // the same two rules as the checker, from the same place: no id vanishes, no status closes a row without its basis
-  periksaDaftarId(daftarId, new Set([...baris.keys(), ...idLedger(ledger)]), tolak);
+  periksaDaftarId(daftarId, statusId(kumpul(S), kumpul(M), ledger), tolak);
   const rekaman = new Map(R.flatMap((t) => t.rows.map((r) => [r.sel[0], { teks: tanpaCoret(r.teks), pembangun: r.sel[t.head.indexOf("Built by")], pembaca: r.sel[t.head.indexOf("Independent reviewer")] }])));
   periksaDasar([...baris.values()].map((x) => ({ id: x.id, statuses: x.statuses, teks: `${x.teks} ${rekaman.get(x.id)?.teks ?? ""}`, pembangun: rekaman.get(x.id)?.pembangun, pembaca: rekaman.get(x.id)?.pembaca })),
     { dibawa: dibawaOleh(M), tes, adaBerkas, sha: "", tolak });
@@ -128,8 +128,10 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
   const diisi = [], luarTahan = [];
   if (pribadi !== undefined) {
     const t = pribadi.split("\n").filter((l) => l.startsWith("|")).map((l) => l.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim()));
+    const isian = t.slice(2);
     if (t[0]?.join("|") !== "Id|What|Status|Severity|Disposition|Evidence") tolak("private-table", "private", "the private file has not the six columns");
-    else for (const [id, apa, status, berat, d, bukti] of t.slice(2)) {
+    else if (!isian.length) tolak("private-empty", "private", "the private file holds headings and no entry");
+    else for (const [id, apa, status, berat, d, bukti] of isian.filter((c) => { if (c.length !== 6) tolak("private-row", c[0] ?? "private", "a private entry that has not six cells"); return c.length === 6; })) {
       const x = dicetak.find((y) => y.id === id);
       if (!ID.test(id ?? "") || !baris.has(id)) tolak("private-unknown", id, "a private entry whose id is not in the register");
       else if (!x) tolak("private-unknown", id, "a private entry for a row the list leaves out");
@@ -140,6 +142,8 @@ export function susun({ matrix, sheet, disposisi, record, desain, ledger, nilai,
       }
     }
   }
+
+  if (pribadi !== undefined) for (const x of dicetak) if (x.ditahan && !diisi.includes(x.id)) tolak("private-missing", x.id, "a held row with no private entry");
 
   for (const id of hanyaBuku) {
     const kata = bukuBesar.get(id);
@@ -195,14 +199,21 @@ function utama(argv) {
     const diDalam = (p) => { const d = join(realpathSync(dirname(resolve(p))), "x"); return d.startsWith(akar + sep); };
     if (rahasia && (diDalam(rahasia) || (keluar && diDalam(keluar)))) throw new Error("the private file and a list made with it stay outside the repository");
     if (git("status", "--porcelain", "--", ".").trim()) throw new Error("the register has changes that are not committed, so the list could not name its commit");
-    const f = (n) => readFileSync(join(dir, n), "utf8");
-    const dahulu = riwayatId(dir);
-    if (!dahulu) throw new Error("the history of the register cannot be read");
-    masuk = { matrix: f("MATRIX.md"), sheet: f("VERIFICATION-SHEET.md"), disposisi: f("DISPOSITIONS.md"), record: f("RECORD.md"), desain: f("DESIGN-CHECK.md"), ledger: f("LEDGER-TABLE.md"), nilai: f("GRADES.md"), daftarId: f("IDS.txt"),
-      tes: undefined, adaBerkas: (p) => gambar(join(akar, p)),
-      pribadi: rahasia ? readFileSync(rahasia, "utf8") : undefined, dahulu, commit: git("rev-parse", "HEAD").trim() };
+    masuk = muat(argv, akar);
+    if (!masuk.dahulu) throw new Error("the history of the register cannot be read");
+    masuk.nilai = readFileSync(join(dir, "GRADES.md"), "utf8");
+    masuk.pribadi = rahasia ? readFileSync(rahasia, "utf8") : undefined;
+    masuk.commit = git("rev-parse", "HEAD").trim();
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
-  const h = susun(masuk);
+  // no list while the record claims something false: whoever makes the list need not know there is a second program
+  const klaim = periksa(masuk).refusals.filter((r) => !r.utang);
+  if (klaim.length) {
+    console.error(`REFUSED: no list, the record claims something false or without support (${klaim.length})`);
+    for (const r of klaim) console.error(`  ${r.kind}: ${r.id} · ${r.why}`);
+    return 1;
+  }
+  // the list is drawn with the ledger table, as the checker names it «garis»
+  const h = susun({ ...masuk, ledger: masuk.garis });
   if (h.refusals.length) {
     console.error(`REFUSED: no list (${h.refusals.length} refusals)`);
     for (const r of h.refusals) console.error(`  ${r.kind}: ${r.id} · ${r.why}`);

@@ -3,11 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { periksa, BUTIR, gambar } from "./periksa-catatan.mjs";
+import { periksa, BUTIR, gambar, barisId } from "./periksa-catatan.mjs";
 
 const PNG = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
 const SHA = "a".repeat(40), LAMA = "b".repeat(40);
@@ -34,8 +34,7 @@ function dunia(ubah = () => {}) {
   ubah(d);
   // the list of every id the record has held: the world's own, unless a case says otherwise
   const semua = d.ids === undefined ? [...d.sheet, ...d.matrix, ...(d.garis ?? [])].map((r) => r[0]).filter((x) => !x.startsWith("~~")) : d.ids;
-  return {
-    daftarId: semua && semua.join("\n"),
+  const w = {
     sheet: tabel(["Id", "Checked", "Method", "Run", "Reuse", "Status"], d.sheet),
     record: tabel(KEPALA, d.record),
     matrix: tabel(["Id", "What a person misses", "Status"], d.matrix) + (d.tambahan ?? "") + (d.sumber ? "\n\n" + tabel(["Source", "Lines", "Read in full by", "Date"], d.sumber) : "")
@@ -48,6 +47,9 @@ function dunia(ubah = () => {}) {
     disposisi: d.disposisi ? tabel(["Id", "Disposition"], d.disposisi) : "",
     garis: d.garis ? tabel(["Finding", "Where it stands", "What holds it, or the decision"], d.garis) : "",
   };
+  // each id with its status as the world says it, unless a case writes a line of its own
+  w.daftarId = semua && semua.map((x) => (x.includes(" · ") ? x : barisId(x, w))).join("\n");
+  return w;
 }
 const baris = (rows, id) => rows.find((r) => r[0] === id);
 const jenis = (w, reuse = () => false) => [...new Set(periksa({ ...w, sha: SHA, reuse }).refusals.map((r) => r.kind))].sort();
@@ -485,4 +487,36 @@ test("«claims» keeps what is false or unsupported apart from what is still owe
   assert.ok(periksa({ ...dunia(belum), sha: SHA, reuse: () => false }).refusals.length > 0);
   assert.deepEqual(hutang((d) => { belum(d); baris(d.sheet, "B01")[5] = "NOT APPLICABLE"; baris(d.record, "B01")[9] = "NOT APPLICABLE"; baris(d.record, "B01")[6] = "read"; }), ["closed-no-basis B01"]);
   assert.deepEqual(hutang((d) => { belum(d); baris(d.record, "E01")[7] = LAMA; }), ["stale-met E01"]);
+});
+
+test("planted: a status changed by hand is named at once, and leaving FAIL needs a reader who did not make the change", () => {
+  const dunia2 = (status, baris71) => (d) => { d.ids = [...semuaId(), baris71]; tambahBaris(d, "C-71", status); };
+  const kena = (u) => apa(u).filter((x) => /^(status-differs|change-unread|id-line) /.test(x));
+  assert.deepEqual(kena(dunia2("FAIL", "C-71 · FAIL")), []);
+  for (const s of ["UNVERIFIED", "VERIFIED PASS", "NOT APPLICABLE", "~~FAIL~~ UNVERIFIED"]) assert.deepEqual(kena(dunia2(s, "C-71 · FAIL")), ["status-differs C-71"], s);
+  assert.deepEqual(kena(dunia2("FAIL", "C-71 · UNVERIFIED")), ["status-differs C-71"], "and the other way");
+  assert.deepEqual(kena(dunia2("UNVERIFIED", "C-71 · ~~FAIL~~ UNVERIFIED · by Pete · read Bob (23 Dec) · not seen again")), []);
+  for (const x of ["", " · by Pete · read Pete (23 Dec) · x", " · by Pete · read Bob · x", " · by Pete · read Bob (23 Dec)", " · read Bob (23 Dec) · x", " · by Pete, Bob · read Bob (23 Dec) · x"])
+    assert.deepEqual(kena(dunia2("UNVERIFIED", `C-71 · ~~FAIL~~ UNVERIFIED${x}`)), ["change-unread C-71"], x);
+  assert.deepEqual(kena(dunia2("UNVERIFIED", "C-71 · ")), ["id-line C-71"]);
+  // both files edited and the old status dropped: caught where the history of the list is there
+  const w = dunia(dunia2("UNVERIFIED", "C-71 · UNVERIFIED"));
+  assert.deepEqual(periksa({ ...w, pernahGagal: new Set(["C-71"]), sha: SHA, reuse: () => false }).refusals.filter((r) => r.kind === "change-unread").map((r) => r.id), ["C-71"]);
+  assert.ok(apa((d) => { d.ids = [...semuaId().filter((x) => x !== "L-1"), "L-1 · Open"]; }).includes("status-differs L-1"));
+});
+test("the list is not written while «claims» refuses", () => {
+  const cli = fileURLToPath(new URL("./daftar-temuan.mjs", import.meta.url));
+  const jalan = (w) => {
+    const dir = mkdtempSync(join(tmpdir(), "daftar-")), di = mkdtempSync(join(tmpdir(), "hasil-"));
+    for (const [k, v] of Object.entries({ "VERIFICATION-SHEET.md": w.sheet, "RECORD.md": w.record, "MATRIX.md": w.matrix, "LEDGER-TABLE.md": w.garis, "DESIGN-CHECK.md": "none", "GRADES.md": "none", "IDS.txt": w.daftarId, "ledger.md": w.ledger, "rulings.md": w.rulings, "DISPOSITIONS.md": w.disposisi, "manifest.json": JSON.stringify({ tests: [...w.tes].map((id) => ({ id })) }) })) writeFileSync(join(dir, k), v);
+    for (const b of w.berkas) { mkdirSync(join(dir, b, ".."), { recursive: true }); writeFileSync(join(dir, b), PNG); }
+    for (const x of [["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]]) execFileSync("git", ["-C", dir, ...x]);
+    const keluar = join(di, "daftar.md");
+    let kode = 0;
+    try { execFileSync("node", [cli, "--sha", SHA, "--dir", dir, "--ledger", join(dir, "ledger.md"), "--rulings", join(dir, "rulings.md"), "--manifest", join(dir, "manifest.json"), "--captures", dir, "--out", keluar], { stdio: "pipe" }); } catch (e) { kode = e.status; }
+    return [kode, existsSync(keluar)];
+  };
+  assert.deepEqual(jalan(dunia()), [0, true]);
+  // a claim only the checker's own rules see: «met» with no proof
+  assert.deepEqual(jalan(dunia((d) => { baris(d.record, "B03")[6] = "seen"; })), [1, false]);
 });

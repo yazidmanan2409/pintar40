@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { susun } from "./daftar-temuan.mjs";
+import { barisId } from "./periksa-catatan.mjs";
 
 const tabel = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 const KEPALA = ["Id", "What a person misses today", "Reviewer’s grade (Sharon)", "Status"];
@@ -16,12 +17,13 @@ const dunia = (ubah = () => {}) => {
   };
   ubah(d);
   const ids = d.ids ?? [...d.matrix, ...d.lain, ...d.sheet].map((r) => r[0]).concat([...(d.ledger ?? "").matchAll(/^\| (L-\d+|P-API-\d+|P-\d+-\d+|T-[A-Z0-9-]+) \|/gm)].map((m) => m[1]).filter((id) => !d.matrix.some((r) => r[0] === id)), [...d.tambahan.matchAll(/^\| ([A-Z][A-Za-z0-9]*-?\d+) \|/gm)].map((m) => m[1]));
-  return susun({
+  const w = {
     matrix: `${tabel(KEPALA, d.matrix)}\n\n${tabel(["Id", "Requirement as approved", "Status"], d.lain)}${d.tambahan}`,
     sheet: tabel(["Id", "Checked", "Status"], d.sheet),
     disposisi: tabel(["Id", "Disposition"], d.disposisi),
-    record: "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234", daftarId: [...new Set(ids)].join("\n"),
-  });
+    record: "", desain: d.desain, ledger: d.ledger, nilai: d.nilai, pribadi: d.pribadi, dahulu: d.dahulu, commit: "abc1234", };
+  w.daftarId = [...new Set(ids)].map((x) => (x.includes(" · ") ? x : barisId(x, { sheet: w.sheet, matrix: w.matrix, garis: w.ledger }))).join("\n");
+  return susun(w);
 };
 const salah = (ubah) => dunia(ubah).refusals.map((r) => `${r.kind} ${r.id}`);
 
@@ -89,9 +91,9 @@ test("a private entry fills its held row in the same total, and one without a ro
   assert.match(h.teks, /held rows filled from the private file: 1/);
   assert.equal(h.printed, 3);
   assert.doesNotMatch(dunia().teks, /private words/);
-  assert.deepEqual(salah((d) => { d.pribadi = isi("C-77"); }), ["private-unknown C-77"]);
+  assert.deepEqual(salah((d) => { d.pribadi = isi("C-77"); }), ["private-unknown C-77", "private-missing C-02"]);
   assert.match(dunia((d) => { d.pribadi = isi("C-01"); }).teks, /private entries for rows not marked held: C-01/);
-  assert.deepEqual(salah((d) => { d.pribadi = isi("C-02").replace("| FAIL |", "| UNVERIFIED |"); }), ["private-status C-02"]);
+  assert.deepEqual(salah((d) => { d.pribadi = isi("C-02").replace("| FAIL |", "| UNVERIFIED |"); }), ["private-status C-02", "private-missing C-02"]);
 });
 
 test("an approved requirement not yet established is printed in its own part, and needs somebody to prove it", () => {
@@ -120,4 +122,15 @@ test("severity comes from the grades file only, never from a word in a row", () 
   const h = dunia((d) => { d.matrix[1][1] = "this one is MATERIAL"; });
   assert.doesNotMatch(h.teks, /MATERIAL \(/);
   assert.match(h.teks, /\| C-01 \|[^\n]*\| NOT GRADED \|/);
+});
+
+test("with --private: a held row without its entry, a short row and a file of headings only are refused", () => {
+  const isi = (rows) => tabel(["Id", "What", "Status", "Severity", "Disposition", "Evidence"], rows);
+  const penuh = ["C-02", "private words", "FAIL", "MATERIAL", "correct in 4.1 (Sharon, held)", "kept privately"];
+  const kena = (p) => salah((d) => { d.pribadi = p; });
+  assert.deepEqual(kena(isi([penuh])), []);
+  assert.ok(kena(isi([])).includes("private-empty private"));
+  assert.ok(kena(isi([["C-01", "x", "FAIL", "", "", ""]])).includes("private-missing C-02"));
+  assert.ok(kena(isi([penuh, penuh.slice(0, 5)])).includes("private-row C-02"));
+  assert.deepEqual(salah(), []);
 });

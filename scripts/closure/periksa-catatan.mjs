@@ -339,21 +339,56 @@ function periksaUnit(daftar, { matriks, S, M, R, tes, adaBerkas, sha, tolak }) {
 /** the ledger table's own ids: a finding with no row of its own is still an id of the register */
 export const idLedger = (tabelBuku) => (tabelBuku ?? "").split("\n").filter((l) => /^\| (L-\d+|P-API-\d+|P-\d+-\d+|T-[A-Z0-9-]+) \|/.test(l)).map((l) => l.split("|")[1].trim());
 
-/** no id may vanish: the committed list against the rows that are there now */
-export function periksaDaftarId(daftarId, ada, tolak) {
+const BERTANGGAL = /\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/;
+
+/** each id of the register with its status as the record says it; a ledger finding with no row, by its standing's class */
+export function statusId(S, M, tabelBuku) {
+  const kini = new Map();
+  for (const id of new Set([...S.keys(), ...M.keys()])) {
+    const ada = new Set([...(S.get(id)?.statuses ?? []), ...(M.get(id)?.statuses ?? [])]);
+    kini.set(id, STATUS.find((w) => ada.has(w)) ?? "NO STATUS");
+  }
+  for (const l of (tabelBuku ?? "").split("\n")) {
+    const [, id, kata] = /^\| (L-\d+|P-API-\d+|P-\d+-\d+|T-[A-Z0-9-]+) \|([^|]*)/.exec(l) ?? [];
+    if (!id || kini.has(id)) continue;
+    const t = tanpaCoret(kata).trim();
+    kini.set(id, (PERLU_BARIS.exec(t) ?? TAK_PERLU.exec(t))?.[1] ?? (t || "NO STATUS"));
+  }
+  return kini;
+}
+/** the line the list of ids holds for one id, as the record stands */
+export function barisId(id, { sheet, matrix, garis }) {
+  const g = () => ({ dilihat: 0, dibaca: 0, dikenali: 0 });
+  return `${id} · ${statusId(kumpul(baca("VERIFICATION-SHEET.md", sheet, () => {}, g())), kumpul(baca("MATRIX.md", matrix, () => {}, g())), garis).get(id) ?? "NO STATUS"}`;
+}
+
+/**
+ * No id may vanish and no status may change unnamed: the committed list against the register as it stands. One line:
+ * «id · status». A row that was FAIL, or open, and no longer is: «id · ~~before~~ now · by WHO · read WHO (DD Mon) · basis»,
+ * the reader not the one who made the change.
+ */
+export function periksaDaftarId(daftarId, kini, tolak, pernahGagal) {
   const tertulis = (daftarId ?? "").split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("#"));
   if (!tertulis.length) return tolak("id-list", "IDS.txt", "the list of every id the record has held is missing");
   const sekali = new Set();
-  for (const id of tertulis) {
+  for (const baris of tertulis) {
+    const [id, keadaan = "", oleh = "", dibaca = "", ...dasar] = baris.split(/\s+·(?:\s+|$)/).map((x) => x.trim());
     if (sekali.has(id)) tolak("listed-twice", id, "an id listed twice");
     sekali.add(id);
-    if (!ada.has(id)) tolak("vanished", id, "an id the record has held is no longer a row");
+    const kata = tanpaCoret(keadaan).trim();
+    if (!kata) { tolak("id-line", id, "a line of the list of ids with no status"); continue; }
+    if (!kini.has(id)) { tolak("vanished", id, "an id the record has held is no longer a row"); continue; }
+    if (kini.get(id) !== kata) tolak("status-differs", id, `the record says ${kini.get(id)}, the list of ids ${kata}`);
+    if (kata === "FAIL" || !(keadaan.includes("~~") || pernahGagal?.has(id))) continue;
+    const dibuat = /^by (.+)$/.exec(oleh)?.[1], pembaca = /^read (.+)$/.exec(dibaca)?.[1];
+    const a = namaDalam(dibuat), b = namaDalam(pembaca);
+    if (!a || !b || !BERTANGGAL.test(pembaca) || b.some((n) => a.includes(n)) || kosong(dasar.join(" ")))
+      tolak("change-unread", id, "it left FAIL or open with no basis read by somebody who did not make the change");
   }
-  for (const id of ada) if (!sekali.has(id)) tolak("unlisted", id, "a row whose id is not in the list of ids; a new id is added there");
+  for (const id of kini.keys()) if (!sekali.has(id)) tolak("unlisted", id, "a row whose id is not in the list of ids; a new id is added there");
 }
 
 const TUTUP = ["VERIFIED PASS", "EXCEPTION ACCEPTED", "NOT APPLICABLE"];
-const BERTANGGAL = /\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/;
 /** rows another row carries: they are counted there */
 export const dibawaOleh = (matriks) => new Set(matriks.filter((t) => t.head?.includes("Covered by")).flatMap((t) => t.rows.filter((r) => !kosong(r.sel[t.head.indexOf("Covered by")])).map((r) => r.sel[0])));
 
@@ -445,13 +480,20 @@ export function riwayatId(dir) {
     return [...new Set([...teks.matchAll(/^\+\| *(?:~~)?([^~|\n]+?)(?:~~)? *\|/gm)].map((m) => m[1]).filter((id) => ID.test(id)))];
   } catch { return null; }
 }
+/** ids the list of ids has ever held as FAIL, where its history is there; a second guard beside the list's own trail */
+export function riwayatGagal(dir) {
+  try {
+    const teks = execFileSync("git", ["-C", dir, "log", "-p", "--no-color", "--format=", "--", "IDS.txt"], { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
+    return new Set([...teks.matchAll(/^\+([^·\n]+?) · FAIL(?= ·|$)/gm)].map((m) => m[1].trim()));
+  } catch { return new Set(); }
+}
 /** ids the history held and the files no longer do, live or struck */
 export function hilang(dahulu, ada, teks) {
   const tercoret = new Set([...teks.matchAll(/^\| *~~([^~|]+)~~ *\|/gm)].map((m) => m[1].trim()));
   return (dahulu ?? []).filter((id) => !ada.has(id) && !tercoret.has(id));
 }
 
-export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId }) {
+export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, rulings, tes, adaBerkas, unit, disposisi, desain, dahulu, daftarId, pernahGagal }) {
   const refusals = [];
   const tolak = (kind, id, why) => refusals.push({ kind, id, why, utang: UTANG.has(kind) });
   const lines = { dilihat: 0, dibaca: 0, dikenali: 0 };
@@ -548,7 +590,7 @@ export function periksa({ sheet, record, matrix, ledger, garis, sha, reuse, ruli
     if ((s && !sama(s)) || (m && !sama(m))) tolak("disagree", id, "the sheet or the matrix and the record give different statuses");
   }
 
-  periksaDaftarId(daftarId, new Set([...S.keys(), ...M.keys(), ...idLedger(garis)]), tolak);
+  periksaDaftarId(daftarId, statusId(S, M, garis), tolak, pernahGagal);
   const tertutupBaris = [...new Set([...S.keys(), ...M.keys()])].map((id) => {
     const x = [S.get(id), M.get(id), R.get(id)].filter(Boolean);
     return { id, statuses: new Set(x.flatMap((y) => [...y.statuses])), teks: tanpaCoret(x.map((y) => y.teks).join(" ")), pembangun: R.get(id)?.builder, pembaca: R.get(id)?.reviewer };
@@ -594,25 +636,35 @@ function masihBerlaku(sha) {
   return (e) => { try { return (ingat[e] ??= uji[e]()); } catch { return false; } };
 }
 
-function utama(argv) {
+/** the register and what it is held against, as both programs read it */
+export function muat(argv, akarRekam = ".") {
   const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
   const sha = arg("--sha", ""), dir = arg("--dir", "docs/closure-4.1");
-  let baca, tes;
+  const f = (n) => readFileSync(join(dir, n), "utf8");
+  const akar = arg("--captures", akarRekam);
+  return {
+    sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), desain: f("DESIGN-CHECK.md"), daftarId: f("IDS.txt"),
+    ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8"),
+    tes: new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id)),
+    dahulu: riwayatId(arg("--history", dir)), pernahGagal: riwayatGagal(arg("--history", dir)),
+    sha, adaBerkas: (p) => gambar(join(akar, p)), reuse: masihBerlaku(sha),
+  };
+}
+
+function utama(argv) {
+  const arg = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
+  const sha = arg("--sha", "");
+  let masuk;
   try {
     if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("--sha needs the candidate's full 40 characters");
-    const f = (n) => readFileSync(join(dir, n), "utf8");
-    baca = { sheet: f("VERIFICATION-SHEET.md"), record: f("RECORD.md"), matrix: f("MATRIX.md"), garis: f("LEDGER-TABLE.md"), disposisi: f("DISPOSITIONS.md"), desain: f("DESIGN-CHECK.md"), daftarId: f("IDS.txt"), ledger: readFileSync(arg("--ledger", "docs/post-4.1/AUDIT-79-LEDGER.md"), "utf8"), rulings: readFileSync(arg("--rulings", "docs/completion-4.1/OWNER-RULINGS-4.1.md"), "utf8") };
-    tes = new Set(JSON.parse(readFileSync(arg("--manifest", "selftest/manifest.json"), "utf8")).tests.map((t) => t.id));
+    masuk = muat(argv);
   } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
-  baca.dahulu = riwayatId(arg("--history", dir));
-  const akar = arg("--captures", ".");
-  const adaBerkas = (p) => gambar(join(akar, p));
   const berkasUnit = arg("--unit", "");
   let daftar;
   if (argv.includes("--unit")) {
     try { daftar = readFileSync(berkasUnit, "utf8"); } catch (e) { console.error(`COULD NOT READ: ${e.message}`); return 2; }
   }
-  const { refusals, counts, ukuran, garis, dibacaOrang, unit, dispositions } = periksa({ ...baca, sha, tes, adaBerkas, reuse: masihBerlaku(sha), unit: daftar });
+  const { refusals, counts, ukuran, garis, dibacaOrang, unit, dispositions } = periksa({ ...masuk, unit: daftar });
   if (!ukuran.sheet || !ukuran.matrix || !ukuran.record) { console.error(`COULD NOT READ: a file holds no table it knows (${JSON.stringify(ukuran)})`); return 2; }
 
   if (unit) {
