@@ -391,6 +391,12 @@ test("control: each of the eight dispositions is accepted", () => {
     "after 4.1 (owner, 22 Dec) «defer it»", "exception accepted (owner, 22 Dec) «accepted»", "no fault found (Z-UX, walk of 22 Dec)", "~~owner’s decision awaited~~ proof owed in 4.1 (Sharon)"])
     assert.deepEqual(isu([x]), [], x);
 });
+test("a bare «correct in 4.1» is read only for a row the reviewer cleared without a name", () => {
+  const r = (id) => periksa({ ...dunia((d) => { d.matrix.push([id, "held", "FAIL"]); d.disposisi = [[id, "correct in 4.1"]]; }), sha: SHA, reuse: () => false })
+    .refusals.filter((y) => y.kind === "disposition-unread" && y.id === id).length;
+  assert.equal(r("C-103"), 0);
+  assert.equal(r("C-02"), 1);
+});
 test("a row that repeats another's fault takes its form, and closes only when it does", () => {
   for (const x of ["correct in 4.1 (with A01, Builder Two, package 2)", "correct in 4.1 (Chief Architect: each unit read by a non-builder)"]) assert.deepEqual(isu([x]), [], x);
   assert.deepEqual(isu(["correct in 4.1 · with A01"]), ["disposition-unread C-01"]);

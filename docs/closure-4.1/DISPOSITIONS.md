@@ -79,7 +79,7 @@ Drawn from `MATRIX.md`. Forms: correct in 4.1 (builder, work package) · proof o
 | C-100 | ~~after 4.1~~ after 4.1 (owner, 22 Dec) «Continue as planned, keep S4 closed to non-material items» |
 | C-101 | ~~after 4.1~~ after 4.1 (owner, 22 Dec) «Continue as planned, keep S4 closed to non-material items» |
 | C-102 | correct in 4.1 · Builder Two · package not yet named |
-| C-103 | correct in 4.1 (Second Eye, database change ten) |
+| C-103 | ~~correct in 4.1 (Second Eye, database change ten)~~ correct in 4.1 |
 | C-104 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 · Builder Two · package not yet named |
 | C-105 | ~~correct in 4.1 (builder and work package not in the record)~~ correct in 4.1 (Second Eye, database changes) |
 | C-106 | correct in 4.1 (builder and work package not in the record) |

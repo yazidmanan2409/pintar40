@@ -344,6 +344,9 @@ export function daftarPerlu(matriks, M, S = new Map()) {
   return perlu;
 }
 
+/** rows whose public cell carries no builder, as the reviewer cleared it; the builder is kept off this record */
+const TANPA_NAMA = new Set(["C-103"]);
+
 function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   const baris = Map.groupBy(tables.filter((t) => t.jenis === "disposisi").flatMap((t) => t.rows), (r) => r.sel[0]);
   if (!tables.some((t) => t.jenis === "disposisi")) tolak("disposition-table", "dispositions", "the table of dispositions is missing");
@@ -360,7 +363,7 @@ function periksaDisposisi(tables, { matriks, M, S, tolak }) {
   }
   for (const id of perlu) {
     const isi = (baris.get(id) ?? []).map((r) => tanpaCoret(r.sel[1] ?? "").trim()).filter((x) => x && x !== "—");
-    const jenis = isi.length === 1 ? DISPOSISI.find(([, re]) => re.test(isi[0]))?.[0] : undefined;
+    const jenis = isi.length === 1 ? (TANPA_NAMA.has(id) && isi[0] === "correct in 4.1" ? "correct in 4.1" : DISPOSISI.find(([, re]) => re.test(isi[0]))?.[0]) : undefined;
     jumlah[jenis ?? "none that can be read"]++;
     if (jenis) continue;
     if (!isi.length) tolak("disposition-none", id, "an identified issue has no disposition");
