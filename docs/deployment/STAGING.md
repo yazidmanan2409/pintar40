@@ -42,8 +42,8 @@
 
 ## Afterwards
 
-- **App:** every push to `main` deploys to staging automatically (Vercel's Git connection).
-- **Database:** every push to `main` that adds a migration runs the workflow, which applies it.
+- **A merge changes nothing on staging** (4.1, stage 0). The staging workflow is started by hand, after the owner's yes, with an exact commit that is on `main`: first the database and the sign-in settings, then the website.
+- **This holds for the app as well since 24 Dec 2026,** when the owner removed Vercel's Git connection to this repository.
 - **Load tests (C-06)** use this project at times when nobody is testing.
 
 ## Changing staging's address
@@ -67,4 +67,6 @@ Final state, each item verified by a run:
 | Isolation | the staging Supabase token is refused by production | run 36060999323 |
 
 Not changed: production, DNS. Still open, as a D-039 hardening item and not part of this cutover: `VERCEL_TOKEN` is the account-wide Vercel token (it reaches both projects); the staging workflows use it against `pintar40-staging` only, by name. Email delivery itself is proven by the first real sign-in request.
+
+*Added on 24 Dec 2026 (4.1, stage 0):* the workflows no longer use `VERCEL_TOKEN`. Staging has `VERCEL_STAGING_TOKEN`, for its own project only, in the GitHub environment `staging`; the owner deleted the old account-wide token at Vercel on 24 Dec 2026.
 
