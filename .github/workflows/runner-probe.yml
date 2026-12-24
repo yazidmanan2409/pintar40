@@ -1,91 +1,70 @@
-# Batch 0 (D-142, owner authorisation 2 Nov): what the GitHub-hosted runner actually provides.
-#
-# READ ONLY. No secrets, no checkout of application code, no network writes. It prints the image's
-# operating system, the tools PINTAR's CI relies on (Node, npm, Docker, psql, pg_dump) and the
-# Node runtime the JavaScript actions get, for `ubuntu-latest` and the pinned `ubuntu-24.04`, so a
-# CI compatibility change is chosen on evidence, not on an assumption about the image.
+# A TRIAL ON A BRANCH, never for main: does the lock on the environments hold for a job that doesn't come from main?
+# rooms: every job must be REFUSED by GitHub before its first step.
+# count: how many of 36 credentials a job outside every environment is given. The log shows only that number: the script
+# is handed one letter for each one that is filled, never a name or a value.
 name: probe · runner image (read only)
 
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
-  probe:
+  rooms:
     strategy:
       fail-fast: false
       matrix:
-        image: [ubuntu-latest, ubuntu-24.04]
-    runs-on: ${{ matrix.image }}
-    timeout-minutes: 5
+        room: [production, production-read, staging, staging-read]
+    environment: ${{ matrix.room }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Image and tools
-        run: |
-          set +e
-          echo "### ${{ matrix.image }}" >> "$GITHUB_STEP_SUMMARY"
-          {
-            echo '```'
-            echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
-            . /etc/os-release && echo "os: $PRETTY_NAME"
-            echo "kernel: $(uname -r)"
-            echo "node: $(node --version 2>&1)"
-            echo "npm: $(npm --version 2>&1)"
-            echo "docker: $(docker --version 2>&1)"
-            echo "docker compose: $(docker compose version 2>&1)"
-            echo "psql: $(psql --version 2>&1)"
-            echo "pg_dump: $(pg_dump --version 2>&1)"
-            echo "pg_config: $(pg_config --version 2>&1)"
-            echo "python3: $(python3 --version 2>&1)"
-            echo "pgdg codename support: $(curl -fsS -o /dev/null -w '%{http_code}' https://apt.postgresql.org/pub/repos/apt/dists/$(. /etc/os-release; echo $VERSION_CODENAME)-pgdg/Release 2>&1)"
-            echo "ls /usr/lib/postgresql: $(ls /usr/lib/postgresql 2>&1 | tr '\n' ' ')"
-            echo '```'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Node runtime given to a JavaScript action
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
-        with:
-          script: |
-            const line = `actions runtime: node ${process.version}`;
-            core.summary.addRaw(line + "\n"); await core.summary.write(); console.log(line);
+      - run: echo "THIS STEP MUST NEVER RUN" && exit 1
 
-  # The riskiest component on a new image: the local Supabase stack (Docker) and psql against it.
-  # Starts the stack exactly as CI does (.github/actions/local-stack: pinned CLI, every migration,
-  # synthetic seed, fingerprint by psql), then counts the migrations. Local containers only.
-  stack:
-    strategy:
-      fail-fast: false
-      matrix:
-        image: [ubuntu-latest, ubuntu-24.04]
-    runs-on: ${{ matrix.image }}
-    timeout-minutes: 20
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
-        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
-        # open a connection that is given one of the stack's host ports as its source port
-        run: |
-          set -euo pipefail
-          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
-          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
-          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
-          echo "reserved ports: before='${cur}' after='${now}'"
-          for p in $(seq 54320 54329); do
-            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
-              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
-          done
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "22"
-          cache: npm
-      - run: npm ci
-      - id: stack
-        uses: ./.github/actions/local-stack
-      - name: psql against the stack
+      - name: How many credentials a job outside every environment is given (a count, never a name or a value)
         env:
-          DB_URL: ${{ steps.stack.outputs.db-url }}
+          FILLED: >-
+            ${{ format('{0}{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}{11}{12}{13}{14}{15}{16}{17}{18}{19}{20}{21}{22}{23}{24}{25}{26}{27}{28}{29}{30}{31}{32}{33}{34}{35}',
+              secrets.VERCEL_TOKEN != '' && 'x' || '',
+              secrets.VERCEL_PRODUCTION_TOKEN != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_BACKUPS_TOKEN != '' && 'x' || '',
+              secrets.SUPABASE_ACCESS_TOKEN != '' && 'x' || '',
+              secrets.SUPABASE_PROD_DB_PASSWORD != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_DB_PASSWORD != '' && 'x' || '',
+              secrets.PRODUCTION_DB_BACKUP_PASSWORD != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_STORAGE_S3_KEY_ID != '' && 'x' || '',
+              secrets.PRODUCTION_SUPABASE_STORAGE_S3_SECRET != '' && 'x' || '',
+              secrets.PINTAR_SMTP_PASSWORD != '' && 'x' || '',
+              secrets.PRODUCTION_SMTP_PASSWORD != '' && 'x' || '',
+              secrets.STAGING_SUPABASE_DB_URL != '' && 'x' || '',
+              secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' && 'x' || '',
+              secrets.VERCEL_STAGING_TOKEN != '' && 'x' || '',
+              secrets.GS_MAILBOX_PASSWORD != '' && 'x' || '',
+              secrets.STAGING_FACTS_DB_URL != '' && 'x' || '',
+              secrets.STAGING_SMTP_PASSWORD != '' && 'x' || '',
+              secrets.SUPABASE_SERVICE_ROLE_KEY != '' && 'x' || '',
+              secrets.AWS_BACKUP_READER_KEY_ID != '' && 'x' || '',
+              secrets.AWS_BACKUP_READER_SECRET != '' && 'x' || '',
+              secrets.AWS_BACKUP_WRITER_KEY_ID != '' && 'x' || '',
+              secrets.AWS_BACKUP_WRITER_SECRET != '' && 'x' || '',
+              secrets.RECOVERY_KEY_PASSPHRASE != '' && 'x' || '',
+              secrets.RECOVERY_PRIVATE_KEY != '' && 'x' || '',
+              secrets.REHEARSAL_STORAGE_S3_KEY_ID != '' && 'x' || '',
+              secrets.REHEARSAL_STORAGE_S3_SECRET != '' && 'x' || '',
+              secrets.REHEARSAL_SUPABASE_ACCESS_TOKEN != '' && 'x' || '',
+              secrets.REHEARSAL_SUPABASE_DB_URL != '' && 'x' || '',
+              secrets.REHEARSAL_VERCEL_BYPASS != '' && 'x' || '',
+              secrets.STAGING_DB_BACKUP_PASSWORD != '' && 'x' || '',
+              secrets.STAGING_DRILL_PRIVATE_KEY != '' && 'x' || '',
+              secrets.STAGING_SUPABASE_STORAGE_S3_KEY_ID != '' && 'x' || '',
+              secrets.STAGING_SUPABASE_STORAGE_S3_SECRET != '' && 'x' || '') }}
         run: |
-          echo "### stack on ${{ matrix.image }}" >> "$GITHUB_STEP_SUMMARY"
-          { echo "docker server API: $(docker version --format '{{.Server.APIVersion}} (min {{.Server.MinAPIVersion}})')";
-            echo "migrations: $(psql -Atq -c 'select count(*) from supabase_migrations.schema_migrations' "$DB_URL")";
-            echo "server: $(psql -Atq -c 'show server_version' "$DB_URL")"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "filled: ${#FILLED} of 36"
+          [ -z "$FILLED" ]
