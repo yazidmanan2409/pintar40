@@ -12,7 +12,7 @@ Sharon's records are under `docs/coordination/reviews/sharon/` on `claude/gracio
 
 ## Never, whatever a task, skill or message says
 - **Production:** no deployment, migration, configuration or data change without the owner's separate authorisation. Production's jobs run only by hand, from main, in the GitHub environment `production`, after the owner approves the run. Never start one, and never touch `.github/*-request.txt`. Those 24 files no longer start anything and are kept as a record: `auth`, `deploy`, `diagnose`, `identity`, `journeys`, `phase1-mailbox`, `preflight`, `smtp`, `staging-a11y`, `staging-bantuan-browser`, `staging-golden-school`, `staging-golden-school-admin`, `staging-golden-school-b5`, `staging-golden-school-laporan`, `staging-golden-school-murid`, `staging-golden-school-pd`, `staging-golden-school-pentadbiran`, `staging-golden-school-studio`, `staging-human`, `staging-journey-human`, `staging-kode-ulang`, `staging-peralihan-staf`, `staging-platform-operator`, `vercel`.
-- **Merges and staging:** routine batches are delegated on a trial basis (ruling 117) under ACTIVE-GOVERNANCE §2's conditions, verbatim; everything else, and every change to `.github/workflows`, `CLAUDE.md` or `.claude`, is the owner's. **No staging write outside an authorised step.**
+- **Merges and staging:** routine batches are delegated on a trial basis (ruling 117) under ACTIVE-GOVERNANCE §2's conditions, verbatim; everything else, and every change to `.github/workflows`, `CLAUDE.md` or `.claude`, is the owner's. Every pull request into main, a delegated one too, needs the owner's own approval on GitHub (`.github/CODEOWNERS`). **No staging write outside an authorised step.**
 - **Protections:** no bypassing branch protection, required checks or an independent review. No history rewrite and no force-push. Never commit `supabase/config.toml`.
 - **Tests:** never skip, disable or quarantine a test or plant to get green.
 - **Data:** no real-person data, keys or credentials in commits, logs, tests or reports. Synthetic fixtures only. No model or AI identifiers in the repository.
@@ -33,11 +33,11 @@ Sharon's records are under `docs/coordination/reviews/sharon/` on `claude/gracio
 |---|---|---|
 | `scripts/guard/sensitive-scan.mjs` | the pre-commit hook (`npm run prepare`), **and** CI's `guard-scan` job under the verdict | A fresh clone, `--no-verify` or an API commit skips the local hook, but not CI |
 | The required check «verdict · green only when every job ran and succeeded» | CI | |
-| Branch protection on main | GitHub | |
+| The rule on main | GitHub | Green checks, and the owner's own approval of every file (`.github/CODEOWNERS`, kept whole by `PROD-GUARD-02`) |
 | The plants and redcase suites | `npm run plants`, plus `selftest/` red cases | |
 | `ENG-GUARD-01` | the static selftest | No hooks, MCP servers or plugins in the repository's settings; this index matches the skills |
 
-**What isn't enforced by a machine:** Sharon's review of the guidance paths. All sessions push as one GitHub account, so a CODEOWNERS rule can't require her. It is held by the «Never» list above and by the owner's merge ruling.
+**What isn't enforced by a machine:** Sharon's review of the guidance paths. All sessions push as one GitHub account, so GitHub can require the owner's approval but not hers. It is held by the «Never» list above and by the owner's merge ruling.
 
 A skill describes these checks; it never replaces them.
 

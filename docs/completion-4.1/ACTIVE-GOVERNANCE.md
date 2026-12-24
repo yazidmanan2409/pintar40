@@ -25,6 +25,7 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 - **Production:** any deployment, migration, configuration or data change (PR-22 open; readiness register).
 - **Spending:** paid services, subscriptions, provider activation (D-7: counsel clearance first).
 - **Scope:** adding to, removing from or reordering a release (4.1 → 4.5 → 5.0), or a new workstream.
+- **Approval of every pull request into main (4.1, stage 0):** GitHub asks for the owner's own approval of every file (`.github/CODEOWNERS` and the rule on main). It comes on top of everything below: a delegated merge needs it too. A pull request opened from the owner's own account can't get it, because nobody can approve their own; so every change is opened from the working account.
 - **Merges to main and the staging promotion they trigger:** **delegated on a trial basis** (ruling 117) for routine batches within their approved scope, under **all** of these conditions, with the owner informed of every completed merge and staging outcome:
   - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
   - if main moved since the freeze: update the branch with no rewrite, account for the diff by sha256 and tree equality against the verified head, and require ci and journeys green on the new head;

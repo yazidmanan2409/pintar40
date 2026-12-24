@@ -210,6 +210,19 @@ export function readTree(root: string): Tree {
   };
 }
 
+/** The places where GitHub looks for the file that says whose approval counts, in its own order: the first one it finds decides. */
+const OWNERS_FILE = [".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS"];
+/** Every file, and the owner alone. A second line could only take files away, because the last one that fits decides. */
+const EVERY_FILE = "* @yazidmanan2409";
+
+/** What is wrong with the files that say whose approval counts (by place; a place without a file isn't there). */
+export function approvalProblems(found: Record<string, string>): string[] {
+  const at = OWNERS_FILE.filter((p) => found[p] !== undefined);
+  if (at.length !== 1 || at[0] !== OWNERS_FILE[0]) return [`the owners' file stands in ${at.join(" and ") || "no place"}, not in ${OWNERS_FILE[0]} alone`];
+  const rules = found[at[0]].split(/\r?\n/).filter((l) => l.trim() !== "" && !l.startsWith("#"));
+  return rules.length === 1 && rules[0] === EVERY_FILE ? [] : [`${at[0]} says «${rules.join(" / ") || "nothing"}», not «${EVERY_FILE}» alone`];
+}
+
 export const prodGuardTests: SelfTest[] = [
   {
     id: "PROD-GUARD-01",
@@ -297,6 +310,28 @@ export const prodGuardTests: SelfTest[] = [
       return c.verdict(`${count} workflows, ${jobs.length} jobs: no push, pull request, timer or request file starts anything that can change production, no timer uses staging's own environment, and nothing that starts by itself calls another workflow file; every job with a credential runs from ` +
         `main in an environment, those for production in a protected one and by hand only; every credential stands only where it is written that it may; staging takes only a commit from main; nothing typed or set is pasted into a command beside one; outside code is fixed to exact versions; only CI's first job may stop or start another run; CLAUDE.md names all ${t.requests.length} request files; ` +
         `${plants.length + 2} planted breaches are each caught. Not seen from here: GitHub's own settings; a program fetched in a way other than npm, npx, pip, docker or a download run at once; a step's own «shell:» or «working-directory:»; what a script that a job runs does in turn`);
+    },
+  },
+  {
+    id: "PROD-GUARD-02",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const now = Object.fromEntries(OWNERS_FILE.filter((p) => existsSync(join(repoRoot, p))).map((p) => [p, readFileSync(join(repoRoot, p), "utf8")]));
+      const wrong = approvalProblems(now);
+      c.expect(wrong.length === 0, wrong.join("; "));
+      const file = now[OWNERS_FILE[0]] ?? "";
+      const plants: [string, Record<string, string>, RegExp][] = [
+        ["the file is gone", {}, /in no place/],
+        ["it moves to the root", { CODEOWNERS: file }, /in CODEOWNERS, not/],
+        ["a second file beside it", { ...now, "docs/CODEOWNERS": file }, /and docs\/CODEOWNERS/],
+        ["a later line gives the workflows to somebody else", { [OWNERS_FILE[0]]: `${file}/.github/workflows/ @somebody\n` }, /says .*@somebody/],
+        ["a later line leaves a folder without an owner", { [OWNERS_FILE[0]]: `${file}/docs/\n` }, /says .*\/docs\//],
+        ["only one folder needs the owner", { [OWNERS_FILE[0]]: file.replace("* @", "/src/ @") }, /says «\/src\/ @/],
+        ["another account beside the owner", { [OWNERS_FILE[0]]: file.replace(EVERY_FILE, `${EVERY_FILE} @somebody`) }, /says .*@somebody/],
+        ["the line is only a comment", { [OWNERS_FILE[0]]: file.replace(EVERY_FILE, `# ${EVERY_FILE}`) }, /says «nothing»/],
+      ];
+      for (const [why, then, want] of plants) c.expect(approvalProblems(then).some((x) => want.test(x)), `planted «${why}» is not caught: ${approvalProblems(then).join("; ") || "no problem found"}`);
+      return c.verdict(`every file needs the owner's approval, in one line of ${OWNERS_FILE[0]}; ${plants.length} planted breaches are each caught. Not seen from here: GitHub's rule on main, which makes the line count, and who may change that rule.`);
     },
   },
 ];

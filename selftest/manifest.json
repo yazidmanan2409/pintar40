@@ -2364,6 +2364,11 @@
       "proves": "4.1 stage 0: nothing reaches production by itself. Read from .github with a YAML reader, as GitHub does (a part that can't be read is a finding): no push, pull request, timer or request file starts a job that can change production; every job with a credential runs from main in a GitHub environment, those for production in a protected one and by hand only; every credential has a written list of environments and an unknown name is a finding, also in the env of a whole file; a job's condition is compared as a whole; only CI's first job may stop another run, and it runs its one command and sends one request, the cancelling of itself; a job that serves either side asks for production's credentials only behind the comparison that chooses production; no setting or input is pasted into a command of a job with a credential; outside code is fixed to exact versions; CLAUDE.md names every request file. Every rule has a planted breach. It cannot see GitHub's own settings (whether the environments exist and who approves)."
     },
     {
+      "id": "PROD-GUARD-02",
+      "runner": "static",
+      "proves": "4.1 stage 0: every file reaches main only with the owner's approval. .github/CODEOWNERS is the only file of its kind in the three places where GitHub looks, and holds exactly one line: every file, the owner alone. A second file, a later line that gives files to somebody else or to nobody, a narrower line, a second account and a missing file are each planted and caught. It cannot see GitHub's rule on main, which makes the line count, nor who may change that rule."
+    },
+    {
       "id": "BOB41-K01",
       "runner": "static",
       "proves": "BOB-41 (post-login review #6, D-061): pilihanTinjauan in the source file src/lib/kesehatan-soal.ts, executed at six states, offers exactly the reviewer's transitions that question_health_transitions (read from migration 20260912200213) allows: UNDER_REVIEW at SIGNAL_RAISED, ACKNOWLEDGED_OK or ACTION_TAKEN at UNDER_REVIEW, nothing elsewhere; src/app/studio/bank/page.tsx draws its form from those, lists every item at SIGNAL_RAISED or UNDER_REVIEW in the reviewer's schools whatever its age besides the latest 40, reads health for exactly the items shown, and uses the existing copy."

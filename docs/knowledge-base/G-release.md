@@ -6,9 +6,9 @@
 
 | | What moves it | Authority |
 |---|---|---|
-| **main** | A merged pull request. Routine batch merges are delegated only under every condition in ACTIVE-GOVERNANCE §2; everything else is the owner's | ACTIVE-GOVERNANCE §2; CLAUDE.md «Never» |
-| **staging** | `.github/workflows/staging.yml` runs on a push to main that changes `supabase/migrations/**`, `supabase/auth-identitas.json` or the workflow itself, or when run by hand. It applies main's migrations to staging. Staging holds synthetic data only | ACTIVE-GOVERNANCE §2 and §3 |
-| **production** | **Only the owner's separate authorisation, every time.** The production deploy workflows start from a change to the request files `.github/*-request.txt` on main, which nobody else touches (CLAUDE.md «Never»), or from a manual run | the readiness register; rulings; the owner |
+| **main** | A merged pull request with green checks **and the owner's own approval on GitHub**, for every file (`.github/CODEOWNERS`; 4.1, stage 0). Beyond that, routine batch merges are delegated only under every condition in ACTIVE-GOVERNANCE §2; everything else is the owner's | ACTIVE-GOVERNANCE §2; CLAUDE.md «Never» |
+| **staging** | `.github/workflows/staging.yml`, by hand only and only after the owner's yes, with an exact commit that is on main: first the database and the sign-in settings, then the website. A merge no longer changes staging (4.1, stage 0); for the website since 24 Dec 2026, when the owner removed Vercel's Git connection. Staging holds synthetic data only | ACTIVE-GOVERNANCE §2 and §3 |
+| **production** | **Only the owner's separate authorisation, every time.** The workflows that deploy or configure production start by hand only, from `main`, in the protected GitHub environment `production`, where the owner approves each run. The resting backup and recovery workflows stay at rest: nobody starts one without the owner's word. The request files `.github/*-request.txt` start nothing on `main` any more and are kept as a record; nobody touches them (CLAUDE.md «Never») | the readiness register; rulings; the owner |
 
 > **Entry conditions for the path below** ([B · Governance §2b](B-governance.md)): the **head commit of a pull request carries no «[skip ci]»**, because the required verdict comes only from a pull_request-event run; every verdict is pinned to «unit-rN @ sha» after a freshness check; S2 is accepted only with one full-suite result on the frozen tree (the preflight's own line counts).
 

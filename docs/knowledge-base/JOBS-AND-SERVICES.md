@@ -6,11 +6,11 @@
 
 | Workflow | Schedule (UTC) | What it does | **State on 1 Dec** |
 |---|---|---|---|
-| `backup-offsite.yml` | `0 20 * * *` (03:00 WIB) | The nightly independent backup of production and staging, to storage outside Supabase and Vercel; fails closed | Status is held in the restricted repository. |
+| `backup-offsite.yml` | none since 4.1's stage 0: by hand only | The independent backup of production and staging, to storage outside Supabase and Vercel; fails closed | Status is held in the restricted repository. |
 | `production-watch.yml` | `17 * * * *` (hourly) | Looks at production from outside, read-only | Status is held in the restricted repository. |
 | `restore-drill.yml` | `41 21 1 * *` (monthly) | The recovery drill on the newest backup bundle | Status is held in the restricted repository. |
 | `key-possession-check.yml` | `23 2 1 1,4,7,10 *` (quarterly) | A scheduled possession check | Status is held in the restricted repository. |
-| `environment-facts.yml` | `17 19 * * *` (daily) | Reads what each environment actually runs; read-only | **Running:** daily runs succeed |
+| `environment-facts.yml` | `17 19 * * *` (daily) | Reads what **staging** actually runs; read-only, with one login meant to read the versions of staging's migrations and nothing else; the check is red if it can do more. Production's half is `production-facts.yml`: by hand, with the owner's approval | **Running.** On 24 Dec 2026 it was red because the new token reaches staging only. From the merge of 24 Dec it is expected red until staging's first update by hand, because staging no longer follows main by itself |
 | `actions-spend.yml` | `41 1 * * *` (daily) | Measures the previous day's Actions consumption and waste by workflow; read-only. The estimate is resource consumption, not expenditure; 600 minutes is an advisory alert, never a failure (owner, 2 Dec). Red only for waste or a chargeable runner | **Running:** daily runs succeed |
 
 **Status of the scheduled jobs above is held in the restricted repository.** **Documenting that a job exists is never confirmation that it operates.**
