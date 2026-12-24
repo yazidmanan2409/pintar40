@@ -28,12 +28,6 @@ on:
       budget:
         description: "Advisory efficiency reference, estimated minutes a day (default: the repository variable, else 600); never a failure"
         default: ""
-  push:
-    branches:
-      - claude/awesome-rubin-bqxp6p
-    paths:
-      - .github/workflows/actions-spend.yml
-      - audit/ci/actions-spend.mjs
 
 permissions:
   actions: read
@@ -49,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           sparse-checkout: audit/ci
       - name: Count and judge

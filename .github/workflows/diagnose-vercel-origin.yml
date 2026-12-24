@@ -17,13 +17,6 @@
 name: diagnose · vercel origin
 
 on:
-  push:
-    branches:
-      # D-004: production changes only from main, where only the coordinator
-      # merges. Lane branches (Bob's, Daisy's) never reach production directly.
-      - main
-    paths:
-      - .github/diagnose-request.txt
   workflow_dispatch:
 
 permissions:
@@ -37,8 +30,15 @@ jobs:
     # D-004: runs only from main. Dispatching it from a lane branch does nothing.
     if: github.ref == 'refs/heads/main'
     name: what does that origin actually serve
+    environment: production
     runs-on: ubuntu-latest
     steps:
+      - name: The environment «production» holds this job's credentials (names only)
+        env:
+          VERCEL_PRODUCTION_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN != '' }}
+        run: |
+          kurang=""; for n in VERCEL_PRODUCTION_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set in the GitHub environment «production»:$kurang (the owner enters them there)"; exit 1; }
       - name: Unfollowed response, headers and body, per candidate
         run: |
           set -uo pipefail
@@ -64,7 +64,7 @@ jobs:
 
       - name: What Vercel says about the project and its deployments
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -uo pipefail
           echo "--- project ---"

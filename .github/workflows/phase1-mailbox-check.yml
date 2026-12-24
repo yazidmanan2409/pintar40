@@ -15,17 +15,12 @@
 # that was never sent and requires zero matches; only then does finding the
 # sent token count.
 #
-# Runs once per edit of .github/phase1-mailbox-request.txt on the
-# coordinator's branch.
+# Runs only when started by hand, from main.
 
 name: phase 1 · staging test mailbox check
 
 on:
-  push:
-    branches:
-      - claude/awesome-rubin-bqxp6p
-    paths:
-      - .github/phase1-mailbox-request.txt
+  workflow_dispatch:
 
 concurrency:
   group: phase1-mailbox-check
@@ -42,10 +37,18 @@ env:
 
 jobs:
   mailbox:
+    if: github.ref == 'refs/heads/main'
     name: login, send to a plus-address, read it back
+    environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD != '' }}
+        run: |
+          kurang=""; for n in GS_MAILBOX_PASSWORD; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
       - name: Check the mailbox end to end
         env:
           GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD }}
@@ -60,7 +63,7 @@ jobs:
           user = os.environ['GS_MAILBOX']
           pwd = os.environ.get('GS_MAILBOX_PASSWORD', '')
           if not pwd:
-              print('::error::the repository secret GS_MAILBOX_PASSWORD is missing or empty')
+              print('::error::GS_MAILBOX_PASSWORD is missing or empty in the GitHub environment «staging»')
               sys.exit(1)
           local, domain = user.split('@')
           token = 'p1check' + secrets.token_hex(6)

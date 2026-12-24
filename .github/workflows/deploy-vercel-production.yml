@@ -41,13 +41,6 @@
 name: deploy · vercel production
 
 on:
-  push:
-    branches:
-      # D-004: production changes only from main, where only the coordinator
-      # merges. Lane branches (Bob's, Daisy's) never reach production directly.
-      - main
-    paths:
-      - .github/vercel-request.txt
   workflow_dispatch:
 
 concurrency:
@@ -78,9 +71,17 @@ jobs:
     # D-004: runs only from main. Dispatching it from a lane branch does nothing.
     if: github.ref == 'refs/heads/main'
     name: deploy the frozen release and point Auth at it
+    environment: production
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: The environment «production» holds this job's credentials (names only)
+        env:
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN != '' }}
+          VERCEL_PRODUCTION_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN != '' }}
+        run: |
+          kurang=""; for n in PRODUCTION_SUPABASE_SETTINGS_TOKEN VERCEL_PRODUCTION_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set in the GitHub environment «production»:$kurang (the owner enters them there)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: 5b5b68d4c77700976904fdee5a2fb52e46f8221e
 
@@ -111,23 +112,23 @@ jobs:
           fi
           echo "ci succeeded on ${RELEASE_SHA}"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
 
       - name: Require the Vercel token
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           test -n "${VERCEL_TOKEN:-}" || {
-            echo "::error::repository secret VERCEL_TOKEN is not set"; exit 1; }
+            echo "::error::VERCEL_PRODUCTION_TOKEN is not set in the GitHub environment «production»"; exit 1; }
 
       - name: Install the Vercel CLI
-        run: npm i -g vercel@latest
+        run: npm i -g vercel@69.8.0
 
       - name: Create and link the Vercel project
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           vercel project add "$PRODUCTION_VERCEL_PROJECT_NAME" --token "$VERCEL_TOKEN" || true
@@ -142,7 +143,7 @@ jobs:
       # the build produce a routable Next.js application.
       - name: Declare the framework so the build is a Next.js build
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           curl -sS -X PATCH -H "Authorization: Bearer $VERCEL_TOKEN" \
@@ -164,7 +165,7 @@ jobs:
       # magic link.
       - name: Attach the production domain and require its DNS
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -uo pipefail
           echo "--- attach (idempotent) ---"
@@ -211,7 +212,7 @@ jobs:
       # access control and is Sauron's decision, not this workflow's. The
       # policy already exempts CUSTOM domains, so attaching one makes PINTAR
       # reachable without weakening anything -- which is the preferred route
-      # and needs no change here beyond PINTAR_APP_URL.
+      # and needs no change here.
       #
       # Either way the probes below are what decide whether the app is live,
       # and they cannot be satisfied by a login page.
@@ -225,10 +226,15 @@ jobs:
       # a branch-scoped domain is never eligible.
       - name: Decide the production origin
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
+          # read as data, never pasted into the command: who may write repository variables must not run commands here
+          APP_URL_VAR: ${{ vars.PINTAR_APP_URL }}
         run: |
           set -euo pipefail
-          ORIGIN="${{ vars.PINTAR_APP_URL }}"
+          ORIGIN="${APP_URL_VAR%/}"
+          if [ -n "$ORIGIN" ] && [ "$ORIGIN" != "https://${CUSTOM_DOMAIN}" ]; then
+            echo "::error::the repository variable PINTAR_APP_URL is not https://${CUSTOM_DOMAIN}; nothing is built. Remove it, or correct it"; exit 1
+          fi
           # The attached custom domain is the production origin by ruling. The
           # Vercel-assigned names are not candidates: they sit behind
           # Deployment Protection and cannot serve a school.
@@ -268,16 +274,16 @@ jobs:
       # for a ruling rather than switching formats silently.
       - name: Take the service-role key from Supabase and prove it works
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
-          test -n "${PRODUCTION_SUPABASE_ACCESS_TOKEN:-}" || { echo "::error::PRODUCTION_SUPABASE_ACCESS_TOKEN is not set; the service-role key cannot be taken from its source"; exit 1; }
+          test -n "${PRODUCTION_SUPABASE_SETTINGS_TOKEN:-}" || { echo "::error::PRODUCTION_SUPABASE_SETTINGS_TOKEN is not set; the service-role key cannot be taken from its source"; exit 1; }
           umask 077
           KEYFILE="$RUNNER_TEMP/service-role-key"
           python3 - "$KEYFILE" <<'PY'
           import json, os, sys, urllib.request, urllib.error
           out = sys.argv[1]; ref = os.environ['PRODUCTION_SUPABASE_PROJECT_REF']; base = os.environ['SUPABASE_URL']
-          tok = os.environ['PRODUCTION_SUPABASE_ACCESS_TOKEN']
+          tok = os.environ['PRODUCTION_SUPABASE_SETTINGS_TOKEN']
           req = urllib.request.Request(f"https://api.supabase.com/v1/projects/{ref}/api-keys?reveal=true",
                                        headers={'Authorization': f'Bearer {tok}', 'User-Agent': 'pintar-deploy'})
           try:
@@ -309,7 +315,7 @@ jobs:
       # variable is written.
       - name: Decide the durable secrets (keep, mint only into an empty production, or refuse)
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           # The guard and the record come from the commit this workflow runs
@@ -323,7 +329,7 @@ jobs:
 
       - name: Set the production environment
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           # WRITTEN THROUGH THE API, NOT THE CLI. `vercel env add` reported
@@ -421,7 +427,7 @@ jobs:
       # before a build is spent on it.
       - name: Assert the production environment is complete
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           curl -sS -H "Authorization: Bearer $VERCEL_TOKEN" \
@@ -447,7 +453,7 @@ jobs:
 
       - name: Build and deploy to production
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
@@ -468,7 +474,7 @@ jobs:
       # through it. Nothing is accepted because it looked plausible.
       - name: Resolve the origin the deployment actually serves
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           HOST="${DEPLOYMENT_URL#https://}"
@@ -519,7 +525,7 @@ jobs:
       # this value; a stale one sends people somewhere that does not exist.
       - name: Rebuild if the baked origin is not the serving one
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -euo pipefail
           if [ "$SERVING_ORIGIN" = "$APP_ORIGIN" ]; then
@@ -629,12 +635,12 @@ jobs:
       # READS the live configuration and fails if the boundary is not intact.
       - name: Supabase Auth still holds the canonical boundary (read only)
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
-          test -n "${PRODUCTION_SUPABASE_ACCESS_TOKEN:-}" || { echo "::error::PRODUCTION_SUPABASE_ACCESS_TOKEN is not set; the Auth boundary cannot be read"; exit 1; }
+          test -n "${PRODUCTION_SUPABASE_SETTINGS_TOKEN:-}" || { echo "::error::PRODUCTION_SUPABASE_SETTINGS_TOKEN is not set; the Auth boundary cannot be read"; exit 1; }
           CODE=$(curl -sS -o /tmp/auth.json -w '%{http_code}' \
-            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth")
           test "$CODE" = "200" || { echo "::error::Auth read failed (HTTP $CODE)"; exit 1; }
           python3 - "$APP_ORIGIN" <<'PY'

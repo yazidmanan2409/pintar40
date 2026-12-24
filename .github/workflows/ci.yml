@@ -91,10 +91,10 @@ jobs:
       proven: ${{ steps.r.outputs.proven }}
       proven_by: ${{ steps.r.outputs.proven_by }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - id: r
@@ -110,8 +110,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -150,8 +150,8 @@ jobs:
             tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
               || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
           done
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -186,10 +186,10 @@ jobs:
             tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
               || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
           done
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -310,8 +310,8 @@ jobs:
             tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
               || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
           done
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -2126,10 +2126,10 @@ jobs:
       # fetch-depth 0 because assertions 4 and 5 compare this commit's manifest
       # against the previous one; a shallow clone silently skips them, which is
       # the failure mode this whole job exists to end.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Every frozen baseline document matches BASELINE-MANIFEST.json
@@ -2143,8 +2143,8 @@ jobs:
       # The pre-commit hook runs this on a contributor's machine only; a fresh
       # clone, --no-verify or an API commit skips it. This job makes the same
       # scan part of the verdict (Sharon, ENG-SKILLS-REVIEW E1).
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: sensitive-scan over the whole tree
@@ -2169,8 +2169,8 @@ jobs:
             tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
               || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
           done
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -2222,7 +2222,7 @@ jobs:
         run: npm run selftest
       - name: "The run's times (CI-T2, one JSON line per test and per section)"
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: selftest-timing
           path: ${{ runner.temp }}/selftest-timing.jsonl

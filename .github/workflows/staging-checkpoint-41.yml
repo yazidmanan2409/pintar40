@@ -54,9 +54,18 @@ jobs:
   checkpoint:
     name: the checkpoint's acting steps, in the page's order
     if: github.ref == 'refs/heads/main'
+    environment: staging
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD != '' }}
+          STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' }}
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+        run: |
+          kurang=""; for n in GS_MAILBOX_PASSWORD STAGING_SUPABASE_ACCESS_TOKEN STAGING_SUPABASE_DB_URL; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
       - name: The dispatch's own answers
         env:
           CONFIRM: ${{ inputs.confirm }}
@@ -64,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           [ "$CONFIRM" = "the merge is done and staging.yml has finished" ] || { echo "::error::confirm must read exactly: the merge is done and staging.yml has finished"; exit 1; }
-          printf '%s' "$SLUG" | grep -Eq '^[a-z0-9][a-z0-9-]*$' || { echo "::error::slug is not a slug"; exit 1; }
+          [[ "$SLUG" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::slug is not a slug"; exit 1; }
       - name: Not while staging.yml runs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,8 +87,8 @@ jobs:
           done
           if [ "$n" != "0" ]; then echo "::error::staging.yml is running ($n run(s) not finished): the checkpoint does not start until it has finished"; exit 1; fi
           echo "staging.yml is not running"
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: Playwright (the audit harness's version)
@@ -118,7 +127,7 @@ jobs:
           GS_KELAS: ${{ inputs.kelas }}
           OUT_DIR: ${{ github.workspace }}/out
         run: node checkpoint-41.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ always() }}
         with:
           name: staging-checkpoint-41

@@ -121,7 +121,7 @@ export function periksaWaktu(runTs: string, ci: string): string[] {
   if (!/\n    out\.push\(\{ id: test\.id, runner, status: v\.ok \? "PASS" : "FAIL", detail: v\.detail \}\);\n/.test(runTs)) salah.push("the result each test adds is no longer exactly what it was");
   const job = ci.slice(ci.indexOf("  selftest:"), ci.indexOf("  verdict:"));
   if (!/SELFTEST_TIMING_FILE: \$\{\{ runner\.temp \}\}\/selftest-timing\.jsonl/.test(job)) salah.push("the CI selftest job does not set the timing file");
-  const up = /- name: "The run's times[^\n]*\n\s+if: always\(\)\n\s+uses: actions\/upload-artifact@v4\n\s+with:\n\s+name: selftest-timing\n\s+path: \$\{\{ runner\.temp \}\}\/selftest-timing\.jsonl\n/.exec(job);
+  const up = /- name: "The run's times[^\n]*\n\s+if: always\(\)\n\s+uses: actions\/upload-artifact@[0-9a-f]{40} # v4[^\n]*\n\s+with:\n\s+name: selftest-timing\n\s+path: \$\{\{ runner\.temp \}\}\/selftest-timing\.jsonl\n/.exec(job);
   if (!up) salah.push("the CI selftest job does not upload the timing file alone, whatever the result");
   return salah;
 }
@@ -207,7 +207,7 @@ export const ciT2Tests: SelfTest[] = [
       const sasaran = daftar.find((j) => j.berkas === "ci.yml" && j.nama === "selftest")!;
       const ganti = (fn: (j: Pekerjaan) => Pekerjaan) => daftar.map((j) => (j === sasaran ? fn(j) : j));
       const rusakJob: Array<[string, Pekerjaan[]]> = [
-        ["the reservation is not the first step", ganti((j) => ({ ...j, teks: j.teks.replace(/(    steps:\n)((?:.*\n)*?)(      - uses: actions\/checkout@v4\n)/, "$1$3$2") }))],
+        ["the reservation is not the first step", ganti((j) => ({ ...j, teks: j.teks.replace(/(    steps:\n)((?:.*\n)*?)(      - uses: actions\/checkout@[0-9a-f]{40}[^\n]*\n)/, "$1$3$2") }))],
         ["a job's lines differ from the script", ganti((j) => ({ ...j, teks: j.teks.replace("54320-54329", "54320-54328") }))],
         ["the replacing form is back in a job", ganti((j) => ({ ...j, teks: j.teks + "\n          sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329\n" }))],
         ["a stack job without the step", ganti((j) => ({ ...j, teks: j.teks.replace(/      - name: Reserve the stack's host ports first[\s\S]*?\n          done\n/, "") }))],
@@ -235,7 +235,7 @@ export const ciT2Tests: SelfTest[] = [
         ["the section total is missing", 'catat(WAKTU, { kind: "section", name: "total"', 'catat(WAKTU, { kind: "section", name: "totalx"', "run"],
         ["the result a test adds changes", '\n    out.push({ id: test.id, runner, status: v.ok ? "PASS" : "FAIL", detail: v.detail });\n', '\n    out.push({ id: test.id, runner, status: "PASS", detail: v.detail });\n', "run"],
         ["the CI job does not set the file", "SELFTEST_TIMING_FILE: ${{ runner.temp }}/selftest-timing.jsonl", "SELFTEST_X: 1", "ci"],
-        ["the upload only on success", "        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: selftest-timing", "        uses: actions/upload-artifact@v4\n        with:\n          name: selftest-timing", "ci"],
+        ["the upload only on success", "        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2\n        with:\n          name: selftest-timing", "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2\n        with:\n          name: selftest-timing", "ci"],
         ["the upload takes more than the file", "path: ${{ runner.temp }}/selftest-timing.jsonl\n          if-no-files-found", "path: ${{ runner.temp }}\n          if-no-files-found", "ci"],
       ];
       for (const [kata, dari, ke, mana] of tanam) {

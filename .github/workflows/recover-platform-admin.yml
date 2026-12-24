@@ -45,21 +45,30 @@ env:
 
 jobs:
   gs00:
+    if: github.ref == 'refs/heads/main'
     # GS-00 (CR-60): staging runs main's code and main's migrations, read by machine inside this run; red stops the walk
     name: GS-00 · staging runs main's commit and migrations
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/environment-facts.yml
-    with:
-      scope: staging
     secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
+      STAGING_FACTS_DB_URL: ${{ secrets.STAGING_FACTS_DB_URL }}
 
   recover:
+    if: github.ref == 'refs/heads/main'
     name: the platform admin's recovery, on staging
     needs: [gs00]
+    environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+        run: |
+          kurang=""; for n in STAGING_SUPABASE_DB_URL; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
       - name: Staging's database, checked (never printed)
         env:
           STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}

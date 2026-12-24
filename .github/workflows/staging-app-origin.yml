@@ -57,12 +57,19 @@ jobs:
   origin:
     name: app origin, rebuild, and the front door
     if: github.ref == 'refs/heads/main'
+    environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          VERCEL_STAGING_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN != '' }}
+        run: |
+          kurang=""; for n in VERCEL_STAGING_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
       - name: Set the origin, rebuild, verify
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
           REBUILD: ${{ inputs.rebuild }}
           REDIRECT_PREVIOUS: ${{ inputs.redirect_previous }}
         run: |

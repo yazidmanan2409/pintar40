@@ -1,7 +1,6 @@
 # STAGING ONLY. Batch 1 closeout (owner, 2 Nov): the Batch 0 accessibility harness (audit/a11y.mjs) on the running
 # staging application, over every working context of the Golden School's staff and the public pages. Runs
-# audit/staging/a11y-staging.mjs once per edit of .github/staging-a11y-request.txt on the coordinator's branch; the
-# request's last line names a school whose admin walk has run ("slug: <slug>"). It records, as the baseline does; it
+# audit/staging/a11y-staging.mjs only when started by hand, from main; the input `slug` names a school whose admin walk has run. It records, as the baseline does; it
 # fails only when the harness could not do its work.
 #
 # NEVER: production (staging's ref and database URL are checked first; production's keys are never read); any write to
@@ -10,11 +9,12 @@
 name: staging · accessibility on the Golden School staff screens and the public pages (Batch 0 harness)
 
 on:
-  push:
-    branches:
-      - claude/awesome-rubin-bqxp6p
-    paths:
-      - .github/staging-a11y-request.txt
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "The school's slug"
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -30,32 +30,44 @@ env:
 
 jobs:
   gs00:
+    if: github.ref == 'refs/heads/main'
     # GS-00 (CR-60): staging runs main's code and main's migrations, read by machine inside this run; red stops the walk
     name: GS-00 · staging runs main's commit and migrations
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/environment-facts.yml
-    with:
-      scope: staging
     secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
+      STAGING_FACTS_DB_URL: ${{ secrets.STAGING_FACTS_DB_URL }}
 
   a11y:
+    if: github.ref == 'refs/heads/main'
     name: the Batch 0 accessibility harness on staging (recorded, not judged)
     needs: [gs00]
     # Batch 0 (B0-A): Playwright 1.55 has no browser build for ubuntu-latest = Ubuntu 26.04
     # («Playwright does not support chromium on ubuntu26.04-x64», run 41377378758); pinned to 24.04.
+    environment: staging
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD != '' }}
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+        run: |
+          kurang=""; for n in GS_MAILBOX_PASSWORD STAGING_SUPABASE_DB_URL; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-      - name: The school named by the request
+      - name: The school named by hand
+        env:
+          SLUG: ${{ inputs.slug }}
         run: |
           set -euo pipefail
-          slug=$(tail -n 1 .github/staging-a11y-request.txt | sed -n 's/^slug: *\([a-z0-9][a-z0-9-]*\) *$/\1/p')
-          [ -n "$slug" ] || { echo "::error::the request's last line is not 'slug: <slug>'"; exit 1; }
+          slug="$SLUG"
+          [[ "$slug" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::the slug is not lower-case letters, digits and hyphens"; exit 1; }
           echo "GS_SLUG=$slug" >> "$GITHUB_ENV"
           echo "school: $slug"
       - name: Playwright and axe-core (the audit harness's versions)
@@ -82,7 +94,7 @@ jobs:
           # read by ../perf/lib.mjs at import (its server-made session is never used here, and no key is given)
           SUPABASE_URL: https://${{ env.STAGING_SUPABASE_PROJECT_REF }}.supabase.co
         run: node a11y-staging.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ always() }}
         with:
           name: staging-a11y

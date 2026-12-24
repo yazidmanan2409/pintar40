@@ -1,0 +1,51 @@
+# What production's website runs: READ ONLY, BY HAND, WITH THE OWNER'S APPROVAL.
+#
+# The half of the old nightly check that needed a Vercel token for production.
+# Vercel has no token that only reads, so this job never runs by timer: it is
+# started by hand on main and waits for the owner in the environment
+# `production` (owner, 23 Dec: accepted in place of the nightly check).
+#
+# It asks Vercel, by GET, which deployment the public domain points at and which
+# commit that was built from. An older release than main is reported, not red: a
+# production release is a deliberate step (D-004). A fact that can't be read is
+# red. Production's database is not read. It writes nothing anywhere.
+
+name: facts · production (read only, by hand)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-facts
+  cancel-in-progress: false
+
+env:
+  PRODUCTION_DOMAIN: app.pintarselalu.com
+
+jobs:
+  facts:
+    if: github.ref == 'refs/heads/main'
+    name: production's app commit
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The environment «production» holds this job's credential (name only)
+        env:
+          VERCEL_PRODUCTION_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN != '' }}
+        run: |
+          [ "$VERCEL_PRODUCTION_TOKEN" = true ] || { echo "::error::not set in the GitHub environment «production»: VERCEL_PRODUCTION_TOKEN (the owner enters it there)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: Read and compare
+        env:
+          SIDE: production
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin main
+          python3 scripts/release/environment-facts.py

@@ -29,9 +29,17 @@ env:
 
 jobs:
   auth-staging:
+    if: github.ref == 'refs/heads/main'
+    environment: staging
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' }}
+        run: |
+          kurang=""; for n in STAGING_SUPABASE_ACCESS_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Staging Gate 3 settings against supabase/auth-identitas.json (BOB-26)
         env:
           REF: ${{ env.STAGING_SUPABASE_PROJECT_REF }}
@@ -72,13 +80,20 @@ jobs:
 
   auth-production:
     if: github.ref == 'refs/heads/main'
+    environment: production
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: The environment «production» holds this job's credentials (names only)
+        env:
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN != '' }}
+        run: |
+          kurang=""; for n in PRODUCTION_SUPABASE_SETTINGS_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set in the GitHub environment «production»:$kurang (the owner enters them there)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Production Gate 3 settings against supabase/auth-identitas.json (BOB-26)
         env:
           REF: ${{ env.PRODUCTION_SUPABASE_PROJECT_REF }}
-          TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
           curl -sS -f -H "Authorization: Bearer $TOKEN" "https://api.supabase.com/v1/projects/$REF/config/auth" > /tmp/auth.json
@@ -91,7 +106,7 @@ jobs:
       - name: Production Auth settings (allow-listed, non-secret)
         env:
           REF: ${{ env.PRODUCTION_SUPABASE_PROJECT_REF }}
-          TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
