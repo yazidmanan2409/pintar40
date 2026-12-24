@@ -5,11 +5,6 @@
 name: check · front door assets (read only)
 
 on:
-  push:
-    branches:
-      - claude/awesome-rubin-bqxp6p
-    paths:
-      - .github/workflows/check-front-door.yml
   workflow_dispatch:
 
 permissions:

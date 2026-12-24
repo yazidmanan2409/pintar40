@@ -4,8 +4,7 @@
 # email account, that person's address corrected before activation and their activation, a transfer found by name,
 # requested, accepted and executed by another Golden School, what waits, stuck sends, the paged schools and a profile
 # photo (audit/staging/golden-school-pentadbiran.mjs).
-# Runs once per edit of .github/staging-golden-school-pentadbiran-request.txt on the coordinator's branch; the request's
-# last line names the school ("slug: <slug>") and a line "other: <slug>" names the receiving Golden School.
+# Runs only when started by hand, from main; the input `slug` names the school and the input `other` names the receiving Golden School.
 #
 # NEVER: production (staging's ref and database URL are checked first; production's keys are never read); any direct
 # write to the database (it is read in read-only transactions); a service-role key or a server-made session; Dr Gladys's
@@ -14,11 +13,20 @@
 name: staging · Golden School, the Batch 4 administration journey (D-153)
 
 on:
-  push:
-    branches:
-      - claude/awesome-rubin-bqxp6p
-    paths:
-      - .github/staging-golden-school-pentadbiran-request.txt
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "The school's slug"
+        type: string
+        required: true
+      other:
+        description: "Another school's slug (empty: none)"
+        type: string
+        default: ""
+      lanjut:
+        description: "Only continue this already accepted transfer: its id (empty: the whole walk)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -34,37 +42,52 @@ env:
 
 jobs:
   gs00:
+    if: github.ref == 'refs/heads/main'
     name: GS-00 · staging runs main's commit and migrations
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/environment-facts.yml
-    with:
-      scope: staging
     secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
+      STAGING_FACTS_DB_URL: ${{ secrets.STAGING_FACTS_DB_URL }}
 
   pentadbiran:
+    if: github.ref == 'refs/heads/main'
     name: the Batch 4 administration by the screens, each act's audit row read back
     needs: [gs00]
+    environment: staging
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD != '' }}
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+        run: |
+          kurang=""; for n in GS_MAILBOX_PASSWORD STAGING_SUPABASE_DB_URL; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-      - name: The school named by the request
+      - name: The school named by hand
+        env:
+          SLUG: ${{ inputs.slug }}
+          OTHER: ${{ inputs.other }}
+          LANJUT: ${{ inputs.lanjut }}
         run: |
           set -euo pipefail
-          f=.github/staging-golden-school-pentadbiran-request.txt
-          slug=$(tail -n 1 "$f" | sed -n 's/^slug: *\([a-z0-9][a-z0-9-]*\) *$/\1/p')
-          [ -n "$slug" ] || { echo "::error::the request's last line is not 'slug: <slug>'"; exit 1; }
+          slug="$SLUG"
+          [[ "$slug" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::the slug is not lower-case letters, digits and hyphens"; exit 1; }
           case "$slug" in sekolah-uji-*) ;; *) echo "::error::the school is not a Golden School test school"; exit 1;; esac
-          other=$(sed -n 's/^other: *\([a-z0-9][a-z0-9-]*\) *$/\1/p' "$f" | tail -n 1)
+          other="$OTHER"
+          [[ -z "$other" || "$other" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::the other slug is not lower-case letters, digits and hyphens"; exit 1; }
           echo "GS_SLUG=$slug" >> "$GITHUB_ENV"
           echo "GS_OTHER_SLUG=$other" >> "$GITHUB_ENV"
-          # owner, 7 Nov («DIMAS TRANSFER»): a line "lanjut: <transfer id>" runs only golden-school-pindah-lanjut.mjs, the
+          # owner, 7 Nov («DIMAS TRANSFER»): the input `lanjut` (a transfer's id) runs only golden-school-pindah-lanjut.mjs, the
           # receiving school's «Laksanakan» on that already accepted transfer and the read-back, never the whole walk
-          lanjut=$(tail -n 3 "$f" | sed -n 's/^lanjut: *\([0-9a-f-]\{36\}\) *$/\1/p' | tail -n 1)
+          lanjut="$LANJUT"
+          [[ -z "$lanjut" || "$lanjut" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::the transfer id is not an id"; exit 1; }
           echo "GS_LANJUT_PINDAH=$lanjut" >> "$GITHUB_ENV"
           echo "school: $slug; another school: ${other:-none}; continue transfer: ${lanjut:-none}"
       - name: Playwright (the audit harness's version)
@@ -91,7 +114,7 @@ jobs:
           SUPABASE_URL: https://${{ env.STAGING_SUPABASE_PROJECT_REF }}.supabase.co
         run: |
           if [ -n "${GS_LANJUT_PINDAH:-}" ]; then node golden-school-pindah-lanjut.mjs; else node golden-school-pentadbiran.mjs; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ always() }}
         with:
           name: staging-golden-school-pentadbiran

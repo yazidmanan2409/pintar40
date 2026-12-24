@@ -26,24 +26,36 @@
 #   must name staging's project (checked before anything connects); the
 #   Supabase token is scoped to pintar-staging alone, and the run stops if
 #   production's project answers it. No production database password,
-#   service key, pepper or certificate key is read. The one shared credential
-#   is the mail account's password: the sender is the same mailbox (D-036,
-#   confirmed to Yazid on 24 Sep; a separate mailbox is D-039 decision 2).
+#   service key, pepper or certificate key is read. This workflow
+#   shares no credential: its mail goes through staging's own mailbox. The
+#   website's own mail settings in Vercel may still name the shared one until
+#   the owner has changed them.
 #
 # WHEN IT RUNS
-#   On pushes to main that add a migration (staging follows main), and by hand.
-name: staging · database and sign-in
+#   By hand only, from main, in the GitHub environment `staging`. Until 4.1's
+#   stage 0 every push to main that added a migration started it, so a merge was
+#   also a staging change. It no longer is.
+#
+# UPDATING STAGING BY HAND, after a merge the owner wants on staging
+#   1. This workflow, started by hand on main with the exact commit: first the
+#      database and sign-in settings, then the website, both from that commit.
+#      Only a commit that is on main is taken. The last step reads staging
+#      itself: GREEN says that staging runs main's code and main's migrations.
+#
+#   EACH RUN NEEDS THE OWNER'S YES: the environment `staging` has the owner as
+#   its reviewer, and GitHub waits before each of the two jobs. Nothing with a
+#   timer may use that environment; the nightly check has its own, `staging-read`.
+name: staging · database, sign-in and website
+# the nightly check reads from this name which commit staging was given
+run-name: staging · ${{ inputs.commit }}
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "supabase/migrations/**"
-      - "supabase/auth-identitas.json"
-      - ".github/workflows/staging.yml"
   workflow_dispatch:
     inputs:
+      commit:
+        description: "The exact commit on main that staging should run (40 signs)"
+        type: string
+        required: true
       initialise:
         description: "Also set staging's environment and create SD and SMA (only after Gladys is bootstrapped on staging)"
         type: boolean
@@ -65,27 +77,41 @@ env:
   STAGING_PREVIOUS_ORIGIN: https://pintar40-staging.vercel.app
   SMTP_HOST: pintarselalu.com
   SMTP_PORT: "465"
-  SMTP_SENDER: noreply@pintarselalu.com
+  # staging's own mailbox, never production's: the secret STAGING_SMTP_PASSWORD must open this one
+  SMTP_SENDER: uji@pintarselalu.com
   SMTP_SENDER_NAME: PINTAR Staging
 
 jobs:
   staging:
     if: github.ref == 'refs/heads/main'
     name: migrations, sign-in boundary, and (on request) initialisation
+    environment: staging
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: The commit is on main
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::give the full commit: 40 signs, 0 to 9 and a to f"; exit 1; }
+          git fetch --quiet origin main
+          git merge-base --is-ancestor "$COMMIT" origin/main || { echo "::error::$COMMIT is not on main"; exit 1; }
+          git checkout --quiet --detach "$COMMIT"
+          echo "commit $COMMIT, $(ls supabase/migrations/*.sql | wc -l) migrations"
 
       - name: Credentials present, and the database is staging's
         env:
           STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
           STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          STAGING_SMTP_PASSWORD: ${{ secrets.STAGING_SMTP_PASSWORD }}
         run: |
           set -euo pipefail
           miss=0
-          for n in STAGING_SUPABASE_DB_URL STAGING_SUPABASE_ACCESS_TOKEN PINTAR_SMTP_PASSWORD; do
-            if [ -n "${!n:-}" ]; then echo "$n: present"; else echo "::error::$n is not set"; miss=1; fi
+          for n in STAGING_SUPABASE_DB_URL STAGING_SUPABASE_ACCESS_TOKEN STAGING_SMTP_PASSWORD; do
+            if [ -n "${!n:-}" ]; then echo "$n: present"; else echo "::error::$n is not set for staging (the owner enters it in GitHub)"; miss=1; fi
           done
           [ "$miss" = 0 ] || exit 1
           # the URL must name staging's project, and must never name production's
@@ -103,9 +129,30 @@ jobs:
           if [ "$code" = 200 ]; then echo "::error::STAGING_SUPABASE_ACCESS_TOKEN can reach production; refusing to continue"; exit 1; fi
           echo "production refuses this token: HTTP $code"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"   # W9.18: the production apply job runs the same (Node 20 is past end of life)
+
+      - name: The mailbox opens (login only, no email sent), before anything is changed
+        env:
+          PINTAR_SMTP_PASSWORD: ${{ secrets.STAGING_SMTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # Never overwrite blindly (Phase 2, D-087): the secret must open the
+          # mailbox before it is written. A stale secret once replaced staging's
+          # working password and broke its sign-in email; now it turns this run
+          # red and leaves staging's current setting untouched.
+          python3 - <<'PY'
+          import os, smtplib, ssl, sys
+          try:
+              with smtplib.SMTP_SSL(os.environ['SMTP_HOST'], int(os.environ['SMTP_PORT']), context=ssl.create_default_context(), timeout=30) as s:
+                  s.login(os.environ['SMTP_SENDER'], os.environ['PINTAR_SMTP_PASSWORD'])
+                  s.quit()
+          except smtplib.SMTPAuthenticationError as e:
+              print('::error::STAGING_SMTP_PASSWORD does not open %s (%s). Nothing was changed on staging. Update the GitHub secret to the mailbox\'s current password.' % (os.environ['SMTP_SENDER'], e.smtp_code))
+              sys.exit(1)
+          print('the secret opens %s (login only, no email sent)' % os.environ['SMTP_SENDER'])
+          PY
 
       - name: Install the pinned Supabase CLI
         run: npm i -g supabase@2.117.0
@@ -191,24 +238,10 @@ jobs:
       - name: Email — write (sender "PINTAR Staging")
         env:
           STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PINTAR_SMTP_PASSWORD: ${{ secrets.STAGING_SMTP_PASSWORD }}
         run: |
           set -euo pipefail
-          # Never overwrite blindly (Phase 2, D-087): the secret must open the
-          # mailbox before it is written. A stale secret once replaced staging's
-          # working password and broke its sign-in email; now it turns this run
-          # red and leaves staging's current setting untouched.
-          python3 - <<'PY'
-          import os, smtplib, ssl, sys
-          try:
-              with smtplib.SMTP_SSL(os.environ['SMTP_HOST'], int(os.environ['SMTP_PORT']), context=ssl.create_default_context(), timeout=30) as s:
-                  s.login(os.environ['SMTP_SENDER'], os.environ['PINTAR_SMTP_PASSWORD'])
-                  s.quit()
-          except smtplib.SMTPAuthenticationError as e:
-              print('::error::PINTAR_SMTP_PASSWORD does not open %s (%s). Staging\'s email setting was NOT changed. Update the GitHub secret to the mailbox\'s current password.' % (os.environ['SMTP_SENDER'], e.smtp_code))
-              sys.exit(1)
-          print('the secret opens %s (login only, no email sent)' % os.environ['SMTP_SENDER'])
-          PY
+          # the step «The mailbox opens» has shown that this password is the mailbox's own
           python3 - <<'PY' > /tmp/body.json
           import json, os
           print(json.dumps({
@@ -388,3 +421,88 @@ jobs:
           if bad: print('::error::' + '; '.join(bad)); sys.exit(1)
           print('VERIFIED: sign-in page, sign-up refused, the recorded admin (and at most the staging operator), sign-in link lands on ' + o + '/auth/callback, and the previous address is refused')
           PY
+
+  website:
+    if: github.ref == 'refs/heads/main'
+    name: the website, from the same commit
+    needs: staging
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROJECT: pintar40-staging
+    steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+          VERCEL_STAGING_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN != '' }}
+        run: |
+          kurang=""; for n in STAGING_SUPABASE_DB_URL VERCEL_STAGING_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: The commit is on main
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::give the full commit: 40 signs, 0 to 9 and a to f"; exit 1; }
+          git fetch --quiet origin main
+          git merge-base --is-ancestor "$COMMIT" origin/main || { echo "::error::$COMMIT is not on main"; exit 1; }
+          git checkout --quiet --detach "$COMMIT"
+          echo "commit $COMMIT, $(ls supabase/migrations/*.sql | wc -l) migrations"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install the Vercel CLI, one exact version
+        run: npm i -g vercel@69.8.0
+      - name: Deploy to staging's project, with the commit written on the deployment
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          vercel link --yes --project "$PROJECT" --token "$VERCEL_TOKEN" > /dev/null
+          # «--prod» is the live site of STAGING's project; production's project is another one and is never named here.
+          # Built by Vercel with staging's own settings, as its Git connection did
+          URL=$(vercel deploy --prod --yes --token "$VERCEL_TOKEN" --meta "githubCommitSha=$COMMIT" --build-env "PINTAR_BUILD_SHA=$COMMIT" --env "PINTAR_BUILD_SHA=$COMMIT")
+          echo "deployment: $URL"
+          echo "HOST=${URL#https://}" >> "$GITHUB_ENV"
+      - name: Read it back - staging's project, this commit, staging's address
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request
+          domain = os.environ['STAGING_ORIGIN'].split('//', 1)[1]
+          def dep():
+              r = urllib.request.Request('https://api.vercel.com/v13/deployments/' + os.environ['HOST'], headers={'Authorization': 'Bearer ' + os.environ['VERCEL_TOKEN']})
+              with urllib.request.urlopen(r, timeout=30) as x:
+                  return json.load(x)
+          for _ in range(30):
+              d = dep()
+              if d.get('readyState') in ('ERROR', 'CANCELED') or (d.get('readyState') == 'READY' and domain in (d.get('alias') or [])):
+                  break
+              time.sleep(10)
+          bad = []
+          if d.get('name') != os.environ['PROJECT']: bad.append('the project is %s' % d.get('name'))
+          if d.get('readyState') != 'READY': bad.append('its state is %s' % d.get('readyState'))
+          if (d.get('meta') or {}).get('githubCommitSha') != os.environ['COMMIT']: bad.append('it does not carry the commit')
+          if domain not in (d.get('alias') or []): bad.append('%s does not lead to it' % domain)
+          if bad:
+              sys.exit('::error::' + '; '.join(bad))
+          print('staging runs %s: %s, on %s' % (os.environ['COMMIT'][:12], d.get('id'), domain))
+          PY
+      - name: Staging runs main's code and migrations, and its token doesn't open production
+        env:
+          SIDE: staging-update
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
+          STAGING_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          # the reader that belongs to this workflow, whatever commit staging was given
+          git show "$GITHUB_SHA:scripts/release/environment-facts.py" > "$RUNNER_TEMP/environment-facts.py"
+          STAGING_DOMAIN="${STAGING_ORIGIN#https://}" python3 "$RUNNER_TEMP/environment-facts.py"

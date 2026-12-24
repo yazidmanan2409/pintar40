@@ -271,7 +271,7 @@ export const dr150cTests: SelfTest[] = [
         const wf = readFileSync(join(wfDir, f), "utf8");
         const jobs = wf.slice(wf.indexOf("\njobs:")).split(/\n(?= {2}[a-z][a-z0-9_-]*:\n)/).slice(1);
         for (const j of jobs) {
-          if (/secrets\.(PRODUCTION_|VERCEL_TOKEN|RECOVERY_)/.test(j)) c.expect(/^ {4}if: github\.ref == 'refs\/heads\/main'/m.test(j), `${f}: a job holding a production credential does not run from main only`);
+          if (/secrets\.(PRODUCTION_|VERCEL_|RECOVERY_)/.test(j)) c.expect(/^ {4}if: github\.ref == 'refs\/heads\/main'/m.test(j), `${f}: a job holding a production credential does not run from main only`);
         }
       }
       // each clause of B8's sentence maps to steps
@@ -384,9 +384,9 @@ export const dr150cTests: SelfTest[] = [
       const reconstructOnly = (re: RegExp) => steps.filter((x) => re.test(x)).every((x) => /\n {8}if: inputs\.stage == 'reconstruct'\n/.test(x));
       const iGuard = at(/rehearsal\.mjs guard/), writes = [/auth-state\.mjs apply/, /restore-bundle\.mjs/, /vercel deploy/, /functional\.mjs check/].map(at);
       const held = [...new Set([...wf.matchAll(/secrets\.([A-Z0-9_]+)/g)].map((m) => m[1]))].sort();
-      const allowed = ["AWS_BACKUP_READER_KEY_ID", "AWS_BACKUP_READER_SECRET", "GS_MAILBOX_PASSWORD", "PINTAR_SMTP_PASSWORD", "REHEARSAL_STORAGE_S3_KEY_ID",
+      const allowed = ["AWS_BACKUP_READER_KEY_ID", "AWS_BACKUP_READER_SECRET", "GS_MAILBOX_PASSWORD", "REHEARSAL_STORAGE_S3_KEY_ID",
         "REHEARSAL_STORAGE_S3_SECRET", "REHEARSAL_SUPABASE_ACCESS_TOKEN", "REHEARSAL_SUPABASE_DB_URL", "REHEARSAL_VERCEL_BYPASS", "STAGING_DRILL_PRIVATE_KEY",
-        "STAGING_SUPABASE_DB_URL", "VERCEL_TOKEN"];
+        "STAGING_SMTP_PASSWORD", "STAGING_SUPABASE_DB_URL", "VERCEL_STAGING_TOKEN"];   // RESTATED, 4.1 stage 0: staging's own mail password and Vercel token, never the shared ones
       const problems = [
         !/^on:\n {2}workflow_dispatch:/m.test(wf) || /^ {2}(push|schedule|pull_request|workflow_run):/m.test(wf) ? "it does not run by hand only" : "",
         !/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(wf) ? "it does not run from main only" : "",

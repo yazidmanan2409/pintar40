@@ -63,7 +63,7 @@ mostly not done.
 | A4 secret retention apart from backups | escrow under legal hold; no lifecycle rule on `production/escrow/` | DR-S10 (template and legal hold) | — | built |
 | A5 fail closed, ten conditions | `backup.mjs` conditions 1–9; `drill.mjs latestComplete` (10) | DR-S14 (each planted failure red, no success record); DR-S11 (condition 10) | — | built |
 | A6 recovery authority | WP-D | — | — | not started |
-| A7 C2 guarded: backup environment only, never printed, rotation and revocation, cannot write | environment `backup`; `credential.mjs` set/revoke | DR-S11, DR-S14 (password in no output or file), DR-S15 (every write refused) | staging profile | built |
+| A7 C2 guarded: production's in environment `production` only (4.1 stage 0), staging's in `backup` only, never printed, rotation and revocation, cannot write | environments `production` and `backup`; `credential.mjs` set/revoke | DR-S11, DR-S14 (password in no output or file), DR-S15 (every write refused) | staging profile | built |
 
 ### D-107 (D1–D8)
 
@@ -75,7 +75,7 @@ mostly not done.
 | D4 35 days daily, 12 months monthly | `placement()`; lifecycle 36 / 367 days; Object Lock 35 / 366 days | DR-S14 (retain-until dates), DR-S10 (lifecycle) | built |
 | D5 production bundles never decrypted on runners | `drill.mjs check-production` reads packets only | DR-S11 (no `--decrypt` in the production drill job) | built |
 | D6 `pintar_backup`, not `postgres` | migration 162; the backup jobs sign in as it | DR-S15, DR-S11 | built |
-| D7 03:00 WIB | cron `0 20 * * *`, off until `PINTAR_OFFSITE_BACKUP = on` | DR-S11 | built |
+| D7 03:00 WIB | since 4.1's stage 0 no timer: by hand only (was cron `0 20 * * *`, off until `PINTAR_OFFSITE_BACKUP = on`) | DR-S11 | built |
 | D8 no offline plaintext copy; the dual-recipient escrow | `escrow.mjs` (R1 and R2 only) | DR-S10 | built; the scope inventory's J8.7 corrected (§5) |
 
 ### D-108 (the `supautils` residual)

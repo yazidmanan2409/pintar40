@@ -78,7 +78,10 @@ offers a supported restriction, the coordinator brings it back to you before any
 
 ---
 
-## O3–O7: WP-B's owner actions — PREPARED, NOT YET TO BE DONE
+## O3–O7: WP-B's owner actions — SUSPENDED BY THE OWNER (4.1, stage 0): DO NONE OF THIS
+
+**What can change production stands in environment `production` only,** where you approve each run. The places below were
+corrected for that in 4.1's stage 0; an earlier copy that sends production's keys to `backup` must not be followed.
 
 **Do none of these until the coordinator asks for each one, after you have approved it** (D-107(a): the coordinator
 reports before every owner action or external service). They are written down now so they can be reviewed with the code.
@@ -108,13 +111,13 @@ baseline and C2 on production), then O7 (the first escrow). O8 (the rehearsal) f
    Pacific (Singapore)**. BucketName: `pintar-backup-` followed by a few random letters.
 3. IAM → Users → `pintar-backup-writer` → Security credentials → Create access key ("application running outside
    AWS"). Put it in GitHub (Settings → Environments):
-   - environment **`backup`**: secrets `AWS_BACKUP_WRITER_KEY_ID` and `AWS_BACKUP_WRITER_SECRET`;
-   - environment **`escrow`**: the same two secrets.
+   - environments **`backup`** (staging's backup), **`production`** (production's) and **`escrow`**: secrets
+     `AWS_BACKUP_WRITER_KEY_ID` and `AWS_BACKUP_WRITER_SECRET` in each.
 4. The same for `pintar-backup-reader`:
    - environments **`staging-recovery-drill`** and **`production-recovery`**: secrets `AWS_BACKUP_READER_KEY_ID` and
      `AWS_BACKUP_READER_SECRET`.
 5. Repository variable `PINTAR_BACKUP_BUCKET` = the bucket's name.
-6. On each of the four environments: deployment branches = `main` only. On `escrow`, `production-recovery` and
+6. On each of these environments: deployment branches = `main` only. On `production`, `escrow`, `production-recovery` and
    `staging-recovery-drill`: required reviewer = you.
 
 ### O4: the key ceremony (D-107 D2)
@@ -143,14 +146,14 @@ baseline and C2 on production), then O7 (the first escrow). O8 (the rehearsal) f
 ### O5: the Supabase Storage S3 keys (C3; Supabase's, not AWS)
 
 For each project (`pintar-production`, then `pintar-staging`): Supabase → Storage → Settings → S3 access keys → New
-access key. Put them in environment **`backup`**:
-- `PRODUCTION_SUPABASE_STORAGE_S3_KEY_ID` and `PRODUCTION_SUPABASE_STORAGE_S3_SECRET`;
-- `STAGING_SUPABASE_STORAGE_S3_KEY_ID` and `STAGING_SUPABASE_STORAGE_S3_SECRET`.
+access key. These keys can write, so production's never go into `backup`:
+- environment **`production`**: `PRODUCTION_SUPABASE_STORAGE_S3_KEY_ID` and `PRODUCTION_SUPABASE_STORAGE_S3_SECRET`;
+- environment **`backup`**: `STAGING_SUPABASE_STORAGE_S3_KEY_ID` and `STAGING_SUPABASE_STORAGE_S3_SECRET`.
 
 ### O6: the `pintar_backup` passwords (C2)
 
 Your password manager makes a random password of 40 characters (letters, digits and symbols, no spaces) for each
-database. Put them in environment **`backup`**: `STAGING_DB_BACKUP_PASSWORD` and `PRODUCTION_DB_BACKUP_PASSWORD`.
+database. `STAGING_DB_BACKUP_PASSWORD` goes into environment **`backup`**, `PRODUCTION_DB_BACKUP_PASSWORD` into **`production`**.
 The coordinator then runs **backup credential · set** for each. The database receives only a verifier; the password
 never leaves GitHub.
 
@@ -173,7 +176,7 @@ unless it is escrowed first (D-109(b)).
 
 ### Afterwards
 
-Set the repository variables `PINTAR_OFFSITE_BACKUP`, `PINTAR_RECOVERY_DRILL` and `PINTAR_POSSESSION_CHECK` to `on`
+The backup itself has no timer since 4.1's stage 0 and is started by hand. Set the repository variables `PINTAR_RECOVERY_DRILL` and `PINTAR_POSSESSION_CHECK` to `on`
 when you decide. Until then the schedules do nothing.
 
 ## O8: the rehearsal on a copy of staging (WP-C, B8) — PREPARED, NOT YET TO BE DONE

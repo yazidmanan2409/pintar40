@@ -40,8 +40,8 @@
  *          is ever printed; the AWS template keeps Object Lock and versioning on, gives the escrow prefix no lifecycle
  *          rule, the writer only puts and the reader only reads. RESTATED FOR D-109(b)(c): an escrow or a mint to R1
  *          alone, or before both custodians proved possession, uploads nothing and writes nothing to Vercel
- *  DR-S11  the wiring (D-108(c)(1)-(4)): the six WP-B workflows run from main only, their schedules (the 03:00 WIB backup,
- *          the monthly drill, the quarterly possession check) do nothing until the owner switches them on, and each runs
+ *  DR-S11  the wiring (D-108(c)(1)-(4)): the six WP-B workflows run from main only, the backup by hand only (4.1, stage 0: no
+ *          timer), the schedules of the monthly drill and the quarterly possession check off until the owner switches them on, and each runs
  *          in its own environment; every credential of the inventory (C2-C5, C8, a custodian's key) appears in exactly the
  *          workflows the inventory names (RESTATED FOR WP-C.2: C5 and C8 also in recovery-rehearsal, in their own
  *          environment) and C2 nowhere in src/; the backup reaches the database with verify-full against
@@ -1198,10 +1198,12 @@ rollback;
         c.expect(ifs.length > 0 && ifs.every((l) => l.includes("github.ref == 'refs/heads/main'")), `${f}: a job does not run from main only`);
       }
       const off = (f: string, v: string) => (kode(f).match(/^ {4}if: .*$/gm) ?? []).every((l) => l.includes(`vars.${v} == 'on'`)) && /schedule:/.test(kode(f));
-      c.expect(/- cron: '0 20 \* \* \*'/.test(kode("backup-offsite")) && off("backup-offsite", "PINTAR_OFFSITE_BACKUP"), "the nightly backup is not at 20:00 UTC (03:00 WIB), or is not off until switched on");
+      // RESTATED, 4.1 stage 0: the suspended off-site backup lost its timer (it was off until a variable said «on»), because its file holds production's Storage keys. By hand only
+      c.expect(/^  workflow_dispatch:/m.test(kode("backup-offsite")) && !/schedule|cron|PINTAR_OFFSITE_BACKUP/.test(kode("backup-offsite")), "the off-site backup starts by something else than a hand");
       c.expect(off("restore-drill", "PINTAR_RECOVERY_DRILL") && off("key-possession-check", "PINTAR_POSSESSION_CHECK"), "the drill or the possession check is not off until switched on");
       const env = (f: string) => [...kode(f).matchAll(/^ {4}environment: (\S+)$/gm)].map((m) => m[1]);
-      c.expect(JSON.stringify(env("backup-offsite")) === '["backup","backup"]' && JSON.stringify(env("backup-credential")) === '["backup"]'
+      // RESTATED, 4.1 stage 0: production's half of backup-credential needs production's own database password, so it waits for the owner in `production`; staging's half stays in `backup`. The off-site backup likewise: production's job holds Storage keys that can write
+      c.expect(JSON.stringify(env("backup-offsite")) === '["production","backup"]' && kode("backup-credential").match(/^ {4}environment: .*$/gm)?.join() === "    environment: ${{ inputs.target == 'production' && 'production' || 'backup' }}"
         && JSON.stringify(env("escrow-durable-secrets")) === '["escrow"]' && JSON.stringify(env("recover-durable-secret")) === '["production-recovery"]'
         && JSON.stringify(env("restore-drill")) === '["staging-recovery-drill","staging-recovery-drill"]' && env("key-possession-check").length === 0,
         "a WP-B job runs outside the environment its credentials belong to");

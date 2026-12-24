@@ -60,13 +60,20 @@ jobs:
           echo "x-vercel-id reads edge::function::request. A function region of sin1 means the server code runs in Singapore, beside Supabase."
 
   region:
-    if: ${{ inputs.mode == 'region' }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.mode == 'region') }}
+    environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      PROJECTS: pintar40-staging pintar40
+      VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
+      PROJECTS: pintar40-staging
     steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          VERCEL_STAGING_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN != '' }}
+        run: |
+          kurang=""; for n in VERCEL_STAGING_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
       - name: Region settings per project, and the latest staging deployment's regions
         run: |
           set -euo pipefail
@@ -104,24 +111,33 @@ jobs:
           PY
 
   journey:
-    if: ${{ inputs.mode == 'journey' }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.mode == 'journey') }}
     # Batch 0 (B0-A): Playwright 1.55 has no browser build for ubuntu-latest = Ubuntu 26.04
     # («Playwright does not support chromium on ubuntu26.04-x64», run 41377378758); pinned to 24.04.
+    environment: staging
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       STAGING_SUPABASE_PROJECT_REF: keijhmdtsgrfvnvocfvk
       PRODUCTION_SUPABASE_PROJECT_REF: trtlvibiybwixfumjrrx
       STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
       ADMIN_EMAIL: uji-kinerja-admin@example.co
       GURU_EMAIL: uji-kinerja-guru@example.com
       # the wizard's derived credentials (audit/staging/masuk.mjs), for a held set-up answered once (lib.mjs settle)
       GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD }}
       REPS: ${{ inputs.reps }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD != '' }}
+          STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' }}
+          VERCEL_STAGING_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN != '' }}
+        run: |
+          kurang=""; for n in GS_MAILBOX_PASSWORD STAGING_SUPABASE_ACCESS_TOKEN VERCEL_STAGING_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Playwright (the audit harness's version)
@@ -171,9 +187,10 @@ jobs:
         run: node journey.mjs
 
   sessions30:
-    if: ${{ inputs.mode == 'sessions30' }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.mode == 'sessions30') }}
     # Batch 0 (B0-A): Playwright 1.55 has no browser build for ubuntu-latest = Ubuntu 26.04
     # («Playwright does not support chromium on ubuntu26.04-x64», run 41377378758); pinned to 24.04.
+    environment: staging
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -184,7 +201,7 @@ jobs:
       STAGING_SUPABASE_PROJECT_REF: keijhmdtsgrfvnvocfvk
       PRODUCTION_SUPABASE_PROJECT_REF: trtlvibiybwixfumjrrx
       STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
       ADMIN_EMAIL: uji-kinerja-admin@example.co
       GURU_EMAIL: uji-kinerja-guru@example.com
       SHARD: ${{ matrix.shard }}
@@ -192,8 +209,15 @@ jobs:
       SESSIONS: 10
       MINUTES: ${{ inputs.minutes }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' }}
+          VERCEL_STAGING_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN != '' }}
+        run: |
+          kurang=""; for n in STAGING_SUPABASE_ACCESS_TOKEN VERCEL_STAGING_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Playwright (the audit harness's version)

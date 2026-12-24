@@ -20,7 +20,7 @@
 import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, appendFileSync, readFileSync } from "node:fs";
+import { mkdirSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { APP, SLOW, closeTour, signIn } from "../perf/lib.mjs";
 import { pilihKonteks } from "./masuk.mjs";
@@ -126,10 +126,9 @@ await step("O3", `the platform admin grants the operator «Admin platform» on K
 await A.context().close();
 
 const O = await newPage();
-// A later run re-proves the sign-in only when its request asks («masuk lagi»): run 1 proved it (run 36948198799),
+// A later run re-proves the sign-in only when asked by hand (the input masuk_lagi): run 1 proved it (run 36948198799),
 // and each sign-in spends one of staging's two emails an hour, shared with the walks.
-const PERMINTAAN = (() => { try { return readFileSync(join("..", "..", ".github", "staging-platform-operator-request.txt"), "utf8"); } catch { return ""; } })();
-const masukLagi = /masuk lagi/i.test(PERMINTAAN.trim().split("\n").pop() ?? "");
+const masukLagi = process.env.MASUK_LAGI === "true";
 const sudahMasuk = sql(`select count(*) from auth.users u where lower(u.email) = lower(${lit(OPERATOR_EMAIL)}) and u.last_sign_in_at is not null`) !== "0";
 
 await step("O4", "the operator signs in like a person: /masuk, the real email in the staging test mailbox, the same browser", async (rec) => {

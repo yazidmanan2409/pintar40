@@ -1,6 +1,6 @@
 # #150 WP-B (D-106(b) B4 and B9; D-107 D1, D4, D7; D-108): PINTAR'S INDEPENDENT BACKUP, FAIL CLOSED.
 #
-# Each night at 03:00 WIB, production and staging are each backed up by scripts/recovery/backup.mjs: the database
+# BY HAND ONLY since 4.1's stage 0; the project is suspended by the owner. Production and staging are each backed up by scripts/recovery/backup.mjs: the database
 # (one snapshot, read as pintar_backup, C2) and every Storage file (C3, Supabase Storage's S3 API, NOT AWS), encrypted
 # to recovery keys whose private halves this job never holds (A1), uploaded with its checksum and its retention to the
 # owner's own bucket outside Supabase and Vercel (C4, AWS S3, the writer: put only), its success record last. A run is
@@ -12,16 +12,16 @@
 # at most 5 GiB (a known 4.0 limit, refused above it); from 80 % of it either job raises the backup-size issue, so the
 # limit is seen well before it is reached.
 #
-# OFF BY DEFAULT. The schedule does nothing until the owner sets the repository variable PINTAR_OFFSITE_BACKUP = on,
-# after O3-O7 (docs/recovery/OWNER-INSTRUCTIONS-150.md). A dispatch runs it once. C2, C3 and C4 live only in the
-# `backup` environment (main only); the application never holds them (D-108(c)(1)). The database is reached through the
+# NO TIMER. It had one, off until PINTAR_OFFSITE_BACKUP was «on»; it never made a backup. It is gone, because this file
+# holds production's Storage keys, which can write, and a job that starts by itself may hold nothing that can change
+# production. A timer comes back only with keys that can't, by the owner's decision. Production's job runs in
+# `production`, where the owner approves each run; staging's in `backup`. Suspended: nobody puts a key in either for it.
+# Both main only; the application never holds them (D-108(c)(1)). The database is reached through the
 # session pooler with verify-full against Supabase's root CA, so C2 never crosses an unverified connection.
 
 name: backup · offsite, encrypted, fail closed
 
 on:
-  schedule:
-    - cron: '0 20 * * *'   # 03:00 WIB (D-107 D7)
   workflow_dispatch:
     inputs:
       target:
@@ -52,20 +52,20 @@ env:
 
 jobs:
   production:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.target != 'staging') || (github.event_name == 'schedule' && vars.PINTAR_OFFSITE_BACKUP == 'on'))
+    if: github.ref == 'refs/heads/main' && inputs.target != 'staging'
     name: production, encrypted to R1 and R2
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    environment: backup
+    environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           sparse-checkout: |
             scripts/recovery
             scripts/release
             audit/restore
             docs/recovery
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: PostgreSQL 17's pg_dump (the server's major version)
@@ -126,20 +126,20 @@ jobs:
           else api -X POST "$repo/issues" -d "$(jq -n --arg t "$ISSUE_TITLE" --arg b "$msg" '{title: $t, body: $b}')" | jq -r '"opened #\(.number)"'; fi
 
   staging:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.target != 'production') || (github.event_name == 'schedule' && vars.PINTAR_OFFSITE_BACKUP == 'on'))
+    if: github.ref == 'refs/heads/main' && inputs.target != 'production'
     name: staging, encrypted to R1, R2 and the drill key R3
     runs-on: ubuntu-latest
     timeout-minutes: 120
     environment: backup
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           sparse-checkout: |
             scripts/recovery
             scripts/release
             audit/restore
             docs/recovery
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: PostgreSQL 17's pg_dump (the server's major version)

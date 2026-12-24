@@ -31,10 +31,11 @@ jobs:
   target:
     if: github.ref == 'refs/heads/main'
     name: the record, the live project, its Auth settings
+    environment: ${{ inputs.env == 'production' && 'production' || 'staging' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           sparse-checkout: |
             scripts/recovery
@@ -42,7 +43,7 @@ jobs:
             supabase/auth-identitas.json
             .github/workflows
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: 1. The workflows equal the record
@@ -50,10 +51,10 @@ jobs:
       - name: 2. The live project is the recorded one, healthy
         env:
           ENV: ${{ inputs.env }}
-          SUPABASE_ACCESS_TOKEN: ${{ inputs.env == 'production' && secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN || secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ inputs.env == 'production' && secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN || secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
         run: node scripts/recovery/repoint.mjs verify "$ENV"
       - name: 3. Its Auth configuration carries every declared setting
         env:
           ENV: ${{ inputs.env }}
-          SUPABASE_ACCESS_TOKEN: ${{ inputs.env == 'production' && secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN || secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ inputs.env == 'production' && secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN || secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
         run: node scripts/recovery/auth-state.mjs verify "$ENV" --ref "$(jq -r --arg e "$ENV" '.[$e].ref' docs/recovery/projects.json)"

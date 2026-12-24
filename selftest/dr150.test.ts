@@ -48,7 +48,7 @@
  *
  * #150 WP-A (D-106(a), B3): THE TOKEN THAT READS PRODUCTION'S BACKUPS CAN DO NOTHING ELSE.
  *
- *  DR-S07  credential isolation: C1 (secrets.PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN) is held by exactly G6's step in
+ *  DR-S07  credential isolation: C1 (secrets.PRODUCTION_SUPABASE_BACKUPS_TOKEN) is held by exactly G6's step in
  *          the production apply, the watch's look step and the facts job, and by nothing in src/; the deploy token is
  *          held by none of those; restore-point.mjs's isolation command, EXECUTED against a stand-in for the
  *          Management API with GET only, finds a token that reads the backups and is refused the API keys, the Auth
@@ -89,7 +89,7 @@ type Titik = { verdict: "OK" | "REFUSE"; reasons: string[]; backup?: { inserted_
 type TitikModul = { MAX_AGE_HOURS: number; decide: (status: number, body: unknown, now: number) => Titik };
 type Isolasi = { verdict: "ISOLATED" | "TOO BROAD" | "UNPROVEN"; reasons: string[] };
 type IsolasiModul = { PROBES: { name: string; needs: string }[]; isolation: (backups: number, probes: { name: string; needs: string; status: number }[]) => Isolasi };
-const C1 = "PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN";
+const C1 = "PRODUCTION_SUPABASE_BACKUPS_TOKEN";
 
 // the readiness rows about live content: other suites write content into CI's database, so these are reported, not required
 const ISI = ["every option carries a rationale (live data)", "scoring reproducibility versions recorded on every result",
@@ -442,11 +442,11 @@ export const dr150Tests: SelfTest[] = [
       const isi = langkah < 0 ? "" : body.slice(langkah, at("name: Apply pending migrations"));
       c.expect(/git fetch --no-tags --depth=1 origin "\$GITHUB_SHA"/.test(isi) && /git show FETCH_HEAD:scripts\/release\/restore-point\.mjs/.test(isi)
         // RESTATED FOR #150 WP-A: the list is read with C1, which can read production's backups and nothing else (was the deploy token)
-        && /restore-point\.mjs" check /.test(isi) && /SUPABASE_ACCESS_TOKEN: \$\{\{ secrets\.PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN \}\}/.test(isi),
+        && /restore-point\.mjs" check /.test(isi) && /SUPABASE_ACCESS_TOKEN: \$\{\{ secrets\.PRODUCTION_SUPABASE_BACKUPS_TOKEN \}\}/.test(isi),
         "the check is not taken from the workflow's own commit, or is not run with the backups-read token C1");
       c.expect(/pg_stat_archiver/.test(isi) && /fakta\.sql/.test(isi) && /default_transaction_read_only=on/.test(isi),
         "the WAL archiver and the facts before the apply are not recorded, or not read only");
-      c.expect(/uses: actions\/upload-artifact@v4/.test(isi) && /retention-days: 90/.test(isi) && /if-no-files-found: error/.test(isi),
+      c.expect(/uses: actions\/upload-artifact@[0-9a-f]{40} # v4/.test(isi) && /retention-days: 90/.test(isi) && /if-no-files-found: error/.test(isi),
         "the restore point's record is not kept as an artifact for 90 days");
       const r = readFileSync(join(repoRoot, REHEARSAL), "utf8");
       c.expect(!/grep -c '\| FAIL'/.test(r) && /grep -c '\^FAIL'/.test(r), "the restore rehearsal still counts readiness FAIL rows by a pattern no line contains");
@@ -554,7 +554,7 @@ export const dr150Tests: SelfTest[] = [
       const facts = kode("recovery-facts.yml");
       c.expect(kali(facts) === 2 && kali(langkah("recovery-facts.yml", "name: C1 reads production's backups", "")) === 1,
         `the facts job holds C1 ${kali(facts)} time(s): once to ask production's backups, once to prove C1's isolation`);
-      c.expect(!g6.includes("PRODUCTION_SUPABASE_ACCESS_TOKEN") && !watch.includes("PRODUCTION_SUPABASE_ACCESS_TOKEN") && !facts.includes("PRODUCTION_SUPABASE_ACCESS_TOKEN"),
+      c.expect(!g6.includes("PRODUCTION_SUPABASE_SETTINGS_TOKEN") && !watch.includes("PRODUCTION_SUPABASE_SETTINGS_TOKEN") && !facts.includes("PRODUCTION_SUPABASE_SETTINGS_TOKEN"),
         "G6, the watch or the facts job still holds the deploy token");
       c.expect(!/for try in/.test(facts), "the facts job still tries one project's token on another project");
       const src: string[] = [];

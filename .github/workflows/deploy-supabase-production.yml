@@ -8,15 +8,10 @@
 # network path, so it executes the SAME CLI command, against the SAME frozen
 # SHA, with nothing transcribed by hand.
 #
-# HOW IT IS TRIGGERED, AND WHY NOT workflow_dispatch. GitHub only registers a
-# dispatchable workflow from the DEFAULT branch, and this deployment machinery
-# is deliberately not merged into the canonical release. A push event instead
-# runs the workflow from the pushed ref itself, so the machinery stays on the
-# deployment branch where it belongs. Tag pushes are refused by this
-# environment's git scope, so the trigger is a push to the deployment branch
-# NARROWED TO ONE PATH: `.github/deploy-request.txt`. Ordinary commits on the
-# branch therefore deploy nothing; editing that one file is the deliberate
-# act, and its contents record what each attempt was for.
+# HOW IT IS STARTED. By hand, from main, and only after the owner approves the
+# run in the GitHub environment `production`, which alone holds its credentials.
+# No push, no file and no timer starts it. Until 4.1's stage 0 an edit of a
+# request file did; those files are kept as the record of each attempt.
 #
 # WHAT IT PRESERVES.
 #   * The frozen release SHA is checked out explicitly and verified before
@@ -39,7 +34,7 @@
 #     archiver's state and the database's facts before the apply (counts,
 #     hashes and names only) as an artifact kept 90 days. If the backups
 #     cannot be read, nothing is applied. The list is read with C1 only
-#     (#150 WP-A): PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN, a scoped token that
+#     (#150 WP-A): PRODUCTION_SUPABASE_BACKUPS_TOKEN, a scoped token that
 #     can read production's backups and nothing else.
 #
 # It applies migrations. It creates no data, no identity and no role, and it
@@ -48,13 +43,6 @@
 name: deploy · supabase production
 
 on:
-  push:
-    branches:
-      # D-004: production changes only from main, where only the coordinator
-      # merges. Lane branches (Bob's, Daisy's) never reach production directly.
-      - main
-    paths:
-      - .github/deploy-request.txt
   workflow_dispatch:
 
 concurrency:
@@ -77,9 +65,10 @@ jobs:
     # D-004: runs only from main. Dispatching it from a lane branch does nothing.
     if: github.ref == 'refs/heads/main'
     name: apply pending migrations
+    environment: production
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: c358f5866d1d9c9ac1647559cf024e9a73c3b601
 
@@ -111,7 +100,7 @@ jobs:
           fi
           echo "ci succeeded on ${RELEASE_SHA}"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'   # W9.18: Node 20 is past end of life; staging.yml and restore-rehearsal.yml run the same, so staging proves it first
 
@@ -120,11 +109,11 @@ jobs:
 
       - name: Build the connection URL
         env:
-          PGPW: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPW: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           test -n "${PGPW:-}" || {
-            echo "::error::repository secret SUPABASE_PROD_DB_PASSWORD is not set"; exit 1; }
+            echo "::error::PRODUCTION_SUPABASE_DB_PASSWORD is not set in the GitHub environment «production»"; exit 1; }
           ENC=$(python3 -c 'import os,urllib.parse; print(urllib.parse.quote(os.environ["PGPW"], safe=""))')
           echo "::add-mask::$ENC"
           echo "DB_URL=postgresql://postgres.${PRODUCTION_SUPABASE_PROJECT_REF}:${ENC}@${POOLER_HOST}:5432/postgres?sslmode=require" >> "$GITHUB_ENV"
@@ -132,7 +121,7 @@ jobs:
 
       - name: Identity gate — RESET ROLE must land on postgres
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           # psql prints a command tag for every statement in the batch (BEGIN,
@@ -146,7 +135,7 @@ jobs:
 
       - name: State before
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           psql "$PROBE_URL" -At \
             -c "select count(*)||' applied, last '||coalesce(max(version),'-') from supabase_migrations.schema_migrations"
@@ -155,8 +144,8 @@ jobs:
       # against the database; a REFUSE stops the run before any migration.
       - name: Restore point — a completed backup no older than 26 hours, recorded
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN }}
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_BACKUPS_TOKEN }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           # The check and the fact query come from the commit this workflow
@@ -176,7 +165,7 @@ jobs:
           { echo "### Restore point (#150 G6)"; echo; echo '```'; cat "$R/backup.json"; cat "$R/state.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the restore point's record
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: restore-point-${{ github.run_id }}
           path: ${{ runner.temp }}/restore-point
@@ -198,7 +187,7 @@ jobs:
 
       - name: State after
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           psql "$PROBE_URL" -At \
@@ -218,7 +207,7 @@ jobs:
       # RELEASE_SHA in the same commit (DR-S05).
       - name: Launch readiness — 17 rows, all PASS
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           OUT=$(psql "$PROBE_URL" -At -F ' | ' -f docs/audit/launch-readiness.sql)
@@ -231,7 +220,7 @@ jobs:
 
       - name: Standing assertions — floor of 22, every one green
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           psql "$PROBE_URL" -v ON_ERROR_STOP=1 -f - <<'SQL'
@@ -261,7 +250,7 @@ jobs:
 
       - name: W8-01 — the org-tree grant a real school needs
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           set -euo pipefail
           G=$(psql "$PROBE_URL" -At -c "select has_function_privilege('authenticated','public.org_kind_level(public.org_kind)'::regprocedure,'execute')")
@@ -270,7 +259,7 @@ jobs:
 
       - name: Administrator state — bootstrap not yet consumed
         env:
-          PGPASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          PGPASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
         run: |
           psql "$PROBE_URL" -At -F ' | ' -c "select
             (select count(*) from public.platform_bootstrap) as bootstrap_rows,
