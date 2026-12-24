@@ -34,7 +34,8 @@
  */
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { pilihKonteksPeramban } from "./konteks-uji";
@@ -480,13 +481,32 @@ export const bob26Tests: SelfTest[] = [
       const staging = baca(".github/workflows/staging.yml"), facts = baca(".github/workflows/identity-facts.yml");
       c.expect(/auth-identitas-banding\.py --body/.test(staging) && /auth-identitas-banding\.py \/tmp\/after\.json staging/.test(staging)
         && /supabase\/auth-identitas\.json/.test(staging), "staging.yml does not write Gate 3's settings from the canonical file and read them back");
-      c.expect(/auth-identitas-banding\.py \/tmp\/auth\.json staging\n/.test(facts) && /production_applied/.test(facts),
+      c.expect(/auth-identitas-banding\.py \/tmp\/auth\.json staging --sign-up-closed\n/.test(facts) && /production_applied/.test(facts),
         "identity-facts.yml does not fail staging on drift, or ignores production_applied");
-      const skrip = baca("scripts/auth-identitas-banding.py");
-      c.expect(/return 1/.test(skrip) && /::error::/.test(skrip), "the comparison does not fail on a difference");
+      // the log is public: the comparison is run on a made-up answer, and none of its values may come out
+      const { settings } = JSON.parse(baca("supabase/auth-identitas.json")) as { settings: Record<string, unknown> };
+      const tutup = { disable_signup: true, mailer_autoconfirm: false, mailer_allow_unverified_email_sign_ins: false };
+      const banding = (jawab: Record<string, unknown>, ...opsi: string[]) => {
+        const dir = mkdtempSync(join(tmpdir(), "bob26-")), f = join(dir, "auth.json");
+        try {
+          writeFileSync(f, JSON.stringify(jawab));
+          const r = spawnSync("python3", [join(repoRoot, "scripts/auth-identitas-banding.py"), f, "contoh", ...opsi], { encoding: "utf8" });
+          return { kode: r.status, teks: `${r.stdout}${r.stderr}` };
+        } finally { rmSync(dir, { recursive: true, force: true }); }
+      };
+      const sama = banding({ ...settings, ...tutup }, "--sign-up-closed");
+      c.expect(sama.kode === 0 && !/DIFFERENT/.test(sama.teks), "the comparison fails although every setting is as planned");
+      const beda = { ...settings, ...tutup, password_min_length: 73519, mailer_otp_exp: 86421 };
+      const gagal = banding(beda, "--sign-up-closed"), lapor = banding(beda, "--sign-up-closed", "--report-only");
+      c.expect(gagal.kode === 1 && lapor.kode === 0 && /password_min_length\s+DIFFERENT/.test(gagal.teks), "the comparison does not fail on a difference, or does not name it");
+      c.expect(!/73519|86421/.test(gagal.teks + lapor.teks), "the comparison prints a project's value into the public log");
+      const terbuka = banding({ ...settings, ...tutup, disable_signup: false }, "--sign-up-closed", "--report-only");
+      c.expect(terbuka.kode === 1 && /disable_signup\s+DIFFERENT/.test(terbuka.teks), "open sign-up does not fail the comparison");
+      c.expect((facts.match(/config\/auth/g) ?? []).length === 2 && !/print\(/.test(facts), "identity-facts.yml reads or prints the settings outside the comparison");
+      c.expect(!/sha256sum/.test(baca(".github/workflows/recovery-facts.yml")), "recovery-facts.yml prints a token's fingerprint into the public log");
       return c.verdict("config.toml carries every canonical Gate 3 setting it can hold (the two it cannot are named); with mailer_otp_exp 600, 900 and "
         + "300 the code email says 10, 15 and 5 minutes; the code screen and the send read the validity from the canonical setting and none is typed; "
-        + "staging.yml writes the file's settings and asserts them back, and identity-facts.yml fails staging on any drift and production once applied");
+        + "staging.yml writes the file's settings and asserts them back, and identity-facts.yml fails staging on any drift and production once applied, and names a difference without its value");
     },
   },
 ];

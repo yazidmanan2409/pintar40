@@ -2,12 +2,17 @@
 """BOB-26 (D-079 addendum): compare a project's deployed Auth settings with the
 ONE canonical source, supabase/auth-identitas.json.
 
-    auth-identitas-banding.py <config.json> <label> [--report-only] [--hibp-unavailable]
+    auth-identitas-banding.py <config.json> <label> [--report-only] [--hibp-unavailable] [--sign-up-closed]
 
 <config.json> is the Management API's /config/auth answer. Only the canonical
-file's keys are read and printed (no secret is among them). Exit 1 on any
-difference, unless --report-only (production before the release applies them,
-C-11; the canonical file's production_applied says which).
+file's keys are read. The log is public: it says «as planned» or «DIFFERENT» for
+each name, never a project's value. Exit 1 on any difference, unless
+--report-only (production before the release applies them, C-11; the canonical
+file's production_applied says which).
+
+--sign-up-closed also checks that nobody can register, that an address isn't
+confirmed by itself and that an unconfirmed one can't sign in. A difference there
+fails always, --report-only or not.
 
 `--body` prints the PATCH body for the settings workflow instead:
 
@@ -18,6 +23,7 @@ import os
 import sys
 
 KANONIK = os.path.join(os.path.dirname(__file__), "..", "supabase", "auth-identitas.json")
+SIGN_UP_CLOSED = {"disable_signup": True, "mailer_autoconfirm": False, "mailer_allow_unverified_email_sign_ins": False}
 
 
 def muat():
@@ -48,12 +54,19 @@ def main(argv):
         if want == "" and got is None:
             got = ""  # the API may answer an empty requirement as null
         ok = got == want
-        print(f"{label:11} {key:52} {'ok ' if ok else 'DRIFT'} deployed={got!r} canonical={want!r}")
+        print(f"{label:11} {key:52} {'as planned' if ok else 'DIFFERENT'}")
         if not ok and key == "password_hibp_enabled" and hibp_unavailable:
             print(f"::warning::{label}: the plan does not provide the leaked-password check; it stays off")
             continue
         if not ok:
             beda.append(key)
+    if "--sign-up-closed" in argv:
+        terbuka = [key for key, want in SIGN_UP_CLOSED.items() if d.get(key) is not want]
+        for key in SIGN_UP_CLOSED:
+            print(f"{label:11} {key:52} {'DIFFERENT' if key in terbuka else 'as planned'}")
+        if terbuka:
+            print(f"::error::{label}: sign-up isn't closed as planned: {', '.join(terbuka)}")
+            return 1
     if beda and not report_only:
         print(f"::error::{label}: the deployed Auth settings differ from supabase/auth-identitas.json: {', '.join(beda)}")
         return 1

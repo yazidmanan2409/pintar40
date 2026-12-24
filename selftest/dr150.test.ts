@@ -615,12 +615,38 @@ export const dr150Tests: SelfTest[] = [
         `a token refused the backups, end to end: exit ${ditolak.code}; ${ditolak.text.trim().split("\n").slice(-1)}`);
       const rusak = await jalan((u) => (u.endsWith("/database/backups") && u.includes("refprod") ? 200 : u.endsWith("/config/auth") ? 500 : 403));
       c.expect(rusak.code !== 0 && /"verdict": "UNPROVEN"/.test(rusak.rec), `a probe answering 500, end to end: exit ${rusak.code}`);
+      // 4. the facts job's own answer, for a public log: yes or no by G6's rule, and nothing else of what Supabase said
+      const tanya = async (http: number, jamLalu: number, kind = "COMPLETED") => {
+        const saat = new Date(Date.now() - jamLalu * 3_600_000).toISOString();
+        const srv = createServer((_req, res) => {
+          res.writeHead(http, { "content-type": "application/json" });
+          res.end(JSON.stringify({ region: "zz-standin-7", pitr_enabled: true, walg_enabled: true, backups: [{ id: 918273, status: kind, inserted_at: saat, is_physical_backup: true }] }));
+        });
+        await new Promise<void>((ok) => srv.listen(0, "127.0.0.1", () => ok()));
+        try {
+          const out = await new Promise<{ code: number; text: string }>((ok) => {
+            const p = spawn(process.execPath, [join(repoRoot, TITIK), "answer"], { env: { PATH: process.env.PATH ?? "", NODE_ENV: "production",
+              SUPABASE_ACCESS_TOKEN: TOKEN, PRODUCTION_SUPABASE_PROJECT_REF: "refprod", SUPABASE_API: `http://127.0.0.1:${(srv.address() as AddressInfo).port}` } });
+            let text = ""; p.stdout.on("data", (b) => (text += b)); p.stderr.on("data", (b) => (text += b));
+            p.on("close", (code) => ok({ code: code ?? -1, text }));
+          });
+          c.expect(![TOKEN, "zz-standin-7", "918273", saat, saat.slice(0, 10), saat.slice(11, 16), "refprod"].some((x) => out.text.includes(x)) && !/pitr|point-in-time|wal/i.test(out.text),
+            `the answer for a public log says more than yes or no: ${out.text.trim()}`);
+          return out;
+        } finally { srv.close(); }
+      };
+      const ada = await tanya(200, 3), tua = await tanya(200, 30), gagal = await tanya(200, 3, "FAILED"), tutup = await tanya(403, 3);
+      c.expect(ada.code === 0 && /: yes$/.test(ada.text.trim()), `a backup 3 hours old: exit ${ada.code}, ${ada.text.trim()}`);
+      c.expect(tua.code !== 0 && /: NO;/.test(tua.text) && gagal.code !== 0 && /: NO;/.test(gagal.text), `a backup 30 hours old, or one that failed, is not a NO: ${tua.text.trim()} | ${gagal.text.trim()}`);
+      c.expect(tutup.code !== 0 && /could not be read \(HTTP 403\)/.test(tutup.text), `a refused list: exit ${tutup.code}, ${tutup.text.trim()}`);
+      c.expect(/restore-point\.mjs answer/.test(facts) && !/restore-point\.mjs check|\/database\/backups|\/billing\/|inserted_at|\.region/.test(facts), "the facts job reads or prints more of the backups than the answer");
+      c.expect(!/secrets\.STAGING_|matrix/.test(facts), "the facts job asks for staging's token, which may not read backups");
       const semuaTeks = [sempit, luas, ditolak, rusak].map((x) => x.text + x.rec).join("\n");
       c.expect(!semuaTeks.includes(TOKEN) && !semuaTeks.includes(KUNCI), "the isolation check printed or recorded the token, or a key it was handed");
       return c.verdict("C1 is held by exactly G6's step, the watch's look step and the facts job (and nothing in src/), which no longer hold the " +
         "deploy token; executed against a stand-in with GET only, the isolation check finds a token that reads the backups and is refused all " +
         "seven probes ISOLATED, one handed the API keys TOO BROAD without reading or printing them, and one refused the backups or answered 500 " +
-        "UNPROVEN; the token is never printed");
+        "UNPROVEN; the token is never printed; the facts job says only yes or no in the public log, never when a backup was taken");
     },
   },
 ];
