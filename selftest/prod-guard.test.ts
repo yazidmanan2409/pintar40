@@ -61,8 +61,6 @@ const EITHER_SIDE: Record<string, { when: string; env: string; sides: string[]; 
     env: "${{ inputs.target == 'production' && 'production' || 'backup' }}", sides: ["production", "backup"] },
   "recovery-target.yml": { when: "inputs.env == 'production'", production: ["PRODUCTION_SUPABASE_SETTINGS_TOKEN"], staging: ["STAGING_SUPABASE_ACCESS_TOKEN"],
     env: "${{ inputs.env == 'production' && 'production' || 'staging' }}", sides: ["production", "staging"] },
-  "recovery-facts.yml": { when: "matrix.side == 'production'", production: ["PRODUCTION_SUPABASE_BACKUPS_TOKEN"], staging: ["STAGING_SUPABASE_ACCESS_TOKEN"],
-    env: "${{ matrix.side == 'production' && 'production-read' || 'staging' }}", sides: ["production-read", "staging"] },
 };
 /** What a workflow with a timer may hold: nothing that can change production. */
 const BY_TIMER: Record<string, { secrets: string[]; only?: string }> = {

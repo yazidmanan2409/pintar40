@@ -23,6 +23,10 @@
 //
 // Whether the one permission it holds is Read and not Read-write cannot be seen without a write; the owner's
 // screenshot of the token's permission list is that evidence (CLOSURE-PLAN-150.md, O2).
+//
+//   node restore-point.mjs answer                   reads what check reads, and writes no record
+//
+// The same rule for a public log: yes or no, never when a backup was taken or what else Supabase says of the project.
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -168,10 +172,30 @@ async function check(recordPath) {
   return 0;
 }
 
+async function answer() {
+  const token = process.env.SUPABASE_ACCESS_TOKEN;
+  const ref = process.env.PRODUCTION_SUPABASE_PROJECT_REF;
+  if (!token || !ref) { console.log("::error::SUPABASE_ACCESS_TOKEN and PRODUCTION_SUPABASE_PROJECT_REF are required; not asked"); return 1; }
+  const api = process.env.SUPABASE_API || "https://api.supabase.com";
+  let status = 0, body = null;
+  try {
+    const r = await fetch(`${api}/v1/projects/${encodeURIComponent(ref)}/database/backups`, {
+      method: "GET", headers: { Authorization: `Bearer ${token}`, "User-Agent": "pintar-restore-point" },
+    });
+    status = r.status;
+    body = await r.json();
+  } catch { /* the answer below says it could not be read */ }
+  if (status !== 200 || !Array.isArray(body?.backups)) { console.log(`::error::production's list of backups could not be read (HTTP ${status})`); return 1; }
+  const ok = decide(status, body, Date.now()).verdict === "OK";
+  console.log(`${ok ? "" : "::error::"}production: a finished backup younger than ${MAX_AGE_HOURS} hours: ${ok ? "yes" : "NO; look in Supabase's dashboard"}`);
+  return ok ? 0 : 1;
+}
+
 async function main(argv) {
+  if (argv[0] === "answer" && argv.length === 1) return answer();
   if (argv[0] === "check" && argv.length === 2) return check(argv[1]);
   if (argv[0] === "isolation" && argv.length === 2) return isolationCheck(argv[1]);
-  console.error("usage: restore-point.mjs check|isolation <record.json>");
+  console.error("usage: restore-point.mjs check|isolation <record.json> | answer");
   return 2;
 }
 
