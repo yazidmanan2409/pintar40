@@ -109,7 +109,7 @@ export const mengajar3Tests: SelfTest[] = [
       const iTabel = hasil.indexOf("<Koleksi");
       c.expect(iKelas > 0 && iTabel > iKelas, "the class figure does not stand above the learners' Table");
       c.expect(/<span className="pin-mv pin-num">\{format\.percent\(hasil\.kelas\.nilai, locale\)\}<\/span>/.test(hasil)
-        && /"mengajar\.cepat\.hasil\.dasar", \{ n: n\(hasil\.kelas\.dinilai\), total: n\(hasil\.kelas\.terdaftar\), benda \}/.test(hasil),
+        && /isi\(s\("mengajar\.cepat\.hasil\.dasar"\), \{ n: n\(hasil\.kelas\.dinilai\), total: n\(hasil\.kelas\.terdaftar\), benda \}/.test(hasil),
         "the class figure is not in t-stat with its base («n dari N»)");
       c.expect(/hasil\.kelas\.dinilai === 0 \? \(\s*<Kosong jenis="belum" kalimat=\{s\("mengajar\.cepat\.hasil\.belum"\)\} \/>/.test(hasil),
         "with no score the page does not say so in an Empty state");
@@ -124,7 +124,9 @@ export const mengajar3Tests: SelfTest[] = [
 
       // 4. the way there
       const cepat = kode(ada(...CEPAT));
-      const ke = (cepat.match(/\/uji-cepat\/hasil\?penugasan=\$\{(hidup|terakhir)\.id\}/g) ?? []).length;
+      // RESTATED, S3a: old: the path ended \$\{hidup.id} or \$\{terakhir.id}; new: either may be wrapped in encodeURIComponent (a row-link's path encodes each part, D1-S03); why: S3a draws the running
+      // Uji Cepat's destinations through BarisTautan. Both the running and the last Uji Cepat still lead to the score (two links).
+      const ke = (cepat.match(/\/uji-cepat\/hasil\?penugasan=\$\{(?:encodeURIComponent\()?(hidup|terakhir)\.id\)?\}/g) ?? []).length;
       c.expect(ke === 2, `the Uji Cepat page does not lead to the score from the running and the last Uji Cepat (${ke})`);
       const judul = ada("src", "lib", "judul-halaman.ts");
       c.expect(/"\/mengajar\/\[kelas\]\/uji-cepat\/hasil": \{ kunci: "mengajar\.cepat\.hasil\.judul", untuk: "educator" \},/.test(judul),
@@ -175,7 +177,7 @@ export const mengajar3Tests: SelfTest[] = [
         const input = /<input\b[^>]*>/.exec(r.html)?.[0] ?? "";
         c.expect(/aria-invalid="true"/.test(input) && /aria-describedby="pin-sampai-gema pin-sampai-galat"/.test(input),
           `the field is not marked invalid and described by its refusal after its echo: ${input}`);
-        c.expect(new RegExp(`<p class="pin-galat-bidang" id="pin-sampai-galat"><svg[^>]*>.*</svg><span>${kalimat}</span></p>`).test(r.html)
+        c.expect(new RegExp(`<div id="pin-sampai-galat" class="pin-galat-bidang pin-hasil-gagal" role="alert"><svg[^>]*>.*</svg><span>${kalimat}</span></div>`).test(r.html)
           && r.html.indexOf("pin-galat-bidang") > r.html.indexOf("pin-gema"),
           "the refusal is not under the field, after the echo, with the alert icon and the server's sentence");
       }

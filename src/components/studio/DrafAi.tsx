@@ -7,6 +7,7 @@ import BarisHasil from "@/components/BarisHasil";
 import { t, format, type HleEvent, type Locale } from "@/lib/hle";
 import { Tebal } from "@/components/studio/ai-kata";
 import { kodeAi, kunciKode } from "@/lib/galat-kontrak";
+import { isi, isiSambung } from "@/lib/isi";
 
 const MAKS_TEKS = 20000;
 
@@ -57,6 +58,9 @@ export default function DrafAi({
   }, [fokus]);
   const [jumlah, setJumlah] = useState(3);
   const [hak, setHak] = useState(false);
+  // S1 (L-125): after an answered refusal the rights statement is kept (the source was as sent), but it attests to the source AS SENT:
+  // once the pasted source is edited the statement is unticked again
+  const [ditolak, setDitolak] = useState(false);
   const [sibuk, setSibuk] = useState(false);
   const [hasil, setHasil] = useState<{ nada: "ok" | "gagal"; isi: ReactNode } | null>(null);
   const kunci = useRef<string | null>(null);
@@ -90,11 +94,13 @@ export default function DrafAi({
         const di = sasaran !== lessonKini;
         // the target named and linked when it is not the lesson on screen (TAMBAHAN §1); else focus moves to the first card
         const ke = pelajaran.find((p) => p.id === sasaran)?.ke ?? 1;
-        const [awal, akhir] = (n === 1 ? s("studio.ai.siap_di_satu") : s("studio.ai.siap_di").replace("{n}", format.number(n, locale))).split("{judul}");
         const kal: ReactNode = di
-          ? <>{awal}<Link href={`/studio/paket/${encodeURIComponent(course)}?pelajaran=${ke}#pin-soal-pelajaran`} data-draf-ai-sasaran="">{judulSasaran}</Link>{akhir}</>
-          : (n === 1 ? s("studio.ai.siap_satu") : s("studio.ai.siap").replace("{n}", format.number(n, locale)));
+          ? <>{isiSambung(n === 1 ? s("studio.ai.siap_di_satu") : isi(s("studio.ai.siap_di"), { n: format.number(n, locale) }), {
+              judul: <Link href={`/studio/paket/${encodeURIComponent(course)}?pelajaran=${ke}#pin-soal-pelajaran`} data-draf-ai-sasaran="">{judulSasaran}</Link>,
+            })}</>
+          : (n === 1 ? s("studio.ai.siap_satu") : isi(s("studio.ai.siap"), { n: format.number(n, locale) }));
         setHasil({ nada: "ok", isi: kal });
+        setDitolak(false);
         const pertama = Array.isArray(j.items) && typeof j.items[0] === "string" ? j.items[0] : null;
         if (!di && pertama) setFokus(pertama);
         kunci.current = null;
@@ -108,6 +114,8 @@ export default function DrafAi({
       // the package was checked during the call: that state's sentence, without «Tidak ada yang dikirim» (§5)
       const kal = kode === "AI_PAKET_LOLOS_PERIKSA" && j?.terkirim ? s("galat.ai_paket_lolos_periksa_setelah") : s(kunciKode(kode));
       setHasil({ nada: "gagal", isi: <Tebal teks={kal} /> });
+      if (j) setDitolak(true);
+      // the one refusal that unticks at once: the source has to change (Daisy's sentence says so; nothing that matched is named)
       if (kode === "AI_DATA_PRIBADI") setHak(false);
     } catch {
       setHasil({ nada: "gagal", isi: s("galat.ai_gagal") });
@@ -144,9 +152,9 @@ export default function DrafAi({
       {sumber === "TEMPEL" ? (
         <label className="pin-lt-isian">
           <span className="pin-meta">{s("studio.ai.teks")}</span>
-          <textarea className="pin-input" value={teks} onChange={(e) => setTeks(e.target.value)} required maxLength={MAKS_TEKS} rows={6}
+          <textarea className="pin-input" value={teks} onChange={(e) => { setTeks(e.target.value); if (ditolak) setHak(false); }} required maxLength={MAKS_TEKS} rows={6}
             aria-describedby="draf-ai-teks-arti" />
-          <span id="draf-ai-teks-arti" className="pin-hint">{s("studio.ai.teks_petunjuk").replace("{n}", format.number(MAKS_TEKS, locale))}</span>
+          <span id="draf-ai-teks-arti" className="pin-hint">{isi(s("studio.ai.teks_petunjuk"), { n: format.number(MAKS_TEKS, locale) })}</span>
         </label>
       ) : null}
       <fieldset className="pin-lt-isian">
@@ -168,7 +176,7 @@ export default function DrafAi({
         <span><input type="checkbox" checked={hak} onChange={(e) => setHak(e.target.checked)} aria-describedby="draf-ai-hak-arti" /> {s("studio.ai.hak")}</span>
         <span id="draf-ai-hak-arti" className="pin-hint">{s("studio.ai.hak_petunjuk")}</span>
       </label>
-      {sibuk ? <BarisHasil nada="netral">{s("studio.ai.bekerja").replace("{n}", format.number(jumlah, locale))}</BarisHasil> : null}
+      {sibuk ? <BarisHasil nada="netral">{isi(s("studio.ai.bekerja"), { n: format.number(jumlah, locale) })}</BarisHasil> : null}
       {hasil ? <BarisHasil nada={hasil.nada}>{hasil.isi}</BarisHasil> : null}
       <div className="pin-actions">
         {/* busy, never disabled: a disabled button drops the keyboard's focus to the page; a second press is ignored (kirim) */}

@@ -9,6 +9,7 @@ import {
   type DampakKoreksi, type KodeKoreksi, type KodeSoal, type MasalahSoal, type PerubahanSoal, type SoalDraf,
 } from "./soal-kontrak";
 import type { HleEvent } from "./hle";
+import { isi } from "@/lib/isi";
 
 /** The editor's option rows, in the article's order (two to five are used). */
 export const LABEL_PILIHAN = ["A", "B", "C", "D", "E"] as const;
@@ -19,6 +20,8 @@ export type AlamatSoal = {
   ubah?: string; tambah?: string; kunci?: string; langkah?: string; jangkar?: string;
   /** C2w: the note form the address opens, the answer's code and the note it is about («<item>:<label>») */
   catatan?: string; c2h?: "ok" | "gagal"; c2?: string; c2s?: string;
+  /** S1: the NAME of the field a refusal is about (the form's closed list), never a typed value */
+  bidang?: string;
 };
 export function alamatSoal(course: string, q: AlamatSoal): string {
   const p = new URLSearchParams();
@@ -81,7 +84,7 @@ export function bidangMasalah(m: MasalahSoal): string {
 
 /** Daisy's three sentences where she wrote them; her pattern for the reason; the upload's own sentence otherwise. */
 export function kalimatMasalah(m: MasalahSoal, s: (k: HleEvent) => string): string {
-  const x = (k: HleEvent) => s(k).replace("{x}", m.label ?? "");
+  const x = (k: HleEvent) => isi(s(k), { x: m.label ?? "" });
   switch (m.code) {
     case "ITEM_CORRECT_MISSING": case "ITEM_CORRECT_TOO_MANY": return s("studio.soal.v.kunci");
     case "ITEM_QUESTION_MISSING": return s("studio.soal.v.pertanyaan_kosong");
@@ -103,7 +106,9 @@ export function kalimatKodeC1(kode: string | undefined, s: (k: HleEvent) => stri
     // C3w-1 (Daisy, TAMBAHAN §2): a removed draft says so; a kept one is said by its chip, so no line
     AI_DIHAPUS: "studio.ai.dihapus",
   };
-  if (kode === "AI_DITERIMA") return null;
+  // S1 (L-84, Sharon's ruling 3): accepting a draft says so: «Soal {i} diterima.». `{i}` is the question's number in the package, which only the page
+  // knows (it fills it where it draws the card); the line says the draft was accepted and nothing about its correctness or that it is published
+  if (kode === "AI_DITERIMA") return s("studio.ai.diterima_baris");
   if (sendiri[kode]) return s(sendiri[kode]);
   // C3w-1: the AI decision's refusals, by their code's sentence
   if ((KODE_AI as readonly string[]).includes(kode)) return s(kunciKode(kode));
@@ -116,8 +121,8 @@ export function kalimatKodeC1(kode: string | undefined, s: (k: HleEvent) => stri
 export function kataPerubahan(p: PerubahanSoal | null | undefined, s: (k: HleEvent) => string): string[] {
   if (!p) return [];
   const out: string[] = [];
-  const x = (k: HleEvent, v: string) => s(k).replace("{x}", v);
-  if (p.key) out.push(s("studio.soal.riwayat.kunci").replace("{dari}", p.key.from.join(", ") || "—").replace("{ke}", p.key.to.join(", ") || "—"));
+  const x = (k: HleEvent, v: string) => isi(s(k), { x: v });
+  if (p.key) out.push(isi(s("studio.soal.riwayat.kunci"), { dari: p.key.from.join(", ") || "—", ke: p.key.to.join(", ") || "—" }));
   if (p.stimulus) out.push(s("studio.soal.riwayat.bacaan"));
   if (p.stem) out.push(s("studio.soal.riwayat.pertanyaan"));
   for (const o of p.options ?? []) {
@@ -134,8 +139,15 @@ export function kalimatDampak(d: Pick<DampakKoreksi, "sesi_selesai" | "sekolah" 
   | "sertifikat_ditinjau" | "sertifikat_baru_layak">, s: (k: HleEvent) => string, angka: (n: number) => string): string[] {
   if (d.sesi_selesai === 0) return [s("studio.kunci.dampak.kosong")];
   return [
-    s("studio.kunci.dampak").replace("{n}", angka(d.sesi_selesai)).replace("{k}", angka(d.sekolah)),
-    s("studio.kunci.dampak.bila").replace("{a}", angka(d.hasil_berubah)).replace("{b}", angka(d.putusan_target_berubah))
-      .replace("{c}", angka(d.sertifikat_ditinjau)).replace("{d}", angka(d.sertifikat_baru_layak)),
+    // Daisy (ARS1): the singular is its own sentence, so the English never says «1 sittings»
+    d.sesi_selesai === 1
+      ? isi(s("studio.kunci.dampak.satu"), { k: angka(d.sekolah) })
+      : isi(s("studio.kunci.dampak"), { n: angka(d.sesi_selesai), k: angka(d.sekolah) }),
+    isi(s("studio.kunci.dampak.bila"), {
+      a: angka(d.hasil_berubah),
+      b: angka(d.putusan_target_berubah),
+      c: angka(d.sertifikat_ditinjau),
+      d: angka(d.sertifikat_baru_layak),
+    }),
   ];
 }

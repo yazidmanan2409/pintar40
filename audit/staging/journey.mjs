@@ -654,7 +654,7 @@ await step("J10", "after reading everything, the student can reach the post-test
   await S.goto(`${APP}/belajar/${tugas}`, { timeout: SLOW }); await S.locator("h1").first().waitFor({ timeout: SLOW });
   const tugasLink = await S.locator(`a[href="/belajar/${tugas}/penguasaan"]`).count();
   const tugasPanel = await text(S, "section.pin-lanjut");
-  const pills = (await S.locator("a.pin-row .pin-pill").allTextContents()).map(norm);
+  const pills = (await S.locator("a.pin-baris-tautan .pin-pill").allTextContents()).map(norm);
   rec.shots.push(await shot(S, "siswa1-tugas-setelah-baca"));
   where.push(`home: ${home} link(s), panel "${homePanel.slice(0, 120)}"`, `assignment page: ${tugasLink} link(s), panel "${tugasPanel.slice(0, 120)}", lesson pills ${JSON.stringify(pills)}`);
   if (home + tugasLink === 0) { rec.verdict = "FAIL"; rec.kind = "product"; }

@@ -111,7 +111,7 @@
 - [ ] Q17: scope of class feedback rounds and the evaluation hub. Q3: the size of the first real deployment.
 
 **People and accounts:**
-- [ ] CR-69 / SYS-08: name a second production SYSTEM_ADMIN, and second administrators for Supabase, Vercel, GitHub, DNS, mail and AWS (A7).
+- [ ] CR-69 / SYS-08: name a second production SYSTEM_ADMIN, and second administrators for Supabase, Vercel, GitHub, DNS and mail (A7).
 - [ ] CR-71 / REL-13: name the tier 1 and tier 2 support people; commit to the same-day answer.
 
 **Design inputs:**
@@ -122,11 +122,8 @@
 - [ ] D-089: the compute tier for staging and production; the forwarding key and Auth limits (CR-67, A8).
 - [ ] Then E reruns L1 (CAP-01, CAP-02, CAP-07, CAP-08) and CAP-09.
 
-**#150 backup and disaster recovery:**
-- [ ] B3: a machine-readable backup read (C1, the session pooler values, A4–A5).
-- [ ] B4/B5: independent recovery and escrow, by ruling.
-- [ ] B6, B7, B8, B9: owner rulings, then E implements.
-- [ ] Name custodian B; R2 and both possession proofs (A6).
+**#150 operational resilience:**
+- [ ] B3 to B9 and A4–A6: Operational resilience: Status is held in the restricted repository.
 
 **Legal and policy:**
 - [ ] CR-74 / Q4: UU PDP, PSE registration, controller and processor, retention, parental consent.
@@ -146,10 +143,10 @@
   - SMTP password;
   - SPF, DKIM and DMARC;
   - a production send to the test inboxes (REL-08, CR-70).
-- [ ] **E3 (E):** #150 PASS: a restore proven on the off-platform path; key escrow (REL-09, CR-12, CR-66).
+- [ ] **E3 (E):** #150 operational resilience (REL-09, CR-12, CR-66): Status is held in the restricted repository.
 - [ ] **E4 (E, Y):** Rehearse the existing-staff transition (CR-24) and the break-glass for the sole production admin (C-11, A12). Retire the magic link (CR-25).
 - [ ] **E5 (E):** Level 3 green on the actual release candidate: CI, journeys and a Golden School walk. REL-02 means every P0 PASS with zero operator steps (CR-72).
-- [ ] **E6 (Y):** Switch on the production watch (O10). Add the privacy-notice line on backup retention (O11).
+- [ ] **E6 (Y):** Status is held in the restricted repository. Add the privacy-notice retention line (O11).
 - [ ] **E7 (Y):** Approve the release (D-004). E releases through the rehearsed path, then runs the facts and read-only production checks.
 - [ ] **E8 (Y, G):** Human acceptance on production for each journey J1–J10.
 
@@ -168,8 +165,7 @@ These must not be pulled into 4.0 without a new ruling:
 - media playback (D-050, CR-53);
 - the teacher changing an assignment window (CR-28, after go-live);
 - Question Health (CR-36, needs data volume);
-- RPO and point-in-time recovery (D-103(c));
-- the 100,000-user recovery rehearsal;
+- operational resilience items: Status is held in the restricted repository.
 - the data-rights export (4.5);
 - WhatsApp sign-in (4.1);
 - certificate reissue;

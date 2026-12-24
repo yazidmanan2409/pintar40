@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { t, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
@@ -30,7 +31,9 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
   const { tugas } = await params;
   const locale = await currentLocale();
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
@@ -69,11 +72,11 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
           {adaPetaAwal ? <p className="pin-intro">{s("map.intro")}</p> : null}
         </div>
 
-        <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />
+        <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} tingkat={2} />
         {/* O-B3: the note about the corrected key belongs to the Pemetaan Awal's map, so it sits directly beside it, and only
             while that block is drawn (AR-C row 5: beside a certifying result an all-KUAT block is not drawn) */}
         {dihitungUlang && adaPetaAwal ? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">{s("map.kunci_terkini")}</p> : null}
-        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} />
+        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} tingkat={2} />
 
         {/* R2-KOSONG-01: an empty state is the shared Empty state (Kosong, «belum»), never a bare line */}
         {!adaPetaAwal && !adaSaranUji ? <Kosong jenis="belum" kalimat={s("map.kosong")} /> : null}

@@ -3,7 +3,7 @@
 # PRE-FLIGHT: the full local run before CI, with the machine kept apart from the code (ruling 83, P-2, P-4, P-5).
 # `npm run preflight` runs it: one command that mirrors ci.yml's jobs locally, in ci's order (Bob, 7 Dec).
 #
-#   scripts/dev/preflight.sh [--langkah=STEP,...] [--keluar=DIR]
+#   scripts/dev/preflight.sh [--langkah=STEP,...] [--statik] [--keluar=DIR]
 #                            [--tanpa-reset] [--ukur] [-- <arguments for selftest/run.ts, e.g. --only=F07-*>]
 #
 # --ukur prints only the size check (L-2) and runs nothing.
@@ -22,8 +22,8 @@
 #   1. With a [db] step asked for: bersih.sh --hapus, then siap.sh. The [db] steps run only once siap prints READY. If it
 #      prints INFRA, there is no local stack: the other steps still run (as in ci, they need none), every [db] step is
 #      NOT RUN, and the run is VOID. With no [db] step asked for, the stack is not started at all.
-#   2. Each step in turn. The suite and the plants are each preceded by a FORCED `supabase db reset --local`, so a db
-#      suite never runs on a world another run has used (I-2). `--tanpa-reset` skips it, for replaying I-2 only: those
+#   2. Each step in turn. The suite, the plants and the red cases are each preceded by a FORCED `supabase db reset --local`,
+#      so none runs on a world another run has used (I-2). `--tanpa-reset` skips it, for replaying I-2 only: those
 #      steps carry an INFRA (world) row, and under S-1 such a run is never GREEN (RED if a row fails, else VOID), its FAIL rows not attributed to the code until a reset run reproduces them.
 #   3. While a step runs, a heartbeat every PREFLIGHT_DENYUT seconds (default 120): `siap.sh --denyut`, the runtime,
 #      the database and the disk. The FIRST lost heartbeat stops the step at once and the run is VOID (I-1). H-1: a
@@ -59,10 +59,13 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
 ALL="lint,typecheck,build-identity,build,scan,baseline,forward-only,migrations,upgrade,suite,plants,redcase"
 DB_STEPS=" migrations upgrade suite plants redcase "
-STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; SUITE_ARGS=()
+# The steps that need no database: ALL minus DB_STEPS, read from the same two lists so the mode cannot drift from them (guard unit, Part B).
+statik_langkah() { local st out=""; for st in ${ALL//,/ }; do [[ "$DB_STEPS" == *" $st "* ]] || out="${out:+$out,}$st"; done; printf '%s' "$out"; }
+STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; STATIK=0; SUITE_ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --langkah=*) STEPS="${1#*=}" ;;
+    --statik) STATIK=1 ;;
     --keluar=*) OUT="${1#*=}" ;;
     --tanpa-reset) RESET=0 ;;
     --ukur) UKUR=1 ;;
@@ -72,6 +75,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+[ "$STATIK" = 1 ] && STEPS="$(statik_langkah)"
 DENYUT="${PREFLIGHT_DENYUT:-120}"
 RESET_GRACE="${PREFLIGHT_RESET_GRACE:-900}"   # H-1: the longest a step's own db reset may hold the database down (its timeout)
 SHA="$(git rev-parse HEAD)"
@@ -117,6 +121,8 @@ finish() {
   local verdict code
   verdict="$(putusan "$FAILED" "$(( VOID | NOTRUN ))")"
   case "$verdict" in RED) code=1 ;; VOID) code=3 ;; *) code=0 ;; esac
+  # --statik: a passing static run is NOT the full answer: its exit code is 10 (not 0, 1 or 3) and its last line says what did not run (guard unit, Part B)
+  [ "$STATIK" = 1 ] && [ "$verdict" = GREEN ] && code=10
   { echo "finished $(date -u +%FT%TZ)"; echo "RUN $verdict"; } >> "$SUM"
   if [ "$verdict" = RED ] && [ "$RESET" = 0 ]; then
     echo "RED on an UNRESET world (--tanpa-reset): its FAIL rows are NOT attributed to the code until a run with the forced reset reproduces them." >> "$SUM"
@@ -132,8 +138,13 @@ finish() {
     RED) line="FAIL (${FAILS# })" ;;
     *) if [ "$VOID" = 1 ]; then line="VOID ($(grep -m1 -E '^INFRA ' "$SUM" | sed -E 's/^INFRA +//' | cut -c1-160))"; else line="VOID"; fi ;;
   esac
-  [ "$NOTRUN" = 1 ] && line="$line (not run: $(nr_text))"
-  [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
+  if [ "$STATIK" = 1 ]; then
+    [ "$verdict" = GREEN ] && line="STATIC PASS (not run: $(for st in $DB_STEPS; do printf '%s ' "$st"; done | sed 's/ $//; s/ /, /g'): they need a database, so this is not the full answer)"
+    [ "$NOTRUN" = 1 ] && [ "$verdict" != GREEN ] && line="$line (not run: $(nr_text))"
+  else
+    [ "$NOTRUN" = 1 ] && line="$line (not run: $(nr_text))"
+    [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
+  fi
   echo "preflight: $line" >> "$SUM"
   echo "evidence: $OUT"
   echo "preflight: $line"
@@ -284,7 +295,7 @@ run_step() { # <name>
   local name="$1" cmd log="$OUT/$1.log" pid rc lost="" t0 next
   cmd="$(cmd_for "$name")" || { row "== $name: unknown step"; FAILED=1; return; }
   echo "== $name" >> "$SUM"
-  if [ "$RESET" = 1 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = migrations ]; }; then
+  if [ "$RESET" = 1 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = redcase ] || [ "$name" = migrations ]; }; then
     if ! timeout 900 npx --no-install supabase db reset --local > "$OUT/$name-reset.log" 2>&1; then
       local hb k sehat=1
       hb="$(heartbeat)" || sehat=0
@@ -295,6 +306,12 @@ run_step() { # <name>
       return
     fi
     echo "forced reset: done (supabase db reset --local)" >> "$SUM"
+  fi
+  # the pre-run check for the database steps that call no runner of their own (suite, plants and redcase ask it themselves)
+  if [ "$name" = migrations ] || [ "$name" = upgrade ]; then
+    if ! node scripts/dev/periksa-awal.mjs --perlu=db --akan-reset > "$log" 2>&1; then
+      row "INFRA  $name  the pre-run check refused: $(grep -m1 -E '^ +VOID ' "$log" | sed -E 's/^ +//' | cut -c1-200)"; VOID=1; return
+    fi
   fi
   t0=$(date +%s); next=$((t0 + DENYUT))
   setsid bash -c "$cmd" > "$log" 2>&1 < /dev/null &
@@ -314,6 +331,10 @@ run_step() { # <name>
   if [ -n "$lost" ]; then
     row "INFRA  $name  heartbeat lost after $(( $(date +%s) - t0 ))s: $lost (step stopped)"; VOID=1; return
   fi
+  # a runner the pre-run check refused (exit 3, «PRE-RUN CHECK: VOID») ran nothing: VOID, never a FAIL of the code
+  if [ "$rc" = 3 ] && grep -q '^PRE-RUN CHECK: VOID' "$log"; then
+    row "INFRA  $name  rc=3: the pre-run check refused: $(grep -m1 -E '^ +VOID ' "$log" | sed -E 's/^ +//' | cut -c1-200)"; VOID=1; return
+  fi
   # a row that could not run says so by its exit code (3) and a «NOT RUN: <reason>» line: never a PASS, whatever else it printed
   if [ "$rc" = 3 ] && [[ " baseline forward-only upgrade " == *" $name "* ]]; then
     local why; why="$(grep -m1 '^NOT RUN: ' "$log" | sed 's/^NOT RUN: //')"
@@ -322,7 +343,7 @@ run_step() { # <name>
   # the machine's health through the step: every beat READY (a lost one stopped it above) and READY at its end
   local hb sehat=1 k
   hb="$(heartbeat)" || sehat=0
-  if [ "$RESET" = 0 ] && { [ "$name" = suite ] || [ "$name" = plants ]; }; then
+  if [ "$RESET" = 0 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = redcase ]; }; then
     # I-2: a db step on a world that was not reset is not clean evidence; listed as INFRA, and its FAIL rows still count
     row "INFRA  $name  world: the database was not reset before this step (--tanpa-reset)"; VOID=1
   fi

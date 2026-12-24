@@ -201,6 +201,15 @@ begin
     jsonb_build_object('mastery_min', 0.6), 1, false, true, 300, 25, 'ITEMS_AND_OPTIONS', v_guru)
   returning id into v_defn;
 
+  -- E2a (20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+  perform selftest.as_owner();
+  perform selftest.as_draft_author();
+  perform public.validate_course_content(v_course);
+  perform selftest.as_owner();
+  perform selftest.as_draft_author();
+  perform public.run_mcq_quality(v_course);
+  perform selftest.as_owner();
+  perform selftest.as_user('kanonik-penyusun@pintar.test');
   foreach t in array array['STRUCTURED','VALIDATED','IN_REVIEW'] loop
     update public.lessons set status = t::public.content_status where id = v_les;
     update public.modules set status = t::public.content_status where id = v_mod;
@@ -556,6 +565,9 @@ begin
     update public.lessons l set status = t2::public.content_status from public.modules m
      where l.module_id = m.id and m.course_id = v_rev and l.status::text <> t2;
     update public.modules set status = t2::public.content_status where course_id = v_rev and status::text <> t2;
+    if t2 = 'VALIDATED' then  -- E2a: the content check runs on the package before it is marked
+      perform public.validate_course_content(v_rev); perform public.run_mcq_quality(v_rev);
+    end if;
     update public.courses set status = t2::public.content_status where id = v_rev and status::text <> t2;
     update public.assessment_definitions set status = t2::public.content_status
      where (course_id = v_rev or module_id in (select id from public.modules where course_id = v_rev)) and status::text <> t2;
@@ -1219,6 +1231,9 @@ begin
       update public.lessons l set status = t2::public.content_status from public.modules m
        where l.module_id = m.id and m.course_id = v_rev;
       update public.modules set status = t2::public.content_status where course_id = v_rev;
+      if t2 = 'VALIDATED' then  -- E2a: the content check runs on the package before it is marked
+        perform public.validate_course_content(v_rev); perform public.run_mcq_quality(v_rev);
+      end if;
       update public.courses set status = t2::public.content_status where id = v_rev;
       update public.assessment_definitions set status = t2::public.content_status
        where course_id = v_rev or module_id in (select id from public.modules where course_id = v_rev);
@@ -1707,6 +1722,9 @@ begin
     values (v_a, 'Matematika', 'SD', 'Kelas 5', 'Paket Tata Kelola ' || substr(md5(random()::text),1,6))
     returning id into v_probe;
     foreach t3 in array array['STRUCTURED','VALIDATED','IN_REVIEW'] loop
+      if t3 = 'VALIDATED' then  -- E2a: the content check runs on the package before it is marked
+        perform public.validate_course_content(v_probe); perform public.run_mcq_quality(v_probe);
+      end if;
       update public.courses set status = t3::public.content_status where id = v_probe;
     end loop;
     -- the author cannot approve: no CAN_REVIEW

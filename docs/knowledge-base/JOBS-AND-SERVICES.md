@@ -6,14 +6,14 @@
 
 | Workflow | Schedule (UTC) | What it does | **State on 1 Dec** |
 |---|---|---|---|
-| `backup-offsite.yml` | `0 20 * * *` (03:00 WIB) | The nightly independent backup of production and staging, to the owner's own bucket outside Supabase and Vercel; fails closed | **Switched off:** a scheduled run happens only while the repository variable `PINTAR_OFFSITE_BACKUP` is `on`. Recent scheduled runs are **skipped** |
-| `production-watch.yml` | `17 * * * *` (hourly) | Looks at production from outside, read-only | **Switched off** (`PINTAR_PRODUCTION_WATCH`). Recent scheduled runs are **skipped** |
-| `restore-drill.yml` | `41 21 1 * *` (monthly) | The recovery drill on the newest backup bundle | **Switched off** (`PINTAR_RECOVERY_DRILL`). The last scheduled run (2 Nov) was **skipped** |
-| `key-possession-check.yml` | `23 2 1 1,4,7,10 *` (quarterly) | Each custodian proves their recovery key still works | **Switched off** (`PINTAR_POSSESSION_CHECK`). No scheduled run is recorded yet |
-| `environment-facts.yml` | `17 19 * * *` (daily) | Reads what each environment actually runs; read-only | **Running:** daily runs succeed |
+| `backup-offsite.yml` | none since 4.1's stage 0: by hand only | The independent backup of production and staging, to storage outside Supabase and Vercel; fails closed | Status is held in the restricted repository. |
+| `production-watch.yml` | `17 * * * *` (hourly) | Looks at production from outside, read-only | Status is held in the restricted repository. |
+| `restore-drill.yml` | `41 21 1 * *` (monthly) | The recovery drill on the newest backup bundle | Status is held in the restricted repository. |
+| `key-possession-check.yml` | `23 2 1 1,4,7,10 *` (quarterly) | A scheduled possession check | Status is held in the restricted repository. |
+| `environment-facts.yml` | `17 19 * * *` (daily) | Reads what **staging** actually runs; read-only, with one login meant to read the versions of staging's migrations and nothing else; the check is red if it can do more. Production's half is `production-facts.yml`: by hand, with the owner's approval | **Running.** On 24 Dec 2026 it was red because the new token reaches staging only. From the merge of 24 Dec it is expected red until staging's first update by hand, because staging no longer follows main by itself |
 | `actions-spend.yml` | `41 1 * * *` (daily) | Measures the previous day's Actions consumption and waste by workflow; read-only. The estimate is resource consumption, not expenditure; 600 minutes is an advisory alert, never a failure (owner, 2 Dec). Red only for waste or a chargeable runner | **Running:** daily runs succeed |
 
-**Why four are off:** they are switched on at production readiness, by the owner. The skipped runs prove that the schedule gate holds. They do **not** prove that a missing secret fails closed, and **that test runs at switch-on** (PRODUCTION-READINESS-REGISTER, PRQ-1). Until then, a backup or drill runs only by hand (`workflow_dispatch`). **An incoming engineer must not assume nightly backups are running.** **Documenting that a job exists is never confirmation that it operates** (owner, 1 Dec). These four are production-readiness conditions PR-4, PR-5, PR-6 and PR-27 in the readiness register, and stay listed there until each is switched on and its switch-on test passes.
+**Status of the scheduled jobs above is held in the restricted repository.** **Documenting that a job exists is never confirmation that it operates.**
 
 ## 2 · Scheduled jobs inside the database (pg_cron)
 
@@ -34,7 +34,7 @@ Every PINTAR database job is **declared once** in `public.pintar_jadwal_daftar()
 | **Supabase** | Database, Auth and Storage, as two projects: staging (`pintar-staging`) and production (`pintar-prod`). Production is untouched at migration 111 | `supabase/`, `staging.yml`, `deploy-supabase-production.yml`, `configure-supabase-auth.yml` |
 | **Vercel** | Hosting the app (staging and production), region `sin1` (`vercel.json`) | `deploy-vercel-production.yml`, `docs/deployment/` |
 | **GitHub** | The repository, Actions (CI, staging, the scheduled jobs above) and the review records | `.github/workflows/` |
-| **Cloud object storage (the owner's own bucket)** | The offsite backup target, outside Supabase and Vercel | `backup-offsite.yml`, `docs/recovery/` |
+| **Cloud object storage** | The offsite backup target, outside Supabase and Vercel | `backup-offsite.yml`, `docs/recovery/` |
 | **An SMTP provider** | Auth email (codes and recovery), **and the app's own email**, sent over the same SMTP through nodemailer | `configure-supabase-smtp.yml`; `src/app/api/_email/` (the `PINTAR_SMTP_*` settings) |
 | **The Claude API** | **Inactive:** the runner is closed (owner, option D, 1 Dec). No key is installed and no calls are made | `docs/post-4.1/CLAUDE-API-ASSESSMENT.md` |
 | **Mailpit** | The local mail sink, for development and CI only. Not a hosted service | `scripts/dev/` |
@@ -44,4 +44,3 @@ Every PINTAR database job is **declared once** in `public.pintar_jadwal_daftar()
   - no error-monitoring service;
   - no web-font CDN (fonts are served with the app);
   - no AI provider in use.
-  - Google Drive backup tooling exists only as an unmerged proposal (PR #9).

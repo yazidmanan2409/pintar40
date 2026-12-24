@@ -24,6 +24,8 @@
 import { existsSync, symlinkSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tolakanUrl } from "./titik-lokal.mjs";
+import { kalimatVoid, periksaAwal } from "./periksa-awal.mjs";
+import { periksaLain, bacaFloorLain } from "./floor-lain.mjs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -35,11 +37,23 @@ const DB = arg("db-url") || process.env.DB_URL || "postgresql://postgres:postgre
   const tolakan = tolakanUrl(DB);
   if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
 }
+// the pre-run check, before any group; it keeps no lock, because its steps start runners of their own
+{
+  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl: DB, pegang: false });
+  if (salah.length) { process.stderr.write(`${kalimatVoid(salah).join("\n")}\n`); process.exit(3); }
+}
 const only = arg("group");
 const { default: yaml } = await import(join(repo, "node_modules/js-yaml/index.js"));
 const ref0 = arg("ref") || "HEAD";
 const job = yaml.load(spawnSync("git", ["show", `${ref0}:.github/workflows/ci.yml`], { cwd: repo, encoding: "utf8", maxBuffer: 64 << 20 }).stdout).jobs["red-case"];
 const groups = job.strategy.matrix.include.filter((g) => !only || g.group.includes(only));
+
+// guard unit, Part C: a whole run of the job as it stands at HEAD must find exactly the cases of the floor; a lost case is not a green
+if (!only && !arg("ref")) {
+  const jumlah = groups.reduce((n, g) => n + String(g.cases).split(/\s+/).filter(Boolean).length, 0);
+  const salah = periksaLain("redcase", jumlah, bacaFloorLain(repo));
+  if (salah.length) { for (const m of salah) process.stderr.write(`redcase-local: FAILED — ${m}\n`); process.exit(1); }
+}
 
 const sh = (cmd, cwd, env = process.env) => spawnSync("bash", ["-e", "-o", "pipefail", "-c", cmd], { cwd, env, encoding: "utf8", maxBuffer: 256 << 20 });
 const wt = join(tmpdir(), `pintar-redcase-${process.pid}`);

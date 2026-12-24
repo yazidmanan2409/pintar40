@@ -60,11 +60,11 @@ export const c3wZStaticTests: SelfTest[] = [
       c.expect(!/notFound\(/.test(koreksi), "the key-correction page tells an unknown id apart from a forbidden one (an existence oracle, V-3)");
       // N-6 and N-7 on Kanonik's withdraw form
       const kanonik = baca("src", "app", "studio", "kanonik", "page.tsx");
-      const tarik = /<form action=\{withdrawDistributionAction\}[\s\S]*?<\/form>/.exec(kanonik)?.[0] ?? "";
+      const tarik = /<FormAksi aksi=\{withdrawDistributionAction\}[\s\S]*?<\/FormAksi>/.exec(kanonik)?.[0] ?? "";
       c.expect(tarik !== "", "Kanonik's withdraw form was not found");
       c.expect(/akibat=\{<p>\{s\("studio\.kanonik\.tarik\.akibat"\)\}<\/p>\}/.test(tarik) && !/studio\.kanonik\.ditarik/.test(tarik),
         "N-6: the withdraw confirmation still says the result («… sudah berakhir») before the admin confirms");
-      c.expect(/<span>\{s\("studio\.kanonik\.izin_berlaku"\)\}<\/span>\s*<select[^>]*name="distribusi"/.test(tarik) && !/studio\.paket\.judul/.test(tarik),
+      c.expect(/<PilihAksi nama="distribusi" label=\{s\("studio\.kanonik\.izin_berlaku"\)\}/.test(tarik) && !/studio\.paket\.judul/.test(tarik),
         "N-7: the withdraw select is not labelled «Izin yang berlaku»");
       for (const [k, id, en] of KATA) {
         c.expect(t(k, "staff", { locale: "id" }) === id, `${k} (id): ${t(k, "staff", { locale: "id" })}`);

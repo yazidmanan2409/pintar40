@@ -245,8 +245,7 @@ records the Advisor findings accepted by design, including SECURITY DEFINER func
 - **Suites:** `selftest/db/fable01.sql` .. `fable22.sql`, with the BOB and WP database plants, run in CI. The latest CI
   was 37775379355 on dab5c12, 18/18, per the handoff facts.
 - **Recovery caveat:** a dump restored into a new Supabase project re-grants `anon` and `authenticated` default
-  privileges. Every internal SECURITY DEFINER function then becomes callable unless revoked again
-  (`docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`, "Why the privileges open").
+  privileges. Every internal SECURITY DEFINER function then becomes callable unless revoked again.
 
 ---
 
@@ -377,8 +376,7 @@ removed from `public_surface_registry` (`20261008100000_lesson_content_is_not_pu
 - **Keys:** versioned env vars `CERT_SECRET_KEY_V1`, `CERT_SECRET_KEY_V2`, … read only by `src/lib/certificates/keyring.ts`
   (`server-only`; INV-07). Earlier versions stay loaded as verify-only and are never deleted. F01-S03 limits which
   modules read which secret class.
-- **Escrow (D-107(b) D8):** no offline plaintext copy of `CARD_PEPPER` or the certificate keys. Dual-recipient encrypted
-  escrow is the path, and it is not active yet (B5; §10).
+- **Escrow (D-107(b) D8):** no offline plaintext copy of `CARD_PEPPER` or the certificate keys. Status is held in the restricted repository.
 
 ### 7.2 Sealing
 `20261201100000_a_certificate_is_numbered_by_its_holder_and_sealed_at_issuance.sql` (CR-02, CR-01):
@@ -473,33 +471,9 @@ removed from `public_surface_registry` (`20261008100000_lesson_content_is_not_pu
   own school (D-123(5)).
 
 ### 10.2 Backup and DR (#150)
-- **Verdict: NOT PASS for PRODUCTION READY, accepted (D-104, D-105).** Source:
-  `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md` §"Verdict". Restated in `docs/recovery/EVIDENCE-INDEX-150.md` §1.
-- **Items in the review:**
 
-  | Item | Status |
-  |---|---|
-  | B1 (G2, hosted native restore, 24/24, 8 min 03 s) | **CLOSED 6 Oct** |
-  | B2 (production's 7 daily backups seen; PITR off) | **CLOSED 6 Oct** |
-  | B3 (machine-readable backup list; G6 refuses production applies until token C1, O2) | open |
-  | B4 / B9 (copy outside Supabase; Storage files) | WP-B built, not active |
-  | B5 (durable-secret escrow) | built against stand-ins, not active |
-  | B6 (recovery rests on one person; R2 and second custodian) | WP-D **not started** |
-  | B7 (production watch) | built, off until release |
-  | B8 (reconstruction) | WP-C built, hosted rehearsal O8 open |
+Status is held in the restricted repository.
 
-  The handoff brief's "B1–B7 with the owner" does not match the review. B1 and B2 are closed; B3–B9 are the open set.
-- **Decisions:**
-  - D-107: plan rev. 2, S3 Singapore with Object Lock, R1+R2 OpenPGP, 35-day and 12-month retention, the dedicated
-    `pintar_backup` credential.
-  - D-107(c) A7: `pintar_backup` has `pg_read_all_data` with BYPASSRLS and can read every tenant. It is kept out of the
-    app runtime and never logged.
-  - D-108: the `supautils` residual. The role can create or drop allow-listed extensions. `default_transaction_read_only`
-    is a safety default, not a boundary. Extension-baseline checks on every backup and restore (D-108(c)); see
-    `docs/recovery/extension-baseline.json`.
-  - D-109: migration 162 for staging only; escrow-first minting; no R1-only production bundles.
-  - D-110: school data ownership, NO HOSTAGE DATA, a principle and not a 4.0 feature.
-  - D-111: checkpoint GREEN to proceed to owner infrastructure, "not #150 PASS, not PRODUCTION READY".
 - **Migration:** `20261125100000_a_backup_reads_everything_and_writes_nothing.sql`.
 - **Tests:** DR-S01..S17, DR-D01..D03 (`selftest/dr150*.test.ts`).
 - **Register:** CR-66 (closure register).
@@ -631,11 +605,11 @@ L4-C01 asserts:
 | **CR-92** | «Komputer siapa ini?» from Akun saya preselects «shared». `/perangkat` asks `sesi_periksa` without the browser's identity (`src/app/perangkat/page.tsx`). The stored choice is unaffected | Minor defect, open | CR-92; D-132(n) |
 | L4 finding 6 | Peran & akses role list unbounded, a revoke form per row | Open, minor | L4 report §7 |
 | CR-23 / QN2 | Leaked-password check: staging on, production not read | Record pending; Gate 8 | closure register |
-| CR-66 | #150 backup/DR: NOT PASS (§10.2) | Open | closure register; D-111 |
+| CR-66 | Operational resilience item (§10.2) | Status is held in the restricted repository. | closure register; D-111 |
 | CR-69 | Break-glass, a second production SYSTEM_ADMIN (D-122(2)) | Not done | closure register |
 | CR-67 | IP forwarding and its forwarding key (BOB-12 staging acceptance; `src/lib/auth-forwarding.ts`) | Open | closure register |
 | CR-74 | Legal and data-protection gate (UU PDP, PSE, consent, retention, privacy notice), AI-tooling policy (D-112(a)) | Open | closure register |
-| D-108(e) | Provider question: can `supautils` extension create/drop be restricted for `pintar_backup` | Open, non-blocking | D-108 |
+| D-108(e) | Operational resilience decision | Status is held in the restricted repository. | D-108 |
 | D-133(e) | SYSTEM_ADMIN may grant any school role at the database: standing, audited authority | By ruling; a change needs a new ruling | §4.4 |
 | Production drift | Production app at 5b5b68d with 111 migrations against 177 on main. Every control added since is absent there, D-102 included. The production database was not read | Release gate (Gate 8 / REL items) | handoff facts |
 | OD-9 | Transfer consent policy not invented in code | **UNVERIFIED** whether ruled | §9 |
@@ -644,4 +618,3 @@ L4-C01 asserts:
 
 Other notes:
 - D-033 records accepted Advisor findings, for example SECURITY DEFINER functions callable by signed-in users.
-- A restore into a new project re-opens default privileges (§3.3). Both should be re-read before production.

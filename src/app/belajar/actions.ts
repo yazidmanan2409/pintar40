@@ -10,7 +10,8 @@ import { tujuanInternal } from "@/lib/tujuan";
 import { supabaseServer } from "@/lib/supabase/server";
 import * as engine from "@/lib/assessment-engine";
 import type { LearnerAnswer } from "@/lib/assessment-engine";
-import { galatPemeliharaan, HALAMAN_PEMELIHARAAN, arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
+import { galatPemeliharaan, HALAMAN_PEMELIHARAAN, arahTolakMulai, PESAN_LULUS, PESAN_MULAI_DITOLAK } from "@/lib/pemeliharaan-kontrak";
+import { arahDitolak } from "@/lib/tolak-mulai";
 import { kodePengerjaanDariGalat, type HasilPulih, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 async function db() {
@@ -177,6 +178,8 @@ export async function tandaiBacaUlang(permintaan: string, pelajaran: string) {
  */
 export async function mulaiAsesmen(formData: FormData) {
   const penugasan = String(formData.get("penugasan") ?? "");
+  // L2: a value that is not the shape of an id never reaches the database (and so never its error text): it goes back as a stale button does
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   // L-1. `kembali` is the same question as `lanjut` wearing another name, and
   // it was the weaker of the two: unvalidated entirely, while the educator side
   // had already stopped taking its destination from the form and said in its
@@ -185,7 +188,7 @@ export async function mulaiAsesmen(formData: FormData) {
   // the value is untrusted however it was drawn. The legitimate destinations
   // -- /belajar and /belajar/<tugas> -- pass through unchanged.
   const kembali = tujuanInternal(formData.get("kembali"), "/belajar");
-  if (!penugasan) redirect(kembali);
+  if (!UUID.test(penugasan)) redirect(kembali);
   // No eligibility check here: `start_learning_session()` asks
   // `may_start_assessment()` itself, inside the database, from the JWT. A check
   // in this process would be a second opinion that can drift from the first.
@@ -211,7 +214,9 @@ export async function mulaiAsesmen(formData: FormData) {
     if (galatPemeliharaan({ code: err.code ?? null, message: (e as Error).message })) redirect(HALAMAN_PEMELIHARAAN);
     // AR-C, L-166 (Daisy 07:56Z (a)): a start refused because a pass is in force (a stale «Mulai») returns to the page,
     // which says so in its own words (SudahLulus), never an error
-    if (/\bPASSED_IN_FORCE\b/.test(String((e as Error).message ?? ""))) redirect(kembali);
+    if ((e as Error).message === PESAN_LULUS) redirect(kembali);
+    // a start the database refuses is said on the screen it was pressed from, never an error page; a fault still throws
+    if ((e as Error).message === PESAN_MULAI_DITOLAK) redirect(arahDitolak(kembali));
     throw e;
   }
   redirect(kembali);

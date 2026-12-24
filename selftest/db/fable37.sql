@@ -223,7 +223,9 @@ begin
     perform selftest.as_owner();
     for r in select * from (values
         ('the learner',                u_murid,   'hasil=1 jawaban=1 soal=1 integritas=0 kemajuan=1 sesi=1 koreksi=0'),
-        ('the Kepala departemen of A', u_kadep_a, 'hasil=1 jawaban=1 soal=1 integritas=1 kemajuan=1 sesi=1 koreksi=1'),
+        -- RESTATED FOR P1 (migration 20270202100000; owner direction of 14 Dec): the Kepala departemen no longer reads another person's answers
+        -- or questions shown BY THE TABLE (jawaban=0 soal=0); every other cell is as it was. Their exceptional path is jawaban_untuk_pemeriksaan.
+        ('the Kepala departemen of A', u_kadep_a, 'hasil=1 jawaban=0 soal=0 integritas=1 kemajuan=1 sesi=1 koreksi=1'),
         ('the Admin sekolah (D5)',     u_admin,   'hasil=0 jawaban=0 soal=0 integritas=1 kemajuan=1 sesi=1 koreksi=1'),
         -- RESTATED FOR AR-B L-134 (Sharon's ruling revised (a), accepted as stated): the sitting was reclassified by an
         -- integrity review, so its teacher reads no result row of it (assessment_result_readable); the Kepala departemen,

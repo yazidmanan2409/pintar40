@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { MENIT_TAMBAHAN, kunciKodePengerjaan, menitDari, tindakanUntuk, type BarisPengerjaan, type KodePengerjaan, type Tindakan } from "@/lib/pengerjaan-kontrak";
-import { isi, waktuSekolah } from "@/lib/pengerjaan-tampil";
+import { waktuSekolah } from "@/lib/pengerjaan-tampil";
+import { isi, pecahLabel } from "@/lib/isi";
 import { akhiriSesiAksi, izinkanLanjutAksi, lanjutkanSesiAksi, mintaKesempatanAksi, tambahWaktuAksi, tutupDitahanAksi } from "@/app/mengajar/pengerjaan-aksi";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import TombolKirim from "@/components/TombolKirim";
@@ -60,15 +61,15 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
   );
   // A3 (Daisy §1): the teacher meets RECOVERY_NOTHING in their own sentence (the sitting finished or closed meanwhile)
   const pesan = (k: KodePengerjaan) => (k === "RECOVERY_NOTHING" ? s("atur.izinkan.tidak_ada")
-    : s(kunciKodePengerjaan(k)).replace("{kelas}", kelasNama ?? ""));
+    : isi(s(kunciKodePengerjaan(k)), { kelas: kelasNama ?? "" }));
   const galat = (untuk: Tindakan) => (kode && tindakan === untuk ? <BarisHasil nada="gagal">{pesan(kode)}</BarisHasil> : null);
   const pilihan = (kunci: HleEvent, nilai: string) => {
-    const [depan, ...sisa] = s(kunci).split(": ");
+    const { depan, sisa } = pecahLabel(s(kunci));
     return (
       <li>
         <label className="pin-cepat-centang">
           <input type="radio" name="cara" value={nilai} required aria-describedby={`atur-cara-${nilai}-arti`} />
-          <span><strong>{depan}</strong>{sisa.length > 0 ? `: ${sisa.join(": ")}` : ""}</span>
+          <span><strong>{depan}</strong>{sisa !== null ? `: ${sisa}` : ""}</span>
         </label>
         <p id={`atur-cara-${nilai}-arti`} className="pin-hint">{s(`${kunci}.arti` as HleEvent)}</p>
       </li>

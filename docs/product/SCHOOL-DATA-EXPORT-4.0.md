@@ -34,9 +34,9 @@ only.
 ## B. What the PINTAR team could supply by hand
 
 - **Nothing scoped to one school exists.** No script, workflow or admin screen extracts one school's data.
-- `scripts/recovery/backup.mjs` (`backup-offsite.yml`, on `main` since 6 Oct, **not yet active**: O3-O7) backs up the
-  **whole** database and **every** Storage object, encrypted to the recovery keys; `restore-bundle.mjs` restores a
-  whole bundle. Supabase's own daily backups are likewise whole-database.
+- `scripts/recovery/backup.mjs` (`backup-offsite.yml`, on `main` since 6 Oct) backs up the
+  **whole** database and **every** Storage object; `restore-bundle.mjs` restores a
+  whole bundle. Supabase's own daily backups are likewise whole-database. Status is held in the restricted repository.
 - The SYSTEM_ADMIN screens show any school's summaries (printable, as in A) and, on screen only, the latest 50 audit
   rows, enrolments, roles and transfers. No downloads.
 - So, for one school today, the only operator path would be to restore or query a whole-database copy by hand. There
@@ -71,10 +71,8 @@ workflows; no export path was found for:
   deleted at all (`institutions_no_delete`, `persons_no_delete`); the audit log cannot be deleted. OD-5
   (`docs/rebuild/11-PINTAR-OPEN-DECISIONS.md:80-95`) is "architecture resolved; legal durations open", and forbids
   inventing legal retention periods.
-- **Backups outlive deletion.** Two layers, not one: **today**, Supabase's own daily backups, kept **7 days** (D-103);
-  **once active** (built, not yet switched on: O3–O7), the independent encrypted copies, kept **35 days** (daily) and
-  **12 months** (monthly) (D-107 D4). `docs/recovery/OFFSITE-BACKUP-DESIGN.md:74-76` notes that data removed from
-  PINTAR remains in backups until they age out.
+- **Backups outlive deletion.** a document held in the restricted repository notes that data removed from
+  PINTAR remains in backups until they age out. Status is held in the restricted repository.
 - **Student transfer between PINTAR schools is built, as a move inside PINTAR, not an export.** Only enrolments and
   memberships are portable (`supabase/migrations/20260912004527_transfer_rollover.sql:15-19`); certificates, content,
   the audit log and role assignments stay with the school. The authorise action sends an empty consent record

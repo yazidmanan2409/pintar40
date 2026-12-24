@@ -28,7 +28,7 @@
 | **C4** | **Personal device:** D-009's ~7-day staff behaviour kept, unless Gate 0 evidence requires a security correction. **Shared device:** 5 min of genuine inactivity → server-enforced PIN lock; 60 min locked or unattended → that device's session ends. **Fallback** if the lock fails Gate 6: 15 min inactivity → automatic sign-out, no PIN resume. **No client-only lock.** Class-card sessions unchanged. |
 | **C5** | Recovery by PINTAR ID + PIN: 3 wrong → locked 1 h; after expiry 3 wrong → 4 h; after expiry 3 wrong → **SUSPENDED** (no automatic retries after that). Restore only by (1) successful email recovery **followed by a NEW PIN**, or (2) an authorised, audited platform-admin reset that also **forces a NEW PIN**. The old PIN never becomes usable again after a suspension. It locks **only this recovery method**, never the account, sessions, other devices or email recovery. |
 | **C6** | Levels 1–2 return to 0 after 30 clean days without a recovery-PIN failure. A successful legitimate PIN recovery resets the ladder. Suspension never clears with time, only through C5's restore paths. |
-| **C7** | Security and recovery events notify (1) the **account owner** and (2) the **platform admin**, recipient `admin_gt@pintarselalu.com`. **No school-admin notification in 4.0.** No cross-school security information. |
+| **C7** | Security and recovery events notify (1) the **account owner** and (2) the **platform admin**, recipient the platform security mailbox. **No school-admin notification in 4.0.** No cross-school security information. |
 | **C8** | One PINTAR-controlled email path for: (1) activation code, (2) resend, (3) recovery, (4) password changed, (5) PINTAR Digital Card, (6) security and recovery notices. Supabase may issue the codes, but users see PINTAR communications. PINTAR enforces its own send limits. Privileged operations stay server-side, and no powerful credential reaches the browser. Gate 0 fixes the sending architecture and deliverability. |
 | **C9** | Username: globally unique; canonical lowercase; `a–z 0–9 . _`; 4–20 characters; starts with a letter; never shaped like an email, a PINTAR ID or a pure number; reserved-name rules; resolved server-side only; protected against enumeration; races settled by a database unique index. **No self-service username change in 4.0**: the name chosen at activation is fixed. A genuine correction is an exceptional, audited platform-admin operation. No rename flow, change history or reservation of old names. |
 | **C10** | Existing staff are not recreated, and no duplicate person or account is made. They complete activation: fresh code → username → password → PIN → PINTAR ID and card → their home. Treated as having no known password. Rehearsed on staging first. The sole production system admin is protected by a **documented and tested break-glass procedure before the production release**. Evidence (28 Sep, read-only): production 1 person / 1 EMAIL account (system admin) / no cards / no sessions; staging 3 EMAIL accounts + 50 synthetic cards; no duplicates or orphans. |
@@ -83,9 +83,9 @@
 |---|---|
 | FROM (what users see) | **Tim PINTAR <noreply@pintarselalu.com>** (staging: "Tim PINTAR (Staging)") |
 | Reply-To / public contact | **info@pintarselalu.com** |
-| Security recipient and initial email-operations owner (C7) | **admin_gt@pintarselalu.com** |
+| Security recipient and initial email-operations owner (C7) | **the platform security mailbox** |
 | SMTP authentication mailbox | noreply@pintarselalu.com (technical; never shown to users) |
-| Reserved for future security operations | security@pintarselalu.com (exists; unused in 4.0) |
+| Reserved for future security operations | the reserved security mailbox (exists; unused in 4.0) |
 
 The SMTP settings and the four Vercel variable names are in `GATE-0-FACTS.md` §2.
 

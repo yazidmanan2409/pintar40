@@ -39,15 +39,24 @@ jobs:
   probe:
     name: one synthetic learner, locked and released, through the product
     if: github.ref == 'refs/heads/main'
+    environment: staging
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD != '' }}
+          STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' }}
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+        run: |
+          kurang=""; for n in GS_MAILBOX_PASSWORD STAGING_SUPABASE_ACCESS_TOKEN STAGING_SUPABASE_DB_URL; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
       - name: The school is a Golden School test school
         env:
           SLUG: ${{ inputs.slug }}
         run: |
           set -euo pipefail
-          printf '%s' "$SLUG" | grep -Eq '^sekolah-uji-[a-z0-9-]{1,30}$' || { echo "::error::«$SLUG» is not a sekolah-uji- school"; exit 1; }
+          [[ "$SLUG" =~ ^sekolah-uji-[a-z0-9-]{1,30}$ ]] || { echo "::error::«$SLUG» is not a sekolah-uji- school"; exit 1; }
       - name: Not while staging.yml runs; main's head is the dispatched commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,8 +69,8 @@ jobs:
           done
           head=$(api commits/main | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
           [ "$head" = "$GITHUB_SHA" ] || { echo "::error::main's head is $head, not the dispatched commit $GITHUB_SHA"; exit 1; }
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: Playwright (the audit harness's version)
@@ -119,7 +128,7 @@ jobs:
           open=$(db "select coalesce(string_agg(person_id::text, ' '), '') from public.person_suspensions where ended_at is null and note like '%(run ${run6})%'" | grep -v '^BEGIN\|^COMMIT')
           if [ -n "$open" ]; then echo "::error::suspension(s) this run left open, by person id: $open. Reinstating needs PA's session: the owner's"; exit 1; fi
           echo "no suspension of this run is left open"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ always() }}
         with:
           name: staging-auth-probe-41

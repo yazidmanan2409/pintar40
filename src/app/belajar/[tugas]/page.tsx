@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { t, format, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
@@ -8,11 +9,14 @@ import { posisi, putusan, statusKey, artiKey, barisLangkah, kalimatKesempatan, t
 import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 import JejakSiklus from "@/components/siklus/JejakSiklus";
 import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
 import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
 import { labelTujuan } from "@/components/siklus/aksi";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]");
 
@@ -31,7 +35,9 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   const { tugas } = await params;
   const locale = await currentLocale();
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   // R-8 (X-2): the one guard every page of this assignment shares
   const mine = await tugasSaya(db, tugas);
@@ -57,7 +63,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // the line's words: the approved retake names its instrument; Daisy (ARC-KATA): the attempt left says its number, and
   // with no number from the database there is no line
   const teksBaris = !baris ? null
-    : baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST"))
+    : baris === "siklus.kartu.sekali_lagi" ? isi(s(baris as HleEvent), { instrumen: s("jenis.mode.POST_TEST") })
     : baris === "siklus.kartu.kesempatan_tersedia" ? kalimatKesempatan(teksKesempatan(s), kesempatan, (x) => format.number(x, locale))
     : s(baris as HleEvent);
 
@@ -152,19 +158,17 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
         {/* AR-C row 5 (C-5, L-59): two recommendation blocks, each from its own sitting and named by its source (Daisy §8);
             beside a certifying Uji Penguasaan result the Pemetaan Awal block shows no KUAT card */}
         {adaSaranAwal || adaSaranUji ? (
-          <section className="pin-sec" data-peta-bab="">
-            <h2>{s("siklus.peta_anda")}</h2>
-            <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />
-            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} />
-          </section>
+          <Bagian id="pin-peta-bab" tingkat={2} judul={s("siklus.peta_anda")} dataAttr={{ "data-peta-bab": "" }}>
+            <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} stage={stage} tingkat={3} />
+            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} stage={stage} tingkat={3} />
+          </Bagian>
         ) : null}
 
         {lessons.length > 0 ? (
-          <section className="pin-sec">
-            <h2>{s("lesson.title")}</h2>
+          <Bagian id="pin-pelajaran" tingkat={2} judul={s("lesson.title")}>
             <div className="pin-list">
               {lessons.map((l) => (
-                <Link className="pin-row" key={l.lesson_id} href={`/belajar/${tugas}/pelajaran/${l.lesson_id}`}>
+                <BarisTautan key={l.lesson_id} href={`/belajar/${encodeURIComponent(tugas)}/pelajaran/${encodeURIComponent(l.lesson_id)}`} dataAttr={{ "data-baris-susun": "" }}>
                   <span className="pin-eyebrow">{l.modul}</span>
                   <span className="pin-title">{l.judul}</span>
                   <span className="pin-rowmeta">
@@ -172,10 +176,10 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
                       {s(lessonRead(l) ? "siklus.di.hasil" : "cycle.open")}
                     </span>
                   </span>
-                </Link>
+                </BarisTautan>
               ))}
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         <KakiPintar />

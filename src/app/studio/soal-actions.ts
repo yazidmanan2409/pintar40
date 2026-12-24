@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
-import { kodeGalat, rujukan } from "@/lib/galat-kontrak";
+import { catatGalat, kodeGalat, rujukan } from "@/lib/galat-kontrak";
 import { sekolahDari, wajibDalamKonteks } from "@/lib/konteks-server";
 import { sekolahSertifikat } from "@/lib/sertifikat-sekolah";
 import {
@@ -28,7 +28,7 @@ const pelajaranDari = (fd: FormData) => (/^[1-9]\d{0,3}$/.test(str(fd, "pelajara
 
 function catat(fn: string, e: { code?: string | null; message?: string | null } | null): string {
   const ref = rujukan();
-  console.error(`[studio ${ref}] ${fn} failed`, e?.code, e?.message);
+  catatGalat("studio", ref, fn, e);
   return ref;
 }
 
@@ -187,12 +187,14 @@ export async function tegaskanKoreksiAksi(fd: FormData): Promise<void> {
 export async function tolakKoreksiAksi(fd: FormData): Promise<void> {
   const koreksi = id(fd, "koreksi");
   if (!koreksi) redirect("/studio/tinjau");
+  // S1: no pre-check of the reason: the rpc's own CORRECTION_REASON_REQUIRED names the field; the address carries the code and the field's name, never the reason
   await wajibDalamKonteks({ sekolah: await sekolahDari("kursus", str(fd, "course")), atauPlatform: true }, "hasil");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("tolak_koreksi_kunci", { p_correction: koreksi, p_alasan: str(fd, "alasan") });
   if (error) {
     const kode = kodeKoreksiDariGalat(error);
-    kembaliKoreksi(koreksi, { hasil: "gagal", kode, ref: kode === "CORRECTION_FAILED" ? catat("tolak_koreksi_kunci", error) : undefined });
+    if (kode === "CORRECTION_FAILED") kembaliKoreksi(koreksi, { hasil: "gagal", kode, ref: catat("tolak_koreksi_kunci", error) });
+    kembaliKoreksi(koreksi, { hasil: "gagal", kode, ...(kode === "CORRECTION_REASON_REQUIRED" ? { bidang: "alasan" } : {}) });
   }
   kembaliKoreksi(koreksi, { hasil: "ok", kode: "DITOLAK" });
 }
@@ -239,6 +241,7 @@ export async function tulisCatatanAksi(fd: FormData): Promise<void> {
   const sasaran = `${item}:${opsi}`;
   const jangkar = `catatan-${item}-${opsi}`;
   await wajibDalamKonteks({ sekolah: await sekolahDari("soal", item) }, jangkar);
+  // S1: no pre-check of the note: the rpc's own NOTE_TEXT_INVALID names the field; the address carries the code and the field's name, never the note
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("catatan_peninjau_tulis", {
     p_item: item, p_opsi: opsi, p_isi: String(fd.get("isi") ?? ""), p_menggantikan: id(fd, "menggantikan"),
@@ -246,8 +249,8 @@ export async function tulisCatatanAksi(fd: FormData): Promise<void> {
   if (error) {
     const kode = kodeCatatanDariGalat(error);
     const ref = kode === "NOTE_FAILED" ? catat("catatan_peninjau_tulis", error) : undefined;
-    // the form stays open, with its sentence, and the tab puts back what was typed
-    redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar }));
+    // the form stays open, with its sentence (by the field when the code names it), and the tab puts back what was typed
+    redirect(alamatSoal(course, { pelajaran, c2h: "gagal", c2: kode, catatan: sasaran, ref, jangkar, ...(kode === "NOTE_TEXT_INVALID" ? { bidang: "isi" } : {}) }));
   }
   redirect(alamatSoal(course, { pelajaran, c2h: "ok", c2: "TERSIMPAN", c2s: sasaran, jangkar }));
 }

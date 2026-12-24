@@ -40,10 +40,31 @@ jobs:
   rehearsal:
     if: github.ref == 'refs/heads/main'
     name: staging → logical backup → empty stack → compare
+    environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - name: Staging's credentials for this job are set (names only)
+        env:
+          STAGING_SUPABASE_ACCESS_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN != '' }}
+          STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL != '' }}
+        run: |
+          kurang=""; for n in STAGING_SUPABASE_ACCESS_TOKEN STAGING_SUPABASE_DB_URL; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set for staging:$kurang (the owner enters them in GitHub)"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Credentials present, and they are staging's
         env:
@@ -83,7 +104,7 @@ jobs:
           [ "$code" = 200 ] && printf '%s' "$body" | jq -r '(.selected_addons // []) | map("\(.type)=\(.variant.identifier // .variant.id // "-")") | "selected: " + (if length > 0 then join(", ") else "none" end)'
           exit 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"   # W9.18: as staging.yml and the production apply job
 
@@ -97,11 +118,6 @@ jobs:
           printf 'n\nn\n' | supabase init --force >/dev/null
           sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
           grep -n '^major_version' supabase/config.toml
-          # Fix at the cause (12 Nov; journeys run 43272615741, the third «address already in use» on 54322 after 7 Nov's
-          # CI 42376999983 and 42377635978): the stack's host ports 54320-54329 lie in Linux's ephemeral range (32768-60999),
-          # so an outbound connection made before the stack starts (npm ci, Docker's image pulls) can be given 54322 as its
-          # source port, and the database then cannot bind it. Reserved here, no outbound connection is given one of them.
-          sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329
           supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit
           supabase status -o env > "$RUNNER_TEMP/leer.env"
           val() { grep -E "^$1=" "$RUNNER_TEMP/leer.env" | head -1 | cut -d= -f2- | tr -d '"'; }

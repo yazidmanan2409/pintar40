@@ -111,7 +111,10 @@ export const studio3bTests: SelfTest[] = [
       ];
       for (const [f, pola] of tetap) {
         const src = baca(repoRoot, f);
-        for (const p of pola) c.expect(p.test(src), `${f} lost ${p.source}, which a selftest or a journey selects`);
+        // RESTATED FOR S1: a converted form draws its fields with the Studio field components (nama="x"), which put the same name="x"
+        // on the input (S1-F01 reads each); the form's own id is the page's
+        const studio = (p: RegExp) => (p.source.startsWith('name="') ? new RegExp(`nama="${p.source.slice(6)}`) : null);
+        for (const p of pola) c.expect(p.test(src) || (studio(p)?.test(src) ?? false), `${f} lost ${p.source}, which a selftest or a journey selects`);
       }
       // the empty states are Daisy's (Kosong), on the pages that list something
       for (const f of ["src/app/studio/bank/page.tsx", "src/app/studio/integritas/page.tsx", "src/app/studio/kanonik/page.tsx"]) {
@@ -153,20 +156,23 @@ export const studio3bTests: SelfTest[] = [
       // the page
       const hal = kode(baca(repoRoot, "src/app/studio/definisi/page.tsx"));
       for (const [nama, ket] of [["mode", "the assessment type"], ["bank", "what it is used for"], ["acak", "the order"]] as const) {
-        c.expect(new RegExp(`<input type="radio" name="${nama}"`).test(hal) && !new RegExp(`<select[^>]*name="${nama}"`).test(hal),
+        // RESTATED FOR S1: the radio group is a RadioAksi field (it draws the same radio inputs, the choices handed to it as a list)
+        c.expect(new RegExp(`<RadioAksi nama="${nama}"[^>]*kelasPilihan="pin-pilihan"`).test(hal) && !new RegExp(`<select[^>]*name="${nama}"`).test(hal),
           `${ket} is not a group of radio rows (components/Radio: two to four options)`);
       }
-      c.expect((hal.match(/<label (?:key=\{[\w.]+\} )?className="pin-pilihan">/g) ?? []).length >= 5 && (hal.match(/<fieldset className="pin-fieldset"/g) ?? []).length >= 5
-        && (hal.match(/<legend>/g) ?? []).length >= 5, "the choices are not 44 px rows in fieldsets with their question as the legend");
-      c.expect(/<input type="checkbox" name="jeda" \/>[\s\S]{0,120}<small>\{s\("studio\.definisi\.petunjuk\.jeda"\)\}<\/small>/.test(hal)
-        && /<input type="checkbox" name="luring" \/>[\s\S]{0,120}<small>\{s\("studio\.definisi\.petunjuk\.luring"\)\}<\/small>/.test(hal),
+      // (the three radio groups are RadioAksi fields, each a fieldset with its question as the legend; the two switches stay label rows)
+      c.expect((hal.match(/<RadioAksi nama="[^"]+" kelas="pin-fieldset" kelasPilihan="pin-pilihan" legenda=/g) ?? []).length === 3
+        && (hal.match(/<CentangAksi nama="[^"]+" kelasPilihan="pin-pilihan"/g) ?? []).length === 2
+        && (hal.match(/<fieldset className="pin-fieldset"/g) ?? []).length >= 2 && (hal.match(/<legend>/g) ?? []).length >= 2, "the choices are not 44 px rows in fieldsets with their question as the legend");
+      c.expect(/<CentangAksi nama="jeda"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.jeda"\)\}/.test(hal)
+        && /<CentangAksi nama="luring"[^>]*bantuan=\{s\("studio\.definisi\.petunjuk\.luring"\)\}/.test(hal),
         "the two switches are not checkbox rows with their explanation under them");
       for (const [nama, kunci] of [["jumlah", "jumlah"], ["keselamatan", "keselamatan"], ["ragu", "ragu"], ["tenggang_menit", "tenggang"], ["percobaan", "percobaan"]]) {
-        c.expect(new RegExp(`<BidangTeks id="definisi-[a-z]+" name="${nama}"[^>]*petunjuk=\\{petunjuk\\.${kunci}\\}`).test(hal), `«${nama}» has no hint under its label`);
+        c.expect(new RegExp(`<TeksAksi nama="${nama}"[\\s\\S]*?hint=\\{petunjuk\\.${kunci} \\?`).test(hal), `«${nama}» has no hint under its label`);
       }
-      c.expect((hal.match(/opsional=\{opsional\}/g) ?? []).length === 4 && /s\("studio\.definisi\.wajib"\)/.test(hal),
+      c.expect((hal.match(/ opsional=\{opsional\}/g) ?? []).length === 4 && /s\("studio\.definisi\.wajib"\)/.test(hal),
         "the optional numbers are not marked «(opsional)», or the form does not say once that the rest are required");
-      c.expect(!/name="tenggang"/.test(hal) && /name="tenggang_menit"/.test(hal), "the send grace is still asked in seconds");
+      c.expect(!/nama="tenggang"/.test(hal) && /nama="tenggang_menit"/.test(hal), "the send grace is still asked in seconds");
       c.expect(/batasDalamKata\(b as BatasMode, s\)/.test(hal) && !/late_sync_grace_max\} \{s\("studio\.definisi\.unit\.detik"\)\}/.test(hal),
         "the limits line still says the send grace in seconds");
       const aksi = kode(baca(repoRoot, "src/app/studio/actions.ts"));

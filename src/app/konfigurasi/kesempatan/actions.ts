@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { sekolahDari, wajibDalamKonteks } from "@/lib/konteks-server";
 import { ALAMAT_ANTREAN, kodePengerjaanDariGalat, type TempatAntrean } from "@/lib/pengerjaan-kontrak";
+import { catatGalat } from "@/lib/galat-kontrak";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -29,7 +30,7 @@ export async function putuskanKesempatanAksi(fd: FormData): Promise<void> {
   const { error } = await db.rpc("putuskan_percobaan", { p_permintaan: id, p_setuju: putusan === "setuju", p_alasan: bersih(fd.get("alasan")) || null });
   if (error) {
     const kode = kodePengerjaanDariGalat(error);
-    if (kode === "SITTING_FAILED") console.error("[kesempatan] putuskan_percobaan failed", error?.code, error?.message);
+    if (kode === "SITTING_FAILED") catatGalat("kesempatan", null, "putuskan_percobaan", error);
     redirect(`${alamat}${sambung}${new URLSearchParams({ k_kode: kode, untuk: id }).toString()}#k-${id}`);
   }
   redirect(`${alamat}${sambung}k_hasil=${putusan}#pin-kesempatan-hasil`);

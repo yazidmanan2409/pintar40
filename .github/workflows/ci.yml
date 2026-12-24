@@ -91,10 +91,10 @@ jobs:
       proven: ${{ steps.r.outputs.proven }}
       proven_by: ${{ steps.r.outputs.proven_by }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - id: r
@@ -110,8 +110,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -137,8 +137,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -160,10 +173,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -271,8 +297,21 @@ jobs:
           - { group: "db · bob37 bob24 bob39 bob04 fable04 l1f4 b2 l1f2 l1f4t", cases: " db-bob37-gates db-bob24-gates db-bob39-gates db-bob04-gates db-fable04-gates db-l1f4-gates db-b2-gates db-l1f2-gates db-l1f4-tutup-gates " }
           - { group: "db · bob01 bob35 wp7 bob26", cases: " db-bob01-gates db-bob35-gates db-wp7-gates db-bob26-gates " }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -700,7 +739,7 @@ jobs:
           do $d$
           declare src text; orig text;
           begin
-            orig := pg_get_functiondef('public.move_learning_assignment_release(uuid,uuid,text)'::regprocedure);
+            orig := pg_get_functiondef('public.release_move_target_reason(uuid,uuid,uuid)'::regprocedure);
             src := replace(orig, 'where c.course_id = v_target.course_id) then', 'where true) then');
             if src = orig then raise exception 'the plant did not neutralise the lineage check'; end if;
             execute src;
@@ -2087,10 +2126,10 @@ jobs:
       # fetch-depth 0 because assertions 4 and 5 compare this commit's manifest
       # against the previous one; a shallow clone silently skips them, which is
       # the failure mode this whole job exists to end.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Every frozen baseline document matches BASELINE-MANIFEST.json
@@ -2104,8 +2143,8 @@ jobs:
       # The pre-commit hook runs this on a contributor's machine only; a fresh
       # clone, --no-verify or an API commit skips it. This job makes the same
       # scan part of the verdict (Sharon, ENG-SKILLS-REVIEW E1).
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: sensitive-scan over the whole tree
@@ -2115,10 +2154,23 @@ jobs:
     name: selftest contract (strict, local stack)
     needs: [check, migrations-clean, migrations-upgrade-path, red-case]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -2130,7 +2182,7 @@ jobs:
       # reported as not sent. Loopback only; SMTP 54325, API 54324, as locally.
       - name: Mailpit sink (BOB-25)
         run: |
-          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 axllent/mailpit:v1.31.3 \
+          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 ghcr.io/axllent/mailpit:v1.31.3@sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d \
             --enable-chaos --smtp-auth-accept-any --smtp-auth-allow-insecure --disable-version-check
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null
@@ -2155,6 +2207,9 @@ jobs:
           PINTAR_SMTP_PASSWORD: sink-accepts-any
           PINTAR_BUILD_SHA: ${{ github.sha }}
           SELFTEST_APP_PORT: 3999
+          # CI-T2 (c): one JSON line per test and per section, written beside the results and never instead of them
+          # (selftest/waktu.ts); uploaded below as the baseline for the rationalisation phase
+          SELFTEST_TIMING_FILE: ${{ runner.temp }}/selftest-timing.jsonl
           SELFTEST_CI_UPSTREAM: >-
             {"check":"${{ needs.check.result }}",
              "migrations-clean":"${{ needs.migrations-clean.result }}",
@@ -2165,6 +2220,14 @@ jobs:
         # it (selftest/build-identity.ts). A separate `npm run build` here would
         # carry no fingerprint and be built a second time.
         run: npm run selftest
+      - name: "The run's times (CI-T2, one JSON line per test and per section)"
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: selftest-timing
+          path: ${{ runner.temp }}/selftest-timing.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
 
   # The run is green only when every job ran and succeeded (D-119): a skipped,
   # failed or cancelled job makes this fail. On a cancelled run (superseded,

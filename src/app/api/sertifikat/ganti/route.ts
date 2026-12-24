@@ -23,9 +23,13 @@ import { kodeGantiDariGalat, type KodeGanti } from "@/lib/sertifikat-cabut-kontr
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // the answer goes back to the panel by a relative address: the host the request names is never trusted to build it
+/** S3b (Sharon, condition 2): the redirect carries the CODE and, where the code is about one field, that field's NAME from this closed map: never a request value, never what was typed */
+const BIDANG: Partial<Record<KodeGanti | "CONTEXT_OTHER_PLACE", string>> = { CERT_REASON_REQUIRED: "alasan" };
+
 function kembali(_request: NextRequest, id: string, hasil: "ok" | "gagal", kode?: KodeGanti | "CONTEXT_OTHER_PLACE"): Response {
   const q = new URLSearchParams({ pilih: id, hasil, jenis: "ganti" });
   if (kode) q.set("kode", kode);
+  if (kode && BIDANG[kode]) q.set("bidang", BIDANG[kode]!);
   return new Response(null, { status: 303, headers: { Location: `/konfigurasi/sertifikat?${q.toString()}#cabut` } });
 }
 

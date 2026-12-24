@@ -4,7 +4,7 @@
 
 ## 1 · The facts (grade A unless marked)
 
-`docs/completion-4.1/E-PROVIDER-FACTS-OPENAI-STREAM.md`, on `claude/e-openai-stream-facts` at `3e1a09f0`, was read on 17 Nov by the research session `session_01FXjU1kQmRdGcQ1XZrzGxSK`. This session cannot reach developers.openai.com.
+`docs/completion-4.1/E-PROVIDER-FACTS-OPENAI-STREAM.md`, on `claude/e-openai-stream-facts` at `3e1a09f0`, was read on 17 Nov by the research session `[session id removed]`. This session cannot reach developers.openai.com.
 - **Streaming:**
   - `stream: true` on `POST /v1/responses`.
   - Final usage is in `response.completed`'s `response.usage`.

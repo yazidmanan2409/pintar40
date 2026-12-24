@@ -6,14 +6,16 @@ import { currentLocale } from "@/lib/locale";
 import Kosong from "@/components/Kosong";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { button, card, field, kataStudio, label, outcomeLine, short, studioInstitutions, tabSaya } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, short, studioInstitutions, tabSaya } from "../_lib";
 import { recordQuestionHealthReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
+import FormAksi, { PilihAksi, TeksAksi } from "@/components/bentuk/FormAksi";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
 import { TeksBaris } from "@/components/teks/Teks";
 import { pilihanTinjauan, SEDANG_DITINJAU } from "@/lib/kesehatan-soal";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/bank");
 
@@ -173,7 +175,7 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
         // W3.2 (Empty state); A5 C6 (Daisy, accepted D-173(a)): narrowed, the Collection's own «nothing matches» with its
         // one way back, «Hapus pencarian dan saringan» (P12, no new key); not narrowed, «not yet»
         bank || tingkat ? (
-          <Kosong jenis="tidak_cocok" kalimat={s("koleksi.kosong.judul").replace("{benda}", s("studio.soal.jumlah"))}
+          <Kosong jenis="tidak_cocok" kalimat={isi(s("koleksi.kosong.judul"), { benda: s("studio.soal.jumlah") })}
             aksi={{ href: "/studio/bank", label: s("koleksi.kosong.reset") }} />
         ) : <Kosong jenis="belum" kalimat={s("studio.paket.kosong")} />
       ) : (
@@ -203,7 +205,7 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
                           {o.is_correct ? <strong className="pin-ket"> · {s("studio.soal.kunci")}</strong> : null}
                           {/* F1-R1b: withdrawn by a confirmed key correction (INV-03 as amended) */}
                           {o.rationale === null
-                            ? <p className="pin-ket" data-alasan-ditarik=""><strong>{s("studio.soal.alasan_ditarik").replace("{x}", o.label)}</strong></p>
+                            ? <p className="pin-ket" data-alasan-ditarik=""><strong>{isi(s("studio.soal.alasan_ditarik"), { x: o.label })}</strong></p>
                             : <p className="pin-ket">{s("studio.soal.alasan")}: <TeksBaris teks={o.rationale} /></p>}
                         </li>
                       ))}
@@ -216,19 +218,13 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
                   </p>
                 ) : null}
                 {pilihan.length > 0 && sehatDi.has(i.institution_id) ? (
-                  <form action={recordQuestionHealthReviewAction} id={`kesehatan-${i.id}`} className="pin-baris-aksi">
+                  <FormAksi aksi={recordQuestionHealthReviewAction} awalan={`kesehatan-${i.id}`} hasil={hasilBidang(sp, "kesehatan", ["keputusan"], s, { baris: i.id })} id={`kesehatan-${i.id}`} className="pin-baris-aksi">
                     <input type="hidden" name="soal" value={i.id} />
-                    <label className={label}>
-                      <span>{s("studio.bank.kesehatan")}</span>
-                      <select className={field} name="keputusan" defaultValue={pilihan[0]}>
-                        {pilihan.map((p) => (
-                          <option key={p} value={p}>{s(LABEL_TINJAUAN[p])}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className={label}><span>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></span><input className={field} name="catatan" /></label>
+                    <PilihAksi nama="keputusan" label={s("studio.bank.kesehatan")} kelasLabel={label} kelas={field} awal={pilihan[0]}
+                      pilihan={pilihan.map((p) => ({ nilai: p, teks: s(LABEL_TINJAUAN[p]) }))} />
+                    <TeksAksi nama="catatan" label={<>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field} />
                     <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.integritas.catat")}</TombolKirim>
-                  </form>
+                  </FormAksi>
                 ) : null}
                 <HasilDi q={sp} bagian="kesehatan" baris={i.id} kalimat={banner} />
                 {pilihan.length > 0 && sehatDi.has(i.institution_id)

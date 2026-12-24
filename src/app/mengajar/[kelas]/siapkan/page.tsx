@@ -15,10 +15,13 @@ import { tanggal } from "@/lib/tanggal";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import { BarisLingkup } from "@/components/bukti";
 import TahapKomitmen from "@/components/mengajar/TahapKomitmen";
-import { kodePenugasanDari, kunciKodePenugasan } from "@/lib/penugasan-kontrak";
+import { kodePenugasanDari, kunciKodePenugasan, KODE_PENUGASAN_DB, type KodePenugasan } from "@/lib/penugasan-kontrak";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
 import { batasPelajaran } from "@/lib/batas-ketuntasan";
 import { supabaseServer } from "@/lib/supabase/server";
 import { judulHalaman } from "@/lib/judul-halaman";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/siapkan");
 
@@ -90,18 +93,23 @@ export default async function Siapkan({
 
   // Sharon F1: the teacher's days on the school's own clock (WIB, WITA or WIT)
   const zona = await zonaSekolah(await supabaseServer(), ctx.ini.institusi);
-  const [semua, tugas, fakta, akar] = await Promise.all([
+  const [semua, tugas, fakta] = await Promise.all([
     ajar.terbitan(ctx.ini.institusi, id),
     ajar.penugasan(id),
     ajar.faktaKelas(id),
-    ajar.garisSekolah(ctx.ini.institusi),
   ]);
   // W2.21: an assignment ended or withdrawn no longer holds its release; the lesson can be given to the class again
   const punya = new Set(tugas.filter(ajar.masihBerlaku).map((x) => x.releaseId));
-  // D-085 M10: a class already given a release of a chapter's line is not offered that line again; a corrected release
-  // reaches it through «Koreksi» (before anyone starts), or stays with the release it was given
-  const garisPunya = new Set(tugas.filter((x) => x.status === "ACTIVE").map((x) => akar.get(x.courseId) ?? x.courseId));
-  const calon = semua.filter((r) => !punya.has(r.id) && !garisPunya.has(akar.get(r.courseId) ?? r.courseId));
+  // D-085 M10, E4b4: a class already given a release of a chapter's line is not given that line again; a corrected release reaches it through
+  // «Koreksi» (before anyone starts), or stays with the release it was given. The DATABASE says so (assign_readiness, the rule the press asks), for
+  // the school's own content and for distributed content alike: this page keeps no copy of the line and reads no `courses` for it
+  const calon = semua.filter((r) => !punya.has(r.id));
+  const kesiapan = new Map(await Promise.all(calon.map(async (r) => [r.id, await ajar.kesiapanSedia(id, r.id)] as const)));
+  // one line at a time: the first code the database gives, when it is a code the press raises
+  const penghalang = (relId: string): KodePenugasan | null => {
+    const k = (kesiapan.get(relId) ?? []).find((x) => (KODE_PENUGASAN_DB as readonly string[]).includes(x));
+    return (k as KodePenugasan | undefined) ?? null;
+  };
   // W3.11 (J1 part two): made available, as the database now says, and never on the address's word alone
   const sudah = disediakan ? tugas.find((x) => x.releaseId === disediakan && x.status === "ACTIVE") ?? null : null;
   const dipilih = sudah
@@ -148,20 +156,32 @@ export default async function Siapkan({
             <Kosong jenis="belum" kalimat={s("mengajar.siap.pilih.kosong")} />
           ) : (
             <div className="pin-list">
-              {calon.map((r) => (
-                <Link key={r.id} className="pin-row" href={`/mengajar/${id}/siapkan?terbitan=${r.id}`}>
-                  <span className="pin-title">{r.kursus}</span>
-                  {/* D-085 M6: where the material comes from, said */}
-                  <span className="pin-asal" data-asal={r.asal}>{s(r.asal === "PINTAR" ? "mengajar.siap.asal.pintar" : "mengajar.siap.asal.sekolah")}</span>
-                  {/* DAISY-26 (UX-20): the date says which release; its version number means nothing to a teacher */}
-                  <span className="pin-rowmeta">
-                    {r.terbitPada ? (
-                      <span>{s("mengajar.siap.diterbitkan")} {tanggal(r.terbitPada, "baca", locale, zona)}</span>
-                    ) : null}
-                  </span>
-                  <span className="pin-pill pin-info">{s("mengajar.status.siap")}</span>
-                </Link>
-              ))}
+              {calon.map((r) => {
+                const tahan = penghalang(r.id);
+                const isi = (
+                  <>
+                    <span className="pin-title">{r.kursus}</span>
+                    {/* D-085 M6: where the material comes from, said */}
+                    <span className="pin-asal" data-asal={r.asal}>{s(r.asal === "PINTAR" ? "mengajar.siap.asal.pintar" : "mengajar.siap.asal.sekolah")}</span>
+                    {/* DAISY-26 (UX-20): the date says which release; its version number means nothing to a teacher */}
+                    <span className="pin-rowmeta">
+                      {r.terbitPada ? (
+                        <span>{s("mengajar.siap.diterbitkan")} {tanggal(r.terbitPada, "baca", locale, zona)}</span>
+                      ) : null}
+                    </span>
+                    {tahan ? null : <span className="pin-pill pin-info">{s("mengajar.status.siap")}</span>}
+                  </>
+                );
+                // E4b1: what the database says cannot be chosen is not a link; the reason stands beside it, the same line the press would give
+                return tahan ? (
+                  <div key={r.id} className="pin-row" data-tertahan={tahan}>
+                    {isi}
+                    <AlasanNonaktif id={`siap-alasan-${r.id}`}>{s(kunciKodePenugasan(tahan))}</AlasanNonaktif>
+                  </div>
+                ) : (
+                  <BarisTautan key={r.id} href={`/mengajar/${encodeURIComponent(id)}/siapkan?terbitan=${encodeURIComponent(r.id)}`}>{isi}</BarisTautan>
+                );
+              })}
             </div>
           )}
           <KakiPintar />
@@ -249,8 +269,7 @@ export default async function Siapkan({
           <input type="hidden" name="terbitan" value={dipilih.id} />
           <input type="hidden" name="kursus" value={dipilih.courseId} />
 
-          <div className="pin-sec">
-            <h2>{s("mengajar.siap.jendela")}</h2>
+          <Bagian id="pin-jendela" tingkat={2} judul={s("mengajar.siap.jendela")}>
             <p className="pin-sub">{s("mengajar.siap.jendela.arti")}</p>
             <dl className="pin-facts">
               <div>
@@ -271,10 +290,9 @@ export default async function Siapkan({
                 </dd>
               </div>
             </dl>
-          </div>
+          </Bagian>
 
-          <div className="pin-sec">
-            <h2>{s("mengajar.siap.tinjau")}</h2>
+          <Bagian id="pin-tinjau" tingkat={2} judul={s("mengajar.siap.tinjau")}>
             <div className="pin-commit">
               {/* Batch 3 closure (Daisy, J5Jendela and J1Terbit step 6): who it is for is part of the review, «Disediakan
                   untuk Kelas 5A · 31 murid terdaftar hari ini», not a third column of the window */}
@@ -294,11 +312,13 @@ export default async function Siapkan({
                 </b>{" "}
                 {s("mengajar.siap.akibat.2")} {s("mengajar.siap.akibat.3")}
               </p>
+              {!sudah && penghalang(dipilih.id) ? <AlasanNonaktif id="siap-alasan-pilih">{s(kunciKodePenugasan(penghalang(dipilih.id)!))}</AlasanNonaktif> : null}
               {/* DAISY-18: a refused "Sediakan" answers at the button that sent it */}
               {tolakan}
               <div className="pin-actions">
                 <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.menyediakan")}
-                  selesai={sudah ? s("mengajar.sedia.selesai") : undefined}>
+                  selesai={sudah ? s("mengajar.sedia.selesai") : undefined}
+                  disabled={!sudah && Boolean(penghalang(dipilih.id))} aria-describedby={!sudah && penghalang(dipilih.id) ? "siap-alasan-pilih" : undefined}>
                   {s("mengajar.siap.komit")} {dipilih.kursus} {s("mengajar.untuk")} {ctx.ini.nama}
                 </TombolKirim>
                 {sudah ? (
@@ -312,7 +332,7 @@ export default async function Siapkan({
               {/* W3.11 (J1 part two): what changed for whom, the window in words, and the way on beside it */}
               {sudah ? <BarisHasil nada="ok">{s("mengajar.sedia.ok")} {jendelaKata}.</BarisHasil> : null}
             </div>
-          </div>
+          </Bagian>
         </form>
 
         <KakiPintar />

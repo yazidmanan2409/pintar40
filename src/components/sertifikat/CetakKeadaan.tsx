@@ -3,6 +3,7 @@ import { tautanCetak } from "@/lib/sertifikat-lembar";
 import KodeVerifikasi from "./KodeVerifikasi";
 import TanggalCetak from "./TanggalCetak";
 
+import { isi, isiSambung } from "@/lib/isi";
 /**
  * CI-1b (L-105, HIGH; Sharon AUDIT79-L105.md; Daisy CI1B-KATA.md @cfc65eb6): A PRINTED COPY CARRIES THE STATE.
  *
@@ -35,22 +36,22 @@ export function PemberitahuanCetak({
   const s = (k: string) => t(k as HleEvent, "learner", { locale });
   const tanggal = (iso: string) => format.date(iso, locale, zona);
   const kunci = keadaan === "DIGANTIKAN" && !tanggalIso ? "cetak.DIGANTIKAN.isi_tanpa_tanggal" : `cetak.${keadaan}.isi`;
-  const isi = s(kunci)
-    .replace("{nomor}", nomor)
-    .replace("{sekolah}", sekolah ?? "")
-    .replace("{tanggal_terbit}", tanggal(terbitIso))
-    .replace(keadaan === "DICABUT" ? "{tanggal_cabut}" : "{tanggal_ganti}", tanggalIso ? tanggal(tanggalIso) : "");
-  const [periksaAwal, periksaAkhir] = s("cetak.periksa").split("{alamat}");
+  const tanggalAkhir = tanggalIso ? tanggal(tanggalIso) : "";
+  const kalimatCetak = isi(s(kunci), {
+    nomor, sekolah: sekolah ?? "", tanggal_terbit: tanggal(terbitIso),
+    // the sentence of a state holds exactly one of the two («dicabut» for a revoked certificate, «digantikan» for a replaced one)
+    tanggal_cabut: tanggalAkhir, tanggal_ganti: tanggalAkhir,
+  });
   return (
     <section className="pin-cetak-saja pin-cetak-pemberitahuan" data-cetak-pemberitahuan={keadaan} lang={locale}>
       <h1>{s(`cetak.${keadaan}.judul`)}</h1>
-      <p className="pin-cetak-isi">{isi}</p>
+      <p className="pin-cetak-isi">{kalimatCetak}</p>
       <p className="pin-cetak-bukan">{s("cetak.bukan_sertifikat")}</p>
       <div className="pin-cetak-periksa">
         <div data-cetak-qr="">
           <KodeVerifikasi url={url} label={s("sertifikat.periksa.judul")} cetak />
         </div>
-        <p>{periksaAwal}<span className="pin-cetak-alamat">{tautanCetak(url)}</span>{periksaAkhir ?? ""}</p>
+        <p>{isiSambung(s("cetak.periksa"), { alamat: <span className="pin-cetak-alamat">{tautanCetak(url)}</span> })}</p>
       </div>
       <p className="pin-cetak-kaki"><TanggalCetakKalimat locale={locale} zona={zona} /></p>
     </section>
@@ -62,16 +63,14 @@ export function BarisDitinjauCetak({ locale, zona }: { locale: Locale; zona: str
   const titik = baris.indexOf(":");
   const label = titik > 0 ? baris.slice(0, titik + 1) : "";
   const sisa = titik > 0 ? baris.slice(titik + 1) : baris;
-  const [sebelum, sesudah] = sisa.split("{tanggal_cetak}");
   return (
     <p className="pin-cetak-saja pin-cetak-ditinjau" data-cetak-ditinjau="" lang={locale}>
-      {label ? <strong>{label}</strong> : null}{sebelum}<TanggalCetak awal={format.date(new Date().toISOString(), locale, zona)} locale={locale} zona={zona} />{sesudah ?? ""}
+      {label ? <strong>{label}</strong> : null}{isiSambung(sisa, { tanggal_cetak: <TanggalCetak awal={format.date(new Date().toISOString(), locale, zona)} locale={locale} zona={zona} /> })}
     </p>
   );
 }
 
 /** «Dicetak {tanggal_cetak}.», the date the paper leaves the printer (TanggalCetak re-writes it at «beforeprint»). */
 function TanggalCetakKalimat({ locale, zona }: { locale: Locale; zona: string | null | undefined }) {
-  const [sebelum, sesudah] = t("cetak.tanggal_cetak", "learner", { locale }).split("{tanggal_cetak}");
-  return <>{sebelum}<TanggalCetak awal={format.date(new Date().toISOString(), locale, zona)} locale={locale} zona={zona} />{sesudah ?? ""}</>;
+  return <>{isiSambung(t("cetak.tanggal_cetak", "learner", { locale }), { tanggal_cetak: <TanggalCetak awal={format.date(new Date().toISOString(), locale, zona)} locale={locale} zona={zona} /> })}</>;
 }

@@ -88,9 +88,10 @@ export const j614Tests: SelfTest[] = [
         const teks = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
         const en = teks(html.en!);
         const id = teks(html.id!);
-        c.expect(/\bPage 1\/2\b/.test(en) && !/Halaman 1\/2/.test(en), `in English the lesson's page counter reads: ${en.slice(0, 160)}`);
+        // H1-r1 (L-51): the counter is now one sentence, «Page 1 of 2» / «Halaman 1 dari 2» (H1-L51 runs the helper for every count)
+        c.expect(/\bPage 1 of 2\b/.test(en) && !/Halaman 1 dari 2/.test(en), `in English the lesson's page counter reads: ${en.slice(0, 160)}`);
         c.expect(/\bNext page\b/.test(en) && !/Halaman berikutnya/.test(en), "in English the lesson's next-page button is not in English");
-        c.expect(/Halaman 1\/2/.test(id) && /Halaman berikutnya/.test(id), `in Indonesian the lesson's page counter reads: ${id.slice(0, 160)}`);
+        c.expect(/Halaman 1 dari 2/.test(id) && /Halaman berikutnya/.test(id), `in Indonesian the lesson's page counter reads: ${id.slice(0, 160)}`);
         c.expect(en.includes("Teks sekolah satu.") && id.includes("Teks sekolah satu."), "the lesson's own text changes with the language");
       }
 

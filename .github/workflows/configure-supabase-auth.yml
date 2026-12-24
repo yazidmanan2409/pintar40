@@ -22,13 +22,6 @@
 name: boundary · supabase auth production configuration
 
 on:
-  push:
-    branches:
-      # D-004: production changes only from main, where only the coordinator
-      # merges. Lane branches (Bob's, Daisy's) never reach production directly.
-      - main
-    paths:
-      - .github/auth-request.txt
   workflow_dispatch:
 
 concurrency:
@@ -58,13 +51,22 @@ jobs:
     # D-004: runs only from main. Dispatching it from a lane branch does nothing.
     if: github.ref == 'refs/heads/main'
     name: complete credential and configuration preflight
+    environment: production
     runs-on: ubuntu-latest
     steps:
+      - name: The environment «production» holds this job's credentials (names only)
+        env:
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN != '' }}
+          PRODUCTION_SUPABASE_DB_PASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD != '' }}
+          VERCEL_PRODUCTION_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN != '' }}
+        run: |
+          kurang=""; for n in PRODUCTION_SUPABASE_SETTINGS_TOKEN PRODUCTION_SUPABASE_DB_PASSWORD VERCEL_PRODUCTION_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set in the GitHub environment «production»:$kurang (the owner enters them there)"; exit 1; }
       - name: Repository secrets — presence only
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROD_DB_PASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
+          PRODUCTION_SUPABASE_DB_PASSWORD: ${{ secrets.PRODUCTION_SUPABASE_DB_PASSWORD }}
           PINTAR_APP_URL_VAR: ${{ vars.PINTAR_APP_URL }}
           PINTAR_CONFIGURE_AUTH_VAR: ${{ vars.PINTAR_CONFIGURE_AUTH }}
         run: |
@@ -73,18 +75,18 @@ jobs:
           chk() { if [ -n "${2:-}" ]; then echo "  PRESENT  $1"; else echo "  MISSING  $1"; echo "github-secret: $1" >> /tmp/missing.txt; fi; }
           echo "GitHub repository secrets required by the production workflows:"
           chk VERCEL_TOKEN               "${VERCEL_TOKEN:-}"
-          chk PRODUCTION_SUPABASE_ACCESS_TOKEN      "${PRODUCTION_SUPABASE_ACCESS_TOKEN:-}"
+          chk PRODUCTION_SUPABASE_SETTINGS_TOKEN      "${PRODUCTION_SUPABASE_SETTINGS_TOKEN:-}"
           # SUPABASE_SERVICE_ROLE_KEY is no longer a GitHub secret: the Vercel
-          # deploy takes the key from the Management API (PRODUCTION_SUPABASE_ACCESS_TOKEN,
+          # deploy takes the key from the Management API (PRODUCTION_SUPABASE_SETTINGS_TOKEN,
           # checked above) and proves it before writing it.
-          chk SUPABASE_PROD_DB_PASSWORD  "${SUPABASE_PROD_DB_PASSWORD:-}"
+          chk PRODUCTION_SUPABASE_DB_PASSWORD  "${PRODUCTION_SUPABASE_DB_PASSWORD:-}"
           echo "GitHub repository variables (optional, defaults documented):"
           echo "  $( [ -n "${PINTAR_APP_URL_VAR:-}" ] && echo SET || echo unset )      PINTAR_APP_URL (unset = use ${CUSTOM_DOMAIN})"
           echo "  $( [ -n "${PINTAR_CONFIGURE_AUTH_VAR:-}" ] && echo SET || echo unset )      PINTAR_CONFIGURE_AUTH (gate on the deploy workflow's Auth step)"
 
       - name: Vercel — project, framework, domain, protection, environment names
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRODUCTION_TOKEN }}
         run: |
           set -uo pipefail
           if [ -z "${VERCEL_TOKEN:-}" ]; then
@@ -145,19 +147,19 @@ jobs:
 
       - name: Supabase — management access, Auth posture, email delivery
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -uo pipefail
-          if [ -z "${PRODUCTION_SUPABASE_ACCESS_TOKEN:-}" ]; then
-            echo "  SKIPPED — no PRODUCTION_SUPABASE_ACCESS_TOKEN"; echo "blocked-check: supabase auth (needs PRODUCTION_SUPABASE_ACCESS_TOKEN)" >> /tmp/missing.txt; exit 0
+          if [ -z "${PRODUCTION_SUPABASE_SETTINGS_TOKEN:-}" ]; then
+            echo "  SKIPPED — no PRODUCTION_SUPABASE_SETTINGS_TOKEN"; echo "blocked-check: supabase auth (needs PRODUCTION_SUPABASE_SETTINGS_TOKEN)" >> /tmp/missing.txt; exit 0
           fi
           CODE=$(curl -sS -o /tmp/before.json -w '%{http_code}' \
-            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth")
           echo "GET config/auth -> HTTP $CODE"
           if [ "$CODE" != "200" ]; then
             echo "  the management token cannot read this project's Auth config"
-            echo "github-secret: PRODUCTION_SUPABASE_ACCESS_TOKEN (present but not authorized for ${PRODUCTION_SUPABASE_PROJECT_REF})" >> /tmp/missing.txt
+            echo "github-secret: PRODUCTION_SUPABASE_SETTINGS_TOKEN (present but not authorized for ${PRODUCTION_SUPABASE_PROJECT_REF})" >> /tmp/missing.txt
             exit 0
           fi
           python3 - <<'PY'
@@ -217,11 +219,18 @@ jobs:
     if: github.ref == 'refs/heads/main'
     name: write, read back, assert
     needs: preflight
+    environment: production
     runs-on: ubuntu-latest
     steps:
+      - name: The environment «production» holds this job's credentials (names only)
+        env:
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN != '' }}
+        run: |
+          kurang=""; for n in PRODUCTION_SUPABASE_SETTINGS_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set in the GitHub environment «production»:$kurang (the owner enters them there)"; exit 1; }
       - name: Write the production Auth configuration
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
           python3 -c "
@@ -231,7 +240,7 @@ jobs:
                             'disable_signup': os.environ['DISABLE_SIGNUP'] == 'true'}))" > /tmp/body.json
           echo "writing: $(cat /tmp/body.json)"
           CODE=$(curl -sS -o /tmp/write.json -w '%{http_code}' -X PATCH \
-            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             -H 'Content-Type: application/json' --data-binary @/tmp/body.json \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth")
           echo "PATCH -> HTTP $CODE"
@@ -240,12 +249,12 @@ jobs:
 
       - name: Read back independently and assert
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
           sleep 5
           CODE=$(curl -sS -o /tmp/after.json -w '%{http_code}' \
-            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth")
           test "$CODE" = "200" || { echo "::error::read-back failed (HTTP $CODE)"; exit 1; }
           python3 - <<'PY'

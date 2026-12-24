@@ -26,7 +26,7 @@
 | main | **`001a357`** (9 Oct). **No commit on any branch since 9 Oct.** | `git log origin/main`; branch tip `ce3d238` (9 Oct, documents) |
 | Staging | **`001a357`**, deployment `dpl_EcwRYkkSG1hGqGjocvmVC6cKAhEg`, **177 migrations**, GREEN | Nightly facts run 41358880783, 1 Nov |
 | Production | **`5b5b68d`** (23 Sep), 111 migrations at its commit, database not read. **669 code files differ from main** | Same run |
-| GitHub Actions since 9 Oct | Scheduled jobs only (facts, production watch, daily spend, backup offsite skipped). **No build or deployment** | Run list |
+| GitHub Actions since 9 Oct | Scheduled jobs only (facts, production watch, daily spend). **No build or deployment** | Run list |
 | One blip | Facts failed once, on 26 Oct: a timeout reading staging's deployment. It was GREEN every night after. **Nothing changed on staging** | Run 40417406153 |
 | Staging freeze (D-140(d)) | Still in force. It ends when the owner approves the first completion batch (D-141(a)) | — |
 
@@ -62,7 +62,7 @@
 The engineering spine is built and machine verified on staging: identity, school setup, content import and publication, teaching, learning, evidence, certificates and support. What is **not** done:
 - the screens are not fully on Daisy's design;
 - a set of approved screens and functions is not built (Part 3, W2);
-- the evidence that counts for release has not been gathered: human acceptance, capacity, backup and disaster recovery, regression;
+- the evidence that counts for release has not been gathered: human acceptance, capacity, operational resilience, regression;
 - **production has not been released since 23 Sep.**
 
 Several items wait on the owner's decisions, not on engineering (W7–W10).
@@ -78,7 +78,7 @@ From the recovery charter Phase 8 and the release conditions P1–P15 (`PINTAR-4
 3. **Human acceptance:**
    - Dr Gladys's walkthrough, with her findings classified and resolved;
    - the owner's acceptance of each journey J1–J10.
-4. **#150 backup and disaster recovery: PASS.**
+4. **#150 operational resilience: Status is held in the restricted repository.**
 5. **Capacity** proven at the chosen compute tier (L1).
 6. **The legal and data-protection gate** passed before real student data.
 7. **Production released** through a rehearsed upgrade (111 → 177+), with configuration, email, monitoring and break-glass verified.
@@ -137,7 +137,7 @@ Studio is the least migrated surface and the one Dr Gladys hit.
 | W2.9 | **Platform admin lists paged** | CR-49, CAP-10 | PARTIAL | S |
 | W2.10 | **Names and reads at scale**: prove FD-4 at 10× staging's enrolments; roster reads by id list | FD-4 | PARTIAL | M |
 | W2.11 | Transfer between schools: the destination school by name **needs an authorization ruling** first (W7.3) | CR-41, OP-4, RV-18 | PARTIAL | M after Y |
-| W2.12 | UX items outside Studio: «nomor induk» read as NIS (UX-09); Konfigurasi waiting counts (UX-33); per-class flags on the teacher's home (UX-37); a new result as the next action (UX-40); the educator recovery line (UX-45); the certificate refusal label (UX-46); «Penguasaan per bagian» heading (UX-41); release verbs «Siapkan/Sediakan» (UX-19, Dr Gladys's word) | UX register | OPEN / PARTIAL | M total |
+| W2.12 | UX items outside Studio: «nomor induk» read as NIS (UX-09); Konfigurasi waiting counts (UX-33); per-class flags on the teacher's home (UX-37); a new result as the next action (UX-40); the educator recovery line (UX-45); the certificate refusal label (UX-46); «Penguasaan per bagian» heading (UX-41); release verbs «Siapkan/Sediakan» (UX-19, Dr Gladys's word) | UX register | OPEN / PARTIAL | M total *(UX-41 answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)* |
 | W2.13 | Pemetaan Awal offered where none exists (RV-7) | RV-7 | OPEN | S |
 | W2.14 | Educator as learner: polish inside the learner screens | CR-57 | OPEN | S |
 
@@ -201,7 +201,7 @@ None of these is engineering. Each blocks the items named.
 | W7.1 | **CR-91: the class-card trust boundary** (held since L3) | Security sign-off |
 | W7.2 | **Answer keys in the repository:** the source workbooks under `docs/onboarding/` carry live questions and keys. May they stay? Who has read access? | Security sign-off; W1.10 |
 | W7.3 | **A cross-school directory** for transfers (authorization) | W2.11 |
-| W7.4 | **A second production SYSTEM_ADMIN** (SYS-08, CR-69), plus second administrators for Supabase, Vercel, GitHub, DNS, mail and AWS | Release |
+| W7.4 | **A second production SYSTEM_ADMIN** (SYS-08, CR-69), plus second administrators for Supabase, Vercel, GitHub, DNS and mail | Release |
 | W7.5 | **Support tiers named**, with the same-day answer (REL-13, CR-71) | Release |
 | W7.6 | **Wordmark font licence** (Helvetica Neue 65 Medium) and **physical print proofs** (A4 at 100 %, phone QR scans, the 0.75 mm gold line) (CR-56) | W3.15, the shell logo (OP-3) |
 | W7.7 | **CR-31** second attempt (held); **CR-48 / Q11** cross-school admin sign-in facts; **Q17** scope of class feedback rounds and the evaluation hub | Small rows |
@@ -219,17 +219,17 @@ None of these is engineering. Each blocks the items named.
 | W8.5 | **Q3:** the size of the first real deployment and the cohorts | Y |
 | W8.6 | Mail capacity at pilot scale (CR-73) | Y, E |
 
-### W9 · #150 backup and disaster recovery: verdict NOT PASS (Y, then E)
+### W9 · #150 operational resilience (Y, then E)
 
 | # | Item | State |
 |---|---|---|
-| W9.1 | **B3:** a machine-readable backup read (C1 token; the session-pooler values). Until then **every production migration is refused**, and so is the release | ON HOLD |
-| W9.2 | **B4/B5:** copies outside Supabase, Storage files, escrow of the two production secrets. A ruling on how far independent recovery must go for 4.0 | Y ruling |
-| W9.3 | **B6:** recovery rests on one person. Name custodian B; R2 and both possession proofs | Y |
-| W9.4 | **B7:** G10 (the production watch) is off. Switch it on at release (O10) | Y |
-| W9.5 | **B8:** reconstructing Auth and platform configuration after a restore to a new project | Y ruling, then E |
-| W9.6 | **B9:** Storage files in a restore | Y ruling, with B4 |
-| W9.7 | The off-platform restore rehearsal (O8) | E after the above |
+| W9.1 | **B3:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
+| W9.2 | **B4/B5:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
+| W9.3 | **B6:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
+| W9.4 | **B7:** Status is held in the restricted repository. | Y |
+| W9.5 | **B8:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
+| W9.6 | **B9:** Operational resilience step. Status is held in the restricted repository. | Status is held in the restricted repository. |
+| W9.7 | Operational resilience step (O8). Status is held in the restricted repository. | Status is held in the restricted repository. |
 
 ### W10 · Legal, policy and content (Y)
 
@@ -240,7 +240,7 @@ None of these is engineering. Each blocks the items named.
 | W10.3 | Policy for AI tooling that can reach hosted systems (Q6) | OPEN |
 | W10.4 | Who authors and approves PINTAR standard content (Q7, CR-51 residual) | Partly ruled (D-120 Q7) |
 | W10.5 | The school-facing commercial answers: pricing, contract, licence, data use, exit, SLA (Q19) | OPEN |
-| W10.6 | The privacy-notice line on backup retention (O11) | OPEN |
+| W10.6 | The privacy-notice retention line (O11) | OPEN |
 
 ### W11 · Release to production (E, Y): charter Phase 8
 
@@ -250,9 +250,9 @@ None of these is engineering. Each blocks the items named.
 | W11.2 | Production configuration: Gate 8 Auth settings, SMTP password, SPF/DKIM/DMARC, a production send to the test inboxes (REL-08, CR-70) | PARTIAL |
 | W11.3 | The verification domain DNS `verifikasi.pintarselalu.com` (CR-11) | OPEN |
 | W11.4 | Rehearse the existing-staff transition (CR-24), and the break-glass for the sole production admin (C-11). Retire the magic link (CR-25) | NOT DONE |
-| W11.5 | Key escrow (REL-09, CR-12): part of #150 | BLOCKED |
+| W11.5 | Operational resilience step (REL-09, CR-12): part of #150. Status is held in the restricted repository. | Status is held in the restricted repository. |
 | W11.6 | Level 3 green on the **actual release candidate**, every P0 PASS with **zero operator steps** (REL-02, CR-72) | FAIL today (77/84; the rest is media by ruling, capacity and release rows) |
-| W11.7 | Switch on the production watch; read-only checks after deploy | OPEN |
+| W11.7 | Read-only checks after deploy. Status is held in the restricted repository. | OPEN |
 | W11.8 | **The owner approves the release (D-004)**; release through the rehearsed path | Y |
 
 ### W12 · Acceptance and first real use (G, Y)
@@ -270,8 +270,7 @@ None of these is engineering. Each blocks the items named.
 - media playback (D-050);
 - a teacher changing an assignment window (CR-28, after go-live);
 - Question Health with real data (CR-36);
-- point-in-time recovery (D-103(c));
-- the 100,000-user recovery rehearsal;
+- operational resilience items: Status is held in the restricted repository.
 - the data-rights export (4.5);
 - WhatsApp sign-in (4.1);
 - certificate reissue;

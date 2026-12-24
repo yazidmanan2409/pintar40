@@ -8,7 +8,7 @@ These are only items the approved decisions do not already settle. Each gives a 
 - **J2.12 assisted reset by a school admin:** D-101(1).
 - **J1.3 and J3.1 landing:** the chooser, D-132 C3.
 - **#150 B3/B4/B8/B9 required:** D-106 supersedes D-105(d).
-- **REL-09 escrow:** D-107 D8.
+- **REL-09 operational resilience step:** D-107 D8.
 
 Each is recorded in the register.
 
@@ -32,8 +32,8 @@ Each is recorded in the register.
 
 | # | Decision | Recommendation | Consequence |
 |---|---|---|---|
-| **F-5** | **How production reaches migration 162 (restated 2 Nov, Batch 0).** A database at exactly 162 runs neither the production app (four breakages) nor the candidate (needs 163–177): `batch-0/07-MIGRATION-162-BRIEF.md` | **Upgrade production to the full candidate, database and app together, rehearsed on a restored copy (R-1 … R-5), once.** Recommended placement: **E option B**, in batch 11 on the accepted candidate, with #150's production-only criteria at Gate 6. Confirm the #150 PASS criteria (`docs/recovery/CLOSURE-PLAN-150.md`) | Option A (a separate technical upgrade in batch 9) changes production twice and before internal acceptance. «162 alone with the old app» is not viable |
-| **F-6** | **Name the second production SYSTEM_ADMIN and custodian B** (they may be the same trusted person) | Name them now: one is needed for J1.2, J1.5 (the second approver of PINTAR content), J1.7 break-glass, #150 B5 escrow (R2) and B6 | Without them: J1.5, J4.11, W6.6 cannot complete; #150 cannot pass; no release |
+| **F-5** | **How production reaches migration 162 (restated 2 Nov, Batch 0).** A database at exactly 162 runs neither the production app (four breakages) nor the candidate (needs 163–177): `batch-0/07-MIGRATION-162-BRIEF.md` | **Upgrade production to the full candidate, database and app together, rehearsed (R-1 … R-5), once.** Recommended placement: **E option B**, in batch 11 on the accepted candidate, with #150's production-only criteria at Gate 6. Confirm the #150 PASS criteria (a document held in the restricted repository) | Option A (a separate technical upgrade in batch 9) changes production twice and before internal acceptance. «162 alone with the old app» is not viable |
+| **F-6** | **Name the second production SYSTEM_ADMIN** and the holder of a further operational resilience role (they may be the same trusted person) | Name them now: one is needed for J1.2, J1.5 (the second approver of PINTAR content), J1.7 break-glass, and #150 B5 and B6 | Without them: J1.5, J4.11, W6.6 cannot complete; #150 cannot pass; no release |
 | **F-7** | **Who the Question Bank is for.** QN5 defines the bank as browse / filter / review with key and reason, but as built it is gated as Question Health (heads of department and admins); teachers who author cannot open it | **Teachers with CAN_DRAFT can browse their school's bank (QN5)**; Question Health signals stay head-of-department-only (J4.9) | If not ruled: J4.8 stays E and cannot be closed. **RULED 2 Nov (D-150): the recommendation, as written.** |
 | **F-8** | **Username correction (CR-15).** The register said «no screen needed», but REL-02 requires zero operator steps, and the name correction (CR-14) does get a screen | **Build a platform-admin screen** (audited, reason required), beside name correction | If not: an operator SQL step remains, and REL-02 cannot pass |
 | **F-9** | **Founding a school on production (J1.1).** The audited founding workflow refuses production, and no production path exists | **Extend the founding workflow to production**, behind the production environment's required reviewer and an owner-approved run, audited with the owner's PINTAR identity | Without it: the first real school would need hand-written production SQL, which J1.1 forbids |
@@ -46,11 +46,11 @@ Each is recorded in the register.
 
 | # | Decision or action | Recommendation | Consequence |
 |---|---|---|---|
-| **F-14** | **#150 owner actions:** O2 (create the scoped token C1, about 15 min); staging pooler values; O3 (AWS account, S3 Singapore with Object Lock); O5 (Storage keys); O6 (C2); O7 (escrow); O8 (billable restore rehearsal) | Start O2 and the pooler values this week. **B3 is the first gate:** every production migration is refused until it exists | Every week of delay moves the release by a week |
+| **F-14** | **#150 owner actions:** O2 (create the scoped token C1, about 15 min); staging pooler values; O3, O5, O6, O7 and O8 (operational resilience steps) | Start O2 and the pooler values this week. **B3 is the first gate:** every production migration is refused until it exists | Every week of delay moves the release by a week |
 | **F-15** | **Capacity:** first real deployment size (Q3), then compute tier (Q2), then Auth IP forwarding and its key (A8) | **The first deployment is the educator pilot** (≤ 50 at once, matching D-089(d)); L1 at 1,000 then gates the first school cohort | Choosing a school cohort first means a tier upgrade and an L1 pass before the release |
-| **F-16** | **Legal gate:** counsel for UU PDP, PSE registration, controller/processor, retention, **parental consent**; content rights (Q5); AI-tooling policy (Q6); commercial answers (Q19); privacy line on backup retention (O11) | Engage counsel now; this is likely the longest lead item | No real student data until it closes (D-117(m)) |
+| **F-16** | **Legal gate:** counsel for UU PDP, PSE registration, controller/processor, retention, **parental consent**; content rights (Q5); AI-tooling policy (Q6); commercial answers (Q19); privacy line on retention (O11) | Engage counsel now; this is likely the longest lead item | No real student data until it closes (D-117(m)) |
 | **F-17** | **Support and mail:** name tier 1 and tier 2 support with a same-day answer (CR-71); mail capacity for the pilot; whether staging and production share the `noreply@` mailbox (CR-73) | Name them with F-6; separate the mailboxes before the pilot | REL-13 and R.6 stay open |
-| **F-18** | **Production upgrade rehearsal method (P1)** | Restore production's backup to a temporary project (billable; tests the real drift), rather than rebuild locally | The local rebuild is cheaper but misses production's actual state, which has never been read since 23 Sep |
+| **F-18** | **Production upgrade rehearsal method (P1)** | Operational resilience step. Status is held in the restricted repository. | The local rebuild is cheaper but misses production's actual state, which has never been read since 23 Sep |
 | **F-19** | **Dr Gladys's Studio notes** (where and as whom she tried Studio) | Ask her or Yazid for the address and screenshots | Without them: D-141(b) stays an unverified observation |
 | **F-20** | **The owner's own walk with Lana's packages (C-13, J9.8)** | Schedule during batch 8 | J9.8 stays blocked |
 
@@ -60,17 +60,15 @@ Each is recorded in the register.
 - **Dr Gladys:** written terminology (F-13); the final walkthrough after Gate 6.
 - **Counsel and regulators:** F-16.
 - **Supabase:** the scoped token's isolation (public alpha); billable restores; the compute tier; the `supautils` ticket.
-- **AWS:** account and Object Lock bucket.
 - **Namecheap:** DNS and the mailbox.
 - **GitHub:** the Ubuntu 26 image.
-- **People:** custodian B, the second admins, the participants in internal acceptance, and 3–5 real educators.
+- **People:** the second admins, the participants in internal acceptance, and 3–5 real educators.
 
 ## Already decided (D-135: not to be reopened)
 
 - #150 B4/B5/B8/B9 required (D-106).
 - D1–D8 (D-107).
-- PITR deferred (D-103).
-- No R1-only escrow (D-109(c)).
+- Operational resilience: Status is held in the restricted repository.
 - Media out of the first phases (D-050).
 - The briefings surface hidden (D-120 QN4).
 - Window changes after go-live (QN3).

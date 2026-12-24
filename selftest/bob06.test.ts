@@ -142,7 +142,8 @@ export const bob06Tests: SelfTest[] = [
           `below the department, class figures were asked at ${JSON.stringify(kelasAt(k.diminta))}, expected k1 and k2`);
         c.expect(k.diminta.every((x) => x.metric.startsWith("class.")), "the per-class read asked a figure that is not a class figure");
         c.expect(JSON.stringify(hasil.map((h) => h.kelas.nama)) === JSON.stringify(["Kelas 1", "Kelas 2"])
-          && hasil.every((h) => h.bukti.length === 4),
+          // RESTATED, S2b (the leader's evidence read leaves the class participants figure out): old four figures per class, new three
+          && hasil.every((h) => h.bukti.length === 3),
           `the per-class read returned ${JSON.stringify(hasil.map((h) => [h.kelas.nama, h.bukti.length]))}`);
         // at a class, the class is its own branch
         const s = klien();

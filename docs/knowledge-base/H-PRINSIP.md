@@ -15,7 +15,7 @@
 - **A sitting with no official result** is not an outcome at all: «Tidak ada hasil resmi untuk kesempatan ini.»
 - **«Belum dapat ditentukan» is not «Belum dapat disimpulkan».**
   - The first is a verdict whose deciding data is missing or can't be read.
-  - The second is a figure with too little evidence, always followed by why and by what would make it possible (KOSAKATA §4).
+  - The second is a figure with too little evidence, followed, on the teacher’s own class, by why and by what would make it possible (KOSAKATA §4). On a leader’s page (owner, 17 Dec; since S2b) a withheld row is the phrase alone, with one neutral sentence for the block: no reason per row, no count and no way to the figure.
 - **«Tidak dapat dihitung» means excluded,** not «cannot be computed». The result may exist; it isn't counted.
 - **Why:** a child told «Belum lulus» when the truth is «we couldn't decide» carries a failure home that never happened.
 - **Source:** `KATA-TERLARANG-CATATAN.md` §v3, enforced in CI by `kata-terlarang.json`.
@@ -35,7 +35,7 @@
 - **A screen that can't continue names the one next step.**
   - Recovery: one screen, one sentence, one next step, and no loops (`A3-KODE-PEMULIHAN.md`).
   - Ended without a result: «Tanyakan langkah berikutnya kepada guru Anda.»
-- **«Not enough to conclude» is always followed by why, and by what would make it possible.** Source: KOSAKATA §4.
+- **On the teacher’s own class, «Not enough to conclude» is always followed by why, and by what would make it possible.** On a leader’s page (owner, 17 Dec; since S2b) a withheld row is the phrase alone, with one neutral sentence for the block: no reason per row, no count and no way to the figure. Source: KOSAKATA §4.
 
 ## 4 · A screen never contradicts itself
 
@@ -66,3 +66,41 @@
 - **An excluded result feeds nothing derived from it.**
 - **When the result shown is from an earlier attempt, say so:** «Hasil yang tampil dari kesempatan sebelumnya».
 - **Confidentiality rules** are Sharon's ([E · Security](E-security.md)). Where words touch them, her rule wins.
+
+## 9 · Show what can be understood visually; explain what genuinely needs explanation
+
+**APPROVED (the owner, 7 Dec 02:36Z, confirming Pete's observation):** «Show what can be understood visually. Explain what genuinely needs explanation.» Preserve precision and reduce cognitive effort.
+
+- **What it changes:**
+  - A fact that a mark, a position or a figure can carry is drawn, not written out.
+  - A sentence stays only where the reader would otherwise misread: a reason, a limit, a «not compared», a «not counted».
+  - The same fact appears once, not in two or three places.
+- **What it does not change:**
+  - Every rule above still holds: three outcomes, nothing untrue, one next step.
+  - A visual never carries a fact by colour alone (H-PERIKSA §3).
+  - It never ranks learners.
+- **OBSERVATION (Pete's assessment, 7 Dec 02:30Z):** PINTAR is honest, careful and calm, and says so in sentences; almost nothing is drawn; the same fact often appears in several places.
+
+**Applied in AR-D (APPROVED, Daisy, 7 Dec, on `608d9389` / `ee51e051`):**
+- **M2, a sentence under rows must be true of every row.** «PINTAR mengusulkan, manusia memutuskan.» is drawn only under real decision cards (kind «keputusan»), never under a retake request, key correction or integrity note: other people put those to the reader.
+- **M4, a count stands beside the thing it counts.**
+  - The class card keeps its name, subject and learner count, with no fractions and no «Lihat murid…» line.
+  - Each «Sedang berjalan» row carries its own «Lihat murid yang belum mengumpulkan — {n} murid», where {n} is that assessment's learners minus its submissions, never below 0.
+  - **The threshold:** n = 0 draws no line, and a held sitting on a closed-window assessment draws none.
+  - **Why:** four unlabelled fractions and one «{n} murid» on the card left a reader unable to say which assessment either belonged to. An earlier walk passed only because its world held one assessment per class.
+
+## 10 · A count leads somewhere the reader understands
+
+**APPROVED (the owner, 7 Dec 02:36Z):** every non-zero count gives an understandable route to the relevant decisions, where permissions allow.
+
+**The two-step route, APPROVED (Bob, 7 Dec 04:15Z; held by measurement in the walk, 66751509):**
+1. The «Menunggu Anda» row (held sittings, requests to continue) goes to `/mengajar#berjalan`.
+2. There, each row names its assessment, shows «{n} menunggu keputusan Anda», and is the link to that assessment's «Siapa».
+
+- **Why two steps:** the block counts across classes and assessments. A direct link would land on one class and hide the others, which is a worse false calm.
+- **Two labelled steps** that each name what they hold meet «understandable».
+- **Conditions measured in the walk:**
+  - the anchor lands with its heading visible at three widths;
+  - the per-row markers sum to the block's count;
+  - each non-zero row opens its own «Siapa».
+- **A row with no route** (the reader can't open the target) is plain text, with none of the link styling.

@@ -1,4 +1,4 @@
-import { t, type Locale } from "@/lib/hle";
+import { t, type Locale, type Stage } from "@/lib/hle";
 import type { ReadingMapCard } from "@/lib/assessment-engine/types";
 import { TeksBaris } from "@/components/teks/Teks";
 
@@ -33,21 +33,21 @@ const TIER_KEY = {
   BACA_LAGI: "hasil.baca_lagi",
 } as const;
 
-export default function PetaBacaan({ kartu, locale }: { kartu: readonly ReadingMapCard[]; locale: Locale }) {
+export default function PetaBacaan({ kartu, locale, stage }: { kartu: readonly ReadingMapCard[]; locale: Locale; stage?: Stage }) {
   if (kartu.length === 0) return null;
   const mulai = kartu.findIndex((k) => k.tingkat !== "KUAT");
   return (
     <div className="pin-peta">
       {kartu.map((k, i) => (
         <div key={`${k.kode}-${k.peringkat}`} className={`pin-kartu${i === mulai ? " pin-now" : ""}`}>
-          <span className="pin-tier">{t(TIER_KEY[k.tingkat], "learner", { locale })}</span>
+          <span className="pin-tier">{t(TIER_KEY[k.tingkat], "learner", { locale, stage })}</span>
           <span className="pin-claim"><TeksBaris teks={k.pernyataan} /></span>
           <span className="pin-why">
-            {k.tingkat === "KUAT" ? t("map.kuat.arti", "learner", { locale }) : k.alasan ? <TeksBaris teks={k.alasan} /> : null}
+            {k.tingkat === "KUAT" ? t("map.kuat.arti", "learner", { locale, stage }) : k.alasan ? <TeksBaris teks={k.alasan} /> : null}
           </span>
         </div>
       ))}
-      <p className="pin-meta pin-peta-arti" data-peta-arti="">{t("map.tingkat.arti", "learner", { locale })}</p>
+      <p className="pin-meta pin-peta-arti" data-peta-arti="">{t("map.tingkat.arti", "learner", { locale, stage })}</p>
     </div>
   );
 }

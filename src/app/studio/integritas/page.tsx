@@ -6,16 +6,17 @@ import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
-import { button, card, field, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
+import { button, card, field, hasilBidang, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
 import { recordIntegrityReviewAction } from "../actions";
 import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
-import BidangTeks from "@/components/bentuk/BidangTeks";
+import FormAksi, { PilihAksi, TeksAksi } from "@/components/bentuk/FormAksi";
 import Penomoran, { halamanDiminta, tautanHalaman } from "@/components/koleksi/Penomoran";
 import { tampilPintarId } from "@/lib/aktivasi-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { langkahRujukan, type Tinjauan } from "@/lib/integritas-kontrak";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/integritas");
 
@@ -130,7 +131,7 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
             reader's own list: a bare count of what waits in other departments, a sentence (no link, no figure styling),
             shown only when something waits, since the count never says whether other departments exist */}
         {nLain > 0 ? (
-          <p className="pin-ket" data-integritas-lain={nLain}>{s(nLain === 1 ? "studio.integritas.menunggu_lain_satu" : "studio.integritas.menunggu_lain").split("{n}").join(format.number(nLain, locale))}</p>
+          <p className="pin-ket" data-integritas-lain={nLain}>{isi(s(nLain === 1 ? "studio.integritas.menunggu_lain_satu" : "studio.integritas.menunggu_lain"), { n: format.number(nLain, locale) })}</p>
         ) : null}
       </div>
       {/* DAISY-18: one form per item; the answer heads the list it came from */}
@@ -154,20 +155,14 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
                   {group.map((g) => (
                     <li key={g.id} className="pin-integritas-catatan">
                       <p className="pin-ket">{enumLabel("integritas", g.category, locale)} · {when(g.observed_at, locale, zonaDari(g.institution_id))}</p>
-                      <form action={recordIntegrityReviewAction} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
+                      <FormAksi aksi={recordIntegrityReviewAction} awalan={`integritas-sinyal-${g.id}`} hasil={hasilBidang(sp, "integritas", ["keputusan"], s, { baris: g.id })} id={`integritas-sinyal-${g.id}`} className="pin-baris-aksi">
                         <input type="hidden" name="sinyal" value={g.id} />
-                        <label className={label}>
-                          <span>{s("studio.integritas.tindak")}</span>
-                          <select className={field} name="keputusan" defaultValue="NO_CONCERN">
-                            {["NO_CONCERN", "DISCUSSED_WITH_LEARNER", ...(g.may_refer ? ["REFERRED_TO_INSTITUTION"] : [])].map((d) => (
-                              <option key={d} value={d}>{s(`studio.integritas.${d}` as never)}</option>
-                            ))}
-                          </select>
-                        </label>
-                        <BidangTeks id={`integritas-catatan-${g.id}`} name="catatan" maxLength={500}
-                          label={s("studio.paket.catatan")} opsional={s("bentuk.opsional")} petunjuk={s("studio.integritas.catatan.arti")} />
+                        <PilihAksi nama="keputusan" label={s("studio.integritas.tindak")} kelasLabel={label} kelas={field} awal="NO_CONCERN"
+                          pilihan={["NO_CONCERN", "DISCUSSED_WITH_LEARNER", ...(g.may_refer ? ["REFERRED_TO_INSTITUTION"] : [])].map((d) => ({ nilai: d, teks: s(`studio.integritas.${d}` as never) }))} />
+                        <TeksAksi nama="catatan" maxLength={500} label={<>{s("studio.paket.catatan")} <span className="pin-opsional">{s("bentuk.opsional")}</span></>} kelasLabel={label} kelas={field}
+                          hint={{ id: `integritas-sinyal-${g.id}-catatan-arti`, teks: s("studio.integritas.catatan.arti") }} />
                         <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.integritas.catat")}</TombolKirim>
-                      </form>
+                      </FormAksi>
                       <HasilDi q={sp} bagian="integritas" baris={g.id} kalimat={banner} />
                       <SimpanIsian form={`integritas-sinyal-${g.id}`} ditolak={ditolak("integritas")} pemilik={pemilik} />
                     </li>
@@ -194,7 +189,10 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
                       <p className="pin-ket">{enumLabel("integritas", g.category, locale)} · {when(g.observed_at, locale, zonaDari(g.institution_id))}</p>
                       <p><span className="pin-pill pin-neutral">{s(`studio.integritas.${g.decision}` as never)}</span></p>
                       <p className="pin-meta">
-                        {s("studio.integritas.oleh").replace("{nama}", g.reviewer_name ?? "—").replace("{waktu}", when(g.reviewed_at, locale, zonaDari(g.institution_id)))}
+                        {isi(s("studio.integritas.oleh"), {
+                          nama: g.reviewer_name ?? "—",
+                          waktu: when(g.reviewed_at, locale, zonaDari(g.institution_id)),
+                        })}
                       </p>
                       {g.note ? <p className="pin-meta">{s("studio.integritas.catatan_tercatat")} {g.note}</p> : null}
                       {g.case_id ? <Rujukan g={g} s={s} locale={locale} zona={zonaDari(g.institution_id)} /> : null}
@@ -232,7 +230,7 @@ function Rujukan({ g, s, locale, zona }: { g: Tinjauan; s: ReturnType<typeof kat
       {g.case_state === "DECIDED" && g.case_outcome ? (
         <>
           <p data-hasil-rujukan={g.case_outcome}>
-            {s("studio.integritas.rujukan.hasil").replace("{hasil}", s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never))}
+            {isi(s("studio.integritas.rujukan.hasil"), { hasil: s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never) })}
             {g.case_decided_at ? ` · ${when(g.case_decided_at, locale, zona)}` : ""}
           </p>
           {g.case_note ? <p className="pin-meta">{s("studio.integritas.rujukan.catatan")} {g.case_note}</p> : null}

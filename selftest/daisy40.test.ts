@@ -75,11 +75,14 @@ export const daisy40Tests: SelfTest[] = [
       // RESTATED (cross-batch, 6 Nov): a row whose assignment is no longer current (a new school year, a transfer) still
       // links, to the chapter its own sitting belongs to (tugasSertifikatSaya); the current assignment wins when there is one
       const tautan = [...hal.matchAll(/href=\{`([^`]*)`\}/g)].map((m) => m[1]);
-      c.expect(tautan.length === 1 && tautan[0] === "/belajar/${ke}/sertifikat"
+      // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the row's link is the template /belajar/${ke}/sertifikat; NEW: the same address with the id encoded (/belajar/${encodeURIComponent(ke)}/sertifikat),
+      // as BarisTautan requires of a path built from a value (D1-S03). WHY: the list's rows are D1's row-link (S3B-U06). The assertion is unchanged: the row links to the found assignment's certificate page.
+      c.expect(tautan.length === 1 && tautan[0] === "/belajar/${encodeURIComponent(ke)}/sertifikat"
         && /const ke = meta\?\.tugas \?\? tugasDari\.get\(row\.session_id\);/.test(hal) && /tugasSertifikatSaya\(rows\.map\(\(r\) => r\.session_id\)\)/.test(hal),
         `the list links somewhere other than the found assignment's page, or not through the learner's own sitting: ${tautan.join(", ")}`);
       c.expect(!/row\.session_id\}\/sertifikat|\?\? row\.session_id/.test(hal), "a row still links to /belajar/<session id>/sertifikat");
-      c.expect(/return ke \? \(\s*<Link key=\{row\.id\} className="pin-row"[\s\S]*?\) : \(\s*<div key=\{row\.id\} className="pin-row pin-row-diam">/.test(hal),
+      // (same S3b restatement: OLD: the linked branch is <Link … className="pin-row">; NEW: it is <BarisTautan key=… href=…>; the else branch, a div row for a certificate with no page, is unchanged)
+      c.expect(/return ke \? \(\s*<BarisTautan key=\{row\.id\} href=\{[^}]*\}[\s\S]*?\) : \(\s*<div key=\{row\.id\} className="pin-row pin-row-diam">/.test(hal),
         "a row with neither a current assignment nor a sitting of the learner's is still drawn as a link");
       // the certificate page it opens reads the same session from the same place
       const detail = code(readFileSync(join(repoRoot, "src", "app", "belajar", "[tugas]", "sertifikat", "page.tsx"), "utf8"));

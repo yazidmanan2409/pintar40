@@ -12,12 +12,15 @@ import { KODE_HAMBATAN, kalimatHambatan, type Hambatan } from "@/lib/terbitan-ko
 import { bacaHasil, kalimatHasil, kunciKode, rujukan, KODE_PINDAH } from "@/lib/galat-kontrak";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
-import { button, can, card, field, label, studioInstitutions } from "../../_lib";
+import { button, hasilBidang, can, card, field, label, studioInstitutions } from "../../_lib";
+import FormAksi, { PilihAksi, TeksAksi } from "@/components/bentuk/FormAksi";
 import {
   moveReleaseAction, runValidationAction,
 } from "../../actions";
 import TombolKirim from "@/components/TombolKirim";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
 import HasilDi from "@/components/HasilDi";
+import { barisHasilTanpaFormulir } from "@/lib/koreksi-hasil";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import TemuanKelompok from "@/components/studio/TemuanKelompok";
@@ -45,6 +48,7 @@ import { kalimatBelumDiterima } from "@/components/studio/ai-kata";
 import AsalAiKartu, { bacaAsalAi, type AsalAi } from "@/components/studio/AsalAi";
 import { KODE_CATATAN, bacaCatatan, bacaSasaranCatatan, kunciKodeCatatan, tanggalUtuh, type Catatan, type KodeCatatan } from "@/lib/catatan-kontrak";
 
+import { isi } from "@/lib/isi";
 export const generateMetadata = judulHalaman("/studio/paket/[course]");
 
 /**
@@ -84,7 +88,7 @@ export const generateMetadata = judulHalaman("/studio/paket/[course]");
  */
 
 type Params = Promise<{ course: string }>;
-type Search = Promise<{ hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bagian?: string; baris?: string; pelajaran?: string;
+type Search = Promise<{ hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bagian?: string; baris?: string; bidang?: string; pelajaran?: string;
   // C1w: the editor and the key correction, carried in the address (Daisy Q5, Q6)
   ubah?: string; tambah?: string; kunci?: string; langkah?: string; baru?: string; alasan?: string;
   c1?: string; c1h?: string; c1s?: string; c1m?: string;
@@ -152,7 +156,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   const [{ data: rilisGaris }, { data: assignments }] = await Promise.all([
     supabase.from("plp_releases").select("id, course_id, version_label, status, published_at")
       .in("course_id", garis.length > 0 ? garis : [courseId]).order("published_at", { ascending: true }),
-    supabase.from("learning_assignments").select("id, plp_release_id, status, node_id")
+    supabase.from("learning_assignments").select("id, plp_release_id, status, node_id, institution_id")
       .in("course_id", garis.length > 0 ? garis : [courseId]).eq("status", "ACTIVE"),
   ]);
   // a course this one has been corrected by: the newest of the line after it, when there is one
@@ -291,7 +295,6 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   const adaKegunaan = [...new Set(pelajaranSoal.flatMap((l) => l.soal.map((q) => q.peran)).filter((x): x is "PRE_TEST" | "POST_TEST" => x === "PRE_TEST" || x === "POST_TEST"))];
   const day = (iso: string | null | undefined) => (iso ? tanggal(iso, "baca", locale, zona) : "—");
 
-  const isiK = (k: HleEvent, v: Record<string, string>) => Object.entries(v).reduce((x, [a2, b2]) => x.split(`{${a2}}`).join(b2), s(k));
   const state = (Array.isArray(stateRows) ? stateRows[0] : stateRows) as
     | { surface_state: string; reasons: Hambatan[]; preview_lesson_id: string | null } | undefined;
 
@@ -340,19 +343,29 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   // C1w (C1-R2): a published correction REPLACES its predecessor (C1w's publish_release), which then no longer reads as
   // published, so «two published releases» stopped being the condition: an assignment may move when the line holds a
   // published release other than the one it is on
-  const bolehPindah = can(inst, "CAN_ASSIGN_LEARNING")
-    && (assignments ?? []).some((a) => published.some((r) => r.id !== a.plp_release_id));
-  const kelasIds = bolehPindah ? [...new Set((assignments ?? []).map((a) => a.node_id as string))] : [];
+  // E4a: the move is the ASSIGNMENT's school's act (the database's move asks CAN_ASSIGN_LEARNING there, on content the school owns
+  // or holds by distribution), so the page asks the same can() in each assignment's own school, never in the course owner's; an
+  // assignment of a school the reader holds no such capability in is not drawn at all (no form, no class name)
+  const pindahan = (assignments ?? []).filter((a) =>
+    can(institutions.find((i) => i.id === a.institution_id), "CAN_ASSIGN_LEARNING"));
+  const bolehPindah = pindahan.some((a) => published.some((r) => r.id !== a.plp_release_id));
+  // Sharon's Addendum 2 (E4a): the same cause as Pustaka's: a press answered for a class whose last option has gone leaves no form, so no
+  // section, and the answer stood nowhere. ONE rule (src/lib/koreksi-hasil.ts): the heading and that one line, for a row the page lists
+  const hasilTanpaForm = barisHasilTanpaFormulir(sp, pindahan.map((a) => a.id as string), bolehPindah ? pindahan.map((a) => a.id as string) : []);
+  const kelasIds = bolehPindah ? [...new Set(pindahan.map((a) => a.node_id as string))] : [];
   const { data: kelasRows } = kelasIds.length > 0
     ? await supabase.from("org_nodes").select("id, name").in("id", kelasIds)
     : { data: [] as Array<{ id: string; name: string }> };
   const namaKelas = new Map(((kelasRows ?? []) as Array<{ id: string; name: string }>).map((k) => [k.id, k.name]));
+  // E2a: whether the content check still holds on the package as it is now (the database's own read; null for a reader who may not ask)
+  const periksaKeadaan = await supabase.rpc("content_check_state", { p_course: courseId })
+    .then(({ data, error }) => (!error && (data === "FRESH" || data === "STALE" || data === "NONE") ? data : null));
   // E3a: the move's OWN refusal codes, asked of the database before the button is drawn (release_move_readiness); the database still
   // decides when the button is pressed, and a refusal then is the same code, shown by name. A read that fails or says nothing
   // draws the button as before.
   const pindahKode = new Map<string, string[]>();
   if (bolehPindah) {
-    await Promise.all((assignments ?? []).flatMap((a) => published.filter((r) => r.id !== a.plp_release_id).map(async (r) => {
+    await Promise.all(pindahan.flatMap((a) => published.filter((r) => r.id !== a.plp_release_id).map(async (r) => {
       const { data, error } = await supabase.rpc("release_move_readiness", { p_assignment: a.id as string, p_to_release: r.id as string });
       const kode = error || !Array.isArray(data) ? [] : (data as unknown[]).filter((k): k is string => typeof k === "string" && (KODE_PINDAH as readonly string[]).includes(k));
       pindahKode.set(`${a.id}|${r.id}`, kode);
@@ -388,7 +401,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
 
         {/* C3w-1 (Daisy §4): how many of the package's questions were drafted with AI, staff only, when any */}
         {asalAi.length > 0 ? (
-          <p className="pin-meta" data-draf-ai-jumlah="">{s("studio.ai.jumlah_ai").replace("{a}", format.number(asalAi.length, locale)).replace("{b}", format.number(totalSoal, locale))}</p>
+          <p className="pin-meta" data-draf-ai-jumlah="">{isi(s("studio.ai.jumlah_ai"), { a: format.number(asalAi.length, locale), b: format.number(totalSoal, locale) })}</p>
         ) : null}
         <p className="pin-studio-h2">
           {/* RV-10 (D-140): a published package with nothing to fix reads as published, not «siap diterbitkan» */}
@@ -397,13 +410,15 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         </p>
         <p className="pin-ket" data-menunggu={menunggu ? menunggu.kunci : undefined}>
           {menunggu
-            ? s("studio.state.explain.MENUNGGU").replace("{langkah}", s(kunciSalinan(menunggu.kunci, "judul")))
-                .replace("{siapa}", namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s("studio.langkah.bukan_penyusun")}` : ""))
+            ? isi(s("studio.state.explain.MENUNGGU"), {
+              langkah: s(kunciSalinan(menunggu.kunci, "judul")),
+              siapa: namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s("studio.langkah.bukan_penyusun")}` : ""),
+            })
             : state ? (terbitSiap ? s("studio.state.explain.TERBIT")
               // AR-D (L-83, Daisy §5): in «Perlu tindakan» the head names the next step, the one the steps below show as
               // current (langkahKini); with no step to name it says nothing rather than an unfilled placeholder
               : state.surface_state === "ACTION_REQUIRED"
-                ? (langkahKini ? s("studio.state.explain.ACTION_REQUIRED").split("{langkah}").join(s(kunciSalinan(langkahKini.kunci, "judul"))) : "")
+                ? (langkahKini ? isi(s("studio.state.explain.ACTION_REQUIRED"), { langkah: s(kunciSalinan(langkahKini.kunci, "judul")) }) : "")
                 : s(`studio.state.explain.${state.surface_state}` as never)) : ""}
         </p>
 
@@ -440,7 +455,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           <p className="pin-ket">{sl("studio.soal.arti")}</p>
           {/* Daisy Q5: a submitted draft offers no «Ubah», and says why */}
           {course.status === "IN_REVIEW" && can(inst, "CAN_DRAFT") ? <p className="pin-meta" data-soal-ditinjau="">{sl("studio.soal.sedang_ditinjau")}</p> : null}
-          {c1Kalimat && !sp.c1s && !ubahIni && !tambahIni && sp.c1 !== "MASALAH" ? (
+          {c1Kalimat && !sp.c1s && !ubahIni && !tambahIni && sp.c1 !== "MASALAH" && sp.c1 !== "AI_DITERIMA" ? (
             <BarisHasil nada={sp.c1h === "ok" ? "ok" : "gagal"}>{c1Kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil>
           ) : null}
           {!soal.ok ? (
@@ -451,7 +466,6 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           ) : (() => {
             const l = pelajaranSoal[iniPelajaran - 1];
             const ke = (n: number) => `/studio/paket/${encodeURIComponent(courseId)}?pelajaran=${n}#pin-soal-pelajaran`;
-            const isi = (k: HleEvent, v: Record<string, string>) => Object.entries(v).reduce((x, [a, b]) => x.split(`{${a}}`).join(b), sl(k));
             const gerak = (arah: "sebelum" | "sesudah") => {
               const n = arah === "sebelum" ? iniPelajaran - 1 : iniPelajaran + 1;
               const kata = sl(arah === "sebelum" ? "koleksi.sebelumnya" : "koleksi.berikutnya");
@@ -464,7 +478,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
             };
             return (
               <>
-                <p className="pin-meta" data-soal-ringkas="">{isi("studio.soal.ringkas", { soal: format.number(totalSoal, locale), pelajaran: format.number(pelajaranSoal.length, locale) })}</p>
+                <p className="pin-meta" data-soal-ringkas="">{isi(sl("studio.soal.ringkas"), { soal: format.number(totalSoal, locale), pelajaran: format.number(pelajaranSoal.length, locale) })}</p>
                 {/* the jump: a labelled Select and a button (never on change, WCAG 3.2.2); a plain GET to this page, so it works
                     with no script; FokusSoal then puts focus on the lesson's heading */}
                 <form method="get" className="pin-soal-lompat">
@@ -490,14 +504,14 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                   {l.soal.length === 0 ? <p className="pin-ket">{sl("studio.soal.kosong")}</p> : (
                     <ol className="pin-soal-daftar">
                       {l.soal.map((q, qi) => {
-                        const posisi = isi("studio.soal.posisi", { i: format.number(sebelumIni + qi + 1, locale), n: format.number(totalSoal, locale) });
+                        const posisi = isi(sl("studio.soal.posisi"), { i: format.number(sebelumIni + qi + 1, locale), n: format.number(totalSoal, locale) });
                         const sunt = suntinganDari.get(q.id) ?? null;
                         const koreksiQ = koreksiDari.get(q.id) ?? null;
                         if (ubahIni === q.id) {
                           return (
                             <li key={q.id} className="pin-soal" id={`soal-${q.id}`}>
                               <FormSoal s={sl} course={courseId} pelajaran={iniPelajaran}
-                                judul={isi("studio.soal.ubah.judul", { posisi })} soal={q} lesson={l.id} suntingan={sunt}
+                                judul={isi(sl("studio.soal.ubah.judul"), { posisi })} soal={q} lesson={l.id} suntingan={sunt}
                                 tujuan={tujuanPaket} objektifKini={objektif.get(q.id) ?? []} masalah={c1Masalah} basi={basiOleh}
                                 pemilik={pemilik} ditolak={sp.c1h === "gagal" && sp.c1s === q.id} bolehHapus adaKegunaan={[]} />
                             </li>
@@ -506,7 +520,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                         return (
                           <li key={q.id} className="pin-soal" id={`soal-${q.id}`}>
                             {c1Kalimat && sp.c1s === q.id && !(kunciIni === q.id && sp.c1h === "gagal") ? (
-                              <BarisHasil nada={sp.c1h === "ok" ? "ok" : "gagal"}>{c1Kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil>
+                              <BarisHasil nada={sp.c1h === "ok" ? "ok" : "gagal"}>{sp.c1 === "AI_DITERIMA" ? isi(c1Kalimat, { i: format.number(sebelumIni + qi + 1, locale) }) : c1Kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil>
                             ) : null}
                             {/* after a save, the keyboard lands on the question it changed (its heading), not the page's top */}
                             {sp.c1h === "ok" && sp.c1s === q.id ? <FokusJudul id={`pin-soal-${q.id}`} /> : null}
@@ -532,7 +546,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                                       </p>
                                       {/* F1-R1b: a rationale a confirmed key correction withdrew is owed, and says so (INV-03 as amended) */}
                                       {o.alasan === null ? (
-                                        <p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>{sl("studio.soal.alasan_ditarik").replace("{x}", o.label)}</strong></p>
+                                        <p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>{isi(sl("studio.soal.alasan_ditarik"), { x: o.label })}</strong></p>
                                       ) : (
                                         <p className="pin-opsi-alasan">{sl("studio.soal.alasan")}: <TeksBaris teks={o.alasan} /></p>
                                       )}
@@ -556,7 +570,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                               ) : null}
                               {/* Daisy Q5: the attribution the page requires, once a question was changed in the app */}
                               {sunt?.diubah_pada ? (
-                                <p className="pin-ket-3" data-soal-diubah={q.id}>{isi("studio.soal.diubah_oleh", { nama: sunt.nama_pengubah ?? "—", waktu: when(sunt.diubah_pada) })}</p>
+                                <p className="pin-ket-3" data-soal-diubah={q.id}>{isi(sl("studio.soal.diubah_oleh"), { nama: sunt.nama_pengubah ?? "—", waktu: when(sunt.diubah_pada) })}</p>
                               ) : null}
                               {asalDari.has(q.id) ? (
                                 <AsalAiKartu s={sl} a={asalDari.get(q.id)!} course={courseId} pelajaran={iniPelajaran} posisi={posisi}
@@ -585,7 +599,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                                 <CatatanPeninjau s={sl} mode="studio" item={q.id} label={q.opsi.map((o) => o.label)}
                                   catatan={catatanDari.get(q.id) ?? null} day={(iso) => (iso ? tanggalUtuh(tanggal(iso, "baca", locale, zona)) : "—")}
                                   form={bolehCatatan ? {
-                                    course: courseId, pelajaran: iniPelajaran, pemilik,
+                                    course: courseId, pelajaran: iniPelajaran, pemilik, bidang: sp.bidang === "isi",
                                     buka: bukaCatatan?.item === q.id ? bukaCatatan.label : null,
                                     galat: bukaCatatan?.item === q.id && kodeCatatan
                                       ? `${sl(kunciKodeCatatan(kodeCatatan))}${sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${sl("galat.rujukan")}: ${sp.ref}.` : ""}` : null,
@@ -608,7 +622,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                     tambahIni === l.id ? (
                       <div id={`tambah-${l.id}`}>
                         <FormSoal s={sl} course={courseId} pelajaran={iniPelajaran}
-                          judul={isi("studio.soal.tambah.judul", { pelajaran: l.judul })} soal={null} lesson={l.id} suntingan={null}
+                          judul={isi(sl("studio.soal.tambah.judul"), { pelajaran: l.judul })} soal={null} lesson={l.id} suntingan={null}
                           tujuan={tujuanPaket} objektifKini={[]} masalah={c1Masalah} basi={null}
                           pemilik={pemilik} ditolak={sp.c1h === "gagal" && sp.tambah === l.id} bolehHapus={false} adaKegunaan={adaKegunaan} />
                       </div>
@@ -628,7 +642,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                   <nav className="pin-pager" aria-label={sl("studio.soal.pager_label")} data-soal-pager="">
                     <span className="pin-pager-gerak">
                       {gerak("sebelum")}
-                      <span className="pin-pager-posisi" aria-live="polite">{isi("studio.soal.pelajaran_dari", { i: format.number(iniPelajaran, locale), n: format.number(pelajaranSoal.length, locale) })}</span>
+                      <span className="pin-pager-posisi" aria-live="polite">{isi(sl("studio.soal.pelajaran_dari"), { i: format.number(iniPelajaran, locale), n: format.number(pelajaranSoal.length, locale) })}</span>
                       {gerak("sesudah")}
                     </span>
                   </nav>
@@ -653,6 +667,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         zona={zona}
         hasilIsi={hasilIsi}
         drafAiBelum={drafAiBelum}
+        periksa={periksaKeadaan}
         kembali={kembali}
         unggahPerbaikan={unggahPerbaikan}
       />
@@ -749,20 +764,20 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           <form action={buangDrafAksi} className="pin-actions">
             <input type="hidden" name="course" value={courseId} />
             <KonfirmasiBahaya id="buang-draf" tombol={sl("studio.soal.buang")}
-              tanya={isiK("studio.soal.buang.tanya", { judul: course.title, n: format.number(totalSoal, locale) })}
+              tanya={isi(s("studio.soal.buang.tanya"), { judul: course.title, n: format.number(totalSoal, locale) })}
               ya={sl("studio.soal.buang.ya")} batal={sl("studio.soal.batal")} sibuk={s("tombol.memproses")} />
           </form>
         </section>
       ) : null}
 
-      {bolehPindah ? (
+      {bolehPindah || hasilTanpaForm.length > 0 ? (
         <section className={card} id="koreksi">
           {/* Polish batch 2 (UX-16): this moves an assignment that exists, and
               each form says which class it moves and where that class is now. */}
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
           {/* E-K4: a move is answered in its assignment's block; here only when it names none on this page */}
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={(assignments ?? []).map((a) => a.id as string)} />
-          {(assignments ?? []).map((a) => {
+          {hasilTanpaForm.map((id) => <HasilDi key={id} q={sp} bagian="koreksi" baris={id} kalimat={banner} />)}
+          {bolehPindah ? pindahan.map((a) => {
             const tujuanA = published.filter((r) => r.id !== a.plp_release_id);
             const kodeDi = (r: { id: unknown }) => pindahKode.get(`${a.id}|${r.id}`) ?? [];
             // a started class cannot move to any release; a release with no cycle definition is refused as a target
@@ -771,7 +786,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
             const semuaTertutup = tujuanA.length > 0 && tujuanA.every((r) => kodeDi(r).length > 0);
             return (
             <div key={a.id}>
-            <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi">
+            <FormAksi aksi={moveReleaseAction} awalan={`koreksi-${a.id}`} hasil={hasilBidang(sp, "koreksi", ["release"], s, { baris: a.id as string })} id={`koreksi-${a.id}`} className="pin-baris-aksi">
               <input type="hidden" name="course" value={courseId} />
               <input type="hidden" name="assignment" value={a.id} />
               <p className="pin-ket">
@@ -780,29 +795,20 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                   ? ` · ${s("studio.paket.pindah.sekarang")} ${when(sekarangDi(a.plp_release_id as string) ?? null)}`
                   : ""}
               </p>
-              <label className={label}>
-                <span>{s("studio.paket.pindah.tujuan")}</span>
-                <select className={field} name="release" defaultValue="" disabled={sudahMulai}>
-                  <option value="" disabled>—</option>
-                  {tujuanA.map((r) => (
-                    <option key={r.id} value={r.id} disabled={kodeDi(r).length > 0}>{when(r.published_at)}</option>
-                  ))}
-                </select>
-              </label>
-              <label className={label}>
-                <span>{s("studio.paket.koreksi_alasan")}</span>
-                <input className={field} name="alasan" required />
-              </label>
-              <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup}>{s("studio.paket.pindah.tombol")}</TombolKirim>
-            </form>
-            {/* E3a: the offered state says why, by the move's own code (the words the refusal uses) */}
-            {sudahMulai ? <p className="pin-ket" data-pindah-kode="RELEASE_MOVE_STARTED">{s(kunciKode("RELEASE_MOVE_STARTED"))}</p>
-              : tanpaSiklus ? <p className="pin-ket" data-pindah-kode="RELEASE_MOVE_NO_CYCLE_DEFINITION">{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</p> : null}
+              <PilihAksi nama="release" label={s("studio.paket.pindah.tujuan")} kelasLabel={label} kelas={field} disabled={sudahMulai}
+                describedBy={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}
+                pilihan={tujuanA.map((r) => ({ nilai: String(r.id), teks: when(r.published_at), mati: kodeDi(r).length > 0 }))} />
+              <TeksAksi nama="alasan" label={s("studio.paket.koreksi_alasan")} kelasLabel={label} kelas={field} required />
+              <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>{s("studio.paket.pindah.tombol")}</TombolKirim>
+            </FormAksi>
+            {/* E3a, E4b1: the offered state says why, by the move's own code (the words the refusal uses), through AlasanNonaktif and named by the button and the select */}
+            {sudahMulai ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_STARTED"))}</AlasanNonaktif>
+              : tanpaSiklus ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</AlasanNonaktif> : null}
             <SimpanIsian form={`koreksi-${a.id}`} ditolak={ditolak("koreksi")} pemilik={pemilik} />
             <HasilDi q={sp} bagian="koreksi" baris={a.id as string} kalimat={banner} />
             </div>
             );
-          })}
+          }) : null}
         </section>
       ) : null}
     </div>

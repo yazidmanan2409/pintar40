@@ -2,15 +2,15 @@ import PeranSayaBerakhir from "@/components/peran/PeranSayaBerakhir";
 import DaftarAntrean from "@/components/kesempatan/DaftarAntrean";
 import FokusPanel from "@/components/FokusPanel";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
-import { JENIS_PIMPINAN, jumlah, menungguSaya, rute } from "@/lib/menunggu";
+import { JENIS_PIMPINAN, menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
-import { JudulBagian } from "@/components/laporan/tata";
 import KepalaCetak from "@/components/laporan/KepalaCetak";
 import Kosong from "@/components/Kosong";
-import Ikon from "@/components/Ikon";
-import { t, format, type HleEvent } from "@/lib/hle";
+import { t, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as pim from "@/lib/pimpinan";
 import { berstruktur, nilaiMetrik } from "@/lib/nilai-metrik";
@@ -22,8 +22,9 @@ import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import KartuKeputusan from "@/components/pimpinan/KartuKeputusan";
 import RingkasKesiapan, { adaKesiapan } from "@/components/pimpinan/RingkasKesiapan";
-import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
+import { BarisLingkup, BelumDapat, KartuKetiadaan, tertahanBelumCukup } from "@/components/bukti";
 import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
+import KelasBukti from "@/components/pimpinan/KelasBukti";
 import BarisHasil from "@/components/BarisHasil";
 import TandaTautan from "@/components/TandaTautan";
 import { lingkupAwal } from "@/components/pimpinan/lingkup";
@@ -133,7 +134,6 @@ export default async function Pimpinan({
   // KESETIAAN #4 (G-02): every section of the page lettered A… in reading order, the letter read aloud
   let nHuruf = 0;
   const huruf = () => "ABCDEFGHIJ"[nHuruf++] ?? "";
-  const judulBagian = (id: string, judul: string) => <JudulBagian huruf={huruf()} judul={judul} id={id} locale={locale} />;
 
   return (
     <>
@@ -183,20 +183,12 @@ export default async function Pimpinan({
         ) : null}
 
         {/* ── B. NEEDS ATTENTION ────────────────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-antre">
-          {judulBagian("pin-antre", s("pimpinan.menunggu.judul"))}
+        <Bagian id="pin-antre" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.menunggu.judul")}>
 
-          {/* AR-D (L-58): ONE count and ONE list. The count is every kind of decision this reader owns (the reading's sum:
-              decisions, requests for another attempt, key corrections, integrity notes); the rows say which; and when none
-              waits, the one empty line (menunggu.kosong), never a second one of this page's own. */}
-          {jumlah(tungguAnda, JENIS_PIMPINAN) === 1 ? (
-            <p className="pin-lede">{s("pimpinan.menunggu.satu")}</p>
-          ) : jumlah(tungguAnda, JENIS_PIMPINAN) > 1 ? (
-            <p className="pin-lede">
-              <span className="pin-num">{format.number(jumlah(tungguAnda, JENIS_PIMPINAN), locale)}</span>{" "}
-              {s("pimpinan.menunggu.banyak")}
-            </p>
-          ) : null}
+          {/* AR-D (L-58), D2 (Pete, Daisy, Z-UX D2-W1): ONE list and no second sentence above it. The card is the headline: each row says
+              its own kind with its own count (a decision, a request for another attempt, a key correction, an integrity note), so a
+              total sentence would say the same line twice and call every kind a decision. When none waits, the card's own empty line
+              (menunggu.kosong), never a second one of this page's own. */}
           <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={JENIS_PIMPINAN}
             judulSebagai="h3" tanpaJudul tautan={rute(tempat)} />
 
@@ -224,11 +216,10 @@ export default async function Pimpinan({
           {/* Daisy M2: «PINTAR proposes, a human decides» is true of a decision card PINTAR put up, and of nothing else here
               (a retake request, a key correction and an integrity note are other people's) */}
           {tertib.length > 0 ? <p className="pin-mm">{s("pimpinan.memutuskan")}</p> : null}
-        </section>
+        </Bagian>
 
         {/* ── C. WHAT THE EVIDENCE SUPPORTS ─────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-bukti">
-          {judulBagian("pin-bukti", s("pimpinan.bukti.judul"))}
+        <Bagian id="pin-bukti" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.bukti.judul")}>
           {bukti.length === 0 ? (
             // W10: a head of department reads no school-wide figure, but the classes below may have theirs
             <Kosong jenis="belum" kalimat={s(perKelas.some(({ bukti: bk }) => bk.some((e) => e.status === "ok")) ? "pimpinan.bukti.di_kelas" : "pimpinan.bukti.kosong")} />
@@ -251,7 +242,10 @@ export default async function Pimpinan({
               {/* An absent figure keeps its own sentence — the evaluator's, not
                   a variant map's — so NOT_YET_EVALUABLE and INSUFFICIENT_EVIDENCE
                   read as the two different facts WP3 separated them into. */}
-              {absen.map((e, i) => (
+              {/* S2b (spec row 3): the leader's figures withheld for too few say so ONCE, in one neutral sentence, each as its name and the one phrase, with
+                  no count; the school's own Murid total keeps its own card and its «Sekarang N murid; perlu M.»; every other absence keeps its own card */}
+              <BelumDapat entries={absen.filter((e) => e.metric_id !== "institution.participants")} locale={locale} persona="staff" />
+              {absen.filter((e) => e.metric_id === "institution.participants" || !tertahanBelumCukup(e)).map((e, i) => (
                 <KartuKetiadaan
                   key={e.metric_id ?? `absen-${i}`}
                   entry={e}
@@ -261,7 +255,7 @@ export default async function Pimpinan({
               ))}
             </div>
           )}
-        </section>
+        </Bagian>
 
         {/* ── C2. CLASS BY CLASS (DAISY-07) ──────────────────────────────────
             Above the classes, each class answers for its own figures, and a
@@ -275,85 +269,44 @@ export default async function Pimpinan({
           <KisiTopik huruf={huruf()} kolom={kolomKisi} locale={locale} />
         ) : null}
         {!diKelas ? (
-          <section className="pin-sec" aria-labelledby="pin-perkelas">
-            {judulBagian("pin-perkelas", s("pimpinan.kelas.judul"))}
+          <Bagian id="pin-perkelas" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.kelas.judul")}>
             <p className="pin-mm">{s("pimpinan.kelas.arti")}</p>
             {perKelas.length === 0 ? (
               <Kosong jenis="belum" kalimat={s("pimpinan.kelas.kosong")} />
             ) : (
-              perKelas.map(({ kelas, bukti: bk, murid }) => {
-                // Daisy (9 Nov): «Ada angka» means a performance figure is shown. «Peserta» is a headcount, so a class whose
-                // only «ok» is that count has evidence but no figure yet, which is what the grid beside it says too
-                const ada = bk.filter((e) => e.status === "ok" && e.metric_id !== "class.participants");
-                const adaBukti = bk.some((e) => (e.status === "ok" && e.metric_id === "class.participants" && Number(e.value) > 0)
-                  || (e.status === "below_minimum" && Number(e.have) > 0));
-                return (
-                  <details key={kelas.id} className="pin-kelas-bukti">
-                    <summary>
-                      <span className="pin-kelas-nama">{kelas.nama}</span>
-                      <span className="pin-kelas-tanda">
-                        {s(bk.length === 0 ? "laporan.metrik.bukan_untuk_anda" : ada.length > 0 ? "pimpinan.kelas.ada" : adaBukti ? "pimpinan.kelas.bukti_saja" : "pimpinan.kelas.belum")}
-                      </span>
-                      <Ikon nama="chevron-down" kelas="pin-chevron" />
-                    </summary>
-                    {bk.length > 0 ? (
-                      <div className="pin-kelas-isi">
-                        {/* HOD-J05: «Peserta» read against the class it counts in */}
-                        {murid !== null ? (
-                          <p className="pin-mm">{s("pimpinan.kelas.murid")} · <span className="pin-num">{format.number(murid, locale)}</span></p>
-                        ) : null}
-                        {ada.length > 0 ? (
-                          <div className="pin-grid2">
-                            {ada.map((e, i) => (
-                              <AngkaTerkelola key={e.metric_id ?? `angka-${i}`} entry={e} value={nilaiMetrik(e.metric_id, e.value, locale)}
-                    rincian={berstruktur(e.value) ? <NilaiLaporan entry={e} locale={locale} persona="staff" /> : undefined} locale={locale} />
-                            ))}
-                          </div>
-                        ) : null}
-                        {bk.filter((e) => e.status !== "ok").map((e, i) => (
-                          <KartuKetiadaan key={e.metric_id ?? `absen-${i}`} entry={e} locale={locale} persona="staff" />
-                        ))}
-                        <Link className="pin-btn pin-quiet" href={`/edukator/ringkasan?kelas=${encodeURIComponent(kelas.id)}&dari=pimpinan`}>
-                          {s("pimpinan.laporan.kelas")}
-                        </Link>
-                      </div>
-                    ) : null}
-                  </details>
-                );
-              })
+              perKelas.map(({ kelas, bukti: bk }) => <KelasBukti key={kelas.id} kelas={kelas} bk={bk} locale={locale} />)
             )}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* ── D. EVIDENCE READINESS ─────────────────────────────────────── */}
         {adaKesiapan(bukti) ? <RingkasKesiapan entries={bukti} locale={locale} huruf={huruf()} /> : null}
 
         {/* ── E. DELIBERATELY DEEPER ────────────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-lanjut">
-          {judulBagian("pin-lanjut", s("pimpinan.perlu_diketahui"))}
+        <Bagian id="pin-lanjut" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("pimpinan.perlu_diketahui")}>
           <p className="pin-mm">{s("pimpinan.perlu_diketahui.sub")}</p>
-          <div className="pin-actions">
-            <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(dipilih.id)}`}>
-              {s("pimpinan.buka.simpul")}
-            </Link>
+          {/* S2b (R5): destinations are row-links, the whole row one link (44 px, chevron at the right edge) */}
+          <ul className="pin-list">
+            <li>
+              <BarisTautan href={`/pimpinan/${encodeURIComponent(dipilih.id)}`}>{s("pimpinan.buka.simpul")}</BarisTautan>
+            </li>
             {bacaKelas ? (
-              <Link className="pin-btn" href={`/edukator/ringkasan?kelas=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>
-                {s("pimpinan.laporan.kelas")}
-              </Link>
+              <li>
+                <BarisTautan href={`/edukator/ringkasan?kelas=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>{s("pimpinan.laporan.kelas")}</BarisTautan>
+              </li>
             ) : null}
             {bacaSekolah ? (
-              <Link className="pin-btn" href={`/dekan/ringkasan?simpul=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>
-                {s("pimpinan.laporan.sekolah")}
-              </Link>
+              <li>
+                <BarisTautan href={`/dekan/ringkasan?simpul=${encodeURIComponent(dipilih.id)}&dari=pimpinan`}>{s("pimpinan.laporan.sekolah")}</BarisTautan>
+              </li>
             ) : null}
-          </div>
-        </section>
+          </ul>
+        </Bagian>
 
         {/* ── F. EDUCATORS' PROFESSIONAL LEARNING (DAISY-34, D-069(b)G) ──── *
             Outside the decision queue and the figures: a link to each record, read-only. */}
         {catatanPd.length > 0 ? (
-          <section className="pin-sec" aria-labelledby="pin-pengembangan">
-            {judulBagian("pin-pengembangan", s("config.peserta.catatan"))}
+          <Bagian id="pin-pengembangan" tingkat={2} huruf={huruf()} kataHuruf={s("laporan.bagian")} judul={s("config.peserta.catatan")}>
             <div className="pin-actions">
               {catatanPd.map((k) => (
                 <Link key={k.id} className="pin-btn" href={alamatCatatan(k.id)}>
@@ -361,7 +314,7 @@ export default async function Pimpinan({
                 </Link>
               ))}
             </div>
-          </section>
+          </Bagian>
         ) : null}
       </main>
       <KakiPintar className="pin-noprint" />

@@ -1,9 +1,13 @@
+import Bagian from "@/components/blok/Bagian";
 import Link from "next/link";
 import Ikon from "@/components/Ikon";
 import { TeksBaris } from "@/components/teks/Teks";
-import { format, t, type HleEvent, type Locale } from "@/lib/hle";
+import { t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
-import { alasanBelum, hitunganSegel, ketuntasan } from "@/lib/siklus";
+import { alasanBelum, hitunganSegel, ketuntasan, syaratLulus } from "@/lib/siklus";
+import { kataAnggota, type JenisAnggota } from "@/lib/mengajar";
+import SyaratLulus from "@/components/blok/SyaratLulus";
+import TallyTepat from "@/components/blok/TallyTepat";
 import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
 
 /**
@@ -21,9 +25,11 @@ import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
  * Never «tidak lulus». No per-question row, no key, no explanation, no mastery figure per objective: the database
  * withholds them (20270124100000) and the engine refuses a result that carries one (jagaHasil). Staff views are unchanged.
  */
-export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangDalamBatas = false, kalimatUlang = null, ulangBerjalan = false, diakhiriGuru = null }: {
-  outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale;
+export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, stage, dihitungUlang, jenis = "LEARNER", sertifikat = null, disetujui = false, ulangDalamBatas = false, kalimatUlang = null, ulangBerjalan = false, diakhiriGuru = null }: {
+  outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale; stage?: Stage;
   dihitungUlang: boolean;
+  /** S3b: a professional-learning participant reads the participant forms of the lines that send a learner to «guru» or promise an extra attempt (kataAnggota) */
+  jenis?: JenisAnggota;
   /** Daisy's §9 and her ruling on the null case (keadaanSertifikat): DISIAPKAN, the line and the link; ADA, the link
    *  alone; null, nothing */
   sertifikat?: "DISIAPKAN" | "ADA" | null;
@@ -38,7 +44,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   /** AR-C row 4, ARC-KATA §6 (L-63): the teacher ended and scored this sitting, said under the decision (kalimatDiakhiriGuru) */
   diakhiriGuru?: string | null;
 }) {
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
   const keputusan = ketuntasan(outcome);
   const gerbang = alasanBelum(outcome) === "GERBANG";
   // ruling 74a item 2 (the owner, via Bob 04:02Z): the sections still to learn are advice on EVERY certifying result, a
@@ -48,6 +54,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   // AR-C row 5, Daisy's ARC-KATA §8: the block names its source, «… Kesempatan ke-{n}» of THIS sitting (Sharon Q2)
   const saran = judulSaranPenguasaan(outcome.percobaan_ke, locale);
   const hitungan = hitunganSegel(outcome.ringkasan, []);
+  const syarat = syaratLulus(outcome);
 
   return (
     <>
@@ -62,7 +69,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
           Not yet: «Sertifikat Anda sedang disiapkan.» and the same link, one line (never sertifikat.disiapkan.arti, whose
           «akan muncul di sini» means the certificate page) */}
       {keputusan === "TERCAPAI" && sertifikat ? (
-        <p data-sertifikat="">
+        <p className="pin-hasil-baris" data-sertifikat="">
           {sertifikat === "DISIAPKAN" ? <>{s("sertifikat.disiapkan.judul")}. </> : null}
           {/* N-22: a link is screen-only; in print it would read as bare words */}
           <Link className="pin-noprint" href={`/belajar/${tugas}/sertifikat`}>{s("siklus.lihat_sertifikat")}</Link>
@@ -70,16 +77,17 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
       ) : keputusan === "BELUM" ? (
         <div className="pin-banner pin-attention pin-target" role="status" data-keputusan="belum-lulus" id="ulang">
           <Ikon nama="triangle-alert" />
-          <p data-alasan={gerbang ? "gerbang" : "di-bawah"}><strong>{s("hasil.belum_lulus")}</strong> {s(gerbang ? "hasil.target.belum_gerbang" : "hasil.belum_lulus_arti")}</p>
+          <p data-alasan={gerbang ? "gerbang" : "di-bawah"}><strong>{s("hasil.belum_lulus")}</strong> {s(gerbang ? kataAnggota("hasil.target.belum_gerbang", jenis) : "hasil.belum_lulus_arti")}</p>
         </div>
       ) : null}
+      {/* S3b · block 05: the two pass conditions and which are met, after the decision and its reason; the gate is a boolean */}
+      <SyaratLulus persen={syarat.persen} gerbang={syarat.gerbang} locale={locale} stage={stage} />
       {diakhiriGuru ? <p className="pin-meta" data-diakhiri-guru="">{diakhiriGuru}</p> : null}
 
       {/* 2. What to read again: advice, never a verdict on mastery (74b). */}
       {baca.length > 0 ? (
-        <section className="pin-sec" data-baca-lagi="" data-saran="penguasaan">
-          {saran ? <p className="pin-eyebrow">{saran}</p> : null}
-          <p className="pin-ulang-judul">{s("hasil.baca_lagi")}</p>
+        <Bagian id="pin-saran-baca-lagi" tingkat={2} judul={saran ?? s("hasil.baca_lagi")} dataAttr={{ "data-baca-lagi": "", "data-saran": "penguasaan" }}>
+          {saran ? <p className="pin-ulang-judul">{s("hasil.baca_lagi")}</p> : null}
           <ul className="pin-ulang">
             {baca.map((b) => (
               <li key={b.kode} data-baca-kode={b.kode}>
@@ -89,7 +97,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
             ))}
           </ul>
           <p className="pin-meta">{s("hasil.baca_lagi_arti")}</p>
-        </section>
+        </Bagian>
       ) : null}
 
       {/* 3. The retake, under the school's rules. */}
@@ -105,21 +113,17 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
             {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
             <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
           </div>
-        ) : <p data-ulang-boleh="">{s("hasil.ulang_boleh")}</p>}</section>
+        ) : <p data-ulang-boleh="">{s(kataAnggota("hasil.ulang_boleh", jenis))}</p>}</section>
       ) : null}
 
       {/* 4. The counts, secondary; the attempt this was (R-f). */}
-      <p className="pin-meta pin-num" data-hitungan="">
-        {s("hasilbelajar.nilai").replace("{b}", format.number(hitungan.benar, locale)).replace("{t}", format.number(hitungan.total, locale))}{" "}
-        {s("hasil.dijawab_tepat")}
-        {typeof outcome.percobaan_ke === "number" ? <> · <span data-percobaan-ke="">{s("hasil.percobaan_ke").replace("{n}", format.number(outcome.percobaan_ke, locale))}</span></> : null}
-      </p>
+      <TallyTepat benar={hitungan.benar} total={hitungan.total} percobaanKe={typeof outcome.percobaan_ke === "number" ? outcome.percobaan_ke : null} locale={locale} stage={stage} className="pin-hasil-baris" />
       {outcome.dikoreksi ? (
         <p className="pin-meta" data-dikoreksi=""><span className="pin-pill pin-neutral">{s("hasil.dikoreksi.tanda")}</span> {s("hasil.dikoreksi")}</p>
       ) : dihitungUlang ? <p className="pin-meta" data-dihitung-ulang="">{s("hasil.dihitung_ulang")}</p> : null}
 
       {/* 5. What is not shown, said once. */}
-      <p className="pin-meta" data-tidak-ditampilkan="">{s("hasil.tidak_ditampilkan")}</p>
+      <p className="pin-meta pin-hasil-baris" data-tidak-ditampilkan="">{s("hasil.tidak_ditampilkan")}</p>
     </>
   );
 }

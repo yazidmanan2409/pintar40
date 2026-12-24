@@ -1,0 +1,130 @@
+/**
+ * AR-79 · S1 · THE STUDIO FIELDS, RENDERED (Sharon 06:02Z: «from a rendered check, not from reading»).
+ *
+ *   S1-F03  the real FormAksi and its four field components (TeksAksi, PilihAksi, RadioAksi, CentangAksi) are rendered to markup in a
+ *           child process, once with no refusal and once with a refusal about one field: every field carries the `name` the action reads, the id
+ *           `<awalan>-<name>` its line is keyed to, and its own label; with no refusal there is no line and no field is marked; with a refusal about
+ *           «alasan» that field alone is aria-invalid and described by its line (`<awalan>-alasan-galat`), the line is an alert with the code's
+ *           sentence, and no other field is marked; no typed value is in the markup (a field has no value but the page's first value). Plants: a
+ *           field whose name changed, its id changed, a mark on the wrong field, a missing line, a value put in the markup.
+ *   S1-F05  the close-report form says a refusal that names its reason by that field ALONE (Z-UX's walk, 16 Dec): the section's generic line («Ada kendala…»,
+ *           which promises a reference code) is drawn only for a failure that names no field, so a refusal with `bidang=sebab` has exactly one line. Plant: the
+ *           condition taken out (two alerts), and the field line taken out (none).
+ */
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Checks, type SelfTest } from "./lib";
+
+const SKRIP = `
+const { createElement: h } = await import("react");
+const { renderToStaticMarkup } = await import("react-dom/server");
+const m = await import("file://" + process.cwd() + "/src/components/bentuk/FormAksi.tsx");
+const M = m.TeksAksi ? m : m.default;
+const F = typeof M.default === "function" ? M.default : M.default.default;
+const { TeksAksi, PilihAksi, RadioAksi, CentangAksi } = M;
+const hasil = JSON.parse(process.env.HASIL);
+const pohon = h(F, { aksi: async () => undefined, awalan: "f", hasil, id: "f" },
+  h(TeksAksi, { nama: "alasan", label: "Alasan", textarea: true }),
+  h(TeksAksi, { nama: "judul", label: "Judul", awal: "Judul awal" }),
+  h(PilihAksi, { nama: "release", label: "Rilis", pilihan: [{ nilai: "x", teks: "X" }] }),
+  h(RadioAksi, { nama: "sebab", legenda: "Sebab", pilihan: [{ nilai: "A", teks: "a" }, { nilai: "B", teks: "b" }], awal: "A" }),
+  h(CentangAksi, { nama: "jeda", label: "Jeda" }));
+process.stdout.write(renderToStaticMarkup(pohon));
+`;
+
+function render(root: string, hasil: unknown): { ok: boolean; html: string; err: string } {
+  const a = spawnSync(process.execPath, ["--import", "tsx", "-e", `(async () => {${SKRIP}})().catch((e) => { process.stderr.write(String(e && e.message || e)); process.exit(1); })`],
+    { cwd: root, encoding: "utf8", env: { ...process.env, HASIL: JSON.stringify(hasil) } });
+  return { ok: a.status === 0, html: a.stdout, err: (a.stderr || "").split("\n").slice(0, 2).join(" ") };
+}
+
+const NAMA = ["alasan", "judul", "release", "sebab", "jeda"];
+/** the problems of one render, as text */
+export function periksaMarkup(html: string, salah: string | null): string[] {
+  const m: string[] = [];
+  for (const n of NAMA) {
+    if (!new RegExp(`name="${n}"`).test(html)) m.push(`the field «${n}» does not carry name="${n}"`);
+  }
+  for (const n of NAMA) if (!new RegExp(`id="f-${n}"`).test(html)) m.push(`the field «${n}» does not carry id="f-${n}"`);
+  const tanda = (n: string) => new RegExp(`<(?:input|textarea|select|fieldset)[^>]*(?:id="f-${n}"|name="${n}")[^>]*aria-invalid="true"|<(?:input|textarea|select|fieldset)[^>]*aria-invalid="true"[^>]*(?:id="f-${n}"|name="${n}")`).test(html);
+  const ditandai = NAMA.filter(tanda);
+  if (salah === null) {
+    if (ditandai.length > 0) m.push(`with no refusal, ${ditandai.join(", ")} is marked invalid`);
+    if (/id="[^"]*-galat"/.test(html)) m.push("with no refusal, a line is drawn");
+  } else {
+    if (JSON.stringify(ditandai) !== JSON.stringify([salah])) m.push(`only «${salah}» should be marked invalid; marked: [${ditandai.join(", ")}]`);
+    if (!new RegExp(`id="f-${salah}-galat"`).test(html) || !/role="alert"/.test(html)) m.push("the refusal's line is not an alert with its own id");
+    if (!new RegExp(`aria-describedby="[^"]*f-${salah}-galat`).test(html)) m.push("the field is not described by its line");
+    if (!html.includes("Ada isian yang kosong")) m.push("the line does not say the code's sentence");
+    if ((html.match(/id="[^"]*-galat"/g) ?? []).length !== 1) m.push("more than one line is drawn");
+  }
+  if (/value="(?!A"|B"|x"|Judul awal")/.test(html.replace(/<option[^>]*>/g, "")) ) m.push("a value other than the page's own is in the markup");
+  return m;
+}
+
+export const s1RenderTests: SelfTest[] = [
+  {
+    id: "S1-F03",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const a = render(repoRoot, null);
+      const b = render(repoRoot, { bidang: "alasan", kalimat: "Ada isian yang kosong atau belum sesuai." });
+      if (!c.expect(a.ok && b.ok, `the render failed: ${a.err || b.err}`)) return c.verdict("");
+      const n1 = periksaMarkup(a.html, null), n2 = periksaMarkup(b.html, "alasan");
+      c.expect(n1.length === 0, n1.join("; "));
+      c.expect(n2.length === 0, n2.join("; "));
+      // every kind of field, each as the one a refusal is about: the text field, the select, the radio group and the tick box
+      for (const n of ["judul", "release", "sebab", "jeda"]) {
+        const r = render(repoRoot, { bidang: n, kalimat: "Ada isian yang kosong atau belum sesuai." });
+        const p = r.ok ? periksaMarkup(r.html, n) : [`the render failed: ${r.err}`];
+        c.expect(p.length === 0, `(${n}) ${p.join("; ")}`);
+      }
+      if (n1.length + n2.length > 0) return c.verdict("");
+      const tanam: Array<[string, string, string, string | null]> = [
+        ["a field's name changed", a.html, 'name="release"', null],
+        ["a field's id changed", a.html, 'id="f-judul"', null],
+        ["a mark on the wrong field", b.html, 'aria-invalid="true"', "alasan"],
+        ["the line missing", b.html, 'id="f-alasan-galat"', "alasan"],
+        ["a typed value put in the markup", a.html, '<textarea', null],
+      ];
+      for (const [kata, html, dari, salah] of tanam) {
+        if (!html.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
+        const doktor = kata === "a field's name changed" ? html.replace(dari, 'name="lain"')
+          : kata === "a field's id changed" ? html.replace(dari, 'id="f-lain"')
+          : kata === "a mark on the wrong field" ? html.replace(dari, "").replace('<input type="text" id="f-judul"', '<input type="text" aria-invalid="true" id="f-judul"')
+          : kata === "the line missing" ? html.replace(dari, 'id="f-x"')
+          : html.replace(dari, '<input value="KANARI"');
+        c.expect(periksaMarkup(doktor, salah).length > 0, `plant not caught: ${kata}`);
+      }
+      return c.verdict("renders the real FormAksi and its four field components (TeksAksi, PilihAksi, RadioAksi, CentangAksi) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
+    },
+  },
+  {
+    id: "S1-F05",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const src = readFileSync(join(repoRoot, "src/app/studio/tinjau/page.tsx"), "utf8");
+      const salah = (t: string): string[] => {
+        const m: string[] = [];
+        if (!/\{tutup === "gagal" && bidang !== "sebab" \? <BarisHasil nada="gagal">\{s\("galat\.action_failed"\)\}<\/BarisHasil> : null\}/.test(t)) m.push("the section's generic line is drawn for a refusal that names the reason's field (two alerts)");
+        if (!/hasil=\{bidangTutup \? \{ bidang: "sebab", kalimat: s\(kunciKode\("ACTION_INPUT_INVALID"\)\)/.test(t)) m.push("the refusal that names the reason has no line by its field");
+        return m;
+      };
+      const nyata = salah(src);
+      c.expect(nyata.length === 0, nyata.join("; "));
+      if (nyata.length > 0) return c.verdict("");
+      const tanam: Array<[string, string, string]> = [
+        ["the condition taken out (two alerts)", 'tutup === "gagal" && bidang !== "sebab" ?', 'tutup === "gagal" ?'],
+        ["the field line taken out (none)", 'hasil={bidangTutup ? {', 'hasil={false ? {'],
+      ];
+      for (const [kata, dari, ke] of tanam) {
+        if (!src.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
+        c.expect(salah(src.split(dari).join(ke)).length > 0, `plant not caught: ${kata}`);
+      }
+      return c.verdict("reads the source of the review page src/app/studio/tinjau/page.tsx: the section's generic line is drawn only for a close-report failure that names no field, and the refusal that names the reason has its line by that field, so exactly one line is said; two plants (the condition taken out, the field line taken out) are each red");
+    },
+  },
+];

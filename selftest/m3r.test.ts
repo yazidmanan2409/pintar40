@@ -243,7 +243,9 @@ export const m3rTests: SelfTest[] = [
         "an ended or withdrawn chapter still offers «Minta membaca lagi» on the learner's page, or the request screen still offers its form");
       const rumah = baca("src", "app", "belajar", "page.tsx");
       const panel = rumah.indexOf("<PanelLanjut");
-      const diminta = rumah.indexOf('id="pin-diminta"');
+      // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the request section carries id="pin-diminta" on the section; NEW: its Bagian carries id="pin-diminta-judul" (the id of its heading, which it had).
+      // WHY: the home's sections are drawn through Bagian, whose id is the heading's (S3B-U06). The assertion is unchanged: the teacher's request stands after the next-step panel.
+      const diminta = rumah.indexOf('id="pin-diminta-judul"');
       c.expect(/engine\.lessonReviews\(db\)|rpc\("my_lesson_reviews"\)|myLessonReviews/.test(rumah) && panel >= 0 && diminta > panel,
         "the learner's home does not show the teacher's request, or shows it before the next-step panel (W18 stays first)");
       const pemutar = baca("src", "app", "belajar", "_components", "LessonPlayer.tsx");

@@ -20,6 +20,7 @@ import { pilihSuiteDb } from "./suite-db";
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { tolakanLingkungan } from "./basis-lokal";
+import { kalimatVoid, periksaAwal } from "../scripts/dev/periksa-awal.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -27,6 +28,8 @@ import { staticTests } from "./static.test";
 import { appTests } from "./app.test";
 import { BUILD_DIR, ensureFreshBuild } from "./build-identity";
 import { contextFor, selectionNeedsBuild, type Context, type Facility, type SelfTest, type Verdict } from "./lib";
+import { catat, kini, sejak } from "./waktu";
+import { bacaAsal, bacaFloor, periksaFloor, type Hitung } from "./floor";
 
 type ManifestTest = { id: string; runner: "db" | "static" | "app"; proves: string; skip_justification?: string };
 type Manifest = { contract: string; version: number; phase: string; tests: ManifestTest[] };
@@ -80,6 +83,12 @@ const byId = new Map(manifest.tests.map((t) => [t.id, t]));
 const only = patterns.length
   ? manifest.tests.filter((t) => patterns.some((p) => matches(t.id, p))).map((t) => t.id)
   : undefined;
+/**
+ * The asked ids that are db tests. Only these pick a suite: a static or app id can share a suite's prefix (F03-S01), and
+ * a suite picked for it would ask for a database the selection does not read (AWAL-K01). A db id claimed by no suite
+ * would leave the pre-run check silent, so none may be (AWAL-K02).
+ */
+const dbDiminta = only?.filter((id) => byId.get(id)?.runner === "db");
 /** A pattern that names nothing is a typo, and a typo must not look like a green run. */
 const unmatchedPatterns = patterns.filter((p) => !manifest.tests.some((t) => matches(t.id, p)));
 
@@ -193,7 +202,7 @@ const DB_RUNNERS = [
   // D2-R (ruling 89): a certifying sitting offers no help and discloses counts only; the public read drops the band
   { file: "fable39.sql", fn: "selftest.run_fable39()", done: "F39-DONE", emits: ["D2R-D01", "D2R-D02", "D2R-D03", "D2R-D04", "D2R-D06", "D2R-D07", "D2R-D08", "D2R-D09", "D2R-D10", "D2R-H01", "D2R-H02", "D2R-H03", "D2R-H04", "D2R-H05", "D2R-H07", "D2R-H12", "D2R-H14", "D2R-H16", "D2R-H20", "D2R-C01", "D2R-C04", "D2R-E01", "D2R-F01"] },
   // R-1 (Z-READINESS; 4.1 closure): a departed learner cannot start, resume, answer or submit by address; reuses fable39's helpers
-  { file: "r1.sql", fn: "selftest.run_r1()", done: "R1-DONE", emits: ["R1-K01", "R1-K02", "R1-K03"] },
+  { file: "r1.sql", fn: "selftest.run_r1()", done: "R1-DONE", emits: ["R1-K01", "R1-K02", "R1-K03", "U19-K00", "U19-K01", "U19-K02", "U19-K03", "U19-K04"] },
 ] as const;
 
 /**
@@ -211,7 +220,8 @@ const DB_RUNNERS = [
  * silently skipped by every targeted run.
  */
 function pickedDbRunners(): typeof DB_RUNNERS[number][] {
-  // AR-C T-F22-K06: the suites that own the ids asked for, and the suites they need, in file order
+  // AR-C T-F22-K06: the suites that own the db ids asked for, and the suites they need, in file order
+  const only = dbDiminta;
   return pilihSuiteDb(DB_RUNNERS, only ?? null);
 }
 
@@ -1614,21 +1624,27 @@ async function startApp(port: number): Promise<{ child: ChildProcess; url: strin
 }
 
 // ---------------------------------------------------------------- ts runners
+/** CI-T2 (c): where the run's times go, one JSON line each (selftest/waktu.ts); unset, nothing is written */
+const WAKTU = process.env.SELFTEST_TIMING_FILE || undefined;
+
 async function runTests(tests: SelfTest[], runner: string, ctx: Context, facilities: Set<Facility>): Promise<Outcome[]> {
   const out: Outcome[] = [];
   for (const test of tests) {
     if (only && !only.includes(test.id)) continue;
     const missing = (test.requires ?? []).filter((f) => !facilities.has(f));
     if (missing.length) {
+      catat(WAKTU, { kind: "test", id: test.id, runner, status: "SKIP", ms: 0 });
       out.push({ id: test.id, runner, status: "SKIP", detail: `facility missing: ${missing.join(", ")}` });
       continue;
     }
     let v: Verdict;
+    const t0 = kini();
     try {
       v = await test.run(contextFor(test, ctx));
     } catch (e) {
       v = { ok: false, detail: `threw: ${(e as Error).message}` };
     }
+    catat(WAKTU, { kind: "test", id: test.id, runner, status: v.ok ? "PASS" : "FAIL", ms: sejak(t0) });
     out.push({ id: test.id, runner, status: v.ok ? "PASS" : "FAIL", detail: v.detail });
   }
   return out;
@@ -1644,6 +1660,18 @@ async function main() {
     exitAfterFlush(3);
     return;
   }
+  // THE PRE-RUN CHECK (scripts/dev/periksa-awal.mjs): before the first row, for what the selected tests need
+  const perlu = new Set<string>(pickedDbRunners().length ? ["db"] : []);
+  for (const t of [...staticTests, ...appTests]) if (!only || only.includes(t.id)) for (const r of t.requires ?? []) perlu.add(r);
+  const awal = await periksaAwal({ perlu: [...perlu], appPort: Number(process.env.SELFTEST_APP_PORT ?? 3999), sempit: Boolean(only) });
+  for (const c of awal.catatan) log(`pre-run check: ${c}`);
+  if (awal.salah.length) {
+    for (const baris of kalimatVoid(awal.salah)) log(baris);
+    exitAfterFlush(3);
+    return;
+  }
+  const mulaiSemua = kini();
+  catat(WAKTU, { kind: "run", contract: manifest.contract, started_at: new Date().toISOString() });
   log(`PINTAR selftest — ${manifest.contract} v${manifest.version} (${manifest.phase}); ${manifest.tests.length} manifest ids`);
   if (only) {
     log(
@@ -1677,7 +1705,9 @@ async function main() {
   // db
   if (facilities.has("db")) {
     log(`\n[db] ${pickedDbRunners().map((r) => "selftest/db/" + r.file).join(", ") || "(no suite selected)"}`);
+    const mulaiDb = kini();
     outcomes.push(...(await runDb(dbUrl!)));
+    catat(WAKTU, { kind: "section", name: "db", ms: sejak(mulaiDb) });
   } else {
     for (const t of manifest.tests.filter((t) => t.runner === "db" && (!only || only.includes(t.id)))) {
       outcomes.push({ id: t.id, runner: "db", status: "SKIP", detail: "facility missing: db" });
@@ -1692,6 +1722,7 @@ async function main() {
   const needsBuild = needsApp || selectionNeedsBuild([...staticTests, ...appTests], selected);
   if (needsBuild) {
     log("\n[build] production bundle for the selected tests");
+    const mulaiBuild = kini();
     try {
       ensureFreshBuild({
         root: repoRoot,
@@ -1703,6 +1734,7 @@ async function main() {
     } catch (e) {
       log(`  ${(e as Error).message}`);
     }
+    catat(WAKTU, { kind: "section", name: "build", ms: sejak(mulaiBuild) });
   }
   if (needsApp && !facilities.has("build")) facilities.delete("app"); // nothing verified to start
   if (needsApp && facilities.has("app")) {
@@ -1726,9 +1758,13 @@ async function main() {
   };
   try {
     log("\n[static] selftest/static.test.ts");
+    const mulaiStatis = kini();
     outcomes.push(...(await runTests(staticTests, "static", ctx, facilities)));
+    catat(WAKTU, { kind: "section", name: "static", ms: sejak(mulaiStatis) });
     log("\n[app] selftest/app.test.ts");
+    const mulaiApp = kini();
     outcomes.push(...(await runTests(appTests, "app", ctx, facilities)));
+    catat(WAKTU, { kind: "section", name: "app", ms: sejak(mulaiApp) });
   } finally {
     app?.child.kill("SIGTERM");
   }
@@ -1760,6 +1796,7 @@ async function main() {
     if (!reported.has(t.id)) problems.push(`${t.id} listed in the manifest but not reported by the ${t.runner} runner`);
   }
 
+  catat(WAKTU, { kind: "section", name: "total", ms: sejak(mulaiSemua) });
   log("\nid          status  detail");
   let failed = 0, skipped = 0, passed = 0, justified = 0;
   for (const t of manifest.tests) {
@@ -1772,6 +1809,29 @@ async function main() {
     } else if (o.status === "PASS") passed++;
     else failed++;
     log(`${t.id.padEnd(11)} ${status.padEnd(7)} ${o.detail}${o.status === "SKIP" && t.skip_justification ? ` — justification: ${t.skip_justification}` : ""}`);
+  }
+  // THE FLOOR (guard unit, Part C): a runner that lost tests, or ran none, is a failure, not a green. A whole run only: a targeted run has no floor to meet.
+  if (!only) {
+    const hitung: Hitung = {};
+    for (const t of manifest.tests) {
+      const o = reported.get(t.id);
+      const h = (hitung[t.runner] ??= { executed: 0, skipped: 0 });
+      if (o?.status === "SKIP") h.skipped++; else if (o) h.executed++;
+    }
+    for (const r of new Set(manifest.tests.map((t) => t.runner))) hitung[r] ??= { executed: 0, skipped: 0 };
+    const sekarang = bacaFloor(repoRoot);
+    problems.push(...periksaFloor(hitung, sekarang, !acceptJustifiedSkips));
+    // a floor that FELL against main's needs one reasoned removal per lost test (read when main's copy can be had: a clone with the main branch)
+    const git = (...a: string[]) => spawnSync("git", a, { cwd: repoRoot, encoding: "utf8" });
+    const ketat = process.env.CI === "true" || args.has("--strict");
+    // CI's checkout is shallow and has no origin/main: under strict mode ask the remote for main's tip (no workflow change needed); a local clone only reads the ref it has
+    let titik = "origin/main";
+    if (git("rev-parse", "--verify", "-q", "origin/main").status !== 0 && ketat && git("fetch", "-q", "--depth=1", "origin", "main").status === 0) titik = "FETCH_HEAD";
+    const refAda = git("rev-parse", "--verify", "-q", titik).status === 0;
+    const lalu = git("show", `${titik}:selftest/floor.json`);
+    const asal = bacaAsal({ status: lalu.status, stdout: lalu.stdout ?? "", refAda }, sekarang, ketat);
+    problems.push(...asal.salah);
+    if (asal.catatan) log(asal.catatan);
   }
   for (const p of problems) log(`CONTRACT    FAIL    ${p}`);
 

@@ -314,7 +314,10 @@ begin
           -- rule says; the readers it reports differently from the old school-wide shape are the ones SI-D01 removes.
           when 'lesson_progress' then 'not pg_temp.pd_rilis(t.plp_release_id) and (t.person_id = public.current_person_id() or exists (select 1 from public.learning_assignments la where la.plp_release_id = t.plp_release_id and la.institution_id = t.institution_id and public.can_on_node(''CAN_ASSIGN_LEARNING'', la.node_id) and exists (select 1 from public.memberships m join public.enrollments e on e.id = m.enrollment_id join public.org_nodes n on n.id = m.node_id where e.person_id = t.person_id and e.institution_id = t.institution_id and n.jalur @> array[la.node_id])))'
           when 'integrity_signals' then 'not pg_temp.pd_sesi(t.session_id) and exists (select 1 from public.assessment_sessions s where s.id = t.session_id and coalesce(s.class_node_id, s.cohort_node_id) is not null and public.can_on_node(''CAN_REVIEW_INTEGRITY'', coalesce(s.class_node_id, s.cohort_node_id)))'
-          else 'not pg_temp.pd_sesi(t.session_id) and exists (select 1 from public.assessment_sessions s where s.id = t.session_id and (s.person_id = public.current_person_id() or (coalesce(s.class_node_id, s.cohort_node_id) is not null and public.can_on_node(''CAN_REVIEW_INTEGRITY'', coalesce(s.class_node_id, s.cohort_node_id)) and public.can_on_node(''CAN_VIEW_LEARNER_RESULT'', coalesce(s.class_node_id, s.cohort_node_id)))))'
+          -- RESTATED FOR P1 (migration 20270202100000; owner direction of 14 Dec): the two tables this branch reads, responses and
+          -- presented_items, are read on an ACADEMIC sitting by the sitting's own learner ONLY; the head over the node and the platform
+          -- administrator, who read them through the third arm before, no longer do (their exceptional path is jawaban_untuk_pemeriksaan)
+          else 'not pg_temp.pd_sesi(t.session_id) and exists (select 1 from public.assessment_sessions s where s.id = t.session_id and s.person_id = public.current_person_id())'
         end) into v_lama;
       perform selftest.as_owner();
       if v_rls <> '-' then v_min := v_min + 1; end if;
@@ -468,8 +471,15 @@ export const bob43Tests: SelfTest[] = [
           `${murid} does not map to ${peserta} for a participant and stay itself for a learner`);
         for (const locale of LOCALES) {
           const a = t(murid as HleEvent, "educator", { locale }), b = t(peserta as HleEvent, "educator", { locale });
-          c.expect(/murid|learner|student/i.test(a) && /peserta|participant/i.test(b) && !/murid|student|learner/i.test(b),
-            `(${locale}) ${murid} «${a}» / ${peserta} «${b}»: the participant word must say «peserta» and never «murid»`);
+          // S3b, an honest restatement (Bob 21 Dec; Sharon flagged): OLD: every entry's learner form says murid/learner and its participant form says
+          // peserta/participant. NEW: the same for the entries that say murid; the entries that send a learner to «guru» or promise an extra attempt (the
+          // result lines, owner decision 11:50Z) must say guru/teacher in the learner form and must say neither murid/student/learner nor «guru»/«teacher» in the
+          // participant form. Sharon's condition: the participant form must be non-empty and differ from the learner form. WHY: those lines have no «murid» to turn into «peserta»; the participant form says the true thing (facilitator, or no promise).
+          const katakan = /murid|learner|student/i.test(a);
+          const ok = katakan
+            ? /peserta|participant/i.test(b) && !/murid|student|learner/i.test(b)
+            : /guru|teacher/i.test(a) && b.trim().length > 0 && b.trim() !== a.trim() && !/murid|student|learner/i.test(b) && !/\bguru\b|\bteacher\b/i.test(b);
+          c.expect(ok, `(${locale}) ${murid} «${a}» / ${peserta} «${b}»: the participant word must say «peserta» and never «murid» (a «guru» line must not keep the teacher)`);
         }
       }
       c.expect(jumlahMurid(2, "id", "PARTICIPANT") === "2 peserta" && jumlahMurid(2, "id", "LEARNER") === "2 murid" && jumlahMurid(2, "id") === "2 murid",
@@ -543,7 +553,9 @@ export const bob43Tests: SelfTest[] = [
       }
       const kelas = baca("src", "app", "mengajar", "[kelas]", "page.tsx");
       c.expect(/kataAnggota\("mengajar\.fakta\.murid", ctx\.ini\.jenis\)/.test(kelas) && /kataAnggota\("mengajar\.murid\.judul", ctx\.ini\.jenis\)/.test(kelas)
-        && /ctx\.ini\.jenis === "PARTICIPANT" \? \(\s*<Link className="pin-btn" href=\{alamatCatatan\(id\)\}>/.test(kelas),
+        // RESTATED, S3a: old: the record link was <Link className="pin-btn" href={alamatCatatan(id)}>; new: a quiet row-link, <li><BarisTautan href={alamatCatatan(id)} …>; why: the class page has one
+        // primary action and its other destinations are D1's row-links (S3a row 2). The link is still offered only to a professional-learning class, to the same place.
+        && /ctx\.ini\.jenis === "PARTICIPANT" \? \(\s*<li><BarisTautan href=\{alamatCatatan\(id\)\}/.test(kelas),
         "the class page does not name its people by their kind, or does not lead the facilitator to the record");
       c.expect(/kataAnggota\("mengajar\.bukti\.murid", k\.jenis\)/.test(baca("src", "app", "mengajar", "page.tsx")), "the home's class cards still say «murid» for participants");
       c.expect(/kataAnggota\("mengajar\.bukti\.murid", jenis\)/.test(baca("src", "components", "bukti", "KeadaanHariIni.tsx"))
@@ -633,7 +645,9 @@ export const bob43Tests: SelfTest[] = [
       // RESTATED 15 -> 12 for SI-D01 and D5 (owner, 9 Nov): the floor keeps this check from passing on empty sets; the
       // narrowed rule empties sets by design (the Admin sekolah's answers and questions shown, D5; sitting and progress
       // rows of readers outside the sitting's place), so 12 non-empty reader x table sets remain on this world.
-      c.expect(JSON.stringify(v.setara) === "{}" && Number(v.setara_isi) >= 12,
+      // RESTATED 12 -> 10 for P1 (migration 20270202100000): the platform administrator no longer reads responses or presented_items
+      // on an academic sitting, so those two sets are empty by design and 10 non-empty sets remain on this world.
+      c.expect(JSON.stringify(v.setara) === "{}" && Number(v.setara_isi) >= 10,
         `academic rows differ from the previous policies for: ${JSON.stringify(v.setara)} (${v.setara_isi} non-empty reader×table sets)`);
       // BOB-47. RESTATED FOR D-121(c): MC-6 is MC-5 copied forward (the not-yet state), PD admission unchanged.
       // RESTATED FOR CR-81 (D-123(3)): MC-7 is MC-6 copied forward (bands and floor over the assessed)

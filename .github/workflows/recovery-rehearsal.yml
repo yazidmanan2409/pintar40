@@ -57,8 +57,8 @@ jobs:
       PGSSLMODE: verify-full
       PGSSLROOTCERT: docs/recovery/supabase-root-2021-ca.crt
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
 
@@ -74,9 +74,9 @@ jobs:
           AWS_BACKUP_READER_SECRET: ${{ secrets.AWS_BACKUP_READER_SECRET }}
           PINTAR_BACKUP_BUCKET: ${{ vars.PINTAR_BACKUP_BUCKET }}
           STAGING_SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PINTAR_SMTP_PASSWORD: ${{ secrets.STAGING_SMTP_PASSWORD }}
           GS_MAILBOX_PASSWORD: ${{ secrets.GS_MAILBOX_PASSWORD }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
         run: |
           set -uo pipefail
           miss=""
@@ -101,7 +101,7 @@ jobs:
       - name: "Staging's Vercel project: what a preview carries, and whether previews are protected (read only)"
         if: inputs.stage != 'teardown'
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
           HAS_BYPASS: ${{ secrets.REHEARSAL_VERCEL_BYPASS != '' }}
         run: |
           set -euo pipefail
@@ -136,7 +136,7 @@ jobs:
         if: inputs.stage == 'reconstruct'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.REHEARSAL_SUPABASE_ACCESS_TOKEN }}
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PINTAR_SMTP_PASSWORD: ${{ secrets.STAGING_SMTP_PASSWORD }}
         run: |
           set -euo pipefail
           node scripts/recovery/auth-state.mjs apply staging --ref "$COPY_REF" --origin "https://pintar-rehearsal-${COPY_REF}.vercel.app" --rehearsal
@@ -174,11 +174,11 @@ jobs:
       - name: "7. A one-off preview of this commit, aimed at the copy (staging's Vercel project; no setting changes)"
         if: inputs.stage == 'reconstruct'
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
           FC_BYPASS: ${{ secrets.REHEARSAL_VERCEL_BYPASS }}
         run: |
           set -euo pipefail
-          npm i -g vercel@latest > /dev/null
+          npm i -g vercel@69.8.0 > /dev/null
           ALIAS="pintar-rehearsal-${COPY_REF}.vercel.app"
           SUPA="https://${COPY_REF}.supabase.co"
           vercel link --yes --project "$STAGING_VERCEL_PROJECT_NAME" --token "$VERCEL_TOKEN" > /dev/null
@@ -230,10 +230,10 @@ jobs:
       - name: "Teardown: the preview's address and deployment removed, and confirmed gone"
         if: inputs.stage == 'teardown'
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_STAGING_TOKEN }}
         run: |
           set -euo pipefail
-          npm i -g vercel@latest > /dev/null
+          npm i -g vercel@69.8.0 > /dev/null
           # the copy may already be gone: only its reference's form is checked, and only its own deployments are touched
           [[ "$COPY_REF" =~ ^[a-z]{20}$ ]] || { echo "::error::\"$COPY_REF\" is not a Supabase project reference"; exit 1; }
           ALIAS="pintar-rehearsal-${COPY_REF}.vercel.app"

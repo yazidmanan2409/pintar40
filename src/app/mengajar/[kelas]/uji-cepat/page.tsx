@@ -5,6 +5,7 @@ import * as ajar from "@/lib/pengajar";
 import { sediakanUjiCepat } from "../../actions";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import TombolKirim from "@/components/TombolKirim";
@@ -19,6 +20,8 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { judulAsesmen } from "@/lib/judul-asesmen";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/uji-cepat");
 
@@ -159,23 +162,17 @@ export default async function UjiCepat({
             ) : null}
           </dl>
           <p className="pin-catatan">{s("mengajar.cepat.hidup.catatan")}</p>
-          <div className="pin-actions">
-            <Link className="pin-btn" href={`/mengajar/${id}/siapa?penugasan=${hidup.id}`}>
-              {s("mengajar.cepat.hidup.siapa")}
-            </Link>
+          <ul className="pin-list pin-aksi-tenang">
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/siapa?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.cepat.hidup.siapa")}</BarisTautan></li>
             {/* W2.4 (D-120 Q8): once something is handed in, the score, the class first */}
             {hidup.mengumpulkan > 0 ? (
-              <Link className="pin-btn" href={`/mengajar/${id}/uji-cepat/hasil?penugasan=${hidup.id}`}>
-                {s("mengajar.cepat.hasil.lihat")}
-              </Link>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/uji-cepat/hasil?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.cepat.hasil.lihat")}</BarisTautan></li>
             ) : null}
             {/* M5: once something is handed in, the questions the class found hard; E-C2-3: only where that page answers */}
             {hidup.mengumpulkan > 0 && adaBuktiSoal(ctx.ini.jenis) ? (
-              <Link className="pin-btn" href={`/mengajar/${id}/soal?penugasan=${hidup.id}`}>
-                {s("mengajar.bukti.per_soal")}
-              </Link>
+              <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/soal?penugasan=${encodeURIComponent(hidup.id)}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
             ) : null}
-          </div>
+          </ul>
           <KakiPintar />
         </main>
       </>
@@ -184,15 +181,22 @@ export default async function UjiCepat({
 
   // the chapters this class may be tested on: the modules of the material the
   // school has already made available to it, and nothing else
-  const kursus = [...new Set(tugas.filter((x) => x.status === "ACTIVE").map((x) => x.courseId))];
-  const bab = (await Promise.all(kursus.map((c) => ajar.bab(c)))).flat();
+  const kursus = [...new Map(tugas.filter((x) => x.status === "ACTIVE").map((x) => [x.courseId, x.releaseId] as const))];
+  const babPerKursus = await Promise.all(kursus.map(async ([c, rilis]) => ({ c, b: await ajar.bab(c, rilis) })));
+  const bab = babPerKursus.flatMap(({ b }) => b);
+  const kursusBab = new Map(babPerKursus.flatMap(({ c, b }) => b.map((x) => [x.id, c] as const)));
 
   const pilihBab = q.bab && bab.some((b) => b.id === q.bab) ? q.bab : bab[0]?.id;
   const pilihMenit = ajar.JENDELA_MENIT.includes(Number(q.menit) as never)
     ? Number(q.menit)
     : ajar.JENDELA_MENIT[1];
   // D-085 T2: the chapter's questions, and the ones ticked (read back from the address, kept only if the chapter offers them)
-  const tersedia = pilihBab ? await ajar.soalUjiCepat(id, pilihBab) : [];
+  const { soal: tersedia, gagal: soalGagal } = pilihBab ? await ajar.soalUjiCepat(id, pilihBab) : { soal: [] as ajar.SoalPilihan[], gagal: false };
+  // E4b2: the school's pass mark for the chosen chapter's lesson, asked of the database before the button is drawn (E3a's pattern);
+  // the press still decides, and a read that fails leaves the button as it was
+  const kursusPilih = pilihBab ? kursusBab.get(pilihBab) : undefined;
+  const batasAda = kursusPilih && ctx.konteks.institusi ? await ajar.batasKetuntasanAda(ctx.konteks.institusi.id, kursusPilih) : null;
+  const batasKosong = batasAda === false;
   const dipilih = ajar.pilihanSah(q.butir, tersedia);
   const butir = dipilih.map((x) => x.id);
   const cukup = dipilih.length >= soalMin && dipilih.length <= soalMax;
@@ -239,8 +243,7 @@ export default async function UjiCepat({
               )}
             </ol>
           </div>
-          <section className="pin-sec" aria-labelledby="pin-cepat-dipilih">
-            <h2 id="pin-cepat-dipilih">{s("mengajar.cepat.tinjau.soal")}</h2>
+          <Bagian id="pin-cepat-dipilih" tingkat={2} judul={<>{s("mengajar.cepat.tinjau.soal")}</>}>
             <ol className="pin-soal-kelas pin-cepat-dipilih">
               {dipilih.map((x, i) => (
                 <li key={x.id} className="pin-soal-baris" data-butir={x.id}>
@@ -249,16 +252,18 @@ export default async function UjiCepat({
                 </li>
               ))}
             </ol>
-          </section>
+          </Bagian>
           <div className="pin-commit">
             <p className="pin-akibat">{s("mengajar.cepat.akibat")}</p>
+            {batasKosong ? <AlasanNonaktif id="cepat-batas">{s("mengajar.cepat.tolak.ketuntasan")}</AlasanNonaktif> : null}
             <form action={sediakanUjiCepat}>
               <input type="hidden" name="kelas" value={id} />
               <input type="hidden" name="bab" value={pilihBab} />
               <input type="hidden" name="butir" value={butir.join(",")} />
               <input type="hidden" name="menit" value={pilihMenit} />
               <div className="pin-actions">
-                <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.menyediakan")}>{s("mengajar.cepat.komit")}</TombolKirim>
+                <TombolKirim className="pin-btn pin-primary" disabled={batasKosong} aria-describedby={batasKosong ? "cepat-batas" : undefined}
+                  sibuk={s("tombol.menyediakan")}>{s("mengajar.cepat.komit")}</TombolKirim>
                 <Link className="pin-btn" href={ubahPilihan}>{s("mengajar.cepat.tinjau.ubah")}</Link>
               </div>
             </form>
@@ -300,7 +305,10 @@ export default async function UjiCepat({
         ) : null}
 
         {bab.length === 0 ? (
-          <Kosong jenis="belum" kalimat={s("mengajar.cepat.bab.kosong")} />
+          <>
+            <Kosong jenis="belum" kalimat={s("mengajar.cepat.bab.kosong")} />
+            <p className="pin-hint">{s("mengajar.cepat.bab.kosong.jalan")}</p>
+          </>
         ) : (
           /* A GET FORM. Showing a chapter's questions and continuing to the review are navigation, not a write: the
              choices ride in the query string and the review renders them without touching a table. Two buttons
@@ -320,10 +328,11 @@ export default async function UjiCepat({
               </div>
             </div>
 
-            <section className="pin-sec" aria-labelledby="pin-cepat-pilih">
-              <h2 id="pin-cepat-pilih">{s("mengajar.cepat.pilih")}</h2>
+            <Bagian id="pin-cepat-pilih" tingkat={2} judul={<>{s("mengajar.cepat.pilih")}</>}>
               <p className="pin-sub">{s("mengajar.cepat.pilih.arti")}</p>
-              {tersedia.length === 0 ? (
+              {soalGagal ? (
+                <BarisHasil nada="gagal">{s("mengajar.cepat.soal.gagal")}</BarisHasil>
+              ) : tersedia.length === 0 ? (
                 <Kosong jenis="belum" kalimat={s("mengajar.cepat.pilih.kosong")} />
               ) : (
                 <ol className="pin-soal-kelas pin-cepat-pilih">
@@ -346,7 +355,7 @@ export default async function UjiCepat({
               )}
               {/* DAISY-26 (UX-32): the range, as what the teacher may choose */}
               <p className="pin-hint">{butir.length > 0 ? `${n(butir.length)} ${s("mengajar.cepat.dipilih")} · ` : ""}{rentang}</p>
-            </section>
+            </Bagian>
 
             <div className="pin-isian">
               <span className="pin-label">{s("mengajar.cepat.jendela")}</span>
@@ -369,6 +378,7 @@ export default async function UjiCepat({
               </p>
             </div>
 
+            {batasKosong ? <AlasanNonaktif id="cepat-batas-awal">{s("mengajar.cepat.tolak.ketuntasan")}</AlasanNonaktif> : null}
             <div className="pin-actions">
               <button type="submit" className="pin-btn pin-primary" name="tahap" value="tinjau">{s("mengajar.cepat.lanjut")}</button>
             </div>

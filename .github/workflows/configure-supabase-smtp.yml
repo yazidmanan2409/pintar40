@@ -29,13 +29,6 @@
 name: boundary · supabase auth smtp
 
 on:
-  push:
-    branches:
-      # D-004: production changes only from main, where only the coordinator
-      # merges. Lane branches (Bob's, Daisy's) never reach production directly.
-      - main
-    paths:
-      - .github/smtp-request.txt
   workflow_dispatch:
 
 concurrency:
@@ -58,25 +51,33 @@ jobs:
     # D-004: runs only from main. Dispatching it from a lane branch does nothing.
     if: github.ref == 'refs/heads/main'
     name: verify the sender, then configure it
+    environment: production
     runs-on: ubuntu-latest
     steps:
+      - name: The environment «production» holds this job's credentials (names only)
+        env:
+          PRODUCTION_SMTP_PASSWORD: ${{ secrets.PRODUCTION_SMTP_PASSWORD != '' }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN != '' }}
+        run: |
+          kurang=""; for n in PRODUCTION_SMTP_PASSWORD PRODUCTION_SUPABASE_SETTINGS_TOKEN; do [ "${!n}" = true ] || kurang="$kurang $n"; done
+          [ -z "$kurang" ] || { echo "::error::not set in the GitHub environment «production»:$kurang (the owner enters them there)"; exit 1; }
       - name: Credentials must exist
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
+          PRODUCTION_SMTP_PASSWORD: ${{ secrets.PRODUCTION_SMTP_PASSWORD }}
         run: |
           set -euo pipefail
           MISS=""
-          [ -n "${PRODUCTION_SUPABASE_ACCESS_TOKEN:-}" ] || MISS="$MISS PRODUCTION_SUPABASE_ACCESS_TOKEN"
-          [ -n "${PINTAR_SMTP_PASSWORD:-}" ]        || MISS="$MISS PINTAR_SMTP_PASSWORD"
+          [ -n "${PRODUCTION_SUPABASE_SETTINGS_TOKEN:-}" ] || MISS="$MISS PRODUCTION_SUPABASE_SETTINGS_TOKEN"
+          [ -n "${PRODUCTION_SMTP_PASSWORD:-}" ]        || MISS="$MISS PRODUCTION_SMTP_PASSWORD"
           if [ -n "$MISS" ]; then
-            echo "::error::missing repository secret(s):$MISS"; exit 1; fi
+            echo "::error::missing in the GitHub environment «production»:$MISS"; exit 1; fi
           echo "both credentials present (values never printed)"
 
       - name: Sender-domain authentication records
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet dnspython
+          python3 -m pip install --quiet dnspython==2.9.2
           python3 - <<'PY'
           import os, sys
           import dns.resolver as R
@@ -105,13 +106,13 @@ jobs:
 
       - name: Prove the mailbox credential without sending mail
         env:
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PRODUCTION_SMTP_PASSWORD: ${{ secrets.PRODUCTION_SMTP_PASSWORD }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import os, smtplib, ssl, sys
           host = os.environ['SMTP_HOST']; port = int(os.environ['SMTP_PORT'])
-          user = os.environ['SMTP_SENDER']; pwd = os.environ['PINTAR_SMTP_PASSWORD']
+          user = os.environ['SMTP_SENDER']; pwd = os.environ['PRODUCTION_SMTP_PASSWORD']
           ctx = ssl.create_default_context()
           try:
               # Port 465 is implicit TLS (SMTPS), so the socket is wrapped from
@@ -142,10 +143,10 @@ jobs:
 
       - name: Auth SMTP configuration BEFORE
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
-          curl -sS -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+          curl -sS -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth" > /tmp/before.json
           python3 -c "
           import json
@@ -157,8 +158,8 @@ jobs:
 
       - name: Write the SMTP configuration
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
+          PRODUCTION_SMTP_PASSWORD: ${{ secrets.PRODUCTION_SMTP_PASSWORD }}
         run: |
           set -euo pipefail
           python3 - <<'PY' > /tmp/body.json
@@ -167,13 +168,13 @@ jobs:
             'smtp_host':        os.environ['SMTP_HOST'],
             'smtp_port':        os.environ['SMTP_PORT'],
             'smtp_user':        os.environ['SMTP_SENDER'],
-            'smtp_pass':        os.environ['PINTAR_SMTP_PASSWORD'],
+            'smtp_pass':        os.environ['PRODUCTION_SMTP_PASSWORD'],
             'smtp_admin_email': os.environ['SMTP_SENDER'],
             'smtp_sender_name': os.environ['SMTP_SENDER_NAME'],
           }))
           PY
           CODE=$(curl -sS -o /tmp/write.json -w '%{http_code}' -X PATCH \
-            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+            -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             -H 'Content-Type: application/json' --data-binary @/tmp/body.json \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth")
           rm -f /tmp/body.json
@@ -184,11 +185,11 @@ jobs:
 
       - name: Read back independently and assert
         env:
-          PRODUCTION_SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_ACCESS_TOKEN }}
+          PRODUCTION_SUPABASE_SETTINGS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_SETTINGS_TOKEN }}
         run: |
           set -euo pipefail
           sleep 5
-          curl -sS -H "Authorization: Bearer ${PRODUCTION_SUPABASE_ACCESS_TOKEN}" \
+          curl -sS -H "Authorization: Bearer ${PRODUCTION_SUPABASE_SETTINGS_TOKEN}" \
             "https://api.supabase.com/v1/projects/${PRODUCTION_SUPABASE_PROJECT_REF}/config/auth" > /tmp/after.json
           python3 - <<'PY'
           import json, os, sys
@@ -224,7 +225,7 @@ jobs:
       # which belongs to a later boundary and is not performed here.
       - name: Controlled delivery test — one message, to ourselves
         env:
-          PINTAR_SMTP_PASSWORD: ${{ secrets.PINTAR_SMTP_PASSWORD }}
+          PRODUCTION_SMTP_PASSWORD: ${{ secrets.PRODUCTION_SMTP_PASSWORD }}
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -232,7 +233,7 @@ jobs:
           import os, smtplib, ssl, sys, email.utils
           from email.message import EmailMessage
           host = os.environ['SMTP_HOST']; port = int(os.environ['SMTP_PORT'])
-          user = os.environ['SMTP_SENDER']; pwd = os.environ['PINTAR_SMTP_PASSWORD']
+          user = os.environ['SMTP_SENDER']; pwd = os.environ['PRODUCTION_SMTP_PASSWORD']
           name = os.environ['SMTP_SENDER_NAME']; run = os.environ['RUN_ID']
           msg = EmailMessage()
           msg['From'] = email.utils.formataddr((name, user))

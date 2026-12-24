@@ -8,7 +8,7 @@ import { catatPenolakanHenti } from "@/lib/henti-catat";
 import { batasHari } from "@/lib/hle";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { alamatTolakUjiCepat, kodeUjiCepat } from "@/lib/ujicepat-kontrak";
-import { rujukan } from "@/lib/galat-kontrak";
+import { rujukan, catatGalat } from "@/lib/galat-kontrak";
 import { kodeUlang } from "@/lib/ulang-kontrak";
 
 /**
@@ -101,7 +101,7 @@ export async function sediakanMateri(formData: FormData): Promise<void> {
   });
   if (error || !data?.ok) {
     const kode = kodeGalatPenugasan(error);
-    if (kode === "ASSIGN_FAILED") console.error("[sediakan] assign_release failed", error?.code, error?.message);
+    if (kode === "ASSIGN_FAILED") catatGalat("sediakan", null, "assign_release", error);
     // W3.11 (J5): the dates the teacher chose go back with the refusal, so the form reopens with them (each already
     // read as a yyyy-mm-dd above, or dropped) and a refusal about the window is told under its field
     const q = new URLSearchParams({ terbitan, kode });
@@ -139,7 +139,7 @@ export async function akhiriPenugasanAction(formData: FormData): Promise<void> {
   });
   if (error) {
     const kode = kodeGalatPenugasan(error);
-    if (kode === "ASSIGN_FAILED") console.error("[akhiri] akhiri_penugasan failed", error?.code, error?.message);
+    if (kode === "ASSIGN_FAILED") catatGalat("akhiri", null, "akhiri_penugasan", error);
     await catatPenolakanHenti(db, penugasan, kode, "akhiri");
     ke(kelasId, `?${new URLSearchParams({ akhiri: penugasan, kode }).toString()}#akhiri`);
   }
@@ -180,7 +180,7 @@ export async function sediakanUjiCepat(formData: FormData): Promise<void> {
     const pilihan = { bab, butir: bersih(formData.get("butir")), menit: bersih(formData.get("menit")) };
     if (kode !== "QUICK_FAILED") ke(kelasId, alamatTolakUjiCepat(kode, pilihan));
     const ref = rujukan();
-    console.error(`[uji-cepat ${ref}] launch_selected_quick_assessment failed`, error.code, error.message);
+    catatGalat("uji-cepat", ref, "launch_selected_quick_assessment", error);
     ke(kelasId, alamatTolakUjiCepat(kode, pilihan, ref));
   }
   ke(kelasId, "/uji-cepat?cepat=ok");
@@ -212,7 +212,7 @@ export async function mintaBacaUlang(formData: FormData): Promise<void> {
     q.set("kode", kode);
     if (kode === "REVIEW_FAILED") {
       const ref = rujukan();
-      console.error(`[ulang ${ref}] request_lesson_review failed`, error.code, error.message);
+      catatGalat("ulang", ref, "request_lesson_review", error);
       q.set("ref", ref);
     }
   } else {

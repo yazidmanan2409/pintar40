@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import BarisHasil from "@/components/BarisHasil";
+import { hapusSemuaIsian } from "@/lib/isian";
 
 /**
  * «KELUAR DARI SEMUA PERANGKAT» on Akun saya (BOB-29): asked once more before it is done, because it signs this
@@ -30,7 +31,7 @@ export default function KeluarSemua({ locale }: { locale: Locale }) {
     } catch {
       ok = false;
     }
-    if (ok) { window.location.replace("/masuk"); return; }
+    if (ok) { try { hapusSemuaIsian(window.sessionStorage); } catch { /* nothing kept */ } window.location.replace("/masuk"); return; }
     setLangkah("gagal");
   }
 

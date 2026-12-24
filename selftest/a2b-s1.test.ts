@@ -136,29 +136,34 @@ commit;`);
         const ke1 = alamat(await kirim(ctx, cookie, jadwal!, isi));
         const q1 = ke1.q;
         c.expect(q1.get("kode") === "MAINTENANCE_REASON_INVALID" && q1.get("pm_cek") === "1" && q1.get("pm_sekolah") === A && q1.get("pm_kelas") === K
-          && q1.get("pm_mulai") === isi.mulai && q1.get("pm_selesai") === isi.selesai && q1.get("pm_pesan") === isi.pesan
-          && q1.get("pm_alasan_kode") === "LAINNYA" && q1.get("pm_umumkan") === "1",
-          `BL-1: a refused schedule must come back with every entered value: ${ke1.jalan}`);
+          && q1.get("pm_mulai") === isi.mulai && q1.get("pm_selesai") === isi.selesai && q1.get("pm_umumkan") === "1"
+          // RESTATED, S2a (Sharon 20:58Z, the owner's rule: no typed text in any address): the selection (schools, class, times, the announce flag) still
+          // comes back in the address in its strict shapes; the message and the reason's words do NOT (the tab keeps them, SimpanIsian), and the
+          // refusal names its field («alasan_kode»)
+          && !q1.has("pm_pesan") && !q1.has("pm_alasan") && !q1.has("pm_alasan_kode") && q1.get("bidang") === "alasan_kode",
+          `BL-1: a refused schedule must come back with its selection and no typed text: ${ke1.jalan}`);
         const h1 = await halaman(ctx, cookie, ke1.jalan);
         c.expect(tercentang(h1, "pm_kelas", K) && masukan(h1, "kelas", K) !== "",
           "BL-1: the class stays chosen (its checkbox) and step two carries it");
-        c.expect(tercentang(h1, "alasan_kode", "LAINNYA") && /Pesan uji BL-1<\/textarea>/.test(h1) && tercentang(h1, "umumkan", "1"),
-          "BL-1: step two is redrawn with its reason, message and announcement box as entered");
+        // RESTATED, S2a: step two is redrawn with its announcement box as chosen; the typed message is NOT in the page (it comes back from the tab)
+        c.expect(!h1.includes("Pesan uji BL-1") && tercentang(h1, "umumkan", "1"),
+          "BL-1: step two is redrawn with its announcement box as chosen and no typed message");
         c.expect(masukan(h1, "pm_mulai", "2030-01-05T19:00") !== "" && masukan(h1, "pm_selesai", "2030-01-05T21:00") !== "", "BL-1: the times stay in their fields");
-        c.expect(/role="alert"/.test(h1) && /data-fokus-peringatan/.test(h1), "BL-1: the refusal is an alert that takes focus");
+        // RESTATED, S2a: the refusal is said by its field (an alert under the reason group, the group marked invalid); focus is the form's own
+        c.expect(/role="alert"/.test(h1) && /aria-invalid="true"/.test(h1), "BL-1: the refusal is an alert by its field");
         // the sweep: the extend's refusal keeps its new end and reason, and its form stays open
         const ke2 = alamat(await kirim(ctx, cookie, panjang!, { asal: "jendela", hal_jendela: "1", jendela: WK, baris: WK, selesai: "2020-01-01T08:00", alasan: "Alasan uji" }));
-        c.expect(ke2.q.get("kode") === "MAINTENANCE_EXTEND_NOT_LATER" && ke2.q.get("panjang") === WK && ke2.q.get("pp_selesai") === "2020-01-01T08:00" && ke2.q.get("pp_alasan") === "Alasan uji",
-          `the extend's refusal must keep its new end and reason, its form open: ${ke2.jalan}`);
+        c.expect(ke2.q.get("kode") === "MAINTENANCE_EXTEND_NOT_LATER" && ke2.q.get("panjang") === WK && ke2.q.get("pp_selesai") === "2020-01-01T08:00" && !ke2.q.has("pp_alasan"),
+          `RESTATED, S2a: the extend's refusal keeps its new end and its form open, and its reason is NOT in the address: ${ke2.jalan}`);
         const h2 = await halaman(ctx, cookie, ke2.jalan);
-        c.expect(/data-perpanjang=""/.test(h2) && masukan(h2, "alasan", "Alasan uji") !== "", "the extend form is open again with its reason");
+        c.expect(/data-perpanjang=""/.test(h2) && !h2.includes("Alasan uji"), "the extend form is open again, and the typed reason is not in the page (the tab keeps it)");
         // the sweep: the announcement's refusal keeps its scope and message
         const ke3 = alamat(await kirim(ctx, cookie, umumkan!, { asal: "umumkan", sekolah: A, pesan: "Pengumuman uji BL-1", terbit: "", sampai: "" }));
-        c.expect(ke3.q.get("kode") === "NOTICE_INPUT_INVALID" && ke3.q.get("pu_sekolah") === A && ke3.q.get("pu_pesan") === "Pengumuman uji BL-1",
-          `the announcement's refusal must keep its scope and message: ${ke3.jalan}`);
+        c.expect(ke3.q.get("kode") === "NOTICE_INPUT_INVALID" && ke3.q.get("pu_sekolah") === A && !ke3.q.has("pu_pesan"),
+          `RESTATED, S2a: the announcement's refusal keeps its scope, and its message is NOT in the address: ${ke3.jalan}`);
         const h3 = await halaman(ctx, cookie, ke3.jalan);
         c.expect([...h3.matchAll(/<input\b[^>]*>/g)].some((m) => m[0].includes('type="checkbox"') && m[0].includes(`value="${A}"`) && m[0].includes('name="sekolah"') && /\bchecked=""/.test(m[0]))
-          && masukan(h3, "pesan", "Pengumuman uji BL-1") !== "", "the announcement form is drawn again as entered");
+          && !h3.includes("Pengumuman uji BL-1"), "RESTATED, S2a: the announcement form is drawn again with its scope chosen, and its typed message is not in the page");
         // BL-2 and C-5: the row names the class and who scheduled it; a coded reason is «Alasan: …», old text «Alasan (dicatat): …»
         const daftar = await halaman(ctx, cookie, "/konfigurasi/pemeliharaan");
         const bk = teks(barisJendela(daftar, WK)), bt = teks(barisJendela(daftar, WT));

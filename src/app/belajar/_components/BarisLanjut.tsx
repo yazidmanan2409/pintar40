@@ -6,10 +6,10 @@
  * role="status": nothing went wrong.
  */
 import { useEffect, useState } from "react";
-import { t, type Locale } from "@/lib/hle";
+import { t, type Locale, type Stage } from "@/lib/hle";
 import { TANDA_LANJUT } from "./LanjutkanDiSini";
 
-export default function BarisLanjut({ sesi, izinDipakai, locale }: { sesi: string; izinDipakai: boolean; locale: Locale }) {
+export default function BarisLanjut({ sesi, izinDipakai, locale, stage }: { sesi: string; izinDipakai: boolean; locale: Locale; stage?: Stage }) {
   const [sendiri, setSendiri] = useState(false);
   useEffect(() => {
     if (izinDipakai) return;
@@ -21,7 +21,7 @@ export default function BarisLanjut({ sesi, izinDipakai, locale }: { sesi: strin
   if (!izinDipakai && !sendiri) return null;
   return (
     <p className="pin-mm" role="status" data-lanjut={izinDipakai ? "guru" : "sendiri"}>
-      {t(izinDipakai ? "pengerjaan.pulih.guru" : "pengerjaan.pulih.sendiri", "learner", { locale })}
+      {t(izinDipakai ? "pengerjaan.pulih.guru" : "pengerjaan.pulih.sendiri", "learner", { locale, stage })}
     </p>
   );
 }

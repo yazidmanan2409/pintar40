@@ -79,9 +79,15 @@ import { arbTests } from "./arb.test";
 import { arbL126Tests } from "./arb-l126.test";
 import { arbL155Tests } from "./arb-l155.test";
 import { arbJagaTests } from "./arb-jaga.test";
+import { periksaAwalTests } from "./periksa-awal.test";
 import { arbL155LayarTests } from "./arb-l155-layar.test";
 import { arbL127LayarTests } from "./arb-l127-layar.test";
 import { arbL151Tests } from "./arb-l151.test";
+import { w1IsiTests } from "./w1-isi.test";
+import { arcIsiTests } from "./arc-isi.test";
+import { arcLokalTests } from "./arc-lokal.test";
+import { w1RenderTests } from "./w1-render.test";
+import { w1GalatKontrakTests } from "./w1-galat-kontrak.test";
 import { arbL151LayarTests } from "./arb-l151-layar.test";
 import { arbL142Tests } from "./arb-l142.test";
 import { arbL142LayarTests } from "./arb-l142-layar.test";
@@ -108,8 +114,25 @@ import { ard3DbTests } from "./ard3-db.test";
 import { ard3AppTests } from "./ard3-app.test";
 import { kc1DbTests } from "./kc1-db.test";
 import { kc1AppTests } from "./kc1-app.test";
+import { are1AppTests } from "./are1-app.test";
+import { e2aDbTests } from "./e2a-db.test";
+import { e2aAppTests } from "./e2a-app.test";
 import { e3aDbTests } from "./e3a-db.test";
 import { e3aAppTests } from "./e3a-app.test";
+import { e4b2AppTests } from "./e4b2-app.test";
+import { e4aAppTests } from "./e4a-app.test";
+import { e5AppTests } from "./e5-app.test";
+import { e5DbTests } from "./e5-db.test";
+import { e4dDbTests } from "./e4d-db.test";
+import { e4dAppTests } from "./e4d-app.test";
+import { e4aDbTests } from "./e4a-db.test";
+import { e3bDbTests } from "./e3b-db.test";
+import { e4cDbTests } from "./e4c-db.test";
+import { e4cAppTests } from "./e4c-app.test";
+import { e4b3AppTests } from "./e4b3-app.test";
+import { e4b1DbTests } from "./e4b1-db.test";
+import { e4b1AppTests } from "./e4b1-app.test";
+import { t1DbTests } from "./t1-db.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { preflightNotRunTests } from "./preflight-not-run.test";
 import { siapDigestTests } from "./siap-digest.test";
@@ -158,6 +181,7 @@ import { bob38Tests } from "./bob38.test";
 import { bob39Tests } from "./bob39.test";
 import { bob40Tests } from "./bob40.test";
 import { engGuardTests } from "./eng-guard.test";
+import { prodGuardTests } from "./prod-guard.test";
 import { bob41Tests } from "./bob41.test";
 import { bob25Tests } from "./bob25.test";
 import { bob42Tests } from "./bob42.test";
@@ -182,7 +206,9 @@ import { dr150bTests } from "./dr150b.test";
 import { dr150cTests } from "./dr150c.test";
 import { rilis40Tests } from "./rilis40.test";
 import { ciwasteTests } from "./ciwaste.test";
+import { ciProofTests } from "./ciproof.test";
 import { secguardTests } from "./secguard.test";
+import { guardUnitTests } from "./guard-unit.test";
 import { cr91Tests } from "./cr91.test";
 import { ux2Tests } from "./ux2.test";
 import { tanggalTests } from "./tanggal.test";
@@ -203,6 +229,71 @@ import { b6cTests } from "./b6c.test";
 import { b6kTests } from "./b6k.test";
 import { d168Tests } from "./d168.test";
 import { b0Tests } from "./b0.test";
+import { e6Tests } from "./e6-db.test";
+import { e6bTests } from "./e6b-db.test";
+import { e7DbTests } from "./e7-db.test";
+import { e7AppTests } from "./e7-app.test";
+import { e7bDbTests } from "./e7b-db.test";
+import { randTests } from "./rand-db.test";
+import { f1BentukTests } from "./f1-bentuk.test";
+import { k1TahapTests } from "./k1-tahap.test";
+import { k1KataTests } from "./k1-kata.test";
+import { k1JalanTests } from "./k1-jalan.test";
+import { k1PasangTests } from "./k1-pasang.test";
+import { k1RenderTests } from "./k1-render.test";
+import { k1MuridTests } from "./k1-murid.test";
+import { s1KataTests } from "./s1-kata.test";
+import { l2PesanTests } from "./l2-pesan.test";
+import { s1LokalTests } from "./s1-lokal.test";
+import { s1TerimaTests } from "./s1-terima.test";
+import { s1HakTests } from "./s1-hak.test";
+import { s1BentukTests } from "./s1-bentuk.test";
+import { s1TerbitTests } from "./s1-terbit.test";
+import { s1IsianTests } from "./s1-isian.test";
+import { s2aPulihTests } from "./s2a-pulih.test";
+import { s2aAksiTests } from "./s2a-aksi.test";
+import { s2aAlamatTests } from "./s2a-alamat.test";
+import { s2aKataTests } from "./s2a-kata.test";
+import { s2aStrukturTests } from "./s2a-struktur.test";
+import { s2aLokalTests } from "./s2a-lokal.test";
+import { d1PrimitifTests } from "./d1-primitif.test";
+import { d1CatatanTests } from "./d1-catatan.test";
+import { d1PerambanTests } from "./d1-peramban.test";
+import { d2KartuTests } from "./d2-kartu.test";
+import { s2bBlokTests } from "./s2b-blok.test";
+import { s3aTangkapTests } from "./s3a-tangkap.test";
+import { s3aRuteTests } from "./s3a-rute.test";
+import { s3aSapuTests } from "./s3a-sapu.test";
+import { s3bSapuTests } from "./s3b-sapu.test";
+import { s3bRuteTests } from "./s3b-rute.test";
+import { s3bKataTests } from "./s3b-kata.test";
+import { s3bBlokTests } from "./s3b-blok.test";
+import { s3bKunciTests } from "./s3b-kunci.test";
+import { s3bBlok05Tests } from "./s3b-blok05.test";
+import { s3bBentukTests } from "./s3b-bentuk.test";
+import { s3bHabisTests } from "./s3b-habis.test";
+import { s3aKepalaTests } from "./s3a-kepala.test";
+import { s3aBlokTests } from "./s3a-blok.test";
+import { s3aPdTests } from "./s3a-pd.test";
+import { s1AksiTests } from "./s1-aksi.test";
+import { s1NologTests } from "./s1-nolog.test";
+import { l1LogTests } from "./l1-log.test";
+import { s1RenderTests } from "./s1-render.test";
+import { s1ManifestTests } from "./s1-manifest.test";
+import { ciT2Tests } from "./ci-t2.test";
+import { m1RingkasTests } from "./m1-ringkas.test";
+import { h1PagarTests } from "./h1-pagar.test";
+import { h1TautanTests } from "./h1-tautan.test";
+import { h1KeluarTests } from "./h1-keluar.test";
+import { h1PilTests } from "./h1-pil.test";
+import { h1JudulTests } from "./h1-judul.test";
+import { h1HasilTests } from "./h1-hasil.test";
+import { h1PosisiTests } from "./h1-posisi.test";
+import { h1StrukturHasilTests } from "./h1-struktur-hasil.test";
+import { e7bAppTests } from "./e7b-app.test";
+import { m1LupaTests } from "./m1-lupa.test";
+import { m1PintuTests } from "./m1-pintu.test";
+import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { c1wTests } from "./c1w.test";
@@ -2276,9 +2367,15 @@ export const staticTests: SelfTest[] = [
   ...arbL126Tests,
   ...arbL155Tests,
   ...arbJagaTests,
+  ...periksaAwalTests,
   ...arbL155LayarTests,
   ...arbL127LayarTests,
   ...arbL151Tests,
+  ...w1IsiTests,
+  ...arcIsiTests,
+  ...arcLokalTests,
+  ...w1RenderTests,
+  ...w1GalatKontrakTests,
   ...arbL151LayarTests,
   ...arbL142Tests,
   ...arbL142LayarTests,
@@ -2305,8 +2402,25 @@ export const staticTests: SelfTest[] = [
   ...ard3AppTests,
   ...kc1DbTests,
   ...kc1AppTests,
+  ...are1AppTests,
+  ...e2aDbTests,
+  ...e2aAppTests,
   ...e3aDbTests,
   ...e3aAppTests,
+  ...e4b2AppTests,
+  ...e4aAppTests,
+  ...e5DbTests,
+  ...e5AppTests,
+  ...e4dDbTests,
+  ...e4dAppTests,
+  ...e4aDbTests,
+  ...e3bDbTests,
+  ...e4cDbTests,
+  ...e4cAppTests,
+  ...e4b3AppTests,
+  ...e4b1DbTests,
+  ...e4b1AppTests,
+  ...t1DbTests,
   ...arbL134Tests,
   ...preflightNotRunTests,
   ...siapDigestTests,
@@ -2355,6 +2469,7 @@ export const staticTests: SelfTest[] = [
   ...bob39Tests,
   ...bob40Tests,
   ...engGuardTests,
+  ...prodGuardTests,
   ...bob41Tests,
   ...bob25Tests,
   ...bob42Tests,
@@ -2381,7 +2496,9 @@ export const staticTests: SelfTest[] = [
   ...dr150cTests,
   ...rilis40Tests,
   ...ciwasteTests,
+  ...ciProofTests,
   ...secguardTests,
+  ...guardUnitTests,
   ...apiTests,
   ...cr91Tests,
   ...ux2Tests,
@@ -2406,6 +2523,71 @@ export const staticTests: SelfTest[] = [
   ...b6kTests,
   ...d168Tests,
   ...b0Tests,
+  ...e6Tests,
+  ...e6bTests,
+  ...e7DbTests,
+  ...e7AppTests,
+  ...e7bDbTests,
+  ...randTests,
+  ...f1BentukTests,
+  ...k1TahapTests,
+  ...k1KataTests,
+  ...k1JalanTests,
+  ...k1PasangTests,
+  ...k1RenderTests,
+  ...k1MuridTests,
+  ...s1KataTests,
+  ...s1LokalTests,
+  ...s1TerimaTests,
+  ...s1HakTests,
+  ...s1BentukTests,
+  ...s1TerbitTests,
+  ...s1IsianTests,
+  ...s2aPulihTests,
+  ...s2aAksiTests,
+  ...d1PrimitifTests,
+  ...d1CatatanTests,
+  ...d1PerambanTests,
+  ...d2KartuTests,
+  ...s2bBlokTests,
+  ...s3aTangkapTests,
+  ...s3aSapuTests,
+  ...s3bSapuTests,
+  ...s3bKataTests,
+  ...s3bBlokTests,
+  ...s3bKunciTests,
+  ...s3bBlok05Tests,
+  ...s3bBentukTests.filter((x) => x.id === "S3B-U07"),
+  ...s3bHabisTests,
+  ...s3bRuteTests.filter((x) => x.id === "S3B-U05s"),
+  ...s3aKepalaTests,
+  ...s3aBlokTests,
+  ...s3aPdTests.filter((x) => x.id === "S3A-U14" || x.id === "S3A-U15"),
+  ...s3aRuteTests.filter((x) => x.id === "S3A-U05s"),
+  ...s2aAlamatTests,
+  ...s2aKataTests,
+  ...s2aStrukturTests,
+  ...s2aLokalTests,
+  ...s1AksiTests,
+  ...s1NologTests,
+  ...l2PesanTests,
+  ...l1LogTests,
+  ...s1RenderTests,
+  ...s1ManifestTests,
+  ...ciT2Tests,
+  ...m1RingkasTests,
+  ...h1PagarTests,
+  ...h1TautanTests,
+  ...h1KeluarTests,
+  ...h1PilTests,
+  ...h1JudulTests,
+  ...h1HasilTests,
+  ...h1PosisiTests,
+  ...h1StrukturHasilTests,
+  ...e7bAppTests,
+  ...m1LupaTests,
+  ...m1PintuTests,
+  ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
   ...a1Tests,
   ...a1LayarTests.filter((x) => ["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),

@@ -91,6 +91,15 @@ export const KATA_PESERTA = {
   "mengajar.siap.terdaftar": "mengajar.siap.terdaftar_peserta",
   "mengajar.siapa.kosong": "mengajar.siapa.kosong_peserta",
   "mengajar.bukti.siapa": "mengajar.bukti.siapa_peserta",
+  // S3a: the one sentence of «Lihat bukti» and «Langkah berikutnya» that counts the class's people (the journeys' RB1-C2: a participant is never called «murid»)
+  "mengajar.bukti.intro": "mengajar.bukti.intro_peserta",
+  // S3b (owner decision 21 Dec): a chapter not passed tells a participant that no extra attempt is on offer, and asks no one (siklus.ts chooses the key at the one place, for the home and the next-step page)
+  "siklus.habis.belum_isi": "siklus.habis.belum_isi_peserta",
+  "siklus.habis.belum_beranda": "siklus.habis.belum_beranda_peserta",
+  // S3b: the result block of a professional-learning participant says the true thing (Daisy's S3B-KATA §3 and her 11:48Z change): no «guru», and no extra attempt promised
+  "hasil.target.belum_arti": "hasil.target.belum_arti_peserta",
+  "hasil.target.belum_gerbang": "hasil.target.belum_gerbang_peserta",
+  "hasil.ulang_boleh": "hasil.ulang_boleh_peserta",
 } as const satisfies Record<string, HleEvent>;
 
 /**

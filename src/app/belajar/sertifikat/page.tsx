@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import { t, type HleEvent } from "@/lib/hle";
@@ -10,6 +9,7 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import { BarisLingkup } from "@/components/bukti";
 import { myCertificates, institutionNames, tugasSertifikatSaya, certificateForSession, type CertificateRow } from "@/lib/sertifikat";
 import KakiPintar from "@/components/KakiPintar";
+import BarisTautan from "@/components/blok/BarisTautan";
 import { petaSesi } from "@/components/sertifikat/asalSertifikat";
 import { tinjauanDariBacaan } from "@/lib/sertifikat-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -135,7 +135,7 @@ export default async function DaftarSertifikat() {
               );
               const ke = meta?.tugas ?? tugasDari.get(row.session_id);
               return ke ? (
-                <Link key={row.id} className="pin-row" href={`/belajar/${ke}/sertifikat`}>{isi}</Link>
+                <BarisTautan key={row.id} href={`/belajar/${encodeURIComponent(ke)}/sertifikat`} dataAttr={{ "data-baris-susun": "" }}>{isi}</BarisTautan>
               ) : (
                 <div key={row.id} className="pin-row pin-row-diam">{isi}</div>
               );

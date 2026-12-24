@@ -338,8 +338,9 @@ export const m10Tests: SelfTest[] = [
       c.expect(/const out = terbaruPerGaris\(sekolah, await garisSekolah\(institusi\)\)/.test(ajar),
         "«Siapkan materi» still offers a corrected release beside its correction");
       const siap = buang(readFileSync(join(repoRoot, "src", "app", "mengajar", "[kelas]", "siapkan", "page.tsx"), "utf8"));
-      c.expect(/const garisPunya = new Set\(/.test(siap) && /!garisPunya\.has\(akar\.get\(r\.courseId\) \?\? r\.courseId\)/.test(siap),
-        "a class already given a chapter is offered its correction as a second chapter");
+      // RESTATED (E4b1/E4b4, 20270131150000): the page no longer keeps its own copy of the line; it asks the database (assign_readiness) for each candidate
+      c.expect(/ajar\.kesiapanSedia\(id, r\.id\)/.test(siap) && !/garisPunya|garisSekolah/.test(siap),
+        "a class already given a chapter is told by the database that its correction cannot be made available as a second chapter");
       const paket = buang(readFileSync(join(repoRoot, "src", "app", "studio", "paket", "[course]", "page.tsx"), "utf8"));
       c.expect(/\.in\("course_id", garis\.length > 0 \? garis : \[courseId\]\)\.eq\("status", "ACTIVE"\)/.test(paket)
         && /const published = \(rilisGaris \?\? \[\]\)\.filter/.test(paket) && /data-penerus=\{penerus\}/.test(paket),

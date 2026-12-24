@@ -1,5 +1,7 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import TombolKirim from "@/components/TombolKirim";
+import FormAksi, { TeksAksi, type HasilForm } from "@/components/bentuk/FormAksi";
+import { isi } from "@/lib/isi";
 
 /** What sertifikat_koreksi_pratinjau returns, as the panel reads it. */
 export type PratinjauGanti = {
@@ -18,8 +20,11 @@ export type PratinjauGanti = {
  * form, only the sentence that says to correct the record first. The reason is required (10–300 characters). The act
  * is /api/sertifikat/ganti's: the database prepares the replacement and the server signs and seals it; the original
  * is kept and its public check says it was replaced.
+ *
+ * S3b (spec row 9; Sharon's ruling S3B-FORMS-DESIGN-RULING): ON THE SHARED FORM WRAPPER, as a NATIVE post to the same relative address (FormAksi's URL variant: this form is its only user). The same method and target, the
+ * same two fields (the hidden certificate id and the reason, 10 to 300) and limits, no field in the address; noValidate, so the server and the database say the refusal by the field (`hasil`).
  */
-export default function FormTerbitUlang({ locale, id, pratinjau }: { locale: Locale; id: string; pratinjau: PratinjauGanti }) {
+export default function FormTerbitUlang({ locale, id, pratinjau, hasil = null }: { locale: Locale; id: string; pratinjau: PratinjauGanti; hasil?: HasilForm }) {
   const s = (k: HleEvent) => t(k, "staff", { locale });
   const baris: Array<[HleEvent, string | null, string | null]> = [
     ["sertifikat.kelola.kolom.pemegang", pratinjau.nama_tercetak, pratinjau.nama_kini],
@@ -58,10 +63,11 @@ export default function FormTerbitUlang({ locale, id, pratinjau }: { locale: Loc
               {s("sertifikat.ganti.hasil_arti")}
               {/* AR-A (L-70; Daisy §5): a reissue never recalculates, and when the result was recalculated the panel says so */}
               {pratinjau.dihitung_ulang?.keadaan ? (
-                <span className="pin-meta" data-dihitung-ulang=""> {s("sertifikat.ganti.hasil_dihitung_ulang")
-                  .replace("{asli}", pratinjau.dihitung_ulang.asli === null ? "—" : format.percent(pratinjau.dihitung_ulang.asli, locale))
-                  .replace("{baru}", pratinjau.dihitung_ulang.baru === null ? "—" : format.percent(pratinjau.dihitung_ulang.baru, locale))
-                  .replace("{keadaan}", s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent))}</span>
+                <span className="pin-meta" data-dihitung-ulang=""> {isi(s("sertifikat.ganti.hasil_dihitung_ulang"), {
+                  asli: pratinjau.dihitung_ulang.asli === null ? "—" : format.percent(pratinjau.dihitung_ulang.asli, locale),
+                  baru: pratinjau.dihitung_ulang.baru === null ? "—" : format.percent(pratinjau.dihitung_ulang.baru, locale),
+                  keadaan: s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent),
+                })}</span>
               ) : null}
             </td>
             <td>{s("sertifikat.ganti.sama_kata")}</td>
@@ -69,18 +75,16 @@ export default function FormTerbitUlang({ locale, id, pratinjau }: { locale: Loc
         </tbody>
       </table>
       {pratinjau.berubah ? (
-        <form method="post" action="/api/sertifikat/ganti" data-ganti-form={id}>
+        <FormAksi aksi={{ url: "/api/sertifikat/ganti" }} awalan="ganti" id={`ganti-${id}`} data={{ "ganti-form": id }} hasil={hasil}>
           <input type="hidden" name="sertifikat" value={id} />
           <div className="pin-bidang">
-            <label htmlFor="ganti-alasan" className="pin-bidang-label">{s("sertifikat.ganti.alasan")}</label>
-            <p id="ganti-alasan-petunjuk" className="pin-hint">{s("sertifikat.ganti.alasan.arti")}</p>
-            <textarea id="ganti-alasan" name="alasan" className="pin-input pin-alasan-isian" required minLength={10} maxLength={300}
-              aria-describedby="ganti-alasan-petunjuk" />
+            <TeksAksi nama="alasan" textarea required minLength={10} maxLength={300} kelasLabel="pin-bidang-label" kelas="pin-input pin-alasan-isian"
+              label={s("sertifikat.ganti.alasan")} hint={{ id: "ganti-alasan-petunjuk", teks: s("sertifikat.ganti.alasan.arti") }} />
           </div>
           <div className="pin-actions">
             <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.memproses")}>{s("sertifikat.ganti.tombol")}</TombolKirim>
           </div>
-        </form>
+        </FormAksi>
       ) : (
         <p className="pin-meta" data-ganti-sama="">{s("sertifikat.ganti.sama")}</p>
       )}

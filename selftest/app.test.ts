@@ -6,6 +6,7 @@
  * evidence forwarded from the CI workflow's own jobs.
  */
 import { pilihKonteksCookie, pintuDi, tersusun } from "./konteks-uji";
+import { periksaKelasPemimpin } from "./s2b-blok.test";
 import { tanpaIsiMateri } from "./isi-materi";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -37,8 +38,19 @@ import { penutupanAppTests } from "./penutupan.test";
 import { b4AppTests } from "./b4.test";
 import { cabutAppTests } from "./cabut.test";
 import { kenaikanAppTests } from "./kenaikan.test";
+import { m1FormTests } from "./m1-form.test";
 import { b0LayarTests } from "./b0-layar.test";
 import { a1LayarTests } from "./a1-layar.test";
+import { s3bRuteTests } from "./s3b-rute.test";
+import { s3bSertifikasiTests } from "./s3b-sertifikasi.test";
+import { s3bBentukTests } from "./s3b-bentuk.test";
+import { s3bPesertaTests } from "./s3b-peserta.test";
+import { mulaiTolakTests } from "./mulai-tolak.test";
+import { s2bRuteTests } from "./s2b-rute.test";
+import { s3aRuteTests } from "./s3a-rute.test";
+import { s3aKelasTests } from "./s3a-kelas.test";
+import { s3aPdTests } from "./s3a-pd.test";
+import { s3aSertifikasiTests } from "./s3a-sertifikasi.test";
 import { a3LayarAppTests } from "./a3-layar.test";
 import { c3wZAppTests } from "./c3w-z.test";
 import { zUxAppTests } from "./z-ux.test";
@@ -49,6 +61,7 @@ import { arcC2AppTests } from "./arc-c2-app.test";
 import { arcC5AppTests } from "./arc-c5-app.test";
 import { c3wLayarTests } from "./c3w-layar.test";
 import { c2wCatatanLayarTests } from "./c2w-catatan-layar.test";
+import { s1KanariTests } from "./s1-kanari.test";
 import { b1AppTests } from "./b1-layar.test";
 
 /** Synthetic personas (supabase/seed/synthetic.sql). Passwords are seed constants, not secrets. */
@@ -2763,7 +2776,15 @@ export const appTests: SelfTest[] = [
         if (teks.includes(t("laporan.tak_ada_angka", "staff"))) {
           // a figure's own «Angka ini muncul setelah …», or the class report's 2b lead (KESETIAAN #11), which says it once for all
           const lead = new RegExp(t("laporan.komposisi.tertahan_sub" as HleEvent, "staff").replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(n|m|perlu)\}/g, "[0-9.]+"));
-          c.expect(muncul.some((m) => teks.includes(m)) || lead.test(teks), `${jalan} has no figure yet and does not say what will make one appear`);
+          // RESTATED, S2b (Bob's ruling; owner's rule: a leader's withheld figure is the phrase alone, the three states byte-identical). OLD: every report with no figure yet says what will make one appear
+          // (an «Angka ini muncul setelah …» line or the 2b lead). NEW: that holds for the school summary; the CLASS report read by this staff reader says the phrase alone and NO such line (it would tell
+          // nobody-sat from some-sat); the educator's own class report keeps the line (S2B-U05). WHY: R-priv-1 / row 4.
+          if (jalan.startsWith("/edukator/ringkasan")) {
+            const salah = periksaKelasPemimpin(jalan, teks, muncul, lead, t("laporan.belum_dapat_disimpulkan" as HleEvent, "staff"), true);
+            c.expect(salah.length === 0, salah.join("; "));
+          } else {
+            c.expect(muncul.some((m) => teks.includes(m)) || lead.test(teks), `${jalan} has no figure yet and does not say what will make one appear`);
+          }
         }
       }
       for (const [peran, orang] of [["HEAD_OF_DEPARTMENT", PERSONA.alphaHod], ["DEAN", PERSONA.dean]] as const) {
@@ -2776,7 +2797,8 @@ export const appTests: SelfTest[] = [
         const sec = x.slice(i, x.indexOf("</section>", i));
         // (D-138 step 4: the Disclosure's chevron icon follows the tag, hidden from readers)
         const ringkas = [...sec.matchAll(/<summary><span class="pin-kelas-nama">([^<]+)<\/span><span class="pin-kelas-tanda">([^<]+)<\/span>(?:<svg class="pin-ikon pin-chevron"[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>)?<\/summary>/g)];
-        const tanda = new Set(["pimpinan.kelas.ada", "pimpinan.kelas.belum", "laporan.metrik.bukan_untuk_anda"].map((k) => t(k as HleEvent, "staff")));
+        // RESTATED, S2b (Pete, row 4; Z-UX S2B-Q1): old «pimpinan.kelas.belum» («Belum ada angka»), new the phrase «Belum dapat disimpulkan.»: for a leader zero sittings and below the minimum are one cell; «pimpinan.kelas.bukti_saja» was never in this set
+        const tanda = new Set(["pimpinan.kelas.ada", "laporan.belum_dapat_disimpulkan", "laporan.metrik.bukan_untuk_anda"].map((k) => t(k as HleEvent, "staff")));
         c.expect(ringkas.length > 0 || visibleText(sec).includes(t("pimpinan.kelas.kosong", "staff")), `${peran}: the section neither lists a class nor says there is none`);
         c.expect(ringkas.every((m) => tanda.has(m[2].replace(/&#x27;/g, "'"))), `${peran}: a class is summarised as ${ringkas.map((m) => m[2]).join(", ")}`);
 
@@ -2821,8 +2843,8 @@ export const appTests: SelfTest[] = [
       }
       return c.verdict(
         "Alpha's school administrator finds one school summary linked at the school's own INSTITUTION node and a summary for " +
-        "each active class at a CLASS node of that school; both open on the school's report, and one with no figure yet says " +
-        "what will make one appear. A head of department and a dean get Pimpinan's class-by-class section, each class " +
+        "each active class at a CLASS node of that school; both open on the school's report; the school summary with no figure yet says " +
+        "what will make one appear, and the class report read by a staff reader says the phrase alone with no such line (S2b). A head of department and a dean get Pimpinan's class-by-class section, each class " +
         "summarised as having figures, none yet, or not theirs; from Pimpinan the dean opens the school summary, which is " +
         "linked exactly when a school figure is theirs, and each readable class opens its own summary, never a page of refusals",
       );
@@ -2953,7 +2975,9 @@ export const appTests: SelfTest[] = [
       for (const [rec, aksi] of [["w", "ubahPemeliharaanAction"], ["n", "tarikPengumumanAction"]] as const) {
         c.expect(new RegExp(`ubah !== ${rec}\\.id \\? \\(\\s*<div>\\s*<Link href=\\{tautanUbah\\(${rec}\\.id, [^)]*\\)\\} className=\\{button\\} data-buka-ubah="">\\s*\\{kata\\}<span className="pin-sr"> · \\{nama\\}</span>`).test(pm),
           `${aksi}: the row's action is not a link opening it in place, named with its record`);
-        c.expect(new RegExp(`<form action=\\{${aksi}\\}[^>]*aria-label=\\{\`\\$\\{kata\\} · \\$\\{nama\\}\`\\}`).test(pm) && (pm.match(new RegExp(`<form action=\\{${aksi}\\}`, "g")) ?? []).length === 1,
+        // RESTATED, S2a: the opened form is a FormAksi (aksi=, ariaLabel=); narrowed to FormAksi only (RV-2), a plant puts the plain form back and is red
+        const dinamai = new RegExp(`<FormAksi aksi=\\{${aksi}\\}[^>]*ariaLabel=\\{\`\\$\\{kata\\} · \\$\\{nama\\}\`\\}`);
+        c.expect(dinamai.test(pm) && !dinamai.test(pm.replace(`<FormAksi aksi={${aksi}}`, `<form action={${aksi}}`)) && (pm.match(new RegExp(`<FormAksi aksi=\\{${aksi}\\}`, "g")) ?? []).length === 1,
           `${aksi}: the opened form is not named like its action, or is drawn more than once`);
         c.expect(new RegExp(`ubah === ${rec}\\.id \\? "bg-surface-2"`).test(pm), `${aksi}: the opened row does not take surface-2`);
       }
@@ -3624,7 +3648,18 @@ export const appTests: SelfTest[] = [
   ...cabutAppTests,
   // «Kenaikan kelas dan kelulusan» (Daisy's approved flow; owner, 9 Nov), through the screen
   ...kenaikanAppTests,
+  ...m1FormTests,
   ...b0LayarTests.filter((x) => x.id !== "B0-K02"),
+  ...s2bRuteTests,
+  ...s3aRuteTests.filter((x) => x.id !== "S3A-U05s"),
+  ...s3aKelasTests,
+  ...s3aPdTests.filter((x) => x.id === "S3A-U13"),
+  ...s3aSertifikasiTests,
+  ...s3bRuteTests.filter((x) => x.id === "S3B-U05"),
+  ...s3bSertifikasiTests,
+  ...s3bBentukTests.filter((x) => x.id === "S3B-U07o"),
+  ...s3bPesertaTests,
+  ...mulaiTolakTests,
   ...a1LayarTests.filter((x) => !["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
   ...a3LayarAppTests,
   ...c3wZAppTests,
@@ -3638,6 +3673,7 @@ export const appTests: SelfTest[] = [
   ...arcC5AppTests,
   ...c3wLayarTests,
   ...c2wCatatanLayarTests.filter((x) => x.id !== "C2W-K01"),
+  ...s1KanariTests,
   // B1 · accountability events through the running app (every sign-in path, a failing writer, the reader)
   ...b1AppTests,
   ...b2AppTests,

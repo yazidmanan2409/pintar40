@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import BarisHasil from "@/components/BarisHasil";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import {
   KUNCI_KIRIM, lengkap, sudahTercatat,
   type Jawaban, type Kuesioner, type SebabKirim,
@@ -47,12 +47,14 @@ export default function LembarUmpanBalik({
   kuesioner,
   kirim,
   locale = "id",
+  stage,
 }: {
   kuesioner: Kuesioner;
   kirim: (siklus: string, jawaban: Jawaban) => Promise<SebabKirim>;
   locale?: Locale;
+  stage?: Stage;
 }) {
-  const s = (k: string) => t(k as HleEvent, "learner", { locale });
+  const s = (k: string) => t(k as HleEvent, "learner", { locale, stage });
   const router = useRouter();
   const [jawaban, setJawaban] = useState<Jawaban>({});
   const [sibuk, setSibuk] = useState(false);

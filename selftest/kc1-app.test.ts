@@ -26,7 +26,7 @@ export const kc1AppTests: SelfTest[] = [
         "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": ["Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key."],
         "audit.aksi.LEARNING_RELEASE_LEFT": ["Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki", "Class stayed on the same test after an answer-key correction"],
         "config.koreksi_kunci.pemberitahuan.tanpa_hasil": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.", "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating."],
-        "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review."],
+        "config.koreksi_kunci.pemberitahuan": ["Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "The marking in {paket} was corrected on {tanggal}. Results at this school recalculated: {a}; certificates under review: {c}."],  // RESTATED, S2a: Daisy's ARS2A English (a count after its noun, never «1 results»)
       };
       for (const [k, [id, en]] of Object.entries(harap)) {
         c.expect(src.includes(`"${k}": { default: ${JSON.stringify(id)}, en: ${JSON.stringify(en)} }`), `${k} is not Daisy's text in hle.ts`);
@@ -43,7 +43,7 @@ export const kc1AppTests: SelfTest[] = [
       c.expect(src.includes('s("studio.kunci.konfirmasi.kelas_mulai")') && src.indexOf("studio.kunci.konfirmasi.kelas_mulai") < src.indexOf("studio.kunci.konfirmasi.ya"),
         "the confirmation step does not carry the started-classes line before its button");
       c.expect(/\(d\.penugasan_dilewati \?\? 0\) > 0/.test(src), "the result line is not guarded at 0");
-      c.expect(src.includes("studio.kunci.selesai.kelas_mulai.satu") && src.includes("studio.kunci.selesai.kelas_mulai.banyak") && src.includes('replace("{n}", angka(d.penugasan_dilewati'),
+      c.expect(src.includes("studio.kunci.selesai.kelas_mulai.satu") && src.includes("studio.kunci.selesai.kelas_mulai.banyak") && src.includes('n: angka(d.penugasan_dilewati'),
         "the result does not choose «satu» or «banyak» with the count");
       return c.verdict("the correction page's source draws the confirmation line before the button and the result line only above 0, by count");
     },
@@ -55,7 +55,7 @@ export const kc1AppTests: SelfTest[] = [
       const src = baca(ctx.repoRoot, "src/app/konfigurasi/page.tsx");
       c.expect(src.includes("config.koreksi_kunci.pemberitahuan.kelas_tetap.satu") && src.includes("config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak"),
         "the school notice does not draw the classes line, «satu» or «banyak»");
-      c.expect(/n\.jumlah_dilewati > 0/.test(src) && src.includes('replace("{kelas}", n.kelas_dilewati.join(", "))'), "the classes line is not guarded at 0 or does not name the school's own classes");
+      c.expect(/n\.jumlah_dilewati > 0/.test(src) && src.includes('{ kelas: n.kelas_dilewati.join(", ") }'), "the classes line is not guarded at 0 or does not name the school's own classes");
       c.expect(/n: n\.jumlah_sesi \+ n\.jumlah_dilewati/.test(src), "a school with skipped classes and no recalculated result would see no notice");
       c.expect(/n\.jumlah_sesi > 0 \|\| n\.tinjauan_menunggu > 0/.test(src) && src.includes("config.koreksi_kunci.pemberitahuan.tanpa_hasil"), "a school with no recalculated result and no certificate under review is not told «no result needed recalculating» instead of the base sentence");
       return c.verdict("the school notice's source draws the classes line only above 0, with the school's own class names, keeps a skips-only school's notice, and draws «no result needed recalculating» instead of the base sentence when it had no result recalculated and no certificate under review");

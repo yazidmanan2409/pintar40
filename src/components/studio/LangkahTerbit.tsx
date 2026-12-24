@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import TombolKirim from "@/components/TombolKirim";
 import BarisHasil from "@/components/BarisHasil";
+import GarisBidang from "@/components/bentuk/GarisBidang";
 import { t, format, type HleEvent, type Locale } from "@/lib/hle";
 import { KODE_HAMBATAN, kalimatHambatan, kunciKodeTerbitan, type Hambatan, type HasilTerbitan } from "@/lib/terbitan-kontrak";
 import { kunciKode, type HasilAksi } from "@/lib/galat-kontrak";
@@ -61,7 +62,7 @@ type Kabar = { jenis: "langkah"; langkah: KunciLangkah[] } | { jenis: "kembali" 
  */
 export default function LangkahTerbit({
   locale, course, fakta, terbitan, kemampuan, saya, penyusun, hasilIsi = null, kembali = null, unggahPerbaikan = null,
-  jawabanAwal = null, zona, drafAiBelum = 0,
+  jawabanAwal = null, zona, drafAiBelum = 0, periksa = null,
 }: {
   locale: Locale;
   course: string;
@@ -74,6 +75,8 @@ export default function LangkahTerbit({
   penyusun: string | null;
   /** C3w-1: the package's AI-generated drafts still awaiting a decision; «Ajukan» is held while any does (Daisy §3) */
   drafAiBelum?: number;
+  /** E2a: whether the content check still holds on the package as it is now (content_check_state); null when the reader may not ask */
+  periksa?: "FRESH" | "STALE" | "NONE" | null;
   /** The course's school's zone (the owner's ruling, 10 Nov): its release's date on that clock; WIB when none. */
   zona?: string | null;
   /** A content step's result, as the page read it back from the address (codes only, the copy table's sentence). */
@@ -125,6 +128,17 @@ export default function LangkahTerbit({
   }, jawabanAwal);
 
   const hasilKembali = jawaban?.langkah === "kembali" ? jawaban.kembali : null;
+  // S1: the two refusals whose own code names the reason's field are said by that field (and focus goes there once per answer); the
+  // field stops being marked as soon as the reader types
+  const [dibersihkan, setDibersihkan] = useState<unknown>(null);
+  const kembaliSalah = !!hasilKembali && !hasilKembali.ok && hasilKembali.kode === "SENDBACK_REASON_MISSING" && jawaban !== dibersihkan;
+  const tarikSalah = !!jawaban && jawaban.langkah === "tarik" && !jawaban.hasil.ok && jawaban.hasil.code === "RELEASE_REASON_REQUIRED" && jawaban !== dibersihkan;
+  useEffect(() => {
+    if (kembaliSalah) isianKembali.current?.focus();
+    else if (tarikSalah) document.getElementById("lt-tarik-alasan")?.focus();
+    // once per answer: the answer is the only thing that moves focus
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jawaban]);
   // what the last press did, read from its answer (W1.4)
   const kabar: Kabar = !jawaban ? null
     : jawaban.langkah === "kembali" ? (jawaban.kembali.ok ? { jenis: "kembali" } : null)
@@ -179,7 +193,7 @@ export default function LangkahTerbit({
     </form>
   );
 
-  const tombolIsi = (l: Langkah & { jalan: { isi: string } }) => l.kunci === "ajukan" && drafAiBelum > 0 ? (
+  const tombolIsiDasar = (l: Langkah & { jalan: { isi: string } }) => l.kunci === "ajukan" && drafAiBelum > 0 ? (
     // C3w-1 (Daisy, TAMBAHAN §3): held, with its reason tied to it; the database refuses the same (AI_BELUM_DITERIMA)
     <>
       <button type="button" className="pin-btn pin-primary" disabled aria-describedby="lt-ai-belum">{s(kunciSalinan(l.kunci, "tombol"))}</button>
@@ -193,6 +207,20 @@ export default function LangkahTerbit({
     </form>
   );
 
+  // E2a (Daisy, ARE2-KATA): the mark's three states beside «Tandai lolos pemeriksaan» and on the submit and approval steps, and on the
+  // approval one sentence that the author's mark does not replace the check PINTAR runs again
+  const barisPeriksa = (l: Langkah & { jalan: { isi: string } }) => {
+    if (!periksa || !["VALIDATED", "IN_REVIEW", "APPROVED"].includes(l.jalan.isi)) return null;
+    const kunci: HleEvent = periksa === "FRESH" ? "studio.langkah.periksa.keadaan.berlaku" : periksa === "STALE" ? "studio.langkah.periksa.keadaan.basi" : "studio.langkah.periksa.keadaan.belum";
+    return (
+      <>
+        <p className="pin-meta" data-periksa={periksa}>{s(kunci)}</p>
+        {l.jalan.isi === "APPROVED" ? <p className="pin-meta" data-setujui-pemeriksaan="">{s("studio.langkah.setujui.pemeriksaan")}</p> : null}
+      </>
+    );
+  };
+  const tombolIsi = (l: Langkah & { jalan: { isi: string } }) => (<>{tombolIsiDasar(l)}{barisPeriksa(l)}</>);
+
   // W1.6: the reviewer's other outcome, beside «Setujui isi»; looking never commits (opening it changes nothing)
   const bolehKembali = (l: Langkah) => l.kunci === "setujui" && bolehMengambil(l, kemampuan, saya, penyusun) === "boleh";
   const konfirmasiKembali = (
@@ -205,9 +233,11 @@ export default function LangkahTerbit({
         <label className="pin-lt-isian">
           <span className="pin-meta">{s("studio.kembali.alasan")}</span>
           <textarea ref={isianKembali} className="pin-input pin-lt-alasan-isian" name="alasan" required minLength={10} maxLength={1000}
-            value={alasanKembali} onChange={(e) => setAlasanKembali(e.target.value)} aria-describedby="lt-kembali-arti" />
+            value={alasanKembali} onChange={(e) => { setAlasanKembali(e.target.value); setDibersihkan(jawaban); }}
+            aria-invalid={kembaliSalah ? true : undefined} aria-describedby={kembaliSalah ? "lt-kembali-arti lt-kembali-alasan-galat" : "lt-kembali-arti"} />
           <span id="lt-kembali-arti" className="pin-hint">{s("studio.kembali.alasan_arti")}</span>
         </label>
+        {kembaliSalah ? <GarisBidang key={String(hasilKembali && !hasilKembali.ok ? hasilKembali.ref ?? "" : "")} id="lt-kembali-alasan-galat">{s(kunciKode("SENDBACK_REASON_MISSING"))}</GarisBidang> : null}
         <div className="pin-actions">
           <TombolKirim className="pin-btn pin-primary" disabled={sibuk} sibuk={s("tombol.mengembalikan")}>
             {s("studio.kembali.tombol")}
@@ -218,7 +248,7 @@ export default function LangkahTerbit({
           </button>
         </div>
       </form>
-      {hasilKembali && !hasilKembali.ok ? (
+      {hasilKembali && !hasilKembali.ok && hasilKembali.kode !== "SENDBACK_REASON_MISSING" ? (
         <BarisHasil nada="gagal">
           {s(kunciKode(hasilKembali.kode))}{hasilKembali.ref ? ` (${s("galat.rujukan")}: ${hasilKembali.ref})` : ""}
         </BarisHasil>
@@ -232,6 +262,7 @@ export default function LangkahTerbit({
   const pesanGagal = (langkah: KunciLangkah | "tarik") => {
     const h = gagal(langkah);
     if (!h || h.ok) return null;
+    if (langkah === "tarik" && h.code === "RELEASE_REASON_REQUIRED") return null; // said by the reason's own field (S1)
     const rujukanDiBaris = !!h.ref && (h.hambatan ?? []).some((x) => !dikenal(x));
     return (
       <BarisHasil nada="gagal">
@@ -356,8 +387,10 @@ export default function LangkahTerbit({
               <input type="hidden" name="release" value={terbitan.id} />
               <label className="pin-lt-isian">
                 <span className="pin-meta">{s("studio.langkah.tarik.alasan")}</span>
-                <input className="pin-input" name="alasan" value={alasan} onChange={(e) => setAlasan(e.target.value)} required />
+                <input id="lt-tarik-alasan" className="pin-input" name="alasan" value={alasan} onChange={(e) => { setAlasan(e.target.value); setDibersihkan(jawaban); }} required
+                  aria-invalid={tarikSalah ? true : undefined} aria-describedby={tarikSalah ? "lt-tarik-alasan-galat" : undefined} />
               </label>
+              {tarikSalah ? <GarisBidang id="lt-tarik-alasan-galat">{s(kunciKodeTerbitan("RELEASE_REASON_REQUIRED"))}</GarisBidang> : null}
               {/* Readiness B4: a withdrawal asks first, in place, and its act is red (KonfirmasiBahaya) */}
               <KonfirmasiBahaya sibuk={s("studio.langkah.sibuk")} id={`tarik-${terbitan.id}`} tombol={s("studio.paket.tarik")} tanya={s("studio.paket.tarik.tanya")}
                 akibat={<p>{s("studio.langkah.ditarik.arti")}</p>} ya={s("studio.paket.tarik")} batal={s("bahaya.batal")} />

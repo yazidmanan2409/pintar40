@@ -297,6 +297,11 @@ begin
 
   begin
     update public.courses set status = 'STRUCTURED' where id = v_course;
+    -- RESTATED (E2a, 20270131120000): the database holds the content check at a signed-in person's mark; that person runs it first
+    if public.current_person_id() is not null then
+      perform public.validate_course_content(v_course);
+      perform public.run_mcq_quality(v_course);
+    end if;
     update public.courses set status = 'VALIDATED'  where id = v_course;
     update public.courses set status = 'IN_REVIEW'  where id = v_course;
   exception when others then
@@ -316,6 +321,11 @@ begin
     update public.courses set status = 'APPROVED', reviewed_by_person_id = null where id = v_course;
     ok := false; detail := detail || 'APPROVED accepted without a reviewer; ';
   exception when others then null; end;
+  -- RESTATED (E2a, 20270131120000): the approval asks for a check of the content as it is; a drafter runs it first
+  perform selftest.as_draft_author();
+  perform public.validate_course_content(v_course);
+  perform public.run_mcq_quality(v_course);
+  perform selftest.as_owner();
   perform selftest.as_user('alpha-hod@synthetic.pintar.test');
   update public.courses set status = 'APPROVED', reviewed_by_person_id = v_hod where id = v_course;
   perform selftest.as_owner();
@@ -1391,6 +1401,24 @@ begin
     update public.learning_assignments set plp_release_id = v_rel4 where id = v_la;
     ok := false; detail := detail || 'a release was swapped without a recorded move; ';
   exception when others then null; end;
+  -- RESTATED (E4a, 20270131140000): a class is moved only onto a PUBLISHED release (Sharon's ruling). The target was a bare draft row;
+  -- it now climbs the ladder to PUBLISHED exactly as v_rel3 does in F02-T19, so the move under test is the one a teacher can make.
+  update public.plp_releases set status = 'STRUCTURED' where id = v_rel4;
+  update public.plp_releases set status = 'VALIDATED'  where id = v_rel4;
+  update public.plp_releases set status = 'IN_REVIEW'  where id = v_rel4;
+  perform selftest.as_user('alpha-hod@synthetic.pintar.test');
+  perform selftest.as_release_writer();
+  update public.plp_releases set status = 'APPROVED', reviewed_by_person_id = v_hod where id = v_rel4;
+  perform selftest.as_signed_in();
+  perform selftest.as_release_writer();
+  update public.plp_releases set status = 'FROZEN' where id = v_rel4;
+  perform selftest.as_signed_in();
+  perform selftest.as_owner();
+  perform selftest.as_user('alpha-admin@synthetic.pintar.test');
+  perform selftest.as_release_writer();
+  update public.plp_releases set status = 'PUBLISHED' where id = v_rel4;
+  perform selftest.as_signed_in();
+  perform selftest.as_owner();
   perform selftest.as_user('alpha-guru@synthetic.pintar.test');
   perform public.move_learning_assignment_release(v_la, v_rel4, 'koreksi materi');
   perform selftest.as_owner();

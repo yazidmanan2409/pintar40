@@ -12,9 +12,10 @@
 
 import { chromium, firefox, webkit } from "playwright";
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { jalankanC12 } from "./c12.mjs";
 
 const APP = process.env.APP_URL;
@@ -1228,7 +1229,7 @@ await step("S17b", "before the pass mark is set the teacher reads «Batas ketunt
   await magicSignIn(t, people.guru.email);
   await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
   await tutupTur(t);
-  const row = t.locator("a.pin-row").filter({ hasText: "Matematika Kelas 5" }).first();
+  const row = t.locator("a.pin-baris-tautan").filter({ hasText: "Matematika Kelas 5" }).first();
   if (!(await row.count())) { rec.verdict = "FAIL"; await tc.close(); return `Siapkan does not offer Bab 1; page: ${(await bodyText(t)).slice(0, 260)}`; }
   await row.click();
   await t.waitForLoadState("networkidle");
@@ -1293,7 +1294,7 @@ await step("S18", "the teacher assigns the published Bab 1 to Kelas 1A (Siapkan 
   await magicSignIn(t, people.guru.email);
   await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
   rec.shots.push(await shot(t, "siapkan-pilih"));
-  const row = t.locator("a.pin-row").filter({ hasText: "Matematika Kelas 5" }).first();
+  const row = t.locator("a.pin-baris-tautan").filter({ hasText: "Matematika Kelas 5" }).first();
   if (!(await row.count())) { rec.verdict = "FAIL"; return `Siapkan does not offer Bab 1; page: ${(await bodyText(t)).slice(0, 260)}`; }
   await row.click();
   await t.waitForLoadState("networkidle");
@@ -1675,7 +1676,8 @@ await step("S21", "five students take Bab 1's pre-test and post-test to plan; st
       }
       if (j68) {
         const l = post.luring;
-        const luringOk = !!l && /Sedang luring/.test(l.tanda) && !l.ditutup && !l.disebutTersimpan && l.diPerangkat > 0 && l.tersimpanLagi && l.tandaHilang;
+        // K1-r5: this learner's school is «SD Zayd Pintar Selalu» and her Tingkat «Kelas 1» (S7), so she is SD and reads the SD sentence, exactly (as at 3969; K1-J01)
+        const luringOk = !!l && /^Kamu sedang luring\. Jawabanmu disimpan dan dikirim saat tersambung lagi\.$/.test(l.tanda) && !l.ditutup && !l.disebutTersimpan && l.diPerangkat > 0 && l.tersimpanLagi && l.tandaHilang;
         if (!luringOk) rec.verdict = "FAIL";
         out.push(`J6.8 ${k.nama} offline at question 2: ${JSON.stringify(l)}${luringOk ? "" : " MISMATCH"}`);
       }
@@ -1918,12 +1920,12 @@ await step("S21f", "a student with every chapter finished and nothing else waiti
     await s.waitForURL((u) => u.pathname !== "/masuk", { timeout: SLOW });
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
-    const habis = norm(await s.locator("#pin-habis").innerText().catch(() => ""));
+    const habis = norm(await s.locator("[data-beranda-habis]").innerText().catch(() => ""));
     const kepala = norm(await s.locator(".pin-head").first().innerText().catch(() => ""));
     const panel = await s.locator("section.pin-lanjut").count();
     const kartu = norm(await s.locator('[data-tur="daftar"] .pin-tstatus').first().innerText().catch(() => ""));
     rec.shots.push(await shot(s, "j6-13-tidak-ada-lagi"));
-    const ok = /Tidak ada lagi yang menunggu/i.test(habis) && /akan muncul di halaman Belajar/.test(habis)
+    const ok = /Tidak ada lagi yang menunggu/i.test(habis) && /Materi baru, kalau ada, muncul di halaman Belajar\./.test(habis)  // K1-r5: this learner's stage is SD (school «SD Zayd Pintar Selalu», Tingkat «Kelas 1»), the SD sentence has no «akan» (K1-J01)
       && !/sedang berjalan hari ini/.test(kepala) && panel === 0 && /^Selesai/.test(kartu);
     if (!ok) rec.verdict = "FAIL";
     await sc.close();
@@ -1974,9 +1976,11 @@ await step("S21g", "a student switches the screens to English with «EN» and ba
     const en = await bacaPelajaran();
     rec.shots.push(await shot(s, "j6-14-pelajaran-en"));
     await s.locator(".pin-lang").getByRole("button", { name: "ID", exact: true }).first().click();
-    await s.locator("p.pin-lpos span", { hasText: "Halaman" }).first().waitFor({ timeout: SLOW });
+    await s.locator("p.pin-lpos span", { hasText: /^Pelajaran \d+ dari \d+, halaman \d+ dari \d+$/ }).first().waitFor({ timeout: SLOW });
     const id2 = norm(await s.locator("p.pin-lpos span").first().innerText().catch(() => ""));
-    const ok = /^Halaman /.test(id1.posisi) && /^Page /.test(en.posisi) && /^Halaman /.test(id2)
+    // H1-r1 (L-51): the lesson says where the reader is in ONE line, lesson and page, in the reader's language
+    const BENTUK_ID = /^Pelajaran \d+ dari \d+, halaman \d+ dari \d+$/;
+    const ok = BENTUK_ID.test(id1.posisi) && /^Lesson \d+ of \d+, page \d+ of \d+$/.test(en.posisi) && BENTUK_ID.test(id2)
       && !!id1.isi && en.isi === id1.isi;
     if (!ok) rec.verdict = "FAIL";
     await sc.close();
@@ -2568,7 +2572,7 @@ await step("S22m", "the teacher reads the misunderstandings that recur in Kelas 
 
 // D-085 M3 (J5.12): the teacher may give material back to the learners who need it. From «Lihat bukti», Bab 1's Uji
 // Penguasaan leads to «Minta membaca lagi»: Eka (4 of 8, under the school's 60%) is listed first and ticked, the others
-// not; the teacher keeps two lessons and sends it. Eka finds «Diminta guru Anda» on her home, opens the first lesson
+// not; the teacher keeps two lessons and sends it. Eka finds «Diminta gurumu» (K1-r5, stage SD) on her home, opens the first lesson
 // from it, which starts at its first page although she had read it, reads to its last page, and it reads «sudah dibaca
 // lagi»; the teacher's page counts one of two read.
 await step("S22b", "the teacher asks the learner under the target to read two lessons again from «Lihat bukti»; she finds the request on her home, reads the first lesson again from its first page to its last, and the teacher sees it counted (D-085 M3, J5.12)", async (rec) => {
@@ -2630,7 +2634,7 @@ await step("S22b", "the teacher asks the learner under the target to read two le
     await s.waitForURL((u) => u.pathname !== "/masuk", { timeout: SLOW });
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
-    const tautan = s.locator(`#pin-diminta a[href*="?ulang=${permintaan}"]`);
+    const tautan = s.locator(`[data-beranda-diminta] a[href*="?ulang=${permintaan}"]`);
     const ada = await tautan.count();
     rec.shots.push(await shot(s, "m3-ulang-beranda"));
     notes.push(`her home asks her to read ${ada} lesson(s) again`);
@@ -2652,10 +2656,14 @@ await step("S22b", "the teacher asks the learner under the target to read two le
       dibaca = sql(`select count(*) from public.lesson_review_items where request_id = '${permintaan}' and read_at is not null`).trim();
     }
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
-    const tandaBeranda = await s.locator(`#pin-diminta li[data-dibaca="ya"]`).count();
+    const tandaBeranda = await s.locator(`[data-beranda-diminta] li[data-dibaca="ya"]`).count();
     rec.shots.push(await shot(s, "m3-ulang-dibaca"));
     notes.push(`the lesson opened at "${awal}" and was read to "${akhir}"; marked read again: ${dibaca}; her home shows ${tandaBeranda} read`);
-    if (!/^Halaman 1\//.test(awal) || dibaca !== "1" || tandaBeranda !== 1) rec.verdict = "FAIL";
+    // H1-r1 (L-51): the one position line: opens on the first page and ends on the last page of the same lesson
+    const mAwal = /^Pelajaran \d+ dari \d+, halaman 1 dari (\d+)$/.exec(awal);
+    const mAkhir = /^Pelajaran \d+ dari \d+, halaman (\d+) dari (\d+)$/.exec(akhir);
+    const awalDanAkhirBenar = !!mAwal && !!mAkhir && mAkhir[1] === mAkhir[2] && mAkhir[2] === mAwal[1] && Number(mAwal[1]) > 1;
+    if (!awalDanAkhirBenar || dibaca !== "1" || tandaBeranda !== 1) rec.verdict = "FAIL";
   } finally {
     await sc.close();
   }
@@ -2699,9 +2707,10 @@ await step("S23", "the head of department reads Kelas 1A's figures beside the cl
   const pahamTeks = persen(HARAP.paham);
   // W9: the net gain reads as «Lihat bukti» reads it (S22), not as a percentage
   const naikTeks = `${HARAP.naik > 0 ? "+" : ""}${Math.round(HARAP.naik * 100)} poin`;
-  // HOD-J05: «Peserta» is read against the class: its size now, in the same panel
+  // HOD-J05, RESTATED (S2b, Bob's ruling, Sharon's S2B-J6): old: «Peserta» is read against the class, its size now, in the same panel. New: the panel shows NO size: next to a withheld result a roster size
+  // lets a leader infer the cause (3 against a minimum of 5 is «too few»), the cause the owner's rule bans; the roster stays where it is an administrative fact (Pendataan, the class administration)
   const ukuran = isi.match(/Murid di kelas ini sekarang · (\d+)/);
-  if (!/Ada angka/.test(tanda) || !isi.includes(pahamTeks) || !isi.includes(naikTeks) || Number(ukuran?.[1]) !== MURID.length) rec.verdict = "FAIL";
+  if (!/Ada angka/.test(tanda) || !isi.includes(pahamTeks) || !isi.includes(naikTeks) || ukuran !== null) rec.verdict = "FAIL";
   // HOD-J09: the class's report from its panel; it prints without its controls, and «Kembali» returns to /pimpinan
   let laporan = "";
   try {
@@ -2774,7 +2783,7 @@ await step("S23", "the head of department reads Kelas 1A's figures beside the cl
   rekam = `${rekam}; HOD-02 outside the department: ${JSON.stringify(luar)}`;
   await hc.close();
   return `«Yang didukung bukti» says: "${bagianC.slice(0, 160)}"${kosongC ? " (NO FIGURES, while Kelas 1A has them: W10)" : ""}; the department's roster lists ${tercantum} of ${MURID.length} students; below the department: "${bawahDept.slice(0, 160)}"${tersembunyi ? " (HIDDEN LEVEL SHOWN: W11)" : ""}; ` +
-    `${laporan} (HOD-J09); ${rekam}; Kelas 1A: "${tanda}", size shown ${ukuran?.[1] ?? "no"} (expected ${MURID.length}: HOD-J05); expected comprehension ${pahamTeks} and net gain ${naikTeks}, as on «Lihat bukti»; comprehension shown ${isi.includes(pahamTeks)}, ` +
+    `${laporan} (HOD-J09); ${rekam}; Kelas 1A: "${tanda}", size shown ${ukuran?.[1] ?? "no"} (expected none: HOD-J05 restated, S2b); expected comprehension ${pahamTeks} and net gain ${naikTeks}, as on «Lihat bukti»; comprehension shown ${isi.includes(pahamTeks)}, ` +
     `net gain shown ${isi.includes(naikTeks)}; the class's figures say: "${isi.slice(0, 500)}"`;
 });
 
@@ -3924,7 +3933,9 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
     rec.shots.push(await shot(s, "ar7-hasil-berjalan"));
     notes.push(`learner: banner «${banner}», result «${ke}»`);
     const n = ar7.keBerlaku;   // the result in force is her n-th; the open one is the (n+1)-th
-    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}`) rec.verdict = "FAIL";
+    // S3b (block 02). Old: ke === `Kesempatan ke-${n}`. New: the whole approved primary-school sentence (hasil.tepat_dari.catatan),
+    // still exact. Why: the tally puts data-percobaan-ke on the line that carries both sentences; the attempt it names is unchanged.
+    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}. Ini jumlah semuanya, bukan hasil tiap soal.`) rec.verdict = "FAIL";
   } finally { await sc.close(); }
   const tc = await ctx(); const t = await tc.newPage();
   try {
@@ -3966,7 +3977,9 @@ await step("S21m", "AR-C row 7 · a sitting ended by the teacher: the teacher en
     const kalimat = norm(await s.locator("[data-diakhiri-guru]").first().innerText().catch(() => ""));
     rec.shots.push(await shot(s, "ar7-hasil-diakhiri"));
     notes.push(`learner: «${kalimat}»`);
-    if (!/diakhiri oleh guru Anda pada .+(WIB|WITA|WIT)\./.test(kalimat)) rec.verdict = "FAIL";
+    // K1-r5: this learner's school is «SD Zayd Pintar Selalu» (an SD word) and her Tingkat «Kelas 1» (built on the Struktur screen, S7) reads grade 1,
+    // so the stage is SD and she is told «gurumu»; the exact form, not an alternation, so a K1 regression to «guru Anda» turns this red (K1-J01)
+    if (!/diakhiri oleh gurumu pada .+(WIB|WITA|WIT)\./.test(kalimat)) rec.verdict = "FAIL";
   } finally { await sc.close(); }
   return notes.join("; ");
 });
@@ -4319,7 +4332,7 @@ await step("S26d", "two chapters: Gita, part-way through Bab 1, finds her home c
   if (!/Layak dikerjakan lebih dulu/.test(layakTeks) || !/Bab 2/.test(layakTeks) || layakKe < 1) rec.verdict = "FAIL";
   await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
   await tutupTur(t);
-  const row = t.locator("a.pin-row").filter({ hasText: "Bab 2" }).first();
+  const row = t.locator("a.pin-baris-tautan").filter({ hasText: "Bab 2" }).first();
   if (!(await row.count())) { rec.verdict = "FAIL"; await tc.close(); notes.push(`Siapkan does not offer Bab 2: ${(await bodyText(t)).slice(0, 200)}`); return notes.join("; "); }
   const asal = norm(await row.locator(".pin-asal").first().innerText().catch(() => ""));
   if (asal !== "Materi sekolah") rec.verdict = "FAIL";
@@ -4666,7 +4679,7 @@ await step("S26f", "a correction by the screens: from a published course's page 
     await magicSignIn(t, people.guru2.email);
     await t.goto(`${APP}/mengajar/${kelas}/siapkan`, { waitUntil: "networkidle" });
     await tutupTur(t);
-    const baris = t.locator("a.pin-row").filter({ hasText: "Pecahan untuk Kelas 4" });
+    const baris = t.locator("a.pin-baris-tautan").filter({ hasText: "Pecahan untuk Kelas 4" });
     const n = await baris.count();
     const href = n ? await baris.first().getAttribute("href") : "";
     rec.shots.push(await shot(t, "m10-siapkan"));
@@ -4803,7 +4816,7 @@ await step("S27h", "a head of department assigns and runs an Uji Cepat within th
     // S26d2), and Kelas 1A's own Uji Cepat from S26e is still running, so the head first gives Bab 1 to Eka's Kelas
     await h.goto(`${APP}/mengajar/${satuB}/siapkan`, { waitUntil: "networkidle" });
     await tutupTur(h);
-    const barisBab1 = h.locator("a.pin-row").filter({ hasText: "Matematika Kelas 5" }).filter({ hasText: "Bab 1:" }).first();
+    const barisBab1 = h.locator("a.pin-baris-tautan").filter({ hasText: "Matematika Kelas 5" }).filter({ hasText: "Bab 1:" }).first();
     if (!(await barisBab1.count())) { rec.verdict = "FAIL"; notes.push(`Siapkan does not offer Bab 1: ${(await bodyText(h)).slice(0, 200)}`); return notes.join("; "); }
     await barisBab1.click();
     const sediakan = h.locator('form:has(input[name="terbitan"]) button[type="submit"]').first();
@@ -5289,6 +5302,18 @@ await step("L3A", "L3 scenario A (design §3; D-132 C3, C4): Admin platform who 
 // that fails, so a run can show once that this harness turns the job red.
 if (["journey", "both"].includes(process.env.AUDIT_PLANT)) {
   await step("PLANT", "planted failure: proves the harness goes red", async (rec) => { rec.verdict = "FAIL"; return "AUDIT_PLANT=journey"; });
+}
+
+// D1 (the design foundation), THE LAST STEPS: the browser layer of the design guarantees (audit/blok.mjs), on a static page it writes and serves on its own
+// port (4399): no world, no sign-in, no product route. One step for the measurements at 320 / 390 / 768 / 1280 and one for the plants mode (each browser
+// guarantee has a deliberate defect that must turn its own check red), run once here, in the final pass. No workflow change: this script spawns it.
+for (const [id, title, extra] of [["D1B", "D1 browser layer: wrapping, 44 px targets, whole focus ring, anchors below the sticky header, forced colours and print", []], ["D1P", "D1 browser layer, plants mode: each of the seven defects turns its own check red", ["--plants"]]]) {
+  await step(id, title, async (rec) => {
+    const r = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), "blok.mjs"), `--app=${process.env.APP_DIR}`, `--out=${join(OUT, "blok", id)}`, ...extra], { encoding: "utf8", env: { ...process.env, OUT_DIR: OUT } });
+    const ket = (r.stdout ?? "").split("\n").filter(Boolean);
+    if (r.status !== 0) { rec.verdict = "FAIL"; return `${ket.filter((l) => /^(FAIL|PLANT_MISSED)|plants:/.test(l)).slice(0, 6).join(" | ")} ${(r.stderr ?? "").split("\n").filter(Boolean).slice(-2).join(" ")}`.slice(0, 1500); }
+    return ket.slice(-1)[0];
+  });
 }
 
 await browser.close();

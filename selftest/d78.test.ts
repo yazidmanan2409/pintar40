@@ -143,9 +143,11 @@ export const d78Tests: SelfTest[] = [
         c.expect(id.includes("Membaca Tabel Data Membaca, membandingkan dan menjumlahkan data dalam tabel."), `a short title stands without its statement: «${id.slice(0, 400)}»`);
         c.expect(!/\branah\b/.test(id) && id.includes("tujuan pembelajaran"), `the school counts «ranah» where its rows are learning objectives: «${id.slice(0, 400)}»`);
         // restated to Daisy's A5 (owner, 9 Nov): the row's own reason, never «this or that»
-        c.expect(id.includes("1 tujuan pembelajaran lain belum ditampilkan karena di salah satu kelas") && !id.includes("kurang dari 10 murid, atau")
-          && id.includes("1 tujuan pembelajaran lain belum ditampilkan karena ada murid yang pindah kelas lalu mengerjakannya lagi"),
-          "a withheld row's sentence omits its class-cell reason, or still offers two reasons");
+        // RESTATED, S2b (Pete's spec row 3, Daisy's section C): old, one line per cause («… karena di salah satu kelas …», «… ada murid yang pindah kelas …»); new, ONE neutral block
+        // sentence, once, whatever the cause, and no cause named
+        const BLOK = "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.";
+        c.expect(id.split(BLOK).length === 2 && !/di salah satu kelas|pindah kelas|kurang dari 10 murid/.test(id),
+          "the withheld objectives are not covered by the one block sentence (once), or a cause is still named");
         c.expect(!/\bdomains?\b/.test(en) && en.includes("learning objective"), `the English page counts «domains»: «${en.slice(0, 300)}»`);
       }
       // every row withheld (one small class in each): the section says so, never stands empty
@@ -157,11 +159,10 @@ export const d78Tests: SelfTest[] = [
         "const K = m.default?.default ?? m.default;" +
         "process.stdout.write(renderToStaticMarkup(h(K, { entries: [JSON.parse(process.env.E)], locale: 'id' })));",
         { E: JSON.stringify(semua) });
-      c.expect(r2.ok && teks(r2.out).includes("Sudah ada hasil untuk 4 tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan")
-        // the walk (9 Nov): with none shown, the reasons are «of them», never «other» objectives
-        && teks(r2.out).includes("2 di antaranya masing-masing dikerjakan kurang dari 10 murid.")
-        && teks(r2.out).includes("1 di antaranya dikerjakan lagi oleh murid yang pindah kelas")
-        && teks(r2.out).includes("1 di antaranya di salah satu kelas dikerjakan terlalu sedikit murid") && !teks(r2.out).includes("tujuan pembelajaran lain"),
+      // RESTATED, S2b (Daisy's section C): old, a count («untuk 4 tujuan…») and one «di antaranya» line per cause; new, the count-free line and the one block sentence, no cause
+      c.expect(r2.ok && teks(r2.out).includes("Sudah ada hasil untuk tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.")
+        && teks(r2.out).split("Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.").length === 2
+        && !/di antaranya|tujuan pembelajaran lain|pindah kelas|di salah satu kelas/.test(teks(r2.out)),
         `with every competency withheld, section A is empty or silent: «${teks(r2.out).slice(0, 300)}»`);
       const bukti = kode(baca(ctx.repoRoot, "src/app/mengajar/[kelas]/bukti/page.tsx"));
       c.expect(/pernyataan=\{b\.title && b\.title\.trim\(\) !== "" && b\.title\.trim\(\) !== b\.competency\.trim\(\) \? b\.competency : undefined\}/.test(bukti),
@@ -190,8 +191,9 @@ export const d78Tests: SelfTest[] = [
       c.expect(/const wajib = review\.filter\(\(r\) => r\.is_safety_critical\)\.length;/.test(hasil)
         && /wajib === 0 \? "tidak_ada" : "ok"/.test(hasil) && /review\.length === 0 \? null/.test(hasil) && /hasil\.safety\.tidak_ada/.test(hasil),
         "the chapter result can say «Semua soal penting sudah dijawab dengan tepat» over a check with no required question, or over unread items");
-      const pim = kode(baca(ctx.repoRoot, "src/app/pimpinan/page.tsx"));
-      c.expect(/const ada = bk\.filter\(\(e\) => e\.status === "ok" && e\.metric_id !== "class\.participants"\);/.test(pim) && /pimpinan\.kelas\.bukti_saja/.test(pim),
+      // RESTATED, S2b: the class cell is drawn by KelasBukti (old: inline in the page)
+      const pim = kode(baca(ctx.repoRoot, "src/components/pimpinan/KelasBukti.tsx"));
+      c.expect(/const ada = bk\.filter\(\(e\) => e\.status === "ok" && e\.metric_id !== "class\.participants"\);/.test(pim) && /laporan\.belum_dapat_disimpulkan/.test(pim), // RESTATED, S2b (Pete, row 4): old «pimpinan.kelas.bukti_saja» («Sudah ada yang mengerjakan; angkanya belum dapat ditampilkan»), new the phrase alone: a class with only its headcount is not «Ada angka» and says what zero sittings says
         "Pimpinan says «Ada angka» for a class whose only figure is its headcount");
       const css = baca(ctx.repoRoot, "src/app/experience.css");
       c.expect(/a\.pin-tautan \{ display: inline-flex; align-items: center; column-gap: var\(--space-1\); \}/.test(css), "a count-and-link loses its space («1murid»), or wraps its count onto a line of its own");
@@ -295,7 +297,7 @@ export const d78Tests: SelfTest[] = [
         'const k = await import("file://" + process.cwd() + "/src/components/bukti/KartuKetiadaan.tsx");' +
         "process.stdout.write(JSON.stringify([f.tunggal('1 students so far; 5 needed.', 'en'), f.tunggal('11 students; 1 learners (21 learners)', 'en'), f.tunggal('1 murid', 'id')," +
         " (k.kalimatJumlahOrang ?? k.default?.kalimatJumlahOrang)(1, 5, 'LEARNER', 'en')]));");
-      c.expect(r4.ok && r4.out === JSON.stringify(["1 student so far; 5 needed.", "11 students; 1 learner (21 learners)", "1 murid", "1 student so far; 5 needed."]),
+      c.expect(r4.ok && r4.out === JSON.stringify(["1 student so far; 5 needed.", "11 students; 1 learner (21 learners)", "1 murid", "Students so far: 1; needed: 5."]),
         `English still says «1 students», or a count other than one lost its plural: ${r4.out || r4.err}`);
       // D14: the learner's chapter result says, neutrally, that a recalculation exists, from their own sitting's yes/no
       const hasil = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/hasil/page.tsx"));
@@ -368,7 +370,9 @@ export const d78Tests: SelfTest[] = [
       // O-B3 (owner, 9 Nov): the per-question review and the reading map grade by the corrected key, and say so beside
       // themselves, with the sealed figure, and never that the sealed result or the certificate changed
       c.expect(/const kunciBerbeda = hitungan\.tersegel && \(benarKini !== hitungan\.benar \|\| review\.length !== hitungan\.total\);/.test(hasil)
-        && /<h2>\{s\("hasil\.review"\)\}<\/h2>\s*\{kunciBerbeda \? \(\s*<p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">/.test(hasil),
+        // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the banner follows <h2>{s("hasil.review")}</h2>; NEW: it follows the Bagian that carries that title (judul={s("hasil.review")}).
+        // WHY: the review section is drawn through Bagian (S3B-U06), which draws the h2. The assertion is unchanged: the banner is the review section's first child, beside the review.
+        && /<Bagian id="pin-hasil-tinjau" tingkat=\{2\} judul=\{s\("hasil\.review"\)\}>\s*\{kunciBerbeda \? \(\s*<p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">/.test(hasil),
         "the per-question review does not say, beside itself, that it uses the corrected key where it differs from the sealed count");
       const peta = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/peta/page.tsx"));
       // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)

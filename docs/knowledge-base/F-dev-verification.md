@@ -2,6 +2,8 @@
 
 **Owner: Second Eye** (journeys: the audit builder). This page is an index and a route through the tools. Where it and a named record differ, the record governs. **Nothing here authorises a merge, a staging promotion or any production change** (see G · Release).
 
+> **Before you start a unit, read the entry conditions in [B · Governance §2b](B-governance.md):** one full-suite result on the tree S2 freezes (the preflight's own line counts); a freshness check and a «unit-rN @ sha» pin on every assignment and verdict; no «[skip ci]» on a pull request's head commit; no mutual waiting, and a measure counts as delivered only when the builder confirms it. A step that skips one does not count.
+
 ## 1 · What governs how we build and prove
 
 | Record | Standing |
@@ -57,6 +59,20 @@
 9. **Before building a surface:** `npm run preflight:rpc -- --db-url=… --rpc=<name>` checks the actor → RPC → argument → governed source chain against `client_rpc_registry`.
 10. **Journeys:** the crawler is `audit/crawl.mjs` (with its siblings in `audit/`). CI runs it in `audit-journeys.yml`, dispatched with the candidate's full 40-character sha; never a branch name.
 11. **Remote:** push, then read ci and journeys on the exact sha from the API. Quote the `conclusion` and the time you read it.
+    - **OBSERVATION (outgoing Second Eye session, 7 Dec; AR-D, PR #53):** opening a PR starts `ci` by itself (`pull_request`), so do not also dispatch it; `audit-journeys.yml` is `workflow_dispatch` only, with the required input `ref` (the exact 40-character sha) and `plant` (`none` for acceptance). A run on an earlier sha does not count: when a fix changes the head, even a test-file-only one, the acceptance reads the runs on the new head (PR #53: `ee51e051` journeys were green, and the frozen head `bd91d359` was read from its own `ci` and journeys runs).
+    - **The `gh api` trap:** `gh api -f k=v` with no `-X GET` turns a list call into a POST (a 422 «base wasn't supplied» on a PR list). Use `gh api -X GET path -f k=v`. GraphQL and the `gh pr` family are refused in the cloud sessions; REST only.
+    - **A push to an `ar79/*` branch can be refused by the session's permission classifier** until the owner allows it. Say so, keep the commit local and unchanged, and ask; do not look for another route (7 Dec: the owner allowed `bd91d359`).
+
+## 2a · What changed since 7 Dec (TO VERIFY: Second Eye)
+
+- **`npm run preflight`** (`scripts/dev/preflight.sh`, PR #54) is the local mirror of CI. **Push only after it passes, quoting its last line with the head** (standard practice, owner 7 Dec). **Amended 16 Dec: see the next paragraph.**
+
+**Push rule (owner, 16 Dec):** see ACTIVE-GOVERNANCE §4, «Verification before push and before merge»; the rule takes effect for a unit once Second Eye and Sharon have confirmed coverage equivalence. Its database half also runs in CI.
+- **Acceptance walks carry guards:** a walk prints STALE when the remote head moves and exits 4 on VOID or STALE, so an out-of-date commit is never mistaken for acceptance.
+- **`audit-journeys.yml` audits the version given as input;** confirm `RELEASE_SHA` in its log before citing it.
+- **A job is re-run once, and only if it died before any test body ran;** diagnose a repeated failure first (J · Lessons 6, 18). The CI proof-reuse gate was repaired in #80 (14 Dec).
+- **The 1 Dec test-drive corrections above** have not been confirmed applied (see DEV-SETUP and GAPS).
+- **The pre-run check** (22 Dec, `scripts/dev/periksa-awal.mjs`, PR #155, merged): every runner that reads the database asks it before the first row. A broken test world is refused with exit 3, `PRE-RUN CHECK: VOID` and one line per fault with its remedy; no PASS or FAIL row is produced. **A VOID run is never evidence.** It reads only, repairs nothing and has no skip switch. It covers: database up and the right one, migrations as in the repository, nothing written since the reset, app port and stuck sessions, services and needed variables, readable answers, and one run at a time on a database. **Limits:** rows only deleted, sequences that advanced and role settings are not detected; a targeted run (`--only` or a pattern) prints what was written since the reset and goes on, and **is never acceptance evidence for a head**. **One follow-up is open, for S4:** `runDb` still loads the suites’ definitions when no database test was picked, so a targeted run of static tests with a database set can fail red; it cannot pass falsely.
 
 ## 3 · Known infrastructure faults and their handling (gap 5)
 
@@ -64,7 +80,8 @@ The live record is `docs/post-4.1/AUDIT-79-COMMON-CAUSES.md`; HANDOVER §5 carri
 
 | Fault | What it is | Handling |
 |---|---|---|
-| **CI-W54322** | In CI, the local stack can't bind host port 54322 («address already in use»). The stack's ports 54320–54329 lie in Linux's ephemeral range; `.github/actions/local-stack/action.yml` and `audit-journeys.yml` reserve them (`net.ipv4.ip_local_reserved_ports`). It has recurred since (26 and 30 Nov), cause **not established, still OPEN** | One re-run, only when the job died before any test body ran. A second failure is real. Never call it a flake without that evidence |
+| **CI-W54322** | In CI, the local stack can't bind host port 54322 («address already in use»). The stack's ports 54320–54329 lie in Linux's ephemeral range; `.github/actions/local-stack/action.yml` and `audit-journeys.yml` reserve them (`net.ipv4.ip_local_reserved_ports`). It has recurred (26 Nov, 30 Nov twice, 8 Dec, 10 Dec, 16 Dec: six occurrences read in full), always in a red-case database job, cause **not established, still OPEN**. **16 Dec 03:22Z:** ci run 49708654286 (PR #89, M1), job «red case · db · tour r1 fable05 bob12 bob03», «failed to bind host port 0.0.0.0:54322/tcp: address already in use», twice in the job's own retry, before any test body ran; handled by the one re-run. **Read-only findings** (`ar79/ci-reliability`, 16 Dec): about 3 port failures in 564 red-case database jobs; the diagnostics show no listener and no container, and the retry fails too; the hypothesis, **not shown**, is a connected socket on port 54322 that a listening-socket check cannot see, with the reservation set late and never read back. **CI-T2** (owner-approved; PR #91, merged `666a6336` on 16 Dec) adds **a diagnostic** (the port sockets are printed when a stack start fails) and **a preventive reservation** (ports 54320–54329 appended to the reserved range as the first step of the 11 jobs that start a stack, read back); it is **not a root-cause fix**, later passes do not close the fault, and it stays open until a diagnostic shows what holds the port. A per-test timing artifact, `selftest-timing`, is kept for 30 days as the baseline for rationalisation. **Check this table before classifying an infrastructure failure** (a truncated log line hid this occurrence at first) | One re-run, only when the job died before any test body ran. A second failure is real. Never call it a flake without that evidence |
+| **A registry refusing an image pull** | A job dies in setup before any test body («toomanyrequests», «authentication required»), seen 17 Dec when Docker Hub refused the Mailpit sink | A runner fault before a test body: one re-run is allowed. The durable fix was CI-T3 (#95): the sink is pulled from GHCR, pinned by the digest in `scripts/dev/images.lock`. The Supabase stack images still come from their own registry, so the class can recur |
 | **A recycled cloud container** | A local run is cut off mid-way | The run is void. Run it again; never count a run that didn't finish |
 | **A local machine fault mid-run** | Disk, Docker or the database lost | `preflight.sh` reports INFRA with the signal, and the run is VOID, not RED. Fix the machine (`siap.sh`) and rerun |
 
@@ -72,3 +89,4 @@ The live record is `docs/post-4.1/AUDIT-79-COMMON-CAUSES.md`; HANDOVER §5 carri
 
 - **No one-command local journey run.** `preflight.sh` covers lint through red cases, and the selftest includes the app-runner tests. The journeys follow the steps of `audit-journeys.yml` by hand: start the stack, build and start the app on :3999, then run `node crawl.mjs` in `audit/`.
 - **CI-W54322's root cause** is open (above).
+- **The selftest job's time limit** was 30 minutes and the suite had grown to within a few minutes of it: on 16 Dec main ci on the K1 merge was cancelled at the limit with every test still running (tests ran, so no re-run). The owner approved raising it to 45 (CI-T1, PR #90, merged as `901a6647`). Main ci on the M1 merge (run 49717493288) was cancelled at the old limit too. The measured runtimes and the proposals for per-test timing are in Second Eye's findings (`ar79/ci-reliability`).

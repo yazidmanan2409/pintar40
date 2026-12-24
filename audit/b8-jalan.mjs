@@ -783,6 +783,41 @@ await step("J2.12", "the PIN recovery ladder (an hour, four hours, suspended) by
   await a.context.close(); await tetap.context.close();
 });
 
+// «Mulai» (MULAI-REFUSAL-UNIT-SPEC): one refused press WITH JavaScript, as a learner's browser makes it. A fresh Uji Cepat
+// to the learning-cycle class; its start screen drawn; the only attempt used elsewhere through the product; then pressed.
+await step("MULAI-J1", "a «Mulai» the database refuses, pressed with JavaScript, says why on the screen it came from, never an error page", async (rec) => {
+  const sebagaiOrang = (email, perintah) => sqlSkrip(`begin;
+select set_config('request.jwt.claims', json_build_object('sub', u.id, 'role', 'authenticated', 'session_id', md5('jalan-sesi:' || u.id::text)::uuid)::text, true) is not null from auth.users u where u.email = ${lit(email)};
+set local role authenticated;
+${perintah}
+commit;`);
+  const [kelas, modul] = sql(`select la.node_id || ',' || d.module_id from public.learning_assignments la
+    join public.assessment_assignments aa on aa.learning_assignment_id = la.id join public.assessment_definitions d on d.id = aa.assessment_definition_id
+    join public.institutions i on i.id = la.institution_id where i.slug like 'synth-siklus-%' and d.mode = 'PRE_TEST' and la.status = 'ACTIVE' order by la.id limit 1`).split(",");
+  if (!harus(rec, /^[0-9a-f-]{36}$/.test(kelas ?? "") && /^[0-9a-f-]{36}$/.test(modul ?? ""), "the learning-cycle class and its chapter are there")) return;
+  const q = /\([0-9a-f-]{36},([0-9a-f-]{36})\)/.exec(sebagaiOrang(GURU_SIKLUS.email, `select public.launch_quick_assessment(${lit(kelas)}::uuid, ${lit(modul)}::uuid, 3, 15)::text;`).join(" "))?.[1] ?? "";
+  if (!harus(rec, q !== "", "the teacher opens an Uji Cepat to the class")) return;
+  const s = await masuk(browser, MURID);
+  await s.page.goto(`${APP}/belajar/asesmen/${q}`, { waitUntil: "networkidle" });
+  const mulai = s.page.getByRole("button", { name: /^Mulai / });
+  if (!harus(rec, (await mulai.count()) === 1, "its start screen offers «Mulai»")) { await s.context.close(); return; }
+  // one answer (a sitting with none cannot be handed in), then handed in
+  sebagaiOrang(MURID.email, `do $j$ declare v uuid; r record; begin v := public.start_learning_session(${lit(q)});
+  for r in select id from public.presented_items where session_id = v order by position limit 1 loop
+    begin perform public.record_answer(r.id, 1, '{"posisi": 1}'::jsonb); exception when others then perform public.record_answer(r.id, 1, '{"posisi": [1]}'::jsonb); end;
+  end loop;
+  perform public.finish_my_session(v, null); end $j$;`);
+  await mulai.click();
+  const judul = s.page.locator(".pin-refusal h1");
+  await judul.waitFor({ state: "visible", timeout: SLOW }).catch(() => {});
+  const kata = (await judul.innerText().catch(() => "")).trim();
+  harus(rec, kata === "Kesempatan untuk asesmen ini sudah terpakai semua.", `the screen says why («${kata || (await s.page.locator("main").innerText().catch(() => "")).slice(0, 120)}»)`);
+  harus(rec, jalan(s.page) === `/belajar/asesmen/${q}` && new URL(s.page.url()).searchParams.get("mulai") === "ditolak", `it stays on the screen it came from (${jalan(s.page)})`);
+  harus(rec, (await s.page.getByRole("button", { name: /^Mulai / }).count()) === 0, "and «Mulai» is not drawn again");
+  await shot(s.page, rec, "mulai-ditolak");
+  await s.context.close();
+});
+
 await browser.close();
 writeFileSync(join(OUT, "b8-jalan.json"), JSON.stringify(langkah, null, 2));
 console.log(`\n${langkah.filter((l) => l.verdict === "PASS").length}/${langkah.length} PASS`);

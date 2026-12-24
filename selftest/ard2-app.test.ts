@@ -188,7 +188,8 @@ process.stdout.write(renderToStaticMarkup(h(K, { ...p, entries: [JSON.parse(proc
         if (!teks(baris).includes("Pecahan campuran") || !teks(baris).includes("Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung."))
           return `the mixed topic does not read Daisy's sentence: «${t.slice(0, 400)}»`;
         if (/6 murid; perlu 5|—/.test(teks(baris))) return `the mixed topic reads as too few learners or a dash: «${teks(baris)}»`;
-        if (!t.includes("Belum cukup data: 4 murid; perlu 5.")) return "the below-minimum topic lost its sentence";
+        // RESTATED, S2b (Daisy's S2B-KATA-TABEL.md B, Pete's spec row 3): old «Belum cukup data: 4 murid; perlu 5.», new «Belum dapat disimpulkan. Sekarang 4 murid; perlu 5.» (laporan.bab.belum, the educator's own class report keeps its count)
+        if (!t.includes("Belum dapat disimpulkan. Sekarang 4 murid; perlu 5.")) return "the below-minimum topic lost its sentence";
         if (!t.includes("80%")) return "the normal topic lost its figure";
         // the lead: one topic has a figure; two are withheld (one for each reason): «2 topik lainnya …»
         if (!t.includes("2 topik lainnya belum dapat ditampilkan, jadi belum diketahui apakah sudah mencapai target.")) return `the lead's tail is not true: «${t.slice(0, 400)}»`;
@@ -201,11 +202,11 @@ process.stdout.write(renderToStaticMarkup(h(K, { ...p, entries: [JSON.parse(proc
       else {
         try {
           const p = render(ctx.repoRoot, skrip(`"${t.path}"`), { E: j(kelas) });
-          c.expect(p.ok && cek(p.out) !== null && teks(p.out).includes("Belum cukup data: 6 murid; perlu 5."),
+          c.expect(p.ok && cek(p.out) !== null && teks(p.out).includes("Belum dapat disimpulkan. Sekarang 6 murid; perlu 5."),
             `the unchanged row (a mixed topic as «6 murid; perlu 5») passes the check: ${p.ok ? teks(p.out).slice(0, 200) : p.err}`);
         } finally { t.buang(); }
       }
-      return c.verdict("the teacher's report draws a mixed topic as «Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.», keeps «Belum cukup data: 4 murid; perlu 5.» and the figure, and its tail counts both withheld topics; the unchanged row («6 murid; perlu 5») is caught");
+      return c.verdict("the teacher's report draws a mixed topic as «Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.», keeps «Belum dapat disimpulkan. Sekarang 4 murid; perlu 5.» and the figure, and its tail counts both withheld topics; the unchanged row («6 murid; perlu 5») is caught");
     },
   },
   {
@@ -221,9 +222,11 @@ process.stdout.write(renderToStaticMarkup(h(K, { ...p, entries: [JSON.parse(proc
 process.stdout.write(JSON.stringify(JSON.parse(process.env.E).map((entry) => renderToStaticMarkup(h(K, { entry, locale: 'id', persona: 'staff' })))));`, { E: j([sekolah, kelas]) });
       if (c.expect(r.ok, `NilaiLaporan could not be rendered: ${r.err}`)) {
         for (const [nama, html] of [["the school envelope", JSON.parse(r.out)[0]], ["the class envelope", JSON.parse(r.out)[1]]] as const) {
-          const campuran = (html.match(/<li data-banyak-tes="">[\s\S]*?<\/li>/) ?? [""])[0];
+          // RESTATED, S2b: the row now also carries data-baris-tujuan (Z-UX's hook); old pattern «<li data-banyak-tes="">», new «<li data-banyak-tes=""[^>]*>»
+          const campuran = (html.match(/<li data-banyak-tes=""[^>]*>[\s\S]*?<\/li>/) ?? [""])[0];
           c.expect(teks(campuran) === "Pecahan campuran Lebih dari satu tes", `${nama}: the mixed row reads «${teks(campuran)}», not «Lebih dari satu tes»`);
-          c.expect(/Desimal <\/span>|Desimal\s*—/.test(teks(html)) || teks(html).includes("Desimal — 4"), `${nama}: the below-minimum row lost its dash: «${teks(html)}»`);
+          // RESTATED, S2b (Pete's spec row 2): a leader (persona staff, as rendered here) reads a below-minimum row as its name and the one phrase, never a dash with its learners. Old: «Desimal — 4» (a dash and the count)
+          c.expect(teks(html).includes("Desimal. Belum dapat disimpulkan.") && !/Desimal\s*—/.test(teks(html)), `${nama}: the below-minimum row is not the name and the one phrase: «${teks(html)}»`);
           c.expect(/Pecahan senilai (70|80)%/.test(teks(html)), `${nama}: the normal row lost its figure`);
         }
       }
@@ -243,22 +246,46 @@ process.stdout.write(JSON.stringify(["id", "en"].map((locale) => renderToStaticM
       const cek = (out: string): string | null => {
         const [id, en] = (JSON.parse(out) as string[]).map(teks);
         if (!id.includes("1 tujuan pembelajaran lain belum ditampilkan karena diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.")) return `the mixed objective is not counted under its own reason: «${id.slice(0, 500)}»`;
-        if (!/1 tujuan pembelajaran lain belum ditampilkan karena baru dikerjakan kurang dari 10 murid|1 tujuan pembelajaran lain .*kurang dari 10 murid/.test(id)) return `the below-minimum objective lost its reason: «${id.slice(0, 500)}»`;
-        if (/2 tujuan pembelajaran lain .*kurang dari/.test(id)) return "the mixed objective is counted as too few learners";
+        // RESTATED, S2b (Pete's spec row 3, Daisy's section C): old «1 tujuan pembelajaran lain … kurang dari 10 murid» (the small objective's own cause line) and the
+        // check that the mixed objective is not counted under it; new: the leader reads the ONE block sentence, once, naming no cause; the more-than-one-test line keeps its own
+        const BLOK = "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.";
+        if (id.split(BLOK).length !== 2) return `the below-minimum objective is not covered by the one block sentence (once): «${id.slice(0, 500)}»`;
+        if (/kurang dari 10 murid|di salah satu kelas|pindah kelas/.test(id)) return "the school summary still names a cause for a withheld objective";
         if (!en.includes("1 more learning objective is not shown because it was tested with more than one test")) return "the English count lacks its reason";
         if (id.includes("Pecahan campuran")) return "the mixed objective is drawn as a row";
         return null;
       };
       const r = render(ctx.repoRoot, skrip(SINI("src/components/laporan/KomposisiSekolah.tsx")), { E: j(komp) });
       if (c.expect(r.ok, `the school composition could not be rendered: ${r.err}`)) c.expect(cek(r.out) === null, `${cek(r.out)}`);
+      // RESTATED, S2b: the plants moved with the code. Old plant 2 removed «definitions» from the array of causes (that array is gone: the causes collapse to one sentence);
+      // new plant 2 drops the mixed objective's own count. Old plant 1 (the mixed objective counted under «too few») is no longer visible on this data, because the block
+      // sentence carries no count: it is caught by the second case below (only a mixed objective withheld: the block sentence must NOT appear)
       const t = tanaman(ctx.repoRoot, "src/components/laporan/KomposisiSekolah.tsx", [
-        [' && d.withheld !== "definitions" : d.withheld === alasan', " : d.withheld === alasan"], ['(["learners", "class", "moved", "definitions"] as const)', '(["learners", "class", "moved"] as const)']]);
+        ['const nUji = tertahanKarena("definitions");', "const nUji = 0;"]]);
       if (typeof t === "string") c.expect(false, t);
       else {
         try {
           const p = render(ctx.repoRoot, skrip(`"${t.path}"`), { E: j(komp) });
-          c.expect(p.ok && cek(p.out) !== null, `the unchanged count (a mixed objective under «too few») passes the check: ${p.ok ? "" : p.err}`);
+          c.expect(p.ok && cek(p.out) !== null, `the unchanged count (a mixed objective not counted under its own reason) passes the check: ${p.ok ? "" : p.err}`);
         } finally { t.buang(); }
+      }
+      // S2b: a school whose only withheld objective is a mixed one (more than one test) raises no block sentence: that sentence is for a person or group cause
+      const murni = { ...komp, value: [komp.value[0], komp.value[1]] };
+      const BLOK2 = "Angka tidak ditampilkan di sini agar hasil bagian yang lebih kecil tidak dapat dihitung darinya.";
+      const cekMurni = (out: string): string | null => { const [id] = (JSON.parse(out) as string[]).map(teks);
+        if (id.includes(BLOK2)) return "a mixed objective alone raised the person-or-group block sentence";
+        if (!id.includes("1 tujuan pembelajaran lain belum ditampilkan karena diuji dengan lebih dari satu tes")) return "a mixed objective alone lost its own line";
+        return null; };
+      const rm = render(ctx.repoRoot, skrip(SINI("src/components/laporan/KomposisiSekolah.tsx")), { E: j(murni) });
+      c.expect(rm.ok && cekMurni(rm.out) === null, `${rm.ok ? cekMurni(rm.out) : rm.err}`);
+      const t2 = tanaman(ctx.repoRoot, "src/components/laporan/KomposisiSekolah.tsx", [
+        [' && d.withheld !== "definitions" : d.withheld === alasan', " : d.withheld === alasan"]]);
+      if (typeof t2 === "string") c.expect(false, t2);
+      else {
+        try {
+          const pm = render(ctx.repoRoot, skrip(`"${t2.path}"`), { E: j(murni) });
+          c.expect(pm.ok && cekMurni(pm.out) !== null, `the plant (a mixed objective counted under the person cause) passes the check: ${pm.ok ? "" : pm.err}`);
+        } finally { t2.buang(); }
       }
       return c.verdict("the school composition counts a mixed objective under its own reason («… diuji dengan lebih dari satu tes …», in both languages), the small one under «kurang dari 10 murid», and draws neither as a row; the unchanged count is caught");
     },

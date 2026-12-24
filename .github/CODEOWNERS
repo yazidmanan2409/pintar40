@@ -1,0 +1,6 @@
+# Every file in this repository, this one and the workflows included, reaches main only with the owner's own approval.
+# It is ONE line on purpose. The last line that fits a file decides, so a second line could only take files away from it.
+# GitHub reads this file from the branch a pull request goes into: whoever changes it here is judged by main's version.
+# Before anything about this account changes, change this file.
+# What makes it count is GitHub's rule on main («Require review from Code Owners»). PROD-GUARD-02 checks the line below.
+* @yazidmanan2409

@@ -1,5 +1,6 @@
 import type { HleEvent } from "@/lib/hle";
 import { istilah } from "@/lib/istilah-menunggu";
+import { adaCelah, isi } from "@/lib/isi";
 import { KODE_PERAN, type KodePeran } from "@/lib/peran-kontrak";
 import { KODE_TERBITAN_DB, kunciKodeTerbitan, type KodeTerbitan } from "@/lib/terbitan-kontrak";
 import {
@@ -41,12 +42,15 @@ export const KODE_GALAT = [
  * - RELEASE_MOVE_STARTED: a learner has already started the assignment, so a
  *   correction is a new assignment (INV-24);
  * - RELEASE_MOVE_NO_CYCLE_DEFINITION: the target release has no pre-test and
- *   post-test for the cycle to move with.
+ *   post-test for the cycle to move with;
+ * - RELEASE_MOVE_TARGET_UNAVAILABLE (E4a): the target can no longer be chosen for this class: not in the line, not owned or
+ *   distributed, or not published. ONE code for the three on purpose (no per-cause code: nothing to enumerate); its sqlstate is
+ *   the refusal's own (the two older ones keep theirs), so it is read by its DETAIL alone.
  * PR060's other refusal (SESSION_RELEASE_MISMATCH) and PR061's
  * (QUICK_RULES_FIXED) are not a reader's to act on: they stay ACTION_FAILED,
  * with a reference, whatever their message says.
  */
-export const KODE_PINDAH = ["RELEASE_MOVE_STARTED", "RELEASE_MOVE_NO_CYCLE_DEFINITION"] as const;
+export const KODE_PINDAH = ["RELEASE_MOVE_STARTED", "RELEASE_MOVE_NO_CYCLE_DEFINITION", "RELEASE_MOVE_TARGET_UNAVAILABLE"] as const;
 
 /**
  * D-085 M9: THE FOUR REFUSALS OF A CLASS MOVE, from Konfigurasi's «Pindah
@@ -113,6 +117,8 @@ export const KODE_ANTAR_SEKOLAH = [
   "TRANSFER_ALREADY_ENROLLED",
   // Z V5 (R-24, 20270123150000): an authorised transfer whose sending-school enrolment has closed since
   "TRANSFER_SOURCE_CLOSED",
+  // E5 (L-38): the same refusal told to the RECEIVING school, with none of the sender's facts (its words: galat.transfer_tak_dapat_dijalankan)
+  "TRANSFER_TAK_DAPAT_DIJALANKAN",
 ] as const;
 export const KODE_ANTAR_SEKOLAH_DARI_DB: Record<string, (typeof KODE_ANTAR_SEKOLAH)[number]> = {
   DESTINATION_INVALID: "TRANSFER_DESTINATION_INVALID",
@@ -128,6 +134,7 @@ export const KODE_ANTAR_SEKOLAH_DARI_DB: Record<string, (typeof KODE_ANTAR_SEKOL
   PLACE_INVALID: "TRANSFER_PLACE_INVALID",
   TRANSFER_ALREADY_ENROLLED: "TRANSFER_ALREADY_ENROLLED",
   TRANSFER_SOURCE_CLOSED: "TRANSFER_SOURCE_CLOSED",
+  TRANSFER_NOT_EXECUTABLE: "TRANSFER_TAK_DAPAT_DIJALANKAN",
 };
 
 /** BOB-44: enrolling a person for professional learning, refused by PR090 with the code in DETAIL. */
@@ -202,6 +209,9 @@ export const KODE_KONTEN = [
   // Daisy F8 (8 Nov; UX-01): «Tandai lolos pemeriksaan» runs the content check first, and an ERROR it finds holds the
   // step: an ERROR is repaired, never acknowledged away (acknowledge_finding)
   "CONTENT_CHECK_ERRORS",
+  // E2a: the database holds the check at the mark, the approval, the seal and the publication (20270131120000)
+  "CONTENT_CHECK_NOT_RUN", "CONTENT_MARK_STALE",
+  "CONTENT_APPROVE_CHECK_ERRORS", "CONTENT_SEAL_CHECK_ERRORS", "CONTENT_PUBLISH_CHECK_ERRORS",
   // F1-R1b (§3 point 5): a question whose key was corrected moves on once each option has its rationale again
   "CONTENT_RATIONALE_OWED",
 ] as const;
@@ -359,6 +369,8 @@ export function kodeGalat(e: GalatDb): KodeGalat {
   if (state === "PR020" && e?.details === "STRUCTURE_PLACE_INACTIVE") return "ACTION_PLACE_INACTIVE";
   // DAISY-31: a release move's two refusals by their DETAIL; every other PR060
   // and PR061 is ACTION_FAILED before any message pattern can reword it
+  // E4a: the target's three refusals (not in the line, not owned or distributed, not published) carry ONE detail code, whatever their sqlstate
+  if (e?.details === "RELEASE_MOVE_TARGET_UNAVAILABLE") return "RELEASE_MOVE_TARGET_UNAVAILABLE";
   if (state === "PR060" && (KODE_PINDAH as readonly string[]).includes(e?.details ?? "")) return e!.details as KodePindah;
   if (state === "PR060" || state === "PR061") return "ACTION_FAILED";
   // D-088(b): no school pass mark for the lesson
@@ -405,6 +417,13 @@ export function kodeGalat(e: GalatDb): KodeGalat {
 const POLA_KONTEN: ReadonlyArray<readonly [RegExp, KodeKonten]> = [
   [/^content rows are created at INGESTED/, "CONTENT_CREATED_NOT_INGESTED"],
   [/^illegal content transition /, "CONTENT_TRANSITION_INVALID"],
+  // E2a (content_check_assert, 20270131120000): the database's own check at each step
+  [/^the content check has not been run on the package as it is now/, "CONTENT_CHECK_NOT_RUN"],
+  [/^the package changed after its content check/, "CONTENT_MARK_STALE"],
+  [/^the content check found errors that must be fixed/, "CONTENT_CHECK_ERRORS"],
+  [/^the content check, run again at approval, found errors/, "CONTENT_APPROVE_CHECK_ERRORS"],
+  [/^the content check, run again when the release is sealed, found errors/, "CONTENT_SEAL_CHECK_ERRORS"],
+  [/^the content check, run again before publishing, found errors/, "CONTENT_PUBLISH_CHECK_ERRORS"],
   [/^approving content requires CAN_REVIEW/, "CONTENT_REVIEW_NOT_ALLOWED"],
   [/^APPROVED requires a reviewer/, "CONTENT_REVIEWER_REQUIRED"],
   [/^APPROVED requires a known author/, "CONTENT_AUTHOR_UNKNOWN"],
@@ -475,7 +494,49 @@ export function asalHasil(v: unknown): string | null {
   return typeof v === "string" && ASAL_HASIL.test(v) ? v : null;
 }
 
-export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSearchParams {
+/**
+ * S1 (Sharon 08:52Z, the owner's request): THE ONE LOG OF A FAILURE NOBODY NAMED. It writes the label, the reference the page shows, the function and the
+ * database's code and, for a constraint violation only, the constraint's NAME: never the message (it can name a value that was typed), nor the details, the
+ * hint, the stack or the error object. Every Studio failure log goes through it.
+ */
+export function catatGalat(label: string, ref: string | null, fn: string, error: { code?: string | null; message?: string | null; details?: string | null } | null | undefined): void {
+  const kendala = /constraint "([^"]+)"/.exec(String(error?.message ?? ""))?.[1];
+  // L1 (Sharon 20:23Z): the DETAIL only when the whole string is a closed code token (the app's own coded refusals carry theirs there: PR040 +
+  // MAINTENANCE_PLACE); «Failing row contains (…)» and «Key (…)=(…)» cannot match, so a typed value cannot get through
+  const rinci = typeof error?.details === "string" && /^[A-Z][A-Z0-9_]{2,60}$/.test(error.details) ? error.details : "";
+  console.error(`[${ref ? `${label} ${ref}` : label}] ${fn} failed`, error?.code ?? "", kendala ? `constraint ${kendala}` : "", rinci ? `detail ${rinci}` : "");
+}
+
+/**
+ * L1: THE ONE LOG OF AN AUTH FAILURE. The HTTP status, the Auth error's code and its class name, each only when it has the closed shape (a number; lower-case
+ * snake_case such as email_exists, weak_password, over_request_rate_limit; a class name such as AuthApiError): never the message, which can carry an address.
+ */
+export function catatGalatAuth(label: string, ref: string | null, fn: string, error: { status?: number | null; code?: string | null; name?: string | null } | null | undefined): void {
+  const status = typeof error?.status === "number" && Number.isInteger(error.status) ? error.status : "";
+  const kode = typeof error?.code === "string" && /^[a-z][a-z0-9_]{1,60}$/.test(error.code) ? error.code : "";
+  const nama = typeof error?.name === "string" && /^[A-Za-z]{3,40}$/.test(error.name) ? error.name : "";
+  console.error(`[${ref ? `${label} ${ref}` : label}] ${fn} failed`, status !== "" ? `status ${status}` : "", kode ? `auth ${kode}` : "", nama ? `name ${nama}` : "");
+}
+
+/**
+ * S1 (lifted into the shared layer by S2a): THE LINE BY A FIELD, FROM THE ADDRESS. A refusal's address carries the code and, where the code names one field, that field's NAME
+ * (never a typed value). This reads them back trusting nothing: the result must be a refusal of THIS section (and this row), the name
+ * must be on the form's own closed list, the code a code; anything else is no line by a field (the section's one line says it).
+ * The sentence is the code's, from the copy table: `kunci` maps a code to its key (the family the form's codes belong to).
+ */
+export function hasilBidang(
+  q: { hasil?: string; bagian?: string; kode?: string; bidang?: string; baris?: string },
+  bagian: string, daftar: readonly string[], s: (event: HleEvent) => string,
+  opsi: { baris?: string; kunci?: (kode: string) => HleEvent; kode?: string } = {},
+): { bidang: string; kalimat: string } | null {
+  if (q.hasil !== "gagal" || q.bagian !== bagian || !q.bidang || !daftar.includes(q.bidang)) return null;
+  if (opsi.baris !== undefined && q.baris !== opsi.baris) return null;
+  const kode = opsi.kode ?? q.kode;
+  if (!kode || !/^[A-Z][A-Z0-9_]{2,60}$/.test(kode)) return null;
+  return { bidang: q.bidang, kalimat: s((opsi.kunci ?? kunciKode)(kode)) };
+}
+
+export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?: string): URLSearchParams {
   const q = new URLSearchParams({ bagian, hasil: h.ok ? "ok" : "gagal" });
   const asal = asalHasil(fd?.get("asal"));
   if (asal) q.set("asal", asal);
@@ -487,6 +548,8 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSear
     if (/^hal(_[a-z]+)?$/.test(k) && typeof v === "string" && /^[1-9]\d{0,4}$/.test(v)) q.set(k, v);
   }
   if (h.kode) q.set("kode", h.kode);
+  // S1: the NAME of the field a refusal is about (the form's own closed list; a name of another shape is dropped): never a typed value
+  if (!h.ok && bidang && /^[A-Za-z][A-Za-z_]{0,23}$/.test(bidang)) q.set("bidang", bidang);
   if (h.ok && typeof h.n === "number" && Number.isFinite(h.n)) q.set("n", String(Math.trunc(h.n)));
   if (!h.ok && h.ref) q.set("ref", h.ref);
   if (!h.ok && h.masalah?.length) {
@@ -496,7 +559,7 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData): URLSear
   return q;
 }
 
-export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string };
+export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bidang?: string };
 
 /**
  * The query read back, trusting nothing: a code it does not know, a reference
@@ -542,7 +605,7 @@ export function kalimatHasil(
   if (h.kode && menunggu !== null) {
     const kalimat = menunggu ?? s(kunciKode(h.kode));
     // A2a: a sentence that places its count ({n}) says it there; any other still ends with it
-    bagian.push(h.n !== null && kalimat.includes("{n}") ? kalimat.replace("{n}", String(h.n)) : kalimat + (h.n !== null ? ` ${h.n}.` : ""));
+    bagian.push(h.n !== null && adaCelah(kalimat, "n") ? isi(kalimat, { n: h.n }) : kalimat + (h.n !== null ? ` ${h.n}.` : ""));
   }
   for (const m of h.masalah) {
     bagian.push(s(kunciMasalahPaket(m.code)) + (m.sheet ? ` (${m.sheet}${m.row ? ` ${m.row}` : ""})` : ""));

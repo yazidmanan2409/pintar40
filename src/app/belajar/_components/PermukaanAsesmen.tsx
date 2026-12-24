@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { detikTersisa } from "@/lib/pengerjaan-tampil";
-import { format, t, type HleEvent, type Locale } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import { supabaseServer } from "@/lib/supabase/server";
 import * as engine from "@/lib/assessment-engine";
 import * as actions from "../actions";
@@ -8,6 +8,7 @@ import { mulaiAsesmen } from "../actions";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import TombolKirim from "@/components/TombolKirim";
+import TolakMulai from "@/components/TolakMulai";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import OrientasiAsesmen from "@/components/siklus/OrientasiAsesmen";
 import { kunciNamaAsesmen } from "@/components/siklus/aksi";
@@ -20,6 +21,7 @@ import BarisLanjut from "./BarisLanjut";
 import { kiniPermintaan, pengerjaanSaya } from "@/lib/pengerjaan";
 import { arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
 import { lewatTenggat } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
 
 /**
  * ONE ASSESSMENT EXPERIENCE, THREE WAYS IN.
@@ -53,18 +55,23 @@ export default async function PermukaanAsesmen({
   penugasan,
   sesi: sesiDiberikan,
   locale,
+  stage,
   eyebrow,
   kembali,
   diriHref,
   selesaiHref,
   mode,
   bab,
+  ditolak = false,
+  milik = false,
 }: {
   /** The assessment assignment: what would be started. */
   penugasan: string;
   /** The learner's existing session for it, if one is already open. */
   sesi: string | null;
   locale: Locale;
+  /** K1: the learner's register for this request (SD, or none) */
+  stage?: Stage;
   /** Course and chapter, or the class a Quick assessment was opened to. */
   eyebrow: string;
   kembali: { href: string; key: HleEvent };
@@ -76,9 +83,13 @@ export default async function PermukaanAsesmen({
   mode: "PEMETAAN" | "PENGUASAAN";
   /** A cycle's sitting: its kind and the chapter's own title (R-20 M2: the name the learner tells their teacher). */
   bab?: { jenis: "PRE_TEST" | "POST_TEST"; judul: string };
+  /** «Mulai» was just refused here: no screen of this assessment draws it again on this visit */
+  ditolak?: boolean;
+  /** the reader's own reads show the assignment is theirs, so a reason may be named */
+  milik?: boolean;
 }) {
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   // A1 (O41-17, Daisy Q5): a held sitting is not played (its teacher resumes or closes it), and one the teacher ended as
   // not counted is behind the learner: the orientation is offered again, or the sentence that says it was not counted
@@ -87,7 +98,7 @@ export default async function PermukaanAsesmen({
     return (
       <>
         <CangkangPengalaman locale={locale} current="belajar" />
-        <HalamanPenolakan locale={locale} persona={personaPembelajaran(await peranSaya())} messageKey="siklus.kartu.ditahan" backHref={kembali.href} backKey={kembali.key} />
+        <HalamanPenolakan locale={locale} stage={stage} persona={personaPembelajaran(await peranSaya())} messageKey="siklus.kartu.ditahan" backHref={kembali.href} backKey={kembali.key} />
       </>
     );
   }
@@ -112,7 +123,7 @@ export default async function PermukaanAsesmen({
         <CangkangPengalaman locale={locale} kind="focus" />
         <main id="isi" tabIndex={-1} className="pin-col">
           <p className="pin-meta">{eyebrow}</p>
-          <LanjutkanDiSini sesi={sesi} perluIzin={keadaan.perlu_izin === true} judul={judulGuru} zona={zona} locale={locale}
+          <LanjutkanDiSini sesi={sesi} perluIzin={keadaan.perlu_izin === true} judul={judulGuru} zona={zona} locale={locale} stage={stage}
             lanjutkan={actions.lanjutkanDiSini} />
         </main>
       </>
@@ -136,8 +147,9 @@ export default async function PermukaanAsesmen({
       // AR-C row 4 (Sharon's Q2.1): the request's instant, for «still open» and the time left
       kiniPermintaan(),
     ]);
+    if (ditolak && !(tidakDihitung && !orientasi)) return <TolakMulai milik={milik ? penugasan : null} locale={locale} stage={stage} kembali={kembali} />;
     if (!orientasi) {
-      return <HalamanPenolakan locale={locale} persona={persona} backHref={kembali.href} backKey={kembali.key}
+      return <HalamanPenolakan locale={locale} stage={stage} persona={persona} backHref={kembali.href} backKey={kembali.key}
         messageKey={tidakDihitung ? "siklus.kartu.tidak_dihitung" : undefined} />;
     }
     // DAISY-26 (UX-05): the assessment is called by its own kind, so an Uji
@@ -165,6 +177,7 @@ export default async function PermukaanAsesmen({
           <OrientasiAsesmen
             orientasi={orientasi}
             locale={locale}
+            stage={stage}
             zona={zona}
             tidakDihitung={tidakDihitung}
             kini={kini}
@@ -221,12 +234,12 @@ export default async function PermukaanAsesmen({
         {keadaan?.dilepas_henti ? (
           <p className="pin-mm" role="status" data-dilepas-henti="">
             {keadaan.tenggat
-              ? s("pengerjaan.dilepas_henti").replace("{durasi}", format.sisa(detikTersisa(keadaan.tenggat), locale))
+              ? isi(s("pengerjaan.dilepas_henti"), { durasi: format.sisa(detikTersisa(keadaan.tenggat), locale) })
               : s("pengerjaan.dilepas_henti_tanpa")}
           </p>
         ) : null}
         {/* A3 (Daisy §1, §2.3): after a recovery, its quiet line */}
-        <BarisLanjut sesi={sesi} izinDipakai={keadaan?.izin_dipakai === true} locale={locale} />
+        <BarisLanjut sesi={sesi} izinDipakai={keadaan?.izin_dipakai === true} locale={locale} stage={stage} />
         <ItemPlayer
           sessionId={sesi}
           paper={paper}
@@ -243,6 +256,7 @@ export default async function PermukaanAsesmen({
           keadaanAwal={keadaan}
           kiniServer={kiniPemain}
           locale={locale}
+          tahapBelajar={stage}
           actions={actions}
         />
       </main>

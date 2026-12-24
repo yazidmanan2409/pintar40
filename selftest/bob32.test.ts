@@ -151,7 +151,7 @@ export const bob32Tests: SelfTest[] = [
       c.expect((/cepat=gagal&kode=\$\{kode\}`/.test(fn) && /cepat=gagal&kode=\$\{kode\}&ref=\$\{ref\}`/.test(fn))
           || (/alamatTolakUjiCepat\(kode, pilihan\)/.test(fn) && /alamatTolakUjiCepat\(kode, pilihan, ref\)/.test(fn)),
         "sediakanUjiCepat does not pass the code, and the reference with the catch-all");
-      c.expect(/if \(kode !== "QUICK_FAILED"\)/.test(fn) && /const ref = rujukan\(\);\s*console\.error\(/.test(fn),
+      c.expect(/if \(kode !== "QUICK_FAILED"\)/.test(fn) && /const ref = rujukan\(\);\s*catatGalat\(/.test(fn),
         "an unnamed refusal is not logged under a reference, or a named one is given a reference it does not need");
 
       return c.verdict(

@@ -3,21 +3,26 @@ import { namaBab } from "@/lib/nama-bab";
 import Ikon from "@/components/Ikon";
 import { notFound } from "next/navigation";
 import { t, format, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, syaratLulus, putusan, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
 import { kesempatanSaya, pengerjaanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
+import SyaratLulus from "@/components/blok/SyaratLulus";
+import { kataAnggota } from "@/lib/mengajar";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
 
@@ -44,7 +49,9 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   const { tugas } = await params;
   const locale = await currentLocale();
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
@@ -81,7 +88,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             {bab ? <p className="pin-eyebrow">{namaBab(bab.subject, bab.title)}</p> : null}
             <h1 className="pin-h1">{s("hasil.title")}</h1>
           </div>
-          <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} />
+          <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} stage={stage} />
           {ulangBatas ? (
           <div className="pin-actions" data-ulang-dalam-batas="">
             {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
@@ -115,7 +122,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
     // AR-C row 4 (ARC-KATA §6, L-63): how the result in force ended and when, on its school's clock; a failed read says nothing
     pengerjaanSaya(state.post_in_force).catch(() => null),
   ]);
-  const diakhiriGuru = kalimatDiakhiriGuru(keadaanSesi, "POST_TEST", locale);
+  const diakhiriGuru = kalimatDiakhiriGuru(keadaanSesi, "POST_TEST", locale, stage);
   // Daisy's §9 and her ruling on the null case: being prepared, the line and the link; a certificate that exists, the
   // link alone; none (a pass never to be certified) or a failed read, nothing
   const sertifikat = bersertifikasi && outcome.lulus === true
@@ -168,13 +175,16 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         {ulangBerjalan ? (
           <div className="pin-banner pin-attention" role="status" data-ulang-berjalan="">
             <Ikon nama="info" />
-            <p>{s("hasil.ulang_berjalan").replace("{m}", format.number(state.post_percobaan_ke, locale)).replace("{n}", format.number(outcome.percobaan_ke, locale))}</p>
+            <p>{isi(s("hasil.ulang_berjalan"), {
+              m: format.number(state.post_percobaan_ke, locale),
+              n: format.number(outcome.percobaan_ke, locale),
+            })}</p>
             <p><Link href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan_lanjut")}</Link></p>
           </div>
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
+          <HasilBersertifikasi jenis={pengembangan === true ? "PARTICIPANT" : "LEARNER"} outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} stage={stage} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
         ) : (
           <>
         {/* The result, and what it is out of. */}
@@ -195,7 +205,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             <div className="pin-meta" data-dikoreksi="">
               <p><span className="pin-pill pin-neutral">{s("hasil.dikoreksi.tanda")}</span> {s("hasil.dikoreksi")}</p>
               {typeof outcome.koreksi?.penguasaan_asli === "number" ? (
-                <p className="pin-num" data-hasil-asli="">{s("hasil.dikoreksi.asli").replace("{asli}", format.percent(outcome.koreksi.penguasaan_asli, locale))}</p>
+                <p className="pin-num" data-hasil-asli="">{isi(s("hasil.dikoreksi.asli"), { asli: format.percent(outcome.koreksi.penguasaan_asli, locale) })}</p>
               ) : null}
             </div>
           ) : dihitungUlang ? <p className="pin-meta" data-dihitung-ulang="">{s("hasil.dihitung_ulang")}</p> : null}
@@ -222,7 +232,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : target === "BELUM" ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum" id="ulang">
             <Ikon nama="triangle-alert" />
-            <p data-alasan={alasan === "GERBANG" ? "gerbang" : "di-bawah"}><strong>{s("hasil.target.belum")}</strong> {s(alasan === "GERBANG" ? "hasil.target.belum_gerbang" : "hasil.target.belum_arti")}</p>
+            <p data-alasan={alasan === "GERBANG" ? "gerbang" : "di-bawah"}><strong>{s("hasil.target.belum")}</strong> {s(kataAnggota(alasan === "GERBANG" ? "hasil.target.belum_gerbang" : "hasil.target.belum_arti", pengembangan === true ? "PARTICIPANT" : "LEARNER"))}</p>
+            <SyaratLulus persen={syaratLulus(outcome).persen} gerbang={syaratLulus(outcome).gerbang} locale={locale} stage={stage} />
             {ulang.length > 0 ? (
               <>
                 <p className="pin-ulang-judul">{s("hasil.target.ulang")}</p>
@@ -265,11 +276,13 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         {/* The evidence: the items themselves. A wrong safety-critical item is
             pinned open — it is the one thing on this page a learner must not
             have to go looking for. */}
-        <section className="pin-sec">
-          <h2>{s("hasil.review")}</h2>
+        <Bagian id="pin-hasil-tinjau" tingkat={2} judul={s("hasil.review")}>
           {kunciBerbeda ? (
             <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">
-              {s("hasil.review.kunci_terkini").replace("{benar}", format.number(hitungan.benar, locale)).replace("{total}", format.number(hitungan.total, locale))}
+              {isi(s("hasil.review.kunci_terkini"), {
+                benar: format.number(hitungan.benar, locale),
+                total: format.number(hitungan.total, locale),
+              })}
             </p>
           ) : null}
           <div className="pin-tinjau">
@@ -302,7 +315,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
               </details>
             ))}
           </div>
-        </section>
+        </Bagian>
 
           </>
         )}
@@ -312,8 +325,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             comparison nobody made. D2-R (R-h, Daisy's §3 order): a certifying result shows no mastery figure, so the
             comparison is not drawn on it. */}
         {!bersertifikasi ? (
-        <section className="pin-sec">
-          <h2>{s(`hasil.delta.${delta.status}` as HleEvent)}</h2>
+        <Bagian id="pin-hasil-delta" tingkat={2} judul={s(`hasil.delta.${delta.status}` as HleEvent)}>
           {delta.status === "LENGKAP" ? (
             <div className="pin-metric">
               <span className="pin-mv pin-num">
@@ -322,17 +334,16 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
               <span className="pin-mm">{s("siklus.delta_arti")}</span>
             </div>
           ) : null}
-        </section>
+        </Bagian>
         ) : null}
 
         {/* D-195(4), CONTOH LAPORAN 5-peserta: a professional-learning result is the educator's own record, and the page
             says exactly who else sees it, as the database decides (D-069(b),(c)); a chapter's result says nothing here */}
         {pengembangan === true ? (
-          <section className="pin-sec" data-pd-siapa="">
-            <h2>{s("pengembangan.tentang")}</h2>
+          <Bagian id="pin-hasil-pd" tingkat={2} judul={s("pengembangan.tentang")} dataAttr={{ "data-pd-siapa": "" }}>
             <p>{s("pengembangan.arti")}</p>
             <p>{s("pengembangan.siapa_melihat")}</p>
-          </section>
+          </Bagian>
         ) : null}
 
         <div className="pin-actions">

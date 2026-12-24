@@ -6,7 +6,7 @@
 # status, earliest and latest); the add-ons selected; and, from Supabase's public API description, the endpoints that
 # restore a backup (so the hosted restore rehearsal, G2, uses the documented one). No key, token or password is printed.
 #
-# #150 WP-A (D-106(a), B3): production is asked with C1 only (PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN, a scoped token
+# #150 WP-A (D-106(a), B3): production is asked with C1 only (PRODUCTION_SUPABASE_BACKUPS_TOKEN, a scoped token
 # that can read production's backups and nothing else), never with the deploy token; a token is never tried on another
 # project. The last step proves C1's isolation (GET only; each probe's answer is discarded unread) and runs G6's check
 # dry, so the evidence that B3 is resolved is a run of this job. It is red unless C1 is isolated and G6 says OK.
@@ -26,24 +26,33 @@ env:
 jobs:
   facts:
     if: github.ref == 'refs/heads/main'
-    name: production and staging backups, read only
+    name: ${{ matrix.side }} backups, read only
+    # production's backups-read token and staging's token live in two environments, so each side is its own job
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [production, staging]
+    environment: ${{ matrix.side == 'production' && 'production-read' || 'staging' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Backups, point-in-time recovery and add-ons (GET only)
         env:
-          PROD_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN }}
-          STAGING_TOKEN: ${{ secrets.STAGING_SUPABASE_ACCESS_TOKEN }}
+          SIDE: ${{ matrix.side }}
+          PROD_TOKEN: ${{ matrix.side == 'production' && secrets.PRODUCTION_SUPABASE_BACKUPS_TOKEN || '' }}
+          STAGING_TOKEN: ${{ matrix.side == 'staging' && secrets.STAGING_SUPABASE_ACCESS_TOKEN || '' }}
         run: |
           set -uo pipefail
-          for n in PROD_TOKEN STAGING_TOKEN; do
+          if [ "$SIDE" = production ]; then own=PROD_TOKEN; else own=STAGING_TOKEN; fi
+          [ -n "${!own}" ] || { echo "::error::this side's token is not set in its GitHub environment"; exit 1; }
+          for n in "$own"; do
             v="${!n:-}"; case "$v" in sbp_fc*) k=scoped;; sbp_*) k=classic;; "") k=ABSENT;; *) k=unrecognised;; esac
             echo "$n: $k${v:+, fingerprint $(printf %s "$v" | sha256sum | cut -c1-8)}"
           done
           # the only verb this job uses
           get() { curl -sS -X GET --max-time 30 -w '\n%{http_code}' -H "Authorization: Bearer $1" "https://api.supabase.com/v1$2"; }
           body() { printf '%s' "$1" | sed '$d'; }; code() { printf '%s' "$1" | tail -1; }
-          for env in production staging; do
+          for env in "$SIDE"; do
             if [ "$env" = production ]; then ref=$PRODUCTION_SUPABASE_PROJECT_REF; tok=$PROD_TOKEN; which="C1, the backups-read token"
             else ref=$STAGING_SUPABASE_PROJECT_REF; tok=$STAGING_TOKEN; which="staging's own token"; fi
             [ -n "$tok" ] || { echo "== $env ($ref): no token, not asked"; continue; }
@@ -89,13 +98,14 @@ jobs:
                           print('    body', name, json.dumps({k: v.get('type', v.get('$ref', '')) for k, v in sch.get('properties', {}).items()}), 'required', sch.get('required', []))
           PY
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           sparse-checkout: scripts/release
 
       - name: C1 reads production's backups and nothing else, and G6 says OK (GET only)
+        if: matrix.side == 'production'
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ matrix.side == 'production' && secrets.PRODUCTION_SUPABASE_BACKUPS_TOKEN || '' }}
           OTHER_SUPABASE_PROJECT_REF: ${{ env.STAGING_SUPABASE_PROJECT_REF }}
         run: |
           set +e -uo pipefail

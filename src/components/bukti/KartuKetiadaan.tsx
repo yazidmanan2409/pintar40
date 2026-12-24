@@ -3,6 +3,7 @@ import type { Envelope } from "./types";
 import { kunciMuncul, SYARAT_METRIK } from "./muncul";
 import type { JenisAnggota } from "@/lib/mengajar";
 import { labelMetrik } from "./label";
+import { isi } from "@/lib/isi";
 
 /**
  * KartuKetiadaan — the absence card, in four variants.
@@ -72,9 +73,9 @@ export function kalimatJumlah(entry: Envelope, locale: Locale = "id", persona: "
   if (entry.metric_id === "institution.safety_gate_pass_rate") {
     const s = (k: string) => t(k as HleEvent, persona, { locale });
     return [
-      format.tunggal(s("ketiadaan.jumlah.gerbang").replace("{have}", format.number(entry.have ?? 0, locale)).replace("{needed}", format.number(entry.needed, locale)), locale),
+      format.tunggal(isi(s("ketiadaan.jumlah.gerbang"), { have: format.number(entry.have ?? 0, locale), needed: format.number(entry.needed, locale) }), locale),
       typeof entry.not_applicable === "number" && entry.not_applicable > 0
-        ? s("laporan.sekolah.dasar_gerbang_tidak_berlaku").replace("{k}", format.number(entry.not_applicable, locale)) : null,
+        ? isi(s("laporan.sekolah.dasar_gerbang_tidak_berlaku"), { k: format.number(entry.not_applicable, locale) }) : null,
     ].filter(Boolean).join(" ");
   }
   return kalimatJumlahOrang(entry.have ?? 0, entry.needed, jenis, locale, persona);
@@ -85,9 +86,10 @@ export function kalimatDilindungi(entry: Envelope, jenis: JenisAnggota = "LEARNE
   // the class's Kenaikan is withheld for a chapter's small PAIRS, said as such, not as «took the Mastery Check»
   const bagian = entry.metric_id?.startsWith("institution.") ? "kelas" : entry.metric_id === "class.net_gain" ? "bab_pasangan" : "bab";
   const orang = jenis === "PARTICIPANT" ? "peserta" : "murid";
-  return format.tunggal(t(`ketiadaan.dilindungi.${bagian}.${orang}` as HleEvent, persona, { locale })
-    .replace("{have}", format.number(entry.have ?? 0, locale))
-    .replace("{needed}", format.number(Number(entry.withheld?.needed ?? entry.needed), locale)), locale);
+  return format.tunggal(isi(t(`ketiadaan.dilindungi.${bagian}.${orang}` as HleEvent, persona, { locale }), {
+    have: format.number(entry.have ?? 0, locale),
+    needed: format.number(Number(entry.withheld?.needed ?? entry.needed), locale),
+  }), locale);
 }
 
 /**
@@ -96,9 +98,10 @@ export function kalimatDilindungi(entry: Envelope, jenis: JenisAnggota = "LEARNE
  * one. A surface never writes the sentence itself.
  */
 export function kalimatJumlahOrang(have: number, needed: number, jenis: JenisAnggota, locale: Locale = "id", persona: "educator" | "staff" = "educator"): string {
-  return format.tunggal(t(jenis === "PARTICIPANT" ? "ketiadaan.jumlah.peserta" : "ketiadaan.jumlah.murid", persona, { locale })
-    .replace("{have}", format.number(have, locale))
-    .replace("{needed}", format.number(needed, locale)), locale);
+  return format.tunggal(isi(t(jenis === "PARTICIPANT" ? "ketiadaan.jumlah.peserta" : "ketiadaan.jumlah.murid", persona, { locale }), {
+    have: format.number(have, locale),
+    needed: format.number(needed, locale),
+  }), locale);
 }
 
 export default function KartuKetiadaan({

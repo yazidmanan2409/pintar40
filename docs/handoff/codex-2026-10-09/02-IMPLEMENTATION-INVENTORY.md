@@ -91,7 +91,7 @@
 | 37 | Email (PINTAR's own delivery path) | PARTIALLY IMPLEMENTED | F17-*, BOB25-*, BOB51-*, EMAILJUJUR-*; CR-22 (email standard, J2.15) is open |
 | 38 | Maintenance scheduling and emergency stop | IMPLEMENTED BUT NOT FULLY VERIFIED | M148-K01/S01/D01/D02; no journey step |
 | 39 | Audit trail | IMPLEMENTED AND VERIFIED | S23j; F01-T11, F01-T19, F08-P10, FU1921-D01; CR-79 is open |
-| 40 | Backup and disaster recovery tooling | BLOCKED | #150 verdict **NOT PASS** (D-104..D-111); DR-S01..S17, DR-D01..D03 |
+| 40 | Operational resilience tooling | Status is held in the restricted repository. | #150; DR-S01..S17, DR-D01..D03 |
 | 41 | Copy table and i18n (`src/lib/hle.ts`) | IMPLEMENTED AND VERIFIED | S21g; UX1-S0-HLE-01, UX1-S0-LANG-01, F06-R01, L4-G01 |
 | 42 | Accessibility | IMPLEMENTED BUT NOT FULLY VERIFIED | UX1-S0-CONTRAST-01, UX1-MASUK-AKSES-01, UX1-TUR-AKSES-01; no NVDA or TalkBack pass (D-136(c)) |
 | 43 | Responsive layout at 320 px | IMPLEMENTED AND VERIFIED | Crawl job A GREEN (37775382999); PENUTUPAN-L01, UX1-S0-MUAT-01 |
@@ -295,7 +295,7 @@
 5. **Tests:** F16-I01, F16-X01 (no persona holds a PIN or PINTAR ID), F18-N05, DAISY-20-C17-01, DAISY-20-LAYAR-01.
 6. **Defects and limitations:**
    - **CR-21:** the card is not final. The physical proof is pending (D-074(12)), and so is the wordmark master (CR-56, the owner's licence).
-   - **CR-12:** production keys go into escrow (#150 B5).
+   - **CR-12:** Operational resilience: Status is held in the restricted repository.
 7. **Status:** IMPLEMENTED BUT NOT FULLY VERIFIED.
 8. **Evidence:** the tests run in CI 37775379355. The card's final design is open by the register (CR-21, bucket A · DAISY).
 
@@ -630,7 +630,7 @@
 5. **Tests:** F04-T09, F04-T11..T13, F04-T16, F04-S02..S04, F20-S01, F20-C01, ADM18-K01, ADM18-K02, BOB50-A01, BOB50-S01, PENUTUPAN-S01, PENUTUPAN-Q10, UX1-S1-CERT-COLS-01, UX1-S1-CERT-ELIGIBLE-01, DAISY-40-SERTIFIKAT-01, EVAL-S02, F18-N04.
 6. **Defects and limitations:**
    - Presentation is capability 26.
-   - Production `CARD_PEPPER` and `CERT_SECRET_KEY_V1` escrow is CR-12 (#150 B5, D-066).
+   - Production `CARD_PEPPER` and `CERT_SECRET_KEY_V1`: operational resilience step CR-12 (D-066). Status is held in the restricted repository.
 7. **Status:** IMPLEMENTED AND VERIFIED.
 8. **Evidence:** S21i and C12d PASS on 37775382999; the tests run in CI 37775379355.
 
@@ -867,8 +867,8 @@
 7. **Status:** IMPLEMENTED AND VERIFIED.
 8. **Evidence:** S23j PASS on 37775382999.
 
-### 40. Backup and disaster recovery tooling (#150)
-1. **Requirement:** J8.7; D-066, D-103..D-111, D-113; `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`; `docs/recovery/CLOSURE-PLAN-150.md`; `docs/recovery/EVIDENCE-INDEX-150.md`.
+### 40. Operational resilience tooling (#150)
+1. **Requirement:** J8.7; D-066, D-103..D-111, D-113; a document held in the restricted repository; a document held in the restricted repository; `docs/recovery/EVIDENCE-INDEX-150.md`.
 2. **Implementation:**
    - Scripts: `scripts/recovery/*.mjs` (backup, escrow, restore-bundle, rehearsal, repoint, functional, drill), `scripts/release/{durable-secrets,restore-point}.mjs`;
    - Workflows: `backup-offsite.yml`, `escrow-durable-secrets.yml`, `restore-drill.yml`, `restore-rehearsal.yml`, `recovery-rehearsal.yml`, `production-watch.yml`, `deploy-supabase-production.yml`, `deploy-vercel-production.yml`;
@@ -877,12 +877,9 @@
 4. **Screens and journeys:** none (operations).
 5. **Tests:** DR-S01..S17, DR-D01, DR-D02, DR-D03.
 6. **Defects and limitations:**
-   - **Verdict NOT PASS for PRODUCTION READY (accepted by D-104).** «A» (PINTAR's own controls) is built and proven. «B» (provider and owner actions) is not done.
-   - B3 is on hold: G6 refuses every production migration while the backup list cannot be read by machine.
-   - B4/B5/B8/B9 await the owner's rulings; WP-D (recovery authority, B6) is not started; B7 (the watch) is off.
-   - RPO is 24 h, provisional; no PITR (D-103).
-7. **Status:** BLOCKED (on owner and provider actions).
-8. **Evidence:** BACKUP-DR-REVIEW Part I «Verdict: NOT PASS»; EVIDENCE-INDEX-150; the DR-* tests run in CI 37775379355.
+   - Operational resilience: Status is held in the restricted repository.
+7. **Status:** Status is held in the restricted repository.
+8. **Evidence:** a document held in the restricted repository; EVIDENCE-INDEX-150; the DR-* tests run in CI 37775379355.
 
 ### 41. Copy table and i18n (`src/lib/hle.ts`)
 1. **Requirement:** X.4; J6.14 (STU-20); D-011, D-014, D-068 (Terminology v1), D-134; INV-35 (doctrine).

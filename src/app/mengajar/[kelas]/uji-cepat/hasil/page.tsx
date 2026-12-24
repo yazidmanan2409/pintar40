@@ -17,6 +17,9 @@ import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 import { jam, kataZona } from "@/lib/tanggal";
 
+import { isi } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/uji-cepat/hasil");
 
 export const dynamic = "force-dynamic";
@@ -73,9 +76,6 @@ export default async function HasilUjiCepat({
   ]);
   const masih = masihData && typeof masihData === "object" ? (masihData as { murid: number; sampai: string | null }) : null;
   const benda = s(kataAnggota("mengajar.bukti.murid", ctx.ini.jenis));
-  const isi = (k: HleEvent, ganti: Record<string, string>) =>
-    Object.entries(ganti).reduce((a, [kunci, v]) => a.split(`{${kunci}}`).join(v), s(k));
-
   const cari = kueriDiminta(sp.cari);
   const saring = saringDiminta(sp.saring, URUTAN_KEADAAN, sp.saring_tadi);
   const halaman = susunKoleksi(hasil.murid, {
@@ -103,7 +103,7 @@ export default async function HasilUjiCepat({
         {/* A2a, Daisy (A2A-DITUTUP-BERJALAN.md §2): closed by its own time while held sittings still run */}
         {masih && masih.murid > 0 && masih.sampai ? (
           <p className="pin-mm" role="status" data-masih-ditahan="">
-            {s("mengajar.cepat.hasil.masih_ditahan").replace("{n}", n(masih.murid)).replace("{jam}", jam(masih.sampai, zona)).replace("{zona}", kataZona(zona))}
+            {isi(s("mengajar.cepat.hasil.masih_ditahan"), { n: n(masih.murid), jam: jam(masih.sampai, zona), zona: kataZona(zona) })}
           </p>
         ) : null}
 
@@ -115,9 +115,9 @@ export default async function HasilUjiCepat({
             <span className="pin-ml">{s("mengajar.cepat.hasil.kelas")}</span>
             <span className="pin-abs">{s("mengajar.cepat.hasil.belum_cukup")}</span>
             <span className="pin-ma">{kalimatJumlahOrang(hasil.kelas.dinilai, AMBANG_NILAI_KELAS, ctx.ini.jenis, locale)}</span>
-            <span className="pin-ma">{isi("mengajar.cepat.hasil.muncul", { benda })}</span>
+            <span className="pin-ma">{isi(s("mengajar.cepat.hasil.muncul"), { benda })}</span>
             <span className="pin-mm">
-              {isi("mengajar.cepat.hasil.dasar", { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
+              {isi(s("mengajar.cepat.hasil.dasar"), { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
             </span>
           </div>
         ) : (
@@ -125,7 +125,7 @@ export default async function HasilUjiCepat({
             <span className="pin-ml">{s("mengajar.cepat.hasil.kelas")}</span>
             <span className="pin-mv pin-num">{format.percent(hasil.kelas.nilai, locale)}</span>
             <span className="pin-mm">
-              {isi("mengajar.cepat.hasil.dasar", { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
+              {isi(s("mengajar.cepat.hasil.dasar"), { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
             </span>
             <span className="pin-ms">{s("mengajar.cepat.hasil.arti")}</span>
           </div>
@@ -133,14 +133,13 @@ export default async function HasilUjiCepat({
 
         {/* E-C2-3: offered only where the per-question page answers (adaBuktiSoal; a PD class's is refused) */}
         {adaBuktiSoal(ctx.ini.jenis) ? (
-          <div className="pin-actions">
-            <Link className="pin-btn" href={`/mengajar/${id}/soal?penugasan=${tugas.id}`}>{s("mengajar.bukti.per_soal")}</Link>
-          </div>
+          <ul className="pin-list pin-aksi-tenang">
+            <li><BarisTautan href={`/mengajar/${encodeURIComponent(id)}/soal?penugasan=${encodeURIComponent(tugas.id)}`}>{s("mengajar.bukti.per_soal")}</BarisTautan></li>
+          </ul>
         ) : null}
 
         {/* ONE STEP BELOW: each learner, alphabetical, a list and not a ranking */}
-        <section className="pin-sec" aria-labelledby="pin-cepat-rincian">
-          <h2 id="pin-cepat-rincian" className="pin-cepat-rincian-judul">{s("mengajar.cepat.hasil.rincian")}</h2>
+        <Bagian id="pin-cepat-rincian" tingkat={2} judul={<>{s("mengajar.cepat.hasil.rincian")}</>}>
           <p className="pin-sub">{s("mengajar.cepat.hasil.rincian.arti")}</p>
           <Koleksi
             id="pin-cepat-murid"
@@ -174,7 +173,7 @@ export default async function HasilUjiCepat({
             locale={locale}
             untuk="educator"
           />
-        </section>
+        </Bagian>
 
         <KakiPintar />
       </main>

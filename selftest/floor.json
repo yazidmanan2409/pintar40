@@ -1,0 +1,15 @@
+{
+  "floor": {
+    "app": 156,
+    "db": 536,
+    "static": 1281
+  },
+  "other": {
+    "plants": 199,
+    "redcase": 36,
+    "selftest-db": 187,
+    "browser-checks": 7,
+    "browser-plants": 7
+  },
+  "removed": []
+}

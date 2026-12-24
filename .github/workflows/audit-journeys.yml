@@ -45,10 +45,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: harness
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: app
           fetch-depth: 0
@@ -56,13 +69,6 @@ jobs:
       # main). The commit checked out must be that commit; it is recorded in the job summary and in audit-out/AUDITED_SHA
       # (the artifact), so the promotion can match the audited commit against the one it merges (scripts/release/
       # kandidat-sama.sh).
-      - name: Keep the stack's host ports out of the ephemeral range
-        run: |
-          # Fix at the cause (12 Nov; journeys run 43272615741, the third «address already in use» on 54322 after 7 Nov's
-          # CI 42376999983 and 42377635978): the stack's host ports 54320-54329 lie in Linux's ephemeral range (32768-60999),
-          # so an outbound connection made before the stack starts (npm ci, Docker's image pulls) can be given 54322 as its
-          # source port, and the database then cannot bind it. Reserved here, no outbound connection is given one of them.
-          sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Check out the candidate
         run: |
           set -euo pipefail
@@ -73,7 +79,7 @@ jobs:
           mkdir -p audit-out && echo "$AUDITED" > audit-out/AUDITED_SHA
           echo "auditing $AUDITED"
           echo "Audited commit: \`$AUDITED\`" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - name: Install the release's dependencies
@@ -115,7 +121,7 @@ jobs:
           # it both code screens answer «sedang tidak dapat memproses» alike (run 41968151150). The stack's own Mailpit
           # is left out above (as in job B, ci and scripts/dev/siap.sh), so this one sink is the only Mailpit:
           # loopback only, SMTP 54325, API 54324; nothing leaves the runner.
-          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 axllent/mailpit:v1.31.3 \
+          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 ghcr.io/axllent/mailpit:v1.31.3@sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d \
             --smtp-auth-accept-any --smtp-auth-allow-insecure --disable-version-check
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null
@@ -262,7 +268,7 @@ jobs:
       - name: Server log (errors only)
         if: always()
         run: grep -iE 'error|exception|fail' "$RUNNER_TEMP/app.log" | grep -v 'evaluation_state' | head -80 || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: audit-seeded-world
@@ -276,10 +282,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: harness
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: app
           fetch-depth: 0
@@ -287,13 +306,6 @@ jobs:
       # main). The commit checked out must be that commit; it is recorded in the job summary and in audit-out/AUDITED_SHA
       # (the artifact), so the promotion can match the audited commit against the one it merges (scripts/release/
       # kandidat-sama.sh).
-      - name: Keep the stack's host ports out of the ephemeral range
-        run: |
-          # Fix at the cause (12 Nov; journeys run 43272615741, the third «address already in use» on 54322 after 7 Nov's
-          # CI 42376999983 and 42377635978): the stack's host ports 54320-54329 lie in Linux's ephemeral range (32768-60999),
-          # so an outbound connection made before the stack starts (npm ci, Docker's image pulls) can be given 54322 as its
-          # source port, and the database then cannot bind it. Reserved here, no outbound connection is given one of them.
-          sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Check out the candidate
         run: |
           set -euo pipefail
@@ -304,7 +316,7 @@ jobs:
           mkdir -p audit-out && echo "$AUDITED" > audit-out/AUDITED_SHA
           echo "auditing $AUDITED"
           echo "Audited commit: \`$AUDITED\`" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - name: Install the release's dependencies
@@ -336,7 +348,7 @@ jobs:
       # this sink and nowhere else (Supabase's own mailpit is left out above): loopback only, SMTP 54325, API 54324.
       - name: Mailpit sink for PINTAR's own email
         run: |
-          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 axllent/mailpit:v1.31.3 \
+          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 ghcr.io/axllent/mailpit:v1.31.3@sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d \
             --smtp-auth-accept-any --smtp-auth-allow-insecure --disable-version-check
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null
@@ -375,7 +387,7 @@ jobs:
       - name: Server log (errors only)
         if: always()
         run: grep -iE 'error|exception|fail' "$RUNNER_TEMP/app.log" | grep -v 'evaluation_state' | head -80 || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: audit-production-posture

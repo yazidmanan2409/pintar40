@@ -1,5 +1,6 @@
 import { UMPAN_BALIK_TERBUKA } from "@/lib/umpanbalik-kontrak";
 import Link from "next/link";
+import Bagian from "@/components/blok/Bagian";
 import Kosong from "@/components/Kosong";
 import { t, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
@@ -11,8 +12,10 @@ import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import RingkasKesiapan from "@/components/pimpinan/RingkasKesiapan";
 import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
-import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
+import { BarisLingkup, BelumDapat, KartuKetiadaan, tertahanBelumCukup } from "@/components/bukti";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { supabaseServer } from "@/lib/supabase/server";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/pimpinan/[simpul]");
 
@@ -58,11 +61,15 @@ export default async function SimpulPimpinan({
     );
   }
 
-  const [bukti, bawah] = await Promise.all([
+  const [bukti, bawah, soalRingkas] = await Promise.all([
     pim.buktiPimpinan(node.id, node.institusi),
     pim.cabang([node.id]),
+    // E7b: the head of department's questions, and how many of the school's reports on them are decided. The database refuses everyone who is
+    // not a head of department over this node (a dean, say): the section is then simply not offered, and the refusal tells nothing
+    supabaseServer().then((d) => d.rpc("kunci_soal_ringkas", { p_node: node.id })).then((r) => (r.error ? null : (r.data as { dilaporkan: number; diputuskan: number } | null))),
   ]);
 
+  // S2b (S2B-J5): the leader's evidence read (src/lib/pimpinan.ts) already leaves the class participants figure out (one authority: src/lib/peserta-kelas.ts)
   const angka = bukti.filter((e) => e.status === "ok");
   const absen = bukti.filter((e) => e.status !== "ok");
   // The node itself comes back from its own subtree; it is where the reader
@@ -83,8 +90,7 @@ export default async function SimpulPimpinan({
           <h1 className="pin-h1">{node.nama}</h1>
         </div>
 
-        <section className="pin-sec" aria-labelledby="pin-bukti">
-          <h2 id="pin-bukti">{s("pimpinan.bukti.judul")}</h2>
+        <Bagian id="pin-bukti" tingkat={2} judul={s("pimpinan.bukti.judul")}>
           {bukti.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("pimpinan.bukti.kosong")} />
           ) : (
@@ -103,7 +109,9 @@ export default async function SimpulPimpinan({
                   ))}
                 </div>
               ) : null}
-              {absen.map((e, i) => (
+              {/* S2b (spec row 3): withheld for too few: one neutral sentence for the block, each figure its name and the one phrase, no count */}
+              <BelumDapat entries={absen.filter((e) => e.metric_id !== "institution.participants")} locale={locale} persona="staff" />
+              {absen.filter((e) => e.metric_id === "institution.participants" || !tertahanBelumCukup(e)).map((e, i) => (
                 <KartuKetiadaan
                   key={e.metric_id ?? `absen-${i}`}
                   entry={e}
@@ -113,9 +121,26 @@ export default async function SimpulPimpinan({
               ))}
             </div>
           )}
-        </section>
+        </Bagian>
 
         <RingkasKesiapan entries={bukti} locale={locale} />
+
+        {/* E7b: the questions of this part of the school, for a head of department; the outcome of a report is read here (no notification) */}
+        {soalRingkas ? (
+          <Bagian id="pin-soal" tingkat={2} judul={s("pimpinan.soal.bagian")}>
+            <p className="pin-mm">{s("pimpinan.soal.bagian.arti")}</p>
+            {soalRingkas.diputuskan > 0 ? (
+              <p className="pin-meta" data-soal-ringkas="">
+                <Link href={`/pimpinan/${encodeURIComponent(node.id)}/soal`}>
+                  {isi(s(soalRingkas.diputuskan === 1 ? "pimpinan.soal.diputuskan.satu" : "pimpinan.soal.diputuskan.banyak"), {
+                    n: String(soalRingkas.diputuskan),
+                  })}
+                </Link>
+              </p>
+            ) : null}
+            <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(node.id)}/soal`}>{s("pimpinan.soal.buka")}</Link>
+          </Bagian>
+        ) : null}
 
         {/* WP7C. One more thing this part of the school has, reached the same
             way the roster is. It is a LIST of rounds, one class and one
@@ -123,26 +148,23 @@ export default async function SimpulPimpinan({
             classes together, and nothing compares two educators. */}
         {/* Z D-6: dark while the round is (UMPAN_BALIK_TERBUKA) */}
         {UMPAN_BALIK_TERBUKA ? (
-          <section className="pin-sec" aria-labelledby="pin-ub">
-            <h2 id="pin-ub">{s("umpanbalik.pimpinan.judul")}</h2>
+          <Bagian id="pin-ub" tingkat={2} judul={s("umpanbalik.pimpinan.judul")}>
             <p className="pin-mm">{s("umpanbalik.pimpinan.sub")}</p>
             <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(node.id)}/umpan-balik`}>
               {s("umpanbalik.pimpinan.buka")}
             </Link>
-          </section>
+          </Bagian>
         ) : null}
 
-        <section className="pin-sec" aria-labelledby="pin-murid">
-          <h2 id="pin-murid">{s("pimpinan.murid.judul")}</h2>
+        <Bagian id="pin-murid" tingkat={2} judul={s("pimpinan.murid.judul")}>
           <p className="pin-mm">{s("pimpinan.murid.sub")}</p>
           <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(node.id)}/murid`}>
             {s("pimpinan.murid.judul")}
           </Link>
-        </section>
+        </Bagian>
 
         {lain.length > 0 ? (
-          <section className="pin-sec" aria-labelledby="pin-bawah">
-            <h2 id="pin-bawah">{s("pimpinan.lingkup.judul")}</h2>
+          <Bagian id="pin-bawah" tingkat={2} judul={s("pimpinan.lingkup.judul")}>
             <ul className="pin-list">
               {lain.map((n) => (
                 <li key={n.id}>
@@ -150,7 +172,7 @@ export default async function SimpulPimpinan({
                 </li>
               ))}
             </ul>
-          </section>
+          </Bagian>
         ) : null}
       </main>
       <KakiPintar className="pin-noprint" />

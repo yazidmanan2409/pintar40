@@ -5,13 +5,16 @@ import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import Ikon from "@/components/Ikon";
 import { t, format, type HleEvent, type Persona } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import type { JenisAnggota } from "@/lib/mengajar";
+import { barisHabisBeranda, belumLulus, posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import Tur from "@/components/tur/Tur";
 import { PARAM_BANTUAN } from "@/components/tur/TombolBantuan";
 import { bolehTampilOtomatis, varianBelajar, TUR_BELAJAR } from "@/lib/tur";
@@ -29,6 +32,7 @@ import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import { adaHasilTertutup } from "@/lib/hasil-belajar";
 import { catatanBab, ulangDalamBatas, type Kesempatan } from "@/lib/pengerjaan";
 import type { CatatanBab } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar");
 
@@ -97,7 +101,9 @@ export default async function Belajar({
   const peran = await peranSaya();
   const konteks = konteksPembelajaran(peran);
   const persona: Persona = konteks.mengajar ? "educator" : "learner";
-  const s = (k: HleEvent) => t(k, persona, { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = persona === "learner" ? await tahapSaya() : undefined; // a teacher who also holds a learner placement is read as a teacher: no stage
+  const s = (k: HleEvent) => t(k, persona, { locale, stage });
   // DAISY-10 (D-020). A learner is greeted by first name only, so the next
   // child on a shared tablet does not read a full name; somebody who also holds
   // a staff role may be greeted in full, as on the home page. The same rule as
@@ -164,6 +170,9 @@ export default async function Belajar({
   const baru = await engine.newResults(db).catch(() => new Set<string>());
   for (const k of kandidat) k.hasilBaru = k.posisi.selesai && baru.has(k.tugas.learning_assignment_id);
   // AR-C row 5b, Daisy R5-D: a finished chapter not counted leads when nothing else does (never «nothing waiting» beside it)
+  // S3b (owner decision 21 Dec): the home's honest end tells a PARTICIPANT that no extra attempt is on offer, and asks no one: the participant form is drawn when every chapter not passed is a professional-learning one
+  const belumIds = [...capaian].filter(([, p]) => belumLulus(p)).map(([id]) => id);
+  const jenisBeranda: JenisAnggota = belumIds.length > 0 && (await Promise.all(belumIds.map((id) => engine.isProfessionalLearning(db, id).catch(() => null)))).every((x) => x === true) ? "PARTICIPANT" : "LEARNER";
   const { utama, sisa, tanpaPutusan } = utamaDenganTanpaPutusan(peringkat(kandidat), (k) => capaian.get(k.tugas.learning_assignment_id));
   // Daisy (bcecb425, B3): the way to Hasil Belajar stays once every lesson has closed. Its results are read from the
   // learner's history (the closed lessons), asked only when no assigned lesson has one
@@ -201,12 +210,11 @@ export default async function Belajar({
 
   // ───────────────────────────────────────────────── the first-login tour (UX-1)
   //
-  // WHICH VARIANT. `varianBelajar` is handed nothing, and that is the whole of
-  // the stage decision: this release has no person-scoped stage signal, and the
-  // two it does have — `courses.stage` and the session's assessment stage —
-  // are properties of a course and of a session, not of a learner. Guessing
-  // from either would tell a fifteen-year-old that PINTAR thinks they are
-  // eight, so the stage-neutral variant is what runs (§L-1, Sauron 2026-09-18).
+  // WHICH VARIANT. AR-79 K1 (ruling 117): `varianBelajar` is handed the learner's own derived stage, and nothing else: «sd» only when
+  // tahapSaya() has affirmative evidence (the school name and every placement's Tingkat, src/lib/tahap-belajar.ts), otherwise null, the
+  // stage-neutral variant. `courses.stage` and the session's assessment stage are properties of a course and of a session, not of a
+  // learner, and are never used: guessing from either would tell a fifteen-year-old that PINTAR thinks they are eight (§L-1, Sauron
+  // 2026-09-18, which is why a doubt is always null).
   //
   // WHETHER IT OPENS BY ITSELF. Two exclusions on top of what the database
   // says, both of them about not interrupting work, and neither of them spends
@@ -245,7 +253,7 @@ export default async function Belajar({
     // (the step's own name stays the button's key; the A1 state gives the words it is drawn with)
     if (cat?.jenis === "lanjut") {
       return denganKata(`/belajar/${id}/${instrumen}`, label,
-        cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{durasi}", format.sisa(cat.sisaMenit * 60, locale)));
+        cat.sisaMenit === null ? s("sync.lanjut_polos") : isi(s("sync.lanjut_sisa"), { durasi: format.sisa(cat.sisaMenit * 60, locale) }));
     }
     // an approval offers its instrument's own action, never a bare «Mulai» (Daisy 49c0c4b2)
     if (cat?.jenis === "sekali_lagi") return { href: `/belajar/${id}/${instrumen}`, labelKey: labelTujuan(cat.instrumen === "PRE_TEST" ? "PEMETAAN" : "PENGUASAAN") };
@@ -288,7 +296,7 @@ export default async function Belajar({
       case "tidak_dihitung": return s("siklus.kartu.tidak_dihitung");
       case "waktu_habis": return s("sync.waktu_habis");
       case "lewat_tenggat": return null;   // said by the step's own heading and line (Sharon 10:57Z)
-      case "sekali_lagi": return s("siklus.kartu.sekali_lagi").replace("{instrumen}", s(`jenis.mode.${cat.instrumen}` as HleEvent));
+      case "sekali_lagi": return isi(s("siklus.kartu.sekali_lagi"), { instrumen: s(`jenis.mode.${cat.instrumen}` as HleEvent) });
       default: return null;
     }
   }
@@ -343,20 +351,19 @@ export default async function Belajar({
             persona={persona}
             catatan={tanpaPutusan ? null : barisKartu(utama, catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
             tanpaPutusan={tanpaPutusan}
+            target={capaian.get(utama.tugas.learning_assignment_id) ?? null}
           />
         ) : tugas.length > 0 && !menunggu ? (
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */
-          <section className="pin-sec" id="pin-habis" aria-labelledby="pin-habis-judul">
-            <h2 id="pin-habis-judul">{s("siklus.habis.judul")}</h2>
+          <Bagian id="pin-habis-judul" tingkat={2} judul={s("siklus.habis.judul")} dataAttr={{ "data-beranda-habis": "" }}>
             <div className="pin-tugas">
-              <span className="pin-tstatus">{s("siklus.habis.isi")}</span>
+              <span className="pin-tstatus">{s(barisHabisBeranda(capaian.values(), jenisBeranda) as HleEvent)}</span>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         {diminta.length > 0 ? (
-          <section className="pin-sec" id="pin-diminta" aria-labelledby="pin-diminta-judul">
-            <h2 id="pin-diminta-judul">{s("siklus.diminta.judul")}</h2>
+          <Bagian id="pin-diminta-judul" tingkat={2} judul={s("siklus.diminta.judul")} dataAttr={{ "data-beranda-diminta": "" }}>
             {diminta.map((r) => (
               <div className="pin-perhatian" key={r.request_id} data-permintaan={r.request_id}>
                 <Ikon nama="triangle-alert" kelas="pin-perhatian-ikon" />
@@ -377,12 +384,11 @@ export default async function Belajar({
                 </ul>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {perhatian.length > 0 ? (
-          <section className="pin-sec">
-            <h2>{s("siklus.siap.judul")}</h2>
+          <Bagian id="pin-siap" tingkat={2} judul={s("siklus.siap.judul")}>
             {perhatian.map((k) => (
               <div className="pin-perhatian" key={k.tugas.learning_assignment_id}>
                 <Ikon nama="triangle-alert" kelas="pin-perhatian-ikon" />
@@ -395,7 +401,7 @@ export default async function Belajar({
                 </div>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* THE TOUR'S FIRST TARGET. The anchor is on the section rather than
@@ -403,8 +409,7 @@ export default async function Belajar({
             work here or the empty line — which is what lets step 1 keep its
             place in an empty page without anything being invented to point at
             (§J-1, §J-2). */}
-        <section className="pin-sec" data-tur="daftar">
-          <h2>{s("siklus.milik_anda")}</h2>
+        <Bagian id="pin-milik" tingkat={2} judul={s("siklus.milik_anda")} dataAttr={{ "data-tur": "daftar" }}>
           {tugas.length === 0 ? (
             konteks.mengajar ? (
               // NOT AN ERROR, NOT A REFUSAL, NOT A SETUP STEP. Nobody has
@@ -437,15 +442,14 @@ export default async function Belajar({
               />
             ))
           )}
-        </section>
+        </Bagian>
 
         {/* WP7C. Absent when nobody has been asked, like every other section
             here that has nothing to say — and it says which class and which
             educator, whether this learner has already sent theirs, and the one
             thing to do about it. Nothing else fits in those four facts. */}
         {umpanBalik.length > 0 ? (
-          <section className="pin-sec" aria-labelledby="pin-ub-saya">
-            <h2 id="pin-ub-saya">{s("umpanbalik.murid.judul")}</h2>
+          <Bagian id="pin-ub-saya" tingkat={2} judul={s("umpanbalik.murid.judul")}>
             <p className="pin-mm">{s("umpanbalik.murid.ajakan")}</p>
             {umpanBalik.map((u) => (
               <div className="pin-tugas" key={u.id}>
@@ -464,21 +468,20 @@ export default async function Belajar({
                 </div>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* Q-12. Absent when there is nothing open, like every other section
             here that has nothing to say. */}
         {terbuka.length + berjalan.length > 0 ? (
-          <section className="pin-sec">
-            <h2>{s("siklus.terbuka")}</h2>
+          <Bagian id="pin-terbuka" tingkat={2} judul={s("siklus.terbuka")}>
             {berjalan.map((a) => (
               <div className="pin-tugas" key={a.assessment_assignment_id} data-berjalan-lewat="">
                 <span className="pin-ttitle">{judulAsesmen({ judul: a.title, mode: a.mode, dibuka: a.opens_at }, locale, zonaDari(a.node_id))}</span>
                 <div className="pin-tfoot">
                   <span className="pin-tstatus">{format.number(a.item_count, locale)} {s("siklus.soal")} · {a.node_name}</span>
                   <Link className="pin-btn" href={`/belajar/asesmen/${a.assessment_assignment_id}`}>
-                    {s("sync.lanjut_sisa").replace("{durasi}", format.sisa(detikTersisa(a.tenggat), locale))}
+                    {isi(s("sync.lanjut_sisa"), { durasi: format.sisa(detikTersisa(a.tenggat), locale) })}
                   </Link>
                 </div>
               </div>
@@ -497,18 +500,17 @@ export default async function Belajar({
                 </div>
               </div>
             ))}
-          </section>
+          </Bagian>
         ) : null}
 
         {/* D-195(1), CONTOH LAPORAN 1-murid: every chapter's result on one page, once a chapter has one */}
         {adaHasil ? (
-          <section className="pin-sec" data-hasil-belajar="">
-            <h2>{s("hasilbelajar.judul")}</h2>
+          <Bagian id="pin-hasil-belajar" tingkat={2} judul={s("hasilbelajar.judul")} dataAttr={{ "data-hasil-belajar": "" }}>
             <p className="pin-mm">{s("hasilbelajar.buka_arti")}</p>
             <div className="pin-actions">
               <Link className="pin-btn" href="/belajar/hasil">{s("hasilbelajar.buka")}</Link>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         {/* THEIR CERTIFICATES, THROUGH THE ONE CERTIFICATE ARCHITECTURE.
@@ -519,13 +521,12 @@ export default async function Belajar({
             same rules — there is no second certificate surface, and no second
             kind of certificate for it to show. */}
         {konteks.mengajar ? (
-          <section className="pin-sec">
-            <h2>{s("nav.sertifikat")}</h2>
+          <Bagian id="pin-sertifikat-beranda" tingkat={2} judul={s("nav.sertifikat")}>
             <p className="pin-mm">{s("pembelajaran.sertifikat_arti")}</p>
             <div className="pin-actions">
               <Link className="pin-btn" href="/belajar/sertifikat">{s("siklus.buka")}</Link>
             </div>
-          </section>
+          </Bagian>
         ) : null}
 
         <KakiPintar />
@@ -537,7 +538,7 @@ export default async function Belajar({
       {konteks.turBelajar ? (
         <Tur
           kunci={TUR_BELAJAR}
-          varian={varianBelajar(null)}
+          varian={varianBelajar(stage === "SD" ? "sd" : null)}
           locale={locale}
           persona="learner"
           keadaan={keadaan}

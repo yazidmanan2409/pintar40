@@ -1,6 +1,7 @@
 import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import { t, type HleEvent, type Persona } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { currentLocale } from "@/lib/locale";
 import { currentViewer } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -16,6 +17,7 @@ import { cetakLaporan } from "@/app/laporan/cetak/actions";
 import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/hasil");
 
@@ -35,7 +37,9 @@ export default async function HasilBelajar() {
   const locale = await currentLocale();
   // the words of the reader's own learning: an educator learning is spoken to as on /belajar (WP6B), the figures the same
   const persona: Persona = konteksPembelajaran(await peranSaya()).mengajar ? "educator" : "learner";
-  const s = (k: HleEvent) => t(k, persona, { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, persona, { locale, stage });
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
   const bab = await hasilBelajar(db);
 
@@ -45,7 +49,7 @@ export default async function HasilBelajar() {
       <main id="isi" tabIndex={-1} className="pin-col">
         <div className="pin-head">
           <h1 className="pin-h1">{s("hasilbelajar.judul")}</h1>
-          <p className="pin-intro">{s("hasilbelajar.cakupan").replace("{waktu}", tanggal(new Date(), "cap", locale))}</p>
+          <p className="pin-intro">{isi(s("hasilbelajar.cakupan"), { waktu: tanggal(new Date(), "cap", locale) })}</p>
         </div>
         {/* B2 (§5.2 F; the defect found by the engineer): an empty report offers no «Cetak laporan» */}
         <AksiLaporan kembali={s("nav.belajar")} ke="/belajar" cetak={s("laporan.cetak")} aksi={cetakLaporan} kaki={kataKaki(locale, persona)}
@@ -53,7 +57,7 @@ export default async function HasilBelajar() {
         {bab.length === 0 ? (
           <Kosong jenis="belum" kalimat={s("hasilbelajar.kosong")} aksi={{ href: "/belajar", label: s("nav.belajar") }} />
         ) : (
-          <KomposisiMurid bab={bab} locale={locale} persona={persona} />
+          <KomposisiMurid bab={bab} locale={locale} stage={stage} persona={persona} />
         )}
       </main>
       <KakiPintar className="pin-noprint" />

@@ -16,6 +16,8 @@ import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 
+import { isi } from "@/lib/isi";
+import Bagian from "@/components/blok/Bagian";
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/ulang");
 
 export const dynamic = "force-dynamic";
@@ -76,9 +78,6 @@ export default async function UlangKelas({
           <h1 className="pin-h1">{s("mengajar.ulang.judul")}</h1>
           {/* Daisy (821d3853): on a closed chapter the closed sentence replaces the invitation and the target */}
           {bahan.tertutup ? null : <p className="pin-intro">{s("mengajar.ulang.arti")}</p>}
-          {!bahan.tertutup && bahan.batas !== null ? (
-            <p className="pin-meta">{s("mengajar.murid1.target")} {format.percent(bahan.batas, locale)}</p>
-          ) : null}
         </div>
 
         {sp.ulang === "ok" ? (
@@ -102,8 +101,12 @@ export default async function UlangKelas({
           <input type="hidden" name="penugasan" value={bahan.penugasan} />
           <input type="hidden" name="tugas" value={bahan.tugas} />
 
-          <fieldset className="pin-ulang-murid">
+          {/* Daisy (H1-r1, L-04): the target is the yardstick for the learners listed, so the sentence sits inside this group, under its heading, and describes it */}
+          <fieldset className="pin-ulang-murid" aria-describedby={bahan.batas !== null ? "ulang-target" : undefined}>
             <legend>{s("mengajar.ulang.murid")}</legend>
+            {bahan.batas !== null ? (
+              <p className="pin-hint pin-ulang-target" id="ulang-target">{isi(s("mengajar.ulang.target_bab"), { n: format.percent(bahan.batas, locale) })}</p>
+            ) : null}
             {bahan.murid.length === 0 ? (
               <Kosong jenis="belum" kalimat={s("mengajar.ulang.murid_kosong")} />
             ) : (
@@ -127,9 +130,11 @@ export default async function UlangKelas({
                               const nilai = m.penguasaan === null ? "—" : format.percent(m.penguasaan, locale);
                               const pb = bahan.batas === null ? null : ajar.putusanBaris({ mode: "POST_TEST", penguasaan: m.penguasaan, batas: bahan.batas, gerbang: true, bersertifikasi: m.bersertifikasi });
                               if (!pb || bahan.batas === null) return nilai;
-                              return (pb.putusan === null ? s("mengajar.baris.angka")
-                                : s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)))
-                                .replace("{nilai}", nilai).replace("{target}", format.percent(bahan.batas, locale));
+                              return isi(
+                                pb.putusan === null ? s("mengajar.baris.angka")
+                                  : isi(s("mengajar.baris.putusan"), { putusan: s(`siklus.putusan.${pb.putusan}` as HleEvent) }),
+                                { nilai, target: format.percent(bahan.batas, locale) },
+                              );
                             })()}
                         </small>
                       </span>
@@ -162,8 +167,7 @@ export default async function UlangKelas({
         </form>
         )}
 
-        <section className="pin-sec" aria-labelledby="pin-ulang-riwayat">
-          <h2 id="pin-ulang-riwayat">{s("mengajar.ulang.riwayat")}</h2>
+        <Bagian id="pin-ulang-riwayat" tingkat={2} judul={<>{s("mengajar.ulang.riwayat")}</>}>
           {bahan.permintaan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.ulang.riwayat_kosong")} />
           ) : (
@@ -178,7 +182,7 @@ export default async function UlangKelas({
               ))}
             </dl>
           )}
-        </section>
+        </Bagian>
 
         <KakiPintar />
       </main>

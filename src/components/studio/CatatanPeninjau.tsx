@@ -8,7 +8,9 @@ import { TeksBaris } from "@/components/teks/Teks";
 import type { HleEvent } from "@/lib/hle";
 import { URUTAN_BLOK, blokCatatan, catatanKiniDi, type Catatan } from "@/lib/catatan-kontrak";
 import { tulisCatatanAksi } from "@/app/studio/soal-actions";
+import FormAksi, { TeksAksi } from "@/components/bentuk/FormAksi";
 
+import { isi } from "@/lib/isi";
 /**
  * C2w · «Catatan peninjau» (Daisy, C2W-CATATAN-KATA.md at 535561ed; PLAN-A2B-C2W.md §3.4 B3; Sharon's D4).
  *
@@ -31,10 +33,10 @@ import { tulisCatatanAksi } from "@/app/studio/soal-actions";
  */
 
 type S = (k: HleEvent) => string;
-const isi = (teks: string, v: Record<string, string>) => Object.entries(v).reduce((x, [a, b]) => x.split(`{${a}}`).join(b), teks);
-
 export type FormCatatan = {
   course: string; pelajaran: number; pemilik: string;
+  /** S1: the refusal is about the note's own field (the address names it); the form says it there, not as a line above */
+  bidang: boolean;
   /** the option whose form the address opened, and a refusal said to it */
   buka: string | null; galat: string | null;
   /** the option a save was just made on */
@@ -114,26 +116,22 @@ export default function CatatanPeninjau({ s, mode, item, label, catatan, day, fo
                 <Fragment key={bagian}>
             {form && form.tersimpan === b.label ? <BarisHasil nada="ok">{s("studio.catatan.tersimpan")}</BarisHasil> : null}
             {form && formIni ? (
-              <form id={formId} action={tulisCatatanAksi} className="pin-catatan-form" data-catatan-form={sasaran}>
+              <FormAksi aksi={tulisCatatanAksi} awalan={formId} hasil={form.bidang && form.galat ? { bidang: "isi", kalimat: form.galat } : null} id={formId} className="pin-catatan-form" data={{ "catatan-form": sasaran }}>
                 <input type="hidden" name="course" value={form.course} />
                 <input type="hidden" name="pelajaran" value={String(form.pelajaran)} />
                 <input type="hidden" name="item" value={item} />
                 <input type="hidden" name="opsi" value={b.label} />
                 {diganti ? <input type="hidden" name="menggantikan" value={diganti.id} /> : null}
-                {form.galat ? <BarisHasil nada="gagal">{form.galat}</BarisHasil> : null}
-                <label htmlFor={`${formId}-isi`} className="pin-label">{isi(s("studio.catatan.label"), { label: b.label })}</label>
-                <p className="pin-ket" id={`${formId}-petunjuk`}>
-                  {s("studio.catatan.petunjuk")}
-                  {diganti ? <> {s("studio.catatan.petunjuk_ganti")}</> : null}
-                </p>
-                <textarea id={`${formId}-isi`} className="pin-input pin-alasan-isian" name="isi" rows={4} maxLength={1000}
-                  aria-describedby={`${formId}-petunjuk`} aria-invalid={form.galat ? true : undefined} />
+                {form.galat && !form.bidang ? <BarisHasil nada="gagal">{form.galat}</BarisHasil> : null}
+                <TeksAksi nama="isi" textarea rows={4} maxLength={1000} kelasLabel="pin-label" kelas="pin-input pin-alasan-isian"
+                  label={isi(s("studio.catatan.label"), { label: b.label })}
+                  hint={{ id: `${formId}-petunjuk`, teks: <>{s("studio.catatan.petunjuk")}{diganti ? <> {s("studio.catatan.petunjuk_ganti")}</> : null}</> }} />
                 <div className="pin-aksi">
                   <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.menyimpan")}>{s("studio.catatan.simpan")}</TombolKirim>
                   <Link className="pin-btn pin-quiet" href={form.alamat({}, `catatan-${item}-${b.label}`)}>{s("studio.catatan.batal")}</Link>
                 </div>
                 <SimpanIsian form={formId} ditolak={!!form.galat} pemilik={form.pemilik} />
-              </form>
+              </FormAksi>
             ) : form ? (
               <p className="pin-soal-tindakan">
                 <Link className="pin-studio-tautan" {...(diganti ? { "data-catatan-ganti": sasaran } : { "data-catatan-tulis": sasaran })}

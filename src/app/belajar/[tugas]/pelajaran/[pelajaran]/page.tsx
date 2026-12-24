@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { t, format, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
@@ -44,7 +45,9 @@ export default async function Pelajaran(
   const ulang = ulangMentah && /^[0-9a-f-]{36}$/i.test(ulangMentah) ? ulangMentah : null;
   const locale = await currentLocale();
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
 // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
@@ -76,10 +79,8 @@ export default async function Pelajaran(
           ← {s("cycle.title")}
         </Link>
         <div className="pin-head">
-          <p className="pin-eyebrow">
-            {s("lesson.title")} {format.number(idx + 1, locale)} {s("siklus.dari")}{" "}
-            {format.number(all.length, locale)} · {lesson.modul}
-          </p>
+          {/* H1 · L-51: the lesson and page counts are one line under the page (LessonPlayer), not two competing numbers */}
+          {lesson.modul ? <p className="pin-eyebrow">{lesson.modul}</p> : null}
           <h1 className="pin-h1">{lesson.judul}</h1>
           {lesson.ringkasan ? <p className="pin-intro"><TeksBaris teks={lesson.ringkasan} /></p> : null}
           {lesson.halaman ? (
@@ -102,6 +103,8 @@ export default async function Pelajaran(
             saveProgress={saveLessonProgress}
             savedNote={s("lesson.saved")}
             locale={locale}
+            pelajaranKe={idx + 1}
+            pelajaranTotal={all.length}
             ulang={ulang}
             tandaiUlang={ulang ? tandaiBacaUlang : null}
           />

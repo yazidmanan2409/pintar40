@@ -59,7 +59,7 @@
   - `PINTAR-4.0-MORNING-HANDOFF-2026-10-08.md`.
 - **Terminology:** `docs/coordination/ux/TERMINOLOGY-V1-FREEZE-PACKAGE.md`, `TERMINOLOGY-V1-CHANGE-IMPACT.md`, `UX-POLISH-REGISTER.md`.
 - **Design system:** `ux-1/daisy-experience:docs/coordination/ux/sistem-desain/`. It is **not on main**.
-- **Backup/DR:** `docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`.
+- **Backup/DR:** a document held in the restricted repository.
 - **The 3.0 handoff:** `docs/product/PINTAR-COMPREHENSIVE-HANDOFF-2026-08-28.md`.
 
 ## 3. Missing historical evidence (searched; not recreated)
@@ -95,6 +95,6 @@ To put it on main, either:
    - **Not known:** whether anyone downloaded it; access logs were not read.
    - **Still in the repository:** the source workbooks and keys under `docs/onboarding/`.
 3. **Production is far behind main** and has had no release since 23 Sep. A release is a deliberate owner step (D-004).
-4. **Backup/DR is NOT PASS**: B3–B9 open (`docs/recovery/BACKUP-DR-REVIEW-2026-10-05.md`).
+4. **Backup/DR is NOT PASS**: B3–B9 open (a document held in the restricted repository).
 5. **The application pass** (the design system into `src/`) has not started. APPLICATION READY is a design freeze, not application readiness (03).
 6. **Approved decisions are implementation authority** (D-135). Escalate to the owner only under D-135(b).

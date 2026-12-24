@@ -122,6 +122,7 @@ export const retroTests: SelfTest[] = [
       // Every element that draws an empty sentence (a key with «kosong») is the Empty state, or declared here
       const SEBARIS: Record<string, string> = {
         "src/app/belajar/page.tsx#pembelajaran.kosong_arti": "the second line under a Kosong: what would fill it",
+        "src/app/mengajar/[kelas]/uji-cepat/page.tsx#mengajar.cepat.bab.kosong.jalan": "E4b3 (Daisy): the second line under a Kosong: the way on, what would fill it",
         "src/app/studio/paket/[course]/page.tsx#studio.soal.kosong": "A1: an empty lesson opened from the jump shows its title and this line (A1 §states)",
         "src/components/struktur/PanelStruktur.tsx#config.struktur.kosong": "imported outside Next by its tests (experience): no next/link",
         "src/components/bukti/KeadaanHariIni.tsx#mengajar.bukti.kosong": "imported outside Next by its tests (W8-K01)",
@@ -204,7 +205,7 @@ export const retroTests: SelfTest[] = [
       c.expect(/!soal\.ok \?[\s\S]{0,200}<BarisHasil nada="gagal">\{sl\("studio\.soal\.gagal"\)\}/.test(bag), "a failed read is not said (A1 «gagal»)");
       c.expect(/totalSoal === 0 \?[\s\S]{0,80}<Kosong jenis="belum" kalimat=\{sl\("studio\.soal\.kosong"\)\} \/>/.test(bag), "a package without questions is not the Empty state");
       c.expect(/const l = pelajaranSoal\[iniPelajaran - 1\]/.test(bag) && !/pelajaranSoal\.map\(\(l\b/.test(bag), "more than one lesson is drawn at once");
-      c.expect(/studio\.soal\.posisi", \{ i: format\.number\(sebelumIni \+ qi \+ 1, locale\), n: format\.number\(totalSoal, locale\) \}/.test(bag), "the numbering is not package-wide («Soal i dari n»)");
+      c.expect(/studio\.soal\.posisi"\), \{ i: format\.number\(sebelumIni \+ qi \+ 1, locale\), n: format\.number\(totalSoal, locale\) \}/.test(bag), "the numbering is not package-wide («Soal i dari n»)");
       c.expect(/<form method="get" className="pin-soal-lompat">[\s\S]*?<label htmlFor="pin-soal-pilih">[\s\S]*?<select id="pin-soal-pilih" name="pelajaran"[\s\S]*?<button type="submit"[^>]*>\{sl\("studio\.soal\.buka"\)\}<\/button>/.test(bag)
         && !/onChange/.test(bag), "the jump is not a labelled Select with a button, as a plain GET (never on change)");
       c.expect(/<FokusSoal pelajaran=\{iniPelajaran\} \/>/.test(bag) && /<h3 id="pin-soal-pelajaran" tabIndex=\{-1\}/.test(bag), "after the jump or the pager, focus is not put on the lesson's heading");
@@ -220,7 +221,7 @@ export const retroTests: SelfTest[] = [
         "the key is not marked by badge, icon and word (never colour alone, WCAG 1.4.1)");
       // RESTATED, F1-R1b (INV-03 as amended, ADR-0025): an option has its reason, or names the key correction that withdrew
       // it. Under every option the page shows the reason, or in its place the marker that it is owed; never nothing
-      c.expect(/\{q\.opsi\.map\(\(o\) => \([\s\S]{0,1600}\{o\.alasan === null \? \(\s*<p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>\{sl\("studio\.soal\.alasan_ditarik"\)\.replace\("\{x\}", o\.label\)\}<\/strong><\/p>\s*\) : \(\s*<p className="pin-opsi-alasan">\{sl\("studio\.soal\.alasan"\)\}: <TeksBaris teks=\{o\.alasan\} \/><\/p>\s*\)\}/.test(bag),
+      c.expect(/\{q\.opsi\.map\(\(o\) => \([\s\S]{0,1600}\{o\.alasan === null \? \(\s*<p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>\{isi\(sl\("studio\.soal\.alasan_ditarik"\), \{ x: o\.label \}\)\}<\/strong><\/p>\s*\) : \(\s*<p className="pin-opsi-alasan">\{sl\("studio\.soal\.alasan"\)\}: <TeksBaris teks=\{o\.alasan\} \/><\/p>\s*\)\}/.test(bag),
         "an option's reason, or the marker that it is owed, is not always shown under it");
       return c.verdict("runs soalPaket over a planted client with the API's 1,000-row limit: 2,500 questions in 500 lessons are all read, an empty lesson kept, and a failed read of any table is a failure, never a list; reads the package page: one whole lesson per view with no disclosure, package-wide numbering, a labelled GET jump with a button, focus on the lesson heading after a move, a named pager with disabled ends, the key by badge, icon and word, and every option's reason shown, or the marker that a withdrawn one is owed");
     },
@@ -262,7 +263,8 @@ export const retroTests: SelfTest[] = [
       c.expect(tanda.length === 0, `an optional field marked by its own words, not the one key: ${tanda.join(", ")}`);
       c.expect(!/"studio\.definisi\.opsional"/.test(hle), "a second «(opsional)» key");
       const integritas = readFileSync(join(repoRoot, "src/app/studio/integritas/page.tsx"), "utf8");
-      c.expect(/label=\{s\("studio\.paket\.catatan"\)\} opsional=\{s\("bentuk\.opsional"\)\}/.test(integritas) && k("studio.paket.catatan", "id") === "Catatan",
+      // RESTATED FOR S1: the note is a TeksAksi field whose label still carries the one optional mark
+      c.expect(/<TeksAksi nama="catatan"[^\n]*label=\{<>\{s\("studio\.paket\.catatan"\)\} <span className="pin-opsional">\{s\("bentuk\.opsional"\)\}<\/span><\/>\}/.test(integritas) && k("studio.paket.catatan", "id") === "Catatan",
         "the integrity note is not «Catatan» with the one optional mark");
       // A5 B10: a package's page is headed by its title, the one h1, with Studio's head stepping aside
       const paket = readFileSync(join(repoRoot, "src/app/studio/paket/[course]/page.tsx"), "utf8");
@@ -276,7 +278,7 @@ export const retroTests: SelfTest[] = [
       // A5 C6 (reverse reconciliation): a filtered Bank Soal with nothing left is the Collection's own empty state, with
       // its one way back «Hapus pencarian dan saringan» (koleksi.kosong.reset), no new key; unfiltered, «not yet»
       const bank = readFileSync(join(repoRoot, "src/app/studio/bank/page.tsx"), "utf8");
-      c.expect(/<Kosong jenis="tidak_cocok" kalimat=\{s\("koleksi\.kosong\.judul"\)\.replace\("\{benda\}", s\("studio\.soal\.jumlah"\)\)\}\s*aksi=\{\{ href: "\/studio\/bank", label: s\("koleksi\.kosong\.reset"\) \}\} \/>/.test(bank),
+      c.expect(/<Kosong jenis="tidak_cocok" kalimat=\{isi\(s\("koleksi\.kosong\.judul"\), \{ benda: s\("studio\.soal\.jumlah"\) \}\)\}\s*aksi=\{\{ href: "\/studio\/bank", label: s\("koleksi\.kosong\.reset"\) \}\} \/>/.test(bank),
         "a filtered empty Bank Soal offers no «Hapus pencarian dan saringan» (A5 C6)");
       // B1 (D-166(a)) «No environment row: the «Lingkungan» panel is omitted, never «—»» (reverse reconciliation)
       const konf = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");
@@ -312,7 +314,9 @@ export const retroTests: SelfTest[] = [
       for (const f of [...tsx(join(repoRoot, "src", "app")), ...tsx(join(repoRoot, "src", "components"))]) {
         const rel = f.slice(repoRoot.length + 1).replace(/\\/g, "/");
         const src = readFileSync(f, "utf8");
-        for (const m of src.matchAll(/href=\{`\/mengajar\/\$\{[a-z]+\}\/soal\?/g)) {
+        // RESTATED, S3a: old: every link was href={`/mengajar/${id}/soal?…`}; new: the id may be wrapped in encodeURIComponent (a row-link's path encodes each part, D1-S03); why: S3a draws these
+        // destinations through BarisTautan. Each of the links is still found and still held to the page's own rule (adaBuktiSoal).
+        for (const m of src.matchAll(/href=\{`\/mengajar\/\$\{(?:encodeURIComponent\()?[a-z]+\)?\}\/soal\?/g)) {
           n++;
           const sebelum = src.slice(Math.max(0, m.index! - 260), m.index!);
           c.expect(/adaBuktiSoal\([^)]*\)|perSoal\b/.test(sebelum) && (!/perSoal\b/.test(sebelum) || /const perSoal = adaBuktiSoal\(/.test(src)),
@@ -407,7 +411,8 @@ export const retroTests: SelfTest[] = [
           "the outcome's main group's names with what PINTAR recorded, under its count; every exception is always shown"],
         // Daisy (435a2856, §1.1): what has ended, below the working list; nothing in it can be acted on
         "src/app/mengajar/[kelas]/page.tsx": "the class's ended and withdrawn assignments with when and why, under the working list; none can be acted on",
-        "src/app/pimpinan/page.tsx": "one class's evidence, a drill-down under the node's figures",
+        // RESTATED, S2b: the class cell moved from the page into KelasBukti (the disclosure is the same, its declaration moves with it)
+        "src/components/pimpinan/KelasBukti.tsx": "one class's evidence, a drill-down under the node's figures",
         // AR-C row 2 (Daisy's ARC-KATA §4; L-43, L-55): «Kesempatan sebelumnya (n)» folds a learner's earlier attempts under
         // the result in force, which stays shown in full with its «Minta membaca lagi»; nothing folded can be acted on
         "src/app/mengajar/[kelas]/murid/[orang]/page.tsx": "a learner's earlier Mastery Check attempts, under the result in force, which stays shown in full; none can be acted on",
@@ -507,9 +512,13 @@ export const retroTests: SelfTest[] = [
        */
       const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
       c.expect(/\.pin-cepat-kelas \.pin-mm \{ font-size: var\(--t-body\); line-height: var\(--t-body-lh\); color: var\(--ink-1\); \}/.test(css), "the class figure's base is not at body size in ink-1 (A2 K4)");
-      c.expect(/\.pin-sec > h2\.pin-cepat-rincian-judul \{[^}]*font-size: var\(--t-section\);[^}]*text-transform: none;[^}]*color: var\(--ink-1\);/.test(css), "«Rincian nilai» is still drawn as an eyebrow (A2 K6)");
+      // RESTATED, S3a: old: «Rincian nilai» was an h2 with its own class, restyled by .pin-sec > h2.pin-cepat-rincian-judul out of the eyebrow; new: it is the title of a Bagian (an h2 in the
+      // primitive's own .pin-bagian-judul, section size, ink-1, no uppercase), so the page's own rule is gone; why: S3a draws the section through the one section primitive. The A2 K6 intent
+      // (a section heading, not the eyebrow) is asserted on the primitive's rule.
+      const globals = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
+      c.expect(/\n\.pin-bagian-judul \{[^}]*font-size: var\(--type-section\);[^}]*color: var\(--ink-1\);/.test(globals) && !/\n\.pin-bagian-judul \{[^}]*text-transform: uppercase/.test(globals), "«Rincian nilai» is still drawn as an eyebrow (A2 K6)");
       const hal = readFileSync(join(repoRoot, "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx"), "utf8");
-      c.expect(/<h2 id="pin-cepat-rincian" className="pin-cepat-rincian-judul">\{s\("mengajar\.cepat\.hasil\.rincian"\)\}<\/h2>/.test(hal), "«Rincian nilai» is not the section heading A2 K6 names");
+      c.expect(/<Bagian id="pin-cepat-rincian" tingkat=\{2\}[^>]*judul=\{<>\{s\("mengajar\.cepat\.hasil\.rincian"\)\}<\/>\}>/.test(hal), "«Rincian nilai» is not the section heading A2 K6 names");
       const iFig = hal.indexOf('className="pin-mv pin-num"'), iBase = hal.indexOf('"mengajar.cepat.hasil.dasar"', iFig);
       c.expect(iFig > 0 && iBase > iFig && hal.slice(iFig, iBase).split("<span").length <= 3, "the base is not directly under the figure");
       return c.verdict("reads the stylesheet src/app/experience.css and the source of src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx: the class figure's base sits directly under it at body size in ink-1, and «Rincian nilai» is the section's h2 in t-section, as A2 K4 and K6 were accepted");

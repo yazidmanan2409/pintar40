@@ -532,9 +532,9 @@ export const penutupanTests: SelfTest[] = [
       c.expect(/const mayGrant = isSys === true && peran\.includes\("SYSTEM_ADMIN"\) && pustakaIni\.length > 0;/.test(h),
         "the grant form is not Admin platform's alone");
       c.expect(!/placeholder="id|id sekolah|id izin|\.slice\(0, 8\)/.test(h), "the grant form still asks for an id or shows an id fragment");
-      c.expect(/<select className=\{field\} name="release"[\s\S]*?paketPustaka\.map/.test(h)
-        && /<select className=\{field\} name="institution"[\s\S]*?sekolahTujuan\.map/.test(h)
-        && /<select className=\{field\} name="distribusi"[\s\S]*?izinBerlaku\.map/.test(h),
+      c.expect(/<PilihAksi nama="release"[\s\S]*?paketPustaka\.map/.test(h)
+        && /<PilihAksi nama="institution"[\s\S]*?sekolahTujuan\.map/.test(h)
+        && /<PilihAksi nama="distribusi"[\s\S]*?izinBerlaku\.map/.test(h),
         "the package, the school and the grant to withdraw are not chosen by name");
       // RESTATED, C2w A2B-R2 (Second Eye, this test's author): the open grants are still a read made for the form, now
       // through distribusi_berlaku, the controller-only read (the direct read of release_distributions was always empty:
@@ -572,15 +572,16 @@ export const penutupanTests: SelfTest[] = [
       const c = new Checks();
       const h = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "definisi", "page.tsx"), "utf8");
       const aksi = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "actions.ts"), "utf8");
-      c.expect(/const draf = \(courses \?\? \[\]\)\.filter\(\(c\) => c\.status === "INGESTED"\);/.test(h) && /\{draf\.map\(\(c\) =>/.test(h),
+      c.expect(/const draf = \(courses \?\? \[\]\)\.filter\(\(c\) => c\.status === "INGESTED"\);/.test(h) && /\.\.\.draf\.map\(\(c\) => \(\{ nilai:/.test(h), // RESTATED FOR S1: the chapters are the list a PilihAksi field is given
+        
         "Aturan Penilaian offers chapters that are no longer being drafted");
-      c.expect(!/name="institution"/.test(h), "Aturan Penilaian still asks for a school apart from the chapter");
+      c.expect(!/name="institution"|nama="institution"/.test(h), "Aturan Penilaian still asks for a school apart from the chapter");
       c.expect(!/name="kelulusan"/.test(h), "Aturan Penilaian still asks for a passing rule no verdict reads");
       c.expect(/const MODE_SIKLUS = \["PRE_TEST", "POST_TEST"\];/.test(h) && /filter\(\(b\) => MODE_SIKLUS\.includes\(b\.mode\)\)/.test(h),
         "Aturan Penilaian offers modes the learning cycle never reads");
       // RESTATED FOR L4 (CR-88): the row's form opens by «Ubah» (bukaUbah), and still only while the chapter is a draft
-      c.expect(/\{bab\?\.status === "INGESTED" && bukaUbah\(d\.id\) \? \(\s*<form action=\{saveDefinitionAction\}/.test(h)
-        && !/\{bab\?\.status === "INGESTED" \? \(\s*<form action=\{saveDefinitionAction\}/.test(h),
+      c.expect(/\{bab\?\.status === "INGESTED" && bukaUbah\(d\.id\) \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(h)
+        && !/\{bab\?\.status === "INGESTED" \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(h),
         "a saved rule can be changed after its chapter has moved on");
       c.expect(/const \{ data: bab \} = await supabase\.from\("courses"\)\.select\("institution_id"\)\.eq\("id", course\)\.maybeSingle\(\);/.test(aksi)
         && /put\("institution_id", bab\.institution_id\);/.test(aksi), "the rule's school is not the chapter's own");
@@ -653,10 +654,21 @@ export const penutupanTests: SelfTest[] = [
           const nama = id.startsWith('"') ? id : id;
           c.expect(src.includes(`<SimpanIsian form=${nama} ditolak={`), `${f}: the ${m[1]} form ${nama} does not keep what was sent`);
         }
+        // RESTATED (S1-r1, flagged to Sharon): a Studio form is a <FormAksi aksi={…}> block whose fields are Studio field components; it says a refusal
+        // by its field from the address (the code and the field's name), and SimpanIsian puts back what was typed (nothing typed comes from the
+        // server): so it is counted and held to the same two conditions as a plain form
+        for (const m of src.matchAll(/<FormAksi\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormAksi>/g)) {
+          if (!/<(?:TeksAksi|PilihAksi|RadioAksi|CentangAksi|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
+          n++;
+          const id = /\bid=(\{`[^`]+`\}|"[^"]+")/.exec(m[2])?.[1];
+          c.expect(!!id, `${f}: the ${m[1]} form has no id to keep what was sent`);
+          if (!id) continue;
+          c.expect(src.includes(`<SimpanIsian form=${id} ditolak={`), `${f}: the ${m[1]} form ${id} does not keep what was sent`);
+        }
       }
       c.expect(n >= 9, `only ${n} Studio form(s) with a field found`);
       const komponen = readFileSync(join(ctx.repoRoot, "src", "components", "SimpanIsian.tsx"), "utf8");
-      c.expect(/window\.sessionStorage\.removeItem\(kunci\)/.test(komponen) && /if \(ditolak\) pulihkanIsian\(/.test(komponen)
+      c.expect(/window\.sessionStorage\.removeItem\(kunci\)/.test(komponen) && /if \(ditolak\) \{\s*isi\(\);/.test(komponen) && /pulihkanIsian\(bidang\(\), isian, pemilik\)/.test(komponen) /* RESTATED, S2a: the restore also tells a date field it was filled, and fills again what React emptied after the action */
         && !/localStorage|document\.cookie|fetch\(/.test(komponen), "what was sent is not kept for one press in the tab alone");
       return c.verdict(`each of the ${n} Studio forms a person types into or chooses in keeps what was sent for one press in the tab's `
         + "own session storage (never the address, a cookie or the server) and, when its page says that submission was refused, puts "
@@ -691,8 +703,11 @@ export const penutupanTests: SelfTest[] = [
         `a role's row cannot wrap («${baris}»): its revoke form runs past a 320 px window (CR-94: 374 px)`);
       c.expect(kelas.includes("sm:flex-nowrap"), `a role's row also wraps from 640 px up («${baris}»), where it did not before`);
       // (B1: opened in place, the form is also named like its action; its layout is CR-94's)
-      c.expect(/<form action=\{revokeRoleAction\} className="flex flex-wrap items-center gap-2"(?: aria-label=\{`[^`]*`\})?>/.test(peran),
-        "the revoke form itself changed");
+      // RESTATED, S2a: the form is a FormAksi (aksi=, ariaLabel=); its layout class is unchanged
+      // RV-2 (narrowed at the freeze): FormAksi only; a form that is neither (here: the old plain form) is red
+      const revokeForm = /<FormAksi aksi=\{revokeRoleAction\} awalan=\{`[^`]*`\} id=\{`[^`]*`\} className="flex flex-wrap items-center gap-2"(?: ariaLabel=\{`[^`]*`\})?/;
+      c.expect(revokeForm.test(peran), "the revoke form itself changed");
+      c.expect(!revokeForm.test(peran.replace("<FormAksi aksi={revokeRoleAction}", "<form action={revokeRoleAction}")), "plant not caught: the revoke form is a plain form");
       return c.verdict("the report form's file field may shrink to its column and keeps its own width where it fits (CR-93); a role's "
         + "row in Konfigurasi wraps below 640 px, so its revoke form goes below the name, and from 640 px up stays as it was (CR-94). The seeded crawl measures both "
         + "at 320 px (X.6, D-046)");

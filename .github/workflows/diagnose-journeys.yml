@@ -19,13 +19,6 @@
 name: diagnose · composed journeys
 
 on:
-  push:
-    branches:
-      # D-004: production changes only from main, where only the coordinator
-      # merges. Lane branches (Bob's, Daisy's) never reach production directly.
-      - main
-    paths:
-      - .github/journeys-request.txt
   workflow_dispatch:
 
 permissions:
@@ -49,14 +42,27 @@ jobs:
           - label: head
             ref: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Reserve the stack's host ports first (appended to the setting, read back; CI-T2)
+        # the same lines as .github/actions/local-stack/reserve-ports.sh (its header says why); first, before any step that could
+        # open a connection that is given one of the stack's host ports as its source port
+        run: |
+          set -euo pipefail
+          cur="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          sudo sysctl -q -w "net.ipv4.ip_local_reserved_ports=${cur:+$cur,}54320-54329"
+          now="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          echo "reserved ports: before='${cur}' after='${now}'"
+          for p in $(seq 54320 54329); do
+            tr ',' '\n' <<<"$now" | awk -F- -v p="$p" '{ a = $1; b = ($2 == "" ? $1 : $2) } p + 0 >= a + 0 && p + 0 <= b + 0 { f = 1 } END { exit !f }' \
+              || { echo "::error::port $p is not reserved ('$now')"; exit 1; }
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: probe
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ matrix.ref }}
           path: specimen
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -76,11 +82,6 @@ jobs:
         id: stack
         working-directory: specimen
         run: |
-          # Fix at the cause (12 Nov; journeys run 43272615741, the third «address already in use» on 54322 after 7 Nov's
-          # CI 42376999983 and 42377635978): the stack's host ports 54320-54329 lie in Linux's ephemeral range (32768-60999),
-          # so an outbound connection made before the stack starts (npm ci, Docker's image pulls) can be given 54322 as its
-          # source port, and the database then cannot bind it. Reserved here, no outbound connection is given one of them.
-          sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329
           npx --no-install supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta
           npx --no-install supabase db reset --local
           npx --no-install supabase status -o env > "$RUNNER_TEMP/stack.env"
@@ -125,7 +126,7 @@ jobs:
           tail -80 "$RUNNER_TEMP/app.log" || true
           echo "---- auth service (tail) ----"
           docker ps --format '{{.Names}}' | grep -i auth | head -1 | xargs -r -I{} docker logs --tail 40 {} 2>&1 | grep -iE 'error|otp|mail|smtp|redirect|level":"(warn|error)' | tail -25 || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: journeys-${{ matrix.label }}

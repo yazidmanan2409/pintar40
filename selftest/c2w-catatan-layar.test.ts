@@ -53,7 +53,7 @@ export const KATA_CATATAN: Array<[string, string, string]> = [
   ["studio.catatan.label", "Catatan untuk pilihan {label}", "Note on option {label}"],
   // §8.2 (1fca435c; Sharon's D4): a note never names a learner, the hint's second sentence
   ["studio.catatan.petunjuk", "Apa yang ditunjukkan pilihan ini tentang cara berpikir murid? Jangan menyebut nama atau data murid mana pun. Catatan ini tidak dilihat murid dan tidak mengubah soal atau nilai. Sampai 1000 karakter.",
-    "What does this option show about how learners think? Do not name any learner or include any learner's data. Learners never see this note, and it changes no question or score. Up to 1000 characters."],
+    "What does this option show about how students think? Do not name any student or include any student's data. Students never see this note, and it changes no question or score. Up to 1000 characters."],
   ["studio.catatan.petunjuk_ganti", "Catatan lama tetap tersimpan dan terlihat di Catatan sebelumnya.", "The old note stays saved and visible under Earlier notes."],
   ["studio.catatan.simpan", "Simpan catatan", "Save the note"],
   ["studio.catatan.batal", "Batal", "Cancel"],

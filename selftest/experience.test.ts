@@ -329,6 +329,7 @@ const RESET_SURFACES = [
   "src/app/pimpinan/page.tsx",
   "src/app/pimpinan/[simpul]/page.tsx",
   "src/app/pimpinan/[simpul]/murid/page.tsx",
+  "src/app/pimpinan/[simpul]/soal/page.tsx",
   "src/app/pimpinan/[simpul]/murid/[orang]/page.tsx",
   // UX-1 Slice 3 — the educator's teaching surface, A-F.
   "src/app/mengajar/page.tsx",
@@ -2321,11 +2322,26 @@ export const experienceTests: SelfTest[] = [
       // grants revoked from service_role; no words)
       // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
       // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
-      // MOVED TO 328, E3a: the release move says why not before it is pressed (20270131110000): no brand, tour or screen RPC beyond the one registered read.
+      // MOVED TO 336, E7b: a head of department reports within their own appointment (20270201100000): no brand or tour; two reads registered
+      // MOVED TO 335, E7: a teacher raises a wrong key and only the school administrator decides (20270131180000): no brand or tour; five reads registered
+      // (was) MOVED TO 334, E5: the receiving school is told only that a transfer cannot be carried out (20270131170000): no brand or tour; one read registered
+      // (transfer_actions), one new key (galat.transfer_tak_dapat_dijalankan, Daisy's, E5-A01).
+      // (was) MOVED TO 333, E4d: a receiving school reads the Ulang page, the running-assessment list and the move link through narrow reads (20270131160000): no brand or tour;
+      // two registered reads (ulang_bahan, asesmen_ringkas), no new key (E4D-A01).
+      // (was) MOVED TO 331, E4a rebuild: a receiving school is told which releases its own class may move to (20270131140000): no brand or tour; one
+      // registered read (release_move_options), words reused (no new key).
+      // (was) MOVED TO 332, E4b1 and E4b4: a class is told why a release cannot be made available before it is pressed, and holds one release of a line (20270131150000): no brand
+      // or tour; one read registered (assign_readiness), no new key beyond Daisy's two (E4B1-A01).
+      // (was) MOVED TO 330, E4c: the certificate review says before it is pressed that the result no longer passes (20270131130000): no brand,
+      // tour or new RPC; one existing read gains a key (the words are in hle.ts, E4C-A01).
+      // (was) MOVED TO 329, E2a: the database holds the content check at the mark and the approval (20270131120000): no brand or tour; one
+      // screen read registered (content_check_state), the words are in hle.ts (E2A-A01).
+      // (was) MOVED TO 328, E3a: the release move says why not before it is pressed (20270131110000): no brand, tour or screen RPC beyond the one registered read.
       // (was) MOVED TO 327, KC1: a started class stays on its test when a key is corrected (20270131100000): no brand, tour or screen RPC.
       // (was) MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
       // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
-      c.expect(migrations.length === 328, `${migrations.length} migrations; the frozen baseline has 328`);
+      // MOVED TO 337, P1: the direct read of per-learner evidence (20270202100000): two policies restated, no function, no grant, no brand, tour or screen RPC.
+      c.expect(migrations.length === 337, `${migrations.length} migrations; the frozen baseline has 337`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -2436,7 +2452,10 @@ export const experienceTests: SelfTest[] = [
       c.expect(informal("Anda bertemu guru yang berilmu.").length === 0, "the guard trips on an ordinary word ending in -mu");
 
       // HALF ONE: what the copy table renders to a learner or to the public.
-      const rendered = renderAll().filter((r) => r.locale === "id" && (r.persona === "learner" || r.persona === "public"));
+      // RESTATED, AR-79 K1 (Daisy's KEPUTUSAN-KAMU-SD, 30 Nov, ruling 117; Daisy's harapan ARK1-KATA): an SD learner's own screens speak «kamu», so a
+      // stage-SD telling is NOT held to «Anda» here. It is held by K1-G01 (never on a record, sign-in, recovery, printed or mailed key) and K1-G02
+      // (only the learner persona, no «Anda» in it, the English unchanged). Every other telling, every other stage included, stays under this rule.
+      const rendered = renderAll().filter((r) => r.locale === "id" && (r.persona === "learner" || r.persona === "public") && r.stage !== "SD");
       c.expect(rendered.length > 200, `only ${rendered.length} learner/public Indonesian telling(s) swept`);
       for (const r of rendered) {
         const hits = informal(r.text);
@@ -4285,10 +4304,19 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 323, AR-D's 20270129100000 is not a tour RPC (RESTATED, AR-D).
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
       // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
-      // MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
+      // (was) MOVED TO 331, the E4a rebuild's 20270131140000 is not a tour RPC (RESTATED, E4a).
+      // MOVED TO 336, E7b's 20270201100000 is not a tour RPC (RESTATED, E7b).
+      // MOVED TO 335, E7's 20270131180000 is not a tour RPC (RESTATED, E7).
+      // (was) MOVED TO 334, E5's 20270131170000 is not a tour RPC (RESTATED, E5).
+      // (was) MOVED TO 333, E4d's 20270131160000 is not a tour RPC (RESTATED, E4d).
+      // (was) MOVED TO 332, E4b1/E4b4's 20270131150000 is not a tour RPC (RESTATED, E4b).
+      // (was) MOVED TO 330, E4c's 20270131130000 is not a tour RPC (RESTATED, E4c).
+      // (was) MOVED TO 329, E2a's 20270131120000 is not a tour RPC (RESTATED, E2a).
+      // (was) MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
       // (was) MOVED TO 327, KC1's 20270131100000 is not a tour RPC (RESTATED, KC1).
       // (was) MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
-      c.expect(migs.length === 328, `${migs.length} migrations; the baseline has 328`);
+      // MOVED TO 337, P1's 20270202100000 is not a tour RPC (RESTATED, P1): two policies restated, no function.
+      c.expect(migs.length === 337, `${migs.length} migrations; the baseline has 337`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
@@ -4378,12 +4406,14 @@ export const experienceTests: SelfTest[] = [
         "the stage-guess scanner does not catch a course stage");
       c.expect(TEBAK.test('if (murid.age < 12) {'), "the stage-guess scanner does not catch an age");
 
-      // 4. THE CALL SITE PASSES NOTHING, and it is read rather than trusted.
+      // 4. THE CALL SITE PASSES ONLY THE LEARNER'S OWN DERIVED STAGE, and it is read rather than trusted.
+      // RESTATED, AR-79 K1 (ruling 117; K1-STEP0-MAP §10, Sharon's rulings): there is now a person-scoped source, `tahapSaya()` (src/lib/tahap-saya.ts,
+      // affirmative evidence only, every doubt null). The call is `varianBelajar(stage === "SD" ? "sd" : null)`; a course stage, an age or a literal «sd» stays refused.
       const belajar = code(readFileSync(join(repoRoot, "src", "app", "belajar", "page.tsx"), "utf8"));
       const panggilan = [...belajar.matchAll(/varianBelajar\(([^)]*)\)/g)].map((m) => m[1].trim());
       c.expect(panggilan.length === 1, `varianBelajar is called ${panggilan.length} times on the learner landing`);
-      c.expect(panggilan[0] === "null",
-        `the learner landing passes \`${panggilan[0]}\` as a stage; no legitimate person-scoped source exists`);
+      c.expect(panggilan[0] === 'stage === "SD" ? "sd" : null',
+        `the learner landing passes \`${panggilan[0]}\` as a stage; only the learner's own derived stage (tahapSaya) is a legitimate source`);
 
       // 5. THE MACHINERY IS NEVER SHOWN. Not on a tour surface, not in its copy.
       const MESIN = /\bRasch\b|\btheta\b|\blogit\b|\bIRT\b|ability|discrimination|p-?value|difficulty|calibration/i;
@@ -4781,7 +4811,9 @@ export const experienceTests: SelfTest[] = [
       ].filter((f) => /\.tsx$/.test(f));
       for (const f of surfaces) {
         const src = readFileSync(f, "utf8");
-        for (const m of src.matchAll(/data-tur="([a-z]+)"/g)) anchorAda.add(m[1]);
+        // RESTATED, S3a: old: an anchor was an attribute data-tur="x"; new: also the Bagian primitive's dataAttr {"data-tur": "x"}; why: the home's two sections (kelas, berjalan) are Bagian now,
+        // and the tour's step must still point at an anchor a real surface carries.
+        for (const m of src.matchAll(/data-tur"?(?:=|:\s*)"([a-z]+)"/g)) anchorAda.add(m[1]);
         const i = src.indexOf("kosong={");
         if (i < 0) continue;
         let depth = 0, j = i + "kosong=".length;
@@ -5811,12 +5843,12 @@ export const experienceTests: SelfTest[] = [
       //    about how many pages Management ought to have: its value is that a
       //    route added without a gate cannot slip in unnoticed. MOVED 4 -> 6
       //    for WP7C's two class-feedback routes, and 6 -> 7 for WP7D's
-      //    per-class operating page. Every one of them asks
+      //    per-class operating page, and 7 -> 8 for E7b's head-of-department Questions page. Every one of them asks
       //    `simpulDalamLingkup` and refuses through the one refusal page, and
       //    is therefore held to this rule alongside WP4's four.
       const halaman = files.filter((f) => /^src\/app\/pimpinan\/.*page\.tsx$/.test(f));
-      c.expect(halaman.length === 7,
-        `${halaman.length} Management page(s); WP4 builds four, WP7C two and WP7D one`);
+      c.expect(halaman.length === 8,
+        `${halaman.length} Management page(s); WP4 builds four, WP7C two, WP7D one and E7b one (the head of department's Questions)`);
       for (const f of halaman) {
         const body = src.get(f) ?? "";
         c.expect(/lingkupPimpinan\(\)|simpulDalamLingkup\(/.test(body),
@@ -6144,8 +6176,9 @@ export const experienceTests: SelfTest[] = [
         "the readiness section took a warning ground");
       const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
       const blok = css.slice(css.indexOf(".pin-kesiapan {"));
-      c.expect(/status-info-soft/.test(blok.slice(0, 200)),
-        "the readiness ground is no longer the quiet one");
+      // RESTATED, S2b (R6; Pete's spec row 7, Daisy): old, the quiet ground was the blue «info» one (/status-info-soft/); new, a NEUTRAL surface (blue stays a reviewer's note): still no warning ground
+      c.expect(/surface-1/.test(blok.slice(0, 200)) && !/status-info|status-attention|status-blocked/.test(blok.slice(0, 200)),
+        "the readiness ground is no longer the quiet, neutral one");
 
       // 7. NO ZERO STANDS IN FOR A WITHHELD FIGURE anywhere on the surface.
       for (const f of walk(join(repoRoot, "src", "app", "pimpinan"))
@@ -9381,7 +9414,7 @@ export const experienceTests: SelfTest[] = [
         const baris = (x: string, nama: string) => {
           const i = x.indexOf(`<strong class="pin-str-nama">${nama}</strong>`);
           const a = i < 0 ? -1 : x.lastIndexOf('<div class="pin-str-baris', i);
-          const b = i < 0 ? -1 : x.indexOf('<div aria-live="polite">', i);
+          const b = i < 0 ? -1 : x.indexOf('<div>', i);
           return a >= 0 && b > a ? x.slice(a, b) : "";
         };
         const formDengan = (x: string, nama: string, id: string) => {
@@ -10969,7 +11002,10 @@ export const experienceTests: SelfTest[] = [
        *    class inside the department lands on the department (CI #194 found
        *    "5A" sorting before "Matematika" on the seed).
        */
-      const pimpinan = code(readFileSync(join(repoRoot, "src", "app", "pimpinan", "page.tsx"), "utf8"));
+      const pimpinanHalaman = code(readFileSync(join(repoRoot, "src", "app", "pimpinan", "page.tsx"), "utf8"));
+      // RESTATED, S2b: a class's cell on /pimpinan is drawn by KelasBukti (old: inline in the page); the page and the cell are read together, as one surface
+      const kelasBukti = code(readFileSync(join(repoRoot, "src", "components", "pimpinan", "KelasBukti.tsx"), "utf8"));
+      const pimpinan = pimpinanHalaman + "\n" + kelasBukti;
       {
         const akar = "00000000-0000-4000-8000-0000000000a1";
         const dept = { id: "00000000-0000-4000-8000-0000000000d1", nama: "Matematika", jalur: [akar, "00000000-0000-4000-8000-0000000000d1"] };
@@ -11003,14 +11039,17 @@ export const experienceTests: SelfTest[] = [
       // `bukti` or a class's list, so that is checked where it is decided.
       const pimLib = code(readFileSync(join(repoRoot, "src", "lib", "pimpinan.ts"), "utf8"));
       c.expect(/return e\.status !== "not_permitted" && e\.status !== "unavailable";/.test(pimLib)
-        && /return out\.filter\(terbaca\);/.test(pimLib) && /bukti: bukti\.filter\(terbaca\)/.test(pimLib),
+        // RESTATED, S2b (the leader's evidence read is the one authority, src/lib/peserta-kelas.ts): old «out.filter(terbaca)» / «bukti.filter(terbaca)», new the same filter plus the class participants figure left out
+        && /return untukPemimpin\(out, terbaca\);/.test(pimLib) && /bukti: untukPemimpin\(bukti, terbaca\)/.test(pimLib),
         "a refusal can reach Pimpinan's figures, so a figure there no longer means the reader may read it");
       c.expect(/const bacaSekolah = bukti\.some\(\(e\) => e\.metric_id\?\.startsWith\("institution\."\)\);/.test(pimpinan)
         // RESTATED FOR H9 (Daisy, C1): each link also says where the report was opened from (`dari`), so its way back is named
-        && /\{bacaSekolah \? \(\s*<Link className="pin-btn" href=\{`\/dekan\/ringkasan\?simpul=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\s*\{s\("pimpinan\.laporan\.sekolah"\)\}/.test(pimpinan),
+        // RESTATED, S2b (spec row 6): the destination is a row-link (old «<Link className="pin-btn" href=…>{s(…)}», new «<BarisTautan href=…>{s(…)}</BarisTautan>» in a list item); same condition, same address, same words
+        && /\{bacaSekolah \? \(\s*<li>\s*<BarisTautan href=\{`\/dekan\/ringkasan\?simpul=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\{s\("pimpinan\.laporan\.sekolah"\)\}/.test(pimpinan),
         "Pimpinan does not link the school summary exactly where the reader may read a school figure");
       c.expect(/const bacaKelas = diKelas && bukti\.some\(\(e\) => e\.metric_id\?\.startsWith\("class\."\)\);/.test(pimpinan)
-        && /\{bacaKelas \? \(\s*<Link className="pin-btn" href=\{`\/edukator\/ringkasan\?kelas=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\s*\{s\("pimpinan\.laporan\.kelas"\)\}/.test(pimpinan),
+        // RESTATED, S2b (spec row 6): as above, the class summary destination is a row-link
+        && /\{bacaKelas \? \(\s*<li>\s*<BarisTautan href=\{`\/edukator\/ringkasan\?kelas=\$\{encodeURIComponent\(dipilih\.id\)\}&dari=pimpinan`\}>\{s\("pimpinan\.laporan\.kelas"\)\}/.test(pimpinan),
         "Pimpinan, standing at a class the reader may read, does not link that class's summary");
       {
         // inside a class's disclosure only when it has figures the reader may read
@@ -11076,16 +11115,20 @@ export const experienceTests: SelfTest[] = [
       const periksa = (src: string) => {
         const salah: string[] = [];
         let n = 0;
-        for (const m of src.matchAll(/<form\b([^>]*)>/g)) {
-          if (!/\baction=\{/.test(m[1])) continue;
-          n++;
-          const akhir = src.indexOf("</form>", m.index!);
+        // RESTATED FOR S1: a Studio form is drawn as <FormAksi aksi={…}> (its <form> is the one wrapper in FormAksi.tsx, which draws
+        // whatever its page puts inside it): the button is checked in each such block, and the wrapper's own <form> is not a form of its own
+        for (const m of src.matchAll(/<(form|FormAksi)\b([^>]*)>/g)) {
+          const bungkus = m[1] === "FormAksi";
+          if (!new RegExp(bungkus ? "\\baksi=\\{" : "\\baction=\\{").test(m[2])) continue;
+          const akhir = src.indexOf(bungkus ? "</FormAksi>" : "</form>", m.index!);
           const isi = src.slice(m.index! + m[0].length, akhir < 0 ? undefined : akhir);
+          if (!bungkus && /\{children\}/.test(isi) && /\baction=\{(?:b\.kirim|aksi)\}/.test(m[2])) continue;
+          n++;
           const polos = [...isi.matchAll(/<button\b[^>]*>/g)].map((b) => b[0]).filter((b) => !/type="button"/.test(b));
           // Readiness B4 (Daisy, 8 Nov): a destructive act submits through KonfirmasiBahaya, whose confirmed act is its own
           // TombolKirim (checked below); its first press is a type="button"
           if (polos.length || /<input\b[^>]*type="submit"/.test(isi) || !/<(TombolKirim|KonfirmasiBahaya)\b/.test(isi)) {
-            salah.push(`<form action={${/\baction=\{([^}]*)\}/.exec(m[1])?.[1]}}>: ${polos[0] ?? (/<TombolKirim\b/.test(isi) ? "an input submit" : "no TombolKirim")}`);
+            salah.push(`<${m[1]} ${bungkus ? "aksi" : "action"}={${/\b(?:action|aksi)=\{([^}]*)\}/.exec(m[2])?.[1]}}>: ${polos[0] ?? (/<TombolKirim\b/.test(isi) ? "an input submit" : "no TombolKirim")}`);
           }
         }
         return { n, salah };
@@ -11113,8 +11156,10 @@ export const experienceTests: SelfTest[] = [
       const ditanam = periksa(`<form action={simpan}><input name="x" /><button className="pin-btn">Simpan</button></form>`);
       const tanpaTipe = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button>Lagi</button></form>`);
       const baik = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button type="button">Batal</button></form>`);
-      c.expect(ditanam.salah.length === 1 && tanpaTipe.salah.length === 1 && baik.salah.length === 0,
-        "the control: a planted plain button, or a second untyped button, is not caught, or a cancel button is");
+      const studioTanpa = periksa(`<FormAksi aksi={simpan} awalan="x" locale={locale}><TeksAksi nama="a" label="A" /></FormAksi>`);
+      const studioBaik = periksa(`<FormAksi aksi={simpan} awalan="x" locale={locale}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim></FormAksi>`);
+      c.expect(ditanam.salah.length === 1 && tanpaTipe.salah.length === 1 && baik.salah.length === 0 && studioTanpa.salah.length === 1 && studioBaik.salah.length === 0,
+        "the control: a planted plain button, or a second untyped button, or a Studio form without its button, is not caught, or a cancel button is");
 
       /**
        * 2. THE BUTTON ITSELF: it reads its own form's status, is disabled and
@@ -11165,7 +11210,8 @@ export const experienceTests: SelfTest[] = [
           `(${locale}) a staff refusal still sends an adult to a teacher, or a learner's no longer does: ${staf} / ${murid}`);
       }
       const tolak = code(readFileSync(join(repoRoot, "src", "components", "HalamanPenolakan.tsx"), "utf8"));
-      c.expect(/const s = \(k: HleEvent\) => t\(k, persona, \{ locale \}\);/.test(tolak) && /\{s\("tolak\.arti"\)\}/.test(tolak),
+      // RESTATED, AR-79 K1: the refusal page may also carry the learner's derived stage (`{ locale, stage }`), still through the reader's own persona
+      c.expect(/const s = \(k: HleEvent\) => t\(k, persona, \{ locale(?:, stage)? \}\);/.test(tolak) && /\{s\("tolak\.arti"\)\}/.test(tolak),
         "the refusal page does not say tolak.arti in its reader's own register");
       // RESTATED (Z, R-10): the page and its one navigation source, NavKonfigurasi, which it draws
       const konf = code(readFileSync(join(repoRoot, "src", "app", "konfigurasi", "page.tsx"), "utf8")) + code(readFileSync(join(repoRoot, "src", "components", "konfigurasi", "NavKonfigurasi.tsx"), "utf8"));
@@ -12272,7 +12318,9 @@ export const experienceTests: SelfTest[] = [
         c.expect(judul.includes(t("posttest.title", "learner", { locale })) && arti !== TANPA_SALINAN && arti !== judul,
           `(${locale}) the ready section reads "${judul}" / "${arti}"`);
       }
-      c.expect(/<h2>\{s\("siklus\.siap\.judul"\)\}<\/h2>/.test(beranda) && /s\("siklus\.siap\.arti"\)/.test(beranda)
+      // S3b, an honest restatement (markup only; Bob 21 Dec): OLD: the ready section's title is <h2>{s("siklus.siap.judul")}</h2>; NEW: it is the title of the Bagian that draws the h2
+      // (<Bagian id="pin-siap" … judul={s("siklus.siap.judul")}>). WHY: the home's sections are drawn through Bagian (S3B-U06). The assertion is unchanged: the ready section is headed, explained and buttoned.
+      c.expect(/<Bagian id="pin-siap" tingkat=\{2\} judul=\{s\("siklus\.siap\.judul"\)\}>/.test(beranda) && /s\("siklus\.siap\.arti"\)/.test(beranda)
         && /\{s\(labelTujuan\("PENGUASAAN"\)\)\}/.test(beranda),
         "the learning home's ready section is not headed, explained and buttoned as the ready list");
       const kunciBeranda = [...new Set([...beranda.matchAll(/s\("([a-z0-9_.]+)"\)/g)].map((m) => m[1]))];
@@ -12515,7 +12563,7 @@ export const experienceTests: SelfTest[] = [
        */
       for (const f of [["src", "app", "studio", "kanonik", "page.tsx"]]) {
         const src = baca(...f);
-        c.expect(/<span>\{s\("studio\.sekolah"\)\}<\/span>\s*<select className=\{field\} name="institution"/.test(src) && !/config\.section\.roles/.test(src),
+        c.expect(/<PilihAksi nama="institution" label=\{s\("studio\.sekolah"\)\}/.test(src) && !/config\.section\.roles/.test(src),
           `${f.slice(2).join("/")}: the school picker is not labelled «Sekolah»`);
       }
       c.expect(!/name="institution"/.test(baca("src", "app", "studio", "definisi", "page.tsx")),
@@ -12573,7 +12621,8 @@ export const experienceTests: SelfTest[] = [
        *    and each form names the class it moves.
        */
       c.expect(/<h2 className="pin-studio-h3">\{s\("studio\.paket\.pindah\.judul"\)\}<\/h2>/.test(paket)
-        && /<span>\{s\("studio\.paket\.pindah\.tujuan"\)\}<\/span>/.test(paket)
+        // RESTATED FOR S1: the picker is a PilihAksi field whose label is the same word
+        && /<PilihAksi nama="release" label=\{s\("studio\.paket\.pindah\.tujuan"\)\}/.test(paket)
         && /\{s\("studio\.paket\.pindah\.tombol"\)\}<\/TombolKirim>/.test(paket)
         && /\{namaKelas\.get\(a\.node_id as string\) \?\? "—"\}/.test(paket) && !/studio\.paket\.tugaskan/.test(paket),
         "the move form is not headed, labelled and buttoned as a move, or does not name the class it moves");

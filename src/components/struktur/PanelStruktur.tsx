@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { createContext, useActionState, useContext, useEffect, useRef, useState } from "react";
 import { tahunPendek } from "@/lib/kenaikan";
 import { useRouter } from "next/navigation";
 import TombolKirim from "@/components/TombolKirim";
@@ -35,6 +35,15 @@ type Aksi = (prev: HasilStruktur | null, fd: FormData) => Promise<HasilStruktur>
 /** What a form remembers of its last press: the answer, and the name it was about. */
 type Jejak = { hasil: HasilStruktur; nama: string } | null;
 type Apa = "dibuat" | "diubah" | "dinonaktifkan";
+/** the one success the panel says (L-90): the last, replaced by the next press; a refusal clears it and is said where its form is */
+type Sukses = { apa: Apa; nama: string } | null;
+const LaporSukses = createContext<(x: Sukses) => void>(() => undefined);
+/** the field of a form a refusal is about (the form's closed list); every other code is about no one field */
+const BIDANG_KODE: Partial<Record<KodeStruktur, "nama" | "tahun_ajaran" | "alasan">> = {
+  STRUCTURE_NAME_INVALID: "nama", STRUCTURE_NAME_TAKEN: "nama", STRUCTURE_YEAR_INVALID: "tahun_ajaran", STRUCTURE_YEAR_MISMATCH: "tahun_ajaran", STRUCTURE_YEAR_OUT_OF_RANGE: "tahun_ajaran", STRUCTURE_REASON_REQUIRED: "alasan",
+};
+const tentang = (j: Jejak, bidang: "nama" | "tahun_ajaran" | "alasan") => !!j && !j.hasil.ok && BIDANG_KODE[j.hasil.code] === bidang;
+const idPesan = (id: string) => `str-pesan-${id}`;
 
 /**
  * STRUKTUR SEKOLAH (DAISY-05; D-006, D-022, D-027). One school's Bagian,
@@ -70,6 +79,7 @@ export default function PanelStruktur({
   tahunKini: string;
 }) {
   const s = (k: HleEvent) => t(k, "staff", { locale });
+  const [sukses, setSukses] = useState<Sukses>(null);
 
   if (rows === null) {
     return (
@@ -81,7 +91,10 @@ export default function PanelStruktur({
 
   const pohon = pohonStruktur(rows);
   return (
+    <LaporSukses.Provider value={setSukses}>
     <div className="pin-str">
+      {/* L-90: ONE line says the last success of the panel, wherever it was done; a refusal is said at its own form */}
+      {sukses ? <KalimatSukses sukses={sukses} locale={locale} /> : null}
       {/* The order a school is built in, said once: Gladys's sheet reads the
           same way, and a new school sees the path to its first Kelas before
           it has anything to click. */}
@@ -137,6 +150,21 @@ export default function PanelStruktur({
       )}
       <FormTambah locale={locale} tingkatan="BAGIAN" aksi={buatBagianAksi} induk={{ nama: "institusi", id: institusi }} />
     </div>
+    </LaporSukses.Provider>
+  );
+}
+
+/** the panel's one success line */
+function KalimatSukses({ sukses, locale }: { sukses: NonNullable<Sukses>; locale: Locale }) {
+  const s = (k: HleEvent) => t(k, "staff", { locale });
+  return (
+    <BarisHasil nada="ok">
+      {sukses.apa === "diubah" ? (
+        <>{s("config.struktur.ok.diubah")} <strong>{sukses.nama}</strong>.</>
+      ) : (
+        <><strong>{sukses.nama}</strong> {s(sukses.apa === "dibuat" ? "config.struktur.ok.dibuat" : "config.struktur.ok.dinonaktifkan")}</>
+      )}
+    </BarisHasil>
   );
 }
 
@@ -145,17 +173,20 @@ export default function PanelStruktur({
  * name it was about. A thrown action (the network dropped) is an answer too:
  * "not saved", and the list is read again all the same.
  */
-function useAksi(aksi: Aksi, setelah?: (h: HasilStruktur) => void) {
+function useAksi(aksi: Aksi, apa: Apa, setelah?: (h: HasilStruktur) => void) {
   const router = useRouter();
+  const lapor = useContext(LaporSukses);
   return useActionState(async (_prev: Jejak, fd: FormData): Promise<Jejak> => {
     const nama = String(fd.get("nama") ?? "").trim();
     let hasil: HasilStruktur;
+    lapor(null);
     try {
       hasil = await aksi(null, fd);
     } catch {
       hasil = { ok: false, code: "STRUCTURE_FAILED" };
     }
     setelah?.(hasil);
+    if (hasil.ok) lapor({ apa, nama });
     // BOB-08(d): the list is read again after EVERY answer. A success is
     // re-read by the action itself (`revalidatePath` sends the fresh page back
     // with the answer); anything else -- a refusal, a failure, a dropped
@@ -165,22 +196,10 @@ function useAksi(aksi: Aksi, setelah?: (h: HasilStruktur) => void) {
   }, null);
 }
 
-/** The line under a form: what happened, or the refusal's own sentence. */
-function Pesan({ jejak, apa, locale }: { jejak: Jejak; apa: Apa; locale: Locale }) {
-  if (!jejak) return null;
-  const s = (k: HleEvent) => t(k, "staff", { locale });
-  if (jejak.hasil.ok) {
-    return apa === "diubah" ? (
-      <BarisHasil nada="ok">
-        {s("config.struktur.ok.diubah")} <strong>{jejak.nama}</strong>.
-      </BarisHasil>
-    ) : (
-      <BarisHasil nada="ok">
-        <strong>{jejak.nama}</strong> {s(apa === "dibuat" ? "config.struktur.ok.dibuat" : "config.struktur.ok.dinonaktifkan")}
-      </BarisHasil>
-    );
-  }
-  return <BarisHasil nada="gagal">{kalimatGagal(jejak.hasil.code, jejak.hasil.ref, locale)}</BarisHasil>;
+/** The line under a form: a refusal's own sentence (a success is the panel's one line). */
+function Pesan({ jejak, id, locale }: { jejak: Jejak; id: string; locale: Locale }) {
+  if (!jejak || jejak.hasil.ok) return null;
+  return <BarisHasil nada="gagal" id={idPesan(id)}>{kalimatGagal(jejak.hasil.code, jejak.hasil.ref, locale)}</BarisHasil>;
 }
 
 /** "Tambah Bagian / Tingkat / Kelas" under its parent. The name field stays filled after a refusal. */
@@ -207,27 +226,40 @@ function FormTambah({
   const [nama, setNama] = useState("");
   const [tahun, setTahun] = useState(tahunBawaan ?? "");
   const [untuk, setUntuk] = useState<"murid" | "guru">("murid");
-  const [jejak, kirim, sibuk] = useAksi(aksi, (h) => {
+  const [jejak, kirim, sibuk] = useAksi(aksi, "dibuat", (h) => {
     if (h.ok) { setNama(""); setUntuk("murid"); }
   });
+  // the focus goes where the next keystroke belongs: the name field after a success (its text is selected on focus), the refused field after a refusal
+  const isianNama = useRef<HTMLInputElement>(null);
+  const isianTahun = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!jejak) return;
+    if (jejak.hasil.ok) isianNama.current?.focus();
+    else if (tentang(jejak, "tahun_ajaran")) isianTahun.current?.focus();
+    else if (tentang(jejak, "nama")) isianNama.current?.focus();
+  }, [jejak]);
   const idNama = `str-nama-${tingkatan}-${induk.id}`;
   const idTahun = `str-tahun-${induk.id}`;
   return (
     <div className={`pin-str-tambah pin-str-tambah-${tingkatan.toLowerCase()}`}>
-      <form action={kirim} className="pin-str-tambah-form">
+      <form action={kirim} noValidate className="pin-str-tambah-form">
         <input type="hidden" name={induk.nama} value={induk.id} />
         <div className="pin-str-isian">
           <label htmlFor={idNama}>{s(KUNCI_JENIS[tingkatan])}</label>
           <input
+            ref={isianNama}
             id={idNama}
             name="nama"
             className="pin-input"
             value={nama}
             onChange={(e) => setNama(e.target.value)}
+            onFocus={(e) => e.currentTarget.select()}
             placeholder={s(KUNCI_CONTOH[tingkatan])}
             maxLength={80}
             required
             autoComplete="off"
+            aria-invalid={tentang(jejak, "nama") ? true : undefined}
+            aria-describedby={tentang(jejak, "nama") ? idPesan(idNama) : undefined}
           />
         </div>
         {/* BOB-43 / DAISY-32 (D-069(d)): what a new Bagian is for, asked once; its Tingkat and Kelas follow it */}
@@ -249,6 +281,7 @@ function FormTambah({
           <div className="pin-str-isian pin-str-isian-tahun">
             <label htmlFor={idTahun}>{s("config.struktur.tahun")}</label>
             <input
+              ref={isianTahun}
               id={idTahun}
               name="tahun_ajaran"
               className="pin-input"
@@ -257,6 +290,8 @@ function FormTambah({
               inputMode="numeric"
               required
               autoComplete="off"
+              aria-invalid={tentang(jejak, "tahun_ajaran") ? true : undefined}
+              aria-describedby={tentang(jejak, "tahun_ajaran") ? idPesan(idNama) : undefined}
             />
           </div>
         )}
@@ -269,8 +304,8 @@ function FormTambah({
           {s("config.struktur.tahun_ikut")} <span className="pin-num">{tahunPendek(tahunIkut)}</span>
         </p>
       ) : null}
-      <div aria-live="polite">
-        <Pesan jejak={jejak} apa="dibuat" locale={locale} />
+      <div>
+        <Pesan jejak={jejak} id={idNama} locale={locale} />
       </div>
     </div>
   );
@@ -300,11 +335,11 @@ function BarisSimpul({ simpul, locale }: { simpul: SimpulStruktur; locale: Local
     }
   }, [mode]);
   const [terakhir, setTerakhir] = useState<Apa>("diubah");
-  const [jejakUbah, kirimUbah, sibukUbah] = useAksi(ubahNamaStrukturAksi, (h) => {
+  const [jejakUbah, kirimUbah, sibukUbah] = useAksi(ubahNamaStrukturAksi, "diubah", (h) => {
     setTerakhir("diubah");
     if (h.ok) setMode("lihat");
   });
-  const [jejakNonaktif, kirimNonaktif, sibukNonaktif] = useAksi(nonaktifkanStrukturAksi, (h) => {
+  const [jejakNonaktif, kirimNonaktif, sibukNonaktif] = useAksi(nonaktifkanStrukturAksi, "dinonaktifkan", (h) => {
     setTerakhir("dinonaktifkan");
     if (h.ok) setMode("lihat");
   });
@@ -316,7 +351,7 @@ function BarisSimpul({ simpul, locale }: { simpul: SimpulStruktur; locale: Local
       <div className="pin-str-kepala">
         <span className="pin-str-jenis">{s(KUNCI_JENIS[simpul.level])}</span>
         {mode === "ubah" ? (
-          <form action={kirimUbah} className="pin-str-ubah">
+          <form action={kirimUbah} noValidate className="pin-str-ubah">
             <input type="hidden" name="simpul" value={simpul.node_id} />
             <label className="pin-sr" htmlFor={`str-ubah-${simpul.node_id}`}>{s("config.struktur.nama_baru")}</label>
             <input
@@ -326,9 +361,12 @@ function BarisSimpul({ simpul, locale }: { simpul: SimpulStruktur; locale: Local
               className="pin-input"
               value={namaBaru}
               onChange={(e) => setNamaBaru(e.target.value)}
+              onFocus={(e) => e.currentTarget.select()}
               maxLength={80}
               required
               autoComplete="off"
+              aria-invalid={terakhir === "diubah" && tentang(jejakUbah, "nama") ? true : undefined}
+              aria-describedby={terakhir === "diubah" && tentang(jejakUbah, "nama") ? idPesan(simpul.node_id) : undefined}
             />
             <TombolKirim className="pin-btn pin-primary" disabled={sibukUbah} sibuk={s("config.struktur.sibuk")}>
               {s("config.struktur.simpan")}
@@ -363,11 +401,12 @@ function BarisSimpul({ simpul, locale }: { simpul: SimpulStruktur; locale: Local
           locale={locale}
           kirim={kirimNonaktif}
           sibuk={sibukNonaktif}
+          galat={terakhir === "dinonaktifkan" && tentang(jejakNonaktif, "alasan")}
           batal={() => setMode("lihat")}
         />
       )}
-      <div aria-live="polite">
-        <Pesan jejak={jejak} apa={terakhir} locale={locale} />
+      <div>
+        <Pesan jejak={jejak} id={simpul.node_id} locale={locale} />
       </div>
     </div>
   );
@@ -380,19 +419,22 @@ export function KonfirmasiNonaktif({
   kirim,
   sibuk,
   batal,
+  galat = false,
 }: {
   simpul: SimpulStruktur;
   locale: Locale;
   kirim: (fd: FormData) => void;
   sibuk: boolean;
   batal: () => void;
+  /** the last refusal is about the reason */
+  galat?: boolean;
 }) {
   const s = (k: HleEvent) => t(k, "staff", { locale });
   const idTanya = `str-tanya-${simpul.node_id}`;
   const alasan = useRef<HTMLInputElement>(null);
   useEffect(() => { alasan.current?.focus(); }, []);
   return (
-    <form action={kirim} className="pin-str-tanya" role="group" aria-labelledby={idTanya}>
+    <form action={kirim} noValidate className="pin-str-tanya" role="group" aria-labelledby={idTanya}>
       <input type="hidden" name="simpul" value={simpul.node_id} />
       <input type="hidden" name="nama" value={simpul.name} />
       <p id={idTanya} className="pin-str-tanya-judul">
@@ -410,6 +452,8 @@ export function KonfirmasiNonaktif({
           maxLength={300}
           required
           autoComplete="off"
+          aria-invalid={galat ? true : undefined}
+          aria-describedby={galat ? idPesan(simpul.node_id) : undefined}
         />
       </div>
       <div className="pin-str-tanya-aksi">

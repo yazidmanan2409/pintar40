@@ -15,10 +15,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { t, type HleEvent, type Locale, type Stage } from "@/lib/hle";
 import { jam, kataZona } from "@/lib/tanggal";
 import { kunciKodePengerjaan, type HasilPulih, type KodePengerjaan } from "@/lib/pengerjaan-kontrak";
 import BarisHasil from "@/components/BarisHasil";
+import { isi } from "@/lib/isi";
 
 /** Read once by the player's quiet line after a recovery the learner made themselves (Daisy §1, «Anda melanjutkan di sini»). */
 export const TANDA_LANJUT = (sesi: string) => `pintar.lanjut.${sesi}`;
@@ -43,11 +44,12 @@ export default function LanjutkanDiSini(props: {
   judul: string;
   zona: string | null;
   locale: Locale;
+  stage?: Stage;
   lanjutkan: (sessionId: string) => Promise<HasilPulih>;
 }) {
-  const { sesi, perluIzin, judul, zona, locale, lanjutkan } = props;
+  const { sesi, perluIzin, judul, zona, locale, stage, lanjutkan } = props;
   const router = useRouter();
-  const kata = (k: HleEvent) => t(k, "learner", { locale });
+  const kata = (k: HleEvent) => t(k, "learner", { locale, stage });
   const [kode, setKode] = useState<KodePengerjaan | "OFFLINE" | null>(null);
   const [diperiksa, setDiperiksa] = useState<string | null>(null);
   const [sibuk, setSibuk] = useState(false);
@@ -106,12 +108,12 @@ export default function LanjutkanDiSini(props: {
       {kode === "RECOVERY_NOT_AUTHORISED" ? (
         <>
           <h2>{kata("pengerjaan.galat.recovery_not_authorised")}</h2>
-          <BarisHasil nada="netral">{kata("pengerjaan.pulih.perlu_izin_isi").replace("{judul}", judul)}</BarisHasil>
+          <BarisHasil nada="netral">{isi(kata("pengerjaan.pulih.perlu_izin_isi"), { judul })}</BarisHasil>
         </>
       ) : (
         <BarisHasil nada={kode === "OFFLINE" || !TENANG.includes(kode) ? "gagal" : "netral"}>{kata(kode === "OFFLINE" ? "auth.card_putus" : kunciKodePengerjaan(kode))}</BarisHasil>
       )}
-      {diperiksa ? <p className="pin-meta" data-pulih-diperiksa="">{kata("pengerjaan.pulih.diperiksa").replace("{jam}", diperiksa)}</p> : null}
+      {diperiksa ? <p className="pin-meta" data-pulih-diperiksa="">{isi(kata("pengerjaan.pulih.diperiksa"), { jam: diperiksa })}</p> : null}
       <div className="pin-actions">
         {menunggu ? (
           <button type="button" className="pin-btn pin-primary" disabled={sibuk} onClick={() => void coba(true)} data-pulih-coba="">

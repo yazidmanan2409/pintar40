@@ -2,11 +2,13 @@ import { UMPAN_BALIK_TERBUKA } from "@/lib/umpanbalik-kontrak";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { t, type HleEvent } from "@/lib/hle";
+import { tahapSaya } from "@/lib/tahap-saya";
 import { currentLocale } from "@/lib/locale";
 import { currentViewer } from "@/lib/auth";
 import * as ub from "@/lib/umpanbalik";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Bagian from "@/components/blok/Bagian";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
 import { peranSaya } from "@/lib/tur-negara";
 import { personaPembelajaran } from "@/lib/pembelajaran";
@@ -49,7 +51,9 @@ export default async function BeriUmpanBalik({
   const viewer = await currentViewer();
   if (!viewer) redirect(`/masuk?lanjut=/belajar/umpan-balik/${siklus}`);
   const locale = await currentLocale();
-  const s = (k: HleEvent) => t(k, "learner", { locale });
+  // K1: the learner's register for this request («kamu» in an SD school, otherwise «Anda»); the lookup gives it to the learner persona only
+  const stage = await tahapSaya();
+  const s = (k: HleEvent) => t(k, "learner", { locale, stage });
 
   const kuesioner = await ub.kuesioner(siklus);
   if (!kuesioner) {
@@ -84,16 +88,15 @@ export default async function BeriUmpanBalik({
             already answered is uneventful rather than an opportunity to answer
             it twice. */}
         {kuesioner.already_answered ? (
-          <section className="pin-sec" aria-labelledby="pin-ub-usai">
-            <h2 id="pin-ub-usai">{s("umpanbalik.selesai.judul")}</h2>
+          <Bagian id="pin-ub-usai" tingkat={2} judul={s("umpanbalik.selesai.judul")}>
             <p className="pin-msg pin-msg-note" role="status">{s("umpanbalik.kirim.sudah")}</p>
             <p className="pin-lede">{s("umpanbalik.selesai.arti")}</p>
-          </section>
+          </Bagian>
         ) : (
           <LembarUmpanBalik
             kuesioner={kuesioner}
             kirim={kirimUmpanBalikAksi}
-            locale={locale}
+            locale={locale} stage={stage}
           />
         )}
       </main>

@@ -1,3 +1,4 @@
+import BersihkanIsian from "@/components/sesi/BersihkanIsian";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { t, type HleEvent } from "@/lib/hle";
@@ -7,6 +8,7 @@ import { barisAlasan, jamPenuh, jendelaUtama, kapitalAwal, statusSaya } from "@/
 import MerekPintar from "@/components/MerekPintar";
 import PengalihBahasa from "@/components/PengalihBahasa";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/pemeliharaan");
 
@@ -41,15 +43,15 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
   const kini = status.sekarang ? Date.parse(status.sekarang) : null;
   const jam = (iso: string) => jamPenuh(iso, w ?? { zona: null }, kini, locale);
 
-  let isi: React.ReactNode;
+  let isiHalaman: React.ReactNode;
   if (status.terhenti === "EMERGENCY") {
-    isi = (
+    isiHalaman = (
       <>
         {/* A2a, Daisy (A2-KATA-DESAIN.md A3): a class stop names its classes; a person with another class or school is
             told the stop reaches them there too, only where true */}
         {w?.jenis === "EMERGENCY" && w.kelas ? (
           <>
-            <h1 className="pin-mh1">{s("pemeliharaan.darurat.judul_kelas").replace("{kelas}", w.kelas.join(", "))}</h1>
+            <h1 className="pin-mh1">{isi(s("pemeliharaan.darurat.judul_kelas"), { kelas: w.kelas.join(", ") })}</h1>
             <p className="pin-lede-m">{s("pemeliharaan.darurat.arti_kelas")}</p>
             {w.kelasLain ? <p className="pin-lede-m">{s("pemeliharaan.darurat.kelas_lain")}</p> : null}
           </>
@@ -65,7 +67,7 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
       </>
     );
   } else if (status.terhenti === "PLANNED" && w) {
-    isi = (
+    isiHalaman = (
       <>
         <h1 className="pin-mh1">{s("pemeliharaan.judul")}</h1>
         <p className="pin-lede-m">
@@ -82,7 +84,7 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
     );
   } else if (mulai === "ditolak" && w && w.jenis === "PLANNED" && w.keadaan !== "AKTIF" && w.cakupan === "ORANG") {
     // R-A: only a platform window's T−15 is sent here; a work-scoped refusal is said on the start screen
-    isi = (
+    isiHalaman = (
       <>
         <h1 className="pin-mh1">{s("pemeliharaan.menjelang.judul")}</h1>
         <p className="pin-lede-m">
@@ -96,12 +98,12 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
   } else if (w && w.jenis === "PLANNED" && w.keadaan === "AKTIF" && w.cakupan === "TEMPAT") {
     // A2b (R-1; Daisy, A2B-C2W-KATA.md D8-2): a class or school window under way stops only that place's work, never
     // the person: the page names the place and says the rest of PINTAR stays usable (the banner's own approved keys)
-    const untuk = w.kelas ? s("pemeliharaan.tempat.kelas").replace("{kelas}", w.kelas.join(", "))
-      : s("pemeliharaan.tempat.sekolah").replace("{sekolah}", w.sekolah ?? "");
-    isi = (
+    const untuk = w.kelas ? isi(s("pemeliharaan.tempat.kelas"), { kelas: w.kelas.join(", ") })
+      : isi(s("pemeliharaan.tempat.sekolah"), { sekolah: w.sekolah ?? "" });
+    isiHalaman = (
       <>
-        <h1 className="pin-mh1" data-cakupan="TEMPAT">{s("pemeliharaan.tempat.berlangsung").replace("{untuk}", untuk)}</h1>
-        <p className="pin-lede-m">{kapitalAwal(s("pemeliharaan.tempat.arti").replace("{untuk}", untuk))}</p>
+        <h1 className="pin-mh1" data-cakupan="TEMPAT">{isi(s("pemeliharaan.tempat.berlangsung"), { untuk })}</h1>
+        <p className="pin-lede-m">{kapitalAwal(isi(s("pemeliharaan.tempat.arti"), { untuk }))}</p>
         <p className="pin-lede-m">
           {s("pemeliharaan.sejak")} {jam(w.mulai)}.{" "}
           {w.selesai ? <>{s("pemeliharaan.kira")} {jam(w.selesai)}.</> : s("pemeliharaan.kira_belum")}
@@ -114,7 +116,7 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
     );
   } else if (w && w.jenis === "PLANNED" && w.keadaan === "AKTIF") {
     // under way, but it does not stop this reader: their sitting drains, or they administer the window
-    isi = (
+    isiHalaman = (
       <>
         <h1 className="pin-mh1">{s("pemeliharaan.pita.berlangsung")}</h1>
         <p className="pin-lede-m">{w.menguasai ? s("pemeliharaan.pita.menguasai") : s("pemeliharaan.pita.berjalan")}</p>
@@ -124,7 +126,7 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
   } else {
     // A2a, THE PLAN item 2: after the lift, a person whose sitting was held is told it can be opened again
     const { data: dilepas } = await supabase.rpc("pengerjaan_dilepas_saya");
-    isi = (
+    isiHalaman = (
       <>
         <h1 className="pin-mh1">{s("pemeliharaan.kembali.judul")}</h1>
         <p className="pin-lede-m" role="status">{s("pemeliharaan.kembali.arti")}</p>
@@ -144,8 +146,9 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
           </div>
           <div className="pin-authbody">
             <div className="pin-form">
-              {isi}
+              {isiHalaman}
               <form action="/keluar" method="post" className="pin-stack">
+        <BersihkanIsian />
                 <button type="submit" className="pin-mbtn pin-mbtn-2">{t("sesi.keluar", "learner", { locale })}</button>
               </form>
             </div>

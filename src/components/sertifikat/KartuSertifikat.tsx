@@ -3,6 +3,7 @@ import { ukuranNomor, tautanCetak, type KonteksSertifikat } from "@/lib/sertifik
 import KodeVerifikasi from "./KodeVerifikasi";
 import MerekSertifikat from "./MerekSertifikat";
 
+import { pecahDiCelah } from "@/lib/isi";
 export type Kredensial = {
   institution: string | null;
   /** Q-7: no column carries an institution mark yet, so nothing is drawn. */
@@ -178,12 +179,12 @@ function LembarSertifikat({ cred, locale, konteks }: { cred: Kredensial; locale:
  * set it, and the sentence's words before and after it stay with it.
  */
 function KalimatCapaian({ kalimat, kursus }: { kalimat: string; kursus: string }) {
-  const i = kalimat.indexOf("{kursus}");
-  if (i < 0) return <><p className="pin-done">{kalimat}</p><p className="pin-course">{kursus}</p></>;
+  const bagian = pecahDiCelah(kalimat, "kursus");
+  if (!bagian) return <><p className="pin-done">{kalimat}</p><p className="pin-course">{kursus}</p></>;
   return (
     <>
-      <p className="pin-done">{kalimat.slice(0, i).trimEnd()}</p>
-      <p className="pin-course">{kursus}{kalimat.slice(i + "{kursus}".length)}</p>
+      <p className="pin-done">{bagian.sebelum.trimEnd()}</p>
+      <p className="pin-course">{kursus}{bagian.sesudah}</p>
     </>
   );
 }

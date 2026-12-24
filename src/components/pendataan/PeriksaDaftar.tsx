@@ -7,6 +7,7 @@ import { susunTemuan } from "@/lib/pendataan-kontrak";
 import BarisHasil from "@/components/BarisHasil";
 import type { HasilPeriksa } from "@/app/pendataan/actions";
 
+import { isi } from "@/lib/isi";
 /**
  * THE CHECK, AND WHAT IT FOUND — row by row.
  *
@@ -56,8 +57,8 @@ export default function PeriksaDaftar({
   // AR-B L-127: the sentences that name their rows (the same NIS, the same data, a NIS already recorded, a date that
   // is not one), once each; every other problem under its «Baris N». Row numbers are the job's own, as «Baris N» is.
   const temuan = hasil ? susunTemuan(hasil, hasil.disebut ?? {}) : { kalimat: [], perBaris: [], jumlahBaris: 0 };
-  const isi = (k: string, v: Record<string, string | number>) =>
-    s(k).replace(/\{(a|b|nis|nama)\}/g, (_m, x: string) => (typeof v[x] === "number" ? format.number(v[x] as number, locale) : String(v[x] ?? "")));
+  const isiBaris = (k: string, v: Record<string, string | number>) =>
+    isi(s(k), Object.fromEntries(Object.entries(v).map(([x, nilai]) => [x, typeof nilai === "number" ? format.number(nilai, locale) : nilai])));
 
   return (
     <section className="pin-sec" aria-labelledby="pin-periksa">
@@ -86,7 +87,7 @@ export default function PeriksaDaftar({
           {temuan.kalimat.length > 0 ? (
             <ul className="pin-list pin-data-masalah" data-temuan-kalimat="">
               {temuan.kalimat.map((k, i) => (
-                <li key={`k${i}`}>{isi(k.kunci, k.isi)}</li>
+                <li key={`k${i}`}>{isiBaris(k.kunci, k.isi)}</li>
               ))}
             </ul>
           ) : null}

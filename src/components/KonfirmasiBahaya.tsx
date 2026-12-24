@@ -50,7 +50,11 @@ export default function KonfirmasiBahaya({
   if (!yakin) {
     return (
       <button ref={lanjut} type="button" className={nada === "biasa" ? "pin-btn pin-primary" : "pin-btn pin-bahaya"} data-bahaya-buka=""
-        onClick={(e) => { if (e.currentTarget.form?.reportValidity() ?? true) setYakin(true); }}>
+        onClick={(e) => {
+          // S2a: a form that says noValidate has no browser validation (the owner's rule): its refusal is the server's, said by the field; the press only asks
+          const f = e.currentTarget.form;
+          if (!f || f.noValidate || f.reportValidity()) setYakin(true);
+        }}>
         {tombol}
       </button>
     );

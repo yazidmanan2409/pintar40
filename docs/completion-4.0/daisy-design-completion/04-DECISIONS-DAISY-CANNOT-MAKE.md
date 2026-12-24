@@ -24,7 +24,7 @@ Each decision gates part of Daisy's work, **at the gate named** (the brief §5 l
 | # | Decision | Gates | Open question (as recorded) |
 |---|---|---|---|
 | G1 | **The six expressions of D-132(m)** (W4.2, F-13) | E2's final closure and Gate 2 (the composition proceeds with empty slots) | the six semantic keys, currently drawn as nothing (`src/lib/istilah-menunggu.ts`) |
-| G2 | **«Peserta» / «Kenaikan» at class and school level; the UX-41 heading** | C1's labels (Daisy lays out the approved words) | `batch-5/02-PROMOTION-PRECONDITIONS.md`, condition 1, Q1–Q2 |
+| G2 | **«Peserta» / «Kenaikan» at class and school level; ~~the UX-41 heading~~** *(Answered 22 Dec, owner and Dr Gladys: «Capaian Pembelajaran».)* | C1's labels (Daisy lays out the approved words) | `batch-5/02-PROMOTION-PRECONDITIONS.md`, condition 1, Q1–Q2 |
 | G3 | **UX-09: if the school-number term is a protected institutional term** | B2 | the term that cannot pass for the NIS, and its one sentence |
 | G4 | **Engineering-written strings** from Batches 3–6 (A4's C3 «arah berpikir», C9 «Kursus» vs «paket»; E4's keys; Batch 6's email-status words, `sertifikat.berkas`, `akun.kartu.*`) | A4, E4 | the lists in `batch-3/02`, `batch-5/01:164`, `batch-6/01` §3 item 9 |
 | G5 | **`auth.link_sent`** («…tautan masuk sudah dikirim ke sana»): an approved, pinned string that claims slightly more than the evidence | (none of Daisy's) | keep, or a revised sentence |

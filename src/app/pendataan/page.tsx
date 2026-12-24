@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Bagian from "@/components/blok/Bagian";
+import BarisTautan from "@/components/blok/BarisTautan";
 import Kosong from "@/components/Kosong";
 import { t, format, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
@@ -101,8 +103,7 @@ export default async function Pendataan({
         ) : null}
 
         {/* ── THE CODE ──────────────────────────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-kode">
-          <h2 id="pin-kode">{s("pendataan.kode.judul")}</h2>
+        <Bagian id="pin-kode" tingkat={2} judul={s("pendataan.kode.judul")}>
 
           {dipilih.kode && dipilih.beku ? (
             // FROZEN IS IDENTITY, NOT A SETTING. No field, no save button,
@@ -145,11 +146,10 @@ export default async function Pendataan({
               <p className="pin-mm">{s("pendataan.nomor.arti")}</p>
             </>
           ) : null}
-        </section>
+        </Bagian>
 
         {/* ── WHAT IS ALREADY RUNNING ───────────────────────────────────── */}
-        <section className="pin-sec" aria-labelledby="pin-riwayat">
-          <h2 id="pin-riwayat">{s("pendataan.daftar.judul")}</h2>
+        <Bagian id="pin-riwayat" tingkat={2} judul={s("pendataan.daftar.judul")}>
           {pekerjaan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("pendataan.daftar.kosong")} />
           ) : (
@@ -158,7 +158,8 @@ export default async function Pendataan({
                 const fase = tahap(j);
                 return (
                   <li key={j.id}>
-                    <Link href={`/pendataan/${encodeURIComponent(j.id)}`}>
+                    {/* S2b (R5): the row is D1's row-link: the whole row one link, 44 px, the chevron at its right edge */}
+                    <BarisTautan href={`/pendataan/${encodeURIComponent(j.id)}`}>
                       <span className="pin-ml">
                         {/* W3.6 / RV-16: a record's moment through the one date helper, on WIB */}
                         {format.number(j.total, locale)} · {tanggal(j.dibuat, "cap", locale, zona) || j.dibuat}
@@ -168,13 +169,13 @@ export default async function Pendataan({
                       <span className="pin-mm">
                         {fase ? s(`pendataan.keadaan.${fase}` as HleEvent) : ""}
                       </span>
-                    </Link>
+                    </BarisTautan>
                   </li>
                 );
               })}
             </ul>
           )}
-        </section>
+        </Bagian>
 
         {/* ── A NEW FILE ────────────────────────────────────────────────── */}
         {/* E-K4: a file that could not be opened as an intake used to be answered nowhere (?galat=baris was read by

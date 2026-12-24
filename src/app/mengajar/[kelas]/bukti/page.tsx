@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t, format, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as ajar from "@/lib/pengajar";
-import { adaBuktiSoal } from "@/lib/mengajar";
+import { adaBuktiSoal, kataAnggota } from "@/lib/mengajar";
 import { actionText, omissionText } from "../../../_intel";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -15,6 +15,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { labelMetrik } from "@/components/bukti/label";
 import PasanganBukti from "@/components/bukti/PasanganBukti";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/bukti");
 
@@ -102,8 +103,10 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
   // owner approval (9 Nov): patterns seen in fewer learners than the class minimum are no class pattern; said, never counted
   const tertahanKeliru = keliru?.status === "ok" && keliru.withheld?.reason === "patterns"
     && typeof keliru.withheld.count === "number" && typeof keliru.withheld.needed === "number" ? (
-      <span className="pin-ms" data-keliru-tertahan="">{s("laporan.komposisi.keliru_tertahan")
-        .replace("{n}", format.number(keliru.withheld.count, locale)).replace("{m}", format.number(keliru.withheld.needed, locale))}</span>
+      <span className="pin-ms" data-keliru-tertahan="">{isi(s("laporan.komposisi.keliru_tertahan"), {
+        n: format.number(keliru.withheld.count, locale),
+        m: format.number(keliru.withheld.needed, locale),
+      })}</span>
     ) : null;
   const salahPaham =
     keliru && keliru.status === "ok" && Array.isArray(keliru.value)
@@ -127,7 +130,7 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
         <div className="pin-head">
           <p className="pin-eyebrow">{s("mengajar.bukti.eyebrow")} · {ctx.ini.nama}</p>
           <h1 className="pin-h1">{s("mengajar.bukti.judul")}</h1>
-          <p className="pin-intro">{s("mengajar.bukti.intro")}</p>
+          <p className="pin-intro">{s(kataAnggota("mengajar.bukti.intro", ctx.ini.jenis))}</p>
         </div>
 
         <div className="pin-sec">
@@ -176,12 +179,14 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
               </div>
               {bagianBanyakTes.map((b) => (
                 <span key={b.objective_id ?? b.code} className="pin-ms" data-bagian-banyak-tes="">
-                  {s("mengajar.bukti.bagian_banyak_tes").replace("{nama}", b.title && b.title.trim() !== "" ? b.title : b.competency)}
+                  {isi(s("mengajar.bukti.bagian_banyak_tes"), { nama: b.title && b.title.trim() !== "" ? b.title : b.competency })}
                 </span>
               ))}
               {bagianTertahan.length > 0 && typeof bagianTertahan[0].needed === "number" ? (
-                <span className="pin-ms" data-bagian-tertahan="">{s("mengajar.bukti.bagian_tertahan")
-                  .replace("{n}", format.number(bagianTertahan.length, locale)).replace("{m}", format.number(Number(bagianTertahan[0].needed), locale))}</span>
+                <span className="pin-ms" data-bagian-tertahan="">{isi(s("mengajar.bukti.bagian_tertahan"), {
+                  n: format.number(bagianTertahan.length, locale),
+                  m: format.number(Number(bagianTertahan[0].needed), locale),
+                })}</span>
               ) : null}
               <span className="pin-ma">{actionText(topik, locale)}</span>
             </div>

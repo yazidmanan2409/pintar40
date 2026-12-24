@@ -35,6 +35,8 @@
  */
 import { spawnSync } from "node:child_process";
 import { tolakanUrl } from "./titik-lokal.mjs";
+import { kalimatVoid, periksaAwal } from "./periksa-awal.mjs";
+import { periksaLain, bacaFloorLain } from "./floor-lain.mjs";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -55,6 +57,11 @@ const dbUrl = flag("db-url") ?? process.env.PINTAR_PLANT_DB_URL ?? process.env.D
 if (verb === "run" && dbUrl) {
   const tolakan = tolakanUrl(dbUrl);
   if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
+}
+// the pre-run check, before the first plant: a refused start is never a caught plant (scripts/dev/periksa-awal.mjs)
+if (verb === "run") {
+  const { salah } = await periksaAwal({ perlu: ["db"], dbUrl });
+  if (salah.length) { process.stderr.write(`${kalimatVoid(salah).join("\n")}\n`); process.exit(3); }
 }
 
 /**
@@ -134,6 +141,11 @@ if (verb === "list") {
 if (verb !== "run") die("usage: plants.mjs list|run [--gate=NAME] [name ...] [--db-url=URL]");
 if (!dbUrl) die("no database url (--db-url, $PINTAR_PLANT_DB_URL, $DB_URL or $SUPABASE_DB_URL)");
 if (selected.length === 0) die(`no plants selected${gate ? ` for gate ${gate}` : ""}`);
+// guard unit, Part C: a whole run (no gate, no names) must find exactly the plants of the floor; a lost plant is not a green
+if (!gate && names.length === 0) {
+  const salah = periksaLain("plants", selected.length, bacaFloorLain(repoRoot));
+  if (salah.length) { for (const m of salah) problem(m); process.exit(1); }
+}
 
 // ------------------------------------------------------------------ define
 // Every suite file, because each assumes the helpers the ones before it

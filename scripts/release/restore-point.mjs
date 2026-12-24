@@ -12,7 +12,7 @@
 // GET only. It prints the backup's time, status and age and the project's recovery settings; never the token.
 //
 // #150 WP-A (D-106(a), B3): THE TOKEN THAT READS THE BACKUPS CAN DO NOTHING ELSE.
-// SUPABASE_ACCESS_TOKEN here is C1, PRODUCTION_SUPABASE_BACKUPS_READ_TOKEN: a scoped Supabase token for
+// SUPABASE_ACCESS_TOKEN here is C1, PRODUCTION_SUPABASE_BACKUPS_TOKEN: a scoped Supabase token for
 // pintar-production holding only Database > Backups: Read. The isolation command proves, with GET only, that it reads
 // the backup list and is refused everything a broader token would reach: the API keys, the Auth configuration, the
 // project's settings, the Edge Function secrets, another project's backups, and the account's projects and

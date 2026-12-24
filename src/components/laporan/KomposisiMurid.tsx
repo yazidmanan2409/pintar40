@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { format, t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale, type Persona, type Stage } from "@/lib/hle";
 import type { BabHasil } from "@/lib/hasil-belajar";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
+import { isi } from "@/lib/isi";
 
 /**
  * CONTOH LAPORAN 1-murid (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov; owner D-195(1)): EVERY CHAPTER, ONE PAGE, THE
@@ -17,8 +18,8 @@ import { daftarKata, JudulBagian } from "@/components/laporan/tata";
  * C «Apa berikutnya»: continue the chapter under way; each chapter's own result page, kept as it is; the certificates.
  * Never a class figure, a peer or a rank. Its links are next/link (the learner's own pages).
  */
-export default function KomposisiMurid({ bab, locale, persona = "learner" }: { bab: readonly BabHasil[]; locale: Locale; persona?: Persona }) {
-  const s = (k: string) => t(k as HleEvent, persona, { locale });
+export default function KomposisiMurid({ bab, locale, persona = "learner", stage }: { bab: readonly BabHasil[]; locale: Locale; persona?: Persona; stage?: Stage }) {
+  const s = (k: string) => t(k as HleEvent, persona, { locale, stage });
   const selesai = bab.filter((b) => b.keadaan === "SELESAI");
   // AR-C row 5b (C-R5-1): a chapter whose Uji Penguasaan the record does not count is shown with its word and no figure,
   // and is never counted as «can't be decided yet» or drawn on the scale
@@ -46,10 +47,10 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
   // finished chapter, and the ones that can't be decided are counted beside it, never silently inside «all»
   else if (dinilai.length > 0 && capai === dinilai.length && dinilai.length === terhitung.length) kalimat = s("hasilbelajar.semua_capai");
   else if (dinilai.length > 0) {
-    kalimat = s("hasilbelajar.capai").replace("{n}", format.number(capai, locale)).replace("{m}", format.number(terhitung.length, locale));
-    if (terhitung.length > dinilai.length) kalimat += ` ${s("hasilbelajar.belum_ditentukan").replace("{k}", format.number(terhitung.length - dinilai.length, locale))}`;
+    kalimat = isi(s("hasilbelajar.capai"), { n: format.number(capai, locale), m: format.number(terhitung.length, locale) });
+    if (terhitung.length > dinilai.length) kalimat += ` ${isi(s("hasilbelajar.belum_ditentukan"), { k: format.number(terhitung.length - dinilai.length, locale) })}`;
   }
-  else kalimat = s("hasilbelajar.selesai").replace("{n}", format.number(terhitung.length, locale));
+  else kalimat = isi(s("hasilbelajar.selesai"), { n: format.number(terhitung.length, locale) });
   // Reporting Quality Gate (9 Nov): with a real chapter's objectives (each a sentence) more than two parts to study
   // again ran into a paragraph of 25 lines on a phone; the lead then counts them and points to section B, which lists
   // every one of them by chapter
@@ -64,10 +65,10 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
         <JudulBagian huruf={"A"} judul={s("hasilbelajar.a")} id="hb-a" persona={persona} locale={locale} />
         <div className="pin-lk-inti">
         <p className="pin-lk-kalimat" data-lk-kalimat="">{kalimat}</p>
-        {daftarUlang ? <p className="pin-lk-kalimat-sub">{s("hasilbelajar.ulang").replace("{daftar}", daftarUlang)}</p> : null}
-        {nUlang > 2 ? <p className="pin-lk-kalimat-sub" data-ulang-banyak="">{s("hasilbelajar.ulang_banyak").replace("{n}", format.number(nUlang, locale))}</p> : null}
-        {daftarBaca ? <p className="pin-lk-kalimat-sub" data-baca-lagi="">{s("hasilbelajar.baca_lagi").replace("{daftar}", daftarBaca)}</p> : null}
-        {nBaca > 2 ? <p className="pin-lk-kalimat-sub" data-baca-lagi-banyak="">{s("hasilbelajar.baca_lagi_banyak").replace("{n}", format.number(nBaca, locale))}</p> : null}
+        {daftarUlang ? <p className="pin-lk-kalimat-sub">{isi(s("hasilbelajar.ulang"), { daftar: daftarUlang })}</p> : null}
+        {nUlang > 2 ? <p className="pin-lk-kalimat-sub" data-ulang-banyak="">{isi(s("hasilbelajar.ulang_banyak"), { n: format.number(nUlang, locale) })}</p> : null}
+        {daftarBaca ? <p className="pin-lk-kalimat-sub" data-baca-lagi="">{isi(s("hasilbelajar.baca_lagi"), { daftar: daftarBaca })}</p> : null}
+        {nBaca > 2 ? <p className="pin-lk-kalimat-sub" data-baca-lagi-banyak="">{isi(s("hasilbelajar.baca_lagi_banyak"), { n: format.number(nBaca, locale) })}</p> : null}
         {berAngka ? (
           <ul className="pin-lk-pita-ket" aria-hidden="true">
             <li><i className="pin-lk-titik-ket" data-awal="" />{s("hasilbelajar.awal")}</li>
@@ -83,7 +84,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
                 <li key={b.tugas} data-keadaan="ditutup-awal">
                   <span className="pin-lk-nama">{b.judul}</span>
                   <span className="pin-lk-jalur" aria-hidden="true" />
-                  <span className="pin-lk-nilai">{s("hasilbelajar.ditutup_awal").replace("{persen}", b.awal !== null ? format.percent(b.awal, locale) : "")}</span>
+                  <span className="pin-lk-nilai">{isi(s("hasilbelajar.ditutup_awal"), { persen: b.awal !== null ? format.percent(b.awal, locale) : "" })}</span>
                   {b.ditarik ? <small className="pin-lk-ditarik" data-ditarik="">{s("hasilbelajar.ditarik")}</small> : null}
                 </li>
               );
@@ -120,7 +121,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
                     <>
                   {b.tercapai ? `${s(`siklus.putusan.${b.bersertifikasi ? (kurang ? "BELUM" : "LULUS") : kurang ? "BELUM_CAPAI" : "CAPAI"}`)} · ` : null}
                   {/* Daisy (ea178675): the count kept whole, so the line breaks only after «·» */}
-                  <span className="pin-lk-hitung">{s("hasilbelajar.nilai").replace("{b}", format.number(b.benar, locale)).replace("{t}", format.number(b.total, locale))}</span>
+                  <span className="pin-lk-hitung">{isi(s("hasilbelajar.nilai"), { b: format.number(b.benar, locale), t: format.number(b.total, locale) })}</span>
                     </>
                   )}
                 </span>
@@ -163,7 +164,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
                       <span className="pin-lk-kotak" aria-hidden="true">
                         {Array.from({ length: Math.max(0, g.total) }, (_, i) => <i key={i} data-isi={i < g.benar ? "" : undefined} />)}
                       </span>
-                      {s("hasilbelajar.nilai").replace("{b}", format.number(g.benar, locale)).replace("{t}", format.number(g.total, locale))}
+                      {isi(s("hasilbelajar.nilai"), { b: format.number(g.benar, locale), t: format.number(g.total, locale) })}
                       {g.ulang ? <small className="pin-lk-bawah">{s("hasilbelajar.pelajari_lagi")}</small> : null}
                     </span>
                   </li>
@@ -192,12 +193,12 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
         <JudulBagian huruf={adaB ? "C" : "B"} judul={s("laporan.komposisi.berikutnya")} persona={persona} locale={locale} />
         <ul className="pin-lk-langkah">
           {berjalan.map((b) => (
-            <li key={b.tugas}><Link href={`/belajar/${b.tugas}`}>{s("hasilbelajar.lanjutkan").replace("{judul}", b.judul)}</Link></li>
+            <li key={b.tugas}><Link href={`/belajar/${b.tugas}`}>{isi(s("hasilbelajar.lanjutkan"), { judul: b.judul })}</Link></li>
           ))}
-          {ulangBelum.length > 0 ? <li>{s("hasilbelajar.berikutnya_ulang").replace("{daftar}", ulangBelum.map((b) => b.judul).join(", "))}</li> : null}
-          {bacaBelum.length > 0 ? <li>{s("hasilbelajar.berikutnya_baca_lagi").replace("{daftar}", bacaBelum.map((b) => b.judul).join(", "))}</li> : null}
+          {ulangBelum.length > 0 ? <li>{isi(s("hasilbelajar.berikutnya_ulang"), { daftar: ulangBelum.map((b) => b.judul).join(", ") })}</li> : null}
+          {bacaBelum.length > 0 ? <li>{isi(s("hasilbelajar.berikutnya_baca_lagi"), { daftar: bacaBelum.map((b) => b.judul).join(", ") })}</li> : null}
           {selesai.map((b) => (
-            <li key={b.tugas}><Link href={`/belajar/${b.tugas}/hasil`}>{s("hasilbelajar.buka_bab").replace("{judul}", b.judul)}</Link></li>
+            <li key={b.tugas}><Link href={`/belajar/${b.tugas}/hasil`}>{isi(s("hasilbelajar.buka_bab"), { judul: b.judul })}</Link></li>
           ))}
           {capai > 0 ? <li><Link href="/belajar/sertifikat">{s("hasilbelajar.sertifikat")}</Link></li> : null}
         </ul>

@@ -1,4 +1,5 @@
 import "server-only";
+import { untukPemimpin } from "@/lib/peserta-kelas";
 import { supabaseServer } from "@/lib/supabase/server";
 import { alamatPilih, melayani } from "@/lib/konteks";
 import { alihkan, jalurIni, konteksHalaman, tempatSaya } from "@/lib/konteks-server";
@@ -421,7 +422,7 @@ export async function buktiPimpinanDari(c: Db, node: string, institusi: string):
     ...(diKelas ? METRIK_SIMPUL.map((m) => minta(m, node)) : []),
     ...METRIK_INSTITUSI.map((m) => minta(m, institusi)),
   ]);
-  return out.filter(terbaca);
+  return untukPemimpin(out, terbaca);
 }
 
 /**
@@ -463,7 +464,7 @@ export async function buktiPerKelasDari(c: Db, node: string): Promise<BuktiKelas
         minta("class.topic_mastery", k.id),
         targetKelasDari(c, k.id).catch(() => null),
       ]);
-      return { kelas: k, bukti: bukti.filter(terbaca), murid, topik: terbaca(topik) ? topik : null, target };
+      return { kelas: k, bukti: untukPemimpin(bukti, terbaca), murid, topik: terbaca(topik) ? topik : null, target };
     }),
   );
 }

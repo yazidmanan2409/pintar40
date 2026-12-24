@@ -7,6 +7,8 @@ import { zonaSekolah } from "@/lib/zona-sekolah";
 import { waktuSekolah } from "@/lib/pemeliharaan-kontrak";
 import { CARA_AKHIRI, MENIT_TAMBAHAN, kodePengerjaanDariGalat } from "@/lib/pengerjaan-kontrak";
 import { catatPenolakanHenti } from "@/lib/henti-catat";
+import { tolakBentuk, type HasilBentuk } from "@/lib/bentuk";
+import { catatGalat } from "@/lib/galat-kontrak";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -36,7 +38,7 @@ const siapa = (t: Tujuan, isi: Record<string, string>, jangkar: string): never =
 const tolak = async (db: any, t: Tujuan, tindakan: string, error: { code?: string | null; details?: string | null; message?: string } | null,
   isian: Record<string, string> = {}): Promise<never> => {
   const kode = kodePengerjaanDariGalat(error);
-  if (kode === "SITTING_FAILED") console.error(`[atur] ${tindakan} failed`, error?.code, error?.message);
+  if (kode === "SITTING_FAILED") catatGalat("atur", null, tindakan, error);
   await catatPenolakanHenti(db, t.sesi, kode, `atur ${tindakan}`);
   return siapa(t, { sesi: t.sesi, tindakan, kode, ...isian }, "atur");
 };
@@ -88,8 +90,11 @@ export async function tutupDitahanAksi(fd: FormData): Promise<void> {
   berhasil(t, "tidak_dihitung");
 }
 
+/** the fields «Ubah jadwal» gives back to the person after a refusal */
+const NAMA_JADWAL = ["mulai", "sampai", "alasan"] as const;
+
 /** «Ubah jadwal» on the class page's material row: a date and a time each, typed on the school's own clock, sent as instants. */
-export async function ubahJadwalAksi(fd: FormData): Promise<void> {
+export async function ubahJadwalAksi(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
   const kelas = bersih(fd.get("kelas")), la = bersih(fd.get("penugasan"));
   const mulaiTeks = bersih(fd.get("mulai")), sampaiTeks = bersih(fd.get("sampai"));
   if (!UUID.test(kelas)) redirect("/mengajar");
@@ -98,18 +103,19 @@ export async function ubahJadwalAksi(fd: FormData): Promise<void> {
   const db = (await supabaseServer()) as any;
   const zona = await zonaSekolah(db, ctx!.ini.institusi);
   // an opening that is not a date and a time is sent as none (the database refuses a window with no opening time); a
-  // closing typed but unreadable is refused here, never read as «no end»
+  // closing typed but unreadable is refused here, never read as «no end». A refusal comes back as the form's state (AR-F, F1):
+  // its sentence by the field it is about, what was typed given back, never a redirect that loses it.
   const dari = waktuSekolah(mulaiTeks, zona), sampai = sampaiTeks ? waktuSekolah(sampaiTeks, zona) : null;
-  if (sampaiTeks && !sampai) redirect(`/mengajar/${encodeURIComponent(kelas)}?${new URLSearchParams({ jadwal: la, kode: "WINDOW_INVALID" }).toString()}#jadwal`);
+  if (sampaiTeks && !sampai) return tolakBentuk(prev, fd, NAMA_JADWAL, "WINDOW_INVALID", "sampai");
   const { error } = await db.rpc("ubah_jadwal_penugasan", {
     p_la: la, p_dari: dari, p_sampai: sampai,
     p_alasan: bersih(fd.get("alasan")),
   });
   if (error) {
     const kode = kodePengerjaanDariGalat(error);
-    if (kode === "SITTING_FAILED") console.error("[jadwal] ubah_jadwal_penugasan failed", error?.code, error?.message);
+    if (kode === "SITTING_FAILED") catatGalat("jadwal", null, "ubah_jadwal_penugasan", error);
     await catatPenolakanHenti(db, la, kode, "jadwal");
-    redirect(`/mengajar/${encodeURIComponent(kelas)}?${new URLSearchParams({ jadwal: la, kode }).toString()}#jadwal`);
+    return tolakBentuk(prev, fd, NAMA_JADWAL, kode, kode === "SITTING_REASON_REQUIRED" ? "alasan" : null);
   }
   redirect(`/mengajar/${encodeURIComponent(kelas)}?jadwal_diubah=ok#materi`);
 }

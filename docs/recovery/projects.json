@@ -33,8 +33,8 @@
     "email": {
       "smtp_host": "pintarselalu.com",
       "smtp_port": "465",
-      "smtp_user": "noreply@pintarselalu.com",
-      "smtp_admin_email": "noreply@pintarselalu.com",
+      "smtp_user": "uji@pintarselalu.com",
+      "smtp_admin_email": "uji@pintarselalu.com",
       "smtp_sender_name": "PINTAR Staging"
     }
   },

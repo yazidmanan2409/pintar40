@@ -1,6 +1,7 @@
 import { tanggal } from "@/lib/tanggal";
 import type { HleEvent, Locale } from "@/lib/hle";
 
+import { isi } from "@/lib/isi";
 /**
  * AR-D (R-2): THE DATES OF A RUNNING ASSESSMENT, EACH WITH ITS LABEL. A date standing alone on a row («9 Des») says nothing
  * of what happens then, so every date says: «dibuka …», and «jadwal ditutup …» or, with no closing time, «tanpa jadwal tutup»
@@ -15,8 +16,8 @@ export function labelTanggal(
 ): string[] {
   const baris: string[] = [];
   const buka = b.mode !== "QUICK" && b.dibuka ? tanggal(b.dibuka, "hari", locale, zona) : "";
-  if (buka) baris.push(s("mengajar.berjalan.dibuka").split("{tanggal}").join(buka));
+  if (buka) baris.push(isi(s("mengajar.berjalan.dibuka"), { tanggal: buka }));
   const tutup = b.ditutup ? tanggal(b.ditutup, "hari", locale, zona) : "";
-  baris.push(tutup ? s("mengajar.berjalan.ditutup").split("{tanggal}").join(tutup) : s("mengajar.berjalan.tanpa_tutup"));
+  baris.push(tutup ? isi(s("mengajar.berjalan.ditutup"), { tanggal: tutup }) : s("mengajar.berjalan.tanpa_tutup"));
   return baris;
 }

@@ -11,7 +11,6 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { t } from "../src/lib/hle";
 import { Checks, type SelfTest } from "./lib";
 
 const I = "11111111-0000-4000-8000-000000000001";
@@ -70,32 +69,33 @@ export const hod05Tests: SelfTest[] = [
       const murid = Object.fromEntries(per.map((k) => [k.kelas.id, k.murid]));
       c.expect(murid.k1 === 2 && murid.k2 === 1,
         `the classes' sizes read ${JSON.stringify(murid)}; expected Kelas 1A 2 (Ani, Budi; Citra left) and Kelas 1B 1 (Citra)`);
-      c.expect(per.every((k) => k.bukti.length === 4), "a class's figures are no longer asked beside its size");
+      // RESTATED, S2b (Sharon's S2B-J5, the leader's evidence read is the one authority for the class participants figure): old «every class carries four figures», new «three: the class
+      // participants figure (the Murid card) is never drawn for a leader, ok or withheld»; the size read beside them (murid) is still read here (the roster is an administrative fact) but /pimpinan no longer draws it (S2B-J6)
+      c.expect(per.every((k) => k.bukti.length === 3 && !k.bukti.some((e) => (e as { metric_id?: string }).metric_id === "class.participants")), "a class's figures are no longer asked beside its size, or the class participants figure reaches the leader");
       const d = (await pim.daftarMuridDari(klien(), "d")).map((m) => m.nama);
       const k1 = (await pim.daftarMuridDari(klien(), "k1")).map((m) => m.nama);
       c.expect(JSON.stringify(k1) === JSON.stringify(["Ani", "Budi"]), `Kelas 1A's roster reads ${JSON.stringify(k1)}; a learner who left the class is listed`);
       c.expect(JSON.stringify(d) === JSON.stringify(["Ani", "Budi", "Citra"]), `the department's roster reads ${JSON.stringify(d)}`);
       const rusak = { ...klien(), from: (x: string) => (x === "memberships" ? (() => { throw new Error("roster unreadable"); })() : klien().from(x)) };
       const tanpa = await pim.buktiPerKelasDari(rusak, "d").catch(() => null);
-      c.expect(tanpa !== null && tanpa.every((k) => k.murid === null && k.bukti.length === 4),
+      c.expect(tanpa !== null && tanpa.every((k) => k.murid === null && k.bukti.length === 3),
         "an unreadable roster costs the class its figures, or reads as a size");
 
-      for (const locale of ["id", "en"] as const) {
-        const k = t("pimpinan.kelas.murid", "staff", { locale });
-        c.expect(k.length > 5 && k !== t("metrik.peserta.label", "staff", { locale }), `(${locale}) the class size is labelled «${k}»`);
-      }
+      // RESTATED, S2b (S2B-J6): the label «Murid di kelas ini sekarang» (pimpinan.kelas.murid) is RETIRED with the line it labelled; the class size is no longer drawn on /pimpinan
       const buang = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
       const rumah = buang(readFileSync(join(ctx.repoRoot, "src", "app", "pimpinan", "page.tsx"), "utf8"));
-      c.expect(/perKelas\.map\(\(\{ kelas, bukti: bk, murid \}\)/.test(rumah)
-        && /murid !== null \? \(\s*<p className="pin-mm">\{s\("pimpinan\.kelas\.murid"\)\} · <span className="pin-num">\{format\.number\(murid, locale\)\}<\/span><\/p>/.test(rumah),
-        "the class panel on /pimpinan does not show the class's size beside its figures");
+// RESTATED, S2b (Bob's ruling, S2B-J6): old «the class panel on /pimpinan shows the class's size beside its figures», new «it shows NO size»: next to a withheld result a roster size lets the reader infer
+      // the cause (3 against a minimum of 5 is «too few»), which the owner's rule bans on a leader's surface; the roster stays where it is an administrative fact. The cell is drawn by KelasBukti, which takes no size.
+      const kel = buang(readFileSync(join(ctx.repoRoot, "src", "components", "pimpinan", "KelasBukti.tsx"), "utf8"));
+      c.expect(!/pimpinan\.kelas\.murid|murid/.test(kel) && /perKelas\.map\(\(\{ kelas, bukti: bk \}\) => <KelasBukti /.test(rumah) && !/pimpinan\.kelas\.murid/.test(rumah),
+        "the class panel on /pimpinan still shows the class's size beside its figures");
 
       return c.verdict(
         "executed with a client that filters as PostgREST would: buktiPerKelasDari gives each class of a department its " +
           "size now beside its four figures (Kelas 1A 2, Kelas 1B 1, after a learner moved from 1A to 1B), and an " +
           "unreadable roster leaves the figures and no size; daftarMuridDari reads open memberships only, so a learner " +
           "who left a class is not on its roster and is on the department's once. The copy table labels the size in id " +
-          "and en apart from «Peserta»; the source of /pimpinan draws it in each class panel",
+          "and en apart from «Peserta»; the class panel of /pimpinan draws NO size (S2b: next to a withheld figure it would tell the cause)",
       );
     },
   },
